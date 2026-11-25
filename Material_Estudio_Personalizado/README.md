@@ -8,7 +8,7 @@
 
 Cada archivo de esta carpeta debe cumplir **todas** las siguientes reglas:
 
-1. **Encabezado YAML (*frontmatter*):** título, número de módulo (`00`–`15`), carpeta de origen en `Material_Curso/Temario/`, estilo, estado (`completo`), fecha y listas de fuentes principales y complementarias.
+1. **Encabezado YAML (*frontmatter*):** título, número de módulo (`00`–`15`), carpeta de origen en `Material_Curso/Temario/`, estilo, estado (`completo`), `ultima_revision` y listas de fuentes principales y complementarias. El campo `ultima_revision: "AAAA-MM-DD HH:MM (UTC−3)"` lleva la fecha y hora (horario de Uruguay) de la última revisión del archivo; se actualiza cada vez que se revisa o cambia su contenido y reemplaza al viejo `fecha:` (si un archivo todavía lo tiene, se renombra a `ultima_revision:` la próxima vez que se toque). La hora se obtiene con `date "+%Y-%m-%d %H:%M"`. El reloj de la máquina ya está en hora de Montevideo; no se debe usar `TZ=America/Montevideo` en Git Bash, porque ahí devuelve UTC (3 horas de más).
 2. **Portada limpia (sin siglas sin definir) e índices con hipervínculos:** título del módulo, resumen de fuentes consultadas, tabla **"Qué suele evaluarse"** e **índice general**. Además, cada parte (Parte I Teoría, Parte II Cómo resolver, Parte III Ejercicios, Anexo de soluciones) abre con su propio índice de secciones. Todos los índices son enlaces de ancla (`[1.2 Conversión de enteros](#12-conversión-de-enteros)`) que coinciden con los títulos reales.
 3. **Siglas solo en un anexo final:**
    - No hay recuadro de siglas por sección.

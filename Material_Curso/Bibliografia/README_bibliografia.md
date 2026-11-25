@@ -64,3 +64,56 @@ Guía unificada de los **4 libros** disponibles en esta carpeta, con su enfoque 
   - Citado en [`15_Superescalares/superescalares.md`](../Temario/15_Superescalares/superescalares.md): **Apéndice C (C.1–C.5)** para *Pipeline* y **Capítulo 3 (3.1–3.11)** para *Superescalares*.
   - **No figura en la bibliografía del programa vigente** (`General/programa-arqcomp-2024_vigente.md`, sec. 6: básica = Notas de Teórico; complementaria = Stallings, Bryant & O'Hallaron y Mano). Es solo apoyo extra.
   - La carpeta tiene la **6.ª edición** (`1527` págs.), no la 5.ª citada; los números de apéndice/capítulo pueden no coincidir y no se verificó la correspondencia.
+
+---
+
+## 5. Qué dicen los docentes de los libros y de las notas
+
+Esta sección reúne lo que dijeron los docentes en las clases de OpenFING sobre los libros y las notas. Cada cita es textual de la transcripción automática (ASR); las omisiones se marcan con "[…]" y las correcciones de errores de la transcripción con corchetes, por ejemplo "[Tanenbaum]" donde la transcripción dice "Tannenbaum". Cada cita lleva clase con su año, bloque `pNNN` con su hora de inicio y archivo (ruta relativa a `Material_Curso/OpenFING/`). Los docentes **nunca mencionan** a Hennessy & Patterson ni a Bryant & O'Hallaron en las transcripciones `.md` de `OpenFING/` (búsqueda por apellido hecha el 2026-11-25).
+
+### 5.1 Las notas frente a los libros
+
+> **Lo que dijo el docente — Clase 01 (2022), p005 `00:20:07` y p006 `00:25:10`:** "Están las notas del curso, que son eso, son notas, o sea, fueron elaboradas en base a apuntes que tomaban estudiantes hace muchos años, se van todos años tratando de corregir, pueden tener errores, de hecho, todos los años encontramos alguna cosita, algún errorcito […] pero bueno, son más compactos que ir a la bibliografía porque lamentablemente no hay un libro al" (p005) "cual uno pueda seguir al pie de la letra este curso. Después vamos a ver más detalles de la bibliografía. Hay dos o tres libros recomendados como consulta, más bien." (p006). Archivo: `Teorico_2022/2022_clase_01_presentacion_e_introduccion.md`.
+
+> **Lo que dijo el docente — Clase 01 (2014), p007 `00:30:38` y p008 `00:35:42`:** "¿Qué son notas? Son documentos que están en PDF que tienen, digamos... Algo así como lo que decimos acá, escrito, pero no tiene la profundidad de un libro." (p007). "Si quieren entender bien un tema o quieren profundizar un tema o les interesa la" (p007) "materia, siempre conviene acceder a los libros, que están mucho mejor redactados, son mucho más completos, mucho más profundos." (p008). Archivo: `Teorico_2014/2014_clase_01_introduccion.md`.
+
+> **Lo que dijo el docente — Clase 01 (2014), p009 `00:40:43`:** "Aquí hay tres libros recomendados, aparte, como dijimos, las notas del curso. Cualquiera de ellos tiene más temas que los que tratamos en el curso. […] Con lo cual no siempre se adaptan exactamente a nuestro enfoque que es bottom up, es de abajo hacia arriba, es constructivo. Pero cualquiera de ellos es muy bueno para profundizar lo que vemos. Por supuesto, las notas del curso es lo único que sigue el curso tal cual. Pero como decíamos, tengan presente que son notas, que no son un libro." Archivo: `Teorico_2014/2014_clase_01_introduccion.md`.
+
+### 5.2 Stallings, Mano y Tanenbaum (presentación de los libros)
+
+> **Lo que dijo el docente — Clase 01 (2022), p007 `00:30:10`:** "Bibliografía, habíamos comentado, están estos tres libros, el de William Stallings, es quizás uno de los más interesantes, hay más temas en ese que en los demás. El [Tanenbaum] es un clásico, posiblemente esté un poco desactualizado y además lo importante que tenía eso era una arquitectura particular, pero estamos como quitándole más, quitándole trascendencia en el curso. Y el Morris Mano lo que tiene es que tiene varios de los temas del principio de la asignatura, del principio del curso, los tiene mejor desarrollados el Morris Mano que el Stallings. Pero como les dije, son libros de consulta, son libros que, digamos, no les recomiendo que los adquieran porque, digamos, no creo que los precisen para... llevar adelante el curso. Aquellos que quieran profundizar las cosas, por supuesto que son libros muy buenos para ese objetivo." (La transcripción dice "Tannenbaum".) Archivo: `Teorico_2022/2022_clase_01_presentacion_e_introduccion.md`.
+
+### 5.3 Tanenbaum: no está en el programa vigente ni en esta carpeta
+
+El programa vigente (`General/programa-arqcomp-2024_vigente.md`, sec. 6) lista como bibliografía complementaria a Stallings, Bryant & O'Hallaron y Mano, y **no** a Tanenbaum; el libro tampoco está en esta carpeta. Lo único del libro que importa para el curso es el modelo de CPU y unidad de control MIC-1 de su **3.ª edición**, que ya está en las Notas de Teórico. Por eso no hace falta conseguir el libro. Lo que dijeron los docentes:
+
+> **Lo que dijo el docente — Clase 14 (2014), p014 `01:06:15`:** "[…] [Tanenbaum] cambió su diseño a partir de la edición cuarta del libro. Hasta la edición tercera tenía un [MIC]-1 hecho de una manera, a partir de la edición cuarta tiene un [MIC]-1 hecho de otra. Nosotros nos mantuvimos en el [MIC]-1 de la tercera edición, con lo cual si van a buscar la bibliografía tengan cuidado con ese detalle porque si no, no van a entender nada. En las notas, o sea, lo que está tomado en las notas del curso corresponde, como decía, a la tercera edición del libro." (La transcripción dice "Tannenbaum" y "MIG-1".) Archivo: `Teorico_2014/2014_clase_14_cpu_1.md`.
+
+> **Lo que dijo el docente — Clase 13 (2022), p011 `00:50:24`:** "Vamos a hacer un modelo que se ha tomado del libro de Andrew [Tanenbaum], un clásico de la arquitectura de computadoras. En realidad tomado de la tercera edición de ese libro, porque a partir de la cuarta cambió el ejemplo que usaba para ilustrar cómo es internamente una CPU. Y nosotros nos mantuvimos en ese anterior porque ya el cambio lo hizo para ser una máquina que fue capaz de ejecutar más fácil una máquina virtual Java y complicó mucho la cosa." (La transcripción dice "Tannenbaum".) Archivo: `Teorico_2022/2022_clase_13_cpu_instrucciones_y_registros.md`.
+
+> **Lo que dijo el docente — Clase 13 (2022), p024 `01:57:17`:** "En las notas después ustedes pueden encontrar cómo es el diagrama completo de la unidad de control de Tanenbaum con la memoria de ROM de microprograma […] Y a su vez en las notas está la parte de lo que es el microassembler […] Nosotros, eso si quieren léanlo, pero digamos, no es algo que nosotros estemos evaluando del curso. O sea, lo que nosotros evaluamos del curso, léase, va para el parcial y para el examen, es hasta acá, hasta entender cómo es una micro instrucción y entender qué es un microprograma y entender qué es la micro programación vertical o horizontal." Archivo: `Teorico_2022/2022_clase_13_cpu_instrucciones_y_registros.md`.
+
+> **Lo que dijo el docente — Clase 14 (2022), p010 `00:45:24`:** "Aquí en Intel, el puntero de la instrucción se llama Instruction Pointer. No es contador de programa, como habíamos visto que le llamaba [Tanenbaum]. Usa la nomenclatura Instruction Pointer." (La transcripción dice "Tannenbaum".) Archivo: `Teorico_2022/2022_clase_14_microprocesador_8086_1.md`.
+
+### 5.4 Error conocido en las notas
+
+> **Lo que dijo el docente — Clase 10 (2022), p015 `01:10:38`:** "[…] el primer paso de la metodología es especificar la máquina mediante una máquina de estados a través de su diagrama de estados. El primer paso del método es hacer el diagrama de estado de la máquina. Ustedes en las notas del curso van a leer que este paso es opcional. Mentira. Están mal las notas. Este paso no es opcional. ¿Y por qué no es opcional? En realidad es un consejo que es opcional." Archivo: `Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md`.
+
+El paso al que se refiere es el **primero de la metodología del curso para diseñar circuitos secuenciales por máquina de estados: hacer el diagrama de estados**. Según el docente, ese paso **no** es opcional, aunque las notas digan que sí. La transcripción no dice a qué nota ni a qué página se refiere, así que no se ubicó la frase puntual de las Notas de Teórico que contiene el error.
+
+### 5.5 Lecturas del libro que se pueden saltear
+
+> **Lo que dijo el docente — Clase 21 (2022), p018 `01:27:03`:** "[…] es lógica combinatoria que se agrega a la ventana de instrucciones. […] Si leen el libro que está mencionado en el teórico, entra bastante en detalle en cómo es esa lógica, varias páginas. Si leen el libro y se lo quieren saltear, tienen mi bendición." Archivo: `Teorico_2022/2022_clase_21_superescalares.md`.
+
+> **Lo que dijo el docente — Clase 23 (2014), p013 `01:00:18`:** "Sentarse a calcular la función lógica de esas señales, la de [forwarding] y la de stall, lleva mucho tiempo y es un bajón. Y por eso la pueden leer el libro ya de una. No se la preguntamos igual, así que también pueden no leerla." (La transcripción dice "forewarning".) Archivo: `Teorico_2014/2014_clase_23_pipeline.md`.
+
+### 5.6 Criterio de uso
+
+Derivado solo de las citas anteriores (no es una regla publicada por la cátedra):
+
+1. **Primero las Notas de Teórico.** Son "lo único que sigue el curso tal cual" (Clase 01 (2014), p009) y son más compactas que la bibliografía porque "no hay un libro al cual uno pueda seguir al pie de la letra este curso" (Clase 01 (2022), p005–p006). Tienen errores conocidos (5.4): si una clase corrige a las notas, vale la clase.
+2. **Para los primeros temas del curso (de numeración a circuitos secuenciales, temas 01 a 08), preferir Mano:** el docente dice que Mano tiene "varios de los temas del principio" mejor desarrollados que Stallings (Clase 01 (2022), p007).
+3. **Para el resto, Stallings por amplitud:** es "quizás uno de los más interesantes, hay más temas en ese que en los demás" (Clase 01 (2022), p007).
+4. **Los libros sirven para profundizar, no para reemplazar a las notas:** son "libros de consulta", conviene acudir a ellos para entender bien o profundizar un tema (Clase 01 (2014), p008) y el docente no recomienda comprarlos (Clase 01 (2022), p007). Su enfoque no siempre coincide con el del curso, que es bottom up (Clase 01 (2014), p009).
+5. **Hay lecturas del libro que el docente da por opcionales** (5.5) y partes que no se evalúan (5.3, microassembler).
+6. Para Hennessy & Patterson y Bryant & O'Hallaron no hay ninguna indicación de los docentes en las clases transcriptas; su uso se guía por el programa y por las secciones 1 a 4.
