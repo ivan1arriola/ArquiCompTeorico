@@ -1,0 +1,25 @@
+# Índice por Temas
+
+**Requisitos de finalización**
+
+## Índice de Parciales y Exámenes por tema
+
+| Temas | Parciales | Exámenes |
+| :--- | :--- | :--- |
+| **Sistemas de numeración** | • Parcial 2011 | • Examen Julio/2022<br>• Examen Julio/2024 |
+| **Códigos y errores** | • Parcial 2/2013<br>• Parcial 2017 | • Simulacro Febrero/2021<br>• Examen Diciembre/2021<br>• Examen Febrero/2024 |
+| **Representación interna de Datos** | • Parcial 2011<br>• Parcial 2/2013<br>• Parcial 2014<br>• Parcial 2015<br>• Parcial 2016<br>• Parcial 2020<br>• Parcial 2021<br>• Parcial 1/2022<br>• Parcial 2023 | • Examen Febrero/2020<br>• Examen Julio/2020<br>• Simulacro Febrero/2021<br>• Examen Febrero/2021<br>• Examen Julio/2021<br>• Examen Diciembre/2022<br>• Examen Febrero/2023<br>• Examen Diciembre/2023 |
+| **Álgebra de Boole** | • Parcial 2011<br>• Parcial 2015<br>• Parcial 2018 | • Examen Julio/2021<br>• Examen Julio/2023 |
+| **Circuitos combinatorios** | • Parcial 1/2013<br>• Parcial 2/2013<br>• Parcial 2018<br>• Parcial 2019<br>• Parcial 2021<br>• Parcial 1/2022<br>• Parcial 2023 | • Examen Julio/2020<br>• Simulacro Febrero/2021<br>• Examen Febrero/2021<br>• Examen Marzo/2021<br>• Examen Julio/2021<br>• Examen Febrero/2022<br>• Examen Julio/2022<br>• Examen Diciembre/2022<br>• Examen Julio/2023<br>• Examen Febrero/2024<br>• Examen Julio/2024 |
+| **Memorias** | • Parcial 2011<br>• Parcial 2012<br>• Parcial 1/2013<br>• Parcial 2014<br>• Parcial 2016<br>• Parcial 2017<br>• Parcial 2018<br>• Parcial 2019<br>• Parcial 2020<br>• Parcial 2021<br>• Parcial 1/2022<br>• Parcial 2023 | • Examen Julio/2020<br>• Simulacro Febrero/2021<br>• Examen Febrero/2021<br>• Examen Diciembre/2021<br>• Examen Julio/2021<br>• Examen Julio/2022<br>• Examen Julio/2024 |
+| **Máquinas de Estado** | • Parcial 2020 | • Examen Febrero/2020<br>• Simulacro Febrero/2021<br>• Examen Febrero/2021<br>• Examen Marzo/2021<br>• Examen Julio/2021<br>• Examen Febrero/2022<br>• Examen Febrero/2023<br>• Examen Julio/2023<br>• Examen Febrero/2024<br>• Examen Julio/2024 |
+| **Circuitos Secuenciales** | - | • Examen Julio/2020<br>• Simulacro Febrero/2021<br>• Examen Febrero/2021<br>• Examen Marzo/2021<br>• Examen Julio/2021<br>• Examen Diciembre/2021<br>• Examen Febrero/2022<br>• Examen Julio/2022<br>• Examen Diciembre/2022<br>• Examen Febrero/2023<br>• Examen Julio/2023<br>• Examen Diciembre/2023 |
+| **Máquina Lógica General** | • Parcial 1/2013 | • Examen Julio/2023 |
+| **CPU** | • Parcial 2014<br>• Parcial 2015<br>• Parcial 2017<br>• Parcial 2018<br>• Parcial 2019<br>• Parcial 2021<br>• Parcial 1/2022<br>• Parcial 2/2022 | • Examen Febrero/2020<br>• Examen Julio/2020<br>• Examen Febrero/2021<br>• Examen Marzo/2021<br>• Examen Julio/2021<br>• Examen Diciembre/2021<br>• Examen Febrero/2022<br>• Examen Diciembre/2022<br>• Examen Febrero/2023<br>• Examen Julio/2023<br>• Examen Diciembre/2023 |
+| **Arquitectura Intel x86** | • Parcial 2011<br>• Parcial 2012<br>• Parcial 1/2013<br>• Parcial 2/2013<br>• Parcial 2014<br>• Parcial 2015<br>• Parcial 2016<br>• Parcial 2017<br>• Parcial 2018<br>• Parcial 2019<br>• Parcial 2020<br>• Parcial 2021<br>• Parcial 1/2022<br>• Parcial 2/2022<br>• Parcial 2023<br>• Taller preparación parcial 2/2024<br>• Parcial 2/2024 | • Examen Febrero/2020<br>• Examen Julio/2020<br>• Simulacro Febrero/2021<br>• Examen Febrero/2021<br>• Examen Marzo/2021<br>• Examen Julio/2021<br>• Examen Diciembre/2021<br>• Examen Febrero/2022<br>• Examen Diciembre/2022<br>• Examen Febrero/2023<br>• Examen Febrero/2024<br>• Examen Julio/2024 |
+| **E/S e Interrupciones** | • Parcial 2018<br>• Parcial 2020<br>• Parcial 2/2022<br>• Taller preparación parcial 2/2024<br>• Parcial 2/2024 | • Examen Febrero/2020<br>• Examen Julio/2020<br>• Simulacro Febrero/2021<br>• Examen Febrero/2021<br>• Examen Marzo/2021<br>• Examen Julio/2021<br>• Examen Diciembre/2021<br>• Examen Febrero/2022<br>• Examen Julio/2022<br>• Examen Febrero/2023<br>• Examen Julio/2023<br>• Examen Diciembre/2023<br>• Examen Febrero/2024 |
+| **Pipeline** | • Parcial 1/2013<br>• Parcial 2015<br>• Parcial 2019<br>• Parcial 2/2022<br>• Parcial 2023<br>• Taller preparación parcial 2/2024<br>• Parcial 2/2024 | • Examen Febrero/2021<br>• Examen Diciembre/2021<br>• Examen Julio/2022<br>• Examen Julio/2024 |
+| **Jerarquía de Memoria** | • Parcial 2011<br>• Parcial 2012<br>• Parcial 1/2013<br>• Parcial 2/2013<br>• Parcial 2014<br>• Parcial 2015<br>• Parcial 2016<br>• Parcial 2017<br>• Parcial 2020<br>• Parcial 2021<br>• Parcial 2/2022<br>• Taller preparación parcial 2/2024<br>• Parcial 2/2024 | • Examen Febrero/2020<br>• Simulacro Febrero/2021<br>• Examen Febrero/2021<br>• Examen Marzo/2021<br>• Examen Febrero/2022<br>• Examen Julio/2022<br>• Examen Diciembre/2022<br>• Examen Diciembre/2023<br>• Examen Febrero/2024 |
+| **Superescalares** | • Taller preparación parcial 2/2024<br>• Parcial 2/2024 | - |
+
+*Última modificación: miércoles, 16 de septiembre de 2026, 10:09*

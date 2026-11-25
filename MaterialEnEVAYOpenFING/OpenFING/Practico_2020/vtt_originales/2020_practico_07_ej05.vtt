@@ -1,0 +1,884 @@
+WEBVTT
+
+00:00:00.031 --> 00:00:00.992
+Buenos días.
+
+00:00:01.733 --> 00:00:06.517
+Hoy vamos a hacer el ejercicio 5 del
+práctico 8.
+
+00:00:07.117 --> 00:00:09.519
+Les voy a leer la letra primero.
+
+00:00:10.080 --> 00:00:14.144
+Tengan siempre presente tener a mano la
+cartilla
+
+00:00:16.666 --> 00:00:20.149
+de 8086, que les va a servir de guía para
+poder,
+
+00:00:21.790 --> 00:00:24.993
+cuando tienen que compilar, ensamblar un
+programa,
+
+00:00:26.455 --> 00:00:29.177
+tener bien presente las instrucciones.
+
+00:00:30.541 --> 00:00:36.587
+El ejercicio dice implementar una rutina
+que sume en orden ascendente los elementos
+
+00:00:36.627 --> 00:00:43.594
+de un vector de 1024 palabras ubicado a
+partir de la etiqueta vector y retorne en
+
+00:00:43.654 --> 00:00:49.039
+AX la posición del sumando en el cual
+ocurre acarreo.
+
+00:00:50.341 --> 00:00:53.964
+Si no se produce acarreo al finalizar la
+suma se verá retornar el valor 0.
+
+00:00:55.566 --> 00:00:59.890
+Considere que cuando la rutina es invocada
+vector está apuntado por AX.
+
+00:01:00.916 --> 00:01:04.060
+ESBX o sea que
+
+00:01:05.842 --> 00:01:06.583
+nosotros tenemos en
+
+00:01:07.824 --> 00:01:08.345
+la memoria
+
+00:01:15.574 --> 00:01:17.696
+en algún lugar está mapeado ES
+
+00:01:20.159 --> 00:01:28.189
+a un segmento de 64 kilobytes y en ESBX
+
+00:01:33.367 --> 00:01:34.028
+comienza
+
+00:01:36.493 --> 00:01:38.076
+el vector de elementos.
+
+00:01:38.597 --> 00:01:40.340
+Entonces acá va a estar
+
+00:01:44.789 --> 00:01:45.671
+vector de 0,
+
+00:01:46.893 --> 00:01:47.134
+luego
+
+00:01:49.177 --> 00:01:49.598
+vector
+
+00:01:50.961 --> 00:01:51.402
+de 1
+
+00:01:53.546 --> 00:01:55.189
+y así sucesivamente.
+
+00:01:58.679 --> 00:02:04.688
+En este mapita de memoria las direcciones
+altas las estoy poniendo arriba y
+
+00:02:06.110 --> 00:02:11.598
+las direcciones bajas de memoria las estoy
+poniendo abajo.
+
+00:02:12.540 --> 00:02:15.324
+Así que esto sigue así hasta llegar a
+vector
+
+00:02:19.691 --> 00:02:20.231
+de 1023.
+
+00:02:25.359 --> 00:02:26.661
+Como
+
+00:02:26.894 --> 00:02:31.942
+Como está hablando de palabras, esto
+quiere decir que cada elemento de vector
+
+00:02:31.982 --> 00:02:34.546
+ocupa 2 bytes.
+
+00:02:36.028 --> 00:02:36.629
+O sea que
+
+00:02:38.332 --> 00:02:43.801
+si acá bx tenía cierto valor, por ejemplo
+0x100,
+
+00:02:50.051 --> 00:02:54.117
+vector d1 está en 0x102.
+
+00:02:57.607 --> 00:02:59.148
+Y así sucesivamente.
+
+00:02:59.729 --> 00:03:02.571
+Porque cada elemento ocupa dos bytes.
+
+00:03:02.591 --> 00:03:05.454
+Entonces, para resolver este problema, lo
+primero que tenemos que hacer es escribir
+
+00:03:05.494 --> 00:03:07.836
+la rutina
+
+00:03:09.718 --> 00:03:10.298
+en alto nivel.
+
+00:03:11.699 --> 00:03:17.284
+Y luego, el segundo paso va a ser
+ensamblar esto y pasarlo a Assembler de
+
+00:03:17.304 --> 00:03:18.205
+8086.
+
+00:03:18.245 --> 00:03:23.730
+Teniendo en cuenta que el programa
+ensamblado tiene que ser una compilación
+
+00:03:24.050 --> 00:03:27.613
+bastante automática del programa de alto
+nivel.
+
+00:03:27.593 --> 00:03:33.419
+O sea, no vale hacer una solución en alto
+nivel y luego cuando lo pasamos a
+
+00:03:33.439 --> 00:03:36.363
+assembler escribimos otra solución
+totalmente distinta.
+
+00:03:37.144 --> 00:03:37.344
+Bien.
+
+00:03:38.625 --> 00:03:39.847
+Así que bueno, en alto nivel.
+
+00:03:42.429 --> 00:03:44.792
+Vamos a abrir por acá la pantalla.
+
+00:03:46.534 --> 00:03:47.595
+Yo lo que tengo es
+
+00:03:48.897 --> 00:03:49.497
+un arreglo
+
+00:03:53.061 --> 00:03:53.702
+vector
+
+00:03:56.433 --> 00:03:57.694
+en 1024 palabras y
+
+00:04:01.718 --> 00:04:03.680
+tengo una rutina que voy a implementar
+
+00:04:05.462 --> 00:04:07.083
+que se llama ejercicio 5
+
+00:04:08.745 --> 00:04:09.286
+le voy a poner
+
+00:04:10.707 --> 00:04:18.154
+que retorna el índice del vector donde
+ocurre acarreo
+
+00:04:19.496 --> 00:04:19.696
+bien
+
+00:04:22.178 --> 00:04:26.102
+así que para eso voy a precisar ir
+acumulando en alguna variable
+
+00:04:40.088 --> 00:04:43.839
+y luego voy a tener una posición
+
+00:04:52.024 --> 00:04:52.866
+entonces
+
+00:04:54.955 --> 00:05:00.644
+Lo que tenemos que hacer básicamente es ir
+iterando desde el primer elemento del
+
+00:05:00.704 --> 00:05:05.351
+vector, ir acumulando en suma, voy sumando
+el contenido de cada uno de los elementos
+
+00:05:05.411 --> 00:05:07.895
+del vector, hasta que dé acarreo.
+
+00:05:08.135 --> 00:05:15.146
+Cuando da acarreo devuelvo la posición, el
+índice en el cual se produjo el acarreo.
+
+00:05:15.667 --> 00:05:22.397
+Si no ocurrió acarreo cuando terminé las
+1024 sumas, en ese caso retorno cero.
+
+00:05:23.525 --> 00:05:26.690
+Así que eso, tenemos muchas maneras de
+hacerlo, pero por ejemplo lo puedo hacer
+
+00:05:27.391 --> 00:05:27.931
+con un bucle
+
+00:05:29.293 --> 00:05:30.295
+que dice suma.
+
+00:05:33.980 --> 00:05:34.401
+Le sumo
+
+00:05:37.585 --> 00:05:38.206
+la posición y
+
+00:05:42.933 --> 00:05:43.474
+décima.
+
+00:05:44.551 --> 00:05:51.987
+del vector y ahora acá en alto nivel no
+tengo una manera directa de averiguar si
+
+00:05:52.007 --> 00:05:57.919
+hubo carry en realidad hubo acarreo si la
+suma
+
+00:05:59.182 --> 00:06:03.988
+en valor absoluto da menor que el valor
+anterior de la suma.
+
+00:06:04.348 --> 00:06:10.055
+Pero eso en realidad no lo preciso hacer
+así y simplemente pregunto si hay carry,
+
+00:06:10.075 --> 00:06:13.099
+como si existiera una función que dijo
+hubo acarreo.
+
+00:06:13.760 --> 00:06:19.627
+Porque yo sé que cuando lo pase a
+assembler voy a poder consultar por las
+
+00:06:19.687 --> 00:06:20.067
+banderas.
+
+00:06:21.049 --> 00:06:25.594
+Entonces acá podemos preguntar if
+
+00:06:28.730 --> 00:06:35.481
+como si existiera una función que me dice
+que subo a carreo en la última suma y en
+
+00:06:35.521 --> 00:06:37.104
+ese caso retorno
+
+00:06:42.492 --> 00:06:43.214
+el índice actual
+
+00:06:45.137 --> 00:06:45.457
+si no
+
+00:06:50.766 --> 00:06:52.028
+le sumo 1 al índice y
+
+00:06:53.550 --> 00:06:55.834
+todo esto lo voy a hacer
+
+00:06:57.350 --> 00:06:58.131
+Mientras que
+
+00:06:59.653 --> 00:07:02.858
+i sea menor a 1024, que son las
+
+00:07:04.420 --> 00:07:06.003
+posiciones que tiene este vector.
+
+00:07:07.305 --> 00:07:11.791
+Si salgo del loop y no ocurrió acarreo en
+ningún momento, entonces tengo que
+
+00:07:11.891 --> 00:07:12.612
+retornar 0.
+
+00:07:22.086 --> 00:07:23.248
+Bien.
+
+00:07:23.268 --> 00:07:24.690
+Entonces, ahora...
+
+00:07:25.413 --> 00:07:28.316
+Voy a pasar a compilar esto en Assembler
+de 8086.
+
+00:07:28.556 --> 00:07:30.859
+Tengan en cuenta
+
+00:07:35.083 --> 00:07:40.488
+que cada elemento de vector ocupa 2 bytes.
+
+00:07:40.909 --> 00:07:47.696
+Por lo tanto, cuando yo voy a buscar el
+contenido del primer índice, como yo había
+
+00:07:47.716 --> 00:07:48.977
+dibujado acá en el ejemplito,
+
+00:07:50.398 --> 00:07:54.002
+voy por ejemplo a la posición S dos puntos
+cien.
+
+00:07:54.775 --> 00:07:57.839
+Ese es el elemento vector 0, que ocupa 2
+bytes.
+
+00:07:58.380 --> 00:08:06.551
+Cuando quiero ir a la posición 1, vector
+de 1, en realidad tengo que ir a S2.102.
+
+00:08:06.571 --> 00:08:13.580
+O sea, me voy moviendo de 2 en 2 en la
+memoria para ir obteniendo el dato
+
+00:08:13.620 --> 00:08:14.021
+a sumar.
+
+00:08:15.883 --> 00:08:18.227
+Si bien en alto nivel, yo acá usé
+
+00:08:20.349 --> 00:08:20.850
+I1.
+
+00:08:22.180 --> 00:08:23.702
+recorrí un índice hasta 1024.
+
+00:08:23.782 --> 00:08:26.426
+Entonces, eso voy a tener dos maneras de
+implementarlo.
+
+00:08:27.127 --> 00:08:32.254
+O llevo la cuenta por separado de la
+posición de memoria que le corresponde a
+
+00:08:32.715 --> 00:08:35.479
+la posición iésima de vector, que va a ir
+de dos en dos.
+
+00:08:36.961 --> 00:08:41.067
+O... Y por otro lado llevo ahí... O...
+
+00:08:41.873 --> 00:08:46.719
+Como sé que uno es el doble del otro, voy
+trabajando con el que más me conviene, que
+
+00:08:46.740 --> 00:08:50.124
+en este caso es ir de 2 en 2.
+
+00:08:50.144 --> 00:08:54.430
+Y cuando comparo con i, en vez de comparar
+con 1024, comparo con el doble de 1024,
+
+00:08:54.450 --> 00:08:55.792
+que es 2048.
+
+00:08:55.812 --> 00:09:00.077
+Y cuando retorno a i, tengo que retornar
+la mitad de i.
+
+00:09:00.097 --> 00:09:00.578
+Y divido 2.
+
+00:09:01.760 --> 00:09:02.761
+Que eso es lo que vamos a hacer.
+
+00:09:04.363 --> 00:09:08.228
+Así que voy a empezar a escribir mi
+rutina, que se llama
+
+00:09:10.011 --> 00:09:11.813
+ejercicio 5 PROC.
+
+00:09:15.826 --> 00:09:19.510
+Tengo dos variables, una que se llama suma
+y una que se llama i.
+
+00:09:20.231 --> 00:09:22.334
+Como tengo suficientes registros
+disponibles, los
+
+00:09:23.555 --> 00:09:25.157
+asigno estas variables a registros.
+
+00:09:25.938 --> 00:09:30.263
+Por ejemplo, digo que ax va a ser suma y
+
+00:09:33.326 --> 00:09:37.451
+si puede ser el índice, por ejemplo.
+
+00:09:37.471 --> 00:09:38.172
+Así que...
+
+00:09:48.850 --> 00:09:52.914
+Pongo 0 en AX, lo sobreo con el mismo y
+eso da 0.
+
+00:09:53.835 --> 00:09:57.939
+Así que esto básicamente es, estoy
+diciendo que en AX voy a llevar la suma.
+
+00:10:01.122 --> 00:10:02.003
+Que arranca en 0.
+
+00:10:05.046 --> 00:10:05.707
+Pongo en 0
+
+00:10:07.168 --> 00:10:13.655
+SI.
+
+00:10:13.675 --> 00:10:18.840
+Y acá como comentario voy a decir que SI
+es I.
+
+00:10:20.592 --> 00:10:24.058
+Y ahora empiezo a implementar este bucle.
+
+00:10:25.019 --> 00:10:30.127
+Para eso, yo sé que en algún momento voy a
+saltar acá al principio del bucle.
+
+00:10:30.147 --> 00:10:31.369
+Así que genero una etiqueta que
+
+00:10:32.952 --> 00:10:34.895
+le llamo do, en este caso.
+
+00:10:37.038 --> 00:10:39.803
+Y arranco a compilar esta parte.
+
+00:10:42.327 --> 00:10:42.988
+Suma.
+
+00:10:44.234 --> 00:10:45.937
+más igual vector de Y.
+
+00:10:46.538 --> 00:10:50.526
+Entonces tengo que ver si eso lo puedo
+compilar directo en una instrucción de
+
+00:10:50.546 --> 00:10:54.313
+assembler o si lo tengo que partir en
+partes.
+
+00:10:54.333 --> 00:11:01.286
+Yo sé que NSBX arranca la base del vector,
+o sea la posición
+
+00:11:01.406 --> 00:11:02.107
+cero del vector.
+
+00:11:02.789 --> 00:11:07.778
+Y tengan bien presente, en la cartilla
+está, cuáles son
+
+00:11:08.213 --> 00:11:15.080
+la combinación de registros que puedo usar
+para poder acceder a memoria si ustedes se
+
+00:11:15.120 --> 00:11:21.587
+acuerdan, esto lo voy a poner por acá del
+teórico para direccionar memoria podemos
+
+00:11:21.687 --> 00:11:22.028
+usar
+
+00:11:24.290 --> 00:11:26.032
+BX o BP
+
+00:11:30.777 --> 00:11:31.037
+más
+
+00:11:32.619 --> 00:11:35.622
+SI o DI
+
+00:11:38.757 --> 00:11:40.720
+más un inmediato.
+
+00:11:44.686 --> 00:11:45.707
+Y cualquiera de ellos
+
+00:11:48.452 --> 00:11:49.012
+es opcional.
+
+00:11:49.052 --> 00:11:52.878
+Tiene que haber por lo menos uno, pero
+cualquiera de ellos es opcional.
+
+00:11:53.539 --> 00:11:58.246
+Entonces, en este caso, nosotros lo que
+tenemos,
+
+00:11:59.568 --> 00:12:03.094
+BXVP más el inmediato.
+
+00:12:03.114 --> 00:12:06.098
+En este caso, lo que nos dice la letra es
+
+00:12:07.698 --> 00:12:15.493
+es que Sbx está
+
+00:12:15.593 --> 00:12:17.177
+apuntando a
+
+00:12:22.928 --> 00:12:26.635
+la base del vector, o sea, al primer
+elemento del vector.
+
+00:12:29.990 --> 00:12:36.218
+Si yo quiero, entonces, calcular vector de
+Y, lo que tengo que hacer es S dos puntos
+
+00:12:36.258 --> 00:12:38.961
+BX más el desplazamiento.
+
+00:12:39.842 --> 00:12:41.003
+Que estoy usando ese Y.
+
+00:12:42.665 --> 00:12:46.110
+Que arranca en cero, pero que lo voy a
+tener que ir moviendo de dos en dos.
+
+00:12:46.330 --> 00:12:50.115
+Así que para hacer la suma, sí lo puedo
+compilar en una única instrucción, que
+
+00:12:50.135 --> 00:12:56.342
+sería ADD AX
+
+00:12:57.824 --> 00:12:57.904
+coma
+
+00:13:00.027 --> 00:13:01.268
+S dos puntos
+
+00:13:02.749 --> 00:13:04.571
+BX más
+
+00:13:05.872 --> 00:13:06.313
+SI.
+
+00:13:08.214 --> 00:13:12.919
+Entonces S dos puntos BX es la base y le
+sumo el desplazamiento que arranca en cero
+
+00:13:12.939 --> 00:13:18.324
+y con eso toda esa palabra se la sumo a lo
+que tenía AX.
+
+00:13:18.524 --> 00:13:21.326
+Y esto es lo mismo que hacer suma
+
+00:13:26.351 --> 00:13:28.633
+suma más igual vector de Y.
+
+00:13:37.203 --> 00:13:40.730
+Ahora tengo esta consulta, si hubo
+acarreo, y esto es lo que yo les decía,
+
+00:13:40.750 --> 00:13:47.384
+que esto en alto nivel, acá lo puse como
+una función barrita carry, y en bajo nivel
+
+00:13:47.404 --> 00:13:49.909
+lo que tengo que hacer es comparar,
+
+00:13:51.472 --> 00:13:54.739
+esto ya me actualizó la flags, y tengo que
+ver si hubo acarreo.
+
+00:13:56.021 --> 00:13:57.304
+Así que...
+
+00:14:03.865 --> 00:14:10.914
+JamCarry, si ustedes miran hay una de las
+instrucciones, buscan la cartilla, una
+
+00:14:10.934 --> 00:14:17.822
+que llama JC, JamCarry, que si carry flag
+es 1, ahí toma el salto.
+
+00:14:17.842 --> 00:14:17.862
+Y
+
+00:14:19.524 --> 00:14:25.532
+en este caso es porque tengo que retornar
+y ahí voy a una etiqueta que voy a
+
+00:14:25.592 --> 00:14:29.617
+inventar que se llama fin, donde voy a
+calcular el valor de retorno en
+
+00:14:33.281 --> 00:14:33.822
+aX.
+
+00:14:36.569 --> 00:14:41.037
+Si no hubo carry, lo que tengo que hacer
+es sumarle 1 a i.
+
+00:14:41.257 --> 00:14:44.643
+Pero yo en realidad estoy trabajando con
+los desplazamientos, no con los índices.
+
+00:14:44.823 --> 00:14:48.249
+Entonces, lo que hago es sumarle 2
+
+00:14:50.393 --> 00:14:50.954
+a ese i.
+
+00:14:55.302 --> 00:15:01.733
+Y para evaluar while i menor a 1024, eso
+en realidad lo voy a comparar
+
+00:15:05.611 --> 00:15:06.572
+con 2048.
+
+00:15:06.592 --> 00:15:08.814
+¿Por qué 2048?
+
+00:15:09.255 --> 00:15:14.780
+Porque en vez de irme moviendo de uno en
+uno, me voy moviendo de dos en dos, porque
+
+00:15:15.021 --> 00:15:17.163
+estoy trabajando con palabras de 16 bits.
+
+00:15:19.385 --> 00:15:22.208
+En vez de comparar con 1094 comparo con
+2048.
+
+00:15:22.228 --> 00:15:26.833
+Y ahora tengo que saltar, si es menor,
+
+00:15:28.374 --> 00:15:28.855
+JB
+
+00:15:30.096 --> 00:15:31.197
+a la etiqueta do.
+
+00:15:35.918 --> 00:15:43.086
+así
+
+00:15:43.126 --> 00:15:45.709
+que este bucle se va a repetir
+
+00:15:47.311 --> 00:15:52.236
+sumando las posiciones yésima de vector si
+hay acarreo va a saltar la etiqueta fin
+
+00:15:52.276 --> 00:15:53.157
+que la voy a escribir ahora
+
+00:15:56.240 --> 00:16:03.208
+si no hay acarreo suma 2 compara con 2048
+y si no llegó a 1
+
+00:16:03.307 --> 00:16:06.150
+vuelve otra vez acá y suma el siguiente
+elemento.
+
+00:16:08.613 --> 00:16:09.494
+En la etiqueta fin
+
+00:16:16.483 --> 00:16:19.106
+lo que puedo hacer ahora es
+
+00:16:25.333 --> 00:16:25.714
+correr
+
+00:16:30.600 --> 00:16:31.761
+antes de la etiqueta fin
+
+00:16:35.082 --> 00:16:36.083
+Voy a poner en cero
+
+00:16:39.488 --> 00:16:43.174
+SI.
+
+00:16:43.194 --> 00:16:43.995
+Y ahora vamos a ver por qué.
+
+00:16:44.055 --> 00:16:46.599
+Porque tengo que retornar el resultado en
+AX.
+
+00:16:46.619 --> 00:16:49.884
+La letra decía que el resultado tenía que
+ser retornado en AX.
+
+00:16:50.184 --> 00:16:53.289
+Y que si no encontraba,
+
+00:16:54.711 --> 00:16:57.795
+no había carreo, retorno cero y si no
+retorno la posición y décima.
+
+00:16:58.276 --> 00:17:03.604
+Entonces ahora lo que hago es pongo en
+cero SI si terminó el bucle.
+
+00:17:04.732 --> 00:17:11.223
+Y corro
+
+00:17:11.784 --> 00:17:15.110
+un lugar a la derecha, ese Y, que es lo
+mismo que dividirlo entre 2.
+
+00:17:17.034 --> 00:17:18.937
+Como me fui moviendo de 2 en 2, lo divido
+entre 2.
+
+00:17:19.698 --> 00:17:19.778
+Y
+
+00:17:21.081 --> 00:17:21.542
+lo paso
+
+00:17:23.385 --> 00:17:25.408
+a X, que es donde tiene que estar el
+resultado.
+
+00:17:27.111 --> 00:17:28.073
+Y ahí terminó.
+
+00:17:30.162 --> 00:17:30.783
+mi programa
+
+00:17:32.164 --> 00:17:32.525
+ejercicio
+
+00:17:34.026 --> 00:17:41.014
+5 en P. Entonces, repasamos
+
+00:17:41.054 --> 00:17:44.718
+un poquito para ver que fuimos haciendo
+una compilación bastante fiel.
+
+00:17:46.000 --> 00:17:52.407
+Suma, lo puse en AX que arranca en 0 y voy
+a usar SI pero con la
+
+00:17:53.568 --> 00:17:56.792
+distinción de que me voy a ir moviendo de
+2 en 2 porque los elementos del vector
+
+00:17:56.832 --> 00:17:59.595
+ocupan 2 bytes cada uno que también
+arranca en 0.
+
+00:18:00.807 --> 00:18:01.808
+Tengo la etiqueta do,
+
+00:18:04.071 --> 00:18:06.353
+que me indica dónde arranca el bucle.
+
+00:18:06.974 --> 00:18:11.720
+Sumo la palabra apuntada por S, BX más SI.
+
+00:18:12.360 --> 00:18:14.363
+SI arranca en cero.
+
+00:18:14.383 --> 00:18:18.728
+S, dos puntos BX, arranca al primer
+elemento del vector.
+
+00:18:18.748 --> 00:18:20.890
+Y lo voy acumulando en AX.
+
+00:18:21.531 --> 00:18:23.313
+Si hay acarreo, voy a la etiqueta fin.
+
+00:18:23.393 --> 00:18:25.195
+Por ahora supongamos que no hay acarreo.
+
+00:18:26.474 --> 00:18:33.145
+le sumo 2 a ese i, entonces básicamente
+estoy parándome en el segundo elemento de
+
+00:18:33.225 --> 00:18:34.467
+vector, o sea, vector de 1.
+
+00:18:35.008 --> 00:18:39.715
+Comparo ese i con 2048 en vez de
+compararlo con 1024, porque me fui
+
+00:18:39.755 --> 00:18:41.678
+moviendo de 2 en 2 en vez de 1 en 1.
+
+00:18:43.161 --> 00:18:48.649
+Si es menor, voy a la etiqueta do y esto
+se empieza a repetir hasta 1024 veces se
+
+00:18:48.709 --> 00:18:49.270
+corre este loop.
+
+00:18:50.052 --> 00:18:52.195
+Si nunca hubo acarreo,
+
+00:18:52.647 --> 00:18:59.698
+en esos 1024 elementos, entonces, en algún
+momento, cuando da 2048, este salto no se
+
+00:18:59.798 --> 00:19:02.402
+toma, se pone SI en 0,
+
+00:19:04.586 --> 00:19:07.210
+se corre a la derecha en lugar de SI,
+sigue valiendo 0,
+
+00:19:08.672 --> 00:19:14.401
+se carga AX con SI, o sea que AX vale 0, y
+retorno, y por lo tanto AX quedó en 0, que
+
+00:19:14.441 --> 00:19:15.042
+era lo que quería.
+
+00:19:16.705 --> 00:19:18.688
+Si en algún momento hubo acarreo,
+
+00:19:19.310 --> 00:19:24.759
+O sea, haciendo esto mismo, la posición 0
+no hubo acarreo, la 1 no hubo acarreo.
+
+00:19:25.461 --> 00:19:30.810
+Supónganse que estoy en la 10, la posición
+10, en ese caso SI vale 20, porque fui de
+
+00:19:30.830 --> 00:19:31.311
+2 en 2.
+
+00:19:33.134 --> 00:19:35.137
+Si hubo acarreo, salta fin,
+
+00:19:36.540 --> 00:19:39.865
+lo divido entre 2, lo corrompo a la
+derecha y lo divido entre 2, o sea que 20
+
+00:19:39.885 --> 00:19:41.368
+dividido por 2 me da 10.
+
+00:19:42.310 --> 00:19:46.640
+Pongo a x con lo que tiene ese y que es 10
+y retorno y
+
+00:19:48.084 --> 00:19:53.877
+de vuelta es equivalente a retornar y.
+
+00:19:53.897 --> 00:19:55.982
+Así que con eso termina este ejercicio.
+

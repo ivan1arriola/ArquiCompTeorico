@@ -1,0 +1,6292 @@
+WEBVTT
+
+00:00:00.031 --> 00:00:06.100
+Bueno, hoy me toca un tema
+
+00:00:07.822 --> 00:00:10.406
+complicado.
+
+00:00:10.426 --> 00:00:16.696
+Interrupciones es el nombre, es el último
+de los temas vinculados a los conceptos
+
+00:00:16.716 --> 00:00:19.019
+asociados a la arquitectura de Von
+Neumann.
+
+00:00:19.039 --> 00:00:23.646
+¿Se acuerdan que habíamos hecho una lista
+de los elementos que caracterizan acá de
+
+00:00:23.746 --> 00:00:26.270
+implementación particular de la
+arquitectura de Von Neumann?
+
+00:00:27.532 --> 00:00:29.194
+Y así revisamos el
+
+00:00:30.153 --> 00:00:34.437
+el set de instrucciones, el formato de
+instrucciones, el set de registros, los
+
+00:00:34.457 --> 00:00:37.721
+modos de accionamiento, cómo maneja de
+entrada a salida.
+
+00:00:37.741 --> 00:00:41.484
+Y bueno, interrupciones es una de esas
+características.
+
+00:00:41.524 --> 00:00:41.544
+Y
+
+00:00:43.266 --> 00:00:47.190
+digo que es un tema complejo, posiblemente
+sea el segundo tema complejo del curso.
+
+00:00:48.672 --> 00:00:52.856
+Yo les dije que uno de los temas
+complicados del curso de vista conceptual
+
+00:00:52.916 --> 00:00:54.738
+era representación interna de datos.
+
+00:00:56.399 --> 00:00:56.880
+Porque
+
+00:00:58.181 --> 00:01:00.143
+parece sencillo, pero no lo es.
+
+00:01:01.017 --> 00:01:04.621
+Este ni parece sencillo ni lo es.
+
+00:01:04.721 --> 00:01:07.204
+Este caso es mucho más directo.
+
+00:01:07.224 --> 00:01:10.288
+¿Y por qué pasa eso?
+
+00:01:10.388 --> 00:01:10.648
+Bueno,
+
+00:01:12.450 --> 00:01:16.414
+creo que también ya les dije que nosotros
+aquí en arquitectura nos dedicamos a
+
+00:01:18.417 --> 00:01:21.580
+estropearle lo que ustedes venían
+aprendiendo hasta ahora y lo que venían
+
+00:01:21.600 --> 00:01:24.363
+enseñándole nuestros colegas de
+programación especialmente.
+
+00:01:26.346 --> 00:01:29.269
+Y por llevarles la contra a los colegas,
+
+00:01:29.772 --> 00:01:33.155
+Nosotros acá le decimos que, por ejemplo,
+los programas nunca terminan.
+
+00:01:33.856 --> 00:01:34.036
+Y,
+
+00:01:35.658 --> 00:01:40.663
+bueno, justo este tema rompe otro de los
+paradigmas que ustedes tienen instalado
+
+00:01:42.044 --> 00:01:43.406
+cuando escriben programas.
+
+00:01:46.189 --> 00:01:48.251
+Cuando ustedes escriben un programa,
+asumen
+
+00:01:49.632 --> 00:01:54.117
+que la sentencia que se va a ejecutar a
+continuación de la actual
+
+00:01:55.378 --> 00:01:58.581
+es la que está a continuación del código.
+
+00:01:59.843 --> 00:02:04.991
+O sea que si yo tengo, pongámosle, I++ A
+igual I,
+
+00:02:06.634 --> 00:02:07.435
+lo siguiente a
+
+00:02:08.737 --> 00:02:11.001
+la ejecución de esa sentencia I++
+
+00:02:12.864 --> 00:02:13.966
+va a ser A igual I.
+
+00:02:16.490 --> 00:02:20.276
+Lo cual parece bastante obvio, bastante
+evidente, porque en el medio no tengo ni
+
+00:02:20.316 --> 00:02:23.421
+siquiera una condición de control que me
+podría mandar para otro lado.
+
+00:02:24.904 --> 00:02:25.024
+Bueno.
+
+00:02:26.219 --> 00:02:31.486
+Eso justamente es lo que vamos a
+desmistificar en la clase de hoy.
+
+00:02:32.627 --> 00:02:39.155
+Porque el tema interrupciones justamente
+viene a decirnos que en realidad eso no es
+
+00:02:39.215 --> 00:02:39.415
+así.
+
+00:02:40.897 --> 00:02:46.084
+En la práctica, eso que acabamos de decir,
+que parece bastante conocido, bastante
+
+00:02:46.164 --> 00:02:48.647
+obvio, no es cierto.
+
+00:02:52.672 --> 00:02:53.593
+Y entonces...
+
+00:02:54.265 --> 00:02:59.672
+Entender, capaz que entender el mecanismo
+y cómo funciona y ahora vamos a explicarle
+
+00:02:59.692 --> 00:03:01.454
+y bla, bla, bla, se entiende.
+
+00:03:02.695 --> 00:03:08.903
+Pero plasmar eso a nivel conceptual en las
+cosas que están ocurriendo,
+
+00:03:10.164 --> 00:03:16.071
+porque posiblemente sea el primer choque
+frontal contra el paralelismo que ustedes
+
+00:03:16.131 --> 00:03:16.952
+van a tener en la carrera.
+
+00:03:17.013 --> 00:03:18.935
+Después se van a dar más adelante de
+vuelta,
+
+00:03:20.256 --> 00:03:21.538
+porque hoy por hoy en realidad...
+
+00:03:22.008 --> 00:03:25.832
+convengamos que todos los sistemas que se
+desarrollan son paralelos.
+
+00:03:26.033 --> 00:03:27.294
+O sea, tienen un grado de paralelismo.
+
+00:03:28.195 --> 00:03:30.398
+En particular porque desarrollan con
+interfaces gráficas.
+
+00:03:31.098 --> 00:03:35.624
+Y las interfaces gráficas requieren de un
+grado de paralelismo, requieren de hilos y
+
+00:03:35.664 --> 00:03:40.890
+múltiples hilos corriendo y todo tipo de
+cosas que implica paralelismo.
+
+00:03:40.910 --> 00:03:45.895
+Pero en la programación más clásica que
+ustedes vienen aprendiendo,
+
+00:03:47.637 --> 00:03:51.762
+posiblemente esta sea la primera vez que
+tienen que pensar
+
+00:03:51.843 --> 00:03:56.230
+en múltiples cosas que ejecutan al mismo
+tiempo,
+
+00:03:58.774 --> 00:04:01.137
+al menos en el macro tiempo.
+
+00:04:03.782 --> 00:04:10.492
+Las computadoras que tienen un procesador,
+que tienen una CPU, con una única CPU, con
+
+00:04:10.752 --> 00:04:13.757
+una única unidad de ejecución, por decirlo
+así,
+
+00:04:15.159 --> 00:04:19.566
+solamente en cada momento del tiempo,
+solamente pueden estar ejecutando una
+
+00:04:19.626 --> 00:04:20.247
+instrucción.
+
+00:04:20.885 --> 00:04:22.547
+que es la que corresponde en ese momento.
+
+00:04:24.509 --> 00:04:26.831
+Pero si uno mira en el macro tiempo,
+
+00:04:29.033 --> 00:04:34.459
+puede suceder que en realidad estén
+ejecutando múltiples programas, es lo que
+
+00:04:34.519 --> 00:04:36.001
+se llama la multiprogramación,
+
+00:04:37.202 --> 00:04:38.083
+¿no?
+
+00:04:38.103 --> 00:04:43.008
+E incluso estén atendiendo a múltiples
+usuarios, lo que se llama sistemas
+
+00:04:43.188 --> 00:04:45.070
+multiusuarios, ¿no?
+
+00:04:45.860 --> 00:04:51.030
+Para lograr eso, entre otras cosas, se
+requiere el mecanismo de interrupciones,
+
+00:04:51.090 --> 00:04:53.314
+que es lo que vamos a tratar
+
+00:04:54.997 --> 00:04:58.303
+de ver en la clase de hoy y en la del
+viernes.
+
+00:05:01.730 --> 00:05:05.016
+Para aproximarnos al tema, para tratar
+de...
+
+00:05:05.502 --> 00:05:10.629
+y comenzar a digerir este asunto del
+paelismo, de las
+
+00:05:12.872 --> 00:05:19.040
+cosas que no ejecutan en el orden que uno
+cree que ejecutan, todo eso, vamos a
+
+00:05:19.121 --> 00:05:19.681
+tratar de
+
+00:05:21.404 --> 00:05:24.868
+entender la justificación de por qué a
+alguien se le ocurrió esto.
+
+00:05:26.270 --> 00:05:26.971
+¿Por qué alguien
+
+00:05:28.213 --> 00:05:30.636
+vino un día y dijo, hagamos esto?
+
+00:05:31.558 --> 00:05:33.400
+¿Cuál fue la motivación?
+
+00:05:35.607 --> 00:05:37.829
+Y para eso vamos a ver dos
+
+00:05:39.451 --> 00:05:44.577
+situaciones bien diferentes, pero que de
+una forma
+
+00:05:46.599 --> 00:05:49.082
+justifican la existencia de un mecanismo
+que
+
+00:05:50.644 --> 00:05:51.284
+dé mayor,
+
+00:05:52.486 --> 00:05:56.070
+llamémosle, eficiencia a los sistemas
+computacionales.
+
+00:05:57.491 --> 00:06:03.758
+El primer caso que vamos a ver es el de
+
+00:06:05.408 --> 00:06:08.072
+llamémosle
+
+00:06:09.454 --> 00:06:10.836
+la diferencia
+
+00:06:14.302 --> 00:06:16.085
+de velocidades.
+
+00:06:20.491 --> 00:06:26.240
+Y aquí me refiero, cuando yo interactúo
+con el mundo físico, cuando yo interactúo
+
+00:06:26.361 --> 00:06:27.282
+con un usuario,
+
+00:06:28.561 --> 00:06:33.828
+Hay notoriamente una diferencia de
+velocidad en la capacidad de lo que puede
+
+00:06:34.349 --> 00:06:39.396
+un procesador, lo que puede una
+computadora ejecutar, versus lo que el ser
+
+00:06:39.456 --> 00:06:41.558
+humano, por ejemplo, puede hacer.
+
+00:06:45.023 --> 00:06:46.565
+Pensemos en el siguiente tema.
+
+00:06:46.665 --> 00:06:47.446
+Supongamos que
+
+00:06:48.648 --> 00:06:54.055
+yo diseño una computadora, construyo una
+computadora para oficiar de editor de
+
+00:06:54.155 --> 00:06:54.636
+texto.
+
+00:06:55.477 --> 00:06:57.259
+Quiero hacer un editor de texto sencillo.
+
+00:06:57.420 --> 00:06:58.761
+Nada complicado.
+
+00:07:00.003 --> 00:07:01.885
+Simplemente para editar programas.
+
+00:07:02.366 --> 00:07:04.709
+Que me permite entrar texto plano.
+
+00:07:06.311 --> 00:07:10.637
+Sin características especiales, sin
+subrayado, sin destacado, nada.
+
+00:07:10.897 --> 00:07:11.658
+Es el texto plano.
+
+00:07:13.360 --> 00:07:19.769
+Entonces, esa computadora va a tener una
+terminal, un teclado y una pantalla donde
+
+00:07:20.450 --> 00:07:21.952
+yo voy a poder ingresar el texto.
+
+00:07:22.713 --> 00:07:24.295
+Bien.
+
+00:07:24.315 --> 00:07:24.555
+Bien.
+
+00:07:26.645 --> 00:07:27.346
+Supongamos,
+
+00:07:28.868 --> 00:07:32.572
+para fijar ideas, que cuento con un
+procesador chiquito.
+
+00:07:33.633 --> 00:07:39.560
+Una estatura de partido sería algo que te
+dan por cambio, cuando no tienen cambio en
+
+00:07:39.661 --> 00:07:42.464
+el supermercado, te dan el chip este, más
+o menos de un MIP.
+
+00:07:43.025 --> 00:07:46.268
+O sea, un millón de instrucciones por
+segundo capaz de ejecutar.
+
+00:07:46.288 --> 00:07:50.874
+Una CPU que, poca cosa, solamente puede
+ejecutar un millón de instrucciones por
+
+00:07:50.914 --> 00:07:51.194
+segundo.
+
+00:07:52.095 --> 00:07:55.099
+Si hubiera dicho eso hace 30 años, me
+hubieran, este,
+
+00:07:55.771 --> 00:08:01.099
+matado él mismo, hubieran matado por un
+procesador de esos, pero bueno, ahora no
+
+00:08:01.139 --> 00:08:01.440
+es nada.
+
+00:08:04.044 --> 00:08:06.467
+Y entonces, pensemos en el problema.
+
+00:08:06.648 --> 00:08:07.649
+Estoy editando el texto.
+
+00:08:07.669 --> 00:08:11.455
+¿Alguien sabe
+
+00:08:13.999 --> 00:08:19.888
+cuántos, qué tan rápido puede tipear una
+persona?
+
+00:08:23.429 --> 00:08:26.954
+Una persona entrenada, o sea, un
+datiquilógrafo, alguien que está entrenado
+
+00:08:27.074 --> 00:08:29.498
+para digitar en un teclado.
+
+00:08:29.518 --> 00:08:33.564
+¿Cuántas palabras más o menos por minuto
+es capaz de ejecutar?
+
+00:08:33.584 --> 00:08:44.460
+¡Buenísimo!
+
+00:08:44.480 --> 00:08:44.901
+Conseguime de eso.
+
+00:08:44.921 --> 00:08:49.528
+Son unas 60 palabras por minuto.
+
+00:08:49.548 --> 00:08:49.888
+Más o menos, ¿no?
+
+00:08:49.909 --> 00:08:52.032
+Más o menos, 60 palabras por minuto.
+
+00:08:52.052 --> 00:08:52.272
+¿Está bien?
+
+00:08:52.623 --> 00:08:59.593
+O sea que... Eso es más o menos lo que
+
+00:08:59.653 --> 00:09:00.013
+sucede.
+
+00:09:00.114 --> 00:09:00.154
+O
+
+00:09:01.375 --> 00:09:01.616
+sea,
+
+00:09:02.877 --> 00:09:07.484
+que es capaz de ejecutar a razón de...
+¿Cuántas palabras por segundo?
+
+00:09:09.106 --> 00:09:10.508
+Una palabra por segundo.
+
+00:09:10.528 --> 00:09:15.255
+Eso es típicamente una persona que esté
+medianamente entrenada para trabajar.
+
+00:09:15.275 --> 00:09:19.220
+Los que escribimos con tres dedos es mucho
+menos.
+
+00:09:20.322 --> 00:09:22.545
+Pero una persona entrenada puede lograr
+eso.
+
+00:09:24.382 --> 00:09:29.907
+¿Alguien tiene idea más o menos cuál es el
+promedio de caracteres, el promedio de
+
+00:09:30.547 --> 00:09:32.689
+letras que tiene una palabra en el idioma
+español?
+
+00:09:40.997 --> 00:09:41.117
+Cinco.
+
+00:09:41.137 --> 00:09:41.577
+Más o menos son cinco.
+
+00:09:41.597 --> 00:09:42.538
+Entonces quiere decir
+
+00:09:44.200 --> 00:09:49.364
+que una persona que está entrenada para
+escribir texto puede escribir razón de una
+
+00:09:49.424 --> 00:09:52.667
+palabra por segundo, quiere decir la razón
+de cinco letras,
+
+00:09:52.985 --> 00:09:53.546
+Por segundo.
+
+00:09:53.626 --> 00:09:57.171
+No voy a contar el espacio porque
+supongamos que es rápido porque lo da con
+
+00:09:57.632 --> 00:10:00.135
+el pulgar rapidito.
+
+00:10:00.155 --> 00:10:03.039
+Entonces, ¿qué quiere decir?
+
+00:10:03.059 --> 00:10:10.230
+¿Cada cuánto tiempo ingresa una nueva
+letra, un nuevo carácter en ese texto
+
+00:10:10.250 --> 00:10:14.155
+que estoy escribiendo en la computadora?
+
+00:10:14.175 --> 00:10:14.796
+.2 segundos.
+
+00:10:14.996 --> 00:10:17.200
+O sea, 200 milisegundos.
+
+00:10:18.622 --> 00:10:18.942
+¿OK?
+
+00:10:21.892 --> 00:10:26.737
+Ya que estamos hablando de 200
+milisegundos, ¿conocen ustedes
+
+00:10:28.659 --> 00:10:32.983
+cuál es el tiempo de reacción del cerebro
+humano ante un estímulo?
+
+00:10:33.783 --> 00:10:39.989
+O sea, ¿cuánto tiempo pasa desde que yo
+recibo un estímulo, lo proceso y tomo una
+
+00:10:40.029 --> 00:10:42.132
+acción para responder al estímulo?
+
+00:10:42.712 --> 00:10:44.173
+Supónganse que yo les digo,
+
+00:10:46.496 --> 00:10:48.878
+digamos, cuando digo ya, ustedes golpean
+la mesa.
+
+00:10:50.208 --> 00:10:53.612
+¿Cuánto tiempo pasa entre yo digo ya y
+ustedes hacen el golpe en la mesa?
+
+00:10:53.632 --> 00:10:55.355
+¿Alguien sabe?
+
+00:10:57.798 --> 00:10:58.799
+No, poquito menos.
+
+00:11:00.281 --> 00:11:02.584
+200 milisegundos también.
+
+00:11:02.604 --> 00:11:04.527
+De ese orden.
+
+00:11:04.547 --> 00:11:04.907
+¿No?
+
+00:11:04.927 --> 00:11:08.872
+O sea que, de alguna forma está vinculado
+a la velocidad, más o menos, que tienen
+
+00:11:08.992 --> 00:11:16.442
+los buenos dactilógrafos, está vinculado
+al tiempo de reacción del cerebro.
+
+00:11:19.146 --> 00:11:20.147
+Y justamente...
+
+00:11:21.325 --> 00:11:28.292
+¿Ustedes saben, por ejemplo, qué cosas
+entrenan los atletas que
+
+00:11:28.392 --> 00:11:29.333
+corren los 100 metros?
+
+00:11:32.857 --> 00:11:38.823
+Entrenan bajar los 200 milisegundos que
+demora normalmente entre el disparo, la
+
+00:11:38.843 --> 00:11:41.726
+alarma de que salía a correr y empezar a
+correr.
+
+00:11:41.906 --> 00:11:45.950
+Porque 100 milisegundos que logren bajar
+eso, les puede significar ganar la
+
+00:11:45.990 --> 00:11:46.291
+carrera.
+
+00:11:48.933 --> 00:11:50.455
+Entonces entrenan a...
+
+00:11:52.088 --> 00:11:59.115
+reaccionar más rápido al estímulo de la
+alarma para comenzar a correr.
+
+00:11:59.135 --> 00:12:01.057
+Bueno, entonces tenemos situación en la
+cual
+
+00:12:02.499 --> 00:12:08.505
+una letra nos entra cada 200 milisegundos.
+
+00:12:08.525 --> 00:12:11.308
+200 milisegundos, ¿no?
+
+00:12:12.189 --> 00:12:12.729
+La letra
+
+00:12:13.991 --> 00:12:16.273
+o el carácter entra en 200 milisegundos.
+
+00:12:21.012 --> 00:12:22.854
+¿Cuántas instrucciones supone usted?
+
+00:12:22.974 --> 00:12:24.857
+Vamos a hablar a nivel de instrucciones de
+máquina.
+
+00:12:24.997 --> 00:12:27.480
+Pensemos en instrucciones simples de
+máquina.
+
+00:12:27.500 --> 00:12:34.949
+¿Cuántas instrucciones podríamos decir que
+nos llevaría a colocar en el buffer
+
+00:12:35.109 --> 00:12:35.850
+del texto?
+
+00:12:35.890 --> 00:12:38.714
+Eventualmente tengo que insertarlo y mover
+algunas cosas.
+
+00:12:38.734 --> 00:12:45.442
+¿Cuántas instrucciones podría llevarnos a
+acomodar esa letra en mi texto?
+
+00:12:48.566 --> 00:12:49.247
+Sos buen programador.
+
+00:12:52.940 --> 00:12:56.243
+Sí, 10, estoy de acuerdo, es si
+simplemente lo agrego al final de la
+
+00:12:56.283 --> 00:12:56.503
+lista.
+
+00:12:56.583 --> 00:13:01.387
+Pero si tengo que insertar, pongámosle que
+yo qué sé, me lleva 500, me lleva 1000,
+
+00:13:03.229 --> 00:13:05.771
+me lleva 10.000.
+
+00:13:07.973 --> 00:13:11.536
+Si somos pésimos programadores, me lleva
+10.000 instrucciones.
+
+00:13:12.236 --> 00:13:19.262
+Bien, mi pobre procesador de un MIPS,
+¿cuántas instrucciones puede
+
+00:13:19.322 --> 00:13:22.305
+ejecutar entre dos teclasos que yo
+apriete?
+
+00:13:28.799 --> 00:13:33.586
+200.000, dijo el compañero por ahí,
+efectivamente, 200.000 instrucciones.
+
+00:13:37.472 --> 00:13:43.782
+Aún el peor programador que contrate para
+ser editor de texto, seguramente ninguno
+
+00:13:43.802 --> 00:13:44.503
+de ustedes, ¿no?
+
+00:13:44.523 --> 00:13:47.588
+Imagino.
+
+00:13:47.608 --> 00:13:53.657
+Le sobrearían algo así como 190.000
+instrucciones, durante las cuales el
+
+00:13:53.697 --> 00:13:57.743
+procesador no está haciendo más nada que
+esperar que caiga una nueva texta.
+
+00:13:58.600 --> 00:14:03.605
+O sea, está perdiendo el tiempo en un
+loop, en un bucle, preguntando si hay una
+
+00:14:03.645 --> 00:14:05.407
+nueva tecla en el teclado.
+
+00:14:07.510 --> 00:14:11.834
+Accediendo a la entrada-salida, al
+controlador del teclado y preguntando,
+
+00:14:11.854 --> 00:14:12.635
+¿tenés algo?
+
+00:14:13.236 --> 00:14:14.797
+No.
+
+00:14:14.817 --> 00:14:15.058
+¿Tenés algo?
+
+00:14:15.078 --> 00:14:15.138
+No.
+
+00:14:15.158 --> 00:14:15.738
+¿Tenés algo?
+
+00:14:15.758 --> 00:14:16.039
+No.
+
+00:14:16.059 --> 00:14:17.440
+¿Sí?
+
+00:14:17.460 --> 00:14:18.301
+190.000
+
+00:14:19.502 --> 00:14:19.943
+instrucciones.
+
+00:14:21.785 --> 00:14:22.626
+De pronto tiene algo.
+
+00:14:22.646 --> 00:14:23.507
+Sí, tengo algo.
+
+00:14:23.527 --> 00:14:25.789
+Y bueno, ahí gastó 10.000 en acomodar el
+texto.
+
+00:14:27.136 --> 00:14:30.280
+Si tuviéramos un programador un poquito
+más eficiente y lo hace en mil
+
+00:14:30.340 --> 00:14:35.546
+instrucciones, estamos hablando que
+tenemos 199 mil instrucciones inútiles,
+
+00:14:36.327 --> 00:14:39.110
+que no tienen ninguna eficiencia.
+
+00:14:42.514 --> 00:14:46.218
+Entonces, si ustedes fueran fabricantes de
+editores de texto,
+
+00:14:48.561 --> 00:14:52.145
+¿qué harían?
+
+00:14:52.165 --> 00:14:56.350
+Irían a la oficina de vuestro jefe y le
+dirían que...
+
+00:14:57.140 --> 00:15:06.090
+Tengo una idea, una idea brillante.
+
+00:15:06.450 --> 00:15:11.315
+La empresa se llama TextEdit, S-A, y
+entonces solamente hace edición de texto.
+
+00:15:20.245 --> 00:15:22.448
+Bueno, pasa que me lo venden a un dólar y
+medio.
+
+00:15:22.528 --> 00:15:24.750
+Yo que sé, más chico no consigo, no sé.
+
+00:15:30.518 --> 00:15:35.244
+Les hago una anécdota chiquita porque es
+cierto, lo que yo digo es cierto y tomo
+
+00:15:35.324 --> 00:15:36.045
+siempre como ejemplo.
+
+00:15:37.987 --> 00:15:40.750
+¿Se acuerdan que al momento que yo les
+mencioné unos primeros microprocesadores
+
+00:15:40.770 --> 00:15:45.776
+de Intel de 8 bits, el 8080, tuvo una
+competencia que fue una copia del Z80, que
+
+00:15:45.816 --> 00:15:49.020
+fue el más popular que hubo de
+microprocesadores de 8 bits.
+
+00:15:50.121 --> 00:15:55.508
+Los primeros Z80 que salieron al mercado
+costaban 380 dólares cada uno.
+
+00:15:57.110 --> 00:15:59.192
+Diez años después o 15 años después,
+
+00:15:59.915 --> 00:16:01.497
+costaban 1,25.
+
+00:16:03.219 --> 00:16:06.142
+Porque en realidad, los microprocesadores,
+¿qué son?
+
+00:16:06.162 --> 00:16:06.963
+Son propiedad intelectual.
+
+00:16:07.924 --> 00:16:10.206
+Después un poquito de plástico y un poco
+de arena de las playas, ¿no?
+
+00:16:10.266 --> 00:16:14.030
+O sea, básicamente, en materia de
+construcción, un poquito de oro, pues muy
+
+00:16:14.050 --> 00:16:14.691
+apenitas, apenitas.
+
+00:16:15.512 --> 00:16:21.378
+Entonces, 1,25 es el costo de producción,
+más el costo de embalaje, cosa más.
+
+00:16:21.398 --> 00:16:24.842
+Los 379 dólares adicionales eran haber
+diseñado eso.
+
+00:16:27.050 --> 00:16:30.213
+Bueno, supongamos que tenemos un Z80.
+
+00:16:30.253 --> 00:16:31.715
+Listo, no voy a precisar más.
+
+00:16:32.075 --> 00:16:33.577
+Más chico que el Z80 no conseguimos.
+
+00:16:37.161 --> 00:16:38.162
+Yo vendo y todo es de texto.
+
+00:16:38.462 --> 00:16:41.826
+Sí.
+
+00:16:41.846 --> 00:16:43.107
+Está bien, pero ¿qué otras cosas?
+
+00:16:48.473 --> 00:16:48.533
+Sí.
+
+00:16:48.553 --> 00:16:49.674
+Lo ponemos a editar texto.
+
+00:16:50.055 --> 00:16:51.637
+Ponemos más una pantalla y un teclado.
+
+00:16:51.757 --> 00:16:54.880
+Ponemos otra pantalla, otro teclado, otra
+pantalla, otro teclado.
+
+00:16:55.619 --> 00:17:00.224
+Y suponiendo que son todos más o menos así
+de horribles programando y suponiendo que
+
+00:17:01.145 --> 00:17:06.110
+tengo un cierto overhead producto de
+tratar de sincronizar todo eso,
+
+00:17:08.012 --> 00:17:10.114
+podría poner hasta casi 20 terminales.
+
+00:17:10.595 --> 00:17:17.262
+O sea, con la misma computadora, en vez de
+atender a un señor editando texto, puedo
+
+00:17:17.302 --> 00:17:19.664
+atender a 20 personas editando texto.
+
+00:17:21.987 --> 00:17:23.989
+Eso está buenazo, ¿no?
+
+00:17:26.652 --> 00:17:27.032
+Bien.
+
+00:17:28.834 --> 00:17:30.837
+¿Qué detalle tengo con eso?
+
+00:17:30.877 --> 00:17:32.919
+¿Cómo lo haría a priori?
+
+00:17:33.019 --> 00:17:36.002
+Entonces diría, OK, bueno.
+
+00:17:36.022 --> 00:17:38.465
+Pregunto, ¿teclado 1 tenés algo?
+
+00:17:38.685 --> 00:17:38.905
+No.
+
+00:17:38.925 --> 00:17:40.467
+¿Teclado 2 tenés algo?
+
+00:17:40.547 --> 00:17:40.727
+No.
+
+00:17:40.747 --> 00:17:42.049
+¿Teclado 3 tenés algo?
+
+00:17:42.329 --> 00:17:42.569
+Sí.
+
+00:17:42.790 --> 00:17:43.130
+OK.
+
+00:17:43.290 --> 00:17:47.154
+Atiendo el teclado 3, trabajo en la
+computadora 3, vuelvo al teclado 4 y así
+
+00:17:47.234 --> 00:17:48.095
+sigo.
+
+00:17:49.176 --> 00:17:50.618
+Entonces voy en un...
+
+00:17:50.767 --> 00:17:54.851
+lo que se llama un esquema round robin,
+donde voy dando la vuelta y preguntando
+
+00:17:55.111 --> 00:17:56.332
+por los distintos teclados.
+
+00:17:56.352 --> 00:18:00.836
+Y cuando tengo una tecla, voy a ir a
+proceso en la pantalla correspondiente y
+
+00:18:00.856 --> 00:18:05.741
+la muestro en la pantalla correspondiente.
+
+00:18:05.761 --> 00:18:06.081
+Está bien.
+
+00:18:06.121 --> 00:18:10.485
+Entonces, yo te compro la computadora para
+15 terminales y corro el programa que va
+
+00:18:10.565 --> 00:18:12.427
+desde el teclado 1 al teclado 15.
+
+00:18:13.808 --> 00:18:18.432
+Ahora, el día que quiero poner 16
+terminales, una más,
+
+00:18:19.673 --> 00:18:20.554
+tengo que agarrar.
+
+00:18:20.821 --> 00:18:22.924
+tomar el programa y recompilarlo.
+
+00:18:23.625 --> 00:18:30.816
+Tengo que agregarle el código para atender
+y preguntar por la 16 y hacerlo así.
+
+00:18:30.836 --> 00:18:37.947
+Entonces, es un esquema poco práctico ese
+de hacer la
+
+00:18:38.869 --> 00:18:41.693
+técnica de lo que se llama el POLI.
+
+00:18:45.780 --> 00:18:48.043
+Esa técnica de preguntar
+
+00:18:50.167 --> 00:18:51.989
+Por si hay algo,
+
+00:18:54.311 --> 00:18:57.995
+es una técnica que no es muy eficiente y
+no es muy escalable.
+
+00:18:59.457 --> 00:19:01.038
+¿De acuerdo?
+
+00:19:01.058 --> 00:19:01.999
+¿Por qué?
+
+00:19:02.019 --> 00:19:07.926
+Porque necesito preconocer a todo,
+necesito cambiar el código cada vez.
+
+00:19:08.186 --> 00:19:10.969
+O sea, tengo una serie de dificultades con
+eso.
+
+00:19:11.790 --> 00:19:14.132
+La técnica de polling es...
+
+00:19:15.125 --> 00:19:20.531
+estar continuamente preguntando a la
+entrada-salida si tiene algo para ser
+
+00:19:20.571 --> 00:19:21.032
+procesado.
+
+00:19:23.455 --> 00:19:27.659
+Bien, justamente el mecanismo que vamos a
+ver hoy, el mecanismo de interrupciones,
+
+00:19:27.720 --> 00:19:33.446
+es una alternativa al mecanismo de
+Pauling, donde le vamos a pasar a la
+
+00:19:33.486 --> 00:19:37.691
+entrada-salida la responsabilidad de
+avisarnos cuando tenga algo.
+
+00:19:40.034 --> 00:19:41.375
+Y que a su vez se identifique.
+
+00:19:42.116 --> 00:19:43.798
+Diga, tengo algo y soy tal.
+
+00:19:45.517 --> 00:19:46.478
+Eso me va a permitir
+
+00:19:48.240 --> 00:19:53.165
+una forma más eficiente de acomodarme a
+las distintas configuraciones del sistema
+
+00:19:53.185 --> 00:19:58.210
+y no perder tanto tiempo preguntando,
+además.
+
+00:19:58.630 --> 00:19:59.791
+Porque acá estoy preguntando.
+
+00:19:59.871 --> 00:20:00.692
+Eso es perder tiempo.
+
+00:20:01.513 --> 00:20:11.563
+Puedo ser aún más eficiente si en vez de
+preguntar, me avisan cuando hay algo.
+
+00:20:11.583 --> 00:20:13.465
+Entonces, una de las motivaciones
+
+00:20:14.390 --> 00:20:19.556
+es lograr sistemas multiusuarios en forma
+más sencilla.
+
+00:20:20.457 --> 00:20:27.987
+Una de las motivaciones es aprovechar
+ciclos de instrucción desperdiciados en no
+
+00:20:28.007 --> 00:20:31.952
+hacer nada o en preguntarle a la
+entrada-salida, en poliar la
+
+00:20:32.012 --> 00:20:36.818
+entrada-salida, que pueden ser
+aprovechados en otras actividades.
+
+00:20:39.301 --> 00:20:41.123
+Esa entonces es una de las líneas
+
+00:20:42.908 --> 00:20:46.632
+que motivaron la aparición del mecanismo
+de interrupciones.
+
+00:20:48.374 --> 00:20:49.776
+La otra línea que vamos a
+
+00:20:51.177 --> 00:20:55.282
+mencionar como motivador es la
+sincronización
+
+00:20:59.406 --> 00:21:04.993
+de entrada-salida, que de vuelta está
+relacionado con la anterior, con el tema
+
+00:21:05.053 --> 00:21:06.634
+de las diferencias de velocidades.
+
+00:21:08.376 --> 00:21:11.700
+Por ejemplo, supongamos que en mi programa
+
+00:21:12.001 --> 00:21:18.708
+yo tengo que grabar un bloque de
+información a disco.
+
+00:21:18.728 --> 00:21:23.113
+Y vamos a suponer que vamos a usar un
+disco tradicional, un disco
+
+00:21:23.133 --> 00:21:23.954
+electromagnético.
+
+00:21:26.436 --> 00:21:27.738
+Un disco electromagnético
+
+00:21:29.119 --> 00:21:36.407
+necesita promedialmente unos 10
+milisegundos para encontrar y posicionarse
+
+00:21:36.467 --> 00:21:41.873
+en el lugar donde tengo que escribir o
+leer la información.
+
+00:21:44.047 --> 00:21:49.192
+Si bien es mucho menos que los 200
+milisegundos entre teclas, 10 milisegundos
+
+00:21:49.252 --> 00:21:52.075
+también me permite ejecutar una montaña de
+instrucciones.
+
+00:21:54.538 --> 00:22:00.764
+Si yo hiciera, mi programa fuera, ok,
+vengo y mando a escribir, después me
+
+00:22:00.784 --> 00:22:05.749
+tendría que quedar en un bucle
+preguntándole al control de discos si
+
+00:22:05.829 --> 00:22:06.329
+terminó
+
+00:22:07.631 --> 00:22:08.171
+de escribir.
+
+00:22:09.953 --> 00:22:13.817
+Y durante los 10 o 15 milisegundos que
+demore eso,
+
+00:22:15.721 --> 00:22:16.882
+voy a estar no haciendo nada.
+
+00:22:20.246 --> 00:22:24.410
+Por la misma razón, una razón muy similar
+a la que acabamos de comentar, es mucho
+
+00:22:24.490 --> 00:22:25.331
+más eficiente
+
+00:22:26.732 --> 00:22:28.394
+pensar en un mecanismo
+
+00:22:29.915 --> 00:22:35.121
+que mande el comando de escribir y la
+información de escribir al controlador de
+
+00:22:35.181 --> 00:22:38.104
+disco y le diga, cuando termines, avísame.
+
+00:22:43.369 --> 00:22:44.530
+En ambos casos,
+
+00:22:45.320 --> 00:22:49.665
+cuando el controlador de teclado avisa que
+hay una nueva tecla o cuando el
+
+00:22:49.725 --> 00:22:54.630
+controlador de disco avisa que terminó la
+operación que le mandé, ese aviso
+
+00:22:55.992 --> 00:22:57.494
+es un pedido de interrupción.
+
+00:22:58.495 --> 00:23:02.279
+Ese aviso se realiza a través del
+mecanismo de interrupciones.
+
+00:23:06.564 --> 00:23:10.268
+¿Se entiende entonces más o menos por
+dónde viene la motivación?
+
+00:23:10.288 --> 00:23:13.251
+O sea, ¿qué es lo que nos conduce a que
+esto exista?
+
+00:23:14.480 --> 00:23:18.625
+Aparte de torturar a los estudiantes de
+arquitectura, pero aparte de eso existe
+
+00:23:18.805 --> 00:23:21.829
+una razón práctica, una razón de
+eficiencia.
+
+00:23:21.849 --> 00:23:25.393
+A alguien se le ocurrió esto para ser
+eficiente.
+
+00:23:26.655 --> 00:23:29.958
+Y piensen que en definitiva lo que logran
+con esto
+
+00:23:31.460 --> 00:23:35.745
+es aumentar el grado de paralelismo del
+sistema.
+
+00:23:35.765 --> 00:23:37.888
+Como decíamos hoy, yo puedo agregar más
+terminales.
+
+00:23:38.549 --> 00:23:42.774
+Cada editor de texto, cada persona que
+está digitando cree que tiene la
+
+00:23:42.854 --> 00:23:43.795
+computadora para él.
+
+00:23:44.939 --> 00:23:45.620
+Pero eso no es cierto.
+
+00:23:47.422 --> 00:23:53.889
+En cada instante del tiempo sí es cierto,
+porque está atendiendo solamente a uno de
+
+00:23:53.949 --> 00:23:54.569
+las terminales.
+
+00:23:55.470 --> 00:23:59.415
+Pero en el macro tiempo es como que la
+computadora estuviera distribuida,
+
+00:23:59.435 --> 00:24:03.159
+estuviera segmentada en múltiples
+computadores.
+
+00:24:05.321 --> 00:24:09.325
+Y para el caso de entrada-salida, lo que
+permite ese grado de eficiencia también es
+
+00:24:09.866 --> 00:24:14.811
+dedicar al CPU a que haga otras tareas,
+que haga el multitasking
+
+00:24:15.567 --> 00:24:19.334
+O sea, ese proceso que pidió la
+entrada-salida, que pidió un acceso a
+
+00:24:19.354 --> 00:24:24.483
+disco, lo que sea, mandar algo por el
+controlador de red o cualquier cosa, da
+
+00:24:24.563 --> 00:24:29.752
+lugar a otro proceso que tenga necesidad
+de ejecutar y ejecuta.
+
+00:24:32.797 --> 00:24:34.420
+Y cuando viene la alerta, bueno...
+
+00:24:34.737 --> 00:24:37.801
+Ahí sí va a entrar todo un tema.
+
+00:24:37.842 --> 00:24:43.570
+En las máquinas que son multitasking y que
+son multiusuario, hay un sistema operativo
+
+00:24:43.590 --> 00:24:47.996
+que es el que maneja todo eso y que
+ustedes van a estudiar en la asignatura
+
+00:24:48.036 --> 00:24:48.697
+correspondiente.
+
+00:24:49.959 --> 00:24:54.466
+Aquí nosotros nos vamos a focalizar
+solamente en el mecanismo de interrupción,
+
+00:24:54.526 --> 00:24:55.447
+de cómo funciona.
+
+00:24:56.028 --> 00:24:58.932
+Ustedes después en sistemas operativos van
+a ver el mecanismo de interrupción es
+
+00:24:59.012 --> 00:25:00.795
+aplicado a cómo funciona.
+
+00:25:01.788 --> 00:25:08.717
+utiliza ese mecanismo el sistema operativo
+para justamente permitir el concepto de
+
+00:25:08.897 --> 00:25:13.342
+multitarea en una computadora o también de
+multiusuario.
+
+00:25:16.306 --> 00:25:21.473
+Preguntas?
+
+00:25:21.493 --> 00:25:22.374
+Se entendió hasta ahora?
+
+00:25:26.519 --> 00:25:26.639
+Bueno.
+
+00:25:26.659 --> 00:25:27.340
+Entonces.
+
+00:25:33.040 --> 00:25:38.106
+Si bien el concepto dije que es un
+concepto complicado porque está de alguna
+
+00:25:38.226 --> 00:25:42.692
+forma vinculado con el paralelismo, con
+las cosas que suceden
+
+00:25:43.973 --> 00:25:48.959
+en el marco del tiempo en forma simultánea
+y temas de sincronización y
+
+00:25:50.942 --> 00:25:54.046
+eso es complejo de asimilar,
+
+00:25:57.029 --> 00:25:58.551
+el concepto de interrupción
+
+00:25:59.873 --> 00:26:01.815
+no se aleja
+
+00:26:02.453 --> 00:26:08.419
+del concepto cotidiano, de lo que cuando
+yo uso la palabra interrumpir.
+
+00:26:10.702 --> 00:26:16.848
+Esa palabra de uso cotidiano, voy a
+interrumpir una conversación, voy a
+
+00:26:16.868 --> 00:26:19.952
+interrumpir un trabajo, voy a interrumpir
+algo,
+
+00:26:21.353 --> 00:26:26.399
+no es muy distinto, de hecho es muy
+parecido al concepto de interrupciones en
+
+00:26:27.260 --> 00:26:27.900
+las computadoras.
+
+00:26:29.562 --> 00:26:30.503
+Y entonces,
+
+00:26:31.816 --> 00:26:33.798
+Dada esa similitud entre
+
+00:26:35.100 --> 00:26:38.805
+el mundo cotidiano, el mundo de nuestra
+vida
+
+00:26:40.146 --> 00:26:43.831
+común y corriente, y la parte de
+computación, lo que hacen las
+
+00:26:43.871 --> 00:26:48.597
+computadoras, es que nosotros
+históricamente, llegado este momento,
+
+00:26:51.240 --> 00:26:51.921
+trabajamos,
+
+00:26:53.463 --> 00:26:54.685
+contamos en realidad
+
+00:26:56.066 --> 00:26:56.507
+una fábula.
+
+00:26:57.837 --> 00:27:02.863
+Y bueno, para que ustedes no sean la
+excepción, la generación que se quede sin
+
+00:27:02.924 --> 00:27:07.489
+el cuento, y como además estamos
+reeditando la versión para la posteridad
+
+00:27:08.291 --> 00:27:15.320
+grabada, vamos a contar también este año
+las andanzas de CPU Rodríguez.
+
+00:27:17.502 --> 00:27:20.006
+CPU Rodríguez es un personaje.
+
+00:27:22.409 --> 00:27:23.670
+Primero, esto es una fábula, ¿no?
+
+00:27:23.710 --> 00:27:24.131
+¿Se entiende?
+
+00:27:24.151 --> 00:27:26.494
+Es una ficción, es algo inventado.
+
+00:27:26.845 --> 00:27:30.029
+van a ver que hay unos detalles que
+claramente son inventados en el cuento
+
+00:27:30.049 --> 00:27:30.389
+este.
+
+00:27:32.531 --> 00:27:32.732
+C.P.
+
+00:27:32.752 --> 00:27:34.654
+Rodríguez es estudiante de arquitectura.
+
+00:27:35.715 --> 00:27:40.140
+Estudiante que, como ustedes, está
+estudiando arquitectura de computadoras.
+
+00:27:41.501 --> 00:27:43.824
+Es un estudiante aplicado,
+
+00:27:46.026 --> 00:27:48.149
+como ustedes.
+
+00:27:48.169 --> 00:27:49.410
+Bueno, supongamos que sí.
+
+00:27:50.453 --> 00:27:52.736
+En todo caso, dije que esto era una faula,
+¿no?
+
+00:27:52.756 --> 00:27:55.900
+O sea, que esto en realidad puede no ser
+tan así, ¿no?
+
+00:27:55.940 --> 00:27:57.322
+O sea, estamos exagerando un poquito.
+
+00:27:58.784 --> 00:27:59.145
+Y bueno,
+
+00:28:00.366 --> 00:28:05.373
+íbamos a imaginarnos que C. Pedro
+Rodríguez estaba preparando el examen de
+
+00:28:05.413 --> 00:28:12.102
+arquitectura de computadoras que tiene en
+breve, al día siguiente o el otro, y está
+
+00:28:12.162 --> 00:28:14.786
+en su casa, ya en la tardecita,
+
+00:28:16.008 --> 00:28:19.212
+concentrado estudiando arquitectura.
+
+00:28:20.322 --> 00:28:29.422
+Sí, dije dos palabras fundamentales,
+concentrado y estudiando.
+
+00:28:29.442 --> 00:28:34.433
+Y entonces, tiene el libro...
+
+00:28:36.252 --> 00:28:41.320
+Libros, una cosa de esas de papel que
+tiene letras impresas en color negro
+
+00:28:41.340 --> 00:28:47.329
+típicamente, que no sé si ustedes conocen
+o han manipulado alguna vez, pero bueno,
+
+00:28:47.349 --> 00:28:50.453
+es un dispositivo que se solía usar mucho
+antes.
+
+00:28:50.493 --> 00:28:54.880
+Ahora no sé si me ha caído un poquito en
+desuso, pero en definitiva está con un
+
+00:28:54.960 --> 00:28:57.664
+libro estudiando para el examen de
+arquitectura.
+
+00:29:00.609 --> 00:29:02.612
+Y vamos a imaginarnos la siguiente
+situación.
+
+00:29:02.672 --> 00:29:04.875
+Está en la mesa estudiando.
+
+00:29:05.918 --> 00:29:07.921
+Y en ese momento
+
+00:29:09.823 --> 00:29:13.628
+suena el teléfono.
+
+00:29:13.648 --> 00:29:14.850
+¿Qué hace ese Pedro Rodríguez?
+
+00:29:18.194 --> 00:29:25.683
+Tengan cuidado que van a responder.
+
+00:29:25.703 --> 00:29:26.064
+¿Qué hace?
+
+00:29:28.988 --> 00:29:30.369
+Va a atender el teléfono.
+
+00:29:31.351 --> 00:29:33.033
+Me gusta la sinceridad.
+
+00:29:33.614 --> 00:29:35.436
+La franqueza es lo que me gusta.
+
+00:29:36.158 --> 00:29:39.043
+Sí, va a atender el teléfono, estamos de
+acuerdo.
+
+00:29:39.063 --> 00:29:40.285
+¿Pero qué hace antes?
+
+00:29:41.106 --> 00:29:46.595
+Si es un estudiante aplicado, sí.
+
+00:29:46.775 --> 00:29:50.181
+Exacto, se ve que el hombre es un
+estudiante aplicado, o lo interrumpen
+
+00:29:50.261 --> 00:29:56.711
+mucho.
+
+00:29:56.731 --> 00:29:57.292
+Bueno, si C.P.
+
+00:29:57.332 --> 00:30:01.980
+Rodríguez pretende continuar estudiando
+después de atender el teléfono,
+
+00:30:02.652 --> 00:30:07.942
+Obviamente necesita dejar marcado de
+alguna forma hasta dónde llegó.
+
+00:30:08.964 --> 00:30:09.946
+Y es más, diría.
+
+00:30:12.170 --> 00:30:16.699
+Ustedes piensan que Ezequiel Rodríguez
+viene y dice, las introducciones son un
+
+00:30:16.719 --> 00:30:19.865
+mecanismo...
+
+00:30:19.885 --> 00:30:20.847
+Así, sale así.
+
+00:30:24.286 --> 00:30:26.790
+por lo menos termina de leer la frase.
+
+00:30:27.210 --> 00:30:33.579
+No es que te cae el teléfono y estás
+desesperado y salís así como bala para el
+
+00:30:33.900 --> 00:30:34.420
+teléfono.
+
+00:30:36.343 --> 00:30:37.324
+Lo que va a hacer C.P.U.
+
+00:30:37.344 --> 00:30:41.590
+Rodríguez, porque insisto, es un
+estudiante aplicado,
+
+00:30:43.012 --> 00:30:51.424
+va a terminar de leer la frase, va a
+marcar el lugar hasta
+
+00:30:51.484 --> 00:30:54.208
+donde llegó y ahí sí va a
+
+00:30:55.387 --> 00:31:01.034
+a iniciar el procedimiento de atender el
+teléfono, que consiste en ir hasta el
+
+00:31:01.074 --> 00:31:01.454
+teléfono.
+
+00:31:01.935 --> 00:31:05.219
+Estamos hablando también de esa especie en
+medio de esta indignidad de teléfono fijo,
+
+00:31:05.239 --> 00:31:07.602
+¿no?
+
+00:31:07.622 --> 00:31:07.802
+¿Está?
+
+00:31:07.822 --> 00:31:10.265
+Este, porque preciso que esté lejos
+
+00:31:12.047 --> 00:31:16.312
+de... Porque además, a ver, ustedes
+estudian con el celular apagado, ¿no?
+
+00:31:16.332 --> 00:31:20.798
+Imagino.
+
+00:31:20.818 --> 00:31:20.938
+Obvio.
+
+00:31:20.958 --> 00:31:21.739
+Me quedo tranquilo, me quedo tranquilo.
+
+00:31:21.759 --> 00:31:25.123
+Bien, entonces, el teléfono fijo, que
+además está medio lejos, ¿no?,
+
+00:31:26.150 --> 00:31:33.260
+Suena, va hasta el teléfono, levanta el
+tubo y dice,
+
+00:31:33.280 --> 00:31:34.041
+buenas tardes.
+
+00:31:35.123 --> 00:31:42.112
+Y ahí empieza ese protocolo, ese
+procedimiento
+
+00:31:42.152 --> 00:31:47.240
+de atención que consiste en intercambiar,
+a ver quién lo llama y todo lo demás.
+
+00:31:51.125 --> 00:31:55.431
+Supongamos que lo llamaba...
+
+00:31:55.934 --> 00:31:56.875
+Por ejemplo,
+
+00:31:58.877 --> 00:32:06.265
+su novia, Memoria Fernández, la llamó
+justo, le dijo, lo siento mucho, Memoria,
+
+00:32:06.445 --> 00:32:08.647
+pero estoy estudiando para arquitectura.
+
+00:32:09.088 --> 00:32:14.433
+Imaginarás que no puedo salir, no puedo
+hacer nada, tengo el examen.
+
+00:32:16.315 --> 00:32:17.877
+El examen es difícil, se sabe.
+
+00:32:19.598 --> 00:32:23.983
+Y, bueno, termina de conversar, cuelga el
+teléfono y ¿qué hace?
+
+00:32:25.432 --> 00:32:32.540
+Vuelve, por supuesto, vuelve a la mesa de
+estudio y continúa estudiando a partir
+
+00:32:32.580 --> 00:32:35.464
+del punto donde había dejado marcado que
+había llegado.
+
+00:32:35.884 --> 00:32:37.626
+Y sigue por ahí.
+
+00:32:37.646 --> 00:32:38.107
+Perfecto.
+
+00:32:40.410 --> 00:32:42.232
+Entonces, repasemos.
+
+00:32:43.673 --> 00:32:44.214
+Ahí vimos un
+
+00:32:45.456 --> 00:32:46.497
+mecanismo de interrupción.
+
+00:32:48.039 --> 00:32:53.565
+Hubo una solicitud de interrupción
+provocada por el teléfono
+
+00:32:54.625 --> 00:33:01.593
+un dispositivo físico que tenía algo para
+ser atendido, hizo
+
+00:33:01.693 --> 00:33:03.935
+algo para que C.P.U.
+
+00:33:03.955 --> 00:33:06.418
+Rodríguez le prestara atención.
+
+00:33:07.879 --> 00:33:09.501
+Y ahí C.P.U.
+
+00:33:09.521 --> 00:33:16.409
+Rodríguez terminó de leer la frase en
+cuestión, marcó donde había llegado,
+
+00:33:17.170 --> 00:33:23.957
+fue a atender, hizo una cierta rutina de
+atención, o sea, dialogó,
+
+00:33:25.270 --> 00:33:28.034
+Acordó o no determinada cosa, terminó,
+
+00:33:29.235 --> 00:33:34.302
+volvió a la mesa de estudio y continuó a
+partir del punto que había dejado.
+
+00:33:40.670 --> 00:33:40.750
+¿Ok?
+
+00:33:40.770 --> 00:33:40.870
+Bien.
+
+00:33:40.890 --> 00:33:45.396
+Eso hasta ahí es un mecanismo de
+interrupción sencillo, y eso es lo normal.
+
+00:33:45.556 --> 00:33:46.678
+Vamos a empezar a ponerle
+
+00:33:48.019 --> 00:33:48.880
+un poco de
+
+00:33:51.524 --> 00:33:53.286
+aditamento a nuestro ejemplo.
+
+00:33:55.797 --> 00:33:56.838
+Supongamos ahora
+
+00:33:59.862 --> 00:34:00.523
+que pasa lo mismo.
+
+00:34:00.963 --> 00:34:04.428
+Está Cepedro Rodríguez estudiando, suena
+el teléfono,
+
+00:34:07.872 --> 00:34:12.618
+termina de leer la frase, marca dónde
+está, va a atender el teléfono y cuando
+
+00:34:12.678 --> 00:34:14.360
+está atendiendo al teléfono
+
+00:34:16.683 --> 00:34:18.105
+suena el timbre de la puerta.
+
+00:34:21.188 --> 00:34:22.530
+¿Qué hace Cepedro Rodríguez?
+
+00:34:31.572 --> 00:34:32.493
+Varias cosas.
+
+00:34:32.513 --> 00:34:33.154
+¿Como cuáles?
+
+00:34:46.128 --> 00:34:48.491
+Bien.
+
+00:34:48.511 --> 00:34:55.398
+El compañero dijo, puede cortar el
+teléfono e ir a tener la puerta o puede
+
+00:34:55.439 --> 00:34:58.462
+ignorar la puerta y continuar con el
+teléfono.
+
+00:34:58.482 --> 00:34:59.503
+Básicamente, ¿entendí bien?
+
+00:35:00.766 --> 00:35:05.252
+El compañero es un extremista, sin duda,
+porque el ejemplos a los extremos,
+
+00:35:06.754 --> 00:35:07.074
+digamos,
+
+00:35:08.496 --> 00:35:10.779
+puede convivir con ambos, José Luis
+Rodríguez, ¿no?
+
+00:35:10.799 --> 00:35:11.240
+Yo qué sé.
+
+00:35:11.280 --> 00:35:11.941
+Por ejemplo,
+
+00:35:14.404 --> 00:35:19.591
+supongamos que en el teléfono no está
+Memoria Fernández, no.
+
+00:35:19.611 --> 00:35:24.397
+No está porque si no, me parece que lo que
+voy a decir no lo haría, pero está, le
+
+00:35:24.417 --> 00:35:28.022
+llamó la madre, le llamó la tía, no sé, la
+tía llamó,
+
+00:35:28.728 --> 00:35:33.535
+Tía, aguantá un minuto que me golpean la
+puerta, me tocan la puerta.
+
+00:35:34.196 --> 00:35:41.567
+La deja ahí, va a la puerta y realiza una
+rutina de atender
+
+00:35:41.587 --> 00:35:44.331
+a la persona que estaba en la puerta.
+
+00:35:46.174 --> 00:35:50.781
+Termina de atender, supongamos que fuera
+un cobrador, un acreedor vino a cobrar la
+
+00:35:50.821 --> 00:35:57.030
+factura, le pagó, cerró la puerta, volvió
+al teléfono,
+
+00:35:57.820 --> 00:36:02.647
+Continúa hablando con la tía y le dice,
+tía, mirá, te tengo que dejar porque tengo
+
+00:36:02.667 --> 00:36:03.468
+el examen, sé que.
+
+00:36:04.009 --> 00:36:07.174
+Cuelga y, por supuesto, ¿a dónde vuelve?
+
+00:36:08.276 --> 00:36:12.662
+A la mesa de estudio a continuar leyendo
+el libro desde donde había dejado.
+
+00:36:17.429 --> 00:36:22.617
+Eso es lo que ocurriría normalmente, pero
+lo que planteó el compañero no está
+
+00:36:22.657 --> 00:36:25.802
+equivocado porque sí perfectamente puede
+pasar así.
+
+00:36:26.812 --> 00:36:27.493
+Por lo menos,
+
+00:36:28.955 --> 00:36:30.477
+la segunda opción que mencionó,
+
+00:36:31.738 --> 00:36:36.204
+que es, si la que llamó fue Memoria
+Fernández,
+
+00:36:37.986 --> 00:36:42.011
+ustedes saben muy bien que a la pareja es
+muy difícil decirle que aguanta que tengo
+
+00:36:42.131 --> 00:36:45.395
+que, no, no, habla conmigo y después hace
+lo que quiera.
+
+00:36:50.201 --> 00:36:53.666
+Y les aseguro que eso pasa a las parejas
+en cualquier etapa de la vida, en
+
+00:36:54.927 --> 00:36:56.329
+cualquier edad, eso no importa.
+
+00:36:57.322 --> 00:36:57.903
+Y entonces
+
+00:36:59.405 --> 00:37:00.727
+suena el timbre de la puerta
+
+00:37:01.988 --> 00:37:02.569
+y nada.
+
+00:37:04.091 --> 00:37:07.956
+Tiene mayor prioridad el teléfono
+
+00:37:09.238 --> 00:37:12.783
+y recién cuando termine de hablar por
+teléfono
+
+00:37:14.184 --> 00:37:16.888
+va a ir a atender la puerta.
+
+00:37:18.390 --> 00:37:22.355
+Así que se acuerda.
+
+00:37:22.375 --> 00:37:23.717
+Pero en principio supongamos que
+
+00:37:24.068 --> 00:37:26.931
+¿Se acuerda de que le queda una indicación
+ahí?
+
+00:37:26.971 --> 00:37:28.553
+Entonces, cuando termina la puerta de
+teléfono,
+
+00:37:30.135 --> 00:37:31.877
+va a atender la puerta.
+
+00:37:31.977 --> 00:37:36.902
+Cuando termina de atender la puerta, es
+ahí recién que vuelve a estudiar.
+
+00:37:37.703 --> 00:37:38.825
+Siempre vuelve a estudiar.
+
+00:37:40.306 --> 00:37:41.147
+Quédense con eso.
+
+00:37:48.776 --> 00:37:48.876
+Bien.
+
+00:37:48.896 --> 00:37:50.818
+Vamos a darle otra vuelta a esto.
+
+00:37:53.903 --> 00:37:59.351
+Vamos a ver este tema de la prioridad en
+otra situación.
+
+00:37:59.791 --> 00:38:01.694
+Supongamos de vuelta, está estudiando C.P.
+
+00:38:01.714 --> 00:38:06.761
+Rodríguez y al mismo tiempo suena
+
+00:38:08.224 --> 00:38:10.907
+el teléfono y el timbre de la puerta.
+
+00:38:10.927 --> 00:38:14.012
+¿Qué hace C.P.
+
+00:38:14.032 --> 00:38:14.473
+Rodríguez?
+
+00:38:18.118 --> 00:38:19.580
+Depende de la prioridad.
+
+00:38:19.900 --> 00:38:21.042
+Exactamente.
+
+00:38:21.916 --> 00:38:29.045
+Entonces, por ejemplo, si él sabe que lo
+está por llamar memoria y sabe que está
+
+00:38:29.105 --> 00:38:33.811
+por venir un cobrador, ¿qué va a hacer?
+
+00:38:33.831 --> 00:38:35.553
+Y va a atender el teléfono, obviamente.
+
+00:38:36.494 --> 00:38:41.660
+En cambio, si la que puede llamar es la
+tía y la que puede estar en la puerta es
+
+00:38:41.700 --> 00:38:48.389
+memoria, la prioridad va a ser otra y va a
+ir primero a la puerta y después,
+
+00:38:48.429 --> 00:38:51.012
+eventualmente, verá el teléfono.
+
+00:38:52.645 --> 00:38:54.247
+Entonces la prioridad
+
+00:38:55.869 --> 00:39:03.179
+es algo que se aplica tanto cuando hay
+pedidos de interrupción simultáneos
+
+00:39:03.219 --> 00:39:03.239
+o
+
+00:39:04.801 --> 00:39:10.228
+lo que podríamos decir encadenados, o sea,
+un pedido de interrupción que aparece
+
+00:39:10.348 --> 00:39:13.993
+mientras estoy atendiendo otro pedido de
+interrupción anterior.
+
+00:39:16.056 --> 00:39:20.982
+Las prioridades se aplican en cualquiera
+de esos dos escenarios.
+
+00:39:21.721 --> 00:39:28.967
+Y de hecho, después vamos a ver esto que
+estamos ejemplificando con
+
+00:39:29.028 --> 00:39:35.253
+la anécdota de nuestro amigo Sepúlveda
+Rodríguez, ocurre, tiene un símil en el
+
+00:39:35.353 --> 00:39:39.257
+mecanismo de interrupción de las
+computadoras, donde va a existir un
+
+00:39:39.677 --> 00:39:45.542
+mecanismo de priorización que se va a
+aplicar tanto cuando ocurren pedidos
+
+00:39:45.642 --> 00:39:49.686
+simultáneos como cuando ocurre un pedido
+dentro de otro.
+
+00:39:50.797 --> 00:39:55.681
+y en función de la prioridad
+correspondiente, se va a obrar de una
+
+00:39:55.761 --> 00:39:56.142
+manera o
+
+00:39:57.423 --> 00:40:04.909
+de otra.
+
+00:40:04.929 --> 00:40:05.110
+¿Ok?
+
+00:40:05.130 --> 00:40:07.772
+¿Estamos entendiendo por dónde viene el
+asunto de las interrupciones?
+
+00:40:07.792 --> 00:40:10.114
+¿Sí?
+
+00:40:10.134 --> 00:40:14.157
+Bueno, vamos a ver otra situación con
+nuestro
+
+00:40:15.399 --> 00:40:19.022
+personaje.
+
+00:40:19.042 --> 00:40:20.483
+Dijimos al principio
+
+00:40:21.408 --> 00:40:23.130
+Que CPU Rodríguez
+
+00:40:24.791 --> 00:40:25.052
+era
+
+00:40:26.493 --> 00:40:30.157
+aplicado, muy estudioso, responsable.
+
+00:40:32.139 --> 00:40:34.221
+Casi ni parece estudiante de arquitectura,
+pero no importa.
+
+00:40:35.222 --> 00:40:36.984
+Es una fábula, créanme.
+
+00:40:40.647 --> 00:40:45.432
+Está desesperado porque le falta estudiar
+mucho, tiene poco tiempo y entonces
+
+00:40:46.974 --> 00:40:51.398
+dice, no puedo permitir que haya
+interrupciones, no me puedo interrumpir.
+
+00:40:52.643 --> 00:40:54.045
+Entonces, ¿qué hace?
+
+00:40:55.346 --> 00:41:00.412
+Y bueno, por ejemplo, se compró unos
+buenos auriculares de esos que te aíslan
+
+00:41:00.452 --> 00:41:07.520
+de todo, con una música medio New Age para
+no distraer demasiado, se calza los
+
+00:41:07.580 --> 00:41:08.241
+auriculares y
+
+00:41:11.264 --> 00:41:12.105
+que revienta el mundo.
+
+00:41:12.766 --> 00:41:13.707
+Listo.
+
+00:41:13.727 --> 00:41:19.634
+Yo estudio, estudio, estudio, suena el
+timbre, el teléfono, todo eso,
+
+00:41:21.876 --> 00:41:22.397
+y...
+
+00:41:23.626 --> 00:41:24.107
+C.P.U.
+
+00:41:24.127 --> 00:41:28.711
+Rodríguez ignora olímpicamente todos los
+pedidos de interrupción
+
+00:41:32.375 --> 00:41:37.320
+porque no desea ser interrumpido por nadie
+
+00:41:39.162 --> 00:41:39.783
+con ningún
+
+00:41:41.024 --> 00:41:47.731
+agente externo ni la puerta ni el teléfono
+no quiere saber nada de nada con
+
+00:41:49.093 --> 00:41:53.177
+ser interrumpido y ese es el mecanismo
+queda sordo
+
+00:41:54.018 --> 00:41:55.400
+a los pedidos de interrupción.
+
+00:41:58.425 --> 00:41:58.906
+Habla bien.
+
+00:42:00.548 --> 00:42:06.858
+Capaz que está en una situación no tan
+extrema porque, a ver, bueno, sí, yo no
+
+00:42:06.959 --> 00:42:09.202
+quiero ser molestado, pero
+
+00:42:10.524 --> 00:42:16.634
+memoria me dijo que iba a venir, a pasar a
+saludarme y si yo no le doy la puerta voy
+
+00:42:16.734 --> 00:42:19.158
+a tener un lío brutal y no sé qué.
+
+00:42:19.679 --> 00:42:21.662
+Y entonces dice, bueno, está.
+
+00:42:22.267 --> 00:42:28.335
+No voy a permitir que sea interrumpido por
+el teléfono, pero sí tengo que
+
+00:42:29.616 --> 00:42:32.901
+aceptar que sea interrumpido por el timbre
+de la puerta.
+
+00:42:34.643 --> 00:42:35.905
+¿Cómo haría C.P.U.
+
+00:42:35.925 --> 00:42:37.527
+Rodríguez para lograr su objetivo?
+
+00:42:37.547 --> 00:42:41.211
+Ya si se caen esos calculares, no puede
+poner esos calculares porque eso lo deja
+
+00:42:41.311 --> 00:42:41.912
+sordo a todo.
+
+00:42:41.932 --> 00:42:44.055
+¿Pero qué podría hacer?
+
+00:42:45.824 --> 00:42:47.006
+Silenciar el teléfono.
+
+00:42:47.366 --> 00:42:52.132
+O va y lo desconecta de una, o le baja la
+campanilla, o el mecanismo que el teléfono
+
+00:42:52.153 --> 00:42:52.813
+le permita.
+
+00:42:53.955 --> 00:42:58.341
+Digamos, apaga el teléfono y deja prendido
+el timbre de la puerta.
+
+00:42:58.922 --> 00:43:03.127
+Si fuera al revés, si fuera que estabas
+prendiendo una llamada importante y un
+
+00:43:03.207 --> 00:43:08.915
+cobrador que iba a venir a cobrar, apagará
+el timbre y dejará encendido el teléfono
+
+00:43:09.015 --> 00:43:09.957
+para que pueda sonar.
+
+00:43:11.258 --> 00:43:15.544
+En ese caso, fíjense que...
+
+00:43:16.300 --> 00:43:19.543
+El bloqueo de los pedidos de interrupción
+es selectivo.
+
+00:43:21.024 --> 00:43:24.408
+Dejo que algunos me interrumpan y que
+otros no.
+
+00:43:26.129 --> 00:43:29.773
+Y lo hago actuando sobre el dispositivo.
+
+00:43:30.173 --> 00:43:34.657
+Actúo sobre el teléfono, actúo sobre el
+timbre.
+
+00:43:35.518 --> 00:43:39.902
+En el ejemplo anterior, estaba actuando
+sobre el CPU Rodríguez.
+
+00:43:40.523 --> 00:43:44.046
+Me ponía los auriculares y no escuchaba
+nada.
+
+00:43:46.304 --> 00:43:49.027
+O sea, son dos formas distintas de
+encarar,
+
+00:43:53.732 --> 00:43:59.317
+digamos, a qué tipo de solicitudes voy a
+atender.
+
+00:44:00.339 --> 00:44:03.201
+Puedo no atender ninguna o puedo atender
+algunas.
+
+00:44:04.223 --> 00:44:10.489
+Para no atender ninguna, la forma más
+sencilla es actuar sobre CPU Rodríguez.
+
+00:44:10.756 --> 00:44:15.882
+Para hacerlo en forma selectiva, tengo que
+actuar sobre las fuentes de los pedidos de
+
+00:44:15.902 --> 00:44:16.322
+interrupción.
+
+00:44:16.563 --> 00:44:19.706
+En este ejemplo, el teléfono y
+
+00:44:23.531 --> 00:44:33.402
+el timbre de la puerta.
+
+00:44:33.422 --> 00:44:33.502
+¿OK?
+
+00:44:33.522 --> 00:44:33.622
+Bien.
+
+00:44:33.642 --> 00:44:34.203
+Démosle
+
+00:44:35.404 --> 00:44:36.966
+una vuelta de tuerca más.
+
+00:44:40.405 --> 00:44:42.848
+Supongamos la siguiente situación.
+
+00:44:44.530 --> 00:44:48.075
+Si ya el tener un teléfono fijo de amigo
+extraño, lo que hay planteado ahora es
+
+00:44:48.095 --> 00:44:55.083
+todavía más extraño, pero bueno, sepan
+disculpar las licencias literarias de
+
+00:44:55.283 --> 00:44:55.944
+este cuento.
+
+00:44:57.326 --> 00:45:02.172
+Supongamos que la casa de Cepedro
+Rodríguez tiene tres teléfonos,
+
+00:45:04.154 --> 00:45:07.719
+no uno, tres.
+
+00:45:07.739 --> 00:45:08.640
+Entonces,
+
+00:45:10.072 --> 00:45:12.095
+Cuando suena el teléfono,
+
+00:45:14.699 --> 00:45:16.241
+tenemos un problema adicional.
+
+00:45:18.885 --> 00:45:22.851
+O sea, hay una solicitud de interrupción
+que supongamos que Pedro Rodríguez está
+
+00:45:22.931 --> 00:45:28.759
+dispuesto a atenderla, con lo cual va a
+terminar la frase que está leyendo, va a
+
+00:45:28.839 --> 00:45:35.008
+marcar hasta dónde llegó y se va a
+disponer a atender la solicitud de
+
+00:45:35.068 --> 00:45:35.549
+interrupción.
+
+00:45:35.569 --> 00:45:38.914
+¿Qué dificultad adicional tengo ahora?
+
+00:45:41.425 --> 00:45:42.726
+¿A cuál contesto?
+
+00:45:42.746 --> 00:45:44.848
+¿A cuál teléfono atiendo?
+
+00:45:44.868 --> 00:45:46.449
+¿Por qué eso no?
+
+00:45:47.450 --> 00:45:51.113
+Si están los tres juntos, en principio
+
+00:45:52.314 --> 00:45:53.896
+no tengo claro cuál es.
+
+00:45:55.577 --> 00:46:00.361
+Y se abren básicamente dos posibles
+maneras de darme cuenta.
+
+00:46:02.964 --> 00:46:06.226
+A ver si a alguien se les ocurre cuáles
+serían esas dos posibles maneras de darse
+
+00:46:06.286 --> 00:46:06.647
+cuenta.
+
+00:46:06.667 --> 00:46:09.809
+¿Probas con todos?
+
+00:46:10.190 --> 00:46:10.470
+Sí.
+
+00:46:11.378 --> 00:46:18.427
+O poner un sonido
+
+00:46:18.487 --> 00:46:20.630
+distinto cada uno, pero por el compañero.
+
+00:46:21.291 --> 00:46:25.156
+O lo que es lo mismo, capaz que en vez de
+sonido distinto le pones una lamparita.
+
+00:46:25.537 --> 00:46:25.897
+Le pones
+
+00:46:27.740 --> 00:46:29.142
+algo del hardware
+
+00:46:30.784 --> 00:46:34.589
+del teléfono que te diga soy yo.
+
+00:46:34.609 --> 00:46:40.677
+El sonido distinto, el ringtone distinto,
+o una lamparita, o algo distinto.
+
+00:46:41.011 --> 00:46:45.637
+que se sacude, yo qué sé, no sé, algo que
+el hardware muestre de por sí mismo cuál
+
+00:46:45.658 --> 00:46:48.261
+es el que está solicitando la
+interrupción,
+
+00:46:49.463 --> 00:46:52.747
+cuál es el que está sonando, y entonces va
+a hacer proveedores y atiende solamente
+
+00:46:52.848 --> 00:46:53.829
+eso.
+
+00:46:54.931 --> 00:46:59.177
+Pero si no tengo formas y son todos
+negros, horribles, igualitos, todos,
+
+00:47:00.999 --> 00:47:05.325
+y no tengo ninguna lamparita, ningún LED,
+ninguna cosa, ningún sonido especial,
+
+00:47:05.525 --> 00:47:10.933
+nada, son los tres igualitos y están todos
+juntos y el sonido sale así medio...
+
+00:47:11.572 --> 00:47:13.354
+imposible de identificar,
+
+00:47:14.876 --> 00:47:16.557
+tengo que hacer lo que planteó acá el
+compañero.
+
+00:47:17.118 --> 00:47:21.202
+Tengo que ir, atiendo el primero, hola,
+hola, no, este no era.
+
+00:47:21.222 --> 00:47:22.584
+Hola, hola, no, este tampoco.
+
+00:47:23.144 --> 00:47:25.587
+Hola, ah, sí, acá, ahí hay.
+
+00:47:25.607 --> 00:47:29.811
+Y ahí comienzo la atención de la
+solicitud.
+
+00:47:30.572 --> 00:47:32.094
+Pero tuve que hacer una etapa previa
+
+00:47:33.816 --> 00:47:37.900
+que fue identificar el dispositivo que
+había pedido la interrupción.
+
+00:47:40.023 --> 00:47:41.585
+En las computadoras pasa lo mismo.
+
+00:47:43.527 --> 00:47:47.631
+Hay situaciones en las cuales tengo que
+identificar cuál es el dispositivo.
+
+00:47:49.293 --> 00:47:51.576
+Y las soluciones que hay también son estas
+dos.
+
+00:47:53.598 --> 00:47:56.601
+Una es que el hardware se identifique de
+alguna manera y
+
+00:47:57.922 --> 00:48:02.527
+la otra no hay más remedio que hacerlo por
+procedimiento, por software.
+
+00:48:02.547 --> 00:48:07.633
+Que es preguntarle a todos en un cierto
+orden o una cierta estrategia
+
+00:48:08.491 --> 00:48:09.913
+que eso después vamos a discutirlas,
+
+00:48:11.274 --> 00:48:16.601
+pero es la forma que tenemos de averiguar
+cuál fue el que hizo el pedido de
+
+00:48:16.621 --> 00:48:29.617
+instrucción.
+
+00:48:29.637 --> 00:48:32.701
+Y para ir terminando con la fábula de
+nuestro amigo,
+
+00:48:35.565 --> 00:48:38.228
+vamos a pensar en un caso concreto.
+
+00:48:38.967 --> 00:48:43.691
+de borde de esta situación de tener que
+identificar el dispositivo.
+
+00:48:46.954 --> 00:48:49.436
+Vamos a imaginarnos ahora que la casa de
+C.P.
+
+00:48:49.456 --> 00:48:49.936
+Rodríguez
+
+00:48:51.478 --> 00:48:56.262
+tiene dos puertas, ¿no?
+
+00:48:56.282 --> 00:48:58.224
+Una puerta principal y una puerta de
+servicio.
+
+00:49:01.086 --> 00:49:02.167
+Y que, por supuesto, tiene
+
+00:49:03.408 --> 00:49:06.190
+botón del timbre en las dos puertas,
+
+00:49:07.932 --> 00:49:08.012
+¿no?
+
+00:49:08.752 --> 00:49:09.793
+pero tiene un solo timbre,
+
+00:49:11.215 --> 00:49:14.718
+que yo puedo tocarlo, el botoncito del
+timbre está en cualquiera de las dos
+
+00:49:14.779 --> 00:49:15.099
+puertas.
+
+00:49:19.904 --> 00:49:21.065
+Primero vamos a pensar
+
+00:49:22.447 --> 00:49:23.488
+que el timbre que
+
+00:49:25.290 --> 00:49:29.294
+tiene las dos puertas en común, digamos,
+el timbre en común que tiene las dos
+
+00:49:29.354 --> 00:49:33.679
+puertas de la casa de Sepúlveda Rodríguez,
+es del tipo ese de, digamos, de...
+
+00:49:34.722 --> 00:49:39.887
+de campanilla continua, esa que golpea una
+campanita, ¿no?
+
+00:49:40.827 --> 00:49:41.328
+Entonces,
+
+00:49:42.669 --> 00:49:43.150
+yo vengo,
+
+00:49:44.971 --> 00:49:47.333
+mientras me apoyen el timbre, el timbre
+suena.
+
+00:49:52.278 --> 00:49:53.319
+Supongamos que eso pasa
+
+00:49:56.481 --> 00:49:59.504
+también en la casa de Pedro Rodríguez.
+
+00:50:00.845 --> 00:50:02.687
+Y pensemos la siguiente situación.
+
+00:50:08.860 --> 00:50:09.962
+Viene
+
+00:50:12.425 --> 00:50:14.267
+Memoria Fernández a la puerta principal,
+
+00:50:15.609 --> 00:50:16.310
+toca timbre y
+
+00:50:18.193 --> 00:50:23.620
+desencadena, digamos, la situación en la
+cual
+
+00:50:28.827 --> 00:50:30.550
+va a atender la puerta a C.P.
+
+00:50:30.570 --> 00:50:31.050
+Rodríguez.
+
+00:50:33.414 --> 00:50:38.040
+Supongamos que mientras está...
+
+00:50:39.033 --> 00:50:44.840
+Mientras está en esa condición atendiendo,
+viene alguien a la puerta de servicio,
+
+00:50:45.060 --> 00:50:48.665
+viene un cobrador a la puerta de servicio,
+toca timbre, y
+
+00:50:50.527 --> 00:50:53.531
+deja, además los cobradores son
+insistentes, se apoyó en el timbre y quedó
+
+00:50:53.591 --> 00:50:53.751
+así.
+
+00:50:54.993 --> 00:51:01.581
+Entonces, Sepúlveda Rodríguez termina de
+atender la puerta,
+
+00:51:03.164 --> 00:51:09.953
+y sabe que tiene que ir a atender la otra
+puerta porque sigue escuchando el timbre o
+
+00:51:10.053 --> 00:51:11.635
+escuchó un segundo timbre.
+
+00:51:12.596 --> 00:51:19.245
+Entonces, termina de atender a Memoria
+Fernández y luego va
+
+00:51:19.886 --> 00:51:21.588
+a atender la otra puerta.
+
+00:51:22.990 --> 00:51:27.596
+Cuando termina de atender la otra puerta,
+recién ahí vuelve a estudiar.
+
+00:51:30.941 --> 00:51:31.281
+Bien.
+
+00:51:33.674 --> 00:51:34.896
+Supongamos ahora
+
+00:51:36.358 --> 00:51:42.266
+que el timbre que tiene la casa de C.
+Pedro Rodríguez no es de esos timbres de
+
+00:51:42.607 --> 00:51:48.435
+campanilla continua, sino que son estos
+timbres más modernos, que son tipo gong, y
+
+00:51:48.635 --> 00:51:51.559
+que cuando uno aprieta hace gong y ta.
+
+00:51:52.741 --> 00:51:56.526
+Y si vos te quedás así, hizo gong una vez
+y listo.
+
+00:51:59.932 --> 00:52:02.776
+Supongamos que esta vuelta en realidad
+vinieron dos acreedores.
+
+00:52:02.836 --> 00:52:05.299
+Esta persona, Sepúlveda Rodríguez, tenía
+algunas deudas.
+
+00:52:07.682 --> 00:52:10.546
+Se ve que había comprado muchos libros
+para estudiar arquitectura y quedó con
+
+00:52:10.646 --> 00:52:11.707
+algunos pendientes ahí.
+
+00:52:13.409 --> 00:52:20.358
+Y entonces aparece el cobrador en la
+primera puerta y como buen cobrador hizo
+
+00:52:21.119 --> 00:52:21.520
+así
+
+00:52:23.342 --> 00:52:26.065
+y se quedó esperando que llegara Sepúlveda
+Rodríguez a abrir.
+
+00:52:27.447 --> 00:52:29.770
+Sonó gong, lo escuchó Sepúlveda Rodríguez.
+
+00:52:30.813 --> 00:52:32.716
+Y entonces comenzó
+
+00:52:35.099 --> 00:52:40.006
+la secuencia de terminar la frase, marcar
+dónde va, ir hasta la puerta.
+
+00:52:40.848 --> 00:52:47.838
+Estando en eso, en la otra puerta llegó un
+segundo cobrador e hizo
+
+00:52:47.878 --> 00:52:48.279
+lo mismo.
+
+00:52:50.121 --> 00:52:53.847
+Se puso así contra el botón.
+
+00:52:53.867 --> 00:52:54.087
+¿Sonó?
+
+00:52:55.788 --> 00:53:01.076
+No, porque el otro señor tenía apretado
+todavía, porque Ezequiel Rodríguez no
+
+00:53:01.156 --> 00:53:03.159
+había llegado a pretenderlo todavía.
+
+00:53:06.423 --> 00:53:10.469
+Entonces, Ezequiel Rodríguez llega a la
+puerta número uno, la abre, atiende, paga
+
+00:53:10.970 --> 00:53:22.266
+con toda tristeza, paga su cuenta, cierra
+la puerta y ¿qué hace?
+
+00:53:22.286 --> 00:53:22.466
+Ajustear.
+
+00:53:22.486 --> 00:53:23.668
+¿Y en la puerta dos qué hay?
+
+00:53:25.252 --> 00:53:26.094
+Un cobrador así.
+
+00:53:28.257 --> 00:53:30.662
+Ustedes saben que los cobradores son
+bastante insistentes, ¿no?
+
+00:53:30.702 --> 00:53:32.385
+O sea, perseverantes.
+
+00:53:32.846 --> 00:53:33.206
+Está así.
+
+00:53:34.408 --> 00:53:36.893
+Y ahí justo llega Memoria Fernández a la
+puerta uno.
+
+00:53:38.516 --> 00:53:42.523
+¿Qué pasa?
+
+00:53:42.543 --> 00:53:44.286
+No va a sonar.
+
+00:53:44.306 --> 00:53:46.450
+Por lo tanto, se podría decir que va a
+tener dos problemas.
+
+00:53:46.649 --> 00:53:50.133
+Va a tener una deuda que se le va a inflar
+y va a tener un lío con la novia de
+
+00:53:50.394 --> 00:53:50.894
+aquellos.
+
+00:53:51.435 --> 00:53:56.782
+No me atendiste la puerta, te fui a
+saludar y decirte suerte para mañana y no
+
+00:53:56.822 --> 00:53:57.323
+me atendiste.
+
+00:53:58.885 --> 00:54:03.090
+Situación dramática para Cepedro
+Rodríguez.
+
+00:54:06.614 --> 00:54:08.657
+Y eso también pasa en las computadoras.
+
+00:54:09.312 --> 00:54:14.099
+Es un poquito distinto este ejemplo de lo
+que ocurre realmente en el mecanismo de
+
+00:54:14.179 --> 00:54:16.902
+Harvard, pero después vamos a ver que algo
+pasa muy parecido.
+
+00:54:20.267 --> 00:54:20.828
+Y aquí estamos.
+
+00:54:20.848 --> 00:54:25.935
+¿Qué tendría que haber hecho Ezequiel
+Rodríguez sabiendo antemano que tiene ese
+
+00:54:25.955 --> 00:54:27.737
+timbre falluto?
+
+00:54:31.682 --> 00:54:35.728
+¿Qué?
+
+00:54:35.748 --> 00:54:38.712
+Ah, está bien, vos a los cobradores tenés
+cortito, ya veo que...
+
+00:54:39.991 --> 00:54:40.391
+Claro.
+
+00:54:41.553 --> 00:54:43.355
+Y toquen buenas veces.
+
+00:54:43.375 --> 00:54:45.237
+No, pero los cobradores, viste, son gente
+pesada.
+
+00:54:45.257 --> 00:54:46.878
+Se pone así hasta que no me atiendan, no
+me voy.
+
+00:54:49.541 --> 00:54:50.602
+Chequear las dos puertas.
+
+00:54:51.223 --> 00:54:51.664
+¿No?
+
+00:54:51.684 --> 00:54:57.209
+Entonces, se produce que es vivo, sabe que
+tiene ese lío, terminó con la primera
+
+00:54:57.250 --> 00:55:04.257
+puerta, va a la segunda, atiende, todo
+bien, cierra la segunda puerta y se
+
+00:55:04.317 --> 00:55:04.898
+va feliz
+
+00:55:06.219 --> 00:55:09.182
+a estudiar.
+
+00:55:09.202 --> 00:55:09.863
+Se va feliz.
+
+00:55:14.737 --> 00:55:21.445
+¿Qué pasó mientras iba caminando de la
+puerta 1 a la puerta 2 si llegó a la
+
+00:55:21.465 --> 00:55:23.247
+puerta 1 un nuevo cobrador?
+
+00:55:23.287 --> 00:55:25.389
+Porque este tipo tiene mucha deuda,
+¿saben?
+
+00:55:27.071 --> 00:55:31.376
+Yo estoy pensando que en realidad son
+deuda de otro tipo, pero no importa.
+
+00:55:31.396 --> 00:55:32.797
+Así, en la puerta 1.
+
+00:55:34.359 --> 00:55:34.820
+¿Qué hacemos?
+
+00:55:36.942 --> 00:55:39.125
+Y bueno, vamos a la puerta 1.
+
+00:55:40.626 --> 00:55:42.128
+Atiendo a la puerta 1.
+
+00:55:42.884 --> 00:55:44.886
+Y ahora sí, me voy a estudiar tranquilo.
+
+00:55:53.636 --> 00:55:53.696
+No.
+
+00:55:53.716 --> 00:55:53.896
+No puedo.
+
+00:55:53.916 --> 00:55:54.016
+Bien.
+
+00:55:54.036 --> 00:55:54.657
+No se angustien.
+
+00:55:55.758 --> 00:55:56.399
+Hay solución.
+
+00:55:57.901 --> 00:55:58.942
+Todo se puede resolver.
+
+00:55:59.923 --> 00:56:04.028
+Pero no vamos a espoliar, porque es algo
+que van a hacer, se va a mantener en
+
+00:56:04.108 --> 00:56:05.649
+práctico, resolver el problema este.
+
+00:56:07.191 --> 00:56:11.676
+Así que no voy a decir cómo es la
+solución, para que ustedes puedan pensarla
+
+00:56:12.365 --> 00:56:15.348
+por sus propios medios.
+
+00:56:17.431 --> 00:56:21.155
+Bien, ¿se entendió esto?
+
+00:56:21.175 --> 00:56:21.735
+¿Se entendió
+
+00:56:23.818 --> 00:56:26.981
+todas las situaciones por las cuales pasó
+nuestro personaje?
+
+00:56:28.082 --> 00:56:30.665
+¿Se entiende?
+
+00:56:30.685 --> 00:56:36.211
+A ver, lo que vamos a hacer a partir de
+ahora, con interrupciones, es tratar de
+
+00:56:36.271 --> 00:56:39.655
+darle un poco más de formalidad
+
+00:56:40.242 --> 00:56:44.809
+a esto, pero en definitiva más o menos ya
+dijimos todo lo que hay que saber de
+
+00:56:44.889 --> 00:56:45.390
+interrupciones.
+
+00:56:46.852 --> 00:56:47.453
+De esto se trata.
+
+00:56:48.875 --> 00:56:52.300
+Se trata de un mecanismo por el cual el
+hardware
+
+00:56:54.203 --> 00:56:56.947
+avisa a la CPU que tiene algo
+
+00:56:58.269 --> 00:57:04.799
+que tiene que ser atendido por la CPU y la
+CPU dispara un mecanismo que le permite
+
+00:57:04.919 --> 00:57:05.760
+justamente
+
+00:57:05.909 --> 00:57:10.455
+realizar rutinas de atención a esas
+solicitudes por parte del hardware
+
+00:57:13.299 --> 00:57:18.886
+y que tienen ciertas reglas, que tienen
+sistemas de prioridad, que tienen
+
+00:57:19.006 --> 00:57:25.174
+mecanismos para identificar quién es el
+que está pidiendo y que en
+
+00:57:27.417 --> 00:57:28.438
+definitiva constituye
+
+00:57:29.640 --> 00:57:31.562
+un mecanismo
+
+00:57:32.555 --> 00:57:37.460
+completo para procesar solicitudes
+externas a la CPU.
+
+00:57:38.181 --> 00:57:42.626
+Pedidos que vienen de afuera de la CPU.
+
+00:57:42.646 --> 00:57:44.047
+A partir de ahora vamos a tratar de
+
+00:57:45.869 --> 00:57:52.576
+formalizar un poco esto, pero van a ver
+que vamos a identificar siempre claramente
+
+00:57:53.938 --> 00:58:00.064
+la parte del cuentito que corresponde a la
+parte, digamos,
+
+00:58:00.652 --> 00:58:02.034
+de la vida informática
+
+00:58:09.284 --> 00:58:09.385
+real.
+
+00:58:09.405 --> 00:58:09.965
+Entonces,
+
+00:58:16.295 --> 00:58:17.596
+vamos a empezar por la definición.
+
+00:58:17.957 --> 00:58:20.160
+Vamos a tratar de dar un par de
+definiciones.
+
+00:58:25.368 --> 00:58:26.850
+Definición de qué es
+
+00:58:28.412 --> 00:58:29.173
+una interrupción.
+
+00:58:40.966 --> 00:58:44.630
+Una interrupción o el mecanismo de
+interrupción es
+
+00:58:46.052 --> 00:58:51.038
+un mecanismo por el cual ocurre una
+alteración del
+
+00:58:52.320 --> 00:58:55.563
+orden lógico de ejecución de
+instrucciones,
+
+00:58:58.187 --> 00:59:05.235
+que es provocada, esa alteración es
+provocada por un evento externo,
+
+00:59:10.598 --> 00:59:12.820
+en forma asincrónica a
+
+00:59:14.121 --> 00:59:15.322
+la ejecución del programa y
+
+00:59:17.885 --> 00:59:19.626
+por fuera del control de éste.
+
+00:59:22.649 --> 00:59:24.491
+La definición tiene los siguientes
+elementos.
+
+00:59:25.992 --> 00:59:28.334
+Alteración del orden lógico
+
+00:59:29.875 --> 00:59:31.577
+de ejecutar instrucciones.
+
+00:59:32.358 --> 00:59:37.903
+Esto, la similitud con el ejemplo que
+vimos es, no sigo leyendo,
+
+00:59:39.284 --> 00:59:40.605
+el libro es el programa.
+
+00:59:41.615 --> 00:59:47.603
+La siguiente sentencia que voy a leer no
+es la que viene a continuación en el
+
+00:59:47.683 --> 00:59:54.131
+libro, sino va a ser lo que yo digo en la
+puerta, en el teléfono, lo que sea.
+
+00:59:54.151 --> 00:59:56.394
+Voy a pasar a ejecutar otras rutinas
+
+00:59:57.656 --> 00:59:59.138
+distintas de estudiar.
+
+01:00:01.681 --> 01:00:08.230
+Entonces, es una alteración de ese orden
+lógico, llamamos orden lógico,
+
+01:00:08.750 --> 01:00:13.077
+porque incluye los saltos que
+eventualmente haya en el programa.
+
+01:00:13.357 --> 01:00:17.985
+O sea, nosotros habitualmente decimos que
+la próxima instrucción a ser ejecutada es
+
+01:00:18.025 --> 01:00:22.011
+la que está a continuación en la memoria,
+pero ¿se acuerdan que si tengo un salto,
+
+01:00:22.672 --> 01:00:23.353
+eso no es tan así?
+
+01:00:23.894 --> 01:00:29.082
+Bueno, orden lógico es incluyendo los
+saltos de acuerdo a la lógica del
+
+01:00:29.162 --> 01:00:29.543
+programa.
+
+01:00:33.708 --> 01:00:36.732
+Es provocado por un agente externo.
+
+01:00:36.753 --> 01:00:41.119
+O sea, no es algo que la CPU lo haga por
+sí mismo.
+
+01:00:42.020 --> 01:00:44.003
+O sea, no es el programa que lo hace.
+
+01:00:44.865 --> 01:00:48.570
+No es un salto, no es una instrucción de
+call, no es una instrucción de jump.
+
+01:00:50.533 --> 01:00:53.157
+Es un salto, sí, porque se pasa a ejecutar
+otra cosa,
+
+01:00:54.399 --> 01:00:56.061
+pero lo provoca un agente externo.
+
+01:00:57.463 --> 01:01:00.087
+Típicamente estamos hablando de la
+entrada-salida.
+
+01:01:01.231 --> 01:01:04.394
+Dispositivos de entrada-salida,
+controlados de entrada-salida, son los que
+
+01:01:04.535 --> 01:01:08.058
+típicamente generan ese evento externo.
+
+01:01:08.078 --> 01:01:10.942
+Y decimos que es asincrónico
+
+01:01:12.483 --> 01:01:13.705
+con la ejecución del programa.
+
+01:01:13.725 --> 01:01:15.146
+¿Esto qué quiere decir?
+
+01:01:16.768 --> 01:01:22.394
+Que en principio, esta alteración del
+orden de ejecución puede suceder en
+
+01:01:22.594 --> 01:01:23.976
+cualquier momento.
+
+01:01:26.759 --> 01:01:30.563
+O sea, no está definido en qué parte del
+libro va a sonar el teléfono.
+
+01:01:31.724 --> 01:01:33.146
+o va a sonar el timbre de la puerta.
+
+01:01:33.908 --> 01:01:34.849
+Puede ser en cualquier momento.
+
+01:01:38.194 --> 01:01:38.916
+Y finalmente,
+
+01:01:40.418 --> 01:01:42.361
+fuera del control del programa.
+
+01:01:42.481 --> 01:01:46.328
+Quiere decir que después vamos a ver que
+en realidad el programa tiene cierto grado
+
+01:01:46.368 --> 01:01:46.808
+de control,
+
+01:01:48.291 --> 01:01:50.735
+pero no puede determinar el momento en que
+ocurre.
+
+01:01:53.179 --> 01:01:56.584
+Puede establecer un cierto marco, pero el
+momento exacto no determina el programa.
+
+01:01:58.994 --> 01:02:01.678
+O sea, el programa no puede hacer nada en
+principio para
+
+01:02:03.420 --> 01:02:05.262
+que eso ocurra o deje de ocurrir.
+
+01:02:07.225 --> 01:02:11.671
+En realidad sí puede hacer que tiene que
+ver con el ejemplo que vimos de ponerse
+
+01:02:11.691 --> 01:02:17.258
+auriculares y ese tipo de cosas que tiene
+un correlato en el mundo de las
+
+01:02:17.318 --> 01:02:17.819
+instrucciones.
+
+01:02:18.640 --> 01:02:21.103
+Pero en principio a lo que voy es
+
+01:02:22.822 --> 01:02:28.931
+Ese evento externo provoca una alteración
+al programa y el programa no puede hacer
+
+01:02:28.991 --> 01:02:30.573
+nada para evitarlo, básicamente.
+
+01:02:31.795 --> 01:02:33.938
+O para determinar en qué momento ocurre.
+
+01:02:37.003 --> 01:02:38.085
+Esas son las definiciones.
+
+01:02:42.030 --> 01:02:45.876
+Otra posible definición sería algo así
+como
+
+01:02:49.501 --> 01:02:53.787
+Podríamos decir que el mecanismo de
+interrupciones es un mecanismo por el cual
+
+01:02:53.827 --> 01:02:59.955
+se logra la ejecución de una rutina de
+software bajo el control del hardware de
+
+01:02:59.995 --> 01:03:00.736
+entrada-salida.
+
+01:03:03.080 --> 01:03:08.567
+O sea, que en el momento en que el
+hardware de entrada-salida lo necesita,
+
+01:03:09.489 --> 01:03:14.175
+logra que se ejecute una pieza de código
+asociada a ese hardware de entrada-salida.
+
+01:03:15.742 --> 01:03:17.364
+Esa es otra definición posible
+
+01:03:18.625 --> 01:03:20.007
+del mecanismo de interrupciones.
+
+01:03:22.830 --> 01:03:24.872
+La primera que vimos capaz que es un poco
+más genérica.
+
+01:03:25.553 --> 01:03:29.457
+La segunda está más focalizada en la
+rutina de atención a la interrupción, que
+
+01:03:29.477 --> 01:03:31.279
+es efectivamente una pieza de código.
+
+01:03:31.319 --> 01:03:35.564
+Es el equivalente a lo que yo hablo en la
+puerta o lo que yo hablo por teléfono.
+
+01:03:37.566 --> 01:03:37.966
+Que es
+
+01:03:39.628 --> 01:03:42.291
+el pedazo de programa, el pedazo de código
+que
+
+01:03:43.793 --> 01:03:44.854
+dialoga
+
+01:03:45.560 --> 01:03:53.975
+específicamente con el dispositivo que
+solicitó la introducción.
+
+01:03:53.995 --> 01:03:54.997
+¿Se entendió?
+
+01:03:55.017 --> 01:04:06.097
+¿Sí?
+
+01:04:06.117 --> 01:04:06.237
+Bueno.
+
+01:04:06.257 --> 01:04:06.357
+Bien.
+
+01:04:06.377 --> 01:04:06.758
+Bien.
+
+01:04:15.277 --> 01:04:19.404
+Bueno, comencemos entonces ahora a repasar
+los distintos elementos del
+
+01:04:21.307 --> 01:04:24.612
+mecanismo de interrupción usados en las
+computadoras.
+
+01:04:24.632 --> 01:04:28.137
+¿Cómo se implementa esta definición que
+hemos dado?
+
+01:04:31.142 --> 01:04:34.988
+Y entonces comencemos por decir, por
+hablar de lo que es
+
+01:04:36.390 --> 01:04:37.993
+el pedido de interrupción.
+
+01:04:47.052 --> 01:04:48.734
+El pedido de interrupción es
+
+01:04:57.386 --> 01:05:03.114
+el mecanismo por el cual los controladores
+de entrada y salida
+
+01:05:04.596 --> 01:05:09.863
+le avisan a la CPU que necesitan ser
+atendidos, o sea, realizan el pedido.
+
+01:05:11.525 --> 01:05:13.268
+Típicamente eso se hace
+
+01:05:15.230 --> 01:05:16.452
+con una señal
+
+01:05:19.233 --> 01:05:25.262
+que el controlador de entrada-salida
+genera y que, luego vamos a ver, de alguna
+
+01:05:25.402 --> 01:05:27.325
+forma le llega a la CPU.
+
+01:05:29.007 --> 01:05:36.678
+La CPU tiene una entrada, una o más de una
+entrada de pedidos de interrupción y los
+
+01:05:36.738 --> 01:05:41.425
+controladores de entrada-salida tienen una
+salida de pedido de interrupción.
+
+01:05:46.873 --> 01:05:48.936
+Esa salida de pedido de interrupción
+
+01:05:50.958 --> 01:05:56.444
+típicamente se activa cuando se dan
+determinadas condiciones por las cuales el
+
+01:05:58.346 --> 01:06:00.569
+controlador requiere ser atendido.
+
+01:06:01.690 --> 01:06:02.231
+Por ejemplo,
+
+01:06:04.233 --> 01:06:07.277
+supongamos un controlador de
+comunicaciones
+
+01:06:09.059 --> 01:06:11.201
+que va a intercambiar información con otra
+computadora.
+
+01:06:14.565 --> 01:06:20.712
+Por ejemplo, necesita ser atendido, por lo
+tanto genera un pedido de interrupción
+
+01:06:21.147 --> 01:06:25.433
+cuando le llega un nuevo mensaje, por
+ejemplo, un nuevo carácter.
+
+01:06:25.493 --> 01:06:29.559
+Supongamos que es un controlador de Abyte.
+
+01:06:29.579 --> 01:06:34.366
+Le llega un nuevo carácter, pide
+interrupción para que la CPU esté enterado
+
+01:06:34.406 --> 01:06:38.753
+que llegó un nuevo carácter.
+
+01:06:38.773 --> 01:06:43.920
+Ese mismo controlador, por ejemplo, cuando
+la CPU le escribe un carácter para
+
+01:06:44.020 --> 01:06:47.205
+transmitir, cuando termina de
+transmitirlo,
+
+01:06:48.620 --> 01:06:53.007
+genera un pedido de interrupción para
+avisarle a la CPU, terminé de transmitir
+
+01:06:53.027 --> 01:06:53.749
+lo que me pediste.
+
+01:06:56.012 --> 01:06:57.234
+Un controlador de teclado,
+
+01:06:59.157 --> 01:07:02.623
+por ejemplo, solicita un pedido de
+interrupción, solicita una interrupción
+
+01:07:02.864 --> 01:07:05.408
+cuando detecta que alguien aprieta una
+tecla.
+
+01:07:07.331 --> 01:07:12.119
+Y típicamente los controladores de teclado
+también piden interrupción cuando detectan
+
+01:07:12.239 --> 01:07:14.543
+que soltamos la tecla.
+
+01:07:18.995 --> 01:07:19.496
+Entonces,
+
+01:07:21.439 --> 01:07:26.126
+puede haber múltiples motivos por los
+cuales un controlador de entrada a salida
+
+01:07:26.146 --> 01:07:28.289
+va a solicitar interrupción.
+
+01:07:29.431 --> 01:07:33.757
+Pero típicamente, todas esas pedidas de
+interrupción se canalizan por la misma
+
+01:07:33.877 --> 01:07:39.346
+señal eléctrica, por la misma línea,
+digamos, que se va en el bus de control,
+
+01:07:39.746 --> 01:07:40.427
+típicamente,
+
+01:07:41.769 --> 01:07:43.011
+que sale
+
+01:07:43.919 --> 01:07:47.904
+Esa señal que sale del controlador de
+entrada y salida y entra a la CPU.
+
+01:07:48.325 --> 01:07:49.667
+Por ahora pongamos que entra a la CPU.
+
+01:07:49.687 --> 01:07:55.234
+¿Ok?
+
+01:07:55.254 --> 01:07:56.155
+Normalmente,
+
+01:08:00.341 --> 01:08:01.743
+la señal de
+
+01:08:03.565 --> 01:08:07.010
+pedido de interrupción generada por el
+controlador de entrada y salida va a estar
+
+01:08:07.110 --> 01:08:11.496
+en 1, va a estar en alto, va a estar en
+activo, hasta tanto...
+
+01:08:12.286 --> 01:08:19.055
+ocurra alguna situación por la cual el
+controlador de entrada-salida entienda que
+
+01:08:19.135 --> 01:08:19.736
+fue atendido.
+
+01:08:24.382 --> 01:08:28.587
+El entender que fue atendido, eso depende
+del controlador.
+
+01:08:30.389 --> 01:08:37.379
+Por ejemplo, hay controladores que se dan
+por atendidos, pongamos el caso
+
+01:08:37.419 --> 01:08:40.082
+de vuelta del controlador de comunicación
+en serie,
+
+01:08:40.838 --> 01:08:45.144
+Hay controladores que se dan por atendido
+cuando se les lee el registro de estado.
+
+01:08:47.047 --> 01:08:50.973
+Típicamente en el registro de estado de un
+controlador de entrada y salida hay una
+
+01:08:51.133 --> 01:08:53.336
+copia del valor de esa salida.
+
+01:08:54.297 --> 01:08:59.084
+El pedido de interrupción es un bit
+también del registro de estado.
+
+01:09:01.788 --> 01:09:07.997
+Entonces, cuando yo leo el registro de
+estado, se da por satisfecho y apaga, baja
+
+01:09:08.017 --> 01:09:09.259
+a cero el pedido de interrupción.
+
+01:09:11.028 --> 01:09:16.295
+Hay controladores que, por ejemplo, si la
+interrupción la pidieron porque recibieron
+
+01:09:16.355 --> 01:09:16.956
+un carácter,
+
+01:09:18.598 --> 01:09:23.605
+recién dan por atendido el pedido cuando
+es leído el registro de datos de entrada.
+
+01:09:26.368 --> 01:09:28.191
+No alcanza con leer el registro de estado.
+
+01:09:28.451 --> 01:09:35.000
+Tengo que leer el registro de entrada de
+datos y ahí recién el controlador baja el
+
+01:09:35.080 --> 01:09:35.821
+pedido de interrupción.
+
+01:09:37.944 --> 01:09:39.786
+Hay controladores que...
+
+01:09:40.947 --> 01:09:48.074
+requiere la escritura en un registro
+especial para apagar el bit
+
+01:09:48.374 --> 01:09:51.217
+de pedido de interrupción, o sea, la señal
+de pedido de interrupción.
+
+01:09:56.322 --> 01:10:02.168
+Entonces, los controladores de entrada y
+salida que tienen manejo de interrupción
+
+01:10:02.388 --> 01:10:04.630
+normalmente levantan
+
+01:10:05.831 --> 01:10:08.794
+el pedido, ponen a uno su salida de pedido
+
+01:10:09.348 --> 01:10:16.078
+Y ese 1 permanece ahí en el tiempo hasta
+que pase algo, o sea, hasta que la CPU
+
+01:10:16.679 --> 01:10:18.642
+haga algo.
+
+01:10:18.662 --> 01:10:21.346
+En definitiva, el programa que está
+corriendo la CPU,
+
+01:10:22.768 --> 01:10:27.115
+o sea, esa pieza de código que va a
+atender al dispositivo haga algo
+
+01:10:27.175 --> 01:10:32.843
+específico que normalmente está en la hoja
+de datos de la especificación técnica del
+
+01:10:32.923 --> 01:10:36.148
+controlador que dice, bueno, yo para...
+
+01:10:36.635 --> 01:10:42.561
+darme por atendido para bajar el pedido de
+interrupción, tiene que suceder esto, o
+
+01:10:42.661 --> 01:10:44.503
+esto, o aquello.
+
+01:10:44.523 --> 01:10:48.808
+Y si el programa, si la rutina de atención
+no hace eso,
+
+01:10:50.049 --> 01:10:59.139
+él sigue con la manito levantada pidiendo
+interrupción.
+
+01:10:59.159 --> 01:10:59.259
+Bien.
+
+01:10:59.279 --> 01:11:01.461
+Eso es en materia de pedido de
+interrupción.
+
+01:11:03.213 --> 01:11:05.596
+Eso es equivalente al timbre de la puerta,
+a
+
+01:11:07.158 --> 01:11:08.980
+la campanilla del teléfono.
+
+01:11:10.262 --> 01:11:13.406
+El teléfono es el control de entrada y
+salida y la campanilla es el pedido.
+
+01:11:14.988 --> 01:11:17.712
+El teléfono sigue sonando hasta que lo
+atiendas, básicamente.
+
+01:11:18.493 --> 01:11:22.718
+Bueno, en realidad el teléfono fijo tiene
+un cierto periodo, si atendiste ante él te
+
+01:11:22.738 --> 01:11:26.083
+corta por sí mismo, pero bueno.
+
+01:11:26.103 --> 01:11:30.148
+El timbre no, especialmente si es un
+acreedor, ese funciona hasta que atiendas.
+
+01:11:32.491 --> 01:11:34.474
+Vamos a ver ahora la detección
+
+01:11:38.600 --> 01:11:39.301
+del pedido.
+
+01:11:43.166 --> 01:11:45.750
+La detección es lo que hace en principio
+la CPU.
+
+01:11:45.930 --> 01:11:47.693
+Después vamos a ver que hay alguna otra
+alternativa.
+
+01:11:47.793 --> 01:11:54.903
+Pero por ahora pensemos que es una entrada
+de la CPU a la cual yo conecto los pedidos
+
+01:11:54.943 --> 01:11:58.449
+de interrupción que salen de los controles
+de entrada y salida.
+
+01:12:00.532 --> 01:12:01.553
+Y las CPUs
+
+01:12:02.022 --> 01:12:02.423
+tienen
+
+01:12:03.985 --> 01:12:12.616
+dos variantes del mecanismo de detección.
+
+01:12:12.636 --> 01:12:18.804
+Pueden detectar por nivel o por flanco.
+
+01:12:18.824 --> 01:12:20.887
+Se llama detección por nivel
+
+01:12:23.010 --> 01:12:27.937
+cuando la forma de saber si hay un pedido
+de introducción pendiente es fijarse el
+
+01:12:27.997 --> 01:12:30.460
+estado actual de esa entrada.
+
+01:12:31.655 --> 01:12:37.944
+Si el estado actual de esa entrada es 1,
+la CPU dice hay un pedido de interrupción
+
+01:12:38.065 --> 01:12:38.505
+pendiente.
+
+01:12:41.570 --> 01:12:43.693
+Eso es detección por nivel.
+
+01:12:45.556 --> 01:12:46.858
+La detección por flanco
+
+01:12:48.981 --> 01:12:55.731
+dice que hay un pedido de interrupción si
+ocurre una transición de 0
+
+01:12:56.192 --> 01:12:59.637
+a 1 en la entrada de pedido de
+interrupción.
+
+01:13:01.135 --> 01:13:06.962
+O sea, lo que importa no es el estado
+actual, sino lo que importa es que existió
+
+01:13:08.043 --> 01:13:08.924
+la transición.
+
+01:13:16.013 --> 01:13:19.657
+Esta es la parte que es distinto el
+ejemplo de la vida cotidiana con
+
+01:13:21.580 --> 01:13:22.661
+la realidad informática.
+
+01:13:24.583 --> 01:13:28.408
+Por ejemplo, dijimos que el que hacía eso
+era el timbre.
+
+01:13:30.430 --> 01:13:33.615
+Y en realidad, el timbre es el que pide.
+
+01:13:35.677 --> 01:13:37.440
+En los sistemas de computación, el
+
+01:13:38.882 --> 01:13:40.384
+pedido siempre es por nivel.
+
+01:13:41.165 --> 01:13:44.069
+Los controles de entrada y salida trabajan
+siempre por nivel.
+
+01:13:44.610 --> 01:13:48.015
+Dejan arriba la salida hasta que alguien
+los atienda.
+
+01:13:49.717 --> 01:13:56.547
+Lo que es por nivel, como el timbre de
+campanilla continua, o por flanco, como el
+
+01:13:56.667 --> 01:13:58.750
+timbre de campana,
+
+01:14:00.164 --> 01:14:02.928
+Es la detección.
+
+01:14:02.948 --> 01:14:09.937
+Esa es la única diferencia que hay entre
+el ejemplo como la vida
+
+01:14:09.997 --> 01:14:10.357
+misma y
+
+01:14:13.041 --> 01:14:16.425
+lo que sucede en la práctica de las
+computadoras.
+
+01:14:16.485 --> 01:14:23.754
+Acá lo que es distinto es la detección,
+por nivel o por flanco.
+
+01:14:23.774 --> 01:14:29.462
+Pero tiene exactamente el mismo problema
+que describimos en el ejemplo.
+
+01:14:29.482 --> 01:14:29.682
+¿No?
+
+01:14:30.961 --> 01:14:34.685
+Dado que, en definitiva, todas las
+salidas, los controles de entrada y
+
+01:14:34.765 --> 01:14:37.709
+salida, terminan siendo un OR cableado
+
+01:14:39.030 --> 01:14:43.896
+colocado a la entrada del pedido de
+interrupción, que suele ser una sola.
+
+01:14:44.777 --> 01:14:48.121
+Vamos a ver después que hay otras
+alternativas, pero pensemos en una sola.
+
+01:14:48.581 --> 01:14:53.347
+Si tengo múltiples controles de entrada y
+salida, voy a tener un OR cableado a esa
+
+01:14:53.387 --> 01:14:53.807
+entrada.
+
+01:14:55.209 --> 01:14:57.051
+Si esa entrada es por flanco,
+
+01:14:58.753 --> 01:14:59.854
+¿qué sucede
+
+01:15:00.695 --> 01:15:07.788
+Si un controlador pidió interrupción y
+mientras no fue atendido, otro controlador
+
+01:15:07.928 --> 01:15:08.750
+pidió interrupción.
+
+01:15:11.415 --> 01:15:16.224
+La primer pedido de interrupción hizo
+mover de 0 a 1
+
+01:15:17.907 --> 01:15:18.929
+la entrada de interrupción.
+
+01:15:19.550 --> 01:15:22.315
+Con lo cual, si lo miramos...
+
+01:15:32.504 --> 01:15:36.908
+Acá vino el primer pedido y esto hizo que
+esta subiera.
+
+01:15:38.189 --> 01:15:39.210
+Hubiera un flanco.
+
+01:15:40.692 --> 01:15:43.054
+Pero acá apareció otro pedido y
+
+01:15:44.375 --> 01:15:46.117
+como este todavía no había bajado,
+
+01:15:49.360 --> 01:15:50.982
+este en realidad,
+
+01:15:53.084 --> 01:15:56.207
+este fue el 1, este es el 2 y esta es la
+entrada.
+
+01:15:56.587 --> 01:15:59.710
+Esta es la entrada del pedido de
+interrupción.
+
+01:16:01.023 --> 01:16:05.689
+Esta transición de 0 a 1 provocó una
+transición de 0 a 1 en la entrada de la
+
+01:16:05.709 --> 01:16:06.710
+CPU.
+
+01:16:06.750 --> 01:16:07.772
+Acá la CPU entendió que
+
+01:16:09.914 --> 01:16:10.595
+había un pedido.
+
+01:16:11.416 --> 01:16:16.002
+Pero mientras fue a atenderlo y logró que
+este señor bajara su pedido de
+
+01:16:16.042 --> 01:16:16.563
+interrupción,
+
+01:16:17.924 --> 01:16:18.605
+este señor
+
+01:16:22.110 --> 01:16:22.230
+subió.
+
+01:16:22.250 --> 01:16:23.351
+Como es un orcableado,
+
+01:16:24.593 --> 01:16:29.459
+acá hay un 0 ahora, pero acá sigue
+habiendo un 1.
+
+01:16:29.479 --> 01:16:30.220
+Con lo cual aquí sigue habiendo un 1.
+
+01:16:31.583 --> 01:16:36.469
+este flanco que está aquí del controlador
+2 la CPU no lo vio
+
+01:16:38.251 --> 01:16:39.993
+y lo que es peor no lo vio
+
+01:16:41.514 --> 01:16:46.901
+y como no lo vio no atendió al controlador
+2 el controlador 2 nunca va a bajar su
+
+01:16:47.661 --> 01:16:50.405
+pedido de interrupción y por lo tanto el
+mecanismo de interrupción quedó bloqueado
+
+01:16:50.425 --> 01:16:50.445
+y
+
+01:16:52.527 --> 01:16:52.947
+no tiene más
+
+01:16:54.729 --> 01:16:58.794
+porque si el controlador 1 vuelve a
+interrumpir ahora tampoco se entera nadie
+
+01:17:00.796 --> 01:17:01.337
+o sea
+
+01:17:02.093 --> 01:17:06.858
+Lo que contamos en el ejemplo con las
+campanas de GON pasa acá.
+
+01:17:09.061 --> 01:17:13.605
+No por la forma en que se genera, sino por
+la forma en que se detecta el PIB de
+
+01:17:13.625 --> 01:17:14.586
+interrupción.
+
+01:17:14.606 --> 01:17:16.749
+Sí.
+
+01:17:16.769 --> 01:17:21.294
+Sí.
+
+01:17:21.314 --> 01:17:26.479
+No, justamente como acá el compañero
+pregunta si como es un OR cableado no
+
+01:17:26.499 --> 01:17:29.022
+habría un cortocircuito cuando prenden
+dos.
+
+01:17:29.102 --> 01:17:29.923
+No, en realidad.
+
+01:17:30.292 --> 01:17:32.916
+El potencial cortocircuito es cuando uno
+estuviera en 0 y el otro estuviera en 1.
+
+01:17:33.897 --> 01:17:35.880
+Pero el error cableado justamente resuelve
+eso.
+
+01:17:36.981 --> 01:17:42.629
+El error cableado te permite unir salidas
+porque en realidad solamente van a estar
+
+01:17:42.669 --> 01:17:44.452
+activas las que están en 1.
+
+01:17:46.615 --> 01:17:50.981
+Las demás están flotantes, o sea, las que
+quieren ser están en 1.
+
+01:17:52.143 --> 01:17:54.426
+Entonces funciona como error cableado por
+ese motivo.
+
+01:17:55.570 --> 01:17:59.375
+La implementación de ese orcableado es un
+poquito distinta de la implementación que
+
+01:17:59.415 --> 01:18:02.439
+vimos, pero conceptualmente hace lo mismo.
+
+01:18:02.459 --> 01:18:17.558
+O sea, no se quema nada, no te preocupes.
+
+01:18:17.578 --> 01:18:17.658
+¿Ok?
+
+01:18:17.678 --> 01:18:17.798
+Bueno.
+
+01:18:17.818 --> 01:18:18.439
+Sigamos.
+
+01:18:27.734 --> 01:18:28.635
+Vamos a ver ahora
+
+01:18:36.321 --> 01:18:37.583
+el mecanismo de atención.
+
+01:18:37.603 --> 01:18:45.930
+¿Qué
+
+01:18:46.050 --> 01:18:46.731
+sucede
+
+01:18:48.892 --> 01:18:51.955
+en la CPU cuando se detecta un pedido de
+interrupción?
+
+01:18:53.657 --> 01:18:57.640
+Y vamos a hacer el caso normal, digamos,
+que está todo bien.
+
+01:18:58.362 --> 01:18:59.884
+No, CPU Rodríguez
+
+01:19:01.266 --> 01:19:05.612
+no tiene los auriculares, está el teléfono
+prendido, el timbre prendido, todo para
+
+01:19:05.672 --> 01:19:06.673
+atender.
+
+01:19:08.516 --> 01:19:09.097
+Entonces,
+
+01:19:12.702 --> 01:19:20.052
+cuando llega el pedido de interrupción, la
+CPU hace el equivalente
+
+01:19:20.092 --> 01:19:25.840
+de lo que nuestro amigo CPU Rodríguez
+hacía al terminar de leer la frase en la
+
+01:19:25.920 --> 01:19:26.901
+cual estaba.
+
+01:19:28.062 --> 01:19:33.449
+¿Qué traducción puede tener esa acción?
+
+01:19:33.489 --> 01:19:33.990
+Sí,
+
+01:19:35.853 --> 01:19:38.336
+termina de ejecutar la instrucción en
+curso.
+
+01:19:41.240 --> 01:19:41.861
+Termina
+
+01:19:44.204 --> 01:19:45.005
+instrucción en
+
+01:19:47.449 --> 01:19:47.869
+curso.
+
+01:19:51.254 --> 01:19:57.242
+Esto en realidad es la consecuencia de lo
+que en realidad pasa.
+
+01:20:00.209 --> 01:20:05.977
+Lo que en realidad pasa es que el pedido
+de interrupción, la existencia de un
+
+01:20:06.037 --> 01:20:06.858
+pedido de interrupción,
+
+01:20:08.480 --> 01:20:09.221
+se chequea
+
+01:20:10.603 --> 01:20:12.566
+al final del ciclo de instrucción.
+
+01:20:12.846 --> 01:20:14.168
+Antes de empezar un nuevo fetch,
+
+01:20:16.291 --> 01:20:20.357
+se chequea en la etapa final, ya sea el
+execute o el write o el que corresponde a
+
+01:20:20.377 --> 01:20:24.943
+la etapa final del ciclo de instrucción.
+
+01:20:24.963 --> 01:20:26.385
+Lo que se ve de afuera,
+
+01:20:26.922 --> 01:20:31.928
+es que sin importar dónde caiga el pedido
+de interrupción, la instrucción se
+
+01:20:31.988 --> 01:20:32.369
+termina.
+
+01:20:34.111 --> 01:20:38.537
+Y el efecto es, no quedan instrucciones
+por medio camino, o sea, se termina
+
+01:20:38.637 --> 01:20:39.338
+completamente.
+
+01:20:39.898 --> 01:20:43.022
+Se guarda el resultado, donde corresponda,
+todo termina bien.
+
+01:20:45.506 --> 01:20:48.489
+Y ahí comienza el mecanismo de
+
+01:20:51.433 --> 01:20:52.094
+atender
+
+01:20:53.996 --> 01:20:54.617
+el pedido.
+
+01:20:56.437 --> 01:21:00.823
+Y al igual que nuestro personaje marcaba
+
+01:21:03.547 --> 01:21:05.650
+hasta dónde había llegado, ¿con
+
+01:21:07.072 --> 01:21:07.973
+cuál objetivo?
+
+01:21:09.495 --> 01:21:12.840
+Con el objetivo de volver y continuar
+desde ese punto.
+
+01:21:12.880 --> 01:21:14.562
+Aquí
+
+01:21:17.487 --> 01:21:18.127
+se salva
+
+01:21:20.971 --> 01:21:22.073
+la dirección...
+
+01:21:24.635 --> 01:21:25.116
+de la próxima
+
+01:21:26.337 --> 01:21:38.230
+instrucción.
+
+01:21:38.250 --> 01:21:42.154
+Y cuando hablo de salvar la dirección de
+la próxima instrucción, es la próxima
+
+01:21:42.214 --> 01:21:44.576
+instrucción que iba a ser ejecutada.
+
+01:21:45.537 --> 01:21:50.283
+Eso incluye que si fue un salto lo último
+que ejecutó, la dirección es hacia donde
+
+01:21:50.383 --> 01:21:50.743
+iba.
+
+01:21:52.613 --> 01:21:57.179
+O sea, típicamente va a ser la que está a
+continuación de la memoria, pero si es un
+
+01:21:57.200 --> 01:22:01.926
+salto y es un salto que se haya ejecutado,
+en caso que sea condicional, va a ser a
+
+01:22:01.986 --> 01:22:02.848
+donde tenía que ir.
+
+01:22:07.895 --> 01:22:07.975
+¿Ok?
+
+01:22:07.995 --> 01:22:11.099
+El siguiente paso de este mecanismo
+
+01:22:13.322 --> 01:22:15.105
+consiste en
+
+01:22:20.873 --> 01:22:22.215
+identificar...
+
+01:22:23.056 --> 01:22:30.748
+el dispositivo por hardware
+
+01:22:30.768 --> 01:22:33.012
+o sea en el caso que el mecanismo sea por
+hardware
+
+01:22:35.596 --> 01:22:35.877
+voy
+
+01:22:37.079 --> 01:22:44.170
+a identificar el dispositivo en definitiva
+obtener la identificación
+
+01:22:52.992 --> 01:22:54.313
+Después vamos a explayarnos en
+
+01:22:55.715 --> 01:22:57.977
+cómo se hace esta identificación por
+hardware.
+
+01:22:58.218 --> 01:23:04.424
+Por ahora, estamos de una forma enumerando
+los pasos que se dan
+
+01:23:06.066 --> 01:23:08.729
+para atender un pedido de interrupción.
+
+01:23:12.112 --> 01:23:14.195
+Una vez que tengo identificado el
+dispositivo
+
+01:23:15.536 --> 01:23:22.103
+o en su defecto identificada la entrada
+del pedido de interrupción en forma
+
+01:23:22.183 --> 01:23:22.864
+general,
+
+01:23:23.873 --> 01:23:27.419
+Si no tengo forma de identificar por
+hardware, lo va a hacer el software.
+
+01:23:27.439 --> 01:23:31.365
+Pero ahí sí, en ese caso usaré la
+identificación de la entrada de pedido de
+
+01:23:31.385 --> 01:23:31.826
+introducción.
+
+01:23:34.149 --> 01:23:38.116
+Tengo que obtener la dirección de la
+rutina.
+
+01:23:44.706 --> 01:23:45.347
+Obtiene
+
+01:23:47.330 --> 01:23:47.991
+dirección
+
+01:23:50.796 --> 01:23:51.737
+de la rutina.
+
+01:23:53.590 --> 01:23:59.999
+de atención a la interrupción.
+
+01:24:08.191 --> 01:24:11.776
+Las siglas en inglés que típicamente se
+usan son ISR,
+
+01:24:14.340 --> 01:24:20.268
+que significa Interrupt Service Routine,
+rutina de servicio de la interrupción.
+
+01:24:20.469 --> 01:24:23.513
+Se puede hablar de rutina de atención,
+rutina de servicio, es lo mismo.
+
+01:24:24.337 --> 01:24:26.600
+La sigla más usada en inglés es ISR.
+
+01:24:29.103 --> 01:24:33.528
+Nosotros muchas veces le hablamos de
+rutina de atención a la interrupción.
+
+01:24:33.588 --> 01:24:34.690
+Eso obtiene la dirección.
+
+01:24:37.734 --> 01:24:37.934
+Que
+
+01:24:39.556 --> 01:24:42.359
+la dirección está asociada a la
+identificación del dispositivo.
+
+01:24:42.379 --> 01:24:46.324
+Si no tengo una identificación del
+dispositivo, será la dirección de la
+
+01:24:46.404 --> 01:24:49.348
+rutina genérica de pedidos de
+interrupción.
+
+01:24:50.105 --> 01:24:55.653
+Pero siempre tengo una dirección de una
+rutina que va a procesar el pedido de
+
+01:24:55.673 --> 01:25:04.807
+interrupción.
+
+01:25:04.827 --> 01:25:14.041
+A continuación, lo que hace CPU es
+enmascarar
+
+01:25:15.023 --> 01:25:17.226
+las interrupciones.
+
+01:25:23.281 --> 01:25:25.484
+La palabra enmascarar o enmascara,
+
+01:25:28.147 --> 01:25:29.709
+aquí equivale a deshabilitar.
+
+01:25:30.790 --> 01:25:33.093
+O sea, lo que está haciendo es
+deshabilitar las interrupciones,
+
+01:25:33.794 --> 01:25:34.916
+deshabilitar los pedidos.
+
+01:25:34.956 --> 01:25:38.700
+Es el equivalente de ponerse los
+auriculares.
+
+01:25:38.720 --> 01:25:42.565
+¿Por qué se habla de enmascarar?
+
+01:25:46.330 --> 01:25:50.976
+Bueno, el mecanismo equivalente de los
+auriculares de C. Pedro Rodríguez en las
+
+01:25:51.056 --> 01:25:51.837
+CPUs,
+
+01:25:52.289 --> 01:25:59.460
+físicas, digamos, consiste en que hay un
+bit en el registro de estado
+
+01:25:59.540 --> 01:26:00.341
+del procesador
+
+01:26:02.204 --> 01:26:02.484
+que
+
+01:26:03.686 --> 01:26:13.200
+es el bit que indica si las interrupciones
+están habilitadas para la CPU.
+
+01:26:13.220 --> 01:26:16.885
+Y en realidad lo que hace en el paso de
+detección,
+
+01:26:18.368 --> 01:26:18.668
+este,
+
+01:26:20.656 --> 01:26:27.766
+Si quieren, más bien acá, cuando chequea
+el pedido de interrupción, no chequea
+
+01:26:29.068 --> 01:26:30.731
+el estado de la entrada o
+
+01:26:32.413 --> 01:26:33.334
+del flanco.
+
+01:26:34.296 --> 01:26:40.525
+Chequea el AND de eso con el bit que está
+en el registro de estado.
+
+01:26:42.748 --> 01:26:43.729
+Si ese bit está en 1,
+
+01:26:45.031 --> 01:26:47.755
+el AND da lo que dé la detección.
+
+01:26:48.997 --> 01:26:50.359
+Pero si ese bit está en 0,
+
+01:26:51.605 --> 01:26:55.249
+Por más que haya un pedido de
+interrupción, el AND va a dar cero y
+
+01:26:55.429 --> 01:26:59.773
+entonces a los efectos de la CPU no hay
+pedido de interrupción ninguno.
+
+01:27:02.156 --> 01:27:03.617
+Este es el equivalente de los auriculares.
+
+01:27:03.637 --> 01:27:03.978
+¿Por qué?
+
+01:27:04.118 --> 01:27:07.702
+Porque bloquea todo pedido de
+interrupción.
+
+01:27:08.362 --> 01:27:12.306
+No escucha a nadie.
+
+01:27:12.327 --> 01:27:13.708
+Bien.
+
+01:27:13.728 --> 01:27:14.969
+Lo que hace la CPU
+
+01:27:16.351 --> 01:27:17.992
+durante el proceso de
+
+01:27:19.334 --> 01:27:20.515
+desencadenar
+
+01:27:21.473 --> 01:27:27.302
+la atención de la interrupción, uno de los
+pasos es justamente poner en cero ese bit.
+
+01:27:29.446 --> 01:27:32.891
+Y con eso logra que no se acepten más
+interrupciones.
+
+01:27:36.217 --> 01:27:38.881
+Ahora vamos a volver porque vamos a
+explicar por qué hace eso.
+
+01:27:40.083 --> 01:27:41.165
+Y el último paso es
+
+01:27:43.088 --> 01:27:43.569
+saltar
+
+01:27:45.311 --> 01:27:48.156
+a la rutina de atención.
+
+01:28:31.943 --> 01:28:36.428
+Vamos a profundizar un poco más por qué
+mascara las interrupciones, por qué hace
+
+01:28:36.508 --> 01:28:39.110
+eso.
+
+01:28:39.130 --> 01:28:40.572
+La razón es la siguiente.
+
+01:28:42.754 --> 01:28:43.475
+En realidad,
+
+01:28:48.300 --> 01:28:50.422
+hay un punto muy importante en todo esto,
+
+01:28:52.144 --> 01:28:52.604
+que es
+
+01:28:55.847 --> 01:28:57.789
+la propia definición que dimos de
+
+01:28:59.111 --> 01:29:00.432
+mecanismo de interrupciones.
+
+01:29:01.188 --> 01:29:05.435
+El programa que es interrumpido no sabe
+que fue interrumpido.
+
+01:29:06.897 --> 01:29:08.079
+No tiene forma de controlarlo.
+
+01:29:09.661 --> 01:29:14.228
+Él estaba ejecutando feliz y contento, le
+sacaban la CPU y pasaban a ejecutar otro
+
+01:29:14.248 --> 01:29:14.509
+código.
+
+01:29:16.031 --> 01:29:18.455
+La rutina de atención.
+
+01:29:20.558 --> 01:29:27.930
+Entonces hay un problema ahí, que es el
+contexto del programa
+
+01:29:27.970 --> 01:29:28.731
+interrumpido.
+
+01:29:45.772 --> 01:29:48.035
+¿Qué se le llama el contexto del programa?
+
+01:29:48.455 --> 01:29:53.421
+El contexto del programa es el valor que
+tienen todas sus variables.
+
+01:29:56.345 --> 01:30:00.150
+Todos los resultados intermedios que
+almacenó la memoria, todos, eso es el
+
+01:30:00.290 --> 01:30:01.311
+contexto del programa.
+
+01:30:01.331 --> 01:30:02.613
+E incluye
+
+01:30:04.175 --> 01:30:07.579
+todos los valores que almacenan los
+registros de la CPU.
+
+01:30:08.720 --> 01:30:10.042
+Que a todos los efectos son variables.
+
+01:30:11.023 --> 01:30:14.007
+Pueden ser variables temporales,
+transitorias.
+
+01:30:15.303 --> 01:30:18.548
+Que muchas veces ni siquiera el
+programador es consciente de eso, el de
+
+01:30:18.588 --> 01:30:20.050
+alto nivel, porque lo hace el compilador
+eso.
+
+01:30:21.853 --> 01:30:24.697
+Pero cuando nosotros hacemos programación
+de bajo nivel tenemos que tener cuidado
+
+01:30:24.717 --> 01:30:28.082
+porque ese contexto es contexto del
+programa interrumpido.
+
+01:30:31.227 --> 01:30:36.155
+La rutina de atención a la interrupción es
+una pieza de código, es un software.
+
+01:30:37.837 --> 01:30:41.102
+Para ejecutar seguramente va a precisar
+registros.
+
+01:30:42.004 --> 01:30:44.247
+Guardar cosas temporales en registros.
+
+01:30:45.425 --> 01:30:48.628
+hacer cuentas intermedias, yo qué sé, no
+sé cuántas cosas va a tener que hacer.
+
+01:30:50.650 --> 01:30:55.915
+No más, para leer el registro de estado
+del controlador, precisa el registro AX o
+
+01:30:55.975 --> 01:30:58.638
+el registro AL, porque la instrucción IN
+no usa otro.
+
+01:31:00.240 --> 01:31:02.642
+No tengo otra forma de leer la
+entrada-salida.
+
+01:31:07.127 --> 01:31:09.589
+Por lo tanto, yo necesito
+
+01:31:11.551 --> 01:31:13.693
+que el contexto ese sea preservado.
+
+01:31:17.403 --> 01:31:19.105
+Hay una parte del contexto que
+
+01:31:20.766 --> 01:31:23.069
+el software no puede salvar por sí mismo y
+
+01:31:24.350 --> 01:31:29.996
+es la única parte del contexto que por lo
+menos el procesador Intel, Intel hace una
+
+01:31:30.056 --> 01:31:35.862
+más, una de más, pero en general los
+procesadores solamente salvan un pedacito
+
+01:31:35.902 --> 01:31:41.848
+del contexto muy particular, que es la
+única parte que no puede salvar el
+
+01:31:41.948 --> 01:31:43.369
+software de la rutina de atención.
+
+01:31:43.389 --> 01:31:45.992
+¿Cuál es ese contexto que no puede salvar?
+
+01:31:48.284 --> 01:31:50.987
+La FLAX, bueno, el compañero dice la FLAX.
+
+01:31:51.247 --> 01:31:53.229
+Es cierto que Intel salva la FLAX.
+
+01:31:54.611 --> 01:31:56.293
+Pero, por ejemplo, el profesor de Rigno lo
+hace.
+
+01:31:57.234 --> 01:31:57.774
+Y funciona.
+
+01:31:58.936 --> 01:32:02.119
+No es necesario.
+
+01:32:02.139 --> 01:32:02.600
+Es cómodo.
+
+01:32:04.021 --> 01:32:09.667
+Pero no es estrictamente necesario.
+
+01:32:09.687 --> 01:32:12.250
+¿Cuál es lo que sí es estrictamente
+necesario que haga el hardware?
+
+01:32:18.642 --> 01:32:20.084
+El puntero de instrucción.
+
+01:32:20.965 --> 01:32:23.749
+O sea, esto que puse como el paso 2.
+
+01:32:24.590 --> 01:32:25.971
+La dirección de la posición de
+instrucción.
+
+01:32:27.173 --> 01:32:31.839
+Esto es el programa que va a ser llamado
+para atender la pedida de introducción.
+
+01:32:31.859 --> 01:32:32.900
+No tiene ni idea de dónde está.
+
+01:32:33.941 --> 01:32:36.104
+No tiene forma de saberlo.
+
+01:32:36.124 --> 01:32:37.626
+Si no lo hace el hardware, no lo hace
+nadie.
+
+01:32:38.708 --> 01:32:42.372
+Pero el resto de los registros, incluyendo
+el registro de banderas, el registro de
+
+01:32:42.392 --> 01:32:45.396
+estado del procesador, lo podría llegar a
+hacer la rutina de atención.
+
+01:32:46.157 --> 01:32:48.480
+En el caso de Intel, lo hace el hardware.
+
+01:32:49.388 --> 01:32:50.369
+pero en otros casos no.
+
+01:32:52.992 --> 01:32:58.518
+Entonces, la primera actividad que va a
+tener que tener la rutina de atención a la
+
+01:32:58.939 --> 01:33:01.962
+interrupción, ¿cuál va a ser?
+
+01:33:01.982 --> 01:33:07.629
+Va a tener que, de alguna manera, salvar
+el contexto que implica salvar los
+
+01:33:07.709 --> 01:33:10.993
+registros que va a precisar usar para
+poder ejecutar.
+
+01:33:12.734 --> 01:33:13.615
+Ahí, por ejemplo,
+
+01:33:14.957 --> 01:33:19.362
+Intel tiene la ventaja para el programador
+
+01:33:19.510 --> 01:33:20.772
+de brindarnos un stack,
+
+01:33:21.993 --> 01:33:24.436
+donde se hace bastante fácil hacer eso.
+
+01:33:26.278 --> 01:33:30.063
+Los profesores Riggs no tienen stack, pero
+terminamos implementando un stack por
+
+01:33:30.083 --> 01:33:33.106
+software para poder hacerlo y terminamos
+en la misma.
+
+01:33:34.167 --> 01:33:34.728
+Lo más cómodo.
+
+01:33:37.471 --> 01:33:37.932
+Ahora bien,
+
+01:33:40.455 --> 01:33:44.860
+dijimos que es la primera actividad que
+tiene que hacer la rutina de atención e
+
+01:33:45.000 --> 01:33:45.501
+interrupción.
+
+01:33:47.573 --> 01:33:53.959
+¿Qué pasaría si cuando voy a empezar a
+ejecutar la primera instrucción viene otra
+
+01:33:54.040 --> 01:33:54.560
+interrupción?
+
+01:33:56.522 --> 01:33:58.844
+Supongamos la mayor prioridad, por ahora,
+aunque todavía no discutimos las
+
+01:33:58.884 --> 01:33:59.305
+prioridades.
+
+01:34:01.607 --> 01:34:08.474
+Pasaría al mismo mecanismo y pasaría a
+ejecutarse la rutina de la segunda que
+
+01:34:08.554 --> 01:34:08.975
+interrumpió.
+
+01:34:11.377 --> 01:34:12.858
+Y estaría salvando el contexto
+
+01:34:14.941 --> 01:34:16.382
+del programa principal
+
+01:34:17.881 --> 01:34:22.567
+sin que necesariamente haya usado el
+contexto del anterior, con lo cual
+
+01:34:25.831 --> 01:34:30.257
+se puede generar fácilmente un lío de que
+quede el contexto destruido.
+
+01:34:32.540 --> 01:34:33.521
+Si yo no le doy tiempo a
+
+01:34:35.243 --> 01:34:39.789
+la primera rutina de atención a que logre
+salvar el contexto del problema principal
+
+01:34:39.809 --> 01:34:45.496
+y establezca su contexto para que luego
+sea salvado por eventualmente una segunda
+
+01:34:45.576 --> 01:34:47.078
+interrupción que venga a continuación,
+
+01:34:48.205 --> 01:34:51.048
+yo puedo llegar a tener problemas
+
+01:34:52.489 --> 01:34:52.729
+con
+
+01:34:55.332 --> 01:34:57.034
+la consistencia del contexto.
+
+01:34:59.136 --> 01:34:59.937
+Para evitar eso,
+
+01:35:02.739 --> 01:35:06.063
+el mecanismo de hardware deshabilita las
+interrupciones
+
+01:35:07.264 --> 01:35:10.967
+y entonces la rutina de atención se
+comienza siempre a ejecutar con las
+
+01:35:11.007 --> 01:35:11.948
+instrucciones deshabilitadas.
+
+01:35:11.968 --> 01:35:11.988
+Y
+
+01:35:13.230 --> 01:35:16.693
+salvo que yo expresamente deshabilite,
+
+01:35:17.568 --> 01:35:18.809
+van a estar deshabilitadas.
+
+01:35:21.112 --> 01:35:21.192
+¿Ok?
+
+01:35:22.173 --> 01:35:27.218
+Eso me va a permitir garantizar de que yo
+voy a poder salvar todo el contexto que
+
+01:35:27.298 --> 01:35:32.864
+precise y recién ahí, si quiero, habilito
+las interrupciones para que me interrumpa
+
+01:35:32.904 --> 01:35:33.204
+otro.
+
+01:35:36.968 --> 01:35:38.850
+Esa es la razón por la cual
+
+01:35:41.973 --> 01:35:45.897
+los procesadores deshabilitan las
+interrupciones antes de invocar a la
+
+01:35:45.957 --> 01:35:46.798
+rutina de atención.
+
+01:35:47.858 --> 01:35:52.683
+Por una razón muy similar a esa, los
+procesadores arrancan cuando uno se
+
+01:35:52.723 --> 01:35:56.527
+enciende, arrancan siempre con las
+interrupciones enmascaradas.
+
+01:35:56.567 --> 01:35:58.789
+O sea, no aceptan interrupciones.
+
+01:36:00.091 --> 01:36:09.501
+Y si uno no las habilita, no andan
+directamente.
+
+01:36:09.521 --> 01:36:09.621
+Bien.
+
+01:36:09.641 --> 01:36:11.443
+¿Hasta aquí se entendió más o menos?
+
+01:36:11.463 --> 01:36:11.623
+¿Sí?
+
+01:36:11.743 --> 01:36:13.265
+¿Preguntas?
+
+01:36:13.285 --> 01:36:13.545
+Sí.
+
+01:36:35.362 --> 01:36:42.513
+Sí, el problema tenés es que, suponete,
+
+01:36:42.533 --> 01:36:45.617
+para hacerla peor, suponete que la
+interrupción es de sí mismo,
+
+01:36:46.939 --> 01:36:50.024
+se interrumpe de vuelta el mismo, ¿no?
+
+01:36:50.144 --> 01:36:54.270
+Tenés una instancia que salva el contexto
+del programa principal y después vos usas
+
+01:36:54.290 --> 01:36:57.114
+una instancia anterior, ¿no?
+
+01:36:57.134 --> 01:36:57.595
+Por ejemplo.
+
+01:36:58.817 --> 01:37:04.325
+Entonces, eso te puede generar algún
+problema por la secuencia, porque vos en
+
+01:37:04.485 --> 01:37:05.166
+realidad
+
+01:37:05.939 --> 01:37:09.823
+No vas a haber atendido la primera
+interrupción y vas a estar atendiendo la
+
+01:37:09.963 --> 01:37:10.804
+segunda interrupción
+
+01:37:12.145 --> 01:37:13.326
+del mismo evento.
+
+01:37:13.346 --> 01:37:13.827
+Ponele.
+
+01:37:13.847 --> 01:37:17.430
+Porque no hay, digamos, vos no sabes en
+principio cuál interrupción te viene.
+
+01:37:18.471 --> 01:37:22.235
+Supongamos que tenés un control en trasera
+que viene ráfaga, ¿no?
+
+01:37:22.255 --> 01:37:24.737
+Te manda todo junto rapidito.
+
+01:37:25.738 --> 01:37:28.982
+Si vos no, digamos, aceptás la
+interrupción de una manera u otra, vas
+
+01:37:29.042 --> 01:37:34.427
+capaz que hay que dar vuelta la secuencia
+porque perdés el contexto de la instancia.
+
+01:37:36.010 --> 01:37:39.855
+Cosas por el estilo pueden pasar.
+
+01:37:39.875 --> 01:37:41.396
+Entonces, para prevenir todo ese tipo de
+cosas,
+
+01:37:42.738 --> 01:37:44.020
+lo dejan en manos del programador.
+
+01:37:45.081 --> 01:37:46.703
+No es que lo prohíban.
+
+01:37:46.863 --> 01:37:51.348
+Vos podés habilitar las introducciones,
+pero ya controlando en qué momento lo
+
+01:37:51.429 --> 01:37:51.669
+hacés
+
+01:37:53.571 --> 01:37:56.294
+y si querés hacerlo.
+
+01:37:56.314 --> 01:37:59.318
+Esto hay que tener mucho cuidado,
+especialmente
+
+01:38:01.728 --> 01:38:06.694
+En los sistemas, en programas, o sea, en
+ambientes donde yo tenga rutinas de
+
+01:38:06.734 --> 01:38:12.701
+interrupción variadas, tengo que tener
+mucho cuidado de que no me quedarme en una
+
+01:38:12.761 --> 01:38:16.246
+rutina de atención de interrupción
+esperando por un evento que corresponde a
+
+01:38:16.306 --> 01:38:17.787
+otra rutina de interrupción.
+
+01:38:17.928 --> 01:38:18.428
+Por ejemplo,
+
+01:38:19.710 --> 01:38:20.791
+yo digo,
+
+01:38:22.774 --> 01:38:25.216
+tengo que esperar,
+
+01:38:26.878 --> 01:38:28.140
+digamos, no sé, supongamos, pongo un
+ejemplo.
+
+01:38:28.525 --> 01:38:35.114
+Si me llega un cierto carácter por un
+controlador de serie de comunicaciones,
+
+01:38:35.174 --> 01:38:39.400
+tengo que esperar un carácter nuevo hasta
+10
+
+01:38:40.622 --> 01:38:42.705
+milisegundos y si no, doy error.
+
+01:38:44.508 --> 01:38:48.473
+Y yo dije, ah, está bien, cuando me llega
+el primer carácter me quedo esperando en
+
+01:38:48.513 --> 01:38:52.319
+la rutina de atención a que llegue el
+segundo y cuento 10 milisegundos con un
+
+01:38:52.439 --> 01:38:54.702
+contador de tiempo que tenga una tercera
+interrupción.
+
+01:38:55.643 --> 01:38:58.346
+Bueno, si yo no habilite esas
+interrupciones, nunca voy a contar el
+
+01:38:58.406 --> 01:38:58.646
+tiempo.
+
+01:39:00.168 --> 01:39:02.430
+Con lo cual, voy a quedar eternamente
+allí.
+
+01:39:04.292 --> 01:39:08.677
+Entonces, hay que tener algún cuidado y,
+sinceramente,
+
+01:39:10.519 --> 01:39:13.923
+para el nivel que pretendemos que ustedes
+adquieren en este curso, les
+
+01:39:15.144 --> 01:39:16.286
+sugiero no usar
+
+01:39:17.787 --> 01:39:22.713
+rutinas de atención que tienen que ser
+interrumpidas por otras rutinas de
+
+01:39:22.733 --> 01:39:23.153
+atención.
+
+01:39:23.723 --> 01:39:27.527
+O sea, evitar ese tipo de lógicas porque
+son bastante complicadas.
+
+01:39:29.269 --> 01:39:33.072
+Muchas veces son muy elegantes porque a
+veces se puede resolver muy fácil un
+
+01:39:33.112 --> 01:39:33.693
+problema, pero
+
+01:39:35.135 --> 01:39:36.536
+hay que saber hacerlo.
+
+01:39:36.796 --> 01:39:37.657
+Es medio complicadito.
+
+01:39:39.879 --> 01:39:41.221
+Bien, ¿más preguntas?
+
+01:39:48.628 --> 01:39:50.490
+Bueno, vamos a profundizar ahora
+
+01:39:52.647 --> 01:40:02.321
+En lo que habíamos comentado de la
+identificación por hardware.
+
+01:40:02.341 --> 01:40:10.353
+O mejor dicho, vamos a empezar por la
+identificación del dispositivo.
+
+01:40:10.373 --> 01:40:11.034
+Y el primer
+
+01:40:13.137 --> 01:40:15.060
+caso que vamos a ver es por hardware.
+
+01:40:20.272 --> 01:40:23.815
+Para identificar el dispositivo que
+interrumpe por hardware
+
+01:40:25.556 --> 01:40:34.124
+hay distintas alternativas,
+
+01:40:34.144 --> 01:40:34.284
+varias.
+
+01:40:34.304 --> 01:40:36.846
+Una podría ser, por ejemplo,
+
+01:40:42.251 --> 01:40:42.951
+múltiples
+
+01:40:46.134 --> 01:40:46.694
+líneas de
+
+01:40:48.336 --> 01:40:49.857
+entrada de pedido.
+
+01:40:56.333 --> 01:41:00.076
+Por ejemplo, la CPU tiene ocho entradas de
+pedido de interrupción.
+
+01:41:01.758 --> 01:41:05.401
+Entonces yo tengo cinco controladores,
+conecto el primer controlador a la entrada
+
+01:41:05.641 --> 01:41:08.704
+uno, el otro a la entrada dos, a la
+entrada tres, cuatro y cinco.
+
+01:41:08.784 --> 01:41:09.064
+Listo.
+
+01:41:10.325 --> 01:41:13.508
+Si el pedido de interrupción viene por la
+entrada dos, ya sé que fue el controlador
+
+01:41:13.568 --> 01:41:13.989
+número dos.
+
+01:41:14.549 --> 01:41:15.670
+Si viene por la entrada cuatro,
+
+01:41:18.353 --> 01:41:18.633
+fue el cuarto.
+
+01:41:18.653 --> 01:41:18.733
+¿No?
+
+01:41:18.753 --> 01:41:24.518
+Entonces, la forma de saber qué
+controlador me interrumpe es saber por
+
+01:41:24.678 --> 01:41:25.699
+cuál entrada
+
+01:41:26.455 --> 01:41:29.360
+vino el pedido de interrupción.
+
+01:41:29.380 --> 01:41:30.641
+Eso es una manera.
+
+01:41:32.665 --> 01:41:33.205
+A su vez,
+
+01:41:35.990 --> 01:41:38.313
+esto tiene dos variantes, se podría decir.
+
+01:41:38.574 --> 01:41:39.716
+Una variante que es
+
+01:41:41.138 --> 01:41:41.659
+líneas
+
+01:41:43.521 --> 01:41:44.343
+independientes.
+
+01:41:49.190 --> 01:41:51.934
+El ejemplo que puse, tengo ocho entradas
+separadas.
+
+01:41:53.337 --> 01:41:54.218
+O podría ser
+
+01:41:55.447 --> 01:41:56.608
+líneas codificadas.
+
+01:42:03.858 --> 01:42:10.146
+En una época era muy común tratar de
+ahorrar patitas de los integrados porque
+
+01:42:10.166 --> 01:42:14.251
+había una dificultad mecánica en construir
+los integrados con muchas patitas.
+
+01:42:15.272 --> 01:42:17.435
+Hoy eso ya está más que superado.
+
+01:42:19.678 --> 01:42:24.184
+Pero este tipo de cosas se vio bastante a
+los principios de la era de los
+
+01:42:24.224 --> 01:42:25.065
+microprocesadores.
+
+01:42:26.328 --> 01:42:33.017
+Por ejemplo, para tener 16 entradas
+distintas de pedido de interrupción, para
+
+01:42:33.098 --> 01:42:35.261
+atender hasta 16 controladores distintos,
+
+01:42:36.823 --> 01:42:37.404
+en vez de usar 16
+
+01:42:39.166 --> 01:42:43.752
+líneas de entrada separadas, patitas en
+definitiva del integrado separadas,
+
+01:42:44.974 --> 01:42:51.203
+uso 4 y pongo un codificador externo que
+codifique el de 16 en 4 bits.
+
+01:42:52.224 --> 01:42:54.227
+Entonces, lo que me presenta es
+
+01:42:55.489 --> 01:42:56.250
+el número
+
+01:42:57.091 --> 01:43:03.301
+de la línea real que está pidiendo, me la
+presenta codificada en la CPU y de esa
+
+01:43:03.341 --> 01:43:08.709
+manera me ahorro patitas el integrado de
+la CPU.
+
+01:43:08.729 --> 01:43:11.894
+Claro, a costa de poner un codificador
+externo.
+
+01:43:12.014 --> 01:43:12.695
+Bueno, por definitiva,
+
+01:43:13.977 --> 01:43:15.500
+todo se puede.
+
+01:43:15.520 --> 01:43:19.706
+Actualmente ese problema, como digo, está
+superado y si todavía se usa ese tipo de
+
+01:43:19.726 --> 01:43:22.811
+cosas es por razones de compatibilidad o
+por razones que tienen que ver con la
+
+01:43:22.831 --> 01:43:23.352
+historia.
+
+01:43:23.720 --> 01:43:27.607
+Más que por la necesidad de ahorrarnos
+algunas patitas.
+
+01:43:29.250 --> 01:43:32.776
+Bien.
+
+01:43:32.796 --> 01:43:34.199
+Esto es en múltiples líneas.
+
+01:43:34.600 --> 01:43:35.040
+Después,
+
+01:43:40.470 --> 01:43:44.237
+el siguiente mecanismo que vamos a ver,
+tengo un borrador,
+
+01:43:46.381 --> 01:43:48.124
+lo diseñó Intent.
+
+01:43:55.023 --> 01:44:01.233
+para sus primeros microprocesadores de 8
+bits y 16 bits, que es el mecanismo
+
+01:44:10.548 --> 01:44:16.116
+INT-INT-A.
+
+01:44:16.136 --> 01:44:18.961
+El mecanismo INT-INT-A funciona así.
+
+01:44:21.325 --> 01:44:22.887
+Tenemos acá la CPU Intel
+
+01:44:26.090 --> 01:44:27.713
+Tengo acá la memoria.
+
+01:44:31.078 --> 01:44:32.220
+Y supongamos que acá tengo
+
+01:44:34.564 --> 01:44:37.849
+dos controladores de entrada a salida.
+
+01:44:37.889 --> 01:44:47.404
+Esto,
+
+01:44:47.424 --> 01:44:52.873
+como ya sabemos, está conectado por los
+buses de dirección, de datos y de control.
+
+01:45:04.683 --> 01:45:07.907
+y los controladores de entrada salida
+
+01:45:09.469 --> 01:45:18.602
+tienen la salida INT que van a la entrada
+INT
+
+01:45:18.622 --> 01:45:21.426
+de la CPU.
+
+01:45:21.446 --> 01:45:27.013
+Y esto que está acá es en realidad un OR
+cableado, no sea... Vamos a dejarlo
+
+01:45:27.053 --> 01:45:27.474
+distinto
+
+01:45:29.877 --> 01:45:33.462
+para que quede mejor.
+
+01:45:33.482 --> 01:45:34.183
+Esto de acá
+
+01:45:34.400 --> 01:45:36.743
+va por el bus con un OR cableado.
+
+01:45:44.353 --> 01:45:49.620
+Estas son las salidas del pedido de
+interrupción, van con un OR cableado a la
+
+01:45:49.680 --> 01:45:51.502
+entrada del pedido de interrupción de la
+CPU
+
+01:45:53.505 --> 01:45:59.513
+y la CPU tiene una salida llamada INT A
+que va
+
+01:46:00.758 --> 01:46:03.140
+al primer controlador y el controlador
+
+01:46:07.384 --> 01:46:08.745
+a su vez tiene una salida de Int A que va
+al segundo controlador.
+
+01:46:08.765 --> 01:46:13.389
+Cada controlador tiene una entrada de Int
+A y una salida de Int A.
+
+01:46:16.272 --> 01:46:18.354
+Y la conexión del Int A es encascada.
+
+01:46:19.355 --> 01:46:24.039
+Sale el Int A de la CPU, va a la entrada
+del primer controlador, de la salida de
+
+01:46:24.059 --> 01:46:27.642
+Int A del primer controlador va a la
+entrada del segundo, de la salida del
+
+01:46:27.743 --> 01:46:30.445
+segundo va a la entrada del tercero y así
+sucesivamente.
+
+01:46:31.454 --> 01:46:33.537
+Ok, entonces.
+
+01:46:36.922 --> 01:46:39.566
+¿Qué hace la CPU Intel
+
+01:46:41.789 --> 01:46:45.074
+x86 cuando le llega un pedido de
+interrupción, cuando detecta un pedido de
+
+01:46:45.094 --> 01:46:48.258
+interrupción en su entrada INT?
+
+01:46:48.279 --> 01:46:50.802
+Bueno, hace lo que termina de ejecutar la
+instrucción.
+
+01:46:50.822 --> 01:46:56.871
+Y pasa, identifica o salva la dirección IP
+y todo lo demás.
+
+01:46:57.661 --> 01:47:01.045
+Y pasa ahora a identificar el controlador
+de entrada y salida que pidió
+
+01:47:01.085 --> 01:47:01.986
+interrupción.
+
+01:47:02.006 --> 01:47:02.967
+Y como lo hace,
+
+01:47:07.071 --> 01:47:09.313
+pone su salida int a en 1.
+
+01:47:10.495 --> 01:47:13.618
+Activa int a.
+
+01:47:13.638 --> 01:47:15.460
+Y el mecanismo es tal que
+
+01:47:16.881 --> 01:47:22.387
+si este controlador no está pidiendo
+interrupción, debe copiar
+
+01:47:23.789 --> 01:47:26.892
+el valor 1 de la entrada en la salida.
+
+01:47:28.441 --> 01:47:32.826
+y lo mismo deben hacer todos los
+controladores que no están pidiendo
+
+01:47:32.907 --> 01:47:33.387
+interrupción.
+
+01:47:34.689 --> 01:47:39.455
+Pero aquel controlador que sí está
+pidiendo interrupción, supongamos que este
+
+01:47:39.495 --> 01:47:40.376
+dibujo es el primero,
+
+01:47:41.978 --> 01:47:45.883
+debe cortar la propagación del int a hacia
+los demás
+
+01:47:47.545 --> 01:47:50.128
+para ser él solo el que va a contestar
+
+01:47:52.130 --> 01:47:56.035
+y en ese momento colocar en el bus de
+datos
+
+01:47:58.090 --> 01:47:59.031
+Su identificador.
+
+01:48:00.933 --> 01:48:07.138
+Un identificador que en el caso de Intel
+lo propuso de 8 bits.
+
+01:48:07.158 --> 01:48:11.282
+Se lo coloca en la parte, si el bus de
+datos tiene más de 8 bits, lo pone en la
+
+01:48:11.382 --> 01:48:16.567
+parte baja del bus de datos, en los 8 bits
+menos significativos, al momento de
+
+01:48:16.607 --> 01:48:17.848
+recibir el IND A.
+
+01:48:19.470 --> 01:48:23.414
+La CPU hace un ciclo de lectura, como si
+estuviera leyendo de entrada a salida,
+
+01:48:25.235 --> 01:48:27.017
+y obtiene ese ID A.
+
+01:48:27.402 --> 01:48:30.988
+colocado en el bus por el controlador
+entrada-salida.
+
+01:48:33.973 --> 01:48:34.574
+SID
+
+01:48:36.276 --> 01:48:38.380
+es el que va a permitir
+
+01:48:40.924 --> 01:48:41.565
+acceder a
+
+01:48:42.767 --> 01:48:50.119
+la dirección de la rutina de interrupción
+correspondiente a ese controlador
+
+01:48:51.297 --> 01:48:56.705
+que en el caso de Intel, en el caso de
+x86, así como otras arquitecturas, lo hace
+
+01:48:57.045 --> 01:48:58.087
+a través del llamado
+
+01:48:59.709 --> 01:49:00.310
+vector
+
+01:49:01.572 --> 01:49:02.533
+de interrupciones.
+
+01:49:10.264 --> 01:49:11.566
+El vector de interrupciones es
+
+01:49:14.050 --> 01:49:19.718
+un arreglo que está en el primer kilobyte
+de la memoria del 8086
+
+01:49:20.963 --> 01:49:24.407
+que tiene 256 posiciones.
+
+01:49:24.427 --> 01:49:32.056
+Cada posición corresponden a dos palabras
+y esas dos palabras son el puntero FAR
+
+01:49:32.076 --> 01:49:33.118
+a la rutina de introducción.
+
+01:49:34.439 --> 01:49:40.727
+Quiere decir puntero FAR significa nuevo
+valor del Code Segment, nuevo valor del
+
+01:49:40.747 --> 01:49:41.728
+Instruction Pointer.
+
+01:49:41.748 --> 01:49:44.271
+Se acuerdan que los punteros FAR
+
+01:49:44.993 --> 01:49:49.238
+en Intel, están constituidos por dos
+palabras de 16 bits, segmento y
+
+01:49:49.579 --> 01:49:50.240
+desplazamiento.
+
+01:49:50.780 --> 01:49:57.028
+Bueno, aquí dan el valor del segmento de
+código nuevo y el valor del desplazamiento
+
+01:49:57.149 --> 01:49:59.592
+nuevo, donde está la rutina de atención a
+la interrupción.
+
+01:50:00.633 --> 01:50:01.314
+Y el ID
+
+01:50:02.796 --> 01:50:05.039
+no es nada más ni nada menos que el índice
+de ese vector.
+
+01:50:06.861 --> 01:50:13.870
+Por ejemplo, si el ID es 8, va a ir al
+vector de interrupciones de 8 y va a traer
+
+01:50:15.098 --> 01:50:17.542
+el nuevo valor del CS y el nuevo valor del
+IP.
+
+01:50:23.993 --> 01:50:27.999
+Bien, este mecanismo fantástico.
+
+01:50:29.662 --> 01:50:34.951
+Intel dijo con esto la rompo.
+
+01:50:34.971 --> 01:50:36.533
+Bueno, lamentablemente para Intel no fue
+así.
+
+01:50:37.976 --> 01:50:39.418
+Porque pasó dos cosas.
+
+01:50:44.933 --> 01:50:50.778
+Primero lo que pasó fue que en el momento
+en que Intel propone este mecanismo con su
+
+01:50:50.818 --> 01:50:52.460
+microprocesador de 8 bits, el 8080.
+
+01:50:52.500 --> 01:50:52.900
+Yo
+
+01:50:57.004 --> 01:51:02.428
+creo que ya se los comenté, pero en ese
+momento Intel no era el líder del mercado
+
+01:51:02.488 --> 01:51:03.369
+de los microprocesadores.
+
+01:51:05.071 --> 01:51:09.314
+El líder del mercado de los
+microprocesadores de 8 bits era Motorola.
+
+01:51:11.516 --> 01:51:13.658
+Y Motorola no tenía un mecanismo así.
+
+01:51:14.954 --> 01:51:20.020
+O sea, los controladores de entrada y
+salida de Motorola no ponían ningún
+
+01:51:20.180 --> 01:51:21.502
+identificador en ningún lado.
+
+01:51:23.384 --> 01:51:25.928
+No tenían entrada de Inta, tampoco salida
+de Inta.
+
+01:51:26.268 --> 01:51:29.112
+Sí tenían salida de pedido de
+introducción, pero no tenían un mecanismo
+
+01:51:29.172 --> 01:51:29.672
+de este tipo.
+
+01:51:29.692 --> 01:51:33.397
+¿Y qué pasó?
+
+01:51:34.198 --> 01:51:39.585
+Que el mercado de controladores de entrada
+y salida para Motorola era mucho más
+
+01:51:39.645 --> 01:51:43.189
+grande que el que pudo armar Intel, que
+armó tres o cuatro...
+
+01:51:43.642 --> 01:51:47.747
+controladores que hacían esto, pero la
+industria no lo siguió.
+
+01:51:50.892 --> 01:51:59.783
+Porque además hay otro detalle, que es,
+tengo solamente 256 identificadores
+
+01:51:59.843 --> 01:52:00.284
+posibles,
+
+01:52:03.588 --> 01:52:07.894
+pero por ejemplo, el controlador, no sé,
+de...
+
+01:52:09.443 --> 01:52:16.651
+de puerto Ethernet del fabricante A es
+distinto del controlador
+
+01:52:16.691 --> 01:52:20.456
+de Ethernet del fabricante B y por lo
+tanto el software que tiene que correr es
+
+01:52:20.536 --> 01:52:21.157
+distinto.
+
+01:52:23.900 --> 01:52:30.527
+Y para que este procedimiento, este
+mecanismo fuera puro,
+
+01:52:31.529 --> 01:52:33.050
+deberían tener IDs distintos.
+
+01:52:33.070 --> 01:52:33.090
+Y
+
+01:52:34.692 --> 01:52:38.877
+claramente, si yo voy a considerar ID
+distintos los múltiples fabricantes de
+
+01:52:39.059 --> 01:52:41.321
+controles que pueda haber, 256
+
+01:52:42.683 --> 01:52:43.563
+valores no me alcanza.
+
+01:52:45.766 --> 01:52:50.650
+Entonces, como que no era un mecanismo que
+fuera
+
+01:52:52.713 --> 01:52:56.416
+muy eficiente, por decirlo así.
+
+01:52:56.596 --> 01:53:01.761
+El problema fue que no tenía mercado,
+porque Motorola era el líder y pautaba
+
+01:53:02.302 --> 01:53:02.662
+todo.
+
+01:53:03.483 --> 01:53:04.324
+Entonces,
+
+01:53:05.097 --> 01:53:09.242
+La gente que quería construir computadoras
+alrededor del procesador Intel
+
+01:53:10.583 --> 01:53:13.086
+quería usar los controladores que usaba
+Motorola.
+
+01:53:14.248 --> 01:53:16.390
+O que estaban diseñados para trabajar con
+Motorola.
+
+01:53:16.711 --> 01:53:19.274
+O sea, que estaban diseñados para no tener
+Int-A.
+
+01:53:20.055 --> 01:53:22.097
+De hecho, para no tener Int-A, entrada y
+salida.
+
+01:53:22.117 --> 01:53:27.083
+¿Cómo resolvió Intel eso?
+
+01:53:31.748 --> 01:53:31.868
+Bueno.
+
+01:53:31.888 --> 01:53:34.952
+Ya que no puedes con ellos, únete.
+
+01:53:47.909 --> 01:54:00.623
+creo un controlador de interrupción.
+
+01:54:00.643 --> 01:54:04.167
+El controlador de interrupciones es un
+controlador de entrada-salida
+
+01:54:05.788 --> 01:54:07.170
+que maneja pedidos de interrupción.
+
+01:54:13.237 --> 01:54:16.380
+Como controlador de entrada-salida respeta
+
+01:54:16.462 --> 01:54:21.368
+el mecanismo INT-A de Intel.
+
+01:54:21.388 --> 01:54:25.032
+Pero hacia el resto de los controles de
+entrada y salida
+
+01:54:26.654 --> 01:54:30.979
+no exige que tenga INT-A, con lo cual
+acepta pedidos de interrupción simples.
+
+01:54:32.982 --> 01:54:35.305
+Y él se encarga de
+
+01:54:36.886 --> 01:54:41.332
+poner los identificadores para el
+microprocesador, para la CPU.
+
+01:54:42.513 --> 01:54:43.835
+Entonces, ¿cómo se conecta esto?
+
+01:54:43.895 --> 01:54:44.916
+Es algo así.
+
+01:54:46.718 --> 01:54:47.779
+Tengo la CPU.
+
+01:54:50.343 --> 01:54:51.144
+Tengo la memoria.
+
+01:54:57.712 --> 01:55:00.816
+Tengo el controlador de interrupciones.
+
+01:55:00.836 --> 01:55:00.856
+Y
+
+01:55:09.066 --> 01:55:10.869
+tengo los controladores.
+
+01:55:10.909 --> 01:55:15.915
+Simado.
+
+01:55:20.603 --> 01:55:26.692
+Los controladores de entrada y salida
+están acá.
+
+01:55:26.712 --> 01:55:27.473
+Todo esto
+
+01:55:33.762 --> 01:55:36.285
+conectado por los buses, como siempre.
+
+01:55:47.802 --> 01:55:48.703
+Y entonces...
+
+01:55:49.628 --> 01:55:51.710
+este tiene el int para acá
+
+01:55:53.892 --> 01:55:58.577
+y recibe el int a de la CPU.
+
+01:56:00.038 --> 01:56:00.639
+Pero de acá
+
+01:56:04.302 --> 01:56:10.048
+solamente recibe lo que llama IRQ,
+Interrupt Request.
+
+01:56:11.409 --> 01:56:18.336
+O sea, tiene entradas que tiene ese
+controlador, tiene ocho entradas separadas
+
+01:56:18.502 --> 01:56:23.709
+que denomina IRQ0 a IRQ7 son entradas de
+pedido de interrupción.
+
+01:56:26.132 --> 01:56:26.793
+¿Cómo funciona?
+
+01:56:28.635 --> 01:56:33.020
+Cuando un controlador de entrada y salida
+levanta su salida de pedido de
+
+01:56:33.040 --> 01:56:33.541
+interrupción
+
+01:56:35.063 --> 01:56:35.924
+es recibido y
+
+01:56:37.446 --> 01:56:41.852
+se realiza la detección por flanco o por
+nivel en el controlador de interrupciones
+
+01:56:41.872 --> 01:56:45.336
+y entonces el controlador de
+interrupciones
+
+01:56:46.936 --> 01:56:52.164
+le levanta el pedido de interrupciones a
+la CPU y cuando la CPU decide atenderlo,
+
+01:56:52.946 --> 01:56:58.755
+al levantar la INT A, es este controlador
+de interrupciones el que coloca
+
+01:57:00.178 --> 01:57:01.960
+el identificador de ese dispositivo.
+
+01:57:02.722 --> 01:57:05.326
+También es de 8 bits, o sea, esa parte la
+mantuvieron así.
+
+01:57:07.930 --> 01:57:10.154
+Ese identificador que coloca en el bus
+
+01:57:11.977 --> 01:57:14.040
+se configura en un registro
+
+01:57:15.286 --> 01:57:16.928
+del controlador asociado a
+
+01:57:19.692 --> 01:57:23.456
+la entrada IRQ correspondiente.
+
+01:57:23.476 --> 01:57:25.138
+Entonces, ese controlador se encarga
+
+01:57:26.981 --> 01:57:30.906
+o se le pueden configurar los ocho
+identificadores que va a presentar,
+
+01:57:32.107 --> 01:57:36.052
+se le va a configurar si hay detecciones
+por flanco o por nivel en cada una de las
+
+01:57:36.072 --> 01:57:37.334
+entradas en forma independiente, se
+
+01:57:38.575 --> 01:57:40.838
+le va a configurar la prioridad
+
+01:57:42.235 --> 01:57:46.320
+en caso que interrumpan más de uno o uno
+sobre otro,
+
+01:57:47.781 --> 01:57:49.263
+va a establecer la prioridad
+
+01:57:50.504 --> 01:57:51.686
+de atención, o sea,
+
+01:57:53.147 --> 01:57:57.032
+tiene un conjunto de registros bastante
+importante, ese control de entrada y
+
+01:57:57.052 --> 01:58:00.776
+salida, o sea, el control de interrupción
+es pensado como control de entrada y
+
+01:58:00.796 --> 01:58:04.240
+salida, tiene un conjunto bastante
+importante de registros que permiten
+
+01:58:04.500 --> 01:58:08.625
+configurarle el comportamiento a ese
+
+01:58:10.126 --> 01:58:10.707
+controlador.
+
+01:58:11.564 --> 01:58:12.285
+Y de esta manera,
+
+01:58:14.247 --> 01:58:17.071
+yo lo único que le exijo al control de
+entrada y salida es que tenga una salida
+
+01:58:17.111 --> 01:58:17.712
+de prueba de instrucción.
+
+01:58:19.614 --> 01:58:22.277
+Por lo tanto, a partir de ese momento,
+todos los
+
+01:58:24.620 --> 01:58:29.386
+controladores diseñados para
+
+01:58:33.792 --> 01:58:36.475
+los procesadores Motorola también
+sirvieron en Intel.
+
+01:58:40.471 --> 01:58:42.013
+De hecho, el PC
+
+01:58:43.735 --> 01:58:45.477
+tiene dos controladores de 8
+
+01:58:46.759 --> 01:58:52.746
+entradas en cascada, con lo cual en total
+tienen 15 entradas disponibles, porque una
+
+01:58:52.846 --> 01:58:59.174
+se usa como cascada, es decir, una entrada
+de IRQ de uno de los controladores, que en
+
+01:58:59.194 --> 01:59:03.039
+definitiva creo que es el IRQ2, se usa
+para hacer la cascada del segundo
+
+01:59:03.119 --> 01:59:04.200
+controlador.
+
+01:59:04.552 --> 01:59:11.389
+Y entonces, en total disponibles para
+entrada-salida hay 15 IRQs distintas.
+
+01:59:37.981 --> 01:59:40.465
+Bueno, dijimos que esto era por hardware.
+
+01:59:41.686 --> 01:59:52.362
+La otra forma de identificar es por
+software.
+
+01:59:52.402 --> 01:59:56.107
+El equivalente de identificar por hardware
+es lo que comentábamos hoy
+
+01:59:57.349 --> 02:00:01.776
+cuando, por ejemplo, los teléfonos sonaban
+distinto o tenían una lamparita que
+
+02:00:02.016 --> 02:00:03.398
+prendía cuando estaba sonando.
+
+02:00:04.103 --> 02:00:08.069
+De manera tal que, por hardware no más, yo
+podía darme cuenta cuál era el que
+
+02:00:08.089 --> 02:00:08.630
+interrumpía.
+
+02:00:10.232 --> 02:00:12.335
+Si no tengo forma de hacer eso,
+
+02:00:14.218 --> 02:00:17.984
+si no tengo un mecanismo como alguno de
+estos y simplemente, o por ejemplo,
+
+02:00:19.446 --> 02:00:21.849
+no me alcanzan ocho entradas
+
+02:00:23.372 --> 02:00:27.017
+para la cantidad de controladores que
+tengo y voy a tener que hacer OR cableado
+
+02:00:27.057 --> 02:00:29.661
+entre varios controladores a la misma
+entrada,
+
+02:00:31.844 --> 02:00:32.946
+no me va a alcanzar.
+
+02:00:34.192 --> 02:00:38.196
+con ver el identificador asociado a la
+entrada.
+
+02:00:39.778 --> 02:00:43.962
+Porque voy a tener múltiples controladores
+conectados a esa misma entrada.
+
+02:00:45.584 --> 02:00:51.029
+Ya sea por cualquiera de estas
+situaciones, voy a tener que recurrir a la
+
+02:00:51.069 --> 02:00:55.734
+identificación por software, que en
+definitiva es el equivalente de ir y
+
+02:00:55.794 --> 02:00:57.236
+levantar de a uno
+
+02:00:59.118 --> 02:01:01.380
+el teléfono hasta encontrar cuál es el que
+estaba
+
+02:01:02.137 --> 02:01:08.587
+requiriendo lo que estaba llamando.
+
+02:01:08.608 --> 02:01:13.536
+Entonces, cuando tengo la identificación
+por software, la rutina de atención, lo
+
+02:01:15.298 --> 02:01:19.465
+primero que tiene que hacer, o sea, la
+primera actividad que debe realizar la
+
+02:01:19.545 --> 02:01:28.600
+rutina de atención, una vez que salvo el
+contexto, es identificar el dispositivo.
+
+02:01:29.525 --> 02:01:31.527
+¿Cómo hago para identificar el
+dispositivo?
+
+02:01:32.088 --> 02:01:37.453
+Típicamente tengo que leer el registro de
+estado del controlador.
+
+02:01:37.473 --> 02:01:39.015
+¿Se acuerdan que yo les dije?
+
+02:01:40.376 --> 02:01:46.283
+Normalmente hay un bit en el registro de
+estado del controlador que tiene el mismo
+
+02:01:46.363 --> 02:01:48.265
+valor que la salida de pedido de
+interrupción.
+
+02:01:50.027 --> 02:01:53.010
+Entonces voy leyendo y el que tenga ese
+bit prendido
+
+02:01:54.311 --> 02:01:56.173
+va a ser el que está pidiendo y tengo que
+tenderlo.
+
+02:02:00.929 --> 02:02:03.633
+Las rutinas de identificación por software
+
+02:02:05.035 --> 02:02:07.939
+se pueden implementar de distintas
+maneras.
+
+02:02:10.583 --> 02:02:11.144
+Por ejemplo,
+
+02:02:12.826 --> 02:02:15.130
+puedo usar una estrategia, llamémosle,
+
+02:02:16.772 --> 02:02:17.273
+lineal.
+
+02:02:20.878 --> 02:02:26.046
+Cada vez que entro pregunto por el control
+1, si no es pregunto por el 2, si no es
+
+02:02:26.106 --> 02:02:29.130
+pregunto por el 3, si no es pregunto por
+el 4 y así hasta el último.
+
+02:02:31.473 --> 02:02:32.614
+Y listo.
+
+02:02:32.635 --> 02:02:35.719
+Y cuando encuentro uno, lo atiendo y me
+voy.
+
+02:02:35.739 --> 02:02:36.099
+Termino.
+
+02:02:38.642 --> 02:02:38.722
+¿Ok?
+
+02:02:38.742 --> 02:02:40.164
+Esa es la estrategia más sencilla de
+todas.
+
+02:02:40.184 --> 02:02:42.447
+¿No?
+
+02:02:42.828 --> 02:02:45.872
+Es una especie de case, ¿no?
+
+02:02:47.254 --> 02:02:49.937
+O una especie de if and else, ¿no?
+
+02:02:49.957 --> 02:02:53.682
+Donde pregunto si el primero es, si no es
+el segundo, si no es el tercero y así
+
+02:02:53.702 --> 02:02:54.944
+sucesivamente.
+
+02:02:54.964 --> 02:03:00.110
+Cuando encuentro uno que es, lo atiendo y
+listo.
+
+02:03:00.130 --> 02:03:01.412
+¿Qué...
+
+02:03:02.624 --> 02:03:08.311
+Digamos, ¿qué efecto lateral me genera una
+estrategia de software de esas
+
+02:03:08.351 --> 02:03:09.032
+características?
+
+02:03:11.635 --> 02:03:14.980
+¿Qué estoy o qué termino haciendo en
+definitiva?
+
+02:03:23.510 --> 02:03:23.631
+No.
+
+02:03:23.651 --> 02:03:26.054
+Comparado con el hardware, sí, con
+identificar por hardware.
+
+02:03:26.074 --> 02:03:30.319
+Pero cuando tengo más remedio, no es un
+problema de cantidad de instrucciones.
+
+02:03:40.171 --> 02:03:43.675
+¿Qué sucede si siempre empieza a preguntar
+por el mismo?
+
+02:03:43.695 --> 02:03:53.906
+Por el primero.
+
+02:03:53.926 --> 02:03:53.986
+Sí.
+
+02:03:54.006 --> 02:03:55.928
+Definitivamente estás estableciendo una
+jerarquía.
+
+02:03:55.968 --> 02:03:57.630
+Estás estableciendo una prioridad
+
+02:03:59.031 --> 02:04:01.794
+que en caso que además sea muy demandante
+
+02:04:03.056 --> 02:04:06.139
+a alguno de los controladores que están al
+principio de tus preguntas,
+
+02:04:07.400 --> 02:04:09.823
+vas a hacer un desbalanceo en prejuicios
+de demás.
+
+02:04:10.833 --> 02:04:11.254
+O sea,
+
+02:04:12.457 --> 02:04:17.811
+siempre comenzar preguntando por el mismo
+le establece una prioridad de alguna
+
+02:04:17.831 --> 02:04:20.959
+manera a ese o a los primeros.
+
+02:04:20.979 --> 02:04:24.247
+Entonces, un algoritmo lineal tiene el
+problema de que
+
+02:04:25.470 --> 02:04:26.513
+establece jerarquía.
+
+02:04:40.077 --> 02:04:42.479
+¿Conocen algún mecanismo para evitar la
+jerarquía esa?
+
+02:04:42.499 --> 02:04:46.142
+¿Conocen algún procedimiento, algún
+algoritmo que lo evite?
+
+02:04:55.791 --> 02:04:57.253
+¿O se les ocurre alguna forma de evitarlo?
+
+02:05:08.483 --> 02:05:08.823
+Sí.
+
+02:05:08.843 --> 02:05:08.903
+Sí.
+
+02:05:09.794 --> 02:05:11.716
+Pero, ¿y si el primero no fue atendido?
+
+02:05:11.736 --> 02:05:19.366
+¿No es el que pedía?
+
+02:05:19.386 --> 02:05:31.922
+Que vaya rotando, puede ser, ¿sí?
+
+02:05:31.942 --> 02:05:32.783
+¿Cuál es la prioridad?
+
+02:05:33.824 --> 02:05:36.628
+Sí, quizás es medio complicado de
+implementar.
+
+02:05:39.882 --> 02:05:42.526
+Hay un mecanismo muy fácil que se llama
+
+02:05:49.518 --> 02:05:49.759
+round robin.
+
+02:05:49.779 --> 02:05:50.861
+Y cogiste simplemente en
+
+02:05:52.243 --> 02:05:56.009
+la siguiente vez que entro, pregunto por
+el siguiente al último que atendí.
+
+02:05:59.796 --> 02:06:01.959
+Me tengo que acordar simplemente cuál fue
+el último que atendí.
+
+02:06:04.263 --> 02:06:05.265
+Y comienzo con el siguiente.
+
+02:06:07.507 --> 02:06:10.050
+Es un poco más simple que armar una cola
+de prioridades, es eso que planteaba el
+
+02:06:10.090 --> 02:06:10.470
+compañero.
+
+02:06:11.411 --> 02:06:14.114
+Porque acá solamente me tengo que acordar
+de cuál fue el último.
+
+02:06:14.615 --> 02:06:17.658
+Y entro y pregunto por el siguiente.
+
+02:06:18.859 --> 02:06:20.781
+Entonces, de esa manera distribuyo
+
+02:06:22.844 --> 02:06:25.987
+la probabilidad de preguntar por uno antes
+que otro.
+
+02:06:27.889 --> 02:06:31.653
+Como siempre voy a entrar y preguntar por
+el siguiente al último que encontré
+
+02:06:31.693 --> 02:06:35.978
+ocupado o que encontré pidiendo, ese
+mecanismo me asegura
+
+02:06:40.582 --> 02:06:41.423
+mayor
+
+02:06:44.066 --> 02:06:48.571
+equidad en la atención a los
+controladores.
+
+02:06:52.355 --> 02:06:55.659
+Otra variación, otro
+
+02:06:57.741 --> 02:07:02.186
+aspecto de la rutina de atención en el
+punto que tiene que identificar es
+
+02:07:04.409 --> 02:07:04.909
+qué hago
+
+02:07:06.831 --> 02:07:09.154
+después que termino
+
+02:07:09.522 --> 02:07:10.964
+de atender a uno que encontré.
+
+02:07:14.087 --> 02:07:15.589
+Si mi pedido de interrupción es
+
+02:07:18.592 --> 02:07:20.014
+con detección por nivel,
+
+02:07:21.856 --> 02:07:25.160
+lo más fácil es hacer ¿qué?
+
+02:07:25.180 --> 02:07:26.822
+Cuando encontré a uno y lo atendí.
+
+02:07:27.983 --> 02:07:29.525
+¿Qué es lo más fácil de hacer a
+continuación?
+
+02:07:36.172 --> 02:07:38.415
+Eso no lo chequeé del software, eso lo
+chequeé de la CPU.
+
+02:07:41.838 --> 02:07:46.905
+Yo no puedo leer el estado de la entrada
+de pedido de interrupción.
+
+02:07:46.925 --> 02:07:50.791
+No hay forma.
+
+02:07:50.811 --> 02:07:58.882
+Es más fácil.
+
+02:07:58.902 --> 02:07:59.042
+Me voy.
+
+02:07:59.062 --> 02:07:59.223
+Termino.
+
+02:07:59.243 --> 02:08:02.207
+Si hubiera otro pidiendo, ¿qué va a
+suceder?
+
+02:08:04.791 --> 02:08:09.077
+Cuando salgo, cuando termino la rutina de
+interrupción, ¿no?
+
+02:08:09.097 --> 02:08:09.297
+¿No?
+
+02:08:09.682 --> 02:08:11.946
+Va a suceder que hay un nuevo pedido
+porque está pendiente.
+
+02:08:12.427 --> 02:08:13.329
+La entrada está en 1.
+
+02:08:14.050 --> 02:08:16.334
+Por nivel, mientras haya un 1, hay un
+pedido.
+
+02:08:16.956 --> 02:08:17.797
+Voy a entrar de vuelta.
+
+02:08:20.101 --> 02:08:22.666
+Lo encontraré, lo atenderé y me voy.
+
+02:08:26.513 --> 02:08:27.916
+¿Cuánta detección por flanco?
+
+02:08:27.936 --> 02:08:30.120
+¿Esa estrategia funciona?
+
+02:08:35.888 --> 02:08:40.334
+Por lo que vimos hoy, esa estrategia nos
+conduce al desastre.
+
+02:08:41.956 --> 02:08:46.582
+Porque si es por flanco, yo encontré a
+uno, lo atiendo y me voy.
+
+02:08:49.726 --> 02:08:54.872
+Si durante que lo encontré y lo atendí,
+otro pidió interrupción, esa interrupción
+
+02:08:54.892 --> 02:08:56.214
+quedó oculta.
+
+02:08:56.234 --> 02:09:03.383
+Ese flanco quedó oculto detrás del nivel 1
+que quedó la entrada porque
+
+02:09:03.463 --> 02:09:05.085
+el primero que me pidió interrupción
+
+02:09:05.605 --> 02:09:12.334
+no soltó, no bajó, no desactivó su pedido
+hasta que fue atendido y ahí está bien el
+
+02:09:12.354 --> 02:09:16.139
+problema que dejo colgado el mecanismo de
+interrupciones.
+
+02:09:18.783 --> 02:09:22.988
+Con lo cual, claramente la estrategia no
+es lo atiendo y me voy.
+
+02:09:24.931 --> 02:09:28.636
+Por lo menos tengo que ir a revisar los
+demás
+
+02:09:30.238 --> 02:09:34.063
+hasta encontrar si hay otro que está
+pidiendo interrupción, en cuyo caso lo
+
+02:09:34.123 --> 02:09:34.684
+atiendo y
+
+02:09:35.828 --> 02:09:43.017
+Y entonces, en ese caso, bueno, tampoco me
+puedo ir porque podría
+
+02:09:43.037 --> 02:09:45.499
+haber sucedido que otro más abajo esté
+todavía pidiendo interrupción.
+
+02:09:49.484 --> 02:09:50.385
+Está bárbaro.
+
+02:09:50.405 --> 02:09:51.206
+¿Y cómo salgo?
+
+02:10:04.082 --> 02:10:04.502
+¿Por qué?
+
+02:10:06.659 --> 02:10:11.344
+A ver, para la grabación, lo que el
+compañero dice es que la solución es dar
+
+02:10:11.384 --> 02:10:14.348
+una vuelta completa sin encontrar a
+ninguno que haya pedido.
+
+02:10:16.810 --> 02:10:20.975
+Y la pregunta mía es, ¿por qué ella te
+asegura que te puede decir?
+
+02:10:24.739 --> 02:10:26.001
+No.
+
+02:10:26.021 --> 02:10:30.506
+No, suponga que yo arranqué acá, la
+atendí, con eso diste vuelta, cuando vine
+
+02:10:30.546 --> 02:10:31.587
+para acá, este pidió.
+
+02:10:39.987 --> 02:10:40.668
+Vamos a hacer una cosa,
+
+02:10:41.890 --> 02:10:42.931
+vamos a no espolear de todo.
+
+02:10:44.153 --> 02:10:46.016
+La solución del compañero es la solución,
+
+02:10:47.638 --> 02:10:50.602
+pero ahora tienen que pensar por qué.
+
+02:10:50.622 --> 02:10:52.545
+Me tienen que justificar la vez que viene
+por qué.
+
+02:10:53.386 --> 02:10:53.867
+Así que
+
+02:10:57.772 --> 02:11:02.940
+vamos a dejar por acá y el viernes
+retomamos con la explicación que me va a
+
+02:11:02.960 --> 02:11:05.303
+dar el compañero o alguno de ustedes que
+quiera ayudar.
+

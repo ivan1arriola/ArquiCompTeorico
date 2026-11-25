@@ -1,0 +1,6327 @@
+WEBVTT
+
+00:00:01.448 --> 00:00:07.536
+Bueno, se acuerdan que la vez pasada les
+comentaba que estos dos últimos temas que
+
+00:00:07.596 --> 00:00:08.357
+estamos viendo
+
+00:00:10.580 --> 00:00:13.124
+esta semana corresponden a
+
+00:00:14.566 --> 00:00:15.187
+aspectos que
+
+00:00:16.448 --> 00:00:23.839
+podríamos decirles avanzados o que van más
+allá de lo básico de la arquitectura
+
+00:00:23.859 --> 00:00:28.685
+de Walt Newman, que es lo que habíamos
+estado analizando y estudiando hasta el
+
+00:00:28.725 --> 00:00:29.346
+momento.
+
+00:00:30.052 --> 00:00:35.659
+y en particular tienen que ver con
+aspectos de rendimiento o aspectos de cómo
+
+00:00:35.719 --> 00:00:42.909
+lograr que una computadora, en particular
+la CPU en el caso de la vez pasada,
+
+00:00:42.929 --> 00:00:47.074
+ahora ya con el tema de hoy es un concepto
+un poco más amplio que tiene que ver con
+
+00:00:47.135 --> 00:00:51.821
+la computadora en su conjunto, como una
+computadora es capaz de ejecutar más
+
+00:00:52.021 --> 00:00:55.806
+rápido los programas con todas las
+salvedades
+
+00:00:56.562 --> 00:01:01.710
+que mencionamos la vez pasada, hay que
+tener en consideración cuando se dice esto
+
+00:01:01.810 --> 00:01:05.856
+de ejecutar más rápido, porque es un tema
+bastante,
+
+00:01:07.238 --> 00:01:08.741
+bastante, digamos,
+
+00:01:10.684 --> 00:01:15.030
+polémico, por lo menos, comparar los
+rendimientos de las computadoras es todo
+
+00:01:15.070 --> 00:01:20.078
+un arte y de eso hoy, por ejemplo, más
+adelante, cuando demos el concepto, vamos
+
+00:01:20.118 --> 00:01:21.600
+a mencionar un ejemplo al respecto.
+
+00:01:23.123 --> 00:01:24.004
+El otro día,
+
+00:01:25.756 --> 00:01:26.777
+nos abocamos a
+
+00:01:28.159 --> 00:01:29.300
+la tarea de cómo
+
+00:01:30.702 --> 00:01:35.147
+poder ejecutar más instrucciones por ciclo
+de máquina, por ciclo de reloj.
+
+00:01:36.108 --> 00:01:43.036
+Si bien no modificamos o no planteamos
+cómo mejorar o cómo
+
+00:01:43.676 --> 00:01:47.160
+disminuir la cantidad de ciclos de reloj
+necesarios para ejecutar una instrucción,
+
+00:01:48.041 --> 00:01:49.603
+vimos que la técnica de PyBlan
+
+00:01:50.461 --> 00:01:56.167
+que se aplica cuando hay determinadas
+condiciones y tiene cierta efectividad en
+
+00:01:56.247 --> 00:01:59.090
+función de todos los obstáculos
+
+00:02:00.692 --> 00:02:03.815
+que se pueden presentar para el buen
+desempeño del pipeline y cómo están
+
+00:02:03.855 --> 00:02:09.761
+resueltos esos obstáculos, lo que mejoran
+es la capacidad de producción de la CPU
+
+00:02:09.821 --> 00:02:14.726
+respecto a las instrucciones, que son su
+materia prima, por decirlo así.
+
+00:02:14.767 --> 00:02:20.012
+Entonces, mejoramos la cantidad de
+instrucciones por ciclo de reloj.
+
+00:02:20.903 --> 00:02:22.987
+que se podían ejecutar.
+
+00:02:24.108 --> 00:02:24.870
+Hoy vamos a ver
+
+00:02:26.352 --> 00:02:33.504
+otro aspecto que incide directamente en la
+capacidad de proceso de las computadoras.
+
+00:02:34.826 --> 00:02:40.256
+Porque en definitiva, las instrucciones y
+los operandos están almacenados en la
+
+00:02:40.316 --> 00:02:40.676
+memoria.
+
+00:02:42.039 --> 00:02:46.506
+Yo tengo que ir a leerlos a la memoria
+para poder procesarlos, con lo cual
+
+00:02:47.245 --> 00:02:52.274
+Yo podría tener el mejor piling del mundo,
+los mejores recursos de hardware en la
+
+00:02:52.294 --> 00:02:55.239
+CPU, toda la predicción de salto que se
+les ocurra.
+
+00:02:56.382 --> 00:02:58.425
+Si mi memoria es muy lenta y
+
+00:02:59.687 --> 00:03:05.678
+tengo que esperar mucho para leer la
+memoria, para poder acceder o para poder
+
+00:03:05.698 --> 00:03:09.405
+escribir, porque también eso afecta, voy a
+ver...
+
+00:03:11.309 --> 00:03:16.194
+afectada la capacidad de producción, esa
+capacidad de ejecutar instrucciones que en
+
+00:03:16.315 --> 00:03:17.155
+definitiva nos lleva a
+
+00:03:19.418 --> 00:03:24.103
+determinar el rendimiento, la performance
+de una computadora.
+
+00:03:27.046 --> 00:03:31.972
+Y entonces vamos a estar primero
+introduciendo el concepto este de
+
+00:03:31.992 --> 00:03:36.777
+jerarquía de memoria, que es el título de
+este capítulo.
+
+00:03:38.123 --> 00:03:39.745
+Y tiene que ver con lo siguiente.
+
+00:03:39.865 --> 00:03:40.946
+Nosotros ya aproximamos.
+
+00:03:41.387 --> 00:03:44.190
+Cuando vimos memorias, ¿se acuerdan que
+mencionamos?
+
+00:03:44.291 --> 00:03:44.651
+Ok,
+
+00:03:46.593 --> 00:03:50.218
+las memorias SRAM, las que terminaron
+siendo llamándose Static RAM,
+
+00:03:51.780 --> 00:03:55.424
+que ustedes ya estudiaron, o sea que van a
+poder responder fácilmente esta pregunta.
+
+00:03:55.444 --> 00:04:01.191
+¿Cómo se comparaban o cómo se comparan con
+las DRAM, con las Dynamic RAM?
+
+00:04:01.972 --> 00:04:05.717
+Si yo comparo esas dos tecnologías, ¿qué
+puedo decir de una y de otra?
+
+00:04:10.760 --> 00:04:13.623
+Estoy bien a punto que fue una pregunta de
+parcela, así que espero que lo sepan
+
+00:04:13.683 --> 00:04:14.164
+contestar.
+
+00:04:18.708 --> 00:04:20.931
+Sí, la dinámica tiene un refresh.
+
+00:04:20.951 --> 00:04:22.753
+Bien, ¿alguna otra característica?
+
+00:04:22.773 --> 00:04:35.927
+¿No?
+
+00:04:35.947 --> 00:04:37.649
+La dinámica tiene un refresh, punto.
+
+00:04:37.669 --> 00:04:39.170
+Ya está, terminé.
+
+00:04:39.190 --> 00:04:39.771
+Me retiro.
+
+00:04:51.817 --> 00:04:52.358
+¿Nadie más?
+
+00:04:53.119 --> 00:04:56.804
+Lo único que se le ocurrió al compañero es
+mencionar que la dinámica tiene refresh.
+
+00:04:56.824 --> 00:04:58.146
+Que es correcto, es correcto.
+
+00:04:58.166 --> 00:05:00.209
+¿Algo más?
+
+00:05:05.437 --> 00:05:06.919
+¿Eran más baratas las dinámicas?
+
+00:05:06.939 --> 00:05:07.259
+¿Por qué?
+
+00:05:14.089 --> 00:05:17.214
+No, no era por eso.
+
+00:05:17.234 --> 00:05:20.338
+La afirmación tuya es correcta, la
+justificación no.
+
+00:05:21.145 --> 00:05:23.027
+O sea, las de RAM somos baratas,
+
+00:05:24.509 --> 00:05:26.271
+pero por una razón distinta a la que
+decís.
+
+00:05:26.291 --> 00:05:31.577
+¿Por qué?
+
+00:05:31.597 --> 00:05:36.322
+Y la estática también.
+
+00:05:36.342 --> 00:05:41.628
+La estática, en base a qué se construían,
+qué son en definitiva.
+
+00:05:44.031 --> 00:05:46.995
+O si quieren, al revés, capaz que se
+acuerdan más de la dinámica.
+
+00:05:47.015 --> 00:05:49.077
+¿Dónde se almacenaba la información en la
+dinámica?
+
+00:05:54.001 --> 00:05:58.689
+la carga residual, o sea, en un capacitor
+residual que hay que almacena carga en
+
+00:05:59.029 --> 00:05:59.530
+transistor.
+
+00:06:01.553 --> 00:06:05.660
+¿Y las estáticas?
+
+00:06:05.680 --> 00:06:06.942
+En FIFLOPS.
+
+00:06:06.962 --> 00:06:11.309
+Habíamos dicho, en el mejor diseño
+electrónico, ¿cuántos transistores se
+
+00:06:11.349 --> 00:06:19.422
+precisaban para almacenar un bit en un
+FIFLOPS?
+
+00:06:19.442 --> 00:06:19.703
+¿Se acuerdan?
+
+00:06:19.723 --> 00:06:19.823
+Seis.
+
+00:06:20.258 --> 00:06:26.585
+6 era el mínimo electrónicamente razonable
+de almacenar un bit.
+
+00:06:26.605 --> 00:06:29.809
+En cambio, la dinámica en principio
+almacena un bit en un transistor.
+
+00:06:30.570 --> 00:06:33.594
+Por lo tanto, la densidad de las dinámicas
+es 6 a 1.
+
+00:06:35.255 --> 00:06:39.160
+A una misma tecnología de fabricación
+somos baratas, simplemente porque
+
+00:06:39.220 --> 00:06:39.801
+almacenan más.
+
+00:06:40.682 --> 00:06:41.222
+La relación
+
+00:06:43.345 --> 00:06:46.909
+megabyte o gigabyte o kilobyte, lo que
+quieran,
+
+00:06:48.110 --> 00:06:49.472
+es mejor para la dinámica.
+
+00:06:51.460 --> 00:06:54.525
+O sea, que en principio parece que eran
+mejores, pero ¿qué contrapartida tienen?
+
+00:06:57.128 --> 00:07:00.093
+Sí.
+
+00:07:00.113 --> 00:07:00.373
+Sí,
+
+00:07:01.755 --> 00:07:02.917
+es el refresh que mencionó el compañero.
+
+00:07:03.738 --> 00:07:04.559
+Pero eso en principio
+
+00:07:05.841 --> 00:07:07.924
+es un problema del diseñador de la
+máquina.
+
+00:07:11.630 --> 00:07:12.451
+Eran más lentas.
+
+00:07:12.872 --> 00:07:13.252
+Exacto.
+
+00:07:13.453 --> 00:07:18.480
+Son más lentas porque en particular, ¿se
+acuerdan cómo se acceden?
+
+00:07:22.072 --> 00:07:23.473
+con el CAS y el RAS.
+
+00:07:23.614 --> 00:07:30.380
+O sea, yo para acceder a un bit tengo que
+presentar dos direcciones, la parte baja y
+
+00:07:30.400 --> 00:07:33.463
+la parte alta de dirección que se van a
+una matriz y de eso accedo.
+
+00:07:34.004 --> 00:07:39.009
+Entonces, solamente por esa razón son más
+lentas que las memorias estáticas.
+
+00:07:39.910 --> 00:07:44.795
+Además, por el tipo de transistor que se
+usa, y ahí sí es lo que vos mencionabas,
+
+00:07:45.455 --> 00:07:46.737
+son incluso un poco más lentas
+
+00:07:48.438 --> 00:07:51.201
+porque tienen que usar un transistor que
+
+00:07:51.434 --> 00:07:57.081
+que justamente tenga mucha carga, tenga
+mucho condensador o capacitor parásito
+
+00:07:57.201 --> 00:08:00.726
+para poder almacenar la carga y eso
+repercute en la velocidad del transistor.
+
+00:08:03.029 --> 00:08:03.329
+Bien, fenómeno.
+
+00:08:03.349 --> 00:08:08.035
+Entonces, ya en este concepto vimos en su
+momento que en memorias
+
+00:08:10.098 --> 00:08:16.065
+hay una solución o compromiso entre el
+tamaño y la velocidad, entre
+
+00:08:17.106 --> 00:08:19.129
+el costo y la velocidad.
+
+00:08:19.733 --> 00:08:24.417
+Las que son más baratas y tienen más
+capacidad y por tanto cuestan menos
+
+00:08:24.537 --> 00:08:31.463
+dólares o menos pesos por bit almacenado,
+son normalmente más lentas.
+
+00:08:32.304 --> 00:08:33.785
+Las que son más baratas son más lentas.
+
+00:08:35.767 --> 00:08:37.628
+Y eso pasa en todo
+
+00:08:39.750 --> 00:08:44.454
+el ecosistema de memoria que no se limita
+a la memoria principal,
+
+00:08:46.175 --> 00:08:49.318
+que es la memoria donde ejecuto
+
+00:08:49.653 --> 00:08:52.656
+los programas de donde voy a buscar las
+instrucciones de donde voy a buscar
+
+00:08:52.716 --> 00:08:53.137
+esperando.
+
+00:08:53.217 --> 00:08:57.762
+Porque en las computadoras también tenemos
+las llamadas memorias secundarias.
+
+00:08:59.203 --> 00:09:03.668
+Que son memorias, por ejemplo, que
+permiten almacenar en forma permanente los
+
+00:09:03.688 --> 00:09:06.291
+programas que voy a correr en esa
+computadora.
+
+00:09:07.192 --> 00:09:13.018
+Ustedes se acuerdan que la memoria
+principal, la llamada memoria RAM en las
+
+00:09:13.058 --> 00:09:13.779
+computadoras.
+
+00:09:13.799 --> 00:09:17.263
+¿Qué sucede cuando yo pago la computadora?
+
+00:09:18.526 --> 00:09:19.888
+se borra.
+
+00:09:19.908 --> 00:09:20.809
+No queda nada.
+
+00:09:21.670 --> 00:09:24.975
+Entonces, si yo solamente tuviera memoria
+de ese tipo,
+
+00:09:26.658 --> 00:09:28.721
+cuando enciende la computadora no tendría
+nada.
+
+00:09:29.021 --> 00:09:32.185
+Cada vez que la apago tendría que
+programar todo de vuelta, cargar el
+
+00:09:32.326 --> 00:09:35.951
+programador de vuelta a mano y ahí recién
+podría ejecutar y cuando apagara se perdía
+
+00:09:36.031 --> 00:09:36.191
+todo.
+
+00:09:37.673 --> 00:09:41.819
+Por eso se usan memorias que permanecen.
+
+00:09:42.881 --> 00:09:44.483
+Típicamente los discos.
+
+00:09:46.083 --> 00:09:53.114
+que son memorias de tipo, originalmente
+eran sistemas más complicados, pero
+
+00:09:53.174 --> 00:09:57.080
+después pasaron a ser básicamente memorias
+electromagnéticas y
+
+00:09:58.762 --> 00:10:02.108
+que después evolucionaron a memorias
+ópticas y
+
+00:10:03.710 --> 00:10:08.317
+que últimamente directamente pasaron a ser
+memorias de tipo electrónica, de tipo
+
+00:10:09.058 --> 00:10:09.980
+memoria flash.
+
+00:10:10.000 --> 00:10:13.525
+¿Se acuerdan que también estudiamos la
+evolución de las memorias
+
+00:10:14.467 --> 00:10:18.393
+hasta llegar a la memoria flash.
+
+00:10:18.413 --> 00:10:22.719
+La evolución de las ROMs, que está bien,
+si yo puse una ROM en una computadora,
+
+00:10:22.739 --> 00:10:25.283
+fenómeno, no pierdo el programa, cuando la
+enciendo tiene el programa.
+
+00:10:25.323 --> 00:10:28.468
+El problema que tenía la ROM es que ese
+programa no se puede modificar, no se
+
+00:10:28.548 --> 00:10:31.312
+puede upgradear, no puede actualizarlo.
+
+00:10:31.392 --> 00:10:38.002
+Entonces habíamos evolucionado a la
+EEPROM, a la EEPROM, a la EEPROM
+
+00:10:38.442 --> 00:10:44.271
+y finalmente a la flash, que hoy en día es
+muy habitual encontrar
+
+00:10:45.095 --> 00:10:46.697
+Flash usándose como
+
+00:10:48.098 --> 00:10:48.859
+discos duros.
+
+00:10:49.079 --> 00:10:51.582
+Que ahí se va a almacenar, en definitiva,
+los programas y los
+
+00:10:52.924 --> 00:10:53.885
+datos permanentes.
+
+00:10:53.965 --> 00:10:59.151
+Por ejemplo, el resultado de una ejecución
+de un programa, bueno, va a generar un
+
+00:10:59.191 --> 00:11:03.896
+archivo de salida donde voy a guardar los
+datos procesados en el disco duro para que
+
+00:11:05.958 --> 00:11:08.241
+procesarlos más tarde de otra forma o,
+
+00:11:09.562 --> 00:11:10.723
+digamos, tenerlos disponibles.
+
+00:11:12.245 --> 00:11:13.026
+Entonces,
+
+00:11:15.385 --> 00:11:16.766
+En función de
+
+00:11:18.368 --> 00:11:25.195
+los tiempos, o sea, naturalmente los
+discos duros son memorias mucho más lentas
+
+00:11:26.397 --> 00:11:29.940
+que las memorias electrónicas que puede
+usar.
+
+00:11:30.461 --> 00:11:33.864
+Capaz que la memoria flash es un poquito
+más rápida que un disco duro, pero igual
+
+00:11:33.884 --> 00:11:37.528
+todavía está lejos de tener la velocidad
+que puede tener
+
+00:11:39.871 --> 00:11:40.792
+la memoria principal.
+
+00:11:40.832 --> 00:11:43.975
+Y a su vez la memoria principal, ¿se
+acuerdan que dijimos?
+
+00:11:45.355 --> 00:11:51.681
+es más lenta que una memoria muy
+particular que se pone dentro de la CPU
+
+00:11:51.842 --> 00:11:54.164
+justamente para que sea más rápida.
+
+00:11:54.184 --> 00:11:56.286
+¿Y cómo se llama esa memoria particular
+
+00:11:57.868 --> 00:11:58.789
+que va dentro de la CPU?
+
+00:12:00.350 --> 00:12:01.151
+El banco de registros.
+
+00:12:01.491 --> 00:12:08.218
+Los registros son una memoria rápida, que
+por ser rápida es cara y por lo tanto,
+
+00:12:08.238 --> 00:12:13.203
+bueno, va alojada ahí bien cerquita de la
+CPU para que ni siquiera los cables y la
+
+00:12:13.223 --> 00:12:15.025
+velocidad de luz sea un...
+
+00:12:16.152 --> 00:12:22.458
+una barrera para tener la mejor
+performance, el mejor tiempo de acceso a
+
+00:12:23.679 --> 00:12:23.919
+esa memoria.
+
+00:12:23.939 --> 00:12:31.006
+Entonces, en función de, por un lado, el
+tiempo
+
+00:12:31.026 --> 00:12:38.033
+que yo demoro en poder acceder a un dato
+en esas memorias y también,
+
+00:12:38.754 --> 00:12:44.339
+de alguna manera, en función del costo y
+en función del volumen de almacenamiento
+
+00:12:44.379 --> 00:12:45.400
+que puedo lograr,
+
+00:12:45.802 --> 00:12:50.308
+Se arma una pirámide, podemos decir una
+jerarquía, donde
+
+00:12:51.730 --> 00:12:54.233
+en la parte más arriba de esa jerarquía yo
+
+00:12:56.256 --> 00:12:57.377
+voy a tener los registros.
+
+00:13:03.305 --> 00:13:05.448
+Los registros son memorias que
+
+00:13:08.893 --> 00:13:14.560
+andan en el orden de los 10 nanosegundos,
+más o menos,
+
+00:13:15.265 --> 00:13:21.732
+O sea, 10 por 10 a la menos 9 segundos es
+lo que demoro entre que yo
+
+00:13:22.273 --> 00:13:27.038
+accedo a un registro y el registro me
+devuelve la información que contiene.
+
+00:13:28.699 --> 00:13:32.383
+Esos registros que son en el CPU, están
+hechos típicamente con FIFLOPS, o sea, son
+
+00:13:32.403 --> 00:13:35.266
+memorias estáticas, en definitiva, de tipo
+LATCH.
+
+00:13:37.529 --> 00:13:43.315
+Y registros, ahí, son, pongámosle...
+
+00:13:44.307 --> 00:13:49.115
+decenas de bytes.
+
+00:13:49.135 --> 00:13:51.198
+Pensemos en registros de 32 bits.
+
+00:13:52.741 --> 00:13:55.725
+En un procesador RISC tenemos 32 registros
+de 32 bits.
+
+00:13:55.966 --> 00:13:59.812
+Son 32 por 4, 128 bytes
+
+00:14:01.595 --> 00:14:04.800
+dedicados a hacer registros, digamos.
+
+00:14:04.820 --> 00:14:08.867
+O sea, son muy rápidas, pero son
+relativamente escasas
+
+00:14:10.810 --> 00:14:11.631
+en la cantidad.
+
+00:14:13.889 --> 00:14:16.673
+Después por aquí, vamos a dejar un
+huequito por ahora,
+
+00:14:17.974 --> 00:14:20.918
+aparece la memoria principal.
+
+00:14:24.683 --> 00:14:27.307
+La llamada memoria RAM de las
+computadoras.
+
+00:14:32.314 --> 00:14:40.505
+Actualmente, pongámosle que una memoria
+principal debe andar del orden de 100
+
+00:14:40.605 --> 00:14:41.466
+a...
+
+00:14:41.716 --> 00:14:43.418
+500 nanosegundos.
+
+00:14:43.558 --> 00:14:44.679
+Esto también varía mucho.
+
+00:14:46.241 --> 00:14:50.887
+Esto va cambiando año a año porque la
+tecnología se va superando.
+
+00:14:52.168 --> 00:15:03.141
+Y la diapositiva principal hoy anda,
+pongámosle,
+
+00:15:03.161 --> 00:15:03.201
+en
+
+00:15:09.357 --> 00:15:21.171
+En gigas o decenas de gigabytes.
+
+00:15:21.191 --> 00:15:24.836
+O sea, cuando yo compro una computadora
+hoy, bueno, razonablemente, no sé, la
+
+00:15:24.956 --> 00:15:27.679
+compro con 4, con 8, con 16 gigas.
+
+00:15:28.701 --> 00:15:29.942
+Son las configuraciones típicas.
+
+00:15:30.042 --> 00:15:34.428
+Hoy casi no se compra en máquinas con
+menos de 4 gigabytes de memoria principal.
+
+00:15:37.912 --> 00:15:38.773
+Después...
+
+00:15:41.470 --> 00:15:47.779
+Tenemos los discos.
+
+00:15:47.799 --> 00:15:51.544
+Los discos, los velocidades de acceso
+
+00:15:54.067 --> 00:15:56.891
+andamos en los 10 milisegundos.
+
+00:15:56.931 --> 00:16:00.937
+Capaz de acá fui muy optimista en la vida
+principal.
+
+00:16:00.957 --> 00:16:02.719
+500 nanosegundos capaz que es muy poco.
+
+00:16:04.302 --> 00:16:10.330
+Vamos a ver que va de los 100 nanos.
+
+00:16:11.795 --> 00:16:18.566
+a los 10 micros.
+
+00:16:18.586 --> 00:16:20.189
+Los discos, hoy por hoy,
+
+00:16:21.491 --> 00:16:29.585
+estamos hablando de centenas de gigas
+hasta, pongámosle,
+
+00:16:29.605 --> 00:16:34.252
+teras.
+
+00:16:34.272 --> 00:16:34.613
+O sea, terabytes.
+
+00:16:39.487 --> 00:16:46.235
+Hoy podemos comprar discos de 4 terabytes,
+de 8 terabytes, capaz que alguno más
+
+00:16:46.255 --> 00:16:52.442
+grande, inclusive de 12 terabytes.
+
+00:16:52.462 --> 00:16:52.642
+Y
+
+00:16:53.904 --> 00:17:00.151
+normalmente los discos más chicos que hay
+hoy disponibles son de algunas centenas de
+
+00:17:00.612 --> 00:17:01.753
+gigabytes.
+
+00:17:01.773 --> 00:17:05.157
+Capaz que si voy a discos de estado
+sólido, o sea discos flash,
+
+00:17:06.250 --> 00:17:10.979
+Hay todavía en el mercado alguno que es
+pata por debajo de los 100 GB, pero serán
+
+00:17:11.680 --> 00:17:14.145
+de 80, serán de 60 GB.
+
+00:17:16.369 --> 00:17:19.775
+Y finalmente, no hay que despreciar,
+dijera
+
+00:17:21.017 --> 00:17:22.640
+Tannenbaum, las cintas.
+
+00:17:25.906 --> 00:17:26.588
+Las cintas
+
+00:17:28.571 --> 00:17:29.473
+tienen...
+
+00:17:34.246 --> 00:17:37.891
+Tiempos de acceso del orden de segundos,
+de 1 a...
+
+00:17:40.133 --> 00:17:43.918
+No sé, 100 segundos pueden llegar a ser,
+depende de cosa sea, también están los
+
+00:17:44.018 --> 00:17:44.499
+robots.
+
+00:17:46.401 --> 00:17:47.563
+Pero claro, esto está
+
+00:17:52.229 --> 00:18:00.760
+en... Centenas o más de terabytes.
+
+00:18:00.780 --> 00:18:01.941
+Y a su vez...
+
+00:18:03.153 --> 00:18:05.697
+Lo que sucede también es que
+
+00:18:07.099 --> 00:18:07.880
+cuando yo voy
+
+00:18:09.602 --> 00:18:14.770
+bajando en esta jerarquía, el costo por
+byte almacenado o por bit almacenado, en
+
+00:18:14.830 --> 00:18:17.814
+definitiva, va bajando significativamente.
+
+00:18:19.997 --> 00:18:23.001
+O sea, hoy te puede suceder, no sé, que
+
+00:18:24.844 --> 00:18:30.612
+un buen banco de memoria de 16 gigabytes
+
+00:18:31.790 --> 00:18:35.957
+te cueste más o menos lo mismo que un
+disco de un par de teras.
+
+00:18:38.400 --> 00:18:41.365
+Dependiendo, por supuesto, de las marcas y
+algunas otras características, pero en
+
+00:18:41.405 --> 00:18:42.507
+definitiva uno ve que
+
+00:18:43.809 --> 00:18:49.958
+uno tiene, no sé, 100 veces la capacidad
+del otro y el precio es el mismo.
+
+00:18:50.519 --> 00:18:57.029
+O sea que el precio en un nivel de esta
+jerarquía puede ser 100 veces mejor en
+
+00:18:57.110 --> 00:18:58.692
+relación a lo que almacena,
+
+00:18:59.212 --> 00:19:01.335
+que la jerarquía superior.
+
+00:19:02.257 --> 00:19:05.802
+Pero a su vez, si ven, las velocidades
+también cambian drásticamente.
+
+00:19:05.822 --> 00:19:12.952
+O sea, estamos hablando de saltos que
+pueden ser de tres órdenes
+
+00:19:12.992 --> 00:19:14.034
+de magnitud, con lo
+
+00:19:19.162 --> 00:19:23.248
+cual el problema de dónde guardo las cosas
+no es un problema menor.
+
+00:19:26.452 --> 00:19:28.155
+Y para cubrir este gap,
+
+00:19:28.827 --> 00:19:29.808
+que está por acá,
+
+00:19:31.591 --> 00:19:38.561
+entre los registros y la memoria
+principal, apareció hace muchos
+
+00:19:38.701 --> 00:19:44.369
+años una memoria especial que la vamos a
+estudiar al final de esta clase,
+
+00:19:45.631 --> 00:19:48.836
+que es la llamada memoria caché.
+
+00:19:48.856 --> 00:19:50.278
+Y la memoria caché
+
+00:19:51.068 --> 00:19:59.421
+ALDA accesos de entre 10 y pongámosle 50
+nanosegundos.
+
+00:19:59.461 --> 00:20:06.673
+Y acá está el orden de los kilobytes a
+megabytes.
+
+00:20:10.158 --> 00:20:15.827
+Mismo la memoria de caché originalmente
+nació como una única memoria de caché.
+
+00:20:16.246 --> 00:20:20.531
+y ha ido evolucionando en el tiempo y hoy
+por hoy es normal encontrar que las
+
+00:20:20.571 --> 00:20:22.913
+computadoras tienen tres niveles de
+memoria caché.
+
+00:20:24.095 --> 00:20:25.897
+Lo que se llama caché L1,
+
+00:20:29.000 --> 00:20:30.542
+L2 y L3.
+
+00:20:31.663 --> 00:20:33.325
+El caché L1
+
+00:20:35.287 --> 00:20:40.673
+es de algunas decenas de kilobytes.
+
+00:20:40.693 --> 00:20:42.996
+Son de las decenas de kilobytes.
+
+00:20:43.465 --> 00:20:45.727
+El L2 es de centenas.
+
+00:20:46.048 --> 00:20:49.511
+Acá cuando pongo 10 no es que es 10, es
+decenas de.
+
+00:20:49.592 --> 00:20:50.412
+Lo mismo que pongo 100.
+
+00:20:51.654 --> 00:20:59.142
+Y L3 en megabytes.
+
+00:20:59.162 --> 00:21:05.989
+Hoy típicamente los cachés de nivel L1,
+las memorias caché nivel L1 y L2,
+
+00:21:06.870 --> 00:21:09.613
+están dentro de la pastilla del CPU.
+
+00:21:09.633 --> 00:21:12.696
+O sea, están dentro del mismo chip.
+
+00:21:13.688 --> 00:21:21.359
+y el L3 sigue estando fuera, están digamos
+en la motherboard, por decirlo así,
+
+00:21:21.379 --> 00:21:24.244
+junto o cercano a los bancos de memoria.
+
+00:21:30.813 --> 00:21:36.221
+Y justamente la idea de utilizar este
+concepto de jerarquía de memoria es
+
+00:21:37.824 --> 00:21:38.124
+para
+
+00:21:39.526 --> 00:21:42.210
+encontrar una solución de compromiso
+
+00:21:42.967 --> 00:21:43.528
+entre
+
+00:21:44.889 --> 00:21:52.579
+el costo de la memoria que preciso y el
+rendimiento que puedo obtener.
+
+00:21:52.599 --> 00:21:53.099
+Por supuesto,
+
+00:21:54.361 --> 00:21:58.906
+si yo construyera mis máquinas con la
+memoria principal que tuviera la misma
+
+00:21:58.926 --> 00:22:02.110
+velocidad que los registros de 19
+segundos, sería fantástico.
+
+00:22:03.312 --> 00:22:04.753
+Volaría todo.
+
+00:22:04.773 --> 00:22:05.674
+Sería buenísimo.
+
+00:22:05.915 --> 00:22:06.876
+Sería rapidísimo.
+
+00:22:08.017 --> 00:22:10.240
+Pero me costaría muy caro.
+
+00:22:13.358 --> 00:22:19.806
+por aquello de que la memoria estática es
+mucho más rápido, pero mucho más cara que
+
+00:22:19.886 --> 00:22:21.268
+la memoria dinámica.
+
+00:22:22.530 --> 00:22:26.635
+La memoria principal se tiende a hacer con
+memoria dinámica en alguna de sus
+
+00:22:26.695 --> 00:22:33.804
+variantes actualmente DDR3, DDR4,
+próximamente DDR5, capaz que ya hay
+
+00:22:33.824 --> 00:22:34.725
+alguna por la vuelta.
+
+00:22:37.549 --> 00:22:40.733
+Entonces, como la memoria principal
+
+00:22:41.422 --> 00:22:44.565
+se hace normalmente, ¿por qué se hace
+normalmente con memoria dinámica?
+
+00:22:44.706 --> 00:22:45.787
+Porque es más barata.
+
+00:22:46.528 --> 00:22:47.248
+Y yo quiero tener 8
+
+00:22:48.950 --> 00:22:54.416
+GB de memoria, si la hiciera con memoria
+estática y con memoria de 10 nanosegundos,
+
+00:22:54.777 --> 00:22:57.039
+digamos, de tiempo de acceder a ella,
+
+00:22:58.481 --> 00:23:02.065
+me saldría carísimo la computadora.
+
+00:23:02.085 --> 00:23:02.705
+Entonces,
+
+00:23:04.047 --> 00:23:08.792
+esta solución de compromiso, que después
+vamos a profundizar más adelante, es la
+
+00:23:08.872 --> 00:23:09.673
+memoria de caché,
+
+00:23:12.944 --> 00:23:15.767
+aplica una idea que es
+
+00:23:17.529 --> 00:23:20.513
+fundamental en este sistema jerárquico.
+
+00:23:23.476 --> 00:23:24.297
+Bueno, ¿qué voy a hacer?
+
+00:23:24.317 --> 00:23:25.659
+Yo voy a mantener copias
+
+00:23:27.561 --> 00:23:29.423
+de la información que más uso
+
+00:23:31.486 --> 00:23:33.368
+en las capas superiores de la jerarquía,
+
+00:23:35.430 --> 00:23:39.475
+porque si es la información que más uso de
+alguna manera,
+
+00:23:39.843 --> 00:23:43.688
+voy a tener mejor rendimiento, hago una
+solución de compromiso entre
+
+00:23:45.209 --> 00:23:47.132
+la cantidad que puedo guardar y el
+
+00:23:48.413 --> 00:23:52.999
+tiempo de acceso a esa información que voy
+a poder tener.
+
+00:23:54.400 --> 00:23:57.544
+Y esa solución de compromiso, en
+definitiva,
+
+00:23:58.826 --> 00:24:04.973
+se basa en lo que se llama el principio de
+localidad.
+
+00:24:11.753 --> 00:24:12.354
+Es decir,
+
+00:24:18.302 --> 00:24:19.604
+la posibilidad de tener
+
+00:24:21.106 --> 00:24:24.311
+una memoria caché o tres niveles de
+memoria caché,
+
+00:24:26.173 --> 00:24:31.521
+o tener estructuras de disco que me
+permitan almacenar
+
+00:24:32.923 --> 00:24:33.764
+más allá de
+
+00:24:37.709 --> 00:24:39.752
+la capacidad de memoria principal,
+
+00:24:41.082 --> 00:24:46.291
+Los sistemas operativos, ustedes van a ver
+el año que viene, implementan el concepto
+
+00:24:46.331 --> 00:24:52.041
+de memoria virtual, por lo cual, en
+realidad, las computadoras hoy, en cada
+
+00:24:52.081 --> 00:24:59.434
+instante del tiempo, están ejecutando
+programas que si uno suma
+
+00:24:59.474 --> 00:25:05.164
+la ocupación de memoria de cada uno de
+ellos, supera la memoria física
+
+00:25:05.244 --> 00:25:05.925
+disponible.
+
+00:25:07.171 --> 00:25:11.476
+Y eso lo hace con un sistema que se llama
+sistema de paginado, que tiene que ver el
+
+00:25:11.556 --> 00:25:15.942
+disco.
+
+00:25:15.962 --> 00:25:19.947
+Ese mecanismo de paginado para implementar
+los sistemas de movilidad virtual, como el
+
+00:25:20.027 --> 00:25:21.409
+mecanismo de movilidad calle,
+
+00:25:22.690 --> 00:25:26.375
+buscan el mismo objetivo, esa solución de
+compromiso que mencionaba hace un rato,
+
+00:25:27.036 --> 00:25:33.904
+entre el costo del almacenamiento y la
+velocidad de acceso a la información.
+
+00:25:35.420 --> 00:25:42.228
+Y se basan en este principio de localidad,
+que básicamente dice que los programas en
+
+00:25:42.248 --> 00:25:43.049
+promedio
+
+00:25:45.111 --> 00:25:46.733
+tienden a usar
+
+00:25:49.897 --> 00:25:55.343
+información que se ha usado recientemente.
+
+00:25:58.066 --> 00:26:02.271
+O sea que, digamos...
+
+00:26:03.736 --> 00:26:07.662
+Hasta se podría generalizar y decir,
+tienden a usar información cercana.
+
+00:26:10.466 --> 00:26:12.229
+Y el principio tiene dos variantes.
+
+00:26:13.711 --> 00:26:15.895
+La llamada localidad
+
+00:26:18.619 --> 00:26:19.200
+temporal
+
+00:26:22.525 --> 00:26:24.327
+y la llamada localidad
+
+00:26:27.392 --> 00:26:28.073
+espacial.
+
+00:26:30.702 --> 00:26:32.484
+¿Qué dice la localidad temporal?
+
+00:26:32.825 --> 00:26:38.372
+El principio localidad aplicada a la
+localidad temporal dice, bueno, si en este
+
+00:26:38.432 --> 00:26:42.037
+momento la CPU accedió a este dato,
+
+00:26:44.140 --> 00:26:52.992
+es razonable pensar que dentro de poco va
+a acceder de nuevo a ese dato.
+
+00:26:53.012 --> 00:26:59.120
+O sea que no en mucho tiempo es razonable
+pensar que ese dato va a ser utilizado
+
+00:26:59.200 --> 00:26:59.781
+nuevamente.
+
+00:27:00.908 --> 00:27:02.410
+Y la localidad espacial,
+
+00:27:03.812 --> 00:27:09.940
+el principio indica que si la CPU accedió
+ahora, en este momento, a este dato,
+
+00:27:11.302 --> 00:27:18.552
+es razonable pensar que en breve va a
+acceder a datos que están
+
+00:27:18.932 --> 00:27:24.380
+cercanos en las direcciones de la memoria,
+próximos a esta posición que estoy
+
+00:27:24.420 --> 00:27:25.281
+accediendo a este momento.
+
+00:27:27.204 --> 00:27:28.165
+Son los dos principios.
+
+00:27:30.018 --> 00:27:35.205
+que en definitiva llevados al macro
+tiempo, dicen que en el macro tiempo la
+
+00:27:35.245 --> 00:27:41.372
+CPU ejecuta básicamente, hemos dicho,
+trabaja básicamente en la misma área de
+
+00:27:41.432 --> 00:27:41.833
+memoria.
+
+00:27:42.614 --> 00:27:47.380
+Ya sea porque vuelva a trabajar sobre los
+mismos datos o instrucciones o porque
+
+00:27:47.500 --> 00:27:52.306
+trabaja en cosas cercanas.
+
+00:27:52.326 --> 00:27:59.215
+Entonces, si uno piensa, esto es bastante
+razonable, ¿no?
+
+00:28:00.089 --> 00:28:05.537
+En particular porque las técnicas de
+programación desde hace mucho tiempo se
+
+00:28:05.617 --> 00:28:07.440
+basan en lenguajes de qué tipo.
+
+00:28:07.460 --> 00:28:11.006
+¿Cuáles son los lenguajes que han
+estudiado ustedes hasta ahora?
+
+00:28:12.909 --> 00:28:14.591
+El Pascal, el C,
+
+00:28:16.654 --> 00:28:20.640
+el Python, no sé, todos esos que han visto
+por ahí.
+
+00:28:23.385 --> 00:28:23.485
+¿Qué?
+
+00:28:23.505 --> 00:28:24.026
+De alto nivel.
+
+00:28:24.266 --> 00:28:25.989
+Sí, estoy hablando siempre de lenguajes de
+alto nivel.
+
+00:28:26.590 --> 00:28:28.172
+El C, el C++.
+
+00:28:29.468 --> 00:28:30.249
+son imperativos.
+
+00:28:30.269 --> 00:28:30.790
+¿Y qué más?
+
+00:28:33.173 --> 00:28:36.036
+Pueden ser compilados o no, pero sí,
+supuestamente que son compilados.
+
+00:28:37.118 --> 00:28:37.798
+Estructurados.
+
+00:28:38.359 --> 00:28:38.960
+Exactamente.
+
+00:28:39.100 --> 00:28:40.602
+Son lenguajes estructurados.
+
+00:28:41.863 --> 00:28:45.548
+Y en particular, las estructuras de
+control típicas son los
+
+00:28:46.750 --> 00:28:51.656
+bucles, ya sea la estructura for, la
+estructura while, el do and till.
+
+00:28:52.657 --> 00:28:54.379
+Son estructuras repetitivas.
+
+00:28:56.013 --> 00:28:59.577
+donde nomás viendo eso uno ve que las
+instrucciones van
+
+00:29:01.760 --> 00:29:05.564
+por un lado, la instrucción más probable
+que voy a ejecutar es la que viene a
+
+00:29:05.624 --> 00:29:08.567
+continuación en la memoria, o sea que está
+próxima en la dirección y
+
+00:29:09.889 --> 00:29:13.693
+como es un loop es razonable que dentro de
+poco tiempo vuelva a usar, vuelva a
+
+00:29:13.773 --> 00:29:15.055
+trabajar sobre la misma instrucción.
+
+00:29:16.296 --> 00:29:19.540
+A su vez los tipos de datos sobre los
+cuales trabajo
+
+00:29:20.296 --> 00:29:26.164
+muchas veces son o arreglos o matrices, o
+sea, arreglos n-dimensionales, con lo cual
+
+00:29:26.244 --> 00:29:27.827
+nuevamente se aplica de que
+
+00:29:29.068 --> 00:29:31.271
+los datos que yo accedo son cercanos en
+
+00:29:33.434 --> 00:29:36.899
+geografía, por decirlo así, en direcciones
+a los que estoy trabajando en este
+
+00:29:36.939 --> 00:29:37.320
+momento.
+
+00:29:38.462 --> 00:29:42.087
+Con lo cual, los programas escritos en
+lenguajes estructurados
+
+00:29:45.451 --> 00:29:48.075
+cumplen razonablemente el principio de
+localidad.
+
+00:29:49.692 --> 00:29:54.998
+Por supuesto que yo siempre puedo escribir
+un programa, aunque use un lenguaje de
+
+00:29:55.078 --> 00:29:57.801
+tipo estructurado, puedo escribir un
+programa que no cumpla nada de esto.
+
+00:29:59.482 --> 00:30:02.546
+O sea, esto es así, sí.
+
+00:30:03.547 --> 00:30:05.348
+Es así y se puede hacer.
+
+00:30:05.529 --> 00:30:08.191
+Lo que pasa es que normalmente no se hace.
+
+00:30:12.136 --> 00:30:12.816
+¿Por qué?
+
+00:30:12.836 --> 00:30:15.379
+Bueno, porque uno programa normalmente...
+
+00:30:15.983 --> 00:30:19.689
+digamos, en función de las cosas que son
+las buenas prácticas.
+
+00:30:19.710 --> 00:30:26.221
+Y yo si bien un loop lo podría hacer un
+for, lo podría hacer copiando el código
+
+00:30:26.261 --> 00:30:33.233
+tantas veces como es el bucle del for, la
+cantidad de condiciones del for, y
+
+00:30:33.273 --> 00:30:35.477
+hacerlo todo lineal, sin bucle,
+
+00:30:36.048 --> 00:30:41.334
+Con lo cual no tendría ningún principio de
+localidad porque todo sería, o sea, si
+
+00:30:41.414 --> 00:30:46.560
+bien también espacial se podría decir que
+sí se cumple, la temporal no se cumple
+
+00:30:46.700 --> 00:30:55.430
+porque yo sigo largo y no vuelvo al
+principio a hacer el bucle.
+
+00:30:55.450 --> 00:31:00.996
+Bien, si bien entonces decía, pueden
+existir programas que no lo cumplan,
+
+00:31:01.897 --> 00:31:04.620
+estamos hablando del promedio
+
+00:31:05.090 --> 00:31:05.871
+de los programas
+
+00:31:09.415 --> 00:31:13.741
+y entonces cuando yo introduzco una
+memoria con una memoria caché que vamos a
+
+00:31:13.781 --> 00:31:14.181
+estudiar
+
+00:31:15.843 --> 00:31:16.384
+en breve
+
+00:31:19.047 --> 00:31:22.772
+esto le estoy permitiendo que a ese
+promedio de los programas le
+
+00:31:24.394 --> 00:31:30.661
+estoy permitiendo aprovechar este
+principio y estar accediendo a información
+
+00:31:30.681 --> 00:31:34.506
+que va a estar almacenada en una memoria
+mucho más rápida que
+
+00:31:34.992 --> 00:31:38.758
+Lo que sería si tengo que recurrir a la
+memoria principal.
+
+00:31:40.240 --> 00:31:40.861
+¿Se entendió esto?
+
+00:31:41.903 --> 00:31:44.426
+¿Sí?
+
+00:31:44.446 --> 00:32:01.853
+Bien.
+
+00:32:01.873 --> 00:32:03.075
+Antes de seguir vamos a...
+
+00:32:05.114 --> 00:32:07.657
+a introducir algunos términos que vamos a
+estar usando
+
+00:32:08.878 --> 00:32:10.459
+en este tema.
+
+00:32:19.728 --> 00:32:20.910
+Vamos a hablar de hit.
+
+00:32:22.912 --> 00:32:24.273
+Yo voy a decir que tengo un hit
+
+00:32:25.474 --> 00:32:31.700
+cuando el dato que busco lo encuentro en
+el nivel de la jerarquía al cual fui a
+
+00:32:31.720 --> 00:32:32.861
+buscarlo.
+
+00:32:32.881 --> 00:32:33.602
+Eso es un hit.
+
+00:32:36.822 --> 00:32:37.463
+Por ejemplo,
+
+00:32:38.845 --> 00:32:41.909
+yo fui a buscar el dato
+
+00:32:43.431 --> 00:32:48.979
+a la memoria de caché y está en la memoria
+de caché.
+
+00:32:48.999 --> 00:32:55.067
+Yo fui a buscar el dato a la memoria
+principal y está en la memoria principal.
+
+00:32:55.087 --> 00:32:58.672
+Yo fui a buscar el dato al disco y está en
+el disco.
+
+00:33:00.474 --> 00:33:04.540
+Bueno, en la cinta supuestamente ya está y
+siempre está porque si no ya no existe más
+
+00:33:04.560 --> 00:33:05.361
+el dato y listo.
+
+00:33:06.522 --> 00:33:13.529
+Entonces el hit es el haber acertado y el
+haber encontrado el dato
+
+00:33:13.589 --> 00:33:15.551
+que busqué en el lugar donde lo busqué.
+
+00:33:18.174 --> 00:33:18.614
+El miss
+
+00:33:22.458 --> 00:33:23.118
+es lo contrario.
+
+00:33:25.200 --> 00:33:29.385
+Si yo tengo un miss, quiere decir que el
+dato que fui a buscar no está
+
+00:33:30.646 --> 00:33:31.787
+en el lugar donde fui a buscarlo.
+
+00:33:34.163 --> 00:33:37.047
+Y fíjense que esto siempre es posible que
+suceda.
+
+00:33:37.208 --> 00:33:37.608
+¿Por qué?
+
+00:33:38.449 --> 00:33:43.697
+Porque esta jerarquía de memoria me
+establece una pirámide en tamaños.
+
+00:33:45.360 --> 00:33:50.207
+Donde a medida que subo en esa pirámide,
+la cantidad de memoria disponible en un
+
+00:33:50.267 --> 00:33:51.268
+nivel es mucho menor.
+
+00:33:53.291 --> 00:33:57.117
+Tengo algunas decenas de bytes en los
+registros, tengo...
+
+00:33:57.434 --> 00:34:02.522
+entre kilobytes y megabytes en la memoria
+que hallé, tengo algún giga en la memoria
+
+00:34:02.562 --> 00:34:06.168
+principal, tengo algún tera en los discos.
+
+00:34:06.989 --> 00:34:12.318
+O sea, siempre tengo de que más arriba en
+la jerarquía, que es donde me interesa
+
+00:34:12.378 --> 00:34:12.758
+estar,
+
+00:34:14.020 --> 00:34:14.902
+tengo menos espacio.
+
+00:34:14.942 --> 00:34:19.248
+Entonces, no necesariamente siempre va a
+estar el dato que yo busco.
+
+00:34:20.010 --> 00:34:21.412
+Entonces, voy a tener miss.
+
+00:34:23.435 --> 00:34:25.939
+Después vamos a hablar del hit rate.
+
+00:34:29.193 --> 00:34:31.056
+Hit rate o tasa de aciertos.
+
+00:34:33.659 --> 00:34:40.208
+Que consiste básicamente en el cociente
+entre la cantidad de veces que encuentro
+
+00:34:40.228 --> 00:34:45.095
+un dato en el nivel jerárquico que lo fui
+a buscar sobre la cantidad total de
+
+00:34:45.155 --> 00:34:47.558
+intentos que hice o de accesos que hice.
+
+00:34:50.082 --> 00:34:53.867
+También tenemos, por lo tanto, un miss
+rate.
+
+00:34:59.382 --> 00:35:01.104
+¿Cómo se relaciona el miss rate?
+
+00:35:01.124 --> 00:35:11.899
+¿Cómo piensan ustedes que se relaciona el
+miss rate con el hit rate?
+
+00:35:11.920 --> 00:35:12.020
+¿Qué?
+
+00:35:12.040 --> 00:35:12.600
+Proporcionalmente inverso.
+
+00:35:12.621 --> 00:35:14.022
+Proporcionalmente inverso.
+
+00:35:14.042 --> 00:35:15.805
+No.
+
+00:35:15.825 --> 00:35:16.786
+Si lo sumaste da 1.
+
+00:35:16.806 --> 00:35:21.032
+O sea, entre no encontrarlo y encontrarlo
+está el universo.
+
+00:35:21.072 --> 00:35:23.335
+Con lo cual la suma de las dos tasas tiene
+que dar 1.
+
+00:35:24.337 --> 00:35:28.022
+Con lo cual el miss rate es 1 menos el hit
+rate.
+
+00:35:31.664 --> 00:35:35.688
+Lo ideal sería que el hit rate fuera 1,
+
+00:35:37.850 --> 00:35:42.034
+pero eso sabemos que es imposible porque
+significaría que todo está guardado en el
+
+00:35:42.094 --> 00:35:43.355
+lugar que yo dije que está.
+
+00:35:44.657 --> 00:35:49.061
+Y si eso fue el caché, capaz que tuve
+mucha suerte y escribí un programa que
+
+00:35:49.141 --> 00:35:50.222
+entra entero en la mía caché.
+
+00:35:50.242 --> 00:35:53.505
+Pero entonces, en definitiva, estoy
+corriendo ese programa en la computadora
+
+00:35:53.565 --> 00:35:54.746
+que me sobra por todos lados.
+
+00:35:55.607 --> 00:35:58.650
+Posiblemente lo haya errado en el diseño
+del sistema en algún lugar.
+
+00:36:01.516 --> 00:36:01.977
+Bueno,
+
+00:36:03.419 --> 00:36:04.139
+después tenemos
+
+00:36:06.923 --> 00:36:08.005
+el hit time.
+
+00:36:12.611 --> 00:36:13.592
+El hit time
+
+00:36:15.494 --> 00:36:22.444
+es el tiempo que me lleva a acceder a la
+información en el nivel de jerarquía donde
+
+00:36:22.504 --> 00:36:23.044
+fui a buscarlo.
+
+00:36:25.027 --> 00:36:29.633
+Es lo que está en la columna de izquierda,
+es lo llamado tiempo de acceso.
+
+00:36:30.997 --> 00:36:31.678
+de la memoria.
+
+00:36:33.321 --> 00:36:37.749
+Ustedes se acuerdan que ni siquiera los
+circuitos electrónicos son
+
+00:36:39.352 --> 00:36:40.434
+de respuesta inmediata.
+
+00:36:41.576 --> 00:36:44.582
+Se acuerdan que existe el tiempo de
+propagación, todas esas cosas que habíamos
+
+00:36:44.622 --> 00:36:51.975
+conversado en su momento y que me lleva a
+que desde que yo le presento a una memoria
+
+00:36:51.995 --> 00:36:53.578
+la dirección
+
+00:36:54.554 --> 00:37:00.904
+a la cual quiero acceder y la memoria me
+entrega en forma confiable la información
+
+00:37:00.964 --> 00:37:04.911
+almacenada en esa dirección, ocurre un
+cierto tiempo.
+
+00:37:06.012 --> 00:37:11.261
+Ese tiempo es el tiempo de acceso y el hit
+time habla del tiempo de acceso de la
+
+00:37:11.321 --> 00:37:14.987
+memoria en el nivel donde hice el hit.
+
+00:37:18.172 --> 00:37:20.055
+Y después está el miss penalty,
+
+00:37:27.072 --> 00:37:34.059
+que se define como el tiempo adicional al
+hit time que se
+
+00:37:34.139 --> 00:37:37.002
+precisa para llegar a
+
+00:37:39.004 --> 00:37:43.988
+la información almacenada en la jerarquía,
+que acá suponemos que es la jerarquía
+
+00:37:44.028 --> 00:37:44.609
+inferior.
+
+00:37:45.970 --> 00:37:49.374
+Dado que no la encontré en la jerarquía
+donde la fui a buscar, tendré que ir a
+
+00:37:49.434 --> 00:37:52.877
+buscarlo a la jerarquía de nivel inferior.
+
+00:37:53.617 --> 00:37:58.245
+y voy a por lo tanto agregar un cierto
+tiempo adicional dependiendo de las
+
+00:37:58.345 --> 00:38:02.331
+velocidades relativas de la memoria en
+este caso por ejemplo particular entre la
+
+00:38:02.391 --> 00:38:03.713
+calle y la memoria principal.
+
+00:38:05.677 --> 00:38:13.610
+Típicamente el miss penalty es mucho mayor
+que el hit time, o sea normalmente ocurre
+
+00:38:13.630 --> 00:38:17.616
+que las relaciones son bastante
+importantes, o sea
+
+00:38:18.322 --> 00:38:25.171
+Si ahí vemos que acceder a la calle puede
+ocuparme 10 nanosegundos y acceder a la
+
+00:38:25.252 --> 00:38:28.836
+memoria principal me puede ocupar 100
+nanosegundos, en los mejores casos tengo
+
+00:38:28.856 --> 00:38:30.599
+una diferencia de 10 o más.
+
+00:38:32.281 --> 00:38:37.589
+Y entonces eso significa que el miss
+penalty es realmente grande respecto al
+
+00:38:37.689 --> 00:38:38.490
+hit time.
+
+00:38:42.515 --> 00:38:48.143
+Y finalmente definimos el llamado tiempo
+de acceso mínimo.
+
+00:38:48.258 --> 00:38:49.039
+promedio
+
+00:39:03.900 --> 00:39:05.062
+como el hit time
+
+00:39:08.066 --> 00:39:12.873
+más el miss rate por
+
+00:39:14.435 --> 00:39:15.717
+el miss penalty.
+
+00:39:18.397 --> 00:39:19.478
+Es decir, sumo
+
+00:39:21.520 --> 00:39:22.481
+el tiempo
+
+00:39:26.365 --> 00:39:29.928
+que me lleva normalmente a acceder cuando
+tengo un hit, le sumo el
+
+00:39:31.330 --> 00:39:37.476
+tiempo adicional por la tasa de veces, el
+tiempo adicional de errarle, y tengo que
+
+00:39:37.496 --> 00:39:43.982
+ir a buscarlo más abajo, por la tasa de
+probabilidad de que eso ocurra.
+
+00:39:44.941 --> 00:39:48.004
+Y eso me da una especie de tiempo de
+acceso promedio, o sea, cuánto
+
+00:39:48.104 --> 00:39:49.185
+promedialmente
+
+00:39:50.867 --> 00:39:52.628
+me lleva a acceder a la memoria.
+
+00:39:53.869 --> 00:40:00.235
+Y si pensamos que a los efectos, por
+ejemplo, de ejecutar instrucciones, este
+
+00:40:00.295 --> 00:40:04.059
+va a ser el tiempo de acceso a esas
+instrucciones, a
+
+00:40:05.320 --> 00:40:10.104
+mí me va a interesar que el tiempo de
+acceso promedio sea el menor posible, con
+
+00:40:10.164 --> 00:40:11.826
+lo cual yo podré trabajar
+
+00:40:12.413 --> 00:40:17.120
+sobre el miss penalty, o sea, el tiempo de
+la memoria, digamos, de abajo.
+
+00:40:17.821 --> 00:40:22.328
+Poder trabajar sobre el hit time, pero eso
+me va a implicar costos.
+
+00:40:23.470 --> 00:40:27.295
+Y también puedo trabajar sobre el miss
+rate, que es la tasa.
+
+00:40:28.076 --> 00:40:33.044
+Y en eso, cuando veamos cómo se diseña un
+sistema de memoria caché, bueno,
+
+00:40:33.064 --> 00:40:38.392
+justamente en los parámetros de diseño de
+un sistema de memoria caché, queda
+
+00:40:38.472 --> 00:40:41.897
+definido cuál es el miss rate promedio
+
+00:40:43.143 --> 00:40:48.931
+para un programa promedio de la memoria de
+calle que yo haya diseñado.
+
+00:40:49.131 --> 00:40:56.000
+Y por tanto, elegir apropiadamente esos
+parámetros incide directamente sobre la
+
+00:40:56.060 --> 00:40:58.664
+capacidad de proceso que va a tener la
+computadora.
+
+00:41:00.847 --> 00:41:03.130
+¿Se entendió esto?
+
+00:41:03.150 --> 00:41:03.310
+¿Sí?
+
+00:41:04.331 --> 00:41:04.932
+¿Preguntas?
+
+00:41:20.453 --> 00:41:22.376
+Comentemos algo más también sobre
+
+00:41:26.621 --> 00:41:36.914
+los
+
+00:41:36.934 --> 00:41:37.916
+tiempos de la memoria.
+
+00:41:37.936 --> 00:41:43.443
+O algunas técnicas que se usan para
+mejorar los tiempos de acceso, el hit
+
+00:41:43.463 --> 00:41:45.786
+time, por ejemplo, o el missed penalty.
+
+00:41:50.204 --> 00:41:56.934
+Para acceder a una memoria, inciden dos
+tiempos distintos.
+
+00:41:58.817 --> 00:42:06.629
+El llamado tiempo de acceso puro, o tiempo
+de acceso
+
+00:42:06.649 --> 00:42:10.214
+nada más, que es el que venimos
+comentando, que es entre que yo presento
+
+00:42:10.275 --> 00:42:14.741
+una dirección, cuánto tiempo le lleva a la
+memoria devolver el dato.
+
+00:42:16.324 --> 00:42:18.507
+Ahora, el problema es que
+
+00:42:20.005 --> 00:42:25.911
+Ese no es el único parámetro que incide en
+mi capacidad de leer la memoria.
+
+00:42:27.633 --> 00:42:30.596
+Porque las memorias también tienen el
+llamado tiempo de ciclo.
+
+00:42:36.122 --> 00:42:37.743
+El tiempo de ciclo
+
+00:42:40.166 --> 00:42:41.227
+es el tiempo
+
+00:42:43.109 --> 00:42:47.093
+que demora la memoria en estar disponible
+
+00:42:47.630 --> 00:42:50.133
+para iniciar un nuevo ciclo de lectura.
+
+00:42:52.395 --> 00:42:59.542
+O sea, el tiempo de ciclo en realidad está
+formado por el tiempo
+
+00:42:59.603 --> 00:43:00.343
+de acceso
+
+00:43:03.266 --> 00:43:06.069
+más el tiempo de recuperación.
+
+00:43:10.053 --> 00:43:16.320
+La memoria necesita cierto tiempo para
+recuperarse de la lectura efectuada
+
+00:43:17.228 --> 00:43:21.854
+y está en condiciones de ser leída
+nuevamente.
+
+00:43:21.894 --> 00:43:22.455
+Entonces,
+
+00:43:23.817 --> 00:43:28.864
+el tiempo de acceso es un parámetro sí
+importante, pero el que determina de
+
+00:43:28.884 --> 00:43:33.190
+alguna manera el hit time o el miss
+penalty
+
+00:43:34.912 --> 00:43:40.620
+es el tiempo de ciclo, porque el tiempo de
+ciclo es el que determina cuál es la tasa
+
+00:43:41.596 --> 00:43:47.643
+la velocidad a la cual yo puedo transferir
+porque en definitiva me da la cadencia de
+
+00:43:47.843 --> 00:43:49.264
+cada cuánto puedo leer la memoria.
+
+00:43:51.306 --> 00:43:51.967
+Entonces,
+
+00:43:54.390 --> 00:43:56.152
+para mejorar esta situación que
+
+00:43:58.414 --> 00:44:01.678
+si uno observa en términos gráficos sería
+algo así.
+
+00:44:02.619 --> 00:44:03.279
+Yo tengo
+
+00:44:06.803 --> 00:44:10.287
+el tiempo de acceso y el tiempo de
+recuperación
+
+00:44:10.840 --> 00:44:13.784
+me dan el tiempo de ciclo que es lo que
+determina
+
+00:44:15.867 --> 00:44:20.494
+la tasa de transferencia o determina en
+definitiva qué tan rápido puedo acceder a
+
+00:44:20.514 --> 00:44:21.034
+la memoria
+
+00:44:24.199 --> 00:44:32.270
+para mejorar los tiempos equivalentes
+
+00:44:32.290 --> 00:44:37.017
+o los tiempos en los cuales yo puedo leer
+la memoria de vuelta
+
+00:44:37.317 --> 00:44:41.601
+se recurre a algunos trucos, en particular
+a generar bancos de memoria.
+
+00:44:43.823 --> 00:44:44.603
+Y entonces,
+
+00:44:46.445 --> 00:44:51.209
+dado que estos tiempos están involucrados
+con los chips de memoria,
+
+00:44:52.470 --> 00:44:57.855
+es el chip de memoria que tiene que
+recuperarse, es la propia electrónica que
+
+00:44:57.955 --> 00:45:01.859
+tiene que acomodar las cargas eléctricas
+que tuvo y todo lo demás para que esté
+
+00:45:01.879 --> 00:45:05.502
+disponible por un nuevo ciclo, lo que se
+hace es
+
+00:45:07.152 --> 00:45:09.935
+En vez de tener un único banco de memoria,
+
+00:45:12.918 --> 00:45:13.318
+tengo
+
+00:45:15.300 --> 00:45:18.844
+el banco A y el banco B.
+
+00:45:20.926 --> 00:45:25.351
+Y entonces lo que yo hago es accedo
+primero al A
+
+00:45:30.296 --> 00:45:33.379
+y después no accedo al A de vuelta, accedo
+al B.
+
+00:45:40.835 --> 00:45:43.919
+Entonces pongo direcciones contiguas, por
+ejemplo,
+
+00:45:47.203 --> 00:45:50.587
+una palabra está en el banco A, la palabra
+siguiente está en el banco B, la palabra
+
+00:45:50.627 --> 00:45:53.030
+siguiente está en el banco A, la palabra
+siguiente está en el banco B, la palabra
+
+00:45:53.050 --> 00:45:53.631
+siguiente... y así.
+
+00:45:54.632 --> 00:45:56.174
+Voy entrelazando
+
+00:45:57.836 --> 00:46:01.901
+las direcciones de memoria entre dos
+bancos de memoria separados.
+
+00:46:03.002 --> 00:46:07.327
+Dos estructuras de chips de memoria
+separados, que cada una tendrá su tiempo
+
+00:46:07.367 --> 00:46:08.749
+de recuperación, sí,
+
+00:46:09.623 --> 00:46:15.589
+Pero, por supuesto, en función de cómo sea
+la relación entre TA, el tiempo de acceso,
+
+00:46:15.609 --> 00:46:21.034
+y TR, el tiempo de recuperación, podré
+tener un cierto nivel de solapamiento de
+
+00:46:22.255 --> 00:46:24.818
+la recuperación con el acceso a la otra.
+
+00:46:25.519 --> 00:46:32.505
+Con lo cual, en el caso ideal de que TA y
+TR fueran iguales,
+
+00:46:33.847 --> 00:46:35.108
+con dos bancos,
+
+00:46:36.961 --> 00:46:39.324
+El único impacto que tengo es el tiempo de
+acceso.
+
+00:46:39.684 --> 00:46:43.089
+El tiempo de recuperación no influye.
+
+00:46:43.109 --> 00:46:48.055
+O mejor dicho, no influye siempre y cuando
+está accediendo a posiciones contiguas de
+
+00:46:48.095 --> 00:46:48.635
+la memoria.
+
+00:46:49.917 --> 00:46:54.182
+Lo cual nuevamente, si se cumple el
+principio de calidad espacial, se va a
+
+00:46:54.242 --> 00:47:00.170
+cumplir y entonces un banco de memoria
+estructurado en realidad como dos bancos
+
+00:47:00.210 --> 00:47:04.555
+entrelazados va a tener mejor rendimiento
+
+00:47:05.125 --> 00:47:10.331
+va a tener un tiempo de acceso
+equivalente, mucho mejor que un banco de
+
+00:47:10.371 --> 00:47:13.855
+memoria construido sin entrelazar.
+
+00:47:13.875 --> 00:47:21.024
+Es un poco la forma de mejorar esto
+trabajando
+
+00:47:21.084 --> 00:47:24.888
+a nivel de los bancos de memoria.
+
+00:47:30.254 --> 00:47:34.339
+Y como esto normalmente no alcanza, porque
+como decimos,
+
+00:47:35.399 --> 00:47:39.628
+los tiempos de acceso son distintos para
+las distintas tecnologías, es
+
+00:47:41.031 --> 00:47:44.258
+que nació, como anunciábamos hoy,
+
+00:47:45.500 --> 00:47:48.166
+la memoria caché.
+
+00:47:48.186 --> 00:47:53.517
+La memoria caché es una aproximación
+distinta, es una aproximación ya más
+
+00:47:53.597 --> 00:47:56.243
+referida no a cómo optimizo
+
+00:47:56.898 --> 00:48:02.726
+una jerarquía de memoria particular, en
+particular memoria electrónica, ya sea la
+
+00:48:02.766 --> 00:48:09.034
+memoria caché o la memoria principal, sino
+que nos referimos ya a cómo estructuro,
+
+00:48:09.135 --> 00:48:15.063
+cómo uso el principio de localidad en una
+jerarquía de memoria para tener mejor
+
+00:48:15.163 --> 00:48:15.764
+rendimiento.
+
+00:48:16.525 --> 00:48:17.666
+Y eso es lo que vamos a ver
+
+00:48:19.248 --> 00:48:23.334
+a continuación, en definitiva, la
+
+00:48:26.118 --> 00:48:26.398
+memoria caché.
+
+00:48:27.475 --> 00:48:34.082
+Nunca me quedó del todo claro cómo se
+
+00:48:34.863 --> 00:48:45.835
+pronuncia.
+
+00:48:45.855 --> 00:48:49.098
+Concentramos ahora entonces en la parte de
+arriba de la jerarquía y
+
+00:48:51.221 --> 00:48:55.305
+vamos a ver qué pasa entre la CPU
+
+00:49:00.314 --> 00:49:01.276
+la memoria caché
+
+00:49:03.780 --> 00:49:16.860
+y la memoria principal.
+
+00:49:16.880 --> 00:49:18.844
+La idea de la memoria caché es sencilla.
+
+00:49:20.727 --> 00:49:24.833
+Es aplicar el concepto de la jerarquía de
+memoria y el principio de localidad.
+
+00:49:26.476 --> 00:49:27.958
+Cuando la CPU
+
+00:49:30.065 --> 00:49:34.170
+Quiere acceder a una cierta posición de la
+memoria principal.
+
+00:49:34.190 --> 00:49:36.492
+Primera cosa importante de decir, capaz
+que una aclaración.
+
+00:49:37.413 --> 00:49:39.556
+La memoria caché es transparente para el
+programador.
+
+00:49:40.997 --> 00:49:45.602
+O sea, nosotros como programadores aún de
+bajo nivel no tenemos ni idea de que eso
+
+00:49:45.642 --> 00:49:46.023
+existe.
+
+00:49:47.444 --> 00:49:48.345
+No tengo que hacer nada.
+
+00:49:48.626 --> 00:49:51.569
+Bueno, si soy el que escribe el sistema
+operativo voy a tener que preocuparme de
+
+00:49:51.649 --> 00:49:53.952
+programar adecuadamente el controlador de
+la memoria caché.
+
+00:49:53.972 --> 00:49:55.954
+Pero si no, no me entero.
+
+00:49:58.178 --> 00:50:04.426
+Entonces, mi programa en principio va a ir
+a buscar la instrucción que va a ejecutar,
+
+00:50:04.446 --> 00:50:06.068
+las instrucciones que va a ejecutar mi
+programa, va a
+
+00:50:07.790 --> 00:50:09.111
+ir a buscar operando a la memoria.
+
+00:50:09.291 --> 00:50:12.876
+La propia CPU va a buscar la próxima
+instrucción a ejecutar a la memoria
+
+00:50:12.976 --> 00:50:13.477
+principal.
+
+00:50:14.938 --> 00:50:20.745
+Y en realidad ahí se dispara un mecanismo
+que está manejado por esa memoria KJ, que
+
+00:50:20.785 --> 00:50:26.312
+en realidad es un subsistema conformado
+por un controlador.
+
+00:50:26.883 --> 00:50:32.909
+que maneja todo esto y un banco de memoria
+que oficia como memoria de caché.
+
+00:50:34.831 --> 00:50:35.672
+Y si sucede,
+
+00:50:37.194 --> 00:50:38.074
+pueden ser dos cosas.
+
+00:50:40.257 --> 00:50:43.580
+Y arrancamos por la más normal.
+
+00:50:44.801 --> 00:50:50.707
+No está el dato en la caché, entonces lo
+que voy a hacer, la CPU y el controlador
+
+00:50:50.727 --> 00:50:54.291
+de caché, va a hacer que la CPU termine
+leyendo
+
+00:50:55.132 --> 00:50:58.456
+de la memoria principal.
+
+00:50:58.476 --> 00:51:03.462
+Y se le entrega el dato a la CPU como si
+hubiera sido normalmente un ciclo de
+
+00:51:03.542 --> 00:51:07.006
+lectura directamente de la memoria
+principal, como si no hubiera existido la
+
+00:51:07.026 --> 00:51:07.627
+memoria caché.
+
+00:51:09.309 --> 00:51:14.114
+Pero este controlador de caché, este
+subsistema de caché, hace algo más.
+
+00:51:16.617 --> 00:51:17.318
+Se trae
+
+00:51:20.922 --> 00:51:23.265
+los bytes o las palabras cercanas
+
+00:51:24.005 --> 00:51:25.507
+al acceso que tuvo recién.
+
+00:51:28.291 --> 00:51:32.016
+Y las escribe en la memoria caché.
+
+00:51:34.059 --> 00:51:38.244
+Si se cumple el principio de localidad, el
+siguiente acceso que va a ser la CPU
+
+00:51:38.985 --> 00:51:41.248
+seguramente caiga en una edición cercana.
+
+00:51:42.710 --> 00:51:49.880
+Y por tanto, ahora no va a dar de nuevo un
+miss como dio antes, sino
+
+00:51:49.920 --> 00:51:50.401
+que ahora
+
+00:51:51.662 --> 00:51:52.864
+va a dar un hit
+
+00:51:53.384 --> 00:51:55.546
+en el nivel de jerarquía caché.
+
+00:51:56.708 --> 00:52:02.855
+Porque cuando leí el dato que fue
+originalmente a leer la CPU, también leí
+
+00:52:03.535 --> 00:52:05.117
+todos los datos que estaban alrededor.
+
+00:52:06.799 --> 00:52:13.286
+Y entonces hago un hit y devuelvo el dato,
+ahora usando el tiempo de acceso de la
+
+00:52:13.326 --> 00:52:19.413
+memoria caché en lugar del tiempo de
+acceso de la memoria principal.
+
+00:52:19.433 --> 00:52:19.493
+Ok.
+
+00:52:21.548 --> 00:52:23.691
+Es el principio básico de funcionamiento
+del caché.
+
+00:52:23.711 --> 00:52:25.633
+No tiene mucho más misterio que ese.
+
+00:52:30.679 --> 00:52:32.641
+Voy a leer un dato de la memoria
+principal.
+
+00:52:33.001 --> 00:52:34.984
+El caché se fija si está
+
+00:52:36.225 --> 00:52:37.547
+en la memoria caché.
+
+00:52:37.787 --> 00:52:40.410
+Si está es un hit y devuelve desde la
+memoria caché.
+
+00:52:40.490 --> 00:52:42.252
+Si no está es un miss.
+
+00:52:42.272 --> 00:52:45.376
+Va a la principal, trae el dato y a su vez
+trae
+
+00:52:47.138 --> 00:52:49.581
+un cierto bloque de información.
+
+00:52:50.455 --> 00:52:57.501
+que se va a guardar en un lugar que se
+denomina línea en el
+
+00:52:57.601 --> 00:53:07.970
+caché, una línea del caché.
+
+00:53:07.990 --> 00:53:12.073
+O sea, la memoria de caché está organizada
+como un conjunto de líneas.
+
+00:53:15.136 --> 00:53:18.539
+Vamos a ver que hay distintas formas de
+organizarla, pero en definitiva está
+
+00:53:18.619 --> 00:53:19.720
+dividida, si quieren,
+
+00:53:20.375 --> 00:53:22.537
+en una serie de líneas.
+
+00:53:22.557 --> 00:53:22.577
+Y
+
+00:53:23.819 --> 00:53:26.982
+esas líneas son, en realidad,
+
+00:53:29.665 --> 00:53:31.987
+la unidad de transferencia con la memoria
+principal.
+
+00:53:34.490 --> 00:53:40.116
+Y la gracia, para que esto sea más
+eficiente, es que el tamaño de bus de
+
+00:53:40.176 --> 00:53:44.460
+datos entre la memoria principal y la
+memoria de caché
+
+00:53:47.043 --> 00:53:49.926
+es del tamaño de la línea de la caché.
+
+00:53:50.750 --> 00:53:52.473
+Para que yo traiga la línea entera.
+
+00:53:53.895 --> 00:53:54.195
+Siempre.
+
+00:53:55.878 --> 00:53:58.902
+¿No?
+
+00:53:58.922 --> 00:54:03.128
+De manera tal que en el siguiente ciclo de
+lectura, cuando la CPU vaya a querer traer
+
+00:54:03.208 --> 00:54:06.513
+un dato próximo, lo encuentre en la calle
+y no tenga que ir a buscarlo
+
+00:54:07.735 --> 00:54:08.636
+a la memoria principal.
+
+00:54:10.059 --> 00:54:14.004
+Entonces, aquí
+
+00:54:15.987 --> 00:54:17.770
+tenemos el ancho de
+
+00:54:19.775 --> 00:54:23.419
+del bus de datos de la CPU.
+
+00:54:25.041 --> 00:54:30.748
+Por ejemplo, 8 bits, 16 bits, 32 bits, 64
+bits.
+
+00:54:32.190 --> 00:54:39.239
+Normalmente el ancho de bus de datos de la
+CPU coincide con el tamaño de palabra de
+
+00:54:39.259 --> 00:54:40.180
+la CPU.
+
+00:54:41.155 --> 00:54:45.702
+Capaz que los microprocesadores de 16 bits
+son la excepción, porque algunas variantes
+
+00:54:45.742 --> 00:54:49.207
+sean de 8, ya lo discutimos con el 8088 y
+demás.
+
+00:54:49.227 --> 00:54:55.816
+Pero en general, el 8086 tiene un bus de
+datos de 16 bits, el 8386 tiene de 32
+
+00:54:56.056 --> 00:54:57.839
+bits, el 486 tiene de...
+
+00:55:00.282 --> 00:55:02.646
+Perdón, de...
+
+00:55:02.666 --> 00:55:05.610
+No, los últimos core tienen 64 bits.
+
+00:55:06.552 --> 00:55:12.964
+Y todos, digamos, son 32 bits en su
+registro, son 32 bits o 64 bits en su
+
+00:55:13.024 --> 00:55:14.527
+registro y 64 bits en sus datos.
+
+00:55:16.050 --> 00:55:16.571
+Pero acá,
+
+00:55:20.038 --> 00:55:21.080
+este ancho de bus
+
+00:55:27.011 --> 00:55:28.594
+corresponde a la línea.
+
+00:55:32.067 --> 00:55:36.574
+Y normalmente la línea son varias palabras
+de la CPU.
+
+00:55:37.275 --> 00:55:37.836
+Por ejemplo,
+
+00:55:39.078 --> 00:55:42.323
+si la CPU de 16 bits es común tener una
+línea que en
+
+00:55:43.765 --> 00:55:49.374
+vez de ser de 4 bytes sea, por ejemplo, de
+16 bytes.
+
+00:55:49.394 --> 00:55:53.460
+O sea, que sean cuatro palabras de las que
+maneja normalmente el bus de datos o que
+
+00:55:53.500 --> 00:55:54.642
+sean ocho palabras.
+
+00:55:58.268 --> 00:55:58.328
+Ok.
+
+00:55:59.270 --> 00:55:59.951
+O 16.
+
+00:56:00.031 --> 00:56:04.078
+Típicamente siempre se usa una potencia de
+2, porque en este mundo de la informática
+
+00:56:04.118 --> 00:56:07.785
+ustedes se han dado cuenta ya que vivimos
+las potencias de 2.
+
+00:56:09.227 --> 00:56:11.191
+En general se trabaja con potencia de 2.
+
+00:56:14.136 --> 00:56:19.284
+La razón de que se hace esto es para,
+bueno, justamente traer todo junto más
+
+00:56:19.825 --> 00:56:22.510
+rápido, de manera tal que
+
+00:56:23.671 --> 00:56:29.142
+Cuando venga enseguida el próximo acceso,
+ya esté todo en la calle y no haya que
+
+00:56:29.443 --> 00:56:35.295
+volver a ir a buscar algo a la memoria
+principal.
+
+00:56:35.315 --> 00:56:36.077
+Entonces...
+
+00:56:58.940 --> 00:57:01.904
+Vamos a hablar ahora un poco de ese buen
+fenómeno.
+
+00:57:01.924 --> 00:57:08.933
+¿Cómo hago para construir o cómo se hace
+para construir
+
+00:57:08.953 --> 00:57:11.276
+un sistema de mueble de calle?
+
+00:57:12.377 --> 00:57:13.419
+¿Cómo se diseña?
+
+00:57:13.439 --> 00:57:13.459
+Y
+
+00:57:22.510 --> 00:57:23.952
+vamos a ver los elementos que
+
+00:57:25.695 --> 00:57:27.597
+yo tengo que tener en cuenta
+
+00:57:28.589 --> 00:57:31.232
+y que afectan de alguna manera el
+rendimiento de
+
+00:57:32.554 --> 00:57:39.141
+la calle que el rendimiento de la calle
+repercute directamente en el hit rate
+
+00:57:41.063 --> 00:57:45.669
+y si repercute en el hit rate va a
+repercutir en el tiempo de acceso promedio
+
+00:57:45.709 --> 00:57:48.332
+y por tanto en el rendimiento de la
+computadora
+
+00:57:50.214 --> 00:57:54.799
+entonces vamos a repasar algunos elementos
+que inciden en
+
+00:57:56.197 --> 00:57:59.320
+ese comportamiento del sistema de Cagé.
+
+00:58:00.761 --> 00:58:07.488
+Uno obvio es el tamaño.
+
+00:58:07.508 --> 00:58:08.709
+El tamaño de la memoria Cagé.
+
+00:58:12.393 --> 00:58:14.375
+Cuanto más memoria Cagé tengo,
+
+00:58:16.357 --> 00:58:20.981
+más probabilidad tengo de tener todo ahí.
+
+00:58:21.001 --> 00:58:25.005
+Claro, bueno, pero pasa que ahí me estoy
+alejando de qué principio.
+
+00:58:27.719 --> 00:58:31.063
+me estoy alejando del principio de
+jerarquía de memoria, me va a salir más
+
+00:58:31.083 --> 00:58:32.044
+caro, exactamente.
+
+00:58:32.084 --> 00:58:32.465
+Entonces,
+
+00:58:34.167 --> 00:58:36.870
+si yo tengo igual cantidad de memoria que
+ayer, que de memoria principal,
+
+00:58:37.051 --> 00:58:41.436
+fantástico, pero eso no es económicamente
+viable.
+
+00:58:41.556 --> 00:58:45.521
+Con lo cual, el tamaño es una solución de
+compromiso.
+
+00:58:47.384 --> 00:58:52.410
+Si aumenta el tamaño, aumenta el hit rate,
+pero también aumenta el costo,
+
+00:58:52.762 --> 00:58:58.187
+Y típicamente lo que sucede en estos
+sistemas, en estos ambientes, es que
+
+00:58:59.548 --> 00:58:59.808
+uno
+
+00:59:01.009 --> 00:59:08.236
+busca un momento en el cual el incremento
+diferencial que se obtiene
+
+00:59:10.037 --> 00:59:11.198
+no es significativo.
+
+00:59:12.079 --> 00:59:17.684
+Por ejemplo, sucede que, no sé, si yo
+arranco, pongámosle una memoria principal
+
+00:59:17.784 --> 00:59:21.047
+de 4 GB, arranco con un caché de
+
+00:59:22.090 --> 00:59:25.876
+100 kilobytes, o 128 kilobytes.
+
+00:59:25.896 --> 00:59:26.878
+El G-Ray va a ser malo.
+
+00:59:27.920 --> 00:59:31.986
+Lo aumento a 256, va a mejorar
+notoriamente.
+
+00:59:33.068 --> 00:59:37.094
+Lo aumento a 512, va a mejorar, capaz que
+no tanto.
+
+00:59:37.936 --> 00:59:44.166
+Lo aumento a un mega y va a mejorar, pero
+no mucho, poquito.
+
+00:59:44.753 --> 00:59:49.240
+Entonces, cuando yo entro a comparar que
+duplicar el tamaño, por ejemplo, de la
+
+00:59:49.280 --> 00:59:57.012
+calle, me genera un porcentaje no muy
+grande de beneficio en el hit rate,
+
+00:59:57.032 --> 01:00:00.718
+entonces llega un momento en que no tiene
+más sentido.
+
+01:00:01.900 --> 01:00:04.944
+Desde el punto de vista ingenieril, no
+tiene más sentido seguir creciendo.
+
+01:00:06.467 --> 01:00:11.875
+Porque el crecimiento va a implicar costos
+y eso lo quiero evitar.
+
+01:00:13.171 --> 01:00:18.238
+Entonces la seducción es una seducción que
+se llama de compromiso entre el costo y
+
+01:00:19.660 --> 01:00:20.982
+la mejora en el rendimiento.
+
+01:00:21.002 --> 01:00:27.312
+Y normalmente hay una especie de punto
+óptimo o pseudo óptimo que me indica
+
+01:00:27.352 --> 01:00:27.912
+cuando
+
+01:00:29.114 --> 01:00:30.396
+el beneficio logrado no
+
+01:00:33.421 --> 01:00:40.411
+guarda mucha relación con el costo de
+haber implementado o
+
+01:00:40.431 --> 01:00:42.013
+haber obtenido ese beneficio.
+
+01:00:43.445 --> 01:00:43.605
+¿Sí?
+
+01:00:43.625 --> 01:00:54.541
+Bueno, ¿qué más?
+
+01:00:54.561 --> 01:00:57.145
+Tenemos el tamaño de línea.
+
+01:01:03.414 --> 01:01:10.184
+El tamaño de línea es lo que decíamos que
+es la unidad de transferencia entre la
+
+01:01:10.224 --> 01:01:12.287
+demora principal y la calle.
+
+01:01:12.976 --> 01:01:18.501
+También es un elemento que influye en el
+hit rate.
+
+01:01:19.462 --> 01:01:23.426
+¿Y por qué influye en el hit rate?
+
+01:01:23.446 --> 01:01:26.729
+¿Con qué está relacionado el tamaño de la
+línea?
+
+01:01:26.749 --> 01:01:33.235
+¿Con qué está relacionado lo que yo
+trasiego entre la memoria principal y la
+
+01:01:33.315 --> 01:01:41.042
+calle?
+
+01:01:41.062 --> 01:01:41.122
+Sí.
+
+01:01:41.142 --> 01:01:41.262
+¿Cómo?
+
+01:01:42.389 --> 01:01:43.871
+con la localidad espacial.
+
+01:01:44.071 --> 01:01:44.972
+Efectivamente.
+
+01:01:47.776 --> 01:01:52.883
+Uno tendría a pensar que cuanto más grande
+es la línea, mejor, porque traigo muchas
+
+01:01:52.903 --> 01:01:53.864
+más cosas al mismo tiempo.
+
+01:01:56.468 --> 01:02:00.974
+Eso, además de complicarme un poco el bus
+de datos y demás, en realidad no es tan
+
+01:02:01.034 --> 01:02:07.122
+conveniente porque cuanto más grande sea
+la línea, más me voy a estar alejando
+
+01:02:08.103 --> 01:02:11.147
+del acceso que tuvo la CPU en este
+momento.
+
+01:02:11.853 --> 01:02:15.297
+Con lo cual el principio de localidad
+espacial se está alejando.
+
+01:02:17.499 --> 01:02:18.560
+En el caso extremo,
+
+01:02:21.043 --> 01:02:23.085
+traje demasiado y en realidad
+
+01:02:25.848 --> 01:02:30.593
+dentro de un rato el principio no se va a
+cumplir eternamente.
+
+01:02:30.613 --> 01:02:36.280
+O sea, dice algo próximo, pero no algo que
+esté tan lejos que me haya costado
+
+01:02:36.300 --> 01:02:40.324
+enormemente traerlo, porque tuve que traer
+una línea gigantesca.
+
+01:02:40.827 --> 01:02:44.992
+Y en realidad la CPU va a recorrer
+solamente algunos pedacitos de esa línea
+
+01:02:45.232 --> 01:02:46.353
+al final del día.
+
+01:02:47.214 --> 01:02:50.198
+Entonces, como un tamaño de línea muy
+grande
+
+01:02:51.439 --> 01:02:55.224
+de alguna forma va contra el principio de
+calidad espacial, también hay una
+
+01:02:55.264 --> 01:03:01.491
+sensación de compromiso entre tener un
+tamaño de línea más grande para que haya
+
+01:03:01.551 --> 01:03:05.856
+menos accesos a la memoria principal y se
+encuentre más
+
+01:03:06.207 --> 01:03:11.894
+en la memoria caché versus cumplir a
+rajatabla o de la mejor manera posible el
+
+01:03:12.275 --> 01:03:15.559
+principio de localidad espacial, también
+se obtiene una solución de compromiso.
+
+01:03:15.579 --> 01:03:17.301
+Y como decíamos hoy,
+
+01:03:18.803 --> 01:03:22.127
+normalmente se implementan líneas que son
+algunas
+
+01:03:23.629 --> 01:03:27.574
+potencias de dos palabras de HPU.
+
+01:03:28.435 --> 01:03:29.035
+Cuatro,
+
+01:03:30.517 --> 01:03:34.442
+ocho palabras más o menos son las
+soluciones clásicas.
+
+01:03:36.683 --> 01:03:38.245
+También está la llamada
+
+01:03:41.589 --> 01:03:43.771
+función de correspondencia.
+
+01:03:56.286 --> 01:04:01.552
+Y después vamos a volver sobre esta con
+mayor detalle, pero por ahora en este
+
+01:04:01.613 --> 01:04:03.014
+listado digamos que
+
+01:04:04.336 --> 01:04:06.218
+la función de correspondencia
+
+01:04:07.497 --> 01:04:08.178
+refiere
+
+01:04:10.201 --> 01:04:10.381
+a
+
+01:04:11.984 --> 01:04:13.726
+la relación que hay con
+
+01:04:15.389 --> 01:04:25.865
+una cierta posición en la memoria y qué
+lugar le toca en la memoria de caché.
+
+01:04:25.885 --> 01:04:26.205
+O sea,
+
+01:04:27.547 --> 01:04:28.569
+es lo que me determina.
+
+01:04:29.691 --> 01:04:33.897
+Ok, la CPU quiere acceder a esta posición
+de memoria principal que, pongámosle, no
+
+01:04:33.937 --> 01:04:34.618
+está en el caché.
+
+01:04:35.375 --> 01:04:37.338
+tengo que traerla a la calle.
+
+01:04:37.738 --> 01:04:39.260
+Ok, ¿en qué línea la guardo?
+
+01:04:41.823 --> 01:04:47.571
+Y no hay una única respuesta, como vamos a
+ver, hay por lo menos tres maneras
+
+01:04:47.671 --> 01:04:50.695
+distintas, tres funciones de
+correspondencia distintas,
+
+01:04:51.956 --> 01:04:57.003
+que ya las enunciamos, pero vamos a ver en
+detalle más adelante, que son la directa,
+
+01:04:57.023 --> 01:04:57.063
+la
+
+01:05:01.288 --> 01:05:02.850
+totalmente directa,
+
+01:05:13.597 --> 01:05:18.123
+y la
+
+01:05:19.385 --> 01:05:20.126
+asociativa
+
+01:05:23.991 --> 01:05:25.013
+por N vías.
+
+01:05:29.358 --> 01:05:29.919
+Entonces,
+
+01:05:31.421 --> 01:05:38.150
+de acuerdo con esa relación, también
+tendré distintos niveles de hit rate
+
+01:05:39.252 --> 01:05:41.595
+en mi sistema de memoria caché.
+
+01:05:47.245 --> 01:05:48.286
+Otro elemento
+
+01:05:49.668 --> 01:05:52.631
+que influye es el algoritmo
+
+01:05:56.295 --> 01:05:57.536
+de sustitución.
+
+01:06:04.044 --> 01:06:11.792
+Ya sea porque el lugar que tiene asignado
+en la memoria de caché un cierto
+
+01:06:11.812 --> 01:06:17.218
+bloque de memoria, un cierto lugar de
+memoria principal está ocupado o
+
+01:06:17.620 --> 01:06:20.463
+que la calle está llena y no hay más lugar
+para nada,
+
+01:06:23.966 --> 01:06:26.668
+enfrentado a ese problema, yo tengo que
+traer
+
+01:06:28.130 --> 01:06:34.235
+una nueva línea a la calle porque acabo de
+dar un mis y tengo que cumplir con este
+
+01:06:34.876 --> 01:06:35.677
+asunto de
+
+01:06:36.898 --> 01:06:39.741
+facilitar el cumplimiento del principio de
+localidad,
+
+01:06:42.043 --> 01:06:44.505
+tengo que sacar algo de la calle, ¿no?
+
+01:06:45.785 --> 01:06:47.547
+Entonces, en algunas
+
+01:06:48.908 --> 01:06:52.092
+funciones de correspondencia no voy a
+tener demasiadas chances.
+
+01:06:52.132 --> 01:06:58.119
+Por ejemplo, vamos a ver más tarde que en
+la correspondencia directa no hay chance.
+
+01:06:59.020 --> 01:07:02.984
+Está determinado qué es lo que tengo que
+sacar, porque hay un solo lugar posible.
+
+01:07:03.865 --> 01:07:10.052
+Pero en la totalmente asociativa o en la
+asociativa por n vías, tengo chance de
+
+01:07:10.072 --> 01:07:12.094
+elegir a quién saco.
+
+01:07:12.755 --> 01:07:13.716
+Y entonces,
+
+01:07:14.573 --> 01:07:21.500
+van a haber distintos algoritmos que van a
+determinar a quién se saca, cuál es la
+
+01:07:21.601 --> 01:07:23.463
+línea que se quita del caché
+
+01:07:24.664 --> 01:07:30.290
+para poner esta nueva que acaba de
+generarse por la situación del nuevo MIS.
+
+01:07:31.391 --> 01:07:33.533
+Ese es el algoritmo de sustitución.
+
+01:07:36.016 --> 01:07:36.717
+Después está
+
+01:07:40.061 --> 01:07:41.442
+la política de escritura.
+
+01:07:49.538 --> 01:07:54.306
+Porque bien, hasta ahora hemos hablado de
+hits y de miss en lectura.
+
+01:07:54.586 --> 01:07:58.312
+Voy a leer la memoria principal y no
+obtengo el dato.
+
+01:07:59.394 --> 01:08:00.195
+Voy a leer
+
+01:08:01.497 --> 01:08:04.201
+la memoria principal, no obtengo el dato
+en la calle, tengo que ir a la memoria
+
+01:08:04.542 --> 01:08:06.886
+principal, etc.
+
+01:08:06.906 --> 01:08:07.887
+Pero en la escritura
+
+01:08:09.269 --> 01:08:10.191
+pasa algo parecido.
+
+01:08:10.211 --> 01:08:10.251
+O
+
+01:08:11.733 --> 01:08:14.618
+sea, en la escritura también, cuando yo
+voy a escribir, también sucede...
+
+01:08:15.087 --> 01:08:19.513
+que se aplica el concepto de memoria caché
+y se aplica el mismo sistema y todo
+
+01:08:19.553 --> 01:08:21.596
+funciona.
+
+01:08:21.616 --> 01:08:22.637
+Pero con una diferencia,
+
+01:08:24.319 --> 01:08:24.740
+que es
+
+01:08:26.582 --> 01:08:29.186
+¿qué pasa cuando una escritura da un hit?
+
+01:08:31.669 --> 01:08:32.029
+O sea,
+
+01:08:33.351 --> 01:08:38.898
+el dato que yo quiero modificar está en la
+caché.
+
+01:08:41.542 --> 01:08:43.204
+Ahí se abren dos chances.
+
+01:08:45.648 --> 01:08:48.171
+o dos estrategias posibles, dos políticas.
+
+01:08:56.841 --> 01:08:57.461
+El
+
+01:09:02.167 --> 01:09:02.887
+write-through o el write-back.
+
+01:09:02.907 --> 01:09:03.408
+El write-through
+
+01:09:05.530 --> 01:09:11.537
+lo que hace es escribir al mismo tiempo en
+la caché y en la principal.
+
+01:09:14.150 --> 01:09:16.312
+O sea, hace el ciclo de escritura
+completo.
+
+01:09:16.492 --> 01:09:17.413
+Lo escribe en los dos lados.
+
+01:09:19.535 --> 01:09:24.260
+El inconveniente que tiene eso es que el
+tiempo que demora corresponde al tiempo de
+
+01:09:24.320 --> 01:09:25.841
+acceso a la memoria principal.
+
+01:09:27.183 --> 01:09:31.847
+O sea, no me sirvió de mucho haber tenido
+el hit en la escritura.
+
+01:09:34.550 --> 01:09:35.250
+El Ray-Ban
+
+01:09:39.154 --> 01:09:41.056
+lo que hace es escribir solamente
+
+01:09:42.557 --> 01:09:43.178
+en la calle.
+
+01:09:46.448 --> 01:09:52.854
+O sea, cuando tengo un hit en escritura,
+escribo solamente en la calle.
+
+01:09:52.874 --> 01:09:56.657
+Ahora bien, con eso solamente no alcanza.
+
+01:09:57.238 --> 01:10:02.823
+¿Por qué?
+
+01:10:02.843 --> 01:10:05.685
+Claro, porque la principal quedaría con
+una copia desactualizada.
+
+01:10:05.705 --> 01:10:05.725
+Y
+
+01:10:07.467 --> 01:10:13.692
+supónganse que yo ahora vengo a reemplazar
+esa línea que de alguna forma actualicé
+
+01:10:13.752 --> 01:10:14.633
+con una escritura.
+
+01:10:15.625 --> 01:10:17.167
+Si yo directamente la reemplazo,
+
+01:10:18.908 --> 01:10:20.890
+voy a perder ese dato que fue modificado.
+
+01:10:21.851 --> 01:10:28.758
+Entonces el write back lo que hace es
+cuando tengo que aplicar el algoritmo de
+
+01:10:28.778 --> 01:10:32.622
+sustitución, antes de quitar
+
+01:10:34.524 --> 01:10:40.890
+la línea de la calle, escribe la línea en
+la memoria y después recién la reemplaza.
+
+01:10:42.254 --> 01:10:45.238
+De esa manera, sincroniza al momento
+
+01:10:46.721 --> 01:11:07.050
+del reemplazo, sincroniza la memoria
+principal con la memoria caché.
+
+01:11:07.070 --> 01:11:07.331
+¿Se entiende?
+
+01:11:07.351 --> 01:11:07.431
+¿Sí?
+
+01:11:07.451 --> 01:11:11.637
+Bien, entonces con todos estos elementos,
+jugando con estos elementos,
+
+01:11:13.878 --> 01:11:18.865
+yo obtengo un cierto diseño de un sistema
+de memoria de calle que va a tener un
+
+01:11:18.965 --> 01:11:23.111
+cierto rendimiento, por lo tanto va a
+tener un cierto hit rate.
+
+01:11:23.752 --> 01:11:24.994
+Y como siempre hay
+
+01:11:26.396 --> 01:11:26.916
+de alguna manera
+
+01:11:29.019 --> 01:11:33.045
+soluciones de compromiso entre la
+complejidad de implementar y por lo tanto
+
+01:11:33.105 --> 01:11:39.514
+el costo de implementar algunas de las
+soluciones posibles y
+
+01:11:40.017 --> 01:11:44.025
+La eficiencia que logro, el hit rate que
+estoy obteniendo.
+
+01:11:45.147 --> 01:11:51.359
+Vamos a detenernos un poco más ahora en
+alguno de estos elementos de diseño.
+
+01:11:53.142 --> 01:11:53.864
+En particular
+
+01:11:55.968 --> 01:11:58.212
+en las funciones de correspondencia.
+
+01:12:19.758 --> 01:12:26.127
+Dijimos hoy que las funciones de
+correspondencia son las que vinculan una
+
+01:12:26.247 --> 01:12:32.997
+posición de memoria con el lugar del calle
+donde tengo que guardarla, donde puedo
+
+01:12:33.077 --> 01:12:33.557
+guardarla.
+
+01:12:36.682 --> 01:12:40.808
+Dijimos que teníamos tres y vamos a
+comenzar por la más simple, que es la
+
+01:12:40.868 --> 01:12:42.109
+correspondencia directa.
+
+01:12:46.335 --> 01:12:48.178
+La correspondencia directa hace esto.
+
+01:12:49.930 --> 01:12:56.817
+Pensemos que tenemos una memoria que allí,
+que está separada en líneas,
+
+01:12:57.718 --> 01:12:58.999
+en un conjunto de líneas.
+
+01:12:59.019 --> 01:13:05.766
+¿Ok?
+
+01:13:05.786 --> 01:13:08.128
+Y lo que hacemos es, la memoria principal,
+
+01:13:15.155 --> 01:13:17.457
+la dividimos en...
+
+01:13:18.095 --> 01:13:19.757
+regiones, en sectores,
+
+01:13:23.142 --> 01:13:26.867
+que tenga el mismo tamaño que la nebula
+KJ.
+
+01:13:27.247 --> 01:13:32.374
+Supongamos que esta nebula KJ tiene 64
+kilobytes.
+
+01:13:32.414 --> 01:13:38.423
+64 KB.
+
+01:13:38.443 --> 01:13:42.448
+Y entonces esta va a tener 64 KB.
+
+01:13:46.343 --> 01:13:48.486
+Esto también va a tener 64 KB.
+
+01:13:50.849 --> 01:13:53.093
+Y la correspondencia directa es tal que
+
+01:13:56.317 --> 01:14:02.426
+a esta palabra, acá estoy armando el mismo
+ancho de la línea,
+
+01:14:03.427 --> 01:14:09.095
+o pienso que la memoria está organizada
+como del tamaño de la línea
+
+01:14:10.357 --> 01:14:11.118
+para este dibujo, y
+
+01:14:12.840 --> 01:14:16.165
+separo en bloques del mismo tamaño de la
+calle.
+
+01:14:17.697 --> 01:14:19.520
+Esto que está acá, este lugar,
+
+01:14:21.383 --> 01:14:24.828
+esta posible línea de la calle, va a tener
+
+01:14:26.230 --> 01:14:28.033
+asociado este lugar.
+
+01:14:30.617 --> 01:14:37.709
+Tal que la distancia desde el comienzo de
+la calle coincida con la distancia
+
+01:14:37.729 --> 01:14:40.433
+desde el comienzo de esa región o de ese
+sector.
+
+01:14:41.995 --> 01:14:42.336
+Ahora,
+
+01:14:44.039 --> 01:14:44.920
+este que está acá,
+
+01:14:48.258 --> 01:14:50.441
+que está a la misma distancia, también
+
+01:14:52.404 --> 01:14:53.225
+va en ese lugar
+
+01:14:54.467 --> 01:14:56.530
+y no puede ir en ningún otro lugar.
+
+01:14:57.472 --> 01:15:04.302
+Y también le pasa a este que está acá, que
+está a la misma distancia, también va
+
+01:15:04.562 --> 01:15:05.123
+a ese lugar.
+
+01:15:07.106 --> 01:15:08.047
+O sea, en la
+
+01:15:10.250 --> 01:15:12.233
+correspondencia directa de la memoria
+caché,
+
+01:15:14.617 --> 01:15:18.062
+todas las líneas de los sectores de
+memoria
+
+01:15:19.527 --> 01:15:23.793
+que estén a la misma distancia del
+comienzo del sector, tienen como destino
+
+01:15:23.813 --> 01:15:29.021
+el mismo lugar de memoria que ayer.
+
+01:15:31.024 --> 01:15:32.606
+Entonces, si yo imagino
+
+01:15:35.590 --> 01:15:42.720
+la dirección de memoria que presenta la
+CPU, voy a tener tres campos
+
+01:15:42.760 --> 01:15:44.803
+definidos distintos.
+
+01:15:46.386 --> 01:15:47.307
+Un campo
+
+01:15:47.489 --> 01:15:51.957
+que va a decirme cuál es el byte al que
+quiero acceder.
+
+01:15:52.679 --> 01:15:55.384
+Se acuerdan capaz que, no sé si insistí en
+ese tema, pero
+
+01:15:57.147 --> 01:15:57.948
+todas las CPUs,
+
+01:15:59.211 --> 01:16:00.052
+todas las computadoras
+
+01:16:02.918 --> 01:16:04.200
+direccionan a bytes.
+
+01:16:04.220 --> 01:16:07.226
+O sea, la dirección que generan es de un
+byte.
+
+01:16:07.266 --> 01:16:09.109
+O mejor dicho, apunta a un byte.
+
+01:16:11.722 --> 01:16:15.687
+Hay computadoras, uno podría diseñar
+computadoras que no hagan eso, pero todas
+
+01:16:16.128 --> 01:16:19.312
+las computadoras comerciales disponibles
+direccionan a bytes.
+
+01:16:20.975 --> 01:16:25.260
+Por lo tanto, yo tengo que tener capacidad
+siempre de direccionar hasta un byte.
+
+01:16:25.300 --> 01:16:29.206
+La dirección que presenta la CPU
+identifica un byte.
+
+01:16:30.928 --> 01:16:35.514
+Una línea va a tener múltiples bytes.
+
+01:16:35.795 --> 01:16:38.218
+Entonces, dentro de la dirección...
+
+01:16:40.915 --> 01:16:42.737
+Yo voy a tener un conjunto de bits
+
+01:16:44.300 --> 01:16:44.600
+aquí
+
+01:16:46.322 --> 01:16:52.691
+que me va a identificar al byte dentro de
+una línea, ya sea de la calle
+
+01:16:53.452 --> 01:16:53.652
+o
+
+01:16:54.994 --> 01:17:00.221
+de lo que va a ocupar en la memoria o el
+equivalente de esa línea en la memoria
+
+01:17:00.241 --> 01:17:00.982
+principal, digamos.
+
+01:17:05.668 --> 01:17:06.349
+Pregunta.
+
+01:17:08.540 --> 01:17:14.952
+¿Cuántos bits tiene ese campo de bytes que
+yo estoy identificando en la dirección que
+
+01:17:14.992 --> 01:17:17.196
+me presenta la CPU?
+
+01:17:20.963 --> 01:17:22.627
+¿Cuántos bits preciso
+
+01:17:25.211 --> 01:17:28.257
+y tener ahí, o sea, identificar en esa
+dirección?
+
+01:17:28.277 --> 01:17:31.864
+¿De qué depende la cantidad de esas?
+
+01:17:37.531 --> 01:17:38.952
+El tamaño de la calle.
+
+01:17:40.514 --> 01:17:41.515
+De la cantidad de líneas.
+
+01:17:42.275 --> 01:17:43.076
+Te vas aproximando.
+
+01:17:44.257 --> 01:17:47.840
+Depende del tamaño de línea.
+
+01:17:47.860 --> 01:17:49.902
+¿No?
+
+01:17:49.922 --> 01:17:53.886
+El tamaño de la línea me define cuántos
+bytes tiene la línea.
+
+01:17:54.266 --> 01:17:59.130
+Y por tanto, la parte más baja de esa
+dirección me va a decir, bueno, ¿cuál byte
+
+01:17:59.511 --> 01:18:00.311
+dentro de la línea
+
+01:18:01.532 --> 01:18:02.353
+es el que estoy buscando?
+
+01:18:04.735 --> 01:18:05.496
+Después...
+
+01:18:06.691 --> 01:18:10.175
+va a venir otra parte de la dirección que
+va a ser la línea.
+
+01:18:13.819 --> 01:18:15.420
+Justamente va a decidir
+
+01:18:16.642 --> 01:18:19.144
+cuál es la distancia que hay desde el
+comienzo.
+
+01:18:22.468 --> 01:18:26.031
+Y finalmente, el de más a la izquierda se
+llama tag.
+
+01:18:29.635 --> 01:18:30.336
+El tag
+
+01:18:31.278 --> 01:18:38.406
+va a identificar cuál de estos sectores es
+el que está ocupando ese lugar reservado,
+
+01:18:38.426 --> 01:18:45.534
+o sea, la línea de cuál de estos sectores
+es la que está en este momento en la
+
+01:18:45.874 --> 01:18:46.274
+calle.
+
+01:18:48.397 --> 01:18:51.300
+Entonces, la dirección que presenta
+
+01:18:54.143 --> 01:18:54.784
+la CPU
+
+01:18:56.265 --> 01:18:57.707
+queda conformada
+
+01:18:58.109 --> 01:19:01.914
+y así es interpretada por el control de
+caché por tres campos.
+
+01:19:03.537 --> 01:19:09.245
+El campo de los bits menos significativos
+corresponden al byte para saber dentro de
+
+01:19:09.285 --> 01:19:12.789
+la línea qué byte busca la CPU.
+
+01:19:15.914 --> 01:19:22.964
+En la parte de los bits intermedios van a
+definir cuál es la línea de las líneas que
+
+01:19:23.284 --> 01:19:23.845
+yo tenga.
+
+01:19:23.925 --> 01:19:26.108
+Por ejemplo, si acá
+
+01:19:26.797 --> 01:19:28.659
+tengo la línea,
+
+01:19:30.221 --> 01:19:35.747
+es de 4 bytes, pongámosle, estoy
+trabajando en un microplazador de 16 bits,
+
+01:19:36.427 --> 01:19:40.011
+le pongo 4 bytes a la línea, ¿cuántas
+líneas tengo?
+
+01:19:45.758 --> 01:19:50.903
+Si tengo una memoria caché de tamaño 64
+kilobytes y tengo líneas de 4 bytes,
+
+01:19:50.923 --> 01:19:51.724
+¿cuántas líneas tengo?
+
+01:20:01.070 --> 01:20:10.064
+16 16 16 16k
+
+01:20:10.084 --> 01:20:14.971
+¿no?
+
+01:20:14.991 --> 01:20:21.982
+16 es poquito tengo 64 kilobytes y cada
+línea ocupa 4
+
+01:20:22.222 --> 01:20:28.512
+bytes es 64 kilobytes dividido 4 eso da 16
+kilobytes
+
+01:20:29.825 --> 01:20:32.308
+16 kilos.
+
+01:20:32.328 --> 01:20:33.049
+Tengo 16.536
+
+01:20:35.572 --> 01:20:41.720
+líneas de 4 bytes cada uno que me generan
+una memoria de 64 kilobytes.
+
+01:20:41.740 --> 01:20:48.929
+Entonces, lo que me define esto que está
+acá, esto me identifica
+
+01:20:49.150 --> 01:20:50.551
+cuál de estas 16
+
+01:20:54.516 --> 01:20:59.222
+kilobytes, de estas 16 kilolíneas de 4
+bytes cada una, es la que estoy queriendo
+
+01:20:59.242 --> 01:20:59.663
+acceder.
+
+01:21:02.292 --> 01:21:07.640
+Y el tag, que son los bits más
+significativos de dirección, me va a estar
+
+01:21:07.720 --> 01:21:09.603
+indicando de dónde tomé yo
+
+01:21:11.545 --> 01:21:14.309
+o de qué parte de la memoria proviene esa
+línea.
+
+01:21:16.813 --> 01:21:19.036
+Vamos a ver por este caso, ya que pusimos
+un ejemplo.
+
+01:21:20.458 --> 01:21:21.640
+En este caso concreto,
+
+01:21:22.922 --> 01:21:31.474
+¿cuántos
+
+01:21:31.494 --> 01:21:31.814
+bits tiene byte?
+
+01:21:31.834 --> 01:21:32.215
+8, 2.
+
+01:21:35.114 --> 01:21:40.762
+Ocho.
+
+01:21:40.782 --> 01:21:40.883
+¿Dos?
+
+01:21:40.903 --> 01:21:41.443
+¿Por qué ocho?
+
+01:21:46.210 --> 01:21:49.055
+Bueno, pero este es el número de bytes.
+
+01:21:49.075 --> 01:21:51.138
+No es un byte.
+
+01:21:51.158 --> 01:21:54.122
+Esto señala al byte dentro de la línea.
+
+01:21:55.084 --> 01:21:56.666
+Identifica el byte.
+
+01:21:56.686 --> 01:21:58.489
+No es el byte.
+
+01:21:58.509 --> 01:21:59.430
+Estos son direcciones.
+
+01:22:00.291 --> 01:22:02.134
+Esto es una dirección, ¿no?
+
+01:22:07.987 --> 01:22:13.275
+Son campos que yo identifico dentro de una
+dirección para
+
+01:22:14.637 --> 01:22:21.107
+saber si el dato está, o sea, el dato
+pedido por la CPU en esa dirección está o
+
+01:22:21.147 --> 01:22:21.928
+no está en la calle.
+
+01:22:24.071 --> 01:22:31.402
+Entonces, esto es, identifica el byte
+dentro
+
+01:22:31.422 --> 01:22:32.003
+de una línea.
+
+01:22:34.970 --> 01:22:39.897
+¿Cuántos bits tengo que dedicarle en este
+ejemplo particular a ese campo de bytes?
+
+01:22:41.779 --> 01:22:42.040
+Dos.
+
+01:22:42.060 --> 01:22:44.803
+¿Por qué?
+
+01:22:44.823 --> 01:22:46.105
+Porque son cuatro bytes.
+
+01:22:46.125 --> 01:22:46.906
+Exacto.
+
+01:22:46.926 --> 01:22:47.867
+Entonces son dos bits.
+
+01:22:48.348 --> 01:22:51.913
+Con dos bits puedo identificar cuatro
+bytes.
+
+01:22:51.933 --> 01:22:52.474
+Dos a la dos.
+
+01:22:52.914 --> 01:22:53.996
+¿Se entendió?
+
+01:22:54.016 --> 01:22:55.878
+¿Sí?
+
+01:22:55.898 --> 01:22:56.159
+Bien.
+
+01:22:56.279 --> 01:22:57.981
+¿Cuántos bits preciso
+
+01:23:00.685 --> 01:23:02.227
+para identificar la línea?
+
+01:23:02.247 --> 01:23:02.327
+¿Sí?
+
+01:23:09.766 --> 01:23:10.547
+Se complicó.
+
+01:23:13.491 --> 01:23:13.952
+15.
+
+01:23:13.972 --> 01:23:23.845
+¿Están todos de acuerdo?
+
+01:23:23.865 --> 01:23:24.486
+¿Quién dijo 15?
+
+01:23:24.506 --> 01:23:30.334
+¿Por qué?
+
+01:23:30.354 --> 01:23:31.115
+16K líneas.
+
+01:23:32.097 --> 01:23:32.317
+Bien.
+
+01:23:32.678 --> 01:23:34.820
+¿Y cuál es la relación entre 16K y 15?
+
+01:23:39.307 --> 01:23:39.587
+¿Sí?
+
+01:23:43.955 --> 01:23:44.135
+14.
+
+01:23:44.415 --> 01:23:44.435
+O
+
+01:23:45.737 --> 01:23:45.997
+sea,
+
+01:23:47.438 --> 01:23:49.460
+si tengo 16 K líneas,
+
+01:23:51.242 --> 01:23:58.269
+y como bien dijo el compañero, K es 2 a la
+10, 16 es 2 a la 4, esto es 2
+
+01:23:58.309 --> 01:24:00.771
+a la 14 líneas.
+
+01:24:01.072 --> 01:24:06.417
+Entonces preciso 14 bits.
+
+01:24:06.437 --> 01:24:12.983
+Suponiendo que la memoria fuera, por
+ejemplo, la memoria de un procesador 8086,
+
+01:24:14.887 --> 01:24:16.009
+¿Cuánto tendría el TAG?
+
+01:24:16.029 --> 01:24:16.370
+¿Cuánto tendría
+
+01:24:27.130 --> 01:24:27.270
+el TAG?
+
+01:24:27.291 --> 01:24:29.956
+Y no me digan que no saben cuánto me voy a
+demorar.
+
+01:24:30.096 --> 01:24:30.416
+Ah,
+
+01:24:34.043 --> 01:24:36.207
+también fue en el parcial eso.
+
+01:24:36.227 --> 01:24:37.570
+Es más, fue pregunta del parcial.
+
+01:24:48.923 --> 01:24:49.303
+4.
+
+01:24:49.484 --> 01:24:49.804
+¿Por qué 4?
+
+01:24:49.824 --> 01:24:50.024
+¿20?
+
+01:24:52.988 --> 01:24:53.328
+20
+
+01:24:57.653 --> 01:24:58.354
+bits.
+
+01:24:58.374 --> 01:24:59.035
+Exacto.
+
+01:24:59.055 --> 01:25:00.216
+Acá hay 4 porque
+
+01:25:01.477 --> 01:25:04.901
+Intel tiene 20, perdón, 8086
+
+01:25:06.924 --> 01:25:11.309
+tiene 20 bits de dirección para diseñar un
+megabyte.
+
+01:25:11.429 --> 01:25:14.833
+Un mega, 2 a la 10 por 2 a la 10 es 2 a la
+20.
+
+01:25:15.834 --> 01:25:16.174
+¿No?
+
+01:25:16.194 --> 01:25:16.855
+Un K por un K.
+
+01:25:19.045 --> 01:25:19.606
+¿Se entendió?
+
+01:25:20.548 --> 01:25:20.728
+¿Sí?
+
+01:25:24.975 --> 01:25:25.496
+¿Se entendió?
+
+01:25:25.516 --> 01:25:28.161
+¿Por qué yo hago esto?
+
+01:25:28.301 --> 01:25:31.246
+Para identificar la línea, el byte y el
+tag.
+
+01:25:32.709 --> 01:25:32.889
+¿Sí?
+
+01:25:34.071 --> 01:25:35.253
+¿Y la gracia cuál es?
+
+01:25:37.156 --> 01:25:40.903
+La gracia es que la memoria caché, además
+de la memoria de líneas,
+
+01:25:42.466 --> 01:25:43.247
+tiene...
+
+01:25:48.661 --> 01:25:54.547
+Una memoria de tags.
+
+01:25:54.567 --> 01:26:01.335
+Cuando ocurre un miss y voy a la memoria y
+me traigo la línea,
+
+01:26:05.880 --> 01:26:12.768
+el controlador del subsistema del caché
+escribe en esa memoria de tags el
+
+01:26:12.948 --> 01:26:17.773
+tag correspondiente a la región de la
+memoria desde donde leyó la línea.
+
+01:26:20.808 --> 01:26:22.410
+Entonces, ¿cómo sé
+
+01:26:24.813 --> 01:26:27.676
+si algo está en el caché o no?
+
+01:26:29.478 --> 01:26:38.869
+Sí.
+
+01:26:38.889 --> 01:26:38.989
+No.
+
+01:26:39.069 --> 01:26:41.732
+El compañero dijo, si el tag machea con la
+memoria principal.
+
+01:26:41.852 --> 01:26:46.718
+Mi respuesta fue no.
+
+01:26:46.738 --> 01:26:46.938
+Sí.
+
+01:26:46.958 --> 01:26:47.018
+Sí.
+
+01:26:51.132 --> 01:26:51.633
+Exacto.
+
+01:26:53.115 --> 01:27:00.387
+El compañero dijo, va a la línea que le
+indica la dirección y se fija
+
+01:27:00.728 --> 01:27:04.214
+si en el tag de esa línea está guardado la
+
+01:27:05.476 --> 01:27:09.102
+parte más alta de la dirección.
+
+01:27:09.122 --> 01:27:10.684
+Compara esto,
+
+01:27:12.968 --> 01:27:15.452
+lo compara contra esto.
+
+01:27:17.795 --> 01:27:21.379
+Si son iguales, si los bits más
+significativos en este ejemplo, si los
+
+01:27:21.539 --> 01:27:25.944
+cuatro bits más significativos de
+dirección coinciden con lo que está
+
+01:27:26.044 --> 01:27:33.112
+guardado en el vector de tags en la
+dirección línea, el índice línea dado
+
+01:27:33.212 --> 01:27:35.575
+por estos 14 bits de la dirección,
+
+01:27:36.796 --> 01:27:40.680
+entonces quiere decir que en ese lugar
+está guardada la línea que se está
+
+01:27:40.720 --> 01:27:41.081
+buscando.
+
+01:27:43.784 --> 01:27:46.587
+Y el byte será uno de estos, será el que
+está acá.
+
+01:27:47.258 --> 01:27:50.403
+Esto me va a indicar esto.
+
+01:27:50.423 --> 01:27:51.304
+Y ahí lo leo.
+
+01:27:56.131 --> 01:27:58.835
+Entonces, fíjense en que este mecanismo,
+
+01:28:01.199 --> 01:28:04.464
+porque claro, cuando dice, busco en la
+calle a ver si está.
+
+01:28:06.767 --> 01:28:11.675
+No, no puedo buscar en la calle, no voy a
+hacer un algoritmo de búsqueda.
+
+01:28:11.755 --> 01:28:16.422
+Esto se tiene que hacer en un ciclo, es
+más, en un flanco de reloj.
+
+01:28:19.034 --> 01:28:24.503
+entonces en el flanco del reloj lo que
+ocurre es que se le presenta
+
+01:28:25.805 --> 01:28:27.047
+a este vector de tags
+
+01:28:28.469 --> 01:28:31.835
+a esa memoria se la direcciona con estos
+14 bits
+
+01:28:33.297 --> 01:28:39.667
+y hay un comparador que compara la salida
+de esa memoria contra los cuatro bits más
+
+01:28:39.707 --> 01:28:42.612
+significativos si coincide
+
+01:28:43.688 --> 01:28:44.309
+¿Qué sucede?
+
+01:28:45.490 --> 01:28:45.990
+Es un hit.
+
+01:28:47.271 --> 01:28:49.453
+Si no coincide, es un miss.
+
+01:28:53.677 --> 01:28:53.757
+¿Ok?
+
+01:28:53.777 --> 01:28:55.238
+Entonces, lo que tiene de interesante
+
+01:28:56.740 --> 01:29:01.024
+la función de correspondencia directa es
+que es muy sencilla de implementar.
+
+01:29:02.165 --> 01:29:06.268
+Alcanza con una memoria de tags y un
+comparador.
+
+01:29:07.109 --> 01:29:09.271
+No tiene mucho más misterio que eso.
+
+01:29:09.291 --> 01:29:09.952
+Se puede hacer
+
+01:29:11.913 --> 01:29:13.695
+en forma eficiente y con bajo costo.
+
+01:29:16.949 --> 01:29:31.907
+¿Qué contra le ven a esto?
+
+01:29:31.927 --> 01:29:33.709
+Siempre precisas.
+
+01:29:33.789 --> 01:29:40.437
+Eso, eso, si no, no funciona esto.
+
+01:29:40.457 --> 01:29:44.282
+Sí.
+
+01:29:44.302 --> 01:29:44.442
+Exacto.
+
+01:29:46.919 --> 01:29:52.606
+Lo que dice el compañero es, se va a tener
+que sustituir aunque la memoria acá llena
+
+01:29:52.666 --> 01:29:53.086
+esté llena.
+
+01:29:54.388 --> 01:29:56.690
+¿Qué pasa si mi programa
+
+01:29:58.612 --> 01:29:59.694
+tiene un loop medio grande
+
+01:30:01.075 --> 01:30:07.383
+o está programado medio raro y ejecuto un
+pedacito de programa por acá, ponele, pero
+
+01:30:08.524 --> 01:30:09.305
+después salto
+
+01:30:10.786 --> 01:30:12.589
+a otra parte del loop y la hago acá.
+
+01:30:13.970 --> 01:30:16.453
+Entonces estoy continuamente pasándome de
+acá a acá.
+
+01:30:18.222 --> 01:30:23.931
+Y capaz que me manejo acá, no sé, en un
+kilobyte y acá me manejo también en un
+
+01:30:23.991 --> 01:30:24.552
+kilobyte.
+
+01:30:26.314 --> 01:30:26.395
+O
+
+01:30:27.837 --> 01:30:29.760
+sea que mi programa en total tiene dos
+kilobytes.
+
+01:30:31.122 --> 01:30:33.866
+Pero como el compilador no fue muy feliz
+
+01:30:36.070 --> 01:30:41.778
+o yo metí la pata programando, me quedó
+algo que cuando ejecuta, ejecuta
+
+01:30:42.379 --> 01:30:43.521
+distanciado
+
+01:30:44.412 --> 01:30:48.857
+del orden de 64 kilobytes una porción del
+código de la otra porción de código.
+
+01:30:51.360 --> 01:30:51.480
+¿No?
+
+01:30:55.084 --> 01:30:56.225
+O, por ejemplo,
+
+01:30:57.947 --> 01:31:04.974
+organizo mal mis datos y resulta que estoy
+continuamente saltándome para recorrer una
+
+01:31:05.054 --> 01:31:05.475
+matriz.
+
+01:31:06.776 --> 01:31:06.917
+¿No?
+
+01:31:07.197 --> 01:31:08.939
+Me estoy saltando siempre de un lugar a
+otro.
+
+01:31:08.959 --> 01:31:12.883
+¿Qué pasa?
+
+01:31:13.268 --> 01:31:16.090
+esta línea y esta van al único lugar.
+
+01:31:17.872 --> 01:31:20.795
+Con lo cual, si me sucede eso que acabo de
+describir,
+
+01:31:23.657 --> 01:31:24.298
+la memoria
+
+01:31:26.359 --> 01:31:29.762
+va a tener que ser reemplazada, mejor
+dicho, la memoria que allí va a tener que
+
+01:31:29.843 --> 01:31:32.385
+ser reemplazada en sus líneas.
+
+01:31:34.507 --> 01:31:38.650
+Por supuesto, esta línea más todas las que
+están aquí formando ese sector que voy a
+
+01:31:38.670 --> 01:31:39.551
+estar repitiendo.
+
+01:31:41.052 --> 01:31:41.773
+Aunque
+
+01:31:42.243 --> 01:31:49.392
+En realidad yo voy a estar usando en este
+ejemplo que puse un kilobyte de
+
+01:31:49.652 --> 01:31:54.017
+los 64 kilobytes digamos disponibles, voy
+a estar usando un kilobyte y nada más que
+
+01:31:54.037 --> 01:31:54.518
+un kilobyte.
+
+01:31:55.779 --> 01:32:00.225
+Sin embargo, como la estructura de
+correspondencia es rígida,
+
+01:32:02.167 --> 01:32:06.813
+voy a tener que reemplazar y el reemplazo
+no es bueno porque el reemplazo es un
+
+01:32:06.933 --> 01:32:09.516
+miss, es empezar de vuelta con el miss.
+
+01:32:22.220 --> 01:32:26.846
+Sí.
+
+01:32:26.866 --> 01:32:28.748
+Todo, no, reemplazas la línea.
+
+01:32:30.150 --> 01:32:31.752
+Sí.
+
+01:32:31.772 --> 01:32:32.814
+Pero te va a pasar, ¿no?
+
+01:32:32.834 --> 01:32:34.315
+Yo vengo ejecutando acá, ponele, ¿no?
+
+01:32:34.496 --> 01:32:40.824
+O sea, yo arranqué mi loop y mi loop
+ejecutó acá, acá, acá y acá.
+
+01:32:40.844 --> 01:32:41.585
+Cuatro líneas.
+
+01:32:41.605 --> 01:32:42.346
+¿Está?
+
+01:32:42.366 --> 01:32:42.786
+Suponete.
+
+01:32:43.267 --> 01:32:45.730
+Y después tuve un salto y voy a ejecutar
+estas cuatro líneas.
+
+01:32:47.920 --> 01:32:50.863
+Acá reemplazo la primera, reemplazo la
+segunda, reemplazo la tercera, reemplazo
+
+01:32:50.883 --> 01:32:51.204
+la cuarta.
+
+01:32:51.304 --> 01:32:53.246
+Terminé, vuelvo acá.
+
+01:32:53.266 --> 01:32:55.068
+Reemplazo, reemplazo, reemplazo.
+
+01:32:55.088 --> 01:32:57.851
+Vuelvo acá, reemplazo, reemplazo,
+reemplazo.
+
+01:32:57.871 --> 01:32:59.913
+Y paso reemplazando.
+
+01:32:59.933 --> 01:33:01.095
+¿No?
+
+01:33:01.115 --> 01:33:08.643
+Si bien tengo hits porque me traje algún
+dato más, ¿no?
+
+01:33:08.663 --> 01:33:11.606
+No tengo, no estoy usando la máxima
+expresión del principio de calidad.
+
+01:33:11.646 --> 01:33:15.450
+Porque justamente porque este programa no
+cumple el principio de calidad.
+
+01:33:16.952 --> 01:33:17.893
+Pero me puede pasar.
+
+01:33:18.599 --> 01:33:22.325
+Entonces no es lo más eficiente desde el
+punto de vista.
+
+01:33:23.327 --> 01:33:26.632
+Porque tengo memoria vacía, memoria de
+caché vacía, y
+
+01:33:28.675 --> 01:33:29.617
+igual estoy reemplazando.
+
+01:33:32.321 --> 01:33:42.538
+Sí.
+
+01:33:42.558 --> 01:33:42.818
+Sí.
+
+01:33:49.565 --> 01:33:52.768
+En una memoria paralela a la memoria que
+allí.
+
+01:33:52.788 --> 01:33:54.089
+Acá.
+
+01:33:54.450 --> 01:33:56.531
+Es una memoria, directamente es una
+memoria.
+
+01:33:58.273 --> 01:34:00.375
+Que es paralela a donde se guardan las
+líneas.
+
+01:34:01.716 --> 01:34:02.637
+No forma parte de la línea, ¿no?
+
+01:34:03.358 --> 01:34:04.979
+Pero tiene la misma dirección de la línea.
+
+01:34:04.999 --> 01:34:07.041
+O sea, se direcciona con la línea.
+
+01:34:07.862 --> 01:34:11.045
+Igual que la otra.
+
+01:34:11.065 --> 01:34:13.507
+De nada.
+
+01:34:13.527 --> 01:34:14.308
+¿Se entendió esta?
+
+01:34:14.348 --> 01:34:17.631
+Porque si no se entendió esta, las otras
+se entienden menos.
+
+01:34:18.117 --> 01:34:19.760
+¿Se entendió con la ponencia directa?
+
+01:34:20.240 --> 01:34:20.421
+¿Sí?
+
+01:34:40.013 --> 01:34:40.093
+¿Sí?
+
+01:34:40.113 --> 01:34:40.994
+El diseñador.
+
+01:34:42.256 --> 01:34:43.939
+El tamaño de línea es un parámetro de
+diseño.
+
+01:34:48.155 --> 01:34:48.996
+La cantidad de líneas.
+
+01:34:49.417 --> 01:34:50.158
+O sea, si yo tengo,
+
+01:34:52.141 --> 01:34:56.327
+a ver, vos de esos tres elementos, tamaño
+de la calle, tamaño de línea y cantidad de
+
+01:34:56.367 --> 01:34:59.151
+líneas, con dos queda determinado el
+tercero.
+
+01:35:00.673 --> 01:35:03.978
+Si vos, por ejemplo, en este ejemplo, yo
+había dicho que tenía 64 kilobytes y dije,
+
+01:35:04.058 --> 01:35:08.985
+tengo líneas de 4 bytes, queda determinado
+que son 16.566 líneas.
+
+01:35:09.746 --> 01:35:15.715
+Si yo dije, quiero tener 32K líneas de 8
+bytes cada una,
+
+01:35:16.555 --> 01:35:18.076
+¿Qué tamaño de cache preciso?
+
+01:35:21.400 --> 01:35:24.443
+32K líneas de 8 bytes cada una.
+
+01:35:24.463 --> 01:35:27.306
+¿Qué tamaño de cache preciso?
+
+01:35:33.852 --> 01:35:34.733
+256 kilobytes.
+
+01:35:35.794 --> 01:35:37.436
+Correcto.
+
+01:35:37.456 --> 01:35:37.756
+¿No?
+
+01:35:37.776 --> 01:35:43.642
+O sea, los tres parámetros esos, tamaño de
+cache, cantidad de líneas de cache, tamaño
+
+01:35:43.682 --> 01:35:45.043
+de la línea, están relacionados, ¿no?
+
+01:35:45.985 --> 01:35:50.653
+El tamaño es el tamaño de la memoria, es
+la cantidad de líneas por el tamaño de la
+
+01:35:50.693 --> 01:35:50.953
+línea.
+
+01:35:51.494 --> 01:35:54.318
+¿De acuerdo?
+
+01:35:54.338 --> 01:35:57.243
+¿Sí?
+
+01:35:57.263 --> 01:35:58.846
+Bueno, vamos a ir ahora a la
+
+01:36:02.311 --> 01:36:09.022
+full associative.
+
+01:36:09.042 --> 01:36:10.204
+O totalmente asociativa.
+
+01:36:19.364 --> 01:36:20.708
+La full associative
+
+01:36:23.716 --> 01:36:26.183
+hace algo un poco distinto.
+
+01:36:29.732 --> 01:36:33.222
+O, si quieren, en el extremo distinto, en
+el extremo opuesto.
+
+01:37:06.293 --> 01:37:08.516
+Una línea de cualquier región,
+
+01:37:10.418 --> 01:37:15.183
+una línea de cualquier parte de la memoria
+puede ir en cualquier parte de la calle.
+
+01:37:18.006 --> 01:37:19.067
+Listo, fácil.
+
+01:37:22.371 --> 01:37:24.434
+O sea, cualquier
+
+01:37:25.675 --> 01:37:30.140
+pedazo de memoria de tamaño de la línea
+puede ir en cualquier
+
+01:37:31.822 --> 01:37:32.122
+línea.
+
+01:37:32.623 --> 01:37:34.545
+La única cuestión es que
+
+01:37:34.762 --> 01:37:37.064
+Esto siempre lo conocemos a frontera de
+línea.
+
+01:37:38.986 --> 01:37:40.467
+Las líneas no pueden empezar en el medio.
+
+01:37:40.507 --> 01:37:46.172
+Siempre se formatea la memoria, digamos,
+considerando como que estuvieran también
+
+01:37:46.192 --> 01:37:47.113
+en un conjunto de líneas.
+
+01:37:49.035 --> 01:37:51.897
+Cualquier línea puede ir en cualquier
+línea.
+
+01:37:55.420 --> 01:37:56.261
+Para hacer esto,
+
+01:37:58.062 --> 01:38:03.267
+la dirección está formada solamente por
+dos campos.
+
+01:38:04.664 --> 01:38:08.889
+El byte y el tag.
+
+01:38:08.909 --> 01:38:09.570
+No aprecio más nada.
+
+01:38:13.655 --> 01:38:16.198
+Dado que cualquier línea puede estar en
+cualquier lado,
+
+01:38:17.680 --> 01:38:19.542
+no hay línea a identificar.
+
+01:38:19.563 --> 01:38:20.824
+Yo no tengo que identificar la línea.
+
+01:38:20.884 --> 01:38:25.029
+No tengo que saber en qué lugar a dónde
+está la línea.
+
+01:38:26.591 --> 01:38:31.557
+No tengo que en la dirección darme cuenta
+de nada, porque cualquiera puede estar en
+
+01:38:31.577 --> 01:38:32.038
+cualquier lado.
+
+01:38:43.342 --> 01:38:47.427
+Esto también se implementa guardando una
+memoria de tags.
+
+01:38:53.454 --> 01:38:54.215
+Pero con un detalle.
+
+01:38:59.441 --> 01:39:03.966
+¿Qué tendría que hacer acá para saber si
+tengo un hit o no?
+
+01:39:08.231 --> 01:39:11.234
+Buscar el tag en mi memoria de tags.
+
+01:39:11.254 --> 01:39:11.975
+Exacto.
+
+01:39:12.055 --> 01:39:12.876
+Es lo mismo.
+
+01:39:13.953 --> 01:39:15.635
+Sí.
+
+01:39:15.655 --> 01:39:15.795
+Bien.
+
+01:39:15.815 --> 01:39:16.595
+¿Y cómo hacemos eso?
+
+01:39:18.037 --> 01:39:18.998
+Tenés que recorrer todo.
+
+01:39:20.900 --> 01:39:21.120
+Bien.
+
+01:39:21.720 --> 01:39:23.162
+No parece ser una solución, ¿no?
+
+01:39:24.603 --> 01:39:27.446
+Porque dijimos, esto lo tengo que hacer en
+un ciclo de reloj.
+
+01:39:27.466 --> 01:39:29.688
+¿No?
+
+01:39:29.708 --> 01:39:35.073
+Porque yo no puedo recorrer un vector
+alegremente buscando si está para acceder
+
+01:39:35.093 --> 01:39:37.315
+a cada palabra de muero que hay que
+acceder.
+
+01:39:37.916 --> 01:39:38.296
+Me muero.
+
+01:39:41.099 --> 01:39:41.199
+Bien.
+
+01:39:41.219 --> 01:39:41.479
+Bien.
+
+01:39:42.725 --> 01:39:48.051
+Entonces, en realidad, esa memoria que
+guarda los tags, porque también guarda los
+
+01:39:48.111 --> 01:39:51.335
+tags, es una memoria muy especial.
+
+01:39:52.957 --> 01:39:54.558
+Se llama memoria
+
+01:39:57.402 --> 01:39:58.142
+asociativa.
+
+01:40:02.527 --> 01:40:06.572
+Y funciona algo así como al revés de las
+memorias normales.
+
+01:40:09.792 --> 01:40:14.937
+Una memoria normal yo le entrego una
+dirección y me devuelve el dato que está
+
+01:40:15.017 --> 01:40:16.299
+almacenado en la dirección.
+
+01:40:18.201 --> 01:40:24.047
+Una memoria asociativa yo le entrego un
+dato y me devuelve la dirección donde está
+
+01:40:24.067 --> 01:40:25.028
+guardada.
+
+01:40:25.048 --> 01:40:28.331
+Donde está guardado ese dato.
+
+01:40:28.351 --> 01:40:31.434
+Si es que está guardado, ¿no?
+
+01:40:31.455 --> 01:40:34.838
+O sea, me devuelve si está guardado y la
+dirección donde está guardada.
+
+01:40:37.248 --> 01:40:44.795
+Entonces, la forma de funcionar de la
+correspondencia totalmente asociativa es
+
+01:40:45.496 --> 01:40:52.223
+cuando la CPU presenta la dirección, el
+tag, la parte del componente tag
+
+01:40:53.564 --> 01:41:01.492
+de la dirección se le presenta a esta
+memoria asociativa y de ella obtiene
+
+01:41:01.512 --> 01:41:04.555
+o que no está o la línea donde está.
+
+01:41:08.416 --> 01:41:13.424
+Y al obtener la línea donde está, con los
+bits de bytes, identifico el byte y le
+
+01:41:13.464 --> 01:41:16.528
+entrego a la CPU el byte.
+
+01:41:16.548 --> 01:41:19.853
+Sí.
+
+01:41:19.873 --> 01:41:24.100
+Porque eso lo hace en un ciclo de reloj.
+
+01:41:24.120 --> 01:41:31.811
+La solución que vos propusiste era
+recorrer el vector.
+
+01:41:31.831 --> 01:41:32.032
+Está bien.
+
+01:41:32.052 --> 01:41:34.896
+¿Cómo hace la memoria asociativa para
+hacer la asociativa?
+
+01:41:35.697 --> 01:41:36.939
+Bien.
+
+01:41:36.959 --> 01:41:37.680
+En realidad...
+
+01:41:38.690 --> 01:41:40.553
+Las memorias asociativas
+
+01:41:42.295 --> 01:41:42.756
+tienen
+
+01:41:46.862 --> 01:41:50.387
+un conjunto de comparadores igual a la
+cantidad de líneas.
+
+01:41:50.407 --> 01:41:57.597
+¿Se acuerdan que acá teníamos un
+comparador para comparar el tag con
+
+01:41:57.958 --> 01:41:58.318
+el tag?
+
+01:41:59.960 --> 01:42:05.288
+Acá tengo tantos comparadores en paralelo
+como líneas tengo.
+
+01:42:07.107 --> 01:42:10.812
+O sea, como salida tengo de esa memoria.
+
+01:42:11.674 --> 01:42:16.440
+Entonces lo que hace en realidad es usar
+una gran cantidad de electrónica, una gran
+
+01:42:16.460 --> 01:42:21.428
+cantidad de compuertas y lo que hace es
+comparar en un solo ciclo de reloj al
+
+01:42:21.448 --> 01:42:25.594
+mismo tiempo todos los tags contra el tag
+que le presento.
+
+01:42:26.755 --> 01:42:29.099
+En vez de hacer lo que vos proponías, que
+es recorrer,
+
+01:42:30.481 --> 01:42:32.003
+compara todo al mismo tiempo.
+
+01:42:33.785 --> 01:42:34.566
+Para eso tiene que tener
+
+01:42:36.029 --> 01:42:37.030
+memorias
+
+01:42:38.107 --> 01:42:43.036
+que sea posible leer todas al mismo
+tiempo, cosa que no es fácil, no tiene que
+
+01:42:43.076 --> 01:42:48.285
+ser todas individuales, tiene que tener
+todos los comparadores, o sea, tenés que
+
+01:42:48.365 --> 01:42:48.646
+tener
+
+01:42:50.128 --> 01:42:51.771
+una electrónica pesada
+
+01:42:53.354 --> 01:42:54.917
+que es más cara, exactamente.
+
+01:42:55.876 --> 01:42:58.639
+La memoria asociativa es cara y difícil de
+implementar.
+
+01:42:59.239 --> 01:43:00.060
+Bueno, como siempre.
+
+01:43:00.761 --> 01:43:05.385
+Ahora que nos sobran transistores por
+todos lados, es más fácil.
+
+01:43:05.406 --> 01:43:09.970
+Antes, cuando los transistores eran un
+bien escaso todavía, la memoria
+
+01:43:10.010 --> 01:43:17.237
+asociativa, digamos, está muy lindo, pero
+consume muchos recursos.
+
+01:43:17.257 --> 01:43:21.502
+¿Pero se te dio la idea cuál es?
+
+01:43:21.522 --> 01:43:22.843
+¿Sí?
+
+01:43:22.863 --> 01:43:22.963
+Bien.
+
+01:43:25.947 --> 01:43:26.247
+Y nos
+
+01:43:32.797 --> 01:43:35.260
+queda comentar una de las funciones,
+
+01:43:40.307 --> 01:43:42.150
+que es la de
+
+01:43:44.513 --> 01:43:45.394
+asociativa n
+
+01:43:48.939 --> 01:43:51.242
+vías o
+
+01:43:53.846 --> 01:43:54.587
+n ways.
+
+01:43:55.900 --> 01:44:20.716
+otro
+
+01:44:20.776 --> 01:44:25.823
+nombre que recibe esto es asociativa por
+conjuntos vamos a ver por qué
+
+01:44:33.059 --> 01:44:48.659
+Digamos
+
+01:44:48.799 --> 01:44:53.946
+que la asociativa por conjunto, asociativa
+por N vías, asociativa por conjunto de N
+
+01:44:53.966 --> 01:44:59.794
+vías, es como una solución intermedia
+entre las dos soluciones extremas que son
+
+01:44:59.874 --> 01:45:02.357
+la correspondencia directa y la totalmente
+asociativa.
+
+01:45:03.417 --> 01:45:06.962
+Y consisten N memorias,
+
+01:45:08.525 --> 01:45:15.675
+como he dicho, N sistemas caché con
+correspondencia directa asociados entre
+
+01:45:15.755 --> 01:45:15.956
+ellos.
+
+01:45:17.638 --> 01:45:19.581
+O sea, hay asociatividad.
+
+01:45:21.224 --> 01:45:23.287
+Asociatividad significa comparación en
+paralelo, ¿no?
+
+01:45:26.451 --> 01:45:32.901
+Y tenemos N comparaciones en paralelo, en
+definitiva, de esos N memorias.
+
+01:45:33.877 --> 01:45:36.239
+Sistema de correspondencia directa.
+
+01:45:36.259 --> 01:45:42.485
+Entonces, a una memoria caché de 64
+kilobytes, en realidad,
+
+01:45:43.426 --> 01:45:46.069
+por ejemplo, si hago una de dos vías, la
+
+01:45:47.370 --> 01:45:47.991
+separo
+
+01:45:49.732 --> 01:45:53.196
+en dos memorias de 32K cada una.
+
+01:45:54.737 --> 01:46:00.002
+Y entonces, tengo esta acá.
+
+01:46:04.066 --> 01:46:08.170
+Tengo este acá.
+
+01:46:08.190 --> 01:46:08.951
+Y ahora.
+
+01:46:22.824 --> 01:46:24.646
+Este que está acá a la misma distancia.
+
+01:46:28.190 --> 01:46:29.811
+Por ejemplo, puede estar acá.
+
+01:46:31.513 --> 01:46:32.554
+Y este que está acá.
+
+01:46:34.913 --> 01:46:40.341
+a la misma distancia puede estar acá.
+
+01:46:40.362 --> 01:46:45.189
+O sea, cada uno de estos lugares, cada una
+de estas líneas en
+
+01:46:46.972 --> 01:46:50.357
+estos sectores de memoria tiene dos
+posibilidades o
+
+01:46:51.920 --> 01:46:59.892
+en general tiene n posibilidades de estar
+en la calle.
+
+01:47:00.293 --> 01:47:06.843
+pueden estar en alguna de las n calles
+directas que tengo implementadas.
+
+01:47:06.863 --> 01:47:12.411
+¿Se entiende?
+
+01:47:13.853 --> 01:47:14.574
+Entonces,
+
+01:47:16.036 --> 01:47:20.983
+lo que sucede es que también tengo mi
+memoria de tags acá y acá.
+
+01:47:22.966 --> 01:47:28.174
+Y entonces lo que va a suceder es que
+ahora
+
+01:47:29.437 --> 01:47:30.378
+la dirección,
+
+01:47:31.940 --> 01:47:33.943
+va a tener los bits del byte,
+
+01:47:35.565 --> 01:47:42.194
+va a tener el tag y acá va a tener el
+identificador del conjunto.
+
+01:47:47.501 --> 01:47:49.704
+El identificador del conjunto va a decir
+
+01:47:51.066 --> 01:47:51.867
+esta distancia,
+
+01:47:53.189 --> 01:47:54.330
+pero no va a decir en cuál.
+
+01:47:56.892 --> 01:48:02.119
+¿En cuál lo va a determinar la comparación
+simultánea, paralela, que yo voy a hacer
+
+01:48:02.359 --> 01:48:03.120
+entre esto,
+
+01:48:05.123 --> 01:48:10.630
+esto y esto?
+
+01:48:10.650 --> 01:48:14.314
+Voy a comparar este tag con este tag y
+este tag al mismo tiempo.
+
+01:48:15.776 --> 01:48:17.078
+En este ejemplo es de dos vías, ¿no?
+
+01:48:19.977 --> 01:48:27.106
+Las DN vías se hacen de 2, 4, 6, la única
+vez que se rompe con
+
+01:48:27.867 --> 01:48:29.810
+la potencia de 2, y 8 vías.
+
+01:48:31.492 --> 01:48:37.340
+De más de 8 vías como que no hay demasiado
+casos que conozca, por lo menos.
+
+01:48:38.541 --> 01:48:39.743
+Y la razón es porque,
+
+01:48:41.786 --> 01:48:46.652
+nuevamente, a medida que aumentan las
+vías, es más complejo hacer esto porque
+
+01:48:46.672 --> 01:48:48.094
+tengo más comparaciones en paralelo.
+
+01:48:49.120 --> 01:48:52.243
+y el aumento del heat rate no es tan
+significativo.
+
+01:48:52.983 --> 01:48:57.307
+Como que 8 ya llegamos a un lugar que ya
+pasar más del 8 como que no me
+
+01:48:59.509 --> 01:49:03.653
+redunda en un beneficio notorio en el heat
+rate del sistema.
+
+01:49:10.539 --> 01:49:10.599
+Ok.
+
+01:49:10.619 --> 01:49:12.501
+Si mantenemos aquel ejemplo donde
+
+01:49:14.463 --> 01:49:16.765
+tenemos 64 kilobytes
+
+01:49:17.993 --> 01:49:26.586
+de memoria cache en total, los 20 bits de
+dirección de direccionamiento
+
+01:49:26.646 --> 01:49:30.912
+de la CPU 8886 y líneas de 4 bytes.
+
+01:49:30.932 --> 01:49:35.178
+¿Cuántos bits tengo para el byte?
+
+01:49:35.198 --> 01:49:38.663
+Sigo teniendo 2 ¿no?
+
+01:49:38.683 --> 01:49:40.626
+¿Cuántos bits tengo para el conjunto?
+
+01:49:47.373 --> 01:49:48.054
+¿Perdón?
+
+01:49:48.074 --> 01:49:48.454
+Dos vías.
+
+01:49:51.937 --> 01:49:53.459
+Tres.
+
+01:49:53.479 --> 01:50:01.426
+¿Por qué?
+
+01:50:01.446 --> 01:50:05.470
+Claro, porque la cantidad de líneas la
+partí en dos porque tenía dos vías.
+
+01:50:07.592 --> 01:50:12.797
+Yo mantuve el tamaño de la calle y mantuve
+el tamaño de las líneas.
+
+01:50:12.857 --> 01:50:15.760
+Entonces, la cantidad de líneas por cada
+calle...
+
+01:50:16.837 --> 01:50:18.499
+La cantidad de líneas total sigue siendo
+la misma.
+
+01:50:19.460 --> 01:50:24.227
+Pero como ahora me importa la cantidad de
+cada caché directa, esa cantidad de líneas
+
+01:50:24.247 --> 01:50:25.008
+se redujo a la mitad.
+
+01:50:26.430 --> 01:50:28.793
+Antes tenía 14 bits, ahora tengo 13 bits.
+
+01:50:29.774 --> 01:50:36.703
+Antes tenía 16K líneas de caché, ahora
+tengo 8K líneas de caché en cada caché.
+
+01:50:36.723 --> 01:50:37.804
+En total sigo teniendo 16K.
+
+01:50:39.166 --> 01:50:42.731
+Pero las que me importan a los efectos de
+comparación, de encontrar si estoy o no
+
+01:50:42.751 --> 01:50:44.413
+estoy en el caché, son esas.
+
+01:50:45.220 --> 01:50:50.907
+Y acá siguen siendo ahora, el tag, ¿cuánto
+es ahora?
+
+01:50:51.709 --> 01:50:52.429
+Cinco.
+
+01:50:52.450 --> 01:50:55.474
+Para completar los 20 bits que dijimos que
+tenía.
+
+01:51:12.896 --> 01:51:13.337
+Sí, claro.
+
+01:51:15.443 --> 01:51:16.164
+Y por qué no?
+
+01:51:19.468 --> 01:51:26.475
+Quieres ahorrar algún bit por
+
+01:51:26.495 --> 01:51:26.576
+ahí?
+
+01:51:26.596 --> 01:51:29.619
+Bien, a ver.
+
+01:51:29.639 --> 01:51:34.124
+De los tres, de las tres situaciones,
+¿cuál es la más general?
+
+01:51:40.411 --> 01:51:41.532
+Esta última, exacto.
+
+01:51:41.632 --> 01:51:42.634
+Esta última es la más general.
+
+01:51:42.674 --> 01:51:43.054
+¿Por qué?
+
+01:51:51.286 --> 01:51:54.531
+Bueno, si se quiere, sí, estoy de acuerdo
+contigo.
+
+01:51:55.092 --> 01:52:01.521
+Es una solución de compromiso buena que
+agregando una complejidad no muy grande
+
+01:52:02.583 --> 01:52:05.046
+consigue resultados similares a la más
+compleja.
+
+01:52:06.008 --> 01:52:08.592
+Desde ese punto de vista es una buena
+solución de compromiso.
+
+01:52:09.273 --> 01:52:11.416
+Pero yo apuntaba más a otra cosa.
+
+01:52:11.476 --> 01:52:17.865
+Apuntaba que esta solución general, porque
+en definitiva puedo llevar esto a los dos
+
+01:52:17.885 --> 01:52:19.407
+esquemas límite.
+
+01:52:19.768 --> 01:52:20.449
+Por ejemplo...
+
+01:52:21.593 --> 01:52:26.178
+Una correspondencia directa, ¿cómo la armo
+en función de esta?
+
+01:52:26.198 --> 01:52:27.099
+n igual 1, ¿no?
+
+01:52:27.340 --> 01:52:30.343
+Con n igual 1, esta se convierte en la
+directa.
+
+01:52:32.405 --> 01:52:41.896
+¿Y con qué n esta se convierte en la
+totalmente asociativa?
+
+01:52:41.916 --> 01:52:45.200
+Igual a la cantidad de líneas de la calle
+total.
+
+01:52:45.220 --> 01:52:46.161
+Exacto.
+
+01:52:46.181 --> 01:52:50.166
+O sea que con n igual 16.516 me convierto
+en la totalmente asociativa.
+
+01:52:52.492 --> 01:52:56.016
+En definitiva, ¿el n qué es?
+
+01:52:56.036 --> 01:52:59.780
+El n es la cantidad de comparaciones
+simultáneas en paralelo que tengo que
+
+01:52:59.800 --> 01:53:04.626
+hacer para saber si el tag está o no está
+en la calle.
+
+01:53:04.966 --> 01:53:09.251
+Entonces, con n igual 1, una sola
+comparación, con la potencia directa, con
+
+01:53:09.391 --> 01:53:14.717
+n igual, en el ejemplo que pusimos
+numérico, 16.536, es totalmente
+
+01:53:14.757 --> 01:53:17.741
+asociativo.
+
+01:53:17.761 --> 01:53:18.702
+¿Se entendió?
+
+01:53:18.722 --> 01:53:19.022
+¿Sí?
+
+01:53:32.536 --> 01:53:33.638
+Vamos a hablar un poco más
+
+01:53:42.252 --> 01:53:45.998
+de otros elementos de diseño que
+enumeramos al principio
+
+01:53:48.642 --> 01:53:50.646
+sobre este tema de la calle.
+
+01:53:54.132 --> 01:53:58.659
+Vamos a ver un poquito más de los
+algoritmos de sustitución o algoritmos de
+
+01:53:58.719 --> 01:53:59.320
+reemplazo.
+
+01:54:08.497 --> 01:54:10.980
+Bueno, ahora a ustedes ya les quedó un
+poquito más claro que
+
+01:54:12.723 --> 01:54:17.109
+en el caso de correspondencia directa no
+hay un algoritmo de reemplazo.
+
+01:54:18.751 --> 01:54:22.757
+Porque no hay lugar para elegir, o sea, el
+lugar está predeterminado, lo tengo que
+
+01:54:22.837 --> 01:54:24.059
+cambiar en ese lugar y listo.
+
+01:54:25.040 --> 01:54:29.486
+Pero ya desde dos vías asociativas hasta
+totalmente asociativa,
+
+01:54:30.888 --> 01:54:37.397
+potencialmente, mejor dicho, más que
+potencialmente, en la práctica tengo más
+
+01:54:37.437 --> 01:54:38.098
+de un lugar para
+
+01:54:39.108 --> 01:54:41.430
+Suponiendo que están todos llenos,
+
+01:54:42.911 --> 01:54:45.433
+igual tengo más de un lugar para elegir.
+
+01:54:47.335 --> 01:54:48.997
+Y por tanto aparecen
+
+01:54:51.999 --> 01:54:56.703
+distintos algoritmos, distintas
+estrategias para decidir a quién
+
+01:54:56.763 --> 01:54:57.324
+reemplazo.
+
+01:55:01.707 --> 01:55:04.910
+Algunas basadas en el uso y otras no
+tanto.
+
+01:55:05.491 --> 01:55:08.153
+Por ejemplo, un algoritmo posible
+
+01:55:09.803 --> 01:55:22.242
+es el LRU, o Least Recently
+
+01:55:22.262 --> 01:55:22.362
+Used.
+
+01:55:22.382 --> 01:55:22.602
+El
+
+01:55:23.984 --> 01:55:25.967
+menos usado recientemente.
+
+01:55:31.195 --> 01:55:38.266
+O sea, el más viejo, para decirlo de otra
+forma, el que ha sido accedido hace
+
+01:55:38.346 --> 01:55:38.967
+más tiempo.
+
+01:55:42.507 --> 01:55:43.048
+Dejo
+
+01:55:45.291 --> 01:55:51.139
+los que han sido accedidos hace menos
+tiempo y elijo el que tiene un tiempo de
+
+01:55:51.159 --> 01:55:53.162
+accedido más lejano.
+
+01:55:54.584 --> 01:55:55.945
+Un momento se ha accedido más lejano.
+
+01:55:57.447 --> 01:55:58.669
+Uno parecido a este
+
+01:56:01.613 --> 01:56:10.886
+es el
+
+01:56:10.906 --> 01:56:10.986
+LFU.
+
+01:56:11.006 --> 01:56:11.687
+List Frequently User Dates.
+
+01:56:13.085 --> 01:56:14.266
+que es el usado
+
+01:56:16.048 --> 01:56:17.470
+menos frecuentemente.
+
+01:56:18.571 --> 01:56:21.234
+Ahora no importa cuánto hace que lo
+accedí,
+
+01:56:22.715 --> 01:56:28.361
+sino importa cuántas veces accedí a cada
+línea.
+
+01:56:30.303 --> 01:56:31.945
+Y voy a elegir la que tiene
+
+01:56:33.427 --> 01:56:34.968
+peor indicador, ¿no?
+
+01:56:34.988 --> 01:56:39.714
+O sea, la que sigue accedido menos veces
+en los últimos tiempos.
+
+01:56:42.817 --> 01:56:42.957
+¿No?
+
+01:56:44.928 --> 01:56:45.909
+Después tenemos
+
+01:56:50.756 --> 01:56:52.378
+algunos un poquito más sencillos.
+
+01:56:57.566 --> 01:56:58.867
+Como directamente el
+
+01:57:00.470 --> 01:57:05.316
+FIFO.
+
+01:57:05.337 --> 01:57:05.737
+First in, first out.
+
+01:57:05.757 --> 01:57:12.446
+Simplemente el primero que escribí en la
+calle, en los lugares posibles, es
+
+01:57:12.927 --> 01:57:13.568
+el que se va.
+
+01:57:14.273 --> 01:57:17.998
+Y no importa si lo usé o no lo usé, si es
+el último accedido, no importa.
+
+01:57:18.038 --> 01:57:21.063
+Es el último, el primero que se va.
+
+01:57:21.083 --> 01:57:22.585
+Política FIFO tradicional.
+
+01:57:24.928 --> 01:57:25.649
+Otra política
+
+01:57:27.472 --> 01:57:31.077
+es random.
+
+01:57:31.097 --> 01:57:36.064
+En realidad nunca es un random puro, sino
+que típicamente se implementa a través de
+
+01:57:36.084 --> 01:57:36.886
+un pseudo random,
+
+01:57:38.728 --> 01:57:42.053
+basado en alguna cosa que esté por ahí
+dando vueltas,
+
+01:57:42.539 --> 01:57:50.151
+que tenga un suficiente grado de
+aleatoriedad para oficiar como el elegidor
+
+01:57:50.171 --> 01:57:51.693
+de la línea a ser reemplazada.
+
+01:57:54.137 --> 01:57:58.604
+No me voy a poner a generar un número
+random, no piensen que hace eso en la
+
+01:57:58.645 --> 01:58:00.868
+calle.
+
+01:58:11.564 --> 01:58:13.446
+Bien, hay muchas cosas que puedes usar.
+
+01:58:14.007 --> 01:58:19.212
+Por ejemplo, podés llevar contadores por
+hardware que se te reseteen con alguna
+
+01:58:19.293 --> 01:58:24.538
+condición que se dé en cualquier lugar de
+la CPU, ¿no?
+
+01:58:25.499 --> 01:58:27.682
+O sea, y llevas contadores y tomás el
+módulo
+
+01:58:28.943 --> 01:58:30.725
+N, siendo N la cantidad de días.
+
+01:58:32.147 --> 01:58:38.494
+Y ese contador, pa, lo reseteas porque, no
+sé, suponete, porque la CPU ejecutó una
+
+01:58:38.534 --> 01:58:39.495
+instrucción...
+
+01:58:40.707 --> 01:58:41.808
+Yo
+
+01:58:43.130 --> 01:58:43.711
+qué sé, cualquier cosa.
+
+01:58:45.373 --> 01:58:45.873
+Es una forma.
+
+01:58:46.033 --> 01:58:47.435
+O sea, típicamente se hace con
+
+01:58:48.917 --> 01:58:53.202
+mirando los buses o cosas que puedan
+variar mucho en el tiempo y que no tenga
+
+01:58:53.222 --> 01:58:54.103
+un patrón predeterminado.
+
+01:58:54.183 --> 01:58:56.326
+Por eso digo que es pseudo random en
+realidad, ¿no?
+
+01:58:57.307 --> 01:59:00.410
+Si te pones exquisito, todo tiene un
+patrón.
+
+01:59:00.490 --> 01:59:00.711
+Pero
+
+01:59:01.972 --> 01:59:04.816
+por eso es que es un pseudo random.
+
+01:59:05.156 --> 01:59:08.520
+Los random por hardware en general siempre
+se hacen de esa manera.
+
+01:59:09.496 --> 01:59:15.524
+Se hacen con timers que se cortan en
+cualquier momento o con contadores
+
+01:59:15.564 --> 01:59:20.531
+incrementados o reseteados por alguna
+condición media inesperada, cosas por el
+
+01:59:20.551 --> 01:59:24.377
+estilo.
+
+01:59:24.397 --> 01:59:24.857
+¿Más preguntas?
+
+01:59:24.877 --> 01:59:27.481
+¿No?
+
+01:59:27.501 --> 01:59:33.790
+Bien, creo que no hemos olvidado de
+ninguno.
+
+01:59:33.810 --> 01:59:35.552
+No.
+
+01:59:35.773 --> 01:59:38.136
+Y bueno, para terminar con este tema...
+
+01:59:39.550 --> 01:59:42.794
+Y en definitiva con el curso de este año
+
+01:59:45.897 --> 01:59:46.438
+vamos a tocar
+
+01:59:48.320 --> 01:59:52.384
+un problema que aparece cuando implemento
+este tipo de sistemas.
+
+02:00:00.934 --> 02:00:01.995
+Que es el problema de la
+
+02:00:03.677 --> 02:00:04.518
+coherencia
+
+02:00:07.401 --> 02:00:09.523
+del caché o de la caché como quieran.
+
+02:00:11.208 --> 02:00:24.702
+El género de esto es memoria o sistema,
+
+02:00:24.722 --> 02:00:24.842
+no sé.
+
+02:00:24.862 --> 02:00:24.962
+Bien.
+
+02:00:24.982 --> 02:00:26.684
+El problema de la calle de memoria
+
+02:00:29.807 --> 02:00:35.893
+es el que aparece porque yo en definitiva
+estoy teniendo una copia en la calle de
+
+02:00:35.953 --> 02:00:39.617
+información que también está en la
+memoria.
+
+02:00:39.637 --> 02:00:39.797
+¿No?
+
+02:00:42.578 --> 02:00:48.526
+Mientras nadie más que la CPU utilice esa
+calle y esa memoria,
+
+02:00:49.947 --> 02:00:51.189
+en principio no pasa nada.
+
+02:00:52.851 --> 02:00:53.232
+Porque
+
+02:00:55.014 --> 02:00:59.580
+la única incoherencia que se podría
+suceder, que sea en el RAIVAC, política de
+
+02:00:59.640 --> 02:01:03.184
+escritura RAIVAC, que yo actualice
+solamente la calle, bueno, pues mientras
+
+02:01:03.224 --> 02:01:04.826
+la memoria sea solamente mía,
+
+02:01:07.670 --> 02:01:08.451
+eso no hay problema.
+
+02:01:09.882 --> 02:01:14.167
+No hay ninguna circunstancia en la cual se
+provoque una inconsistencia
+
+02:01:15.468 --> 02:01:21.835
+lógica en el manejo de la información que
+está almacenada en la calle.
+
+02:01:21.855 --> 02:01:27.181
+O sea, podría haber una inconsistencia
+temporal en el cual tengo dos copias, una
+
+02:01:27.381 --> 02:01:28.702
+de las cuales no está actualizada.
+
+02:01:29.683 --> 02:01:33.808
+Pero como vimos, eso se resuelve al
+momento de reemplazo y queda todo
+
+02:01:33.908 --> 02:01:35.289
+fenómeno, no pasó nada.
+
+02:01:37.111 --> 02:01:37.932
+Lo que pasa...
+
+02:01:38.553 --> 02:01:45.303
+que esta hipótesis es correcta mientras se
+cumpla que solamente la CPU accede a la
+
+02:01:45.343 --> 02:01:46.004
+memoria principal.
+
+02:01:47.065 --> 02:01:53.875
+Y esta afirmación no es cierta en dos
+situaciones comunes, muy comunes en
+
+02:01:54.336 --> 02:01:55.818
+las computadoras modernas.
+
+02:01:57.380 --> 02:01:59.363
+Esas dos situaciones se llaman
+
+02:02:01.566 --> 02:02:02.127
+DMA
+
+02:02:03.970 --> 02:02:04.110
+y
+
+02:02:05.332 --> 02:02:06.754
+multiprocesador.
+
+02:02:12.202 --> 02:02:13.584
+DMA significa
+
+02:02:16.587 --> 02:02:21.774
+Direct Memory Access.
+
+02:02:21.814 --> 02:02:23.056
+Acceso a memoria directa.
+
+02:02:26.500 --> 02:02:28.222
+Son sistemas que se implementan
+
+02:02:29.464 --> 02:02:36.713
+para poder transferir grandes volúmenes de
+información entre la entrada-salida y la
+
+02:02:36.773 --> 02:02:40.217
+memoria sin la necesidad que intervenga el
+CPU.
+
+02:02:41.851 --> 02:02:47.763
+Supóngase ustedes que yo tengo un disco y
+tengo un control de disco que lee el
+
+02:02:47.823 --> 02:02:48.204
+disco.
+
+02:02:48.224 --> 02:02:51.691
+Los discos se leen a sectores de a muchos
+bytes.
+
+02:02:51.711 --> 02:02:54.757
+Por ejemplo, el sector de un disco, la
+unidad básica de transferencia de un
+
+02:02:54.797 --> 02:02:55.098
+disco,
+
+02:02:56.520 --> 02:03:01.130
+es de 512 bytes o 1024 o 4096 bytes.
+
+02:03:01.430 --> 02:03:03.775
+O sea, son tamaños grandes.
+
+02:03:05.408 --> 02:03:08.632
+Supóngase que el disco lo manda el
+controlador y está en un buffer, está en
+
+02:03:08.653 --> 02:03:12.418
+una memoria del controlador y el
+controlador interrumpe y dice a la CPU,
+
+02:03:12.478 --> 02:03:16.523
+mirá que tenés, te terminé de leer el
+sector que me pediste.
+
+02:03:16.544 --> 02:03:19.428
+Bárbaro, ¿qué va a hacer la CPU?
+
+02:03:19.448 --> 02:03:23.093
+Va a ir, en principio, si no hubiera
+ningún otro mecanismo, va a hacer
+
+02:03:24.835 --> 02:03:31.044
+1024 INS, operaciones de lectura de
+entrada a salida, sobre el controlador
+
+02:03:31.124 --> 02:03:33.407
+para leer ese buffer y traerlo a la
+memoria principal.
+
+02:03:34.585 --> 02:03:39.432
+O sea, va a tener que hacer IN y STORE o
+lo que sea como operación de memoria.
+
+02:03:39.472 --> 02:03:44.399
+Se va a tener un tráfico de CPU
+impresionante solamente para mover esos
+
+02:03:44.419 --> 02:03:48.384
+1024 bytes, pongámosle, entre la entrada y
+salida y la memoria.
+
+02:03:51.448 --> 02:03:54.653
+El DMA es un mecanismo por el cual existe
+un controlador
+
+02:03:57.216 --> 02:04:00.862
+que hace eso sin que la CPU lo precise.
+
+02:04:00.882 --> 02:04:01.943
+¿Y cómo lo hace DMA?
+
+02:04:03.425 --> 02:04:04.587
+Toma el control del bus y
+
+02:04:07.351 --> 02:04:13.260
+inicia una operación de lectura sobre el
+registro del controlador de entrada y
+
+02:04:13.280 --> 02:04:15.964
+salida y a la vez una operación de
+escritura sobre memoria.
+
+02:04:16.846 --> 02:04:19.329
+Y en un solo ciclo de reloj logra moverlo.
+
+02:04:21.493 --> 02:04:23.275
+O sea, es doblemente eficiente.
+
+02:04:23.556 --> 02:04:28.764
+No uso la CPU, que podría estar trabajando
+con instrucciones en su caché y sigue
+
+02:04:28.804 --> 02:04:29.305
+procesando.
+
+02:04:29.325 --> 02:04:31.508
+Y además lo hago en menos ciclos de reloj.
+
+02:04:32.281 --> 02:04:36.928
+Antes tenía que leer la instrucción, traer
+a un registro la entrada y salida y
+
+02:04:36.989 --> 02:04:40.715
+después escribir en la siguiente
+instrucción, escribir en la memoria.
+
+02:04:40.735 --> 02:04:43.739
+O sea, por lo menos cuatro ciclos de
+lectura y escritura
+
+02:04:45.242 --> 02:04:47.285
+para mover un byte.
+
+02:04:47.305 --> 02:04:52.253
+Ahora lo muevo directamente en un solo
+ciclo.
+
+02:04:52.273 --> 02:04:54.016
+Eso es el Direct Memory Access.
+
+02:04:55.238 --> 02:04:57.141
+Y es en todas las computadoras
+
+02:04:57.728 --> 02:05:02.234
+en particular en todos los
+microprocesadores, en los PCs, todos esos
+
+02:05:02.355 --> 02:05:03.216
+tienen DMA.
+
+02:05:04.397 --> 02:05:07.522
+Y se usa para mucha cosa, en particular
+para todo lo que son
+
+02:05:08.784 --> 02:05:12.008
+trasiego de grandes volúmenes de
+información, por ejemplo, entre los
+
+02:05:12.068 --> 02:05:13.330
+discos, los DVDs,
+
+02:05:14.872 --> 02:05:17.356
+los puertos de Ethernet, todo ese tipo de
+cosas que
+
+02:05:18.818 --> 02:05:20.500
+el USB, por ejemplo, podría ser,
+
+02:05:22.323 --> 02:05:26.048
+los puertos seriales de alta velocidad,
+todas esas cosas funcionan con DMA.
+
+02:05:30.500 --> 02:05:31.601
+¿Qué pasa con eso?
+
+02:05:32.662 --> 02:05:34.384
+Lo que pasa es que aparece un nuevo agente
+que
+
+02:05:35.706 --> 02:05:36.587
+va a acceder a la memoria.
+
+02:05:39.750 --> 02:05:43.975
+La hipótesis que dicen hace un rato de que
+nadie me toca la memoria, entonces yo
+
+02:05:44.055 --> 02:05:47.118
+puedo tener copias actualizadas, dos
+fenómenos y no pasa nada.
+
+02:05:47.158 --> 02:05:50.361
+Aquí deja de funcionar.
+
+02:05:52.003 --> 02:05:55.107
+Hay otro que trabaja con la memoria.
+
+02:05:55.147 --> 02:06:00.152
+El acceso directo a la memoria, el DMA, la
+entrada-salida.
+
+02:06:01.364 --> 02:06:03.567
+Entonces, cuando trabajo con
+entrada-salida,
+
+02:06:06.331 --> 02:06:11.418
+con DMA, se van a aparecer las siguientes
+situaciones.
+
+02:06:14.383 --> 02:06:17.948
+Situación número 1.
+
+02:06:20.972 --> 02:06:21.593
+El DMA
+
+02:06:24.116 --> 02:06:24.717
+escribe
+
+02:06:29.083 --> 02:06:29.464
+en...
+
+02:06:32.093 --> 02:06:32.714
+Línea
+
+02:06:34.075 --> 02:06:34.716
+de memoria
+
+02:06:39.040 --> 02:06:39.861
+que está en caché.
+
+02:06:47.529 --> 02:06:51.313
+O sea, hay un acceso directo que
+transfiere desde la entrada a la salida y
+
+02:06:51.373 --> 02:06:52.895
+lo escribe en la posición de memoria.
+
+02:06:53.916 --> 02:06:57.740
+Y esa posición de memoria está en el
+caché.
+
+02:07:00.142 --> 02:07:01.003
+¿Qué problema tengo ahí?
+
+02:07:04.460 --> 02:07:07.284
+Claro, eso desactualiza inmediatamente el
+caché.
+
+02:07:14.012 --> 02:07:14.914
+¿Ok?
+
+02:07:14.934 --> 02:07:22.043
+Este problema y otros se atacan con una
+técnica que se llama el bus
+
+02:07:22.063 --> 02:07:27.890
+snooping.
+
+02:07:27.910 --> 02:07:31.795
+El bus snooping o fijoneo, chusmear, ¿no?
+
+02:07:31.835 --> 02:07:32.256
+Es...
+
+02:07:32.759 --> 02:07:36.242
+El controlador de Calle está continuamente
+viendo las transacciones en el bus
+
+02:07:38.304 --> 02:07:38.845
+de memoria.
+
+02:07:38.865 --> 02:07:41.407
+¿Para qué?
+
+02:07:41.427 --> 02:07:43.369
+Para detectar situaciones como esta.
+
+02:07:45.651 --> 02:07:49.715
+Y la situación, si se detecta esta
+situación, que es el controlador de DMA
+
+02:07:49.755 --> 02:07:54.080
+escribe sobre una posición de memoria que
+está almacenada en Calle en ese momento,
+
+02:07:54.120 --> 02:08:00.946
+lo que hace el controlador de Calle
+mediante el bus Snooping
+
+02:08:01.367 --> 02:08:01.787
+es...
+
+02:08:04.231 --> 02:08:08.877
+poner
+
+02:08:10.979 --> 02:08:12.561
+en 1 el
+
+02:08:14.583 --> 02:08:23.194
+dirty bit
+
+02:08:23.214 --> 02:08:23.654
+o sea
+
+02:08:26.858 --> 02:08:32.044
+dice que esa posición de memoria dice que
+esa línea de caché
+
+02:08:32.834 --> 02:08:34.256
+está desactualizada.
+
+02:08:35.798 --> 02:08:37.820
+Entonces, si bien el tag sigue estando
+ahí,
+
+02:08:39.062 --> 02:08:45.610
+cuando la CPU vaya a intentar acceder a
+esa posición de memoria, el controlador de
+
+02:08:45.690 --> 02:08:49.255
+caché va a decir esto no es un hit, esto
+es un miss.
+
+02:08:49.275 --> 02:08:50.997
+¿Por qué?
+
+02:08:51.198 --> 02:08:55.383
+Porque a través de la técnica de bus
+snooping se dio cuenta que alguien le
+
+02:08:55.403 --> 02:08:57.846
+toqueteó, alguien le modificó
+
+02:08:58.484 --> 02:09:02.970
+la posición de memoria que estaba
+cacheada, que estaba contenida en el
+
+02:09:03.030 --> 02:09:03.390
+cache.
+
+02:09:06.134 --> 02:09:12.342
+Entonces, ese escenario, cuando la
+entrada-salida, o sea, a través del DMA,
+
+02:09:12.522 --> 02:09:14.545
+escribe la memoria, se resuelve de esta
+manera.
+
+02:09:16.448 --> 02:09:17.169
+El otro caso
+
+02:09:19.011 --> 02:09:20.693
+es cuando el DMA
+
+02:09:21.895 --> 02:09:22.195
+lee
+
+02:09:24.238 --> 02:09:25.099
+en línea
+
+02:09:27.745 --> 02:09:28.426
+de memoria
+
+02:09:31.850 --> 02:09:39.579
+que está en caché.
+
+02:09:39.599 --> 02:09:40.621
+O sea, es al revés.
+
+02:09:40.681 --> 02:09:42.583
+Quiero escribir en el disco y entonces
+
+02:09:44.646 --> 02:09:45.447
+va a leer y
+
+02:09:46.748 --> 02:09:48.811
+se detecta que
+
+02:09:50.453 --> 02:09:51.654
+esa posición está en caché.
+
+02:09:53.316 --> 02:09:53.917
+¿Tenemos problemas
+
+02:09:55.779 --> 02:09:56.520
+en ese caso?
+
+02:10:05.022 --> 02:10:07.886
+Sí, porque está desactualizada la memoria,
+dice el compañero.
+
+02:10:07.906 --> 02:10:09.148
+¿Están de acuerdo?
+
+02:10:12.894 --> 02:10:13.394
+Correcto.
+
+02:10:14.276 --> 02:10:16.239
+La respuesta es sí, más o menos.
+
+02:10:16.639 --> 02:10:19.984
+Sí, pero, lo que dice el compañero,
+depende
+
+02:10:21.807 --> 02:10:23.289
+de la política.
+
+02:10:25.212 --> 02:10:27.255
+Sí, Raybac.
+
+02:10:31.401 --> 02:10:33.544
+Entonces, estamos en un problema político.
+
+02:10:34.283 --> 02:10:39.329
+Si es write-through, pasa nada, porque el
+write-through, dijimos, apenas escriben la
+
+02:10:39.409 --> 02:10:43.593
+caché, escriben la memoria, entonces la
+memoria siempre está actualizada respecto
+
+02:10:43.613 --> 02:10:44.895
+a la caché en materia de escrituras.
+
+02:10:46.336 --> 02:10:48.719
+Pero, si es write-back, no.
+
+02:10:49.480 --> 02:10:54.365
+Entonces, de vuelta, el bus snooping lo
+que hace es, provoca
+
+02:10:56.388 --> 02:10:56.968
+la escritura.
+
+02:11:00.412 --> 02:11:03.936
+Acá lo que sucede es que el controlador de
+caché...
+
+02:11:04.287 --> 02:11:06.009
+Se da cuenta de la situación,
+
+02:11:07.590 --> 02:11:11.254
+frena el DMA, le quita el control del bus
+
+02:11:13.196 --> 02:11:17.581
+para frenarlo, vuelca a memoria la
+
+02:11:19.003 --> 02:11:19.783
+línea de calle,
+
+02:11:20.985 --> 02:11:26.591
+la escribe en la memoria y libera el bus
+para que el DMA siga adelante.
+
+02:11:28.653 --> 02:11:32.657
+Conclusión, para el DMA no pasó nada, más
+que un tropezón, ahí un tironeo.
+
+02:11:33.785 --> 02:11:35.608
+Pero cuando fue a leer estaba el dato
+correcto.
+
+02:11:37.952 --> 02:11:44.081
+¿Ok?
+
+02:11:44.101 --> 02:11:44.201
+Bien.
+
+02:11:44.221 --> 02:11:53.456
+Eso es en materia de DMA.
+
+02:11:53.476 --> 02:11:56.080
+¿Qué pasa en los multiprocesadores?
+
+02:12:07.518 --> 02:12:08.179
+Tendría
+
+02:12:09.981 --> 02:12:10.602
+una CPU
+
+02:12:12.745 --> 02:12:13.466
+con un caché.
+
+02:12:15.188 --> 02:12:18.453
+Tendría otra CPU con su caché.
+
+02:12:28.546 --> 02:12:31.190
+Y ambas irían contra la misma memoria.
+
+02:12:33.753 --> 02:12:36.597
+Ustedes luego hacen la materia...
+
+02:12:39.243 --> 02:12:43.867
+Digamos, las arquitecturas avanzadas, que
+es la continuación de esta, que es
+
+02:12:43.887 --> 02:12:45.148
+opcional, según diría, la hacen.
+
+02:12:45.769 --> 02:12:49.993
+Ahí ven, digamos, sistemas
+multiprocesadores de forma más profunda.
+
+02:12:52.034 --> 02:12:53.456
+Sistemas multiprocesadores hay muchos.
+
+02:12:54.496 --> 02:12:59.261
+El problema que estamos analizando se da
+en los que son con memoria compartida.
+
+02:13:00.101 --> 02:13:02.524
+O sea, porque los sistemas
+multiprocesadores pueden tener también su
+
+02:13:02.564 --> 02:13:04.405
+propia memoria, cada CPU.
+
+02:13:05.486 --> 02:13:07.528
+Y en ese caso no existía este problema.
+
+02:13:08.082 --> 02:13:10.484
+Habría otros, pero este no.
+
+02:13:10.504 --> 02:13:15.629
+Este se da cuando tengo una memoria única
+accedida entre los dos.
+
+02:13:22.595 --> 02:13:26.878
+Porque aquí pasa algo parecido a lo que
+estamos viendo con el DMA.
+
+02:13:27.519 --> 02:13:32.924
+Hay otro actor que está actuando sobre la
+misma memoria.
+
+02:13:34.505 --> 02:13:37.768
+Tengo dos CPUs que están trabajando sobre
+la misma memoria.
+
+02:13:41.545 --> 02:13:43.808
+Entonces,
+
+02:13:46.312 --> 02:13:47.114
+el problema
+
+02:13:53.904 --> 02:13:57.069
+de que CPU1 escribe
+
+02:13:59.813 --> 02:14:08.987
+en línea callada...
+
+02:14:10.807 --> 02:14:11.668
+En CPU2
+
+02:14:13.930 --> 02:14:15.731
+se resuelve igual que en el DMA.
+
+02:14:18.173 --> 02:14:23.217
+Bus Snooping, el controlador de calle del
+2, estuvo viendo
+
+02:14:25.539 --> 02:14:29.763
+que acá, digamos,
+
+02:14:31.344 --> 02:14:34.367
+la CPU le escribió la línea en la memoria
+y
+
+02:14:36.549 --> 02:14:39.912
+inhabilita la entrada de calle con el
+Dictibit.
+
+02:14:39.932 --> 02:14:40.392
+Está todo bárbaro.
+
+02:14:42.481 --> 02:14:47.269
+Pero ¿esto vale en qué caso?
+
+02:14:47.289 --> 02:14:52.298
+O sea, detectar esta situación acá en el
+bus snooping, que es el bus de memoria,
+
+02:14:53.319 --> 02:14:58.588
+fijonear el bus de memoria, ¿detecta esta
+situación en qué caso?
+
+02:15:04.418 --> 02:15:06.261
+En write-through, ¿no?
+
+02:15:20.602 --> 02:15:27.788
+CPU 1 lee
+
+02:15:28.168 --> 02:15:33.112
+en línea en caché de 2.
+
+02:15:38.057 --> 02:15:41.079
+De vuelta es parecido a lo que pasaba con
+el DMA.
+
+02:15:45.243 --> 02:15:45.843
+Esta CPU
+
+02:15:47.104 --> 02:15:50.507
+va a leer acá algo que está en el caché de
+este
+
+02:15:51.635 --> 02:15:54.999
+Si tengo política right through, no pasa
+nada.
+
+02:15:55.039 --> 02:16:02.388
+Si tengo política right back, estoy en el
+mismo problema del DMA y lo arreglo igual.
+
+02:16:02.408 --> 02:16:03.529
+O sea que este caso
+
+02:16:06.292 --> 02:16:08.875
+de la lectura se arregla igual que en DMA.
+
+02:16:09.736 --> 02:16:16.244
+Y este caso de la escritura, cuando es
+right through, se arregla igual que
+
+02:16:16.945 --> 02:16:17.546
+en el DMA.
+
+02:16:18.667 --> 02:16:21.270
+Pero hay un caso que no se arregla igual
+que en el DMA.
+
+02:16:22.516 --> 02:16:28.968
+que es escribir en línea que está callada
+en el otro CPU
+
+02:16:30.010 --> 02:16:31.212
+con política Ray-Ban.
+
+02:16:31.232 --> 02:16:32.875
+¿Por qué?
+
+02:16:34.317 --> 02:16:36.782
+Porque en ese caso la CPU 1
+
+02:16:38.084 --> 02:16:39.287
+escribió acá
+
+02:16:41.831 --> 02:16:42.853
+y acá no hubo nada.
+
+02:16:45.044 --> 02:16:50.870
+El controlador de calle de la CPU2 estuvo
+mirando el bus todo el tiempo y no detectó
+
+02:16:51.110 --> 02:16:53.352
+absolutamente nada.
+
+02:16:57.536 --> 02:17:02.101
+Entonces, esa situación con Rayback
+
+02:17:03.462 --> 02:17:05.965
+necesita un bus snooping distinto.
+
+02:17:10.829 --> 02:17:14.393
+Necesitas mirar este bus de datos.
+
+02:17:20.515 --> 02:17:23.620
+Tengo que mirar el bus de datos de la CPU
+con el caché.
+
+02:17:23.740 --> 02:17:25.863
+No me alcanza con mirar el bus de datos de
+la memoria.
+
+02:17:25.883 --> 02:17:35.277
+¿Y qué problema tiene esto?
+
+02:17:35.297 --> 02:17:35.497
+Que
+
+02:17:36.799 --> 02:17:40.465
+con dos CPUs tengo... Bueno, está, mira el
+bus de la otra.
+
+02:17:41.707 --> 02:17:43.890
+Si tengo tres CPUs.
+
+02:17:46.418 --> 02:17:48.501
+Cada uno tiene que mirar dos buses.
+
+02:17:49.262 --> 02:17:54.869
+Si tengo cuatro CPUs, cada CPU tiene que
+mirar tres buses.
+
+02:17:56.592 --> 02:18:02.560
+Y en general, si tengo n CPUs, tengo que
+mirar n-1 buses de los demás.
+
+02:18:03.541 --> 02:18:06.565
+Acá siempre miro el bus de memoria, que es
+uno solo.
+
+02:18:09.990 --> 02:18:13.354
+El tema es que cuando tengo política de
+writeback,
+
+02:18:14.650 --> 02:18:16.973
+La técnica de bus snooping no es
+escalable.
+
+02:18:20.998 --> 02:18:27.467
+Entonces, normalmente, cuando se llega a
+una situación, porque la arrayback es
+
+02:18:27.547 --> 02:18:29.269
+buena desde el punto de vista de
+performance,
+
+02:18:30.871 --> 02:18:34.396
+termina siendo que todo esto termina en
+que los sistemas de multiprocesador
+
+02:18:35.357 --> 02:18:37.600
+infinitiva, los multicore, son estos,
+
+02:18:39.763 --> 02:18:42.126
+no tienen muchos cores.
+
+02:18:43.439 --> 02:18:45.501
+Porque la complejidad del bus snooping
+
+02:18:46.822 --> 02:18:50.146
+aumenta a medida que aumenta el número
+
+02:18:51.607 --> 02:18:53.389
+de cores.
+
+02:18:54.270 --> 02:18:54.650
+O sea,
+
+02:18:56.312 --> 02:19:01.037
+la complejidad es lineal con el número de
+cores o SPUs.
+
+02:19:01.057 --> 02:19:01.678
+Mientras que
+
+02:19:03.079 --> 02:19:07.924
+en el otro caso, en los demás casos, o en
+el caso que tuviera drive-thru, la
+
+02:19:07.984 --> 02:19:09.045
+complejidad siempre es la misma.
+
+02:19:09.185 --> 02:19:10.847
+Tengo que mirar un solo bus siempre.
+
+02:19:15.502 --> 02:19:19.110
+Bien, ¿se entendió esto?
+
+02:19:19.130 --> 02:19:21.555
+¿Sí?
+
+02:19:21.575 --> 02:19:22.016
+¿Preguntas?
+
+02:19:27.367 --> 02:19:32.017
+Bueno, si hay preguntas nos vemos el lunes
+a las que quieran hacer el repaso y si no,
+
+02:19:32.057 --> 02:19:34.422
+suerte en el parcial y en el examen.
+

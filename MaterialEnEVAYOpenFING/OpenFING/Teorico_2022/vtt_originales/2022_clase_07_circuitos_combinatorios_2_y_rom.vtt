@@ -1,0 +1,5973 @@
+WEBVTT
+
+00:00:00.976 --> 00:00:04.260
+Buenas noches.
+
+00:00:04.280 --> 00:00:05.521
+Hoy vamos a continuar
+
+00:00:07.063 --> 00:00:11.567
+con el tema que comenzamos la vez pasada
+de los circuitos combinatorios, que
+
+00:00:13.790 --> 00:00:14.731
+en definitiva
+
+00:00:15.972 --> 00:00:19.476
+son parte de esa construcción que estamos
+haciendo para llegar a
+
+00:00:21.959 --> 00:00:24.321
+entender, a definir lo que es una
+computadora.
+
+00:00:25.983 --> 00:00:27.945
+Hasta ahora vimos estos circuitos
+
+00:00:29.123 --> 00:00:33.447
+que en definitiva son aquellos, dijimos la
+vez pasada, en
+
+00:00:34.668 --> 00:00:40.794
+los que la salida del circuito está
+determinada en forma exclusiva por el
+
+00:00:40.834 --> 00:00:42.235
+valor actual de sus entradas,
+
+00:00:43.676 --> 00:00:45.778
+por la combinación de valores de las
+entradas.
+
+00:00:46.018 --> 00:00:48.060
+De ahí el nombre de circuito combinatorio.
+
+00:00:50.122 --> 00:00:51.163
+Y hoy vamos a continuar,
+
+00:00:52.804 --> 00:00:56.768
+en realidad, viendo un caso bastante
+particular
+
+00:00:57.220 --> 00:01:03.068
+de circuitos combinatorios, pero que por
+sus características y por sus aplicaciones
+
+00:01:03.108 --> 00:01:09.818
+merecen tener una consideración especial
+dentro del curso.
+
+00:01:10.880 --> 00:01:19.893
+Y me estoy refiriendo a las llamadas
+
+00:01:19.913 --> 00:01:19.993
+ROM.
+
+00:01:20.013 --> 00:01:24.139
+ROM es una sigla que significa Read
+
+00:01:25.941 --> 00:01:26.502
+Only
+
+00:01:27.967 --> 00:01:35.654
+Y bueno,
+
+00:01:35.674 --> 00:01:42.481
+no va a ser la primera vez que en esta
+industria nos topemos con
+
+00:01:43.862 --> 00:01:46.144
+algunas siglas, algunos nombres,
+
+00:01:47.786 --> 00:01:49.908
+por lo menos curiosos o por lo menos
+
+00:01:52.270 --> 00:01:55.273
+cuestionables o polémicos, por decirlo
+así, ¿no?
+
+00:01:57.194 --> 00:02:04.523
+Porque la traducción literal de Read Only
+Memory es memoria de solo
+
+00:02:04.743 --> 00:02:05.304
+lectura.
+
+00:02:06.105 --> 00:02:09.809
+Es decir, estamos hablando de una memoria
+que solamente se puede leer.
+
+00:02:11.271 --> 00:02:14.395
+Y claramente se contradice bastante con el
+concepto
+
+00:02:16.097 --> 00:02:20.462
+que nosotros intrínsecamente y sin haber
+hecho todavía el resto del curso de
+
+00:02:20.502 --> 00:02:23.826
+arquitectura, traemos de lo que es una
+memoria, ¿no?
+
+00:02:25.190 --> 00:02:27.072
+La memoria o una memoria.
+
+00:02:27.093 --> 00:02:31.418
+¿Ustedes qué piensan que debe tener como
+característica?
+
+00:02:35.544 --> 00:02:36.465
+Guardar cosas, ¿no?
+
+00:02:36.645 --> 00:02:38.848
+Almacenar cosas.
+
+00:02:38.868 --> 00:02:41.852
+Ahora, si yo solamente puedo leer, ¿cómo
+almaceno?
+
+00:02:42.673 --> 00:02:44.335
+Para almacenar, ¿qué tengo que hacer?
+
+00:02:45.557 --> 00:02:47.940
+Tengo que poder escribir en la memoria,
+¿no?
+
+00:02:47.960 --> 00:02:48.381
+Entonces,
+
+00:02:49.582 --> 00:02:50.944
+parece medio extraño...
+
+00:02:52.561 --> 00:02:54.924
+Que tengamos una memoria que es
+
+00:02:56.847 --> 00:02:57.668
+solo lectura.
+
+00:02:57.708 --> 00:02:59.390
+O sea, que solamente la puedo leer.
+
+00:03:01.673 --> 00:03:04.277
+Esto tiene algunas explicaciones.
+
+00:03:05.118 --> 00:03:09.644
+Uno es esa manía que tiene la industria
+electrónica, que también copió la
+
+00:03:09.684 --> 00:03:13.569
+industria informática, de llamar a todo
+por siglas de tres letras.
+
+00:03:14.711 --> 00:03:18.516
+Entonces, hay que ponerle una sigla de
+tres letras a cualquier cosa que invente,
+
+00:03:18.556 --> 00:03:20.779
+porque si no, no tiene, digamos...
+
+00:03:21.434 --> 00:03:22.576
+gancho en el mercado.
+
+00:03:22.957 --> 00:03:28.225
+Hay un tema ahí de marketing que no se
+logra mucho entender, pero funciona así.
+
+00:03:29.988 --> 00:03:31.952
+Y lo otro es por analogía.
+
+00:03:32.292 --> 00:03:33.955
+En realidad después vamos a ver
+
+00:03:36.119 --> 00:03:37.301
+unas memorias,
+
+00:03:39.084 --> 00:03:39.645
+como
+
+00:03:41.007 --> 00:03:43.932
+deben ser, ajustadas a derecho.
+
+00:03:45.160 --> 00:03:49.746
+que sí se puede guardar cosas, se pueden
+escribir y se pueden leer lo que se
+
+00:03:49.766 --> 00:03:51.689
+escribió, o sea, almacenan información,
+
+00:03:53.271 --> 00:03:58.237
+que tienen una forma de estar organizadas
+muy parecida, prácticamente la misma, que
+
+00:03:58.658 --> 00:03:59.639
+las que vamos a ver
+
+00:04:00.841 --> 00:04:02.864
+como Read Only Memories.
+
+00:04:04.546 --> 00:04:09.613
+Y como decíamos hoy, las Read Only
+Memories son en definitiva un circuito
+
+00:04:09.633 --> 00:04:10.213
+combinatorio.
+
+00:04:11.315 --> 00:04:15.100
+Un caso particular del circuito
+combinatorio, porque vamos a ver que
+
+00:04:15.603 --> 00:04:21.251
+En cualquier momento las salidas de una
+ROM está determinada en forma exclusiva
+
+00:04:22.012 --> 00:04:24.595
+por los valores a sus entradas.
+
+00:04:25.737 --> 00:04:29.001
+En cada combinación de entradas tengo una
+salida.
+
+00:04:34.368 --> 00:04:34.449
+¿Ok?
+
+00:04:34.469 --> 00:04:34.569
+Bien.
+
+00:04:34.589 --> 00:04:39.976
+Antes de seguir, ¿se entendió la clase
+pasada cómo se diseña un circuito
+
+00:04:40.076 --> 00:04:40.777
+combinatorio?
+
+00:04:40.797 --> 00:04:41.458
+Es decir,
+
+00:04:42.873 --> 00:04:46.516
+los pasos, hay alguna duda, alguna
+consulta sobre lo que vimos?
+
+00:04:48.137 --> 00:04:48.638
+No?
+
+00:04:48.658 --> 00:04:49.418
+Bien, entonces
+
+00:04:50.920 --> 00:04:53.782
+avancemos a este circuito particular
+
+00:04:55.544 --> 00:04:57.385
+que básicamente se representa
+
+00:04:59.147 --> 00:05:03.150
+por una caja negra que en principio,
+después vamos a ver que tiene alguna otra
+
+00:05:03.170 --> 00:05:05.532
+cosita, pero en principio tiene
+
+00:05:09.455 --> 00:05:12.778
+un conjunto de M entradas
+
+00:05:16.505 --> 00:05:18.970
+y n salidas.
+
+00:05:23.860 --> 00:05:24.781
+Estas son las entradas.
+
+00:05:29.270 --> 00:05:36.745
+Las entradas se nombran como am-1, am-2
+
+00:05:36.946 --> 00:05:38.108
+y así hasta
+
+00:05:38.628 --> 00:05:45.458
+a cero y las salidas como DN-1, DN-2 y
+
+00:05:45.719 --> 00:05:56.895
+así hasta DC.
+
+00:05:56.915 --> 00:05:59.339
+Esto que está ahí entonces es una ROM.
+
+00:06:04.246 --> 00:06:06.610
+La tabla de verdad de este circuito
+
+00:06:09.610 --> 00:06:16.522
+Viene a ser algo como AM-1,
+
+00:06:16.822 --> 00:06:20.669
+AM-2, A0,
+
+00:06:24.536 --> 00:06:29.965
+DN-1, DN-2, T0.
+
+00:06:30.974 --> 00:06:33.138
+Y acá tendré desde el 0, 0,
+
+00:06:34.560 --> 00:06:41.993
+todos ceros, al 0, 0, 1, 0, 0, 1,
+
+00:06:42.013 --> 00:06:42.053
+0.
+
+00:06:42.233 --> 00:06:47.943
+Y así hasta el 1, 1, 1, 1 y todos unos.
+
+00:06:47.983 --> 00:06:48.003
+Y
+
+00:06:49.205 --> 00:06:55.716
+acá tendré... De...
+
+00:06:56.337 --> 00:07:03.447
+n-1 sub 0, de n-2 sub 0,
+
+00:07:03.467 --> 00:07:05.430
+de 0 sub 0,
+
+00:07:07.152 --> 00:07:13.902
+de n-1 1, de n-2 1, de
+
+00:07:14.923 --> 00:07:17.066
+0 1, hasta
+
+00:07:18.288 --> 00:07:21.152
+de n-1.
+
+00:07:21.172 --> 00:07:21.212
+¿Y
+
+00:07:22.754 --> 00:07:24.657
+cuál sería el subíndice de acá?
+
+00:07:26.982 --> 00:07:28.244
+El segundo subíndice.
+
+00:07:28.264 --> 00:07:31.427
+Fíjense en que el segundo subíndice que
+pongo corresponde a la fila.
+
+00:07:34.771 --> 00:07:35.432
+¿Cuál es esta fila?
+
+00:07:39.657 --> 00:07:41.539
+No.
+
+00:07:41.559 --> 00:07:41.660
+No.
+
+00:07:41.680 --> 00:07:41.940
+2 a la
+
+00:07:43.301 --> 00:07:47.827
+n. No.
+
+00:07:47.847 --> 00:07:49.289
+2 a la m menos 1.
+
+00:07:49.309 --> 00:07:53.934
+¿Por qué?
+
+00:07:53.954 --> 00:07:56.297
+Porque tengo m entradas.
+
+00:07:56.733 --> 00:07:58.835
+¿No?
+
+00:07:58.855 --> 00:08:03.880
+Una tabla de verdad que tenga m entradas,
+¿cuántas filas tiene?
+
+00:08:04.301 --> 00:08:07.344
+Bueno, tiene todas combinaciones posibles
+de 0 y 1
+
+00:08:08.926 --> 00:08:09.606
+tomados de m.
+
+00:08:10.928 --> 00:08:12.529
+Y eso es 2 a la m.
+
+00:08:14.271 --> 00:08:20.417
+Y por lo tanto, la cantidad de filas es 2
+a la m. Si arranco en la número 0, termino
+
+00:08:20.698 --> 00:08:23.661
+en la 2 a la m menos 1.
+
+00:08:24.481 --> 00:08:25.002
+¿De acuerdo?
+
+00:08:27.361 --> 00:08:31.968
+dn-2 2 a la m-1 y
+
+00:08:33.530 --> 00:08:35.072
+el último d0 2
+
+00:08:36.374 --> 00:08:38.337
+a la m-1.
+
+00:08:38.357 --> 00:08:41.542
+¿Ok?
+
+00:08:41.562 --> 00:08:47.330
+Ahí puse dn-1 sub 0, dn-2 sub 1,
+
+00:08:48.672 --> 00:08:50.435
+d sub 0 2 a la m-1
+
+00:08:51.817 --> 00:08:53.139
+como datos genéricos.
+
+00:08:54.240 --> 00:08:55.562
+Así los puse en genérico.
+
+00:08:56.521 --> 00:09:02.729
+Pero eso en la tabla de verdad concreta de
+una ROM concreta y específica, van a ser
+
+00:09:02.749 --> 00:09:03.350
+0s o 1s.
+
+00:09:03.370 --> 00:09:06.514
+¿Se entiende?
+
+00:09:06.534 --> 00:09:10.499
+O sea, puse una tabla de verdad media
+genérica porque, en definitiva, yo puedo
+
+00:09:10.559 --> 00:09:13.263
+tener múltiples ROMs distintas.
+
+00:09:15.926 --> 00:09:18.489
+Y tendrán esta tabla de verdad.
+
+00:09:23.836 --> 00:09:23.917
+¿OK?
+
+00:09:23.937 --> 00:09:24.317
+Bien.
+
+00:09:33.865 --> 00:09:38.851
+Si yo quisiera construir, si ustedes
+dijeran, bueno, voy a construir de una
+
+00:09:38.871 --> 00:09:40.552
+manera sencilla, porque claro,
+
+00:09:42.074 --> 00:09:49.422
+yo podría tomar cada una para un m y un n
+concretos, específicos, podría,
+
+00:09:49.442 --> 00:09:55.889
+y por supuesto los valores de sub j
+respectivos, podría tomar
+
+00:09:57.892 --> 00:10:02.877
+la tabla de verdad correspondiente a la
+columna n-1,
+
+00:10:03.565 --> 00:10:10.254
+aplicar un método de minimización que será
+Carnot si la cantidad de filas es
+
+00:10:10.874 --> 00:10:16.121
+razonable, la cantidad de bits de entrada
+básicamente es razonable o
+
+00:10:17.323 --> 00:10:17.663
+será
+
+00:10:20.607 --> 00:10:24.732
+un método numérico que me permita reducir,
+tendré un circuito reducido, una expresión
+
+00:10:24.812 --> 00:10:30.079
+algebraica reducida de esa función
+booleana correspondiente a la columna n-1
+
+00:10:30.515 --> 00:10:34.458
+Y tendré un circuito, tendré también lo
+mismo para la columna de menos 2 y así
+
+00:10:34.499 --> 00:10:37.061
+hasta completar las n columnas.
+
+00:10:37.441 --> 00:10:40.484
+Tendré entonces el circuito de la ROM.
+
+00:10:40.504 --> 00:10:41.144
+Pero si ustedes
+
+00:10:42.486 --> 00:10:44.868
+dijeran, no, voy a hacer algo más
+sencillo.
+
+00:10:45.909 --> 00:10:50.893
+Voy a hacer un circuito que por más no sea
+mínimo, me permita acomodarme a cualquier
+
+00:10:51.033 --> 00:10:57.359
+tabla mientras el número m y n sea
+conocido, me acomodo después a cualquier
+
+00:10:57.459 --> 00:10:58.800
+tabla de estas.
+
+00:10:59.860 --> 00:11:06.370
+Si esa fuera la hipótesis de diseño, ¿cómo
+construirían ustedes el circuito interno
+
+00:11:06.510 --> 00:11:07.752
+de una ROM?
+
+00:11:07.772 --> 00:11:08.292
+¿Cómo lo harían?
+
+00:11:20.831 --> 00:11:25.238
+Para hablar de una pista, concentrémonos
+primero en un bit de salida.
+
+00:11:25.518 --> 00:11:26.880
+Vamos a concentrarnos
+
+00:11:27.653 --> 00:11:32.419
+en cuál sería el circuito correspondiente
+al D
+
+00:11:34.021 --> 00:11:35.943
+sub i sub j.
+
+00:11:37.445 --> 00:11:43.292
+Correspondiente a la columna i y la fila j
+de la tabla de verdad.
+
+00:11:44.713 --> 00:11:46.095
+O sea, uno que estaría por acá.
+
+00:11:51.622 --> 00:11:55.146
+Y en general voy a pensar cómo haría este
+
+00:11:56.020 --> 00:11:57.862
+para construir todo el de i.
+
+00:11:57.882 --> 00:12:04.171
+¿Cómo podría, a partir de conceptualizar
+cómo construiría el de su i sub j, para
+
+00:12:04.311 --> 00:12:05.453
+construir el de su i?
+
+00:12:06.714 --> 00:12:08.817
+La salida de su i del circuito ROM,
+
+00:12:10.139 --> 00:12:11.100
+circuito combinatorio.
+
+00:12:20.553 --> 00:12:21.454
+Escucho fuertes.
+
+00:12:29.872 --> 00:12:35.671
+Una forma no eficiente, pero segura, de
+construir un circuito a partir de una
+
+00:12:35.711 --> 00:12:36.754
+tabla de verdad, ¿cuál es?
+
+00:12:39.262 --> 00:12:41.670
+La primera que vimos.
+
+00:13:10.135 --> 00:13:12.117
+A ver si te entendí.
+
+00:13:12.137 --> 00:13:18.303
+¿Vos querés saber qué valores te llevan de
+entrada, te llevan al d sub i sub j?
+
+00:13:18.323 --> 00:13:19.364
+¿No?
+
+00:13:20.825 --> 00:13:29.013
+Y a partir de ahí, no te entendí.
+
+00:13:29.033 --> 00:13:31.015
+Una secuencia de ans para hacer qué.
+
+00:13:39.002 --> 00:13:39.062
+Sí.
+
+00:13:39.987 --> 00:13:42.369
+Creo que va a ser rumbeado, pero todavía
+falta algo.
+
+00:13:43.210 --> 00:13:44.412
+Pero vayamos a la básica.
+
+00:13:44.872 --> 00:13:49.136
+Cuando vimos circuitos combinatorios,
+dijimos tabla de verdad.
+
+00:13:50.378 --> 00:13:52.480
+Dijimos la tabla de verdad.
+
+00:13:52.500 --> 00:13:56.484
+¿Cuál es la forma más sencilla de expresar
+una función
+
+00:13:58.226 --> 00:14:00.188
+teniendo la tabla de verdad como una
+expresión algebraica?
+
+00:14:02.210 --> 00:14:03.851
+La suma de productos canabónicos.
+
+00:14:06.574 --> 00:14:09.437
+Y entonces, considerando la columna I...
+
+00:14:10.193 --> 00:14:14.258
+Sexta, voy a considerar la suma de qué.
+
+00:14:15.360 --> 00:14:20.266
+La suma de todos los productos canónicos
+que corresponden a la columna I.
+
+00:14:20.286 --> 00:14:25.112
+¿Cuántos productos canónicos tiene esta
+función que tiene M entradas?
+
+00:14:25.132 --> 00:14:33.183
+2 a la M. Efectivamente tiene 2 a la M. ¿Y
+
+00:14:33.283 --> 00:14:35.526
+cómo se arma un producto canónico?
+
+00:14:47.892 --> 00:14:49.654
+Exacto.
+
+00:14:49.674 --> 00:14:50.335
+Entonces,
+
+00:14:51.937 --> 00:14:56.121
+conceptualmente yo voy a tener un conjunto
+de ANDs.
+
+00:15:02.568 --> 00:15:07.013
+En particular, en esta columna, ¿cuántas
+ANDs voy a tener?
+
+00:15:11.098 --> 00:15:11.959
+La columna I.
+
+00:15:14.723 --> 00:15:18.288
+Pero si yo no sé la cantidad de 1, sí
+quiero hacerlo genérico por ahora.
+
+00:15:19.670 --> 00:15:23.536
+Tengo que poner 2 a la m ans.
+
+00:15:23.556 --> 00:15:24.658
+¿No?
+
+00:15:24.678 --> 00:15:26.080
+Y tengo que poner una or
+
+00:15:28.964 --> 00:15:37.177
+para hacer el or entre todas esas ans.
+
+00:15:37.197 --> 00:15:39.280
+O sea, esta es una or
+
+00:15:41.583 --> 00:15:44.207
+de 2 a la m ans.
+
+00:15:45.571 --> 00:15:46.212
+Entradas.
+
+00:15:48.836 --> 00:15:49.176
+¿OK?
+
+00:15:58.930 --> 00:16:03.637
+Y estas ANDs, ¿cuántas entradas tienen?
+
+00:16:09.045 --> 00:16:09.265
+N.
+
+00:16:11.348 --> 00:16:12.871
+Sí.
+
+00:16:12.891 --> 00:16:15.274
+N, si conozco a priori,
+
+00:16:15.676 --> 00:16:18.419
+cuánto vale cada uno de los d sub i.
+
+00:16:20.140 --> 00:16:21.261
+Si no los conociera,
+
+00:16:22.702 --> 00:16:28.788
+lo que podría hacer es agregarle una
+entrada más y dejarlo con un valor
+
+00:16:30.169 --> 00:16:36.775
+que voy a poner o no en función del valor
+correcto concreto de d sub i sub j.
+
+00:16:41.960 --> 00:16:43.101
+Entonces esto sería...
+
+00:16:45.460 --> 00:16:46.101
+Desde
+
+00:16:48.883 --> 00:17:03.478
+AM-1 a A0 todas directas a AM-1,
+
+00:17:03.518 --> 00:17:09.204
+AM-2 y A0 las M entradas todas invertidas.
+
+00:17:09.244 --> 00:17:10.725
+Y en el medio
+
+00:17:12.007 --> 00:17:13.408
+todo lo que ustedes deseen.
+
+00:17:14.249 --> 00:17:16.652
+Todas las combinaciones posibles.
+
+00:17:16.672 --> 00:17:17.833
+Espero que deciden todas.
+
+00:17:20.716 --> 00:17:21.196
+Y aquí,
+
+00:17:23.018 --> 00:17:26.202
+en la de más arriba, le pongo, este sería
+el
+
+00:17:27.423 --> 00:17:30.686
+de 2 a la m menos 1.
+
+00:17:33.029 --> 00:17:37.574
+Perdón, me faltó el índice inicial.
+
+00:17:38.094 --> 00:17:42.619
+De su i, 2 a la m menos 1.
+
+00:17:43.595 --> 00:17:47.921
+Y este de acá es el D sub i sub cero.
+
+00:17:49.103 --> 00:18:00.940
+Y así lo hago con cada una de las ANDs.
+
+00:18:00.960 --> 00:18:05.046
+Y después, este circuito.
+
+00:18:09.042 --> 00:18:15.588
+que construí con estas 2 a la m ANDs de n
+más 1 entradas y una OR de 2 a la m
+
+00:18:15.608 --> 00:18:20.833
+entradas, lo repito para cada columna de
+la tabla de verdad.
+
+00:18:22.634 --> 00:18:24.736
+O sea, lo repito ¿cuántas veces?
+
+00:18:26.358 --> 00:18:30.541
+N veces.
+
+00:18:30.561 --> 00:18:32.023
+Esto se puede ver de otra manera.
+
+00:18:32.043 --> 00:18:36.687
+¿Se atendió primero esto?
+
+00:18:42.168 --> 00:18:43.289
+Claro, está bien.
+
+00:18:44.591 --> 00:18:48.516
+Porque vos seguís pensando en qué es
+construir el circuito mínimo y qué es
+
+00:18:48.576 --> 00:18:50.178
+construir una ROM una única vez.
+
+00:18:50.899 --> 00:18:53.442
+Los fabricantes de ROM no piensan como
+vos.
+
+00:18:54.924 --> 00:19:01.913
+Los que inventaron la ROM dijeron, no, no,
+no, yo no voy a hacer algo cada vez que
+
+00:19:02.053 --> 00:19:05.458
+alguien me pida una tabla de verdad
+distinta de mi ROM.
+
+00:19:07.160 --> 00:19:09.263
+No voy a construir una ROM específica.
+
+00:19:10.624 --> 00:19:12.006
+Voy a
+
+00:19:12.374 --> 00:19:19.523
+directamente conectar esto a un 0 o a un
+1, cada uno de los d sub
+
+00:19:19.543 --> 00:19:20.044
+i sub j,
+
+00:19:21.245 --> 00:19:22.787
+en función de lo que me pide a mi cliente.
+
+00:19:23.768 --> 00:19:27.593
+Mi cliente me va a mandar esto y yo voy
+a...
+
+00:19:27.613 --> 00:19:30.837
+El circuito ya lo tengo prediseñado,
+simplemente lo que hago es cambiarle si
+
+00:19:30.857 --> 00:19:32.639
+eso va a un 1 o va a un 0.
+
+00:19:34.081 --> 00:19:40.609
+Con el mismo circuito, haciendo mínimos
+cambios, consigo construir cualquier ROM
+
+00:19:41.112 --> 00:19:42.414
+Para cualquier cliente que me la pida.
+
+00:19:45.178 --> 00:19:49.223
+¿No?
+
+00:19:49.243 --> 00:19:49.744
+Exacto.
+
+00:19:50.846 --> 00:19:53.189
+Porque en definitiva, yo lo que estoy
+logrando es,
+
+00:19:54.851 --> 00:19:58.737
+de esta manera genérica, yo en cada uno de
+los
+
+00:19:59.979 --> 00:20:05.126
+ANDs que me definen cuál va a estar la
+salida, voy a colocar el valor 0 o 1 que
+
+00:20:05.166 --> 00:20:06.748
+corresponde a la especificación que me
+dan.
+
+00:20:08.703 --> 00:20:12.669
+Pero esto me permite que siempre haga,
+siempre utilice la misma cantidad de AND,
+
+00:20:12.689 --> 00:20:15.173
+siempre utilice la misma, es un circuito
+estándar.
+
+00:20:18.057 --> 00:20:18.498
+¿Se entiende?
+
+00:20:19.480 --> 00:20:26.030
+Ahora después cuando expliquemos el
+enfoque de por qué esto es una memory, por
+
+00:20:26.050 --> 00:20:30.096
+qué se llama memory, capaz que queda más
+claro este concepto.
+
+00:20:31.017 --> 00:20:34.663
+Sí.
+
+00:20:34.683 --> 00:20:35.284
+La entrada, sí.
+
+00:20:37.627 --> 00:20:44.096
+No, ah, perdón, sí, sí, tenés razón.
+
+00:20:44.116 --> 00:20:44.496
+Es M más 1, sí.
+
+00:20:44.516 --> 00:20:53.629
+M más 1.
+
+00:20:53.649 --> 00:20:53.789
+Sí, sí.
+
+00:20:53.809 --> 00:20:59.056
+Bien, entonces, tenemos las ANDs con M más
+1 entradas.
+
+00:20:59.717 --> 00:21:03.162
+Tenemos la OR con 2 a la M entradas.
+
+00:21:05.403 --> 00:21:12.473
+La entrada adicional que tienen las AND
+corresponde al valor que quiero darle, 01,
+
+00:21:12.793 --> 00:21:17.400
+a cada bit, a cada salida
+
+00:21:18.682 --> 00:21:19.663
+de la ROM.
+
+00:21:21.145 --> 00:21:25.551
+Y eso lo repito n veces porque ese
+circuito que acabo de dibujar solamente
+
+00:21:25.611 --> 00:21:30.238
+corresponde a una columna, una de las n
+columnas
+
+00:21:31.680 --> 00:21:32.981
+de la ROM.
+
+00:21:33.001 --> 00:21:33.402
+Sí.
+
+00:21:42.629 --> 00:22:03.488
+Bien.
+
+00:22:03.508 --> 00:22:05.211
+El compañero acaba de preguntar.
+
+00:22:05.782 --> 00:22:13.311
+si en la práctica se utilizan estas ORs
+con tantas entradas o se ponen en cascada
+
+00:22:13.632 --> 00:22:15.033
+ORs de menor cantidad de entradas.
+
+00:22:16.035 --> 00:22:17.917
+Las respuestas son dos posibles.
+
+00:22:19.099 --> 00:22:22.943
+Primero, cuando vos consideras
+
+00:22:24.165 --> 00:22:30.793
+las familias de circuitos integrados que
+implementaron las comportas estándar,
+
+00:22:30.892 --> 00:22:35.538
+y que de alguna forma fueron los primeros
+circuitos integrados que existieron en la
+
+00:22:35.578 --> 00:22:37.240
+industria disponibles,
+
+00:22:39.162 --> 00:22:42.126
+tienen un número limitado de entradas.
+
+00:22:42.867 --> 00:22:49.855
+Hay de 2, de 3, de 4, alguna llega a
+tener, creo que la más grande que hay
+
+00:22:49.895 --> 00:22:53.340
+disponible tiene 13 entradas o algo así.
+
+00:22:53.360 --> 00:22:54.481
+Pero no es
+
+00:22:56.183 --> 00:22:57.625
+infinita la disponibilidad.
+
+00:22:58.617 --> 00:23:04.064
+Cuando vos diseñas un circuito, y sos por
+ejemplo un fabricante de ROMs, no estás
+
+00:23:04.124 --> 00:23:10.472
+limitado a eso e internamente vos de
+alguna forma...
+
+00:23:10.492 --> 00:23:15.178
+Si te acordás cómo se hacía la NOR, es
+cuestión de agregar transistores
+
+00:23:15.238 --> 00:23:15.738
+simplemente.
+
+00:23:17.220 --> 00:23:18.762
+Hay ciertas limitaciones
+
+00:23:20.725 --> 00:23:24.669
+por algunas consideraciones electrónicas
+que tenés que tener en cuenta, pero esa
+
+00:23:26.752 --> 00:23:28.354
+restricción se te levanta bastante.
+
+00:23:28.942 --> 00:23:33.129
+Lo cual no quiere decir que si este M es
+muy grande, termines haciendo algún tipo
+
+00:23:33.149 --> 00:23:33.630
+de cascada.
+
+00:23:35.473 --> 00:23:39.520
+Pero, digamos, por eso que la respuesta es
+media ambigua, porque no hay una respuesta
+
+00:23:39.700 --> 00:23:40.762
+única a tu pregunta.
+
+00:23:45.209 --> 00:23:45.790
+¿Alguna otra duda?
+
+00:23:48.515 --> 00:23:50.578
+Esta se puede ver de otra manera.
+
+00:23:53.613 --> 00:23:57.579
+Ustedes se acuerdan que la vez pasada
+vimos algunos circuitos, algunos bloques
+
+00:23:57.699 --> 00:23:58.680
+constructivos y en
+
+00:23:59.902 --> 00:24:01.184
+particular vimos uno
+
+00:24:03.848 --> 00:24:04.609
+que tiene
+
+00:24:06.051 --> 00:24:08.094
+una forma parecida a esta.
+
+00:24:10.297 --> 00:24:17.107
+Que tiene eso de tener ANDs que reciben
+todas las variables de entrada y las
+
+00:24:17.187 --> 00:24:20.852
+reciben en forma directa e inversa en
+todas sus combinaciones.
+
+00:24:22.908 --> 00:24:24.009
+¿Qué circuito hacía eso?
+
+00:24:25.090 --> 00:24:27.532
+¿Tenía su circuito interno hecho de esa
+manera?
+
+00:24:31.416 --> 00:24:32.817
+¿El multiplexor?
+
+00:24:38.563 --> 00:24:38.623
+No.
+
+00:24:38.643 --> 00:24:41.165
+Porque el multiplexor... Bueno, sí está
+bien.
+
+00:24:41.185 --> 00:24:47.411
+El multiplexor tiene alguno de esas, sí.
+
+00:24:47.431 --> 00:24:52.476
+Pero hay otro que hablamos que justamente
+servía para elegir cosas.
+
+00:24:54.937 --> 00:24:57.179
+qué circuito servía para elegir cosas
+
+00:25:04.686 --> 00:25:08.910
+el decodificador exactamente el
+decodificador es
+
+00:25:10.131 --> 00:25:16.597
+un circuito que sirve para elegir y
+entonces yo puedo hacer esto
+
+00:25:18.398 --> 00:25:20.180
+vamos a ponerlo así para que quede
+
+00:25:23.063 --> 00:25:24.724
+con un decodificador
+
+00:25:30.188 --> 00:25:35.914
+de M entradas, donde le coloco las
+entradas A.
+
+00:25:39.797 --> 00:25:44.902
+Dado que tiene M entradas, ¿cuántas
+salidas va a tener el decodificador?
+
+00:25:55.512 --> 00:25:56.093
+Bueno, voy a buscar al revés.
+
+00:25:56.113 --> 00:25:58.255
+Queda más lindo el dibujo, si no me hace
+un lío con esto.
+
+00:26:20.729 --> 00:26:24.214
+¿Cuántas salidas tiene un decodificador de
+M entradas?
+
+00:26:24.234 --> 00:26:26.558
+2 a la M.
+
+00:26:28.020 --> 00:26:32.307
+Acá tendré la salida 2 a la M menos 1.
+
+00:26:32.327 --> 00:26:36.333
+2 a la M menos 2.
+
+00:26:36.353 --> 00:26:38.836
+Y así hasta tener la salida 2
+
+00:26:40.559 --> 00:26:47.209
+a la M. La salida 1 y la salida 0.
+
+00:26:53.146 --> 00:26:57.912
+Y entonces
+
+00:27:00.014 --> 00:27:03.058
+aquí yo pongo las ANDs
+
+00:27:08.184 --> 00:27:09.766
+y le pongo el D
+
+00:27:11.308 --> 00:27:14.953
+sub i2 a la m-1 y
+
+00:27:16.675 --> 00:27:17.956
+aquí pongo esto.
+
+00:27:19.017 --> 00:27:21.921
+Aquí pongo el D sub i2
+
+00:27:22.610 --> 00:27:26.777
+ALM-1 y pongo esto.
+
+00:27:28.760 --> 00:27:32.146
+Aquí pongo el D sub I sub 1.
+
+00:27:35.090 --> 00:27:36.332
+Y aquí pongo el D
+
+00:27:37.975 --> 00:27:38.296
+sub I
+
+00:27:39.798 --> 00:27:40.219
+sub 0.
+
+00:27:41.982 --> 00:27:44.145
+Y acá pongo la OR, la misma OR que puse
+ahí.
+
+00:27:57.473 --> 00:28:02.079
+Lo estoy haciendo en un nivel más, porque
+acá el decodificador, ¿cómo se construía?
+
+00:28:02.099 --> 00:28:06.064
+Se construía con estas ANDs, donde no van
+a tener el de su I, nada más.
+
+00:28:07.105 --> 00:28:07.946
+El de su I, su J.
+
+00:28:09.648 --> 00:28:11.891
+Y le agregué una AND para
+
+00:28:15.355 --> 00:28:20.422
+elegir cuál de las D voy a colocar en la
+salida y
+
+00:28:21.763 --> 00:28:23.806
+para cada combinación de entradas A.
+
+00:28:23.826 --> 00:28:27.210
+¿Se entendió?
+
+00:28:27.882 --> 00:28:29.323
+¿Sí?
+
+00:28:29.344 --> 00:28:34.169
+O sea, acá ven cómo se puede aplicar un
+circuito decodificador que podría estar
+
+00:28:34.329 --> 00:28:37.172
+prediseñado y ya simplemente lo utilizo.
+
+00:28:38.453 --> 00:28:43.598
+Es más óptimo en tema retardo de
+propagación, en tema cantidad de niveles,
+
+00:28:43.618 --> 00:28:45.801
+este diseño que
+
+00:28:47.843 --> 00:28:47.943
+este.
+
+00:28:47.963 --> 00:28:51.567
+Pero tiene la ventaja de usar un bloque
+conocido que ya puede estar implementado.
+
+00:28:56.432 --> 00:28:56.792
+Bien.
+
+00:29:00.367 --> 00:29:01.528
+Vamos ahora un poco a
+
+00:29:03.270 --> 00:29:07.654
+tratar de entender por qué se llama
+memoria, en definitiva.
+
+00:29:10.537 --> 00:29:14.641
+Que eso de lectura está claro, porque yo
+lo único que puedo hacer es leer cosas, o
+
+00:29:14.682 --> 00:29:18.065
+sea, puedo leer la salida, no puedo hacer
+más nada, no puedo cambiar la salida.
+
+00:29:18.225 --> 00:29:24.471
+Una vez que esto está construido, una vez
+que el fabricante puso un cero o un uno en
+
+00:29:24.612 --> 00:29:28.956
+cada patita de la sans donde deja pasar el
+dato, digamos,
+
+00:29:30.522 --> 00:29:31.143
+donde
+
+00:29:32.545 --> 00:29:37.972
+estos d sub i sub j estén asignados a c
+sub 1, se acabó.
+
+00:29:38.533 --> 00:29:40.435
+Ya está.
+
+00:29:40.455 --> 00:29:45.983
+Lo fabriqué, lo metí adentro de un
+plástico, le puse patitas y salió a la
+
+00:29:46.023 --> 00:29:46.323
+venta.
+
+00:29:46.784 --> 00:29:47.064
+Listo.
+
+00:29:47.084 --> 00:29:53.473
+¿Y por qué se le dice memoria?
+
+00:29:53.973 --> 00:29:56.817
+Bueno, se le dice memoria
+
+00:29:58.754 --> 00:30:02.639
+Porque se puede ver o se puede interpretar
+
+00:30:04.121 --> 00:30:06.624
+como que esto es un arreglo
+
+00:30:08.667 --> 00:30:10.650
+de palabras de
+
+00:30:12.432 --> 00:30:12.953
+n bits.
+
+00:30:15.276 --> 00:30:15.816
+¿Por qué?
+
+00:30:15.836 --> 00:30:18.360
+Porque un arreglo tiene un
+
+00:30:19.581 --> 00:30:26.791
+cierto índice o una dirección que me dice
+o me selecciona qué elemento
+
+00:30:26.851 --> 00:30:27.732
+del arreglo
+
+00:30:28.218 --> 00:30:30.762
+yo estoy obteniendo.
+
+00:30:30.782 --> 00:30:32.565
+O sea, un vector, el famoso vector.
+
+00:30:35.130 --> 00:30:41.781
+Estamos hablando de un arreglo
+unidimensional, tipo vector, en el cual yo
+
+00:30:41.901 --> 00:30:47.771
+tengo 2 a la m lugares en ese vector, en
+ese arreglo unidimensional.
+
+00:30:50.095 --> 00:30:52.960
+Entonces, esto si yo estuviera trabajando
+en C,
+
+00:30:56.990 --> 00:31:01.241
+Supongamos que tuviera definido el tipo
+palabra, sería palabra
+
+00:31:04.550 --> 00:31:05.232
+arreglo
+
+00:31:08.480 --> 00:31:09.142
+de 2
+
+00:31:10.766 --> 00:31:12.872
+a la m. Vamos a poner...
+
+00:31:27.382 --> 00:31:28.183
+Entonces,
+
+00:31:31.790 --> 00:31:32.551
+un arreglo,
+
+00:31:34.234 --> 00:31:38.021
+los arreglos de variables, una variable
+tipo arreglo unidimensional.
+
+00:31:38.903 --> 00:31:43.511
+Cuando ustedes dan un índice, cuando
+ustedes dan una dirección de ese arreglo,
+
+00:31:44.793 --> 00:31:46.777
+el arreglo les devuelve el contenido.
+
+00:31:46.797 --> 00:31:47.939
+¿Verdad?
+
+00:31:47.959 --> 00:31:48.300
+¿De acuerdo?
+
+00:31:49.021 --> 00:31:49.542
+¿De acuerdo?
+
+00:31:50.602 --> 00:31:56.411
+Bueno, la diferencia entre un arreglo de
+un lenguaje alto nivel y esto es que ese
+
+00:31:56.491 --> 00:31:57.492
+contenido siempre es el mismo.
+
+00:31:58.434 --> 00:32:00.897
+Por eso es read-only.
+
+00:32:00.918 --> 00:32:06.025
+Porque yo le presento una cierta dirección
+de entrada y
+
+00:32:07.427 --> 00:32:09.130
+me entrega un contenido
+
+00:32:10.592 --> 00:32:13.937
+de n bits.
+
+00:32:13.957 --> 00:32:14.518
+Entonces,
+
+00:32:16.701 --> 00:32:19.866
+esto funciona como si fuera
+
+00:32:19.947 --> 00:32:21.409
+una memoria
+
+00:32:22.710 --> 00:32:24.032
+en la cual no puedo escribir.
+
+00:32:24.412 --> 00:32:30.460
+Cuando leo esta memoria, en definitiva los
+arreglos, son la abstracción de la memoria
+
+00:32:30.620 --> 00:32:31.881
+física de las computadoras.
+
+00:32:33.944 --> 00:32:39.871
+Y la diferencia de este tipo de memorias,
+entre comillas, es que solamente las puedo
+
+00:32:39.951 --> 00:32:40.191
+leer.
+
+00:32:45.958 --> 00:32:47.440
+Veo algunas cargas escépticas.
+
+00:32:50.221 --> 00:32:50.822
+¿Se entiende?
+
+00:32:51.483 --> 00:32:53.366
+¿Se entiende la analogía con los arreglos?
+
+00:32:55.269 --> 00:32:56.571
+Ustedes han trabajado con arreglos, ¿no?
+
+00:32:56.591 --> 00:32:59.155
+O sea, han programado ya.
+
+00:32:59.175 --> 00:32:59.595
+¿Correcto?
+
+00:33:00.316 --> 00:33:06.987
+Y han recorrido el for i igual cero, i
+menor que tamaño menos uno, o menor que
+
+00:33:07.007 --> 00:33:11.213
+tamaño, perdón, i más más, y no sé qué,
+vector de i igual no sé qué.
+
+00:33:11.674 --> 00:33:12.134
+Eso han hecho.
+
+00:33:15.419 --> 00:33:15.840
+Bueno.
+
+00:33:16.428 --> 00:33:20.492
+También el concepto, si bien todavía no
+definimos nada, el concepto de
+
+00:33:22.033 --> 00:33:25.597
+lo que es una memoria de una computadora
+lo tienen.
+
+00:33:26.017 --> 00:33:29.160
+Conceptualmente saben que eso que ustedes
+escriben en lenguaje alto nivel
+
+00:33:31.182 --> 00:33:35.627
+se guarda en algún lado en la computadora,
+se guarda en la memoria de la computadora.
+
+00:33:37.869 --> 00:33:42.754
+Y que la representación en los lenguajes
+alto nivel son las variables y en
+
+00:33:43.014 --> 00:33:44.275
+particular los arreglos
+
+00:33:45.554 --> 00:33:52.582
+Son un tipo de variables que está muy
+asociado al concepto de memoria, porque
+
+00:33:52.662 --> 00:33:57.208
+bueno, porque lo puedo recorrer en base a
+una dirección.
+
+00:33:57.228 --> 00:34:01.453
+O digamos, es un índice, pero está,
+llamémosle dirección, porque en definitiva
+
+00:34:02.014 --> 00:34:05.037
+me dice dónde está el elemento que quiero
+acceder.
+
+00:34:05.998 --> 00:34:09.663
+Entonces estas ROMs, Read Only Memories,
+son básicamente
+
+00:34:11.085 --> 00:34:14.008
+estructuras de arreglos de hardware
+
+00:34:15.018 --> 00:34:16.540
+Tesoro de lectura.
+
+00:34:16.560 --> 00:34:18.742
+Solamente las puedo leer.
+
+00:34:23.829 --> 00:34:30.056
+Y entonces, como se parecen, como
+funcionan como arreglos, como lugares
+
+00:34:30.136 --> 00:34:32.839
+donde puedo almacenar en forma
+estructurada,
+
+00:34:34.461 --> 00:34:36.584
+en un arreglo continuo, unidimensional,
+
+00:34:38.426 --> 00:34:44.974
+información, las ROMs son un circuito que
+se usa mucho
+
+00:34:45.713 --> 00:34:48.597
+para almacenar información permanente.
+
+00:34:50.979 --> 00:34:56.446
+Para almacenar cosas que no cambian o que
+no deben cambiar en el tiempo.
+
+00:34:56.466 --> 00:34:56.486
+Y
+
+00:34:59.430 --> 00:35:05.617
+el uso principal que se hace de las ROMs
+es para guardar
+
+00:35:06.658 --> 00:35:09.081
+particularmente programas permanentes.
+
+00:35:10.803 --> 00:35:12.706
+Programas que no necesiten
+
+00:35:14.188 --> 00:35:15.349
+ser modificados.
+
+00:35:17.557 --> 00:35:25.345
+¿Se entendió hasta acá?
+
+00:35:29.329 --> 00:35:32.032
+La otra utilidad que tienen las ROMs
+
+00:35:36.797 --> 00:35:37.858
+es una utilidad
+
+00:35:40.400 --> 00:35:41.041
+que, ¿se acuerdan?
+
+00:35:41.822 --> 00:35:44.965
+La mencionamos para el circuito
+
+00:35:49.332 --> 00:35:56.603
+Era el... Multiplexor.
+
+00:36:00.689 --> 00:36:00.769
+¿No?
+
+00:36:00.789 --> 00:36:02.691
+¿Se acuerdan qué dijimos del circuito
+multiplexor?
+
+00:36:06.036 --> 00:36:06.717
+¿Qué podía ser?
+
+00:36:11.024 --> 00:36:15.931
+No lo dijimos, capaz.
+
+00:36:15.951 --> 00:36:16.031
+¿Eh?
+
+00:36:16.051 --> 00:36:16.732
+Funciones lógicas.
+
+00:36:17.052 --> 00:36:17.533
+Exactamente.
+
+00:36:18.492 --> 00:36:19.994
+Puedo implementar funciones lógicas.
+
+00:36:20.014 --> 00:36:20.956
+¿Por qué?
+
+00:36:21.036 --> 00:36:23.920
+Porque si yo le asigno el valor que quiero
+a las entradas
+
+00:36:25.543 --> 00:36:31.171
+de datos, con las entradas de control, me
+va a aparecer en la salida el valor que yo
+
+00:36:31.191 --> 00:36:31.632
+coloque.
+
+00:36:33.094 --> 00:36:38.723
+Y si ustedes se fijan, ¿cuál sería la
+diferencia entre
+
+00:36:41.487 --> 00:36:42.068
+una ROM
+
+00:36:44.272 --> 00:36:46.575
+y la tabla de verdad de una función lógica
+cualquiera?
+
+00:36:49.458 --> 00:36:49.939
+Ninguna.
+
+00:36:51.421 --> 00:36:58.310
+Una función lógica de m variables de
+entrada y n variables de salida tiene
+
+00:36:58.791 --> 00:36:59.251
+esta forma.
+
+00:37:00.253 --> 00:37:04.599
+Claro, tendrá la forma con los ceros y los
+unos colocados en los lugares que
+
+00:37:04.659 --> 00:37:05.180
+corresponden.
+
+00:37:11.568 --> 00:37:16.495
+Entonces, dada una cierta función de m
+entradas...
+
+00:37:17.892 --> 00:37:25.221
+Y n salidas, una función booleana de m
+variables con n salidas, perfectamente
+
+00:37:25.241 --> 00:37:27.784
+la puedo construir a través de una ROM.
+
+00:37:29.567 --> 00:37:35.794
+Y de hecho puedo construir cualquier
+función de m o de menos de m en realidad y
+
+00:37:36.055 --> 00:37:40.941
+menos de n. Dada una ROM de m entradas y n
+salidas,
+
+00:37:42.583 --> 00:37:43.444
+puedo tener...
+
+00:37:46.985 --> 00:37:47.906
+una función
+
+00:37:50.188 --> 00:37:50.749
+booleana
+
+00:37:58.356 --> 00:38:00.298
+de m
+
+00:38:01.920 --> 00:38:03.161
+variables de entrada
+
+00:38:08.326 --> 00:38:10.008
+y n salidas.
+
+00:38:12.910 --> 00:38:16.654
+Entonces las dos funciones
+
+00:38:17.208 --> 00:38:21.394
+típicas de una ROM, las dos aplicaciones
+típicas de una ROM son
+
+00:38:22.716 --> 00:38:24.319
+el construir fusiones booleanas de m
+
+00:38:26.081 --> 00:38:33.132
+variables de entrada y n salidas o
+contener información en forma permanente.
+
+00:38:34.895 --> 00:38:37.679
+Y en particular, este sería
+
+00:38:40.363 --> 00:38:45.831
+una de las aplicaciones, la otra
+aplicación es contener información.
+
+00:38:51.667 --> 00:38:58.294
+Y una de las informaciones, dijimos hoy,
+que es habitual se almacene,
+
+00:38:58.694 --> 00:39:05.401
+se guarde, en realidad lo guarda el
+fabricante, no yo, lo guarda el que la
+
+00:39:05.441 --> 00:39:07.223
+construye, son
+
+00:39:09.245 --> 00:39:14.571
+los programas iniciales de
+
+00:39:17.374 --> 00:39:18.315
+las computadoras.
+
+00:39:29.281 --> 00:39:31.904
+Algo que vamos a volver sobre esto
+
+00:39:34.606 --> 00:39:35.487
+más adelante.
+
+00:39:37.529 --> 00:39:42.054
+Pero algo que no sucede cuando yo enciendo
+una computadora, yo le aplico energía por
+
+00:39:42.094 --> 00:39:42.835
+primera vez.
+
+00:39:45.377 --> 00:39:47.499
+Las computadoras van a empezar a ejecutar
+un programa.
+
+00:39:48.060 --> 00:39:51.663
+Eso ustedes ya lo saben porque están
+acostumbrados a usarlas.
+
+00:39:53.285 --> 00:39:57.229
+Lo que capaz que no sabían el detalle de
+que en realidad
+
+00:39:58.205 --> 00:40:02.950
+hasta que logran acceder al sistema
+operativo que lo van a traer desde el
+
+00:40:03.030 --> 00:40:04.071
+disco de la máquina,
+
+00:40:05.833 --> 00:40:07.554
+las computadoras tienen que correr un
+programa.
+
+00:40:09.657 --> 00:40:15.062
+Porque la memoria, la computadora, la
+memoria RAM, la computadora, lo que se
+
+00:40:15.082 --> 00:40:18.926
+llama la RAM, dentro de la clase que
+viene, calculo que ya vamos a ver de qué
+
+00:40:18.966 --> 00:40:19.306
+se trata.
+
+00:40:22.770 --> 00:40:24.492
+Si no tiene energía, no guarda nada.
+
+00:40:25.012 --> 00:40:26.794
+O sea, guarda mientras tiene energía.
+
+00:40:27.567 --> 00:40:32.512
+Entonces el programa de arranque, el
+primer programa que corre la computadora,
+
+00:40:32.712 --> 00:40:39.179
+no podría estar almacenada en esa memoria
+volátil, en esa memoria que se va apenas
+
+00:40:39.319 --> 00:40:42.202
+yo borro, desconecto la computadora de la
+energía eléctrica.
+
+00:40:43.163 --> 00:40:44.464
+Entonces ese programa
+
+00:40:46.046 --> 00:40:46.946
+se almacena
+
+00:40:48.408 --> 00:40:50.630
+en memoria no volátil.
+
+00:40:51.951 --> 00:40:55.515
+Y las primeras computadoras almacenaban en
+ROM.
+
+00:40:57.672 --> 00:40:58.613
+A partir de
+
+00:41:00.576 --> 00:41:01.858
+la llegada del PC,
+
+00:41:03.340 --> 00:41:09.549
+además, esos programas de arranque o ese
+conjunto de utilidades de arranque
+
+00:41:10.370 --> 00:41:14.736
+reciben un nombre que permanece desde
+entonces.
+
+00:41:14.756 --> 00:41:15.818
+Esos programas se llaman
+
+00:41:17.941 --> 00:41:18.341
+BIOS y
+
+00:41:19.563 --> 00:41:19.663
+BIOS.
+
+00:41:23.238 --> 00:41:27.804
+POST y finalmente hay otro que se llama el
+BOOSTRAP.
+
+00:41:33.732 --> 00:41:38.539
+Esos tres programas están residentes en
+las ROMs de las primeras computadoras.
+
+00:41:40.942 --> 00:41:42.444
+El primero en ejecutarse
+
+00:41:44.587 --> 00:41:50.916
+es el POST que significa Power On Self
+Test.
+
+00:41:51.773 --> 00:41:53.074
+autotest encendido,
+
+00:41:54.296 --> 00:42:01.483
+que consistía en un conjunto básico de
+verificaciones que el propio
+
+00:42:01.543 --> 00:42:04.426
+programa hacía del funcionamiento de la
+máquina.
+
+00:42:04.586 --> 00:42:10.231
+Comprobaba que las piezas de hardware
+esenciales para que la computadora pudiera
+
+00:42:10.272 --> 00:42:14.256
+ejecutar el resto de programas funcionaran
+bien.
+
+00:42:15.797 --> 00:42:21.763
+Si el PowerSelfTest falla, la computadora
+no continúa y se queda en un mensaje
+
+00:42:22.435 --> 00:42:28.281
+del tipo no puedo hacer nada, todo
+corrupto, está todo mal, cambie la
+
+00:42:28.341 --> 00:42:28.781
+computadora.
+
+00:42:30.363 --> 00:42:31.264
+Tírela y compre otra.
+
+00:42:33.646 --> 00:42:38.651
+Una vez pasado el Power On Self Test, lo
+que viene a continuación es el Bootstrap.
+
+00:42:39.111 --> 00:42:46.318
+El Bootstrap lo que hace ese programa es
+ir al disco de la máquina, ya sean
+
+00:42:46.358 --> 00:42:51.143
+los viejos y queridos discos duros o los
+discos modernos tipo discos SSD,
+
+00:42:51.578 --> 00:42:57.045
+a buscar el sistema operativo y trae el
+sistema operativo hacia la memoria.
+
+00:42:57.085 --> 00:43:00.889
+Ahora sí, no la memoria ROM, sino la
+memoria común.
+
+00:43:02.431 --> 00:43:05.675
+Y le pasa el control al sistema operativo
+para que
+
+00:43:06.956 --> 00:43:11.622
+luego el sistema operativo me presente la
+interfaz de usuario y me permite ejecutar
+
+00:43:11.742 --> 00:43:12.944
+programas y todo lo demás.
+
+00:43:14.305 --> 00:43:14.566
+¿Ok?
+
+00:43:17.209 --> 00:43:18.210
+Y bueno, ¿y qué es el BIOS?
+
+00:43:20.350 --> 00:43:25.917
+El BIOS significa Basic Input Output
+Subroutines.
+
+00:43:27.019 --> 00:43:30.123
+Subrutinas básicas de entrada a salida.
+
+00:43:31.765 --> 00:43:38.995
+Era un conjunto de piezas de software que
+manejaban los periféricos del
+
+00:43:39.615 --> 00:43:40.376
+PC original.
+
+00:43:41.418 --> 00:43:42.019
+Manejaban
+
+00:43:44.201 --> 00:43:49.128
+lo que mostramos en la pantalla, o sea, el
+manejador de pantallas, manejaban el
+
+00:43:49.188 --> 00:43:49.969
+teclado,
+
+00:43:50.692 --> 00:43:53.456
+La disquetera, el disco duro, el
+
+00:43:55.539 --> 00:43:59.684
+puerto de impresora y alguna otra cosa que
+tenían las PCs originales.
+
+00:44:00.485 --> 00:44:01.807
+Ese Vigos después fue avanzando y
+
+00:44:03.429 --> 00:44:07.915
+también incluye, bueno, ahora los puertos
+UCB o las cosas que tienen las
+
+00:44:07.935 --> 00:44:08.776
+computadoras modernas.
+
+00:44:11.180 --> 00:44:17.548
+Por un tema de nombre, esos tres programas
+se conocen habitualmente solamente con el
+
+00:44:17.588 --> 00:44:19.551
+nombre de Vigos, ¿no?
+
+00:44:19.852 --> 00:44:20.774
+Pero que en realidad
+
+00:44:22.197 --> 00:44:25.584
+el BIOS hoy por hoy prácticamente no se
+usa porque el sistema operativo reemplaza
+
+00:44:25.644 --> 00:44:27.228
+todas esas rutinas por rutinas propias.
+
+00:44:27.248 --> 00:44:32.238
+Entonces, sirve solamente en un momento de
+arranque para el bootstrap y muy poca cosa
+
+00:44:32.318 --> 00:44:33.040
+más el BIOS.
+
+00:44:34.443 --> 00:44:37.189
+Y también para el post, para el self-test.
+
+00:44:37.930 --> 00:44:38.772
+Pero en definitiva,
+
+00:44:39.865 --> 00:44:44.532
+Ustedes obviamente han oído hablar del
+BIOS, de las computadoras y de que hay que
+
+00:44:44.552 --> 00:44:49.340
+actualizar el BIOS y que no sé qué, que se
+corrompió el BIOS y todo eso.
+
+00:44:49.360 --> 00:44:49.981
+Bueno, se refiere
+
+00:44:51.463 --> 00:44:56.751
+no solamente a esas rutinas, sino también
+se refiere al test de encendido y se
+
+00:44:56.831 --> 00:44:59.836
+refiere al programa de carga del sistema
+operativo.
+
+00:45:00.777 --> 00:45:03.582
+¿Ok?
+
+00:45:03.602 --> 00:45:05.425
+Bien.
+
+00:45:05.445 --> 00:45:06.987
+¿A qué viene todo este cuento?
+
+00:45:08.671 --> 00:45:10.093
+Viene porque ahora
+
+00:45:12.657 --> 00:45:15.161
+vamos a repasar brevemente
+
+00:45:18.446 --> 00:45:19.107
+las distintas
+
+00:45:21.551 --> 00:45:22.412
+tecnologías
+
+00:45:27.680 --> 00:45:33.469
+que se han ido aplicando a la fabricación
+de ROMs.
+
+00:45:34.791 --> 00:45:36.754
+En particular con el objetivo de
+
+00:45:37.882 --> 00:45:42.328
+contener, almacenar los programas BIOS de
+las computadoras.
+
+00:45:44.711 --> 00:45:45.793
+La primera tecnología es la
+
+00:45:47.015 --> 00:45:49.238
+ROM clásica, la que acabamos de ver.
+
+00:45:52.582 --> 00:45:53.644
+La ROM clásica,
+
+00:46:01.254 --> 00:46:05.380
+yo la envío al fabricante de la ROM, le
+envío la tabla de verdad de alguna manera,
+
+00:46:05.841 --> 00:46:06.842
+después vamos a ver cómo.
+
+00:46:07.717 --> 00:46:08.658
+o qué formas hay.
+
+00:46:09.699 --> 00:46:15.105
+Le envío la tabla de verdad y el
+fabricante agarra su circuito básico, pone
+
+00:46:15.185 --> 00:46:17.068
+los unos y los ceros donde corresponda,
+
+00:46:18.629 --> 00:46:22.894
+hace la famosa máscara que les expliqué,
+todo eso para construirlo, fabrica la ROM,
+
+00:46:22.994 --> 00:46:23.515
+me la manda.
+
+00:46:27.479 --> 00:46:30.703
+Imaginen ustedes que nada de eso se hace
+por
+
+00:46:31.173 --> 00:46:33.036
+10 integrados por 10 ROMs.
+
+00:46:33.137 --> 00:46:35.902
+O sea, todo esto se hace por miles,
+decenas de miles.
+
+00:46:35.942 --> 00:46:41.953
+Cada lote de fabricación de estas cosas es
+decenas de miles.
+
+00:46:41.973 --> 00:46:48.685
+Entonces, imaginen ustedes los primeros
+PCs, los primeros PCs, en particular la
+
+00:46:48.725 --> 00:46:54.636
+línea de IBM, los primeros IBM PCs, tenían
+ROM, efectivamente, como parte de su
+
+00:46:54.676 --> 00:46:55.257
+diseño.
+
+00:46:58.713 --> 00:47:05.563
+Entonces los ingenieros de IBM escribían
+el BIOS, escribían el POS, escribían el
+
+00:47:05.643 --> 00:47:06.725
+BUSTRA y todo lo demás.
+
+00:47:06.845 --> 00:47:07.506
+Tenían todo
+
+00:47:08.768 --> 00:47:09.409
+fabuloso.
+
+00:47:10.190 --> 00:47:15.177
+Con la codificación de todo eso en 0 y 1,
+que después vamos a entender nosotros de
+
+00:47:15.298 --> 00:47:17.981
+qué se trata todo esto que estoy hablando
+más adelante.
+
+00:47:18.683 --> 00:47:22.128
+Bueno, tenían todo ese programa, se lo
+mandaban al fabricante de ROMs y recibían
+
+00:47:22.148 --> 00:47:28.517
+50.000 ROMs para los primeros 50.000 PCs a
+construir.
+
+00:47:30.404 --> 00:47:36.233
+Y supónganse que en ese proceso ustedes,
+responsables del área de desarrollo de
+
+00:47:36.293 --> 00:47:38.416
+software del BIOS del UMPC,
+
+00:47:39.758 --> 00:47:45.608
+viene uno de los desarrolladores y le
+dice, ¿sabés que me di cuenta que le
+
+00:47:45.728 --> 00:47:47.350
+erramos en una instrucción?
+
+00:47:51.016 --> 00:47:51.397
+¿Qué hacen ustedes?
+
+00:47:51.417 --> 00:47:52.378
+¿Qué hacen ustedes?
+
+00:47:57.050 --> 00:48:04.681
+Aparte de matarlo, lo menos que se podía
+hacer era asesinarlo directamente,
+
+00:48:05.302 --> 00:48:09.267
+era llamar a la fábrica y decirle, no,
+pará, ya te los produje.
+
+00:48:10.369 --> 00:48:12.371
+Están en un camión, van para ahí, te
+llegan mañana.
+
+00:48:12.391 --> 00:48:15.756
+¿Qué te pasó?
+
+00:48:15.776 --> 00:48:17.258
+No, no, el contenido está mal.
+
+00:48:17.659 --> 00:48:21.304
+Y bueno, mandame un nuevo contenido y un
+nuevo cheque, porque sin cheque no
+
+00:48:21.364 --> 00:48:23.307
+funciona esto.
+
+00:48:23.327 --> 00:48:23.427
+Bien.
+
+00:48:23.447 --> 00:48:23.547
+Bien.
+
+00:48:26.446 --> 00:48:32.814
+Entonces, el mundo funcionaba de esa
+manera hasta que un fabricante dijo, yo
+
+00:48:32.834 --> 00:48:40.183
+quiero ser el proveedor de IBM, entonces
+vamos a hacer algo más ingenioso, vamos a,
+
+00:48:40.203 --> 00:48:43.587
+por lo menos que esto, digamos, no sea tan
+así.
+
+00:48:44.849 --> 00:48:51.857
+E inventaron la que se llama la PROM, que
+
+00:48:51.917 --> 00:48:54.040
+es una programable,
+
+00:48:58.053 --> 00:48:58.193
+rom.
+
+00:48:58.213 --> 00:49:02.717
+Creo que van con dos emes en inglés.
+
+00:49:04.319 --> 00:49:05.500
+Una rom programable.
+
+00:49:05.520 --> 00:49:08.983
+¿Cómo hacían este truco?
+
+00:49:10.084 --> 00:49:11.345
+Este truco lo hicieron
+
+00:49:14.648 --> 00:49:20.774
+haciendo que cada una de estas patitas,
+las que son correspondientes a los de su i
+
+00:49:20.854 --> 00:49:21.354
+sub j,
+
+00:49:22.916 --> 00:49:27.840
+tenía simultáneamente una conexión hacia
+
+00:49:27.989 --> 00:49:32.795
+la fuente para generar el 1 y hacia la
+tierra para generar el 0.
+
+00:49:32.815 --> 00:49:38.602
+Y esas conexiones estaban hechas con
+fusibles que se podían quemar.
+
+00:49:40.905 --> 00:49:44.589
+Entonces, había unos aparatitos llamados
+
+00:49:45.931 --> 00:49:47.713
+quemadores de PROM
+
+00:49:49.735 --> 00:49:53.860
+que, a través de un software especial y a
+través de una patita especial que tenían
+
+00:49:54.080 --> 00:49:55.482
+estos circuitos PROM,
+
+00:49:56.170 --> 00:50:02.858
+permitía que yo le volcara un contenido
+que significaba básicamente quemar los
+
+00:50:02.918 --> 00:50:03.939
+fusibles que no iba a usar.
+
+00:50:07.123 --> 00:50:08.044
+Entonces, ahora
+
+00:50:10.286 --> 00:50:18.536
+la gerencia de producción de IBM, en vez
+de comprar ROMs, empezó a comprar PROMs.
+
+00:50:19.537 --> 00:50:22.380
+Y entonces, por lo menos,
+
+00:50:23.086 --> 00:50:27.851
+no tenía que ir a fabricarlas de vuelta
+con el fabricante, compraba prompts sin
+
+00:50:27.911 --> 00:50:33.976
+contenido y las quemaba, las convertía al
+
+00:50:35.918 --> 00:50:40.803
+contenido en la propia fábrica, en la
+propia planta de producción de los PCs,
+
+00:50:41.223 --> 00:50:41.764
+las computadoras.
+
+00:50:44.006 --> 00:50:44.927
+Una buena mejora.
+
+00:50:48.610 --> 00:50:50.292
+Porque ahora, ok,
+
+00:50:51.200 --> 00:50:54.543
+producíamos datos chiquitos, probábamos
+las ROMs y si caía
+
+00:50:55.745 --> 00:51:02.632
+el desarrollador a decir nos equivocamos,
+tranquilo, perdimos poca cosa.
+
+00:51:03.733 --> 00:51:09.078
+Tiramos algunas, pero no hicimos la locura
+de perder 50.000 chips de una.
+
+00:51:09.098 --> 00:51:11.921
+Perfecto.
+
+00:51:11.941 --> 00:51:13.943
+Pero ustedes vieron que esto del software
+
+00:51:15.285 --> 00:51:20.430
+no solamente se encuentran errores en el
+momento, sino que esos errores saltan
+
+00:51:21.153 --> 00:51:28.062
+con el tiempo, los usuarios siempre son
+gente muy molesta, son lo peor
+
+00:51:28.162 --> 00:51:33.589
+que hay básicamente porque te encuentran
+problemas, te encuentran errores, prueban
+
+00:51:33.649 --> 00:51:38.095
+combinaciones que nunca se había ocurrido
+probar eso y te hacen fallar.
+
+00:51:38.676 --> 00:51:43.062
+Entonces los bugs, aquellas cucarachas que
+estaban entre
+
+00:51:44.504 --> 00:51:49.270
+los contactos de los relés de la Mark I
+salen en los programas BIOS
+
+00:51:49.604 --> 00:51:51.346
+y tengo que corregirlos o
+
+00:51:52.628 --> 00:51:58.536
+viene el gerente de marketing y dice
+tenemos una nueva funcionalidad que
+
+00:51:58.596 --> 00:52:05.305
+incorporarle porque va a salir una campaña
+de marketing para sacar ventaja de los
+
+00:52:05.365 --> 00:52:07.228
+demás competidores con esta funcionalidad
+y
+
+00:52:08.890 --> 00:52:12.675
+uno como gerente de producción lo mira y
+también lo quiere matar.
+
+00:52:13.364 --> 00:52:18.671
+Porque dice, ¿y cómo hago con las 100.000
+computadoras que están ya vendidas a
+
+00:52:18.732 --> 00:52:19.993
+usuarios y las tienen en sus casas?
+
+00:52:20.013 --> 00:52:20.654
+¿Qué hacemos?
+
+00:52:22.517 --> 00:52:23.638
+Tenemos que tirar todo.
+
+00:52:23.659 --> 00:52:24.319
+Bueno, entonces,
+
+00:52:26.663 --> 00:52:31.029
+ahí los fabricantes de PROMS dijeron, ah,
+
+00:52:33.052 --> 00:52:33.993
+se me ocurre una idea.
+
+00:52:34.754 --> 00:52:37.498
+Y si hacemos las EPROMS,
+
+00:52:42.507 --> 00:52:49.640
+que es una
+
+00:52:49.660 --> 00:52:53.106
+erasable from esto que quiere decir una
+memoria solo de lectura programable
+
+00:52:53.306 --> 00:52:54.027
+borrable
+
+00:52:56.932 --> 00:52:57.974
+entonces yo puedo
+
+00:52:59.537 --> 00:53:06.028
+mandarle el nuevo contenido a mis
+distribuidores a mis servicios técnicos en
+
+00:53:06.088 --> 00:53:07.030
+todo el mundo
+
+00:53:08.140 --> 00:53:12.506
+Y que por lo menos el cliente que no sepa
+hacerlo lo lleve al centro de atención y
+
+00:53:12.546 --> 00:53:19.596
+ahí van a poder borrar la prompt y
+grabarla de nuevo con el nuevo contenido.
+
+00:53:19.616 --> 00:53:23.461
+¿Cómo se hacía esto?
+
+00:53:24.343 --> 00:53:24.903
+¿Cómo se hace?
+
+00:53:24.923 --> 00:53:27.166
+Porque todavía existen estas, todavía se
+siguen usando.
+
+00:53:29.710 --> 00:53:30.771
+Esos fusibles
+
+00:53:31.993 --> 00:53:33.355
+que tenían las prompts
+
+00:53:36.912 --> 00:53:41.038
+se pueden regenerar mediante un proceso
+
+00:53:45.884 --> 00:53:46.305
+óptico.
+
+00:53:47.046 --> 00:53:48.468
+En realidad a través de
+
+00:53:49.970 --> 00:53:51.672
+radiaciones ultravioletas.
+
+00:53:52.794 --> 00:54:00.144
+Un proceso de radiación que regenera lo
+que quemó, entre comillas,
+
+00:54:00.164 --> 00:54:01.546
+ya no deja de ser un fusible en realidad.
+
+00:54:01.566 --> 00:54:05.451
+En realidad lo que se hace ahora es a
+través de una...
+
+00:54:07.186 --> 00:54:12.652
+De un campo eléctrico y una corriente
+eléctrica se altera un material, que es el
+
+00:54:12.733 --> 00:54:18.700
+que hace la conexión hacia un lado o hacia
+otro, y luego esa alteración puede ser
+
+00:54:18.900 --> 00:54:26.108
+recompuesta a través de exponer el
+circuito a luz ultravioleta
+
+00:54:26.889 --> 00:54:28.351
+durante varios minutos.
+
+00:54:31.355 --> 00:54:34.999
+Las EPROM tienen una característica muy
+particular.
+
+00:54:35.705 --> 00:54:42.734
+Que es, tiene una ventanita transparente
+en el medio del chip, muy característica,
+
+00:54:42.794 --> 00:54:48.541
+que si uno la mira, ve adentro lo que es
+el silicio.
+
+00:54:51.224 --> 00:54:57.953
+Y entonces, lo que uno debe hacer es
+agarrar
+
+00:54:59.154 --> 00:55:04.581
+la EPROM, colocar con esa ventanita abajo
+una lámpara especial de luz ultravioleta,
+
+00:55:05.506 --> 00:55:11.976
+y unos 10, 15, 20 minutos como máximo se
+borra completamente la EPROM y está en
+
+00:55:12.036 --> 00:55:13.378
+condiciones de ser programada de nuevo.
+
+00:55:15.401 --> 00:55:19.487
+En un grabador de EPROMs, que son
+distintos que los grabadores de PROM o los
+
+00:55:19.547 --> 00:55:20.408
+quemadores de PROM.
+
+00:55:20.448 --> 00:55:24.915
+Son otro aparatito que también usando
+programas especiales y
+
+00:55:26.538 --> 00:55:34.009
+tensiones y corrientes especiales logran
+programar la EPROM.
+
+00:55:34.029 --> 00:55:34.770
+Bien.
+
+00:55:42.074 --> 00:55:43.095
+Un detalle interesante
+
+00:55:46.679 --> 00:55:52.985
+es que si ustedes ven alguna EPROM usada,
+o sea las que están en uso, van a ver que
+
+00:55:53.706 --> 00:55:55.027
+esa ventanita está tapada
+
+00:55:56.569 --> 00:56:01.474
+y típicamente está tapada con un papel o
+mejor está tapada con una lámina de
+
+00:56:01.494 --> 00:56:01.894
+aluminio.
+
+00:56:01.914 --> 00:56:06.819
+¿Por qué están tapadas?
+
+00:56:08.861 --> 00:56:10.663
+Bueno, porque en realidad
+
+00:56:14.913 --> 00:56:17.956
+Son susceptibles a la radiación
+ultravioleta, pero también son
+
+00:56:17.996 --> 00:56:22.001
+susceptibles a otras radiaciones que están
+presentes, digamos, en la naturaleza.
+
+00:56:25.925 --> 00:56:28.628
+En particular, a los rayos cósmicos.
+
+00:56:32.031 --> 00:56:34.474
+Bien, no se rían, no.
+
+00:56:34.494 --> 00:56:37.877
+Es en serio, no estoy hablando de ciencia
+ficción, no.
+
+00:56:37.897 --> 00:56:38.919
+Son los rayos cósmicos.
+
+00:56:40.120 --> 00:56:41.241
+Los rayos cósmicos...
+
+00:56:41.761 --> 00:56:45.485
+Se llama genéricamente a todas las
+radiaciones que provienen del espacio
+
+00:56:45.505 --> 00:56:51.412
+exterior y que de alguna forma llegan a la
+Tierra superando las protecciones
+
+00:56:51.452 --> 00:56:52.674
+naturales que hay en la atmósfera.
+
+00:56:57.199 --> 00:57:02.525
+Y entonces, si estuviera descubierto, la
+acción de esas radiaciones sería más
+
+00:57:02.625 --> 00:57:04.407
+intensa que si está tapadito.
+
+00:57:05.409 --> 00:57:08.292
+También le podría pasar que se lo ponen al
+Sol, el integrado,
+
+00:57:08.896 --> 00:57:12.702
+El sol tiene un componente ultravioleta
+también importante y por lo tanto también
+
+00:57:12.762 --> 00:57:15.025
+le podría pasar que se borre.
+
+00:57:17.649 --> 00:57:22.736
+El tema es que los rayos cómicos, hay
+varias radiaciones que atraviesan, por más
+
+00:57:22.756 --> 00:57:27.483
+que le pongan papel de aluminio, con lo
+cual las EPROMs se terminan borrando.
+
+00:57:30.948 --> 00:57:32.550
+Tienen una vida útil
+
+00:57:34.032 --> 00:57:35.815
+de unos 15 o 20 años.
+
+00:57:37.347 --> 00:57:42.155
+Y es posiblemente por esa razón que si
+ustedes se compran un PC de la década del
+
+00:57:42.175 --> 00:57:43.838
+80, PC originales, no arranque.
+
+00:57:45.340 --> 00:57:48.766
+Porque se le borró la EEPROM por
+
+00:57:50.589 --> 00:57:51.330
+los rayos cómicos.
+
+00:57:54.235 --> 00:57:59.082
+No sé si ustedes calibran el dato que les
+pasé.
+
+00:58:01.506 --> 00:58:01.887
+A ver...
+
+00:58:02.913 --> 00:58:08.161
+Cuando dentro de unos años ustedes hacen
+ingenieros y viene el dueño de la empresa
+
+00:58:08.181 --> 00:58:11.887
+que los contrató para hacer un aparatito
+ahí para controlar la producción y demás y
+
+00:58:12.227 --> 00:58:17.375
+que no dejó de funcionar, ustedes digan, y
+jefe, fue unos rayos cósmicos, usted sabe,
+
+00:58:17.395 --> 00:58:17.535
+¿no?
+
+00:58:17.555 --> 00:58:27.090
+De que esto pasa, ¿no?
+
+00:58:27.110 --> 00:58:28.532
+Bueno, los fabricantes de...
+
+00:58:29.407 --> 00:58:34.796
+de EPROMs y de ROMs, o sea, fabricantes de
+circuitos, son gente
+
+00:58:36.138 --> 00:58:36.839
+muy ingeniosa y
+
+00:58:38.041 --> 00:58:38.862
+también ambiciosa.
+
+00:58:39.122 --> 00:58:42.167
+Siempre quieren estar en la cresta de la
+ola y
+
+00:58:43.509 --> 00:58:47.155
+analizar qué cosas le pueden servir a sus
+clientes.
+
+00:58:47.175 --> 00:58:52.123
+Son gente muy orientada al cliente, con
+mucha vocación de servicio.
+
+00:58:53.285 --> 00:58:57.572
+Y entonces dijeron, bueno, sí, la verdad
+está fantástico esto de que se puedan
+
+00:58:57.692 --> 00:59:03.020
+borrar para poder grabarlas de nuevo, pero
+tengo que esperar 15 minutos abajo de una
+
+00:59:03.100 --> 00:59:10.031
+lámpara, sacar el coso, sacarle la
+etiqueta, no sé qué.
+
+00:59:10.051 --> 00:59:13.637
+Estaba uno hace un tiempo, porque por
+supuesto todos los hobbyistas siempre
+
+00:59:14.017 --> 00:59:18.424
+queríamos grabar epos y todo lo demás, y
+las lámparas especiales costaban una
+
+00:59:18.504 --> 00:59:19.005
+fortuna.
+
+00:59:19.610 --> 00:59:24.358
+hasta que te pasaba en el pique que si
+comprabas una lámpara de gas a mercurio, o
+
+00:59:24.378 --> 00:59:27.202
+sea que estaba en las calles, y le sacabas
+la protección,
+
+00:59:29.185 --> 00:59:32.230
+tenía una alta carga de lustre y teolieta,
+con lo cual en media hora te borraba
+
+00:59:32.330 --> 00:59:33.432
+cualquier EEPROM que pusieras.
+
+00:59:34.674 --> 00:59:38.520
+Son esos piques que yo no les decimos para
+nada, porque
+
+00:59:39.962 --> 00:59:45.471
+ustedes no creo que ven una EEPROM en su
+vida, así que felices ustedes, ¿no?
+
+00:59:45.491 --> 00:59:47.254
+No digo nada al respecto.
+
+00:59:47.774 --> 00:59:52.258
+Bueno, pero hacer ese procedimiento de 20
+minutos es una tranza, es horrible.
+
+00:59:53.019 --> 00:59:57.142
+Necesitamos algo más rápido.
+
+00:59:57.162 --> 01:00:01.386
+Y dijeron, pa, si el problema acá es que
+usar luz ultravioleta para borrarlas
+
+01:00:02.607 --> 01:00:07.731
+es una cosa complicada porque hay que
+conseguir la luz ultravioleta, hay que
+
+01:00:08.071 --> 01:00:12.735
+sacar el chip, sacarlo de la computadora,
+llevarlo a otro lugar.
+
+01:00:13.456 --> 01:00:14.097
+No, no sirve.
+
+01:00:14.617 --> 01:00:16.819
+Y entonces dijeron, ¿por qué no hacemos...
+
+01:00:17.491 --> 01:00:31.954
+las EEPROM,
+
+01:00:31.975 --> 01:00:32.475
+que es Electrical EEPROM.
+
+01:00:32.495 --> 01:00:33.838
+Y las Electrical EEPROM,
+
+01:00:35.140 --> 01:00:40.528
+la ventaja que tienen sobre las EEPROM
+tradicionales es que se borran mediante
+
+01:00:40.589 --> 01:00:44.595
+electricidad, o sea, mediante un circuito
+eléctrico especial, tiene una patita,
+
+01:00:45.267 --> 01:00:47.390
+donde si yo le inyecto determinadas
+
+01:00:48.832 --> 01:00:53.158
+corrientes o tensión, no importa, logro el
+mismo efecto y
+
+01:00:55.061 --> 01:00:57.465
+relativamente más rápido, o sea, en algún,
+
+01:00:59.247 --> 01:01:04.715
+pero en casos segundos o en el orden de
+los algunos decenas o cientos de
+
+01:01:04.735 --> 01:01:06.037
+milisegundos, logré borrar
+
+01:01:07.259 --> 01:01:08.380
+la EEPROM.
+
+01:01:11.966 --> 01:01:14.329
+Entonces, estas EEPROM
+
+01:01:16.233 --> 01:01:17.636
+se usaron bastante
+
+01:01:26.313 --> 01:01:29.299
+como dispositivo para almacenar la
+configuración de cosas.
+
+01:01:30.561 --> 01:01:31.423
+Porque si bien
+
+01:01:32.946 --> 01:01:35.912
+tenían la virtud de ser guardables
+eléctricamente,
+
+01:01:37.327 --> 01:01:42.974
+No eran tampoco tan sencillas de hacerlo
+porque tenían sus bemoles ahí de cómo se
+
+01:01:43.054 --> 01:01:45.818
+borraba, se borraban de bloques completos
+y todo un tema.
+
+01:01:46.258 --> 01:01:48.621
+Pero bueno, funcionaban.
+
+01:01:48.641 --> 01:01:54.008
+Pero en particular porque las primeras
+EEPROM que se construyeron eran de poca
+
+01:01:54.088 --> 01:01:54.609
+capacidad.
+
+01:01:54.989 --> 01:01:59.875
+Entonces no venían bien para los vivos,
+que eran cosas bastante grandes ya en
+
+01:01:59.895 --> 01:02:00.476
+aquella época.
+
+01:02:01.657 --> 01:02:03.840
+Entonces esto se usó mucho en la industria
+para...
+
+01:02:04.951 --> 01:02:07.374
+guardar, digamos,
+
+01:02:10.078 --> 01:02:10.759
+información.
+
+01:02:11.199 --> 01:02:14.363
+Por ejemplo, la configuración de una
+computadora, la configuración de una
+
+01:02:14.464 --> 01:02:17.207
+máquina que tuviera un microprocesador, de
+
+01:02:18.529 --> 01:02:23.455
+cualquier dispositivo que necesita guardar
+el famoso setup, es decir, la
+
+01:02:23.536 --> 01:02:33.709
+configuración inicial que tiene para poder
+funcionar, se usaron en las EEPROM.
+
+01:02:38.887 --> 01:02:41.550
+Yo les conté la historia de AMD, no, no,
+no las conté.
+
+01:02:43.512 --> 01:02:46.095
+La AMD, la fabricante AMD.
+
+01:02:46.115 --> 01:02:48.757
+Ah, sí, las conté entonces.
+
+01:02:48.777 --> 01:02:50.639
+Bueno, EANEPRO es lo que copiaba.
+
+01:02:50.820 --> 01:02:54.343
+En ese caso, en aquel, en esa anécdota se
+refería a una EAPRO.
+
+01:02:56.345 --> 01:02:57.066
+Bueno, entonces.
+
+01:03:00.049 --> 01:03:01.351
+Continuando el desarrollo,
+
+01:03:03.393 --> 01:03:06.396
+alguien dijo, bueno, está bien, mejoramos.
+
+01:03:06.899 --> 01:03:11.886
+Todavía estamos medio lentos porque borrar
+toda una EEPROM me lleva
+
+01:03:13.168 --> 01:03:17.615
+algunos segundos, por más que es eléctrica
+yo no tengo que retirarla, no tengo que
+
+01:03:17.695 --> 01:03:21.341
+sacarle ninguna ventanita, no tengo que
+hacer nada, no tengo que poner una lámpara
+
+01:03:21.381 --> 01:03:27.710
+ultravioleta, está todo bárbaro, pero
+sigue siendo comparado con una memoria
+
+01:03:27.750 --> 01:03:34.700
+normal que yo puedo modificarla en tiempos
+mucho más chicos,
+
+01:03:34.941 --> 01:03:35.742
+más breves,
+
+01:03:36.633 --> 01:03:39.597
+Esto todavía sigue siendo algo medio
+lento.
+
+01:03:40.778 --> 01:03:44.884
+Entonces ahí apareció un japonés que
+inventó
+
+01:03:49.129 --> 01:03:50.451
+la Flash
+
+01:03:52.954 --> 01:04:00.183
+EE Pro.
+
+01:04:00.203 --> 01:04:01.425
+Y el término Flash
+
+01:04:02.283 --> 01:04:07.169
+viene del hecho de que es bastante más
+rápida que una EEPROM normal.
+
+01:04:14.378 --> 01:04:20.445
+El uso del lenguaje llevó a que estas
+Flash EEPROM terminan siendo nombradas
+
+01:04:20.525 --> 01:04:21.566
+solamente Flash.
+
+01:04:23.429 --> 01:04:25.111
+Y se habla de las memorias Flash.
+
+01:04:27.514 --> 01:04:29.556
+Las memorias Flash
+
+01:04:30.599 --> 01:04:38.151
+Entonces son eEPROMs, son memorias de solo
+lectura, programables,
+
+01:04:39.272 --> 01:04:42.397
+borrables eléctricamente en forma rápida.
+
+01:04:43.118 --> 01:04:44.500
+El flash es de velocidad.
+
+01:04:45.882 --> 01:04:51.992
+Entonces llegaron a hacerse memorias de
+gran capacidad y veloces
+
+01:04:53.274 --> 01:04:58.602
+comparadas con el procedimiento de borrar
+una eEPROM o comparadas con borrar una
+
+01:04:59.003 --> 01:04:59.323
+eEPROM.
+
+01:05:00.113 --> 01:05:06.561
+igual comparado contra memorias normales,
+entre comillas, las que vamos a ver
+
+01:05:07.202 --> 01:05:09.965
+en las clases siguientes, siguen siendo
+lentas.
+
+01:05:12.188 --> 01:05:12.568
+¿Por qué?
+
+01:05:12.648 --> 01:05:19.217
+Porque estamos hablando que las flash, y
+bueno, pueden hacer un ciclo de borrado,
+
+01:05:19.297 --> 01:05:24.083
+pongámosle en algún milisegundo, ahora ya
+las modernas también en cerca de dos
+
+01:05:24.103 --> 01:05:28.568
+microsegundos, o sea, 10 a la menos 3, 10
+a la menos...
+
+01:05:28.632 --> 01:05:35.501
+seis segundos pero eso para la tecnología
+moderna de memoria sigue siendo medio
+
+01:05:35.541 --> 01:05:36.142
+lento
+
+01:05:37.744 --> 01:05:39.085
+pero comparado
+
+01:05:40.467 --> 01:05:47.156
+con los tiempos que se demora en escribir
+o leer de un disco duro es
+
+01:05:49.338 --> 01:05:49.859
+rapidísimo
+
+01:05:51.261 --> 01:05:52.042
+un disco duro que
+
+01:05:53.303 --> 01:05:58.470
+hace digamos hasta que aparecieron los
+discos de estado sólido discos ssd
+
+01:05:59.632 --> 01:06:03.697
+se construían a través de discos
+magnéticos que
+
+01:06:04.898 --> 01:06:07.642
+eran un plato que giraba alrededor de un
+eje y
+
+01:06:08.843 --> 01:06:13.689
+la información se almacenaba por la
+orientación de las partículas magnéticas
+
+01:06:13.709 --> 01:06:15.311
+que se lograba a través de,
+
+01:06:16.833 --> 01:06:22.199
+digamos, hacer pasar el disco que está
+girando por una cabeza que le inducía
+
+01:06:24.142 --> 01:06:25.183
+un campo electromagnético.
+
+01:06:25.957 --> 01:06:31.087
+Y ahí yo orientaba las partículas
+magnéticas como si fuera un imán y con eso
+
+01:06:31.208 --> 01:06:32.150
+grababa información.
+
+01:06:33.873 --> 01:06:39.144
+Como todo lo mecánico, habíamos comentado
+en su momento, lo mecánico siempre es
+
+01:06:39.224 --> 01:06:42.350
+mucho más lento que lo electrónico.
+
+01:06:43.433 --> 01:06:47.020
+Un disco duro tiene entre que ubica...
+
+01:06:47.455 --> 01:06:54.403
+gira el disco y pasa por la cabeza lectora
+la zona donde está grabada la información
+
+01:06:54.443 --> 01:07:00.890
+que yo quiero y la puedo leer y todo lo
+demás y estamos hablando del orden de
+
+01:07:00.970 --> 01:07:09.040
+milisegundos de 7, 8, 10 milisegundos
+promedio en el mejor de los casos los
+
+01:07:09.080 --> 01:07:10.201
+discos más rápidos que hay
+
+01:07:12.343 --> 01:07:13.885
+y acá estamos hablando de
+
+01:07:14.675 --> 01:07:17.159
+milisegundos o microsegundos.
+
+01:07:17.179 --> 01:07:24.912
+O sea, podemos tener, no sé, 100 veces más
+rápido una flash que un disco
+
+01:07:24.932 --> 01:07:25.914
+duro.
+
+01:07:25.974 --> 01:07:30.882
+Por eso es que ahora muchas computadoras y
+en particular los laptops, las
+
+01:07:31.363 --> 01:07:34.388
+computadoras de, digamos, transportables,
+
+01:07:35.750 --> 01:07:40.378
+tienen su disco basado en discos SSD.
+
+01:07:48.661 --> 01:07:52.665
+Y también los pendrives, los famosos
+pendrives de almacenamiento de
+
+01:07:52.705 --> 01:07:54.367
+información, las
+
+01:07:56.049 --> 01:08:01.894
+memorias que son tarjetitas de memoria,
+las que se colocan de lado afuera del PC,
+
+01:08:03.416 --> 01:08:05.458
+las que sirven para almacenar como si
+fuera un disco.
+
+01:08:06.199 --> 01:08:11.244
+Todas esas cosas están hechas con flash,
+con memoria flash, o sea, con
+
+01:08:13.246 --> 01:08:18.111
+memorias de solo lectura, programables,
+borrables, eléctricamente rápidas.
+
+01:08:19.660 --> 01:08:25.527
+Y hoy por hoy las computadoras traen su
+BIOS almacenado en Flash.
+
+01:08:27.048 --> 01:08:32.414
+Y es bastante común que cada tanto el
+fabricante del BIOS nos mande una alerta
+
+01:08:32.475 --> 01:08:36.719
+de que hay una nueva versión del BIOS y
+hay que flashear.
+
+01:08:37.380 --> 01:08:44.308
+El famoso flashear el BIOS significa
+escribir una nueva
+
+01:08:44.388 --> 01:08:47.912
+versión del BIOS en la memoria Flash
+actual.
+
+01:08:48.702 --> 01:08:50.244
+que lo almacena en la computadora.
+
+01:08:51.405 --> 01:08:53.288
+Lo cual no está exento de riesgos.
+
+01:08:56.752 --> 01:09:03.060
+Una computadora costosa típicamente tiene
+dos bancos de memoria flash, o sea, está
+
+01:09:03.120 --> 01:09:04.162
+duplicada la flash.
+
+01:09:04.382 --> 01:09:09.789
+Entonces, en realidad yo escribo una
+actualización sobre el segundo banco y
+
+01:09:11.771 --> 01:09:13.073
+después con mutuo
+
+01:09:13.390 --> 01:09:18.516
+Y levanta, prende la computadora desde el
+segundo banco y si no puede, puedo volver
+
+01:09:19.377 --> 01:09:20.338
+a la versión anterior.
+
+01:09:22.660 --> 01:09:27.766
+Las computadoras más económicas tienen,
+que son la mayoría, tienen un solo banco.
+
+01:09:28.527 --> 01:09:35.594
+Con lo cual, si el proceso de flasheado
+por algún motivo no termina exitosamente,
+
+01:09:36.715 --> 01:09:42.602
+corro serios riesgos de que la computadora
+no levante más.
+
+01:09:42.622 --> 01:09:42.722
+Chau.
+
+01:09:44.373 --> 01:09:49.360
+Si tengo suerte y se salvó, por lo menos,
+el programa que hace el flasheado dentro
+
+01:09:49.401 --> 01:09:52.706
+de la flash, puedo intentar de vuelta.
+
+01:09:53.587 --> 01:09:57.172
+Y ahí, si corro con suerte, va todo bien.
+
+01:09:57.933 --> 01:10:01.519
+Por eso le dicen, no apaguen la
+computadora mientras hacen un flash de una
+
+01:10:02.020 --> 01:10:03.201
+memoria para el BIOS.
+
+01:10:03.241 --> 01:10:04.523
+Porque si la apagan,
+
+01:10:05.745 --> 01:10:12.255
+es altamente probable que no la puedan
+poder aprender más.
+
+01:10:12.275 --> 01:10:12.355
+¿OK?
+
+01:10:13.685 --> 01:10:19.353
+Consejo, nunca hagan un flash salvo que
+sea estrictamente necesario porque
+
+01:10:20.955 --> 01:10:26.402
+no es para cualquiera.
+
+01:10:26.422 --> 01:10:31.989
+¿Preguntas?
+
+01:10:32.010 --> 01:10:32.650
+Andamos de hora.
+
+01:10:37.357 --> 01:10:37.617
+Bien.
+
+01:10:44.903 --> 01:10:45.398
+¡Vámonos!
+
+01:11:43.409 --> 01:11:44.290
+Bueno, vamos a ver
+
+01:11:47.073 --> 01:11:48.474
+los conceptos de capacidad y
+
+01:11:53.139 --> 01:12:01.948
+organización de las memorias ROM.
+
+01:12:01.968 --> 01:12:04.150
+Dado que, como dijimos hace un rato,
+
+01:12:06.192 --> 01:12:12.859
+puedo ver estos circuitos combinatorios,
+los puedo asimilar a arreglos
+
+01:12:13.700 --> 01:12:14.040
+de
+
+01:12:15.502 --> 01:12:19.086
+2 a la m posiciones de n bits cada uno.
+
+01:12:21.649 --> 01:12:27.496
+En definitiva, la capacidad de una ROM,
+una EPROM, una flash o lo que sea,
+
+01:12:29.278 --> 01:12:30.940
+es la cantidad de bits
+
+01:12:32.182 --> 01:12:35.425
+que tiene grabado, que puedo leer de esa
+
+01:12:36.787 --> 01:12:39.090
+EPROM, ROM, flash o lo que sea.
+
+01:12:40.391 --> 01:12:42.053
+Y la capacidad, entonces,
+
+01:12:45.104 --> 01:12:50.251
+Son los bits.
+
+01:12:50.271 --> 01:12:54.697
+Cuando hablo de bits hablo de kilobits.
+
+01:12:54.717 --> 01:13:03.548
+Megabits.
+
+01:13:03.568 --> 01:13:05.110
+Gigabits o lo que corresponda.
+
+01:13:05.130 --> 01:13:07.553
+O sea, estoy hablando de todos los
+múltiplos
+
+01:13:09.015 --> 01:13:09.576
+de bits.
+
+01:13:11.986 --> 01:13:18.193
+Ahora, decir la capacidad o especificar la
+capacidad de una memoria ROM no alcanza
+
+01:13:19.394 --> 01:13:19.794
+para
+
+01:13:21.436 --> 01:13:23.258
+caracterizarla completamente.
+
+01:13:24.800 --> 01:13:32.068
+Porque que tenga, pongámosle, no sé, un
+megabit de capacidad no me dice nada
+
+01:13:32.168 --> 01:13:34.050
+de cómo está organizada.
+
+01:13:35.191 --> 01:13:36.913
+La organización...
+
+01:13:44.521 --> 01:13:45.702
+En definitiva es,
+
+01:13:47.884 --> 01:13:48.905
+¿cuántas palabras
+
+01:13:51.107 --> 01:13:52.648
+y qué ancho de palabra?
+
+01:13:58.053 --> 01:14:04.619
+O sea, cantidad de palabras, para ser más
+explícito, y el ancho de cada una de
+
+01:14:04.639 --> 01:14:05.900
+ellas.
+
+01:14:07.701 --> 01:14:12.466
+¿Dónde?
+
+01:14:12.486 --> 01:14:12.946
+¿Acá?
+
+01:14:12.966 --> 01:14:13.026
+Sí.
+
+01:14:13.867 --> 01:14:15.909
+Kilobits.
+
+01:14:15.929 --> 01:14:21.433
+Es una K. Bits, kilobits, megabits,
+gigabits.
+
+01:14:21.453 --> 01:14:26.177
+Todos los variantes de múltiplos de bits.
+
+01:14:26.198 --> 01:14:31.742
+Entonces, la organización me define
+cuántas palabras tiene la memoria.
+
+01:14:32.603 --> 01:14:34.124
+O sea, cuántas posiciones.
+
+01:14:34.164 --> 01:14:35.846
+En definitiva,
+
+01:14:37.127 --> 01:14:40.350
+me dice cuántas entradas tiene.
+
+01:14:40.370 --> 01:14:43.232
+Y me define el ancho de...
+
+01:14:43.651 --> 01:14:50.701
+Entonces, por ejemplo, voy a decir que
+tengo una
+
+01:14:50.881 --> 01:14:51.202
+ROM
+
+01:14:53.525 --> 01:14:56.649
+de 1K por 8.
+
+01:14:57.711 --> 01:15:00.134
+¿Qué significa una ROM de 1K por 8?
+
+01:15:02.137 --> 01:15:04.080
+Que tiene un kilo palabras de 8
+
+01:15:05.461 --> 01:15:06.543
+bits cada una.
+
+01:15:08.125 --> 01:15:10.148
+Por lo tanto, ¿su capacidad cuánto es?
+
+01:15:13.823 --> 01:15:16.587
+8 kbits, exactamente, 8 kilobits.
+
+01:15:19.011 --> 01:15:23.898
+Decir que tiene un K por 8 como
+organización, ¿cuántas palabras tiene?
+
+01:15:35.896 --> 01:15:36.077
+¿Cuántas?
+
+01:15:36.097 --> 01:15:37.338
+Un K, sí, ¿cuántos es un K?
+
+01:15:37.359 --> 01:15:38.821
+No.
+
+01:15:38.841 --> 01:15:39.021
+No.
+
+01:15:41.262 --> 01:15:45.890
+Claro, acá estamos en el problema de que
+estamos en informática y
+
+01:15:48.834 --> 01:15:52.541
+el 1K en informática, salvo en los discos,
+
+01:15:54.985 --> 01:15:55.165
+es
+
+01:15:56.467 --> 01:15:57.949
+lo más próximo a potencia de 2.
+
+01:16:00.113 --> 01:16:03.218
+Entonces, 1K es 1024, 1M
+
+01:16:04.560 --> 01:16:08.046
+es 1024 por 1024.
+
+01:16:09.022 --> 01:16:12.506
+Un giga es 1024 por 1024 por 1024.
+
+01:16:17.551 --> 01:16:17.611
+Ok.
+
+01:16:17.631 --> 01:16:21.856
+Estamos hablando de kilobytes o de
+kilobits, perdón.
+
+01:16:21.876 --> 01:16:27.041
+O sea, kilos, megas, gigas en términos
+informáticos donde se usa
+
+01:16:28.763 --> 01:16:29.644
+la potencia de 2
+
+01:16:31.085 --> 01:16:36.531
+más próxima a la correcta, a la que
+corresponde el sistema métrico decimal.
+
+01:16:40.325 --> 01:16:45.491
+Eso vale para todo menos para los discos
+duros, no se dejen engañar, porque los
+
+01:16:46.993 --> 01:16:50.437
+del departamento de marketing de los
+discos duros en la época de la historia de
+
+01:16:50.477 --> 01:16:54.702
+la computación decidieron usar, digamos,
+
+01:16:56.124 --> 01:16:57.366
+el decimal puro.
+
+01:16:57.386 --> 01:17:01.551
+¿Por qué razón, piensan ustedes?
+
+01:17:05.655 --> 01:17:08.839
+Porque aparenta que tiene más capacidad
+que otro.
+
+01:17:08.859 --> 01:17:09.420
+Exacto.
+
+01:17:09.974 --> 01:17:12.537
+Y entonces, ¿no?
+
+01:17:12.557 --> 01:17:18.303
+Es mejor decir que tengo un disco de 1024
+gigas a que tengo un disco de 1000 gigas,
+
+01:17:18.564 --> 01:17:21.187
+pongámosle, ¿no?
+
+01:17:21.207 --> 01:17:24.971
+Entonces, eso es la pequeña trampita que
+hicieron.
+
+01:17:25.551 --> 01:17:32.419
+O incluso te lo especifican en megabytes o
+en kilobytes, que es un número así enorme
+
+01:17:32.439 --> 01:17:39.067
+de que te cuesta mucho hasta decodificar
+de cuántos teras o gigas estamos hablando,
+
+01:17:39.127 --> 01:17:39.407
+¿no?
+
+01:17:41.598 --> 01:17:45.584
+Bien, entonces esto quiere decir que esta
+ROM que dije que es de un K por 8
+
+01:17:45.724 --> 01:17:52.133
+corresponde a 1024 posiciones, 1024
+direcciones, elementos de 8
+
+01:17:53.295 --> 01:17:55.177
+bits cada uno de ellos.
+
+01:17:57.781 --> 01:17:59.063
+¿De acuerdo?
+
+01:17:59.083 --> 01:18:00.585
+¿Sí?
+
+01:18:00.605 --> 01:18:06.534
+Bien, ahora lo que vamos a ver a
+continuación es el tema de arreglos
+
+01:18:06.554 --> 01:18:06.694
+reales.
+
+01:18:11.770 --> 01:18:12.471
+de memoria.
+
+01:18:17.477 --> 01:18:19.860
+¿Qué son los arreglos de memoria?
+
+01:18:21.822 --> 01:18:23.825
+Bueno, es una técnica
+
+01:18:25.406 --> 01:18:26.388
+que me va a permitir
+
+01:18:27.629 --> 01:18:28.190
+construir
+
+01:18:29.551 --> 01:18:34.658
+ROMs del tamaño o la organización que yo
+necesite
+
+01:18:36.460 --> 01:18:39.363
+en función de ROMs que estén disponibles.
+
+01:18:40.164 --> 01:18:40.765
+Por ejemplo,
+
+01:18:42.010 --> 01:18:46.616
+Supónganse que yo quiero construir
+determinada función lógica.
+
+01:18:48.299 --> 01:18:51.643
+Y para eso necesito cierta cantidad de
+entradas y cierta cantidad de salidas.
+
+01:18:51.663 --> 01:18:51.684
+Y
+
+01:18:53.546 --> 01:18:58.493
+voy al supermercado electrónica y no hay
+ninguna EPROM
+
+01:18:59.875 --> 01:19:04.201
+que tenga esa cantidad de entradas y esa
+cantidad de salidas.
+
+01:19:05.443 --> 01:19:08.507
+Hay muchos tipos de EPROMs, pero justo la
+que preciso no está.
+
+01:19:10.023 --> 01:19:16.472
+Entonces lo que vamos a aprender con esto
+es cómo puedo yo, a partir de ROMs que sí
+
+01:19:16.552 --> 01:19:19.176
+consiga, construir ROMs que no dispongo.
+
+01:19:22.100 --> 01:19:23.442
+Y vamos a ver distintos casos.
+
+01:19:26.226 --> 01:19:28.930
+El caso primero que vamos a ver
+
+01:19:30.372 --> 01:19:31.754
+es quiero
+
+01:19:33.196 --> 01:19:34.298
+de mayor
+
+01:19:36.481 --> 01:19:37.262
+tamaño
+
+01:19:39.284 --> 01:19:45.730
+de palabra.
+
+01:19:45.750 --> 01:19:53.216
+O sea, yo quiero, por ejemplo, quiero
+construir una memoria de 1024
+
+01:19:53.316 --> 01:19:59.902
+posiciones de 16 bits cada posición y no
+hay, no encuentro en el mercado un
+
+01:20:00.823 --> 01:20:05.387
+fabricante que tenga memorias de 1024 por
+16, o sea, un K por 16.
+
+01:20:06.128 --> 01:20:07.789
+Las que tengo son de un K por 8.
+
+01:20:09.777 --> 01:20:10.758
+Entonces quiero
+
+01:20:12.480 --> 01:20:15.243
+un K por 16 y tengo
+
+01:20:17.905 --> 01:20:19.187
+un K por 8.
+
+01:20:21.069 --> 01:20:24.432
+Ese es el problema que tengo que resolver.
+
+01:20:29.017 --> 01:20:29.497
+Entonces
+
+01:20:31.579 --> 01:20:35.463
+una primera aproximación al problema es
+tratar de ver
+
+01:20:37.265 --> 01:20:39.227
+cuántas memorias voy a precisar.
+
+01:20:40.372 --> 01:20:42.514
+Y me puedo fijar en la capacidad, ¿no?
+
+01:20:42.894 --> 01:20:47.459
+La capacidad que necesito y la capacidad
+que dispongo.
+
+01:20:47.479 --> 01:20:48.720
+¿Qué capacidad preciso?
+
+01:20:48.740 --> 01:20:55.266
+¿Cuántos bits necesito para esa función
+que quiero construir?
+
+01:20:55.286 --> 01:20:59.169
+16 kilobits, ¿no?
+
+01:20:59.189 --> 01:21:01.852
+Y las memorias que tengo, que puedo
+comprar, ¿cuántos tienen?
+
+01:21:01.872 --> 01:21:03.814
+8 kilobits.
+
+01:21:04.554 --> 01:21:08.438
+Entonces, en principio, con una primera
+aproximación por lo menos,
+
+01:21:08.941 --> 01:21:12.326
+¿Cuántas memorias tengo que comprar en el
+supermercado de electrónica?
+
+01:21:13.448 --> 01:21:14.870
+Dos.
+
+01:21:14.890 --> 01:21:14.950
+Ok.
+
+01:21:15.671 --> 01:21:21.540
+Y ahora vamos a ver si con esas dos le
+encuentro la vuelta a cómo conectarlas
+
+01:21:22.421 --> 01:21:26.768
+para que funcionen como la memoria que yo
+quiero.
+
+01:21:26.788 --> 01:21:28.210
+¿No?
+
+01:21:28.230 --> 01:21:28.831
+Entonces,
+
+01:21:30.834 --> 01:21:31.495
+yo tengo
+
+01:21:35.942 --> 01:21:36.923
+una ROM
+
+01:21:38.000 --> 01:21:40.565
+Vamos a poner acá adentro
+
+01:21:44.912 --> 01:21:48.699
+un k por 8 y acá tengo
+
+01:21:50.001 --> 01:21:53.207
+otra de un k por 8.
+
+01:21:53.227 --> 01:21:57.695
+¿Cuántas entradas tiene
+
+01:21:59.939 --> 01:22:02.083
+una memoria ROM de un k por 8?
+
+01:22:08.493 --> 01:22:09.114
+¿Entradas?
+
+01:22:12.380 --> 01:22:12.641
+10.
+
+01:22:12.681 --> 01:22:13.282
+¿Por qué 10?
+
+01:22:16.788 --> 01:22:19.553
+Porque 1024, que es un CAES, 2 a la 10.
+
+01:22:19.874 --> 01:22:22.198
+Por lo cual tengo que tener 10 entradas.
+
+01:22:40.758 --> 01:22:44.202
+que son de A9, A8, AC.
+
+01:22:45.744 --> 01:22:53.253
+Creo que no lo mencioné, pero la letra A
+se usa para identificar
+
+01:22:53.333 --> 01:23:00.061
+las entradas de las ROMs porque viene del
+address en inglés, que es dirección.
+
+01:23:01.462 --> 01:23:02.624
+Entonces, es una
+
+01:23:04.346 --> 01:23:09.752
+convención habitual nombrar las entradas
+de las ROMs como A.
+
+01:23:10.053 --> 01:23:11.819
+Por address, dirección.
+
+01:23:13.946 --> 01:23:14.147
+OK.
+
+01:23:14.287 --> 01:23:17.137
+¿Cuántas arillas tenemos en un K por 8?
+
+01:23:17.157 --> 01:23:20.468
+8.
+
+01:23:45.811 --> 01:23:47.733
+la ROM que quiero construir
+
+01:23:49.815 --> 01:23:50.996
+¿cuántas entradas tiene?
+
+01:23:52.358 --> 01:23:57.123
+también tiene 10 con lo cual yo puedo
+decir que si yo
+
+01:23:59.285 --> 01:24:00.246
+punteo así y
+
+01:24:01.848 --> 01:24:03.349
+lo que está dentro del punteado
+
+01:24:06.452 --> 01:24:11.498
+es la ROM que quiero construir estas son
+las entradas de la ROM que quiero
+
+01:24:11.578 --> 01:24:11.958
+construir
+
+01:24:13.860 --> 01:24:14.721
+tengo 10
+
+01:24:19.865 --> 01:24:23.089
+Bueno, ahí ya les di la pista de cómo
+empezar a conectar.
+
+01:24:23.209 --> 01:24:24.711
+Porque de hecho, ¿qué hice?
+
+01:24:29.217 --> 01:24:29.517
+Exacto.
+
+01:24:31.439 --> 01:24:34.924
+Primero.
+
+01:24:34.944 --> 01:24:38.388
+Veamos capaz que para que quede más claro
+lo que acaba de decir el compañero, que
+
+01:24:38.408 --> 01:24:40.290
+efectivamente dio la solución correcta.
+
+01:24:40.971 --> 01:24:43.755
+Podemos pensar, ¿cuántas salidas tiene la
+ROM que quiero construir?
+
+01:24:44.836 --> 01:24:46.338
+16.
+
+01:24:46.358 --> 01:24:46.598
+O sea que...
+
+01:24:53.581 --> 01:24:57.225
+Va de D15, D14, D9,
+
+01:24:58.887 --> 01:25:02.591
+D8,
+
+01:25:05.074 --> 01:25:09.760
+D7, D6 hasta D0.
+
+01:25:10.280 --> 01:25:17.949
+Puse vallas en el medio para que quede
+claro algo que voy a hacer en un ratito.
+
+01:25:17.969 --> 01:25:18.930
+Entonces...
+
+01:25:19.957 --> 01:25:25.342
+La forma de lograr tener una ROM de 16
+bits de palabra
+
+01:25:26.643 --> 01:25:30.887
+teniendo ROMs de 8 bits de palabra que
+tienen la misma cantidad de palabras que
+
+01:25:31.047 --> 01:25:32.969
+la que quiero construir es
+
+01:25:34.591 --> 01:25:40.877
+haciendo que una de las ROMs aporte la
+parte baja de la palabra que quiero
+
+01:25:41.377 --> 01:25:45.441
+construir y la otra ROM aporte la parte
+alta de la palabra.
+
+01:25:46.622 --> 01:25:47.483
+Con lo cual,
+
+01:25:47.969 --> 01:25:52.395
+Las entradas de dirección de ambas ROMs,
+como bien dijo el compañero, tienen que
+
+01:25:52.475 --> 01:25:55.780
+coincidir y coincidir con la entrada de la
+ROM construida.
+
+01:25:57.242 --> 01:25:57.923
+Por eso que yo me
+
+01:25:59.125 --> 01:26:06.155
+adelanté y conecté las entradas de la ROM
+a construir directamente a las entradas de
+
+01:26:06.295 --> 01:26:09.740
+una de las ROMs y ahora lo que voy a hacer
+es
+
+01:26:11.162 --> 01:26:13.285
+conectarlas con la otra.
+
+01:26:20.403 --> 01:26:27.093
+Entonces, cada vez que yo ponga una
+dirección en las entradas A de la ROM
+
+01:26:27.153 --> 01:26:32.200
+construida, voy a presentar la misma
+dirección a las dos ROMs que están
+
+01:26:35.364 --> 01:26:39.530
+adentro, digamos, de ese circuito.
+
+01:26:39.550 --> 01:26:40.792
+¿Y cómo conecto las salidas?
+
+01:26:40.812 --> 01:26:47.822
+¿Sí?
+
+01:26:47.842 --> 01:26:48.263
+¿La ROM está abierta?
+
+01:26:48.283 --> 01:26:48.703
+¿La ROM está abierta?
+
+01:26:48.723 --> 01:26:49.144
+¿La ROM está abierta?
+
+01:26:51.318 --> 01:26:53.741
+Exacto.
+
+01:26:53.761 --> 01:26:56.485
+Como dice el compañero, conecto.
+
+01:26:56.505 --> 01:27:03.435
+La de arriba va a tender la parte alta,
+con lo cual la D7 de la ROM de arriba va
+
+01:27:03.595 --> 01:27:10.044
+a la D15 de la ROM compuesta, la ROM
+construida, la D6 a la D14 y así
+
+01:27:10.745 --> 01:27:13.228
+hasta la D0 que va a la D8.
+
+01:27:15.752 --> 01:27:16.853
+Esto lo hago así.
+
+01:27:22.992 --> 01:27:30.178
+y la D7 de la ROM de abajo va a la D7 de
+la salida, la D6 a la D6
+
+01:27:30.198 --> 01:27:41.928
+y la D0 a la D0.
+
+01:27:41.948 --> 01:27:44.290
+Entonces, de esta manera,
+
+01:27:46.172 --> 01:27:52.257
+a través de dos ROMs más chicas en tamaño
+de palabra, construí una ROM
+
+01:27:52.692 --> 01:27:53.513
+más grande
+
+01:27:55.034 --> 01:27:55.795
+en el tamaño de la palabra.
+
+01:27:56.996 --> 01:28:02.541
+Pero que tiene la misma cantidad de
+direcciones, las ROM disponibles tenían la
+
+01:28:02.581 --> 01:28:05.604
+misma cantidad de direcciones que las ROM
+grandes, que la ROM me la construí,
+
+01:28:05.624 --> 01:28:08.166
+perdón.
+
+01:28:08.186 --> 01:28:09.427
+¿Se entendió como lo hicimos?
+
+01:28:10.268 --> 01:28:14.432
+¿Sí?
+
+01:28:14.452 --> 01:28:14.512
+OK.
+
+01:28:14.532 --> 01:28:15.693
+Bueno, vamos a ver otro caso.
+
+01:28:17.755 --> 01:28:21.478
+Vamos a ver el caso opuesto a este.
+
+01:28:21.498 --> 01:28:22.159
+¿Qué es?
+
+01:28:24.097 --> 01:28:25.598
+más palabras
+
+01:28:45.858 --> 01:28:48.000
+de igual tamaño o sea acá vamos a analizar
+
+01:28:49.982 --> 01:28:53.125
+un mayor tamaño de palabra capaz que faltó
+aclarar
+
+01:28:57.880 --> 01:28:59.202
+igual cantidad
+
+01:29:00.624 --> 01:29:04.929
+para que quede más claro que el problema
+implicaba de una forma eso
+
+01:29:07.753 --> 01:29:12.539
+si bien estaba implícito lo que explicamos
+pongámoslo explícitamente ahora es el caso
+
+01:29:12.599 --> 01:29:13.019
+inverso
+
+01:29:15.643 --> 01:29:18.266
+quiero construir una ROM
+
+01:29:20.890 --> 01:29:22.452
+de 2K por 8
+
+01:29:25.475 --> 01:29:26.757
+quiero 2K por 8
+
+01:29:29.082 --> 01:29:34.109
+Tengo la misma de hoy, un K por 1, un K
+por
+
+01:29:35.531 --> 01:29:35.571
+8.
+
+01:29:35.591 --> 01:29:38.816
+Entonces, el tamaño de la palabra
+
+01:29:40.559 --> 01:29:45.546
+de la ROM disponible coincide con el
+tamaño de la palabra de la ROM que quiero
+
+01:29:45.626 --> 01:29:46.026
+construir.
+
+01:29:47.529 --> 01:29:49.551
+Pero la cantidad de direcciones es
+
+01:29:51.074 --> 01:29:51.374
+menor.
+
+01:29:53.197 --> 01:29:59.005
+Tengo ROMs de 1024 palabras y quiero una
+ROM de cuántas.
+
+01:30:00.470 --> 01:30:02.012
+De 2048 palabras.
+
+01:30:04.115 --> 01:30:04.195
+¿Ok?
+
+01:30:04.215 --> 01:30:07.961
+Entonces... ¿Cómo harían?
+
+01:30:16.112 --> 01:30:18.475
+Por ahora vamos dibujando lo mismo.
+
+01:30:18.495 --> 01:30:26.387
+Vamos a dibujar...
+
+01:30:26.407 --> 01:30:26.747
+...un cápsula.
+
+01:30:31.182 --> 01:30:32.204
+un K por 8
+
+01:30:34.267 --> 01:30:35.849
+un K por 8
+
+01:30:37.532 --> 01:30:39.735
+esto tiene de A9 voy
+
+01:30:42.299 --> 01:30:42.780
+a ponerlo
+
+01:30:44.843 --> 01:30:49.290
+acá para que me quede lugar para las
+rayitas hasta A0
+
+01:30:51.813 --> 01:30:52.895
+tiene de A9
+
+01:30:55.199 --> 01:30:56.340
+hasta A0
+
+01:30:57.682 --> 01:30:59.485
+esto tiene de D7
+
+01:31:01.085 --> 01:31:01.846
+a D0,
+
+01:31:04.368 --> 01:31:04.649
+de
+
+01:31:07.111 --> 01:31:09.693
+D7 a D0.
+
+01:31:09.713 --> 01:31:10.995
+Y siguiendo la misma idea
+
+01:31:14.078 --> 01:31:26.730
+vamos a ver
+
+01:31:26.750 --> 01:31:29.573
+la ROM que quiero construir cuántas
+entradas tiene.
+
+01:31:32.320 --> 01:31:33.181
+Tiene 11.
+
+01:31:34.503 --> 01:31:41.712
+O sea, tiene A10, A9 y así hasta A0.
+
+01:31:43.213 --> 01:31:46.718
+¿Cuántas salidas tiene?
+
+01:31:46.738 --> 01:31:48.860
+Tiene 8, ¿no?
+
+01:31:48.880 --> 01:31:51.103
+De 7, de 6,
+
+01:31:52.345 --> 01:31:52.785
+de 0.
+
+01:31:57.671 --> 01:31:58.412
+Bueno, en realidad...
+
+01:32:02.712 --> 01:32:03.893
+Me salté un paso, ¿no?
+
+01:32:03.973 --> 01:32:07.978
+Podríamos verificar, pero el paso era
+medio evidente, que es la cantidad de
+
+01:32:08.198 --> 01:32:10.240
+EPROM, la cantidad de ROMs, perdón, que
+preciso.
+
+01:32:11.882 --> 01:32:15.326
+La que quiero construir, ¿qué capacidad
+tiene?
+
+01:32:20.311 --> 01:32:21.432
+16 kilobits.
+
+01:32:21.452 --> 01:32:25.216
+Y las que tengo tienen 8 kilobits, por lo
+tanto, en principio necesito 2.
+
+01:32:27.739 --> 01:32:30.542
+Ahí puse las 2 y ahora...
+
+01:32:31.315 --> 01:32:35.059
+Tenemos que conectar las entradas
+apropiadamente y las salidas
+
+01:32:35.139 --> 01:32:36.961
+apropiadamente para que esto funcione.
+
+01:32:39.284 --> 01:32:40.004
+¿Qué se les ocurre?
+
+01:32:42.888 --> 01:32:43.068
+Sí.
+
+01:32:54.781 --> 01:32:58.385
+Sí.
+
+01:32:58.405 --> 01:32:58.505
+Bien.
+
+01:32:58.525 --> 01:32:58.825
+Bien.
+
+01:33:10.162 --> 01:33:12.666
+Lo que dice el compañero es,
+
+01:33:13.948 --> 01:33:18.154
+podemos usar o elegir usar
+
+01:33:19.556 --> 01:33:25.846
+una de las dos ROMs cuando la entrada A10
+vale 1 y la otra ROM
+
+01:33:26.567 --> 01:33:27.569
+cuando vale 0.
+
+01:33:27.589 --> 01:33:30.673
+Y de alguna manera, a través de algún
+circuito,
+
+01:33:32.036 --> 01:33:36.923
+hacer que la salida correspondiente
+provenga de la ROM que ha sido
+
+01:33:37.864 --> 01:33:38.886
+seleccionada.
+
+01:33:41.549 --> 01:33:43.951
+Eso que dice el compañero es correcto y
+equivale
+
+01:33:45.452 --> 01:33:51.698
+a decir que la mitad de las direcciones la
+va a suministrar una de las ROMs y la otra
+
+01:33:51.718 --> 01:33:54.760
+mitad la va a suministrar la otra ROM.
+
+01:33:54.780 --> 01:33:59.945
+¿Se acuerdan que en el ejemplo anterior la
+mitad de la palabra de cada palabra la
+
+01:34:00.225 --> 01:34:05.049
+suministraba una ROM y la mitad de cada
+palabra suministraba la otra?
+
+01:34:05.769 --> 01:34:11.134
+Una suministraba la parte baja de los 16
+bits y otra la parte alta de los 16 bits.
+
+01:34:11.840 --> 01:34:15.144
+Acá cambiamos y acá lo que sucede es
+
+01:34:18.048 --> 01:34:20.351
+la parte baja de las direcciones, en
+
+01:34:21.713 --> 01:34:28.982
+particular las primeras 1024 direcciones
+de las 2048 que necesito,
+
+01:34:30.023 --> 01:34:34.489
+van a provenir de una de las ROMs, por
+ejemplo la de abajo.
+
+01:34:35.212 --> 01:34:43.264
+Y las otras 1024 direcciones, los otros
+1024 contenidos, van a provenir de la ROM,
+
+01:34:43.284 --> 01:34:44.326
+la otra, la de arriba.
+
+01:34:46.269 --> 01:34:47.450
+¿Se entiende?
+
+01:34:47.470 --> 01:34:52.298
+Eso es lo que propuso el compañero y es
+correcto.
+
+01:34:52.318 --> 01:34:54.221
+¿Y cómo hacemos eso entonces?
+
+01:34:56.724 --> 01:34:59.028
+¿Cómo conectamos las entradas?
+
+01:34:59.168 --> 01:35:04.136
+Empecemos a pensar las entradas primero.
+
+01:35:04.156 --> 01:35:04.476
+Sí.
+
+01:35:07.848 --> 01:35:09.110
+Perfecto.
+
+01:35:09.130 --> 01:35:15.457
+Para empezar, la parte baja de la
+dirección no entra en el juego que el
+
+01:35:15.537 --> 01:35:17.840
+compañero que está allá hoy dijo.
+
+01:35:19.042 --> 01:35:23.067
+Por lo tanto, como bien dice el compañero
+que está aquí, la parte baja de
+
+01:35:23.107 --> 01:35:26.451
+direcciones van derechas a cada una de las
+ROMs porque coinciden.
+
+01:35:26.471 --> 01:35:31.617
+O sea, yo voy a usar el A10 para elegir
+cuál de las ROMs, pero en cada ROM tengo
+
+01:35:31.637 --> 01:35:32.739
+1024 posiciones.
+
+01:35:33.680 --> 01:35:33.940
+Sí.
+
+01:35:35.827 --> 01:35:45.817
+¿En
+
+01:35:45.857 --> 01:35:46.378
+la entrada?
+
+01:35:48.560 --> 01:35:52.584
+Sí.
+
+01:35:53.605 --> 01:35:56.088
+Lo que pasa es que si pongo un AND,
+siempre va a la 9.
+
+01:35:58.350 --> 01:35:59.871
+O sea, vos decís, ¿pongo un AND dónde?
+
+01:36:00.792 --> 01:36:04.176
+En la 9 pongo un AND.
+
+01:36:04.196 --> 01:36:04.296
+¿Acá?
+
+01:36:04.316 --> 01:36:04.416
+¿Acá?
+
+01:36:09.037 --> 01:36:19.913
+¿En todos estos?
+
+01:36:19.933 --> 01:36:20.014
+Acá.
+
+01:36:20.034 --> 01:36:26.904
+Pero eso lo que hace es que la que, por
+ejemplo, la que no esté negado va a tener
+
+01:36:26.944 --> 01:36:27.545
+la dirección.
+
+01:36:27.565 --> 01:36:28.907
+¿Está bien?
+
+01:36:28.927 --> 01:36:31.110
+Y la que esté negado, ¿qué va a tener
+estas
+
+01:36:34.115 --> 01:36:34.295
+entradas?
+
+01:36:34.315 --> 01:36:35.978
+Cero.
+
+01:36:35.998 --> 01:36:36.799
+Cero es una dirección.
+
+01:36:41.504 --> 01:36:48.493
+Cuando dice... Sí, sí,
+
+01:36:48.613 --> 01:36:48.793
+sí.
+
+01:36:48.813 --> 01:36:49.114
+A ver, acá.
+
+01:36:49.134 --> 01:36:50.355
+Vamos a hacer este ejemplo.
+
+01:36:50.716 --> 01:36:54.681
+Acá pongo el A10.
+
+01:36:54.701 --> 01:36:57.004
+Estoy haciendo esto, digamos, de...
+
+01:36:57.024 --> 01:36:58.566
+Acá pongo el A9 aquel, ¿no?
+
+01:36:58.766 --> 01:37:00.469
+O sea, y acá pongo el A0.
+
+01:37:02.051 --> 01:37:04.093
+Y vamos a decir, cuando el A10 vale 1,
+
+01:37:05.996 --> 01:37:07.798
+estas andan todas 0.
+
+01:37:12.200 --> 01:37:12.340
+¿Por
+
+01:37:15.084 --> 01:37:15.865
+qué se bloquea?
+
+01:37:16.807 --> 01:37:17.207
+No, no.
+
+01:37:17.327 --> 01:37:17.548
+El
+
+01:37:19.550 --> 01:37:20.612
+AND es una función lógica.
+
+01:37:23.576 --> 01:37:24.638
+No.
+
+01:37:24.658 --> 01:37:25.599
+El AND siempre tiene una salida.
+
+01:37:26.020 --> 01:37:27.041
+Es lógica combinatoria.
+
+01:37:29.545 --> 01:37:34.311
+O sea, si este es cero, esta entrada va a
+ser cero porque este es uno, ¿la salida
+
+01:37:34.372 --> 01:37:34.832
+cuánto vale?
+
+01:37:36.575 --> 01:37:36.715
+No.
+
+01:37:38.217 --> 01:37:38.437
+Cero.
+
+01:37:38.998 --> 01:37:40.300
+Cero AND cualquier cosa es cero.
+
+01:37:43.047 --> 01:37:44.689
+O sea, vos estás haciendo este ejemplo.
+
+01:37:44.709 --> 01:37:46.011
+A ver.
+
+01:37:46.031 --> 01:37:48.154
+Yo tengo esto, así.
+
+01:37:48.875 --> 01:37:50.958
+Le pongo un 1 y acá tengo A.
+
+01:37:50.978 --> 01:37:53.422
+¿Cuánto vale la salida?
+
+01:37:54.363 --> 01:37:54.563
+0.
+
+01:37:54.583 --> 01:37:57.367
+¿Y por qué acá va a ser distinto?
+
+01:38:02.575 --> 01:38:03.977
+Exacto.
+
+01:38:04.257 --> 01:38:09.665
+Pero pará.
+
+01:38:09.745 --> 01:38:11.788
+Cuando vale 1, vos me decís que vale 0.
+
+01:38:13.422 --> 01:38:17.126
+Y en este, ¿no?
+
+01:38:17.146 --> 01:38:18.247
+Sí, pero cuando vale... Vos, en este caso,
+cuando va...
+
+01:38:18.267 --> 01:38:18.988
+Bien, yo te entiendo.
+
+01:38:19.048 --> 01:38:20.069
+Vos tenés este otro acaso.
+
+01:38:20.770 --> 01:38:21.951
+Acá, ¿no?
+
+01:38:22.211 --> 01:38:22.552
+A 10.
+
+01:38:22.932 --> 01:38:23.773
+Acá pongo a 10.
+
+01:38:24.914 --> 01:38:26.836
+Acá pongo a.
+
+01:38:26.856 --> 01:38:30.280
+Acá, cuando este vale 1, sale a.
+
+01:38:30.300 --> 01:38:31.061
+Y acá sale 0.
+
+01:38:32.903 --> 01:38:38.649
+Entonces, yo voy a decir, si yo tengo esto
+y acá tengo el directo, ¿no?
+
+01:38:38.669 --> 01:38:41.472
+Entonces, acá queda la dirección correcta.
+
+01:38:43.055 --> 01:38:43.796
+Y acá queda cero.
+
+01:38:46.780 --> 01:38:47.741
+No, pero perdón.
+
+01:38:47.761 --> 01:38:48.302
+Pero cero.
+
+01:38:49.323 --> 01:38:52.867
+¿Es una dirección o no?
+
+01:38:52.887 --> 01:38:53.648
+Sí.
+
+01:38:53.668 --> 01:38:56.272
+Entonces tenés, esta está direccionada,
+esta está direccionada.
+
+01:38:56.892 --> 01:38:59.255
+Esta está en una dirección cualquiera, no
+sé cuál, y acá está en cero.
+
+01:39:02.619 --> 01:39:05.343
+O sea, el AND no bloquea.
+
+01:39:05.363 --> 01:39:06.124
+El AND
+
+01:39:07.546 --> 01:39:11.070
+bloquea en términos lógicos, pero genera
+una salida siempre.
+
+01:39:11.843 --> 01:39:14.107
+Con lo cual le estás presentando una
+dirección acá siempre.
+
+01:39:15.088 --> 01:39:18.594
+No sirve para bloquear esta, no sirve para
+eliminarla.
+
+01:39:19.375 --> 01:39:22.240
+Vos querías que esta desapareciera
+mientras estuviera la 10
+
+01:39:23.722 --> 01:39:25.786
+en 1, ¿no?
+
+01:39:25.806 --> 01:39:28.911
+No lo lográs así, porque esto es una
+función lógica,
+
+01:39:30.193 --> 01:39:30.814
+combinatoria.
+
+01:39:34.169 --> 01:39:35.290
+Pero eso es otra cosa.
+
+01:39:35.330 --> 01:39:39.696
+No me metan transistores raros y cosas
+raras, que ya después vamos a ver algo
+
+01:39:39.716 --> 01:39:42.339
+raro y se van a asustar suficiente con el
+final de la clase.
+
+01:39:42.359 --> 01:39:44.201
+Así que no me vengan con más cosas raras.
+
+01:39:49.267 --> 01:39:52.110
+Bien, entonces, retomando lo que decía el
+compañero,
+
+01:39:53.772 --> 01:39:57.537
+efectivamente yo voy a poner el A9
+
+01:39:59.018 --> 01:40:02.202
+de entrada, lo voy a llevar a todas...
+
+01:40:03.616 --> 01:40:06.421
+las ROMs, también el A0.
+
+01:40:07.122 --> 01:40:14.514
+O sea, las entradas de dirección
+
+01:40:14.634 --> 01:40:20.804
+de la ROM de arriba y la ROM de abajo van
+a estar en paralelo con la parte baja
+
+01:40:22.146 --> 01:40:24.610
+de la dirección de entrada.
+
+01:40:25.752 --> 01:40:30.079
+El A10 tengo que usarlo para elegir cuál,
+pero no lo puse a la entrada.
+
+01:40:31.055 --> 01:40:33.599
+Pues no tengo forma a la entrada de elegir
+una.
+
+01:40:34.260 --> 01:40:36.965
+Por lo menos en este concepto de circuito,
+así como está.
+
+01:40:37.606 --> 01:40:39.389
+No puedo elegir.
+
+01:40:39.429 --> 01:40:40.951
+Tengo que elegir, ¿dónde?
+
+01:40:42.394 --> 01:40:43.055
+A la salida.
+
+01:40:44.577 --> 01:40:48.203
+Entonces, a la salida yo voy a tener que
+decir que este D7...
+
+01:40:49.837 --> 01:40:55.483
+Cuando A10 valga 1, va a tener que, porque
+dije que el de arriba suministraba la
+
+01:40:55.543 --> 01:40:59.847
+parte de arriba, el de abajo la parte de
+abajo, va a tener que elegir este D7 y
+
+01:40:59.948 --> 01:41:03.271
+cuando A10 valga 0 va a tener que elegir
+este D7.
+
+01:41:06.014 --> 01:41:09.918
+¿Y qué circuito hace esa elección entre
+dos cosas y
+
+01:41:11.780 --> 01:41:12.741
+me da una única salida?
+
+01:41:13.982 --> 01:41:16.405
+El multiplexor.
+
+01:41:16.425 --> 01:41:18.527
+Entonces acá lo que pongo...
+
+01:41:20.127 --> 01:41:20.908
+Es un MUX
+
+01:41:22.790 --> 01:41:23.170
+donde
+
+01:41:25.072 --> 01:41:27.915
+le entro el D7 y el D7.
+
+01:41:27.935 --> 01:41:27.955
+Y
+
+01:41:32.821 --> 01:41:34.002
+le entro el
+
+01:41:35.724 --> 01:41:37.546
+D0 y el D0.
+
+01:41:37.566 --> 01:41:37.606
+¿Y
+
+01:41:39.068 --> 01:41:40.609
+cuál es la señal de control?
+
+01:41:42.191 --> 01:41:43.232
+Y el A10...
+
+01:41:51.059 --> 01:41:55.203
+Funciona, acá está la entrada, la entrada
+de control A.
+
+01:41:56.864 --> 01:42:03.831
+Esto sería D1, D0 y esto es D0 y esto es
+D7.
+
+01:42:04.672 --> 01:42:06.333
+Esta es la entrada A de control.
+
+01:42:07.634 --> 01:42:12.279
+Esto es D1 y D0.
+
+01:42:12.299 --> 01:42:12.879
+Entonces,
+
+01:42:14.581 --> 01:42:19.986
+cuando la señal de control del multiplexor
+diga que va a elegir el de arriba,
+
+01:42:20.675 --> 01:42:21.376
+Va a salir
+
+01:42:22.578 --> 01:42:27.945
+hacia la salida de la ROM compuesta, va a
+salir el contenido de la ROM que está
+
+01:42:27.965 --> 01:42:28.285
+arriba.
+
+01:42:28.306 --> 01:42:34.154
+Y cuando A10 valga cero, la entrada de
+control del multiplexor va a elegir la
+
+01:42:34.194 --> 01:42:35.816
+entrada de abajo, la D sub cero.
+
+01:42:36.357 --> 01:42:40.062
+Y entonces va a salir el contenido de la
+ROM de abajo.
+
+01:42:42.365 --> 01:42:44.227
+Esta es la forma de elegir.
+
+01:42:44.688 --> 01:42:48.994
+Tengo que elegir a la salida, no puedo
+elegir a la entrada.
+
+01:42:54.728 --> 01:42:55.644
+Bien, ¿se entendió?
+
+01:43:18.893 --> 01:43:24.545
+Si nosotros recordamos cómo era el
+circuito multiplexor,
+
+01:43:27.071 --> 01:43:27.792
+vamos a ver
+
+01:43:29.676 --> 01:43:32.402
+que eso en definitiva, por ejemplo, para
+el bit 7
+
+01:43:34.486 --> 01:43:35.248
+hace esto.
+
+01:43:55.647 --> 01:43:57.950
+O sea, el A10
+
+01:44:00.072 --> 01:44:07.141
+en aquel circuito entra negado en el de
+abajo, directo en el de arriba.
+
+01:44:07.161 --> 01:44:13.329
+O sea, aquel MUX que dibujé allá arriba de
+todo, el circuito interno del MUX es este,
+
+01:44:13.349 --> 01:44:13.729
+¿no?
+
+01:44:13.749 --> 01:44:16.032
+Son dos AND y una OR.
+
+01:44:16.052 --> 01:44:19.416
+¿Ok?
+
+01:44:19.436 --> 01:44:24.743
+Y con esto estoy eligiendo cuál de las D7,
+si la ROM de arriba...
+
+01:44:25.516 --> 01:44:29.742
+Sería la ROM1, sería la ROM2.
+
+01:44:32.145 --> 01:44:32.506
+Tengo
+
+01:44:33.808 --> 01:44:35.790
+la elección hecha a través de este
+multiplexor.
+
+01:44:37.393 --> 01:44:43.141
+Esto lo puse así en forma explícita porque
+vamos a introducir
+
+01:44:46.345 --> 01:44:52.654
+una entrada que no habíamos dibujado hasta
+ahora que tienen las ROMs.
+
+01:44:54.187 --> 01:45:06.519
+La entrada a la que me refiero se llama
+
+01:45:06.539 --> 01:45:06.880
+chip select o CS.
+
+01:45:06.900 --> 01:45:11.484
+El chip select o selección de pastillas,
+selección de chip, selección de integrado,
+
+01:45:11.544 --> 01:45:18.151
+como quieran llamarlo, es una entrada
+adicional que tienen las ROMs que
+
+01:45:20.633 --> 01:45:21.274
+le
+
+01:45:22.418 --> 01:45:26.727
+Facilita la vida a quien tiene que armar
+arreglos de ROM.
+
+01:45:29.192 --> 01:45:33.341
+Porque nos va a permitir ahorrarnos estas
+ANDs
+
+01:45:34.944 --> 01:45:36.267
+porque van a venir adentro
+
+01:45:37.950 --> 01:45:38.912
+de la ROM.
+
+01:45:40.516 --> 01:45:43.482
+Entonces, el chip select lo que hace es...
+
+01:45:48.136 --> 01:45:52.962
+Volvamos a la ROM genérica de N-1 a D0.
+
+01:45:54.705 --> 01:45:58.630
+De AM-1 a 0.
+
+01:45:58.991 --> 01:46:00.693
+Es una entrada adicional.
+
+01:46:04.318 --> 01:46:08.664
+Que cuando vale 1, la ROM se comporta como
+lo que ya vimos.
+
+01:46:10.065 --> 01:46:11.387
+Uno coloca una dirección y a
+
+01:46:12.789 --> 01:46:17.215
+la salida entrega el contenido de esa
+dirección.
+
+01:46:18.275 --> 01:46:22.219
+Y si el chip select está en 0, la salida
+vale 0.
+
+01:46:22.900 --> 01:46:23.201
+Todas.
+
+01:46:27.786 --> 01:46:28.306
+Entonces,
+
+01:46:29.568 --> 01:46:34.493
+el cs en 1 es normal.
+
+01:46:38.037 --> 01:46:44.885
+Y en 0 es salidas igual 0.
+
+01:46:45.145 --> 01:46:45.666
+Todas.
+
+01:46:56.243 --> 01:47:02.559
+Entonces, yo puedo hacer aquel circuito,
+aquel arreglo que hice usando los
+
+01:47:02.599 --> 01:47:07.471
+multiplexores o usando la SANS y la SORT
+en forma más sencilla.
+
+01:47:09.296 --> 01:47:10.118
+Preciso.
+
+01:47:32.812 --> 01:47:34.714
+Preciso, las dos ROM de vuelta.
+
+01:47:41.802 --> 01:47:53.374
+Que ahora van a tener el chip select.
+
+01:47:53.394 --> 01:47:55.236
+Vamos de vuelta a tener el A10,
+
+01:47:57.578 --> 01:48:00.962
+el A9 y el A0.
+
+01:48:01.735 --> 01:48:04.199
+Esto va a ir de vuelta directo
+
+01:48:07.203 --> 01:48:07.704
+para ahí.
+
+01:48:17.998 --> 01:48:19.801
+Del A9 al A0.
+
+01:48:21.824 --> 01:48:23.607
+Del A9 al A0.
+
+01:48:25.169 --> 01:48:27.372
+Y la diferencia va a ser que ahora...
+
+01:48:29.849 --> 01:48:36.882
+Voy a colocar el A10 directo al chip
+select de la de arriba y negado
+
+01:48:36.922 --> 01:48:39.848
+al chip select de abajo.
+
+01:48:41.371 --> 01:48:44.196
+Y aquí lo que voy a hacer es colocar ORS.
+
+01:49:04.257 --> 01:49:10.873
+Y aquí tendré la salida de 7 a la salida
+de 0, la salida de 7 a la salida de 0.
+
+01:49:12.797 --> 01:49:17.469
+Entonces con el chip select me ahorro
+todas las compuertas AND de los
+
+01:49:17.529 --> 01:49:21.017
+multiplexores esos que estaban construidos
+de esta manera.
+
+01:49:53.043 --> 01:49:53.203
+¿Se
+
+01:49:58.530 --> 01:50:02.336
+entendió el uso del chip select?
+
+01:50:02.356 --> 01:50:06.902
+En las ROMs, EEPROMs y todas las demás
+cosas modernas, el
+
+01:50:08.264 --> 01:50:12.509
+chip select cumple otra función, una
+función eléctrica también,
+
+01:50:14.232 --> 01:50:16.014
+que nosotros en el curso no vamos a
+considerar.
+
+01:50:16.475 --> 01:50:21.261
+Nosotros vamos a usar el viejo chip select
+que solamente cumple la función lógica.
+
+01:50:22.355 --> 01:50:25.418
+pone a cero toda la salida cuando el chip
+se lee cero.
+
+01:50:26.380 --> 01:50:31.585
+En las EEPROM o las ROM modernas, cuando
+el chip se lee está en cero, además se
+
+01:50:31.666 --> 01:50:36.131
+apaga, baja el consumo del circuito.
+
+01:50:37.072 --> 01:50:41.236
+Pero eso complica, así que no olvídense.
+
+01:50:41.256 --> 01:50:45.081
+Si lo leen por ahí, que seguramente si
+buscan en internet van a encontrar esa
+
+01:50:45.141 --> 01:50:48.164
+explicación, nosotros no vemos eso en el
+curso.
+
+01:50:48.184 --> 01:50:50.607
+O sea, nosotros consideramos el chip se
+lee desde el punto de vista lógico.
+
+01:50:53.978 --> 01:50:54.399
+Bueno,
+
+01:50:55.900 --> 01:51:01.528
+los fabricantes de ROM les dije que eran
+gente muy ingeniosa y siempre volcada al
+
+01:51:01.608 --> 01:51:02.269
+cliente, ¿no?
+
+01:51:02.349 --> 01:51:05.353
+Siempre pensando cómo le puedo simplificar
+la vida al cliente.
+
+01:51:06.654 --> 01:51:13.143
+Inventaron el chiselet para simplificarnos
+el uso de ANTS, de los multiplexores, para
+
+01:51:13.203 --> 01:51:17.028
+hacer estos casos, ¿no?
+
+01:51:17.048 --> 01:51:21.994
+Pero todavía tengo que seguir usando ORS,
+¿no?
+
+01:51:22.936 --> 01:51:24.698
+Entonces, después de mucho pensar,
+
+01:51:25.960 --> 01:51:27.762
+los fabricantes llegaron a una solución.
+
+01:51:29.344 --> 01:51:30.406
+Vamos a eliminar
+
+01:51:35.993 --> 01:51:36.554
+las ORS.
+
+01:51:38.837 --> 01:51:44.304
+Y alguien dijo, bueno, agarramos la salida
+D7 de arriba y la unimos con la salida D7
+
+01:51:44.444 --> 01:51:45.105
+de abajo.
+
+01:51:49.490 --> 01:51:51.593
+Agarramos y ponemos un cable y listo.
+
+01:51:52.400 --> 01:51:53.041
+¿Para qué más?
+
+01:51:53.061 --> 01:51:54.362
+¿Para qué tanto lío con una OR?
+
+01:51:54.382 --> 01:52:01.670
+¿Qué opinión les merece esa idea que
+tuvieron al principio?
+
+01:52:02.211 --> 01:52:07.656
+Llega a uno ser uno y el otro cero, le
+pasa la corriente y... Exacto.
+
+01:52:09.759 --> 01:52:16.686
+Es decir, si yo uno dos salidas, la D7,
+bueno, la uno y la saco como D7...
+
+01:52:17.864 --> 01:52:23.312
+Mientras las dos ROMs tengan en ese lugar,
+en esa dirección, en ese bit, el mismo
+
+01:52:23.432 --> 01:52:25.836
+valor, está todo bien.
+
+01:52:25.856 --> 01:52:26.577
+¿No?
+
+01:52:26.597 --> 01:52:27.999
+Si las dos son uno, bárbaro.
+
+01:52:28.019 --> 01:52:29.721
+Si las dos son cero, pasa nada.
+
+01:52:30.703 --> 01:52:33.667
+Pero si una es uno y la otra es cero o al
+revés,
+
+01:52:35.149 --> 01:52:37.613
+voy a estar haciendo o intentando hacer
+
+01:52:39.235 --> 01:52:41.919
+una identidad entre cero y uno.
+
+01:52:42.320 --> 01:52:45.424
+Le voy a estar forzando a que el cero sea
+igual que uno.
+
+01:52:45.961 --> 01:52:48.004
+Y eso desde el punto de vista lógico está
+mal.
+
+01:52:49.525 --> 01:52:52.249
+Desde el punto de vista eléctrico pasa lo
+que dijo el compañero.
+
+01:52:53.330 --> 01:52:53.711
+Explota.
+
+01:52:55.292 --> 01:52:56.534
+Sale un mito.
+
+01:52:56.554 --> 01:52:57.055
+Muy divertido.
+
+01:52:58.476 --> 01:52:59.838
+¿Y por qué pasa eso?
+
+01:53:02.321 --> 01:53:06.366
+¿Se acuerdan ustedes cómo se construía una
+compuerta?
+
+01:53:07.443 --> 01:53:10.506
+Piensen en el caso más sencillo, en el
+NOT.
+
+01:53:10.927 --> 01:53:15.332
+Simplemente queda un transistor apuntando
+para arriba y un transistor para abajo
+
+01:53:15.452 --> 01:53:15.912
+negados.
+
+01:53:16.873 --> 01:53:20.257
+Cuando uno estaba en conducción, el otro
+estaba cortado.
+
+01:53:21.018 --> 01:53:25.983
+Entonces, cuando está en conducción el de
+arriba, es como que hay un cable con la
+
+01:53:26.083 --> 01:53:26.484
+fuente.
+
+01:53:28.446 --> 01:53:33.892
+Si yo uno, uno que está en esa condición,
+que está conduciendo el de arriba, lo uno
+
+01:53:34.412 --> 01:53:35.273
+a otro
+
+01:53:35.506 --> 01:53:39.231
+que está conduciendo el de abajo porque
+tiene un cero, ¿qué sucede?
+
+01:53:40.192 --> 01:53:41.934
+Es como que pusiera un cable
+
+01:53:43.256 --> 01:53:44.938
+entre los dos extremos de la fuente.
+
+01:53:44.958 --> 01:53:49.523
+¿Alguien alguna vez hizo la prueba de
+poner un cable entre los extremos de la
+
+01:53:49.563 --> 01:53:50.585
+batería del auto?
+
+01:53:52.627 --> 01:53:53.328
+No se los aconsejo.
+
+01:53:55.791 --> 01:53:58.915
+Esto no lo hagan en sus casas, como dicen
+en la televisión.
+
+01:54:01.358 --> 01:54:03.741
+Ahí comprenderían que explota todo.
+
+01:54:05.189 --> 01:54:12.018
+Lo que sucede es, pensando en términos
+eléctricos, ¿se acuerdan que
+
+01:54:12.638 --> 01:54:14.100
+existe la llamada ley de Ohm?
+
+01:54:14.120 --> 01:54:18.726
+¿Se acuerdan que el voltaje era igual a la
+resistencia, el valor de resistencia por
+
+01:54:18.766 --> 01:54:19.467
+la corriente?
+
+01:54:20.248 --> 01:54:24.013
+Con lo cual, si yo despejo la corriente,
+la corriente es el voltaje dividido a
+
+01:54:24.113 --> 01:54:24.674
+resistencia.
+
+01:54:24.694 --> 01:54:31.102
+¿Qué pasa si el transistor S tiene
+resistencia casi nula y el transistor de
+
+01:54:31.142 --> 01:54:32.864
+acá abajo tiene resistencia casi nula?
+
+01:54:33.966 --> 01:54:35.027
+La resistencia...
+
+01:54:35.665 --> 01:54:40.049
+que ve la corriente que circula es casi
+cero.
+
+01:54:41.431 --> 01:54:44.934
+¿Cuánto da algo dividido casi cero?
+
+01:54:44.954 --> 01:54:48.137
+Da casi infinito, o sea, muy grande.
+
+01:54:49.819 --> 01:54:52.421
+¿Qué pasa con una corriente muy grande?
+
+01:54:53.302 --> 01:54:55.224
+Por más que la corriente, por más que
+
+01:54:58.107 --> 01:55:01.150
+haya poca resistencia, va a generar un
+calor enorme.
+
+01:55:01.501 --> 01:55:05.587
+va a generar una energía tan grande que se
+va primero a romper las fuentes,
+
+01:55:05.627 --> 01:55:08.250
+obviamente va a reventar el integrado, la
+fuente, todo.
+
+01:55:09.152 --> 01:55:11.134
+No nos va a quedar nada, básicamente.
+
+01:55:13.818 --> 01:55:15.360
+Bien, entonces no fue una muy buena idea.
+
+01:55:16.542 --> 01:55:20.047
+Pero esta gente es muy terca.
+
+01:55:20.067 --> 01:55:23.231
+Y dijeron, yo quiero hacer eso, porque no
+es más fácil.
+
+01:55:23.472 --> 01:55:25.294
+Poner un cablecito y lo ato así.
+
+01:55:27.097 --> 01:55:29.500
+Y alguien dijo, bueno, dejá de pensar un
+poquito.
+
+01:55:31.808 --> 01:55:34.692
+y al rato cayó, tengo tu solución.
+
+01:55:35.673 --> 01:55:39.779
+Agreguemos una entrada adicional a la ROM.
+
+01:55:41.001 --> 01:55:43.024
+Y a esa entrada la vamos a llamar
+
+01:55:50.554 --> 01:55:50.834
+Output Enable.
+
+01:55:50.854 --> 01:55:59.587
+Esto casi se quedó sin tinta.
+
+01:55:59.607 --> 01:56:01.309
+El Output Enable
+
+01:56:01.677 --> 01:56:02.939
+Es una
+
+01:56:04.702 --> 01:56:16.763
+nueva
+
+01:56:17.044 --> 01:56:17.745
+entrada.
+
+01:56:33.149 --> 01:56:39.216
+que se adiciona al chip select y esta OE
+tiene la siguiente función.
+
+01:56:41.419 --> 01:56:43.422
+Si OE es 1,
+
+01:56:45.604 --> 01:56:48.408
+salidas normales.
+
+01:56:48.428 --> 01:56:53.654
+¿Qué quiere decir normales?
+
+01:56:54.435 --> 01:56:55.737
+Están en estado lógico.
+
+01:56:57.359 --> 01:56:58.380
+En 0 o en 1.
+
+01:57:01.735 --> 01:57:03.678
+Si OE está en cero,
+
+01:57:05.160 --> 01:57:09.807
+salidas en tercer estado.
+
+01:57:15.575 --> 01:57:16.997
+Esto también recibe el nombre de
+
+01:57:20.282 --> 01:57:20.483
+tri-state.
+
+01:57:20.503 --> 01:57:22.245
+O lógica de tres estados.
+
+01:57:26.031 --> 01:57:29.616
+Y bueno, acá ya, antes que empiecen a
+chiflar...
+
+01:57:31.013 --> 01:57:32.095
+No, está bien.
+
+01:57:32.115 --> 01:57:37.242
+Vimos la álgebra de Boole, ceros, unos,
+dos estados, oh, no, cerrado, apagado,
+
+01:57:37.262 --> 01:57:40.928
+conduciendo, cosa, todo eso, sigue siendo
+válido.
+
+01:57:40.948 --> 01:57:43.492
+El output de NLB es un truco electrónico.
+
+01:57:44.754 --> 01:57:51.063
+No es que realmente van a redefinir la
+álgebra de Boole y definir tres estados
+
+01:57:51.203 --> 01:57:53.547
+posibles de las variables, nada por el
+estilo.
+
+01:57:55.149 --> 01:57:56.852
+Y el truco electrónico...
+
+01:57:57.406 --> 01:58:02.433
+Tiene que ver con lo que nosotros acabamos
+de mencionar de cómo se construye la
+
+01:58:02.473 --> 01:58:03.534
+salida de las compuertas.
+
+01:58:05.397 --> 01:58:06.378
+Lo que le agregan
+
+01:58:08.821 --> 01:58:14.289
+es a esos transistores le agregan una
+entrada a cada uno, el de arriba y el de
+
+01:58:14.449 --> 01:58:14.849
+abajo.
+
+01:58:17.513 --> 01:58:21.398
+Le agregan una lógica en realidad, más que
+una entrada, una lógica que hace que
+
+01:58:21.518 --> 01:58:27.126
+cuando el output enable está en cero, los
+dos estén cortados.
+
+01:58:30.565 --> 01:58:36.033
+Si yo corto a los dos transistores que
+hacen la salida de un circuito, una
+
+01:58:36.093 --> 01:58:36.574
+comporta,
+
+01:58:38.277 --> 01:58:42.843
+es como que el circuito no estuviera a los
+efectos del resto del circuito,
+
+01:58:44.246 --> 01:58:46.088
+porque no conduce ninguno de los dos.
+
+01:58:46.108 --> 01:58:50.755
+O sea, el punto de unión, ¿se acuerdan que
+es la salida?
+
+01:58:52.758 --> 01:58:53.940
+No está definido.
+
+01:58:54.764 --> 01:58:58.789
+si va a la fuente a valer 1 o si va a la
+tierra a valer 0.
+
+01:58:58.809 --> 01:59:02.634
+O sea, ese circuito no lo define porque
+los dos transistores están cortados.
+
+01:59:04.076 --> 01:59:05.317
+No conducen ninguna corriente.
+
+01:59:06.339 --> 01:59:11.165
+Por lo tanto, está indefinido el valor de
+esa salida.
+
+01:59:13.308 --> 01:59:16.772
+Y si yo entonces la uno a otra con un
+cable nomás,
+
+01:59:18.355 --> 01:59:24.766
+y tengo la precaución de que todas las
+salidas que uní estén cortadas menos una,
+
+01:59:26.269 --> 01:59:31.858
+va a ser esa una la que va a fijar el
+estado lógico de todas.
+
+01:59:35.284 --> 01:59:40.854
+Evito el cortocircuito, evito el cable
+entre los extremos de la batería,
+
+01:59:42.156 --> 01:59:43.198
+evito que todo explote.
+
+01:59:45.136 --> 01:59:49.380
+Pero tengo que tener cuidado, porque tengo
+que asegurarme que todas las salidas que
+
+01:59:49.460 --> 01:59:49.841
+yo uní,
+
+01:59:51.242 --> 01:59:54.926
+todas menos una, estén deshabilitadas.
+
+01:59:55.967 --> 02:00:00.091
+El nombre lo indica, output enable,
+habilitación de salida.
+
+02:00:01.112 --> 02:00:06.758
+Es una entrada que permite deshabilitar
+desde el punto de vista eléctrico las
+
+02:00:07.139 --> 02:00:13.405
+salidas y como consecuencia logro que
+
+02:00:15.646 --> 02:00:19.250
+pueda construir los llamados OR cableados.
+
+02:00:23.754 --> 02:00:26.617
+Esto permite hacer entonces el OR
+cableado,
+
+02:00:30.981 --> 02:00:37.728
+que es una forma de decir en vez de usar
+la comporta OR, uno directamente las
+
+02:00:37.788 --> 02:00:38.188
+salidas.
+
+02:00:38.208 --> 02:00:42.092
+¿Ok?
+
+02:00:42.798 --> 02:00:46.002
+Entonces, este circuito que teníamos por
+ahí,
+
+02:00:49.726 --> 02:00:56.475
+usando el Opus Enable, se simplifica y
+
+02:00:56.955 --> 02:00:58.657
+queda de la siguiente manera.
+
+02:01:02.442 --> 02:01:03.724
+Pongo las dos,
+
+02:01:05.125 --> 02:01:06.327
+un K por 8,
+
+02:01:08.029 --> 02:01:10.712
+un K por 8, este mismo ejemplo.
+
+02:01:11.553 --> 02:01:13.235
+y ahora voy a hacer así
+
+02:01:24.748 --> 02:01:26.470
+efectivamente voy a unir
+
+02:01:31.857 --> 02:01:32.457
+las salidas
+
+02:01:34.500 --> 02:01:39.045
+pero ahora voy a tener la precaución de
+
+02:01:41.995 --> 02:02:04.146
+hacer algo con el output enable.
+
+02:02:04.166 --> 02:02:05.488
+Y lo que voy a hacer es
+
+02:02:07.949 --> 02:02:15.305
+Voy a hacer un AND en el output enable
+donde voy a poner
+
+02:02:17.069 --> 02:02:24.304
+por un lado el A10 negado en uno y directo
+en otro.
+
+02:02:35.658 --> 02:02:46.656
+Y aquí
+
+02:02:46.677 --> 02:02:54.189
+va a tener el Opul Enable de la ROM
+general.
+
+02:02:55.071 --> 02:02:56.773
+Y después voy a ponerle también
+
+02:02:59.698 --> 02:03:00.079
+el...
+
+02:03:02.489 --> 02:03:09.156
+Chip Select general, que el Chip Select lo
+voy a conectar directo a las dos ROMs.
+
+02:03:09.376 --> 02:03:11.858
+O sea, acá es el Chip Select.
+
+02:03:11.878 --> 02:03:16.163
+Perdón, es el Open Enable.
+
+02:03:16.183 --> 02:03:16.483
+Es el OE.
+
+02:03:17.684 --> 02:03:18.825
+Aquí es el OE.
+
+02:03:19.966 --> 02:03:21.047
+Acá es el Chip Select.
+
+02:03:21.768 --> 02:03:22.809
+Acá es el Chip Select.
+
+02:03:23.670 --> 02:03:24.551
+Acá es A0.
+
+02:03:25.132 --> 02:03:27.314
+Acá es A9.
+
+02:03:27.334 --> 02:03:28.074
+Acá es A9.
+
+02:03:28.095 --> 02:03:31.618
+A0, Chip Select y Open Enable.
+
+02:03:33.202 --> 02:03:37.827
+Entonces, como ahora yo puse que la AND
+está,
+
+02:03:39.389 --> 02:03:42.252
+cuando el A10 y supongamos que el OE está
+en 1,
+
+02:03:44.154 --> 02:03:47.918
+el A10 está en 1, el OPENABLE habilita
+estas salidas.
+
+02:03:49.179 --> 02:03:52.823
+Y como acá entra negado, este OPENABLE va
+a estar en 0.
+
+02:03:53.163 --> 02:03:57.528
+Cuando este OPENABLE esté en 0, estas
+salidas es como que no estuvieran.
+
+02:03:58.509 --> 02:04:01.572
+No es que valen 0, no están, se van.
+
+02:04:03.104 --> 02:04:09.611
+Cuando el A10 pasa a ser cero, este se
+activa, este output enable se activa, esta
+
+02:04:09.771 --> 02:04:15.298
+ROM tiene salida lógica, pero esta, como
+A10 está en cero, tiene un cero en su
+
+02:04:15.318 --> 02:04:19.122
+output enable, con lo cual estas salidas
+de acá, estas de acá, desaparecen.
+
+02:04:20.243 --> 02:04:21.164
+Y quedan las de abajo.
+
+02:04:21.985 --> 02:04:28.192
+Sí.
+
+02:04:28.212 --> 02:04:28.332
+A ver.
+
+02:04:28.352 --> 02:04:29.854
+El CS en realidad...
+
+02:04:30.695 --> 02:04:34.438
+Si vos vas a seleccionar la ROM completa,
+
+02:04:35.880 --> 02:04:37.641
+si la pones en cero, tiene que salir todo
+cero.
+
+02:04:38.302 --> 02:04:40.724
+Entonces, en realidad podrías hacer un
+NAND también, pero
+
+02:04:43.306 --> 02:04:44.888
+como que no tiene sentido.
+
+02:04:46.129 --> 02:04:50.553
+O sea, sí tenía sentido cuando no había
+Open Enable, tenías que usar ORS a la
+
+02:04:50.613 --> 02:04:50.953
+salida.
+
+02:04:52.134 --> 02:04:57.459
+Pero acá, como en realidad el que te va a
+elegir la ROM es el Open Enable, el
+
+02:04:57.479 --> 02:04:58.660
+hechizo de ley lo podés poner en directo.
+
+02:05:02.335 --> 02:05:04.858
+Bueno, porque son dos funciones distintas.
+
+02:05:05.639 --> 02:05:10.105
+El chip select cumple la función lógica de
+poner todo en cero a salidas, porque vos a
+
+02:05:10.145 --> 02:05:15.693
+su vez vas a poder querer usar esto, por
+ejemplo, en un circuito como aquel.
+
+02:05:17.235 --> 02:05:20.839
+Porque tenés una ROM que no tiene output
+enable, ponele, ¿no?
+
+02:05:21.600 --> 02:05:22.281
+Esta sí lo tiene.
+
+02:05:22.942 --> 02:05:28.269
+Construiste esta y después tenés que
+sumarla a una que no tiene output enable,
+
+02:05:28.289 --> 02:05:30.792
+con lo cual pese a chip select.
+
+02:05:30.812 --> 02:05:31.313
+¿Se entiende?
+
+02:05:32.997 --> 02:05:42.009
+Una
+
+02:05:42.069 --> 02:05:42.830
+cosa importante.
+
+02:05:42.951 --> 02:05:46.175
+Nosotros cuando les pedimos a ustedes que
+nos construyan ROMs,
+
+02:05:48.398 --> 02:05:50.581
+siempre pedimos que construyan ROMs
+completas.
+
+02:05:50.601 --> 02:05:52.283
+¿Qué quiere decir?
+
+02:05:52.323 --> 02:05:57.551
+Que las ROMs que les pedimos construir
+tienen que tener Open Enable y Chips
+
+02:05:57.571 --> 02:05:57.891
+Electro.
+
+02:05:59.609 --> 02:06:05.196
+Y salvo que digamos expresamente lo
+contrario, las ROMs que ustedes van a
+
+02:06:05.256 --> 02:06:12.544
+disponer para hacer estos ejercicios,
+estas topologías, tienen Open
+
+02:06:12.564 --> 02:06:13.786
+Level y tienen Chips Select.
+
+02:06:15.728 --> 02:06:20.394
+Pero es necesario que ustedes construyan
+
+02:06:21.595 --> 02:06:23.237
+ROMs completas.
+
+02:06:24.432 --> 02:06:28.418
+Y más aún cuando van a usar estas ROMs
+para hacer otras.
+
+02:06:28.438 --> 02:06:28.858
+¿Por qué?
+
+02:06:29.079 --> 02:06:31.703
+A ver, nosotros vimos dos ejemplos.
+
+02:06:31.763 --> 02:06:35.688
+Construir de mayor palabra y construir de
+más palabras.
+
+02:06:36.650 --> 02:06:38.513
+La mayor parte de los casos
+
+02:06:40.295 --> 02:06:41.337
+se resumen a eso.
+
+02:06:42.879 --> 02:06:46.865
+Porque genéricamente voy a querer más
+palabras de mayor tamaño.
+
+02:06:47.706 --> 02:06:48.347
+Genéricamente.
+
+02:06:49.323 --> 02:06:54.672
+Con lo cual voy a construir bloques y voy
+a armar, aplicar la técnica, la primera de
+
+02:06:54.732 --> 02:06:59.860
+ellas y la segunda después o al revés,
+hasta llegar a la ROM que quiero.
+
+02:07:00.922 --> 02:07:06.732
+Bueno, si en alguna de esas técnicas uso
+Open Enable con un bloque que construí, si
+
+02:07:06.792 --> 02:07:10.939
+ese bloque no tiene Open Enable propio,
+estamos en un problema serio.
+
+02:07:12.161 --> 02:07:14.284
+Porque revienta todo, ¿no?
+
+02:07:16.036 --> 02:07:19.520
+Entonces recuerden como regla nosotros
+siempre les pedimos a ustedes que
+
+02:07:19.600 --> 02:07:20.882
+construyan ROMs completas.
+
+02:07:23.425 --> 02:07:25.508
+Y bien, y para terminar
+
+02:07:26.969 --> 02:07:28.011
+veamos un caso
+
+02:07:35.720 --> 02:07:36.962
+que se escapa de esa regla.
+
+02:07:37.002 --> 02:07:37.843
+Acá vamos a decir
+
+02:07:39.465 --> 02:07:43.630
+que la mayoría de los casos o cualquier
+caso que se me pueda plantear
+
+02:07:44.183 --> 02:07:49.413
+va a terminar siendo algo de más palabras
+y más ancho de palabra que
+
+02:07:51.015 --> 02:07:55.904
+las que dispongo, excepto en un caso, que
+vamos a ver cómo se resuelve a
+
+02:07:57.688 --> 02:07:58.429
+continuación.
+
+02:08:22.220 --> 02:08:23.502
+El caso que me refiero
+
+02:08:24.704 --> 02:08:25.285
+es el de
+
+02:08:27.689 --> 02:08:28.430
+más palabras de
+
+02:08:41.050 --> 02:08:41.311
+menor tamaño.
+
+02:08:41.331 --> 02:08:47.721
+Entonces, tengo, por ejemplo,
+
+02:08:51.363 --> 02:08:57.930
+Que el problema es, quiero 2K por 8
+
+02:08:59.792 --> 02:09:13.588
+y tengo 1K por
+
+02:09:13.608 --> 02:09:13.668
+16.
+
+02:09:13.688 --> 02:09:20.796
+Quiero una ROM de 16 kilobits y tengo una
+ROM de 16 kilobits.
+
+02:09:21.181 --> 02:09:21.962
+Viene bárbaro.
+
+02:09:22.342 --> 02:09:28.810
+El problema es que la organización no es
+la que quiero.
+
+02:09:28.830 --> 02:09:30.492
+Entonces, ¿cómo hago esto?
+
+02:09:33.957 --> 02:09:34.818
+Bien.
+
+02:09:34.838 --> 02:09:37.000
+Dibujemos lo de siempre.
+
+02:09:37.020 --> 02:09:43.368
+Arranquemos con la ROM de 1K por 16.
+
+02:09:43.388 --> 02:09:44.630
+Bien.
+
+02:09:44.650 --> 02:09:47.213
+¿Cuántas entradas tiene
+
+02:09:50.216 --> 02:09:50.817
+la ROM
+
+02:09:53.615 --> 02:09:54.356
+De un K por 16.
+
+02:09:54.376 --> 02:09:54.816
+10.
+
+02:10:11.436 --> 02:10:14.819
+De A9 a A10.
+
+02:10:14.839 --> 02:10:20.946
+Voy a hacerle que tenga chip select y que
+tenga output en negro.
+
+02:10:20.967 --> 02:10:22.288
+¿Cuántas salidas tiene?
+
+02:10:23.382 --> 02:10:24.003
+16,
+
+02:10:26.787 --> 02:10:28.850
+de 15, de 14,
+
+02:10:31.274 --> 02:10:32.035
+de 8,
+
+02:10:33.918 --> 02:10:34.679
+de 7,
+
+02:10:36.682 --> 02:10:40.908
+de 6, de 0.
+
+02:10:40.928 --> 02:10:42.270
+La ROM que quiero construir.
+
+02:10:49.882 --> 02:10:50.963
+¿Cuántas entradas tiene?
+
+02:10:50.983 --> 02:10:52.866
+11.
+
+02:10:54.112 --> 02:10:55.033
+Tiene
+
+02:10:57.677 --> 02:10:58.298
+A10,
+
+02:11:00.782 --> 02:11:01.162
+A9, A0.
+
+02:11:03.265 --> 02:11:09.254
+¿Y cuántas arigas tiene?
+
+02:11:09.274 --> 02:11:09.835
+Tiene 8.
+
+02:11:19.108 --> 02:11:22.633
+Bueno, ¿cómo hago esto?
+
+02:11:38.678 --> 02:11:40.620
+Perfecto.
+
+02:11:40.640 --> 02:11:41.841
+Lo que dice el compañero es,
+
+02:11:43.283 --> 02:11:44.904
+razonemos de la siguiente manera.
+
+02:11:46.226 --> 02:11:53.233
+Ahora, cada palabra de la ROM de un K por
+16 va a aportar dos palabras de la ROM
+
+02:11:53.513 --> 02:11:54.534
+de 2K por 8.
+
+02:11:55.935 --> 02:12:01.101
+Y entonces, la parte baja de la palabra va
+a aportar una dirección, la parte alta va
+
+02:12:01.121 --> 02:12:02.642
+a aportar otra dirección.
+
+02:12:02.662 --> 02:12:06.706
+¿Y quién va a elegir eso?
+
+02:12:06.726 --> 02:12:07.487
+A 10, por ejemplo.
+
+02:12:08.311 --> 02:12:12.337
+Lo que me queda más cómodo, se podría
+hacer distinto, ahora vamos a ver las
+
+02:12:12.357 --> 02:12:16.403
+implicancias, pero ya que venimos
+haciéndolo así, lo hacemos así y elegimos
+
+02:12:16.503 --> 02:12:16.983
+con A10.
+
+02:12:18.445 --> 02:12:19.928
+Y ahora, ¿qué tenemos que elegir?
+
+02:12:23.413 --> 02:12:24.434
+Tenemos que elegir
+
+02:12:26.177 --> 02:12:30.122
+entre, claro, ¿qué 8 bits tengo que
+presentar a la salida en cada caso?
+
+02:12:32.405 --> 02:12:37.052
+Con lo cual, de vuelta estamos en un
+problema parecido al que ya tuvimos.
+
+02:12:37.808 --> 02:12:38.889
+¿Y qué tenemos que usar?
+
+02:12:41.332 --> 02:12:42.173
+Multiplexores.
+
+02:12:42.773 --> 02:12:43.334
+Perfecto.
+
+02:12:43.414 --> 02:12:47.558
+¿Puedo usar orcableado acá?
+
+02:12:47.578 --> 02:12:48.900
+No, no puedo usar orcableado.
+
+02:12:48.920 --> 02:12:49.380
+¿Por qué?
+
+02:12:51.002 --> 02:12:53.144
+Porque corresponden a palabras distintas.
+
+02:12:53.925 --> 02:12:59.711
+Entonces, digamos, tengo que elegir con el
+A10 obligativamente y no puedo elegir, no
+
+02:12:59.731 --> 02:13:03.615
+puedo enheber, porque no puedo enheber y
+me habilita o me deshabilita a todas.
+
+02:13:03.675 --> 02:13:06.178
+Entonces no hay orcableado posible.
+
+02:13:07.205 --> 02:13:22.663
+Entonces tengo que poner de vuelta el MUX.
+
+02:13:22.683 --> 02:13:29.291
+Y acá va a venir el D15 y el D7.
+
+02:13:29.311 --> 02:13:29.331
+Y
+
+02:13:34.417 --> 02:13:35.338
+acá va a venir...
+
+02:13:37.529 --> 02:13:39.471
+El D8 y el D0.
+
+02:13:39.491 --> 02:13:45.438
+Y la línea de control de este MUX, en
+definitiva, de vuelta va a ser
+
+02:13:47.640 --> 02:13:48.100
+el A10.
+
+02:13:52.205 --> 02:13:53.546
+Todavía no dibujo esta línea.
+
+02:13:53.566 --> 02:13:54.327
+¿Por qué?
+
+02:13:56.189 --> 02:14:01.415
+Porque así como está, si yo pusiera la
+salida de los multiplexores directo
+
+02:14:02.716 --> 02:14:06.220
+a la salida de la ROM compuesta, ¿qué
+problema tendría?
+
+02:14:13.253 --> 02:14:16.898
+mi ROM compuesta no tendría output enable
+
+02:14:18.620 --> 02:14:25.128
+porque esta ROM también tiene chip select
+y también tiene output enable
+
+02:14:26.209 --> 02:14:29.493
+el chip select es fácil lo pongo acá y
+listo
+
+02:14:33.278 --> 02:14:35.861
+el output enable lo puedo poner acá
+también
+
+02:14:40.247 --> 02:14:40.527
+pero
+
+02:14:40.709 --> 02:14:44.333
+Este operable no hace nada sobre estas
+salidas.
+
+02:14:45.254 --> 02:14:46.175
+Hace sobre estas.
+
+02:14:47.737 --> 02:14:49.640
+Yo puedo dejar desconectadas todas estas.
+
+02:14:51.041 --> 02:14:52.763
+Pero este MUX tiene salida lógica.
+
+02:14:56.247 --> 02:14:59.591
+Las compuertas no propagan el tree state.
+
+02:15:00.392 --> 02:15:02.835
+El tree state es una condición de la
+salida.
+
+02:15:06.022 --> 02:15:12.233
+Es como si yo pongo opulenevel en cero en
+ese circuito, así como está dibujado, lo
+
+02:15:12.273 --> 02:15:15.820
+que sucede es que los MOOCs van a ver que
+no tienen nada conectado a su entrada, con
+
+02:15:15.860 --> 02:15:17.142
+lo cual la salida está indeterminada.
+
+02:15:18.585 --> 02:15:23.494
+Es lógica, pero ni siquiera puedo saber si
+es cero o uno, porque va a depender de
+
+02:15:23.514 --> 02:15:23.955
+otras cosas.
+
+02:15:24.876 --> 02:15:26.359
+Por ejemplo, del ruido que haya en el
+ambiente.
+
+02:15:30.068 --> 02:15:31.912
+¿Cómo hago para tener point enable?
+
+02:15:31.932 --> 02:15:39.007
+Bueno, hay unos circuititos que me ayudan
+a eso, que son
+
+02:15:39.027 --> 02:15:42.775
+los llamados buffer tree state.
+
+02:15:44.499 --> 02:15:45.681
+Que se dibujan así.
+
+02:16:00.308 --> 02:16:01.009
+y estos van
+
+02:16:02.410 --> 02:16:10.778
+al Opus de Nego.
+
+02:16:10.798 --> 02:16:13.320
+Vamos a dibujar más grande para que quede
+más claro.
+
+02:16:15.863 --> 02:16:19.005
+Ese circuito que es un símbolo, es un
+triángulo.
+
+02:16:22.389 --> 02:16:23.970
+Por lo tanto la función es AA
+
+02:16:27.093 --> 02:16:29.235
+pero tienen entrada de Opus de Nego.
+
+02:16:30.616 --> 02:16:32.298
+O sea, esto es un OE.
+
+02:16:36.702 --> 02:16:42.748
+Con lo cual, implementan la función
+identidad, son como si fuera un cable,
+
+02:16:44.670 --> 02:16:46.212
+que tengo la posibilidad de cortar.
+
+02:16:47.853 --> 02:16:51.657
+Si yo le pongo un 0 en la entrada de Open
+Enable, es como que cortar el cable.
+
+02:16:53.339 --> 02:16:56.081
+Si pongo un 1, cumple la función
+identidad.
+
+02:16:56.442 --> 02:16:57.643
+La salida es igual que la entrada.
+
+02:16:59.205 --> 02:17:00.606
+Entonces, ahora sí,
+
+02:17:02.577 --> 02:17:05.420
+Tengo Opus Enable en la salida.
+
+02:17:06.782 --> 02:17:11.527
+Ese buffer tree state me sirve para
+agregarle
+
+02:17:14.390 --> 02:17:20.637
+lógica de tres estados o de tree state o
+de tercer estado o salida flotante, tiene
+
+02:17:20.718 --> 02:17:24.302
+muchos nombres esto, a una comporta que no
+la tenga.
+
+02:17:26.384 --> 02:17:28.166
+La mayoría de las comportas no tiene
+
+02:17:29.487 --> 02:17:29.968
+tree state.
+
+02:17:31.315 --> 02:17:32.737
+La mayoría de los integrados no tiene.
+
+02:17:33.158 --> 02:17:37.085
+Tienen sí las ROMs y vamos a ver después
+también tienen las memorias, las otras,
+
+02:17:37.545 --> 02:17:37.986
+las comunes.
+
+02:17:39.509 --> 02:17:42.834
+Pero le puedo agregar un MOOC, le puedo
+agregar un OR, le puedo agregar un ANC,
+
+02:17:42.874 --> 02:17:48.023
+cualquier cosa le agrego ese buffer tree
+state, buffer de tercer estado para lograr
+
+02:17:48.664 --> 02:17:49.185
+el mismo efecto.
+
+02:17:49.205 --> 02:17:53.713
+¿Preguntas?
+
+02:17:53.733 --> 02:17:55.095
+Nos vemos el viernes.
+

@@ -1,0 +1,1070 @@
+WEBVTT
+
+00:00:01.010 --> 00:00:04.414
+Práctico 5, ejercicio 6.
+
+00:00:05.715 --> 00:00:07.176
+Bueno, lo que vamos a ver ahora es
+
+00:00:08.558 --> 00:00:13.763
+la resolución de este ejercicio, que lo
+que nos pide es construir un registro
+
+00:00:13.843 --> 00:00:19.089
+contador que cuenta solamente los números
+primos que están entre 0 y 15.
+
+00:00:21.431 --> 00:00:26.777
+Nos pide que lo haga en cada pulso del
+reloj, o sea que tiene que ser un circuito
+
+00:00:26.797 --> 00:00:27.017
+sincrónico.
+
+00:00:27.807 --> 00:00:29.870
+Y después nos dicen los números primos.
+
+00:00:29.950 --> 00:00:34.838
+Tenemos que pasar por el 2, el 3, el 5, el
+7, el 11 y el 13.
+
+00:00:35.639 --> 00:00:39.546
+Existen varias maneras de resolver este
+ejercicio.
+
+00:00:43.151 --> 00:00:44.454
+Voy a mostrar una de ellas.
+
+00:00:47.198 --> 00:00:52.386
+Lo primero que tenemos que hacer es
+construir la máquina de estados asociada
+
+00:00:52.466 --> 00:00:54.169
+al comportamiento que se pide.
+
+00:01:01.810 --> 00:01:04.012
+Entonces vamos a ir del estado 1 al 2.
+
+00:01:06.454 --> 00:01:07.475
+Perdón, del 2 al 3.
+
+00:01:09.517 --> 00:01:11.538
+Un estado 5.
+
+00:01:14.521 --> 00:01:16.022
+Vamos a tener un estado 7.
+
+00:01:18.845 --> 00:01:19.946
+Un estado 11.
+
+00:01:24.970 --> 00:01:25.951
+Un estado 13.
+
+00:01:29.334 --> 00:01:30.855
+Y luego volver al 2.
+
+00:01:34.885 --> 00:01:37.769
+Entonces, si nosotros vemos, hay seis
+estados.
+
+00:01:37.989 --> 00:01:39.631
+Esto lo podríamos modelar con
+
+00:01:46.439 --> 00:01:46.759
+tres flip-flops.
+
+00:01:46.779 --> 00:01:51.165
+Y podríamos hacer la tabla con los tres
+estados, los estados siguientes y las
+
+00:01:51.245 --> 00:01:51.725
+salidas.
+
+00:01:54.669 --> 00:01:55.030
+Eso sí,
+
+00:01:56.251 --> 00:01:58.974
+las salidas serían cuatro valores, dado
+que
+
+00:02:00.676 --> 00:02:03.660
+el conjunto de números va entre el 2 y el
+13.
+
+00:02:05.885 --> 00:02:09.611
+Y se puede hacer y eso funciona, pero
+existe un pequeño truco que es darse
+
+00:02:09.691 --> 00:02:10.312
+cuenta de que
+
+00:02:11.794 --> 00:02:12.495
+la salida
+
+00:02:13.977 --> 00:02:18.444
+coincide, la podemos hacer coincidir con
+el número del estado.
+
+00:02:19.205 --> 00:02:19.606
+Es decir,
+
+00:02:20.848 --> 00:02:25.675
+generar estados del 0 al 15 y
+
+00:02:26.957 --> 00:02:32.145
+que la salida esperada sea la que coincida
+con el número del estado.
+
+00:02:34.100 --> 00:02:36.062
+Eso nos agrega un flip-flop más,
+
+00:02:37.443 --> 00:02:42.028
+pero nos elimina mucha circuitería que
+sería utilizada para la salida.
+
+00:02:43.530 --> 00:02:50.517
+Entonces, vamos a llenar la tabla con el
+comportamiento que
+
+00:02:50.697 --> 00:02:51.158
+se espera.
+
+00:02:53.620 --> 00:02:55.182
+Los estados importantes,
+
+00:02:57.424 --> 00:03:03.330
+digamos acá, bueno, el estado 0-0,
+0-0-0-1...
+
+00:03:05.774 --> 00:03:10.221
+Bien, el 0, 0, el 0 y el 1 son estados por
+los que nunca va a pasar este sistema,
+
+00:03:10.241 --> 00:03:11.403
+¿verdad?
+
+00:03:11.423 --> 00:03:13.567
+El 2 sí, el 5 también.
+
+00:03:17.593 --> 00:03:18.635
+El 7 también.
+
+00:03:22.040 --> 00:03:31.956
+El 11 también.
+
+00:03:31.976 --> 00:03:33.098
+El 12 no.
+
+00:03:34.495 --> 00:03:41.781
+Y el 13 sí.
+
+00:03:41.801 --> 00:03:43.003
+Bien.
+
+00:03:43.023 --> 00:03:46.626
+Entonces, hay estados por los cuales no va
+a pasar, que no los escribí para ahorrar
+
+00:03:46.706 --> 00:03:47.446
+un poco de tiempo.
+
+00:03:48.587 --> 00:03:50.890
+Pero lo ideal sería hacer la tabla
+completa.
+
+00:03:53.512 --> 00:03:55.474
+Con el 1, 1 voy a agregar alguno más.
+
+00:03:58.116 --> 00:03:58.736
+El 6.
+
+00:04:01.159 --> 00:04:01.939
+El 1, 0.
+
+00:04:02.520 --> 00:04:03.761
+Y así.
+
+00:04:03.781 --> 00:04:03.861
+¿Sí?
+
+00:04:04.735 --> 00:04:09.221
+Pero los estados por los cuales, de nuevo,
+voy a pasar, son el 2.
+
+00:04:11.024 --> 00:04:12.346
+Del 2 me quiero ir al 3.
+
+00:04:13.127 --> 00:04:14.168
+Del 3 al 5.
+
+00:04:15.470 --> 00:04:16.552
+Del 5 al 7.
+
+00:04:18.054 --> 00:04:19.055
+Del 7 al 11.
+
+00:04:19.556 --> 00:04:20.738
+Del 11 al 13.
+
+00:04:20.758 --> 00:04:23.722
+Y del 13 volver al 2.
+
+00:04:23.742 --> 00:04:27.748
+Entonces, ¿cuál es el estado siguiente?
+
+00:04:30.492 --> 00:04:32.194
+Si yo estoy en el 2...
+
+00:04:33.119 --> 00:04:36.202
+y me viene un flanco de reloj, mi estado
+siguiente va a ser el 3.
+
+00:04:36.863 --> 00:04:39.926
+Entonces me voy a ir al 0011.
+
+00:04:41.488 --> 00:04:46.653
+Si estoy en el 3 y me viene el flanco, me
+voy a ir al 5, 0101.
+
+00:04:47.754 --> 00:04:51.157
+Si estoy en el 5 y me viene el flanco, me
+voy al 7, 0111.
+
+00:04:53.600 --> 00:04:56.022
+Si estoy en el 7 y me viene el flanco, me
+voy al 11,
+
+00:04:59.726 --> 00:05:02.569
+que es el 101.
+
+00:05:02.971 --> 00:05:07.656
+Si estoy en el 11 y me vi en el flanco,
+
+00:05:08.958 --> 00:05:09.839
+me voy al 13.
+
+00:05:10.980 --> 00:05:15.826
+Entonces acá lo que vamos a poner es el
+1110.
+
+00:05:21.412 --> 00:05:22.533
+Perdón, este no es el 13.
+
+00:05:25.196 --> 00:05:27.599
+Este es el número correcto para el 13.
+
+00:05:27.659 --> 00:05:29.181
+Acá lo escribí mal.
+
+00:05:32.182 --> 00:05:38.914
+Esto es el 01, porque después viene el 14,
+
+00:05:39.535 --> 00:05:43.562
+que ese sí es 110, y el 15 que es todo 1.
+
+00:05:45.285 --> 00:05:49.192
+Entonces, del 11 me voy al 13 y del 13 me
+voy a ir al 2.
+
+00:05:49.212 --> 00:05:50.234
+0010.
+
+00:05:51.456 --> 00:05:55.523
+Bien, entonces...
+
+00:05:57.224 --> 00:06:02.271
+Yo con eso tengo marcado el funcionamiento
+de mi máquina de estados.
+
+00:06:02.291 --> 00:06:06.057
+¿Qué pasa con los otros estados que no
+
+00:06:07.379 --> 00:06:08.561
+van a ser alcanzables?
+
+00:06:09.061 --> 00:06:11.705
+Bueno, si yo estoy en el 0,0 no me
+importa.
+
+00:06:11.725 --> 00:06:14.189
+¿Qué pasa si viene el flanco?
+
+00:06:15.050 --> 00:06:16.973
+Lo mismo si estoy en el 1.
+
+00:06:18.395 --> 00:06:19.857
+Lo mismo en el 4.
+
+00:06:20.545 --> 00:06:24.851
+Entonces lo voy a indicar con las X que
+significa don't care.
+
+00:06:25.412 --> 00:06:27.775
+Que pueden ser un 0 o un 1, me da lo
+mismo.
+
+00:06:28.436 --> 00:06:31.761
+Y eso me ayuda a que cuando yo construya
+el diagrama de Carnot.
+
+00:06:34.004 --> 00:06:34.985
+Se simplifique,
+
+00:06:38.149 --> 00:06:42.335
+se maximice la simplificación de la
+ecuación de salida.
+
+00:06:42.916 --> 00:06:43.978
+La ecuación resultado.
+
+00:06:45.920 --> 00:06:47.903
+Entonces en todos los estados.
+
+00:06:50.600 --> 00:06:55.305
+que no me interesan o por los cuales no
+voy a pasar, los marco con una X.
+
+00:07:04.514 --> 00:07:06.676
+Y me quedan el 14 y el 15.
+
+00:07:13.482 --> 00:07:13.723
+Bien.
+
+00:07:16.425 --> 00:07:17.827
+¿Sí?
+
+00:07:17.847 --> 00:07:20.269
+Bueno, ya que estamos voy a completar esta
+tabla.
+
+00:07:21.650 --> 00:07:22.231
+El 8.
+
+00:07:24.353 --> 00:07:26.815
+El 9.
+
+00:07:26.835 --> 00:07:29.457
+Y el 10.
+
+00:07:29.477 --> 00:07:30.218
+Y el 12.
+
+00:07:34.642 --> 00:07:37.685
+Bien, entonces ahora lo que tenemos que
+hacer son los diagramas de Carnot
+
+00:07:38.446 --> 00:07:41.309
+asociados a cada uno
+
+00:07:43.310 --> 00:07:45.953
+de los flip-flops que voy a tener en la
+salida.
+
+00:07:45.973 --> 00:07:48.055
+00
+
+00:07:50.317 --> 00:07:50.357
+01
+
+00:07:50.894 --> 00:07:52.536
+1, 1 y 1, 0.
+
+00:07:52.556 --> 00:07:55.059
+0, 0.
+
+00:07:55.140 --> 00:07:56.762
+0, 1.
+
+00:07:56.782 --> 00:07:58.945
+1, 1 y 1, 0.
+
+00:07:59.886 --> 00:08:05.974
+Recuerden que solo puede haber un cambio
+entre valores adyacentes en el Carnot.
+
+00:08:05.994 --> 00:08:08.517
+Y acá vamos a poner Q3, Q2,
+
+00:08:09.999 --> 00:08:10.440
+Q1 y
+
+00:08:11.922 --> 00:08:12.362
+Q0.
+
+00:08:12.382 --> 00:08:14.505
+¿Sí?
+
+00:08:19.936 --> 00:08:25.083
+Y yo acá me gusta poner una indicación de
+dónde estoy para completarlo más rápido.
+
+00:08:25.103 --> 00:08:32.532
+1, 2, 3,
+
+00:08:32.552 --> 00:08:36.117
+0.
+
+00:08:36.137 --> 00:08:40.222
+1, 2, 3, 4, 5, 6, 7.
+
+00:08:40.242 --> 00:08:43.426
+Esto nomás me estoy poniendo una
+indicación de a qué número corresponde.
+
+00:08:43.466 --> 00:08:47.151
+El 1, 0, 0, 0 es el 8,
+
+00:08:48.352 --> 00:08:49.133
+9...
+
+00:08:49.552 --> 00:08:53.636
+10 y 11 tenemos el 12 el 13
+
+00:08:54.997 --> 00:09:01.143
+el 14 y el 15 eso no es importante lo que
+es importante es que en cada posición se
+
+00:09:01.423 --> 00:09:08.590
+ponga el valor que corresponde entonces en
+nuestro caso vamos a poner
+
+00:09:09.531 --> 00:09:12.393
+para q estamos evaluando la variable q3
+
+00:09:15.636 --> 00:09:19.440
+entonces
+
+00:09:22.053 --> 00:09:24.958
+Cuando, voy a ver los casos
+
+00:09:27.502 --> 00:09:29.445
+específicos y después veo el resto.
+
+00:09:30.768 --> 00:09:31.950
+Cuando Q3, perdón,
+
+00:09:33.893 --> 00:09:40.844
+cuando estoy en el estado 0010, es decir
+0010, que es este de acá abajo,
+
+00:09:40.945 --> 00:09:41.546
+que es el 2,
+
+00:09:42.908 --> 00:09:44.230
+Q3 vale 0.
+
+00:09:47.500 --> 00:09:52.647
+Cuando estoy en el estado 0011, Q3 vale 0
+también.
+
+00:09:52.667 --> 00:09:53.267
+0011,
+
+00:09:54.749 --> 00:09:55.650
+Q3 vale 0.
+
+00:09:57.072 --> 00:10:01.057
+Cuando estoy en el estado 0101, 0101,
+
+00:10:03.200 --> 00:10:05.643
+que es el 5, Q3 vale 0.
+
+00:10:07.906 --> 00:10:12.231
+Cuando estoy en el 0111, 0111,
+
+00:10:13.913 --> 00:10:15.195
+Q3 vale 1.
+
+00:10:17.572 --> 00:10:24.528
+Cuando estoy en el 1011, 1011, Q3
+
+00:10:24.728 --> 00:10:25.350
+vale 1.
+
+00:10:28.337 --> 00:10:29.981
+Y cuando estoy en el 1101,
+
+00:10:31.464 --> 00:10:34.551
+que es este, el 13, Q3 vale 0.
+
+00:10:36.877 --> 00:10:38.219
+Bien.
+
+00:10:38.239 --> 00:10:44.286
+Ahora, en el resto de los casos, cuando
+estoy en el 0000, vale X.
+
+00:10:44.346 --> 00:10:46.209
+Cuando estoy en el 0001, vale X.
+
+00:10:46.609 --> 00:10:49.273
+Y en todos los que no completé, vale X.
+
+00:10:50.454 --> 00:10:53.618
+Entonces, voy a completar con las X.
+
+00:11:01.829 --> 00:11:05.213
+Bueno, y ahora lo que tengo que pasar es
+hacer la agrupación.
+
+00:11:07.336 --> 00:11:12.541
+de cada uno entonces recuerden que tengo
+que agrupar lo más grande posible
+
+00:11:13.682 --> 00:11:17.866
+manteniendo las potencias de 2 y puedo
+agrupar con las x
+
+00:11:19.087 --> 00:11:23.812
+yo tengo que agrupar los 1 entonces en el
+caso de acá de este
+
+00:11:25.554 --> 00:11:28.977
+1 no puedo hacer un grupo con el 1 que
+está más a la derecha porque me quedaría
+
+00:11:29.037 --> 00:11:34.322
+un grupo de 6 entonces hago esta
+agrupación de 4 y después
+
+00:11:35.399 --> 00:11:37.401
+El otro 1 y la otra agrupación
+
+00:11:38.803 --> 00:11:40.405
+también con esas 4.
+
+00:11:43.549 --> 00:11:44.550
+Entonces Q3...
+
+00:11:48.995 --> 00:11:54.662
+La ecuación de Q3 va a ser...
+
+00:11:54.682 --> 00:11:55.503
+Va a ser Q2...
+
+00:11:58.746 --> 00:12:01.369
+Por... Q1...
+
+00:12:03.892 --> 00:12:04.393
+Más...
+
+00:12:06.702 --> 00:12:11.687
+Porque acá hay que ver cuál es el que no
+cambia, la variable que cambia desaparece
+
+00:12:11.727 --> 00:12:14.649
+y la que no cambia es la que se mantiene.
+
+00:12:14.669 --> 00:12:16.211
+Entonces Q2 se mantiene,
+
+00:12:17.672 --> 00:12:19.374
+aparece en este término.
+
+00:12:20.234 --> 00:12:23.077
+Y luego Q1 se mantiene, aparece en este
+término.
+
+00:12:23.798 --> 00:12:24.478
+En este caso
+
+00:12:26.660 --> 00:12:29.843
+Q3 aparece porque se mantiene
+
+00:12:33.586 --> 00:12:35.308
+por Q2 negado.
+
+00:12:38.798 --> 00:12:44.587
+Los dos aparecen, pero de los términos que
+están en Q1 y Q0 no aparece ninguno dado
+
+00:12:44.667 --> 00:12:47.392
+que todos cambian.
+
+00:12:54.703 --> 00:12:57.527
+Entonces esta es la ecuación que
+corresponde a
+
+00:12:59.050 --> 00:12:59.811
+Q3.
+
+00:13:06.845 --> 00:13:10.389
+Y ahora vamos a hacer lo mismo con cada
+uno de los otros.
+
+00:13:11.430 --> 00:13:15.034
+Lo siguiente no lo voy a explicar tanto
+porque es repetir el mismo proceso.
+
+00:13:17.277 --> 00:13:22.062
+Bueno, entonces ahora que ya escribí las
+ecuaciones de...
+
+00:13:22.082 --> 00:13:27.048
+Escribí los diagramas de Carnot en los
+otros tres próximos estados.
+
+00:13:27.809 --> 00:13:29.071
+Veamos esto.
+
+00:13:29.091 --> 00:13:29.511
+Así lo hicimos.
+
+00:13:32.005 --> 00:13:37.493
+el diagrama de Carnot al próximo estado de
+Q3 y ahora decimos lo mismo de Q2, de Q1 y
+
+00:13:37.513 --> 00:13:42.560
+de Q0 y lo que voy a hacer es empezar a
+agrupar para agrupar en Q2
+
+00:13:45.525 --> 00:13:47.768
+recuerden que en el diagrama de Carnot
+podemos
+
+00:13:49.971 --> 00:13:54.377
+agrupar los adyacentes así que estos dos
+nos quedarían juntos
+
+00:13:58.323 --> 00:14:01.708
+después nos queda un 1 sin agrupar
+
+00:14:02.313 --> 00:14:07.501
+que lo podemos agrupar con estos cuartos
+entonces
+
+00:14:09.163 --> 00:14:13.510
+la ecuación del estado siguiente del cubo
+siguiente sería
+
+00:14:22.624 --> 00:14:29.574
+estoy ahora en este primer término sufre
+negado porque no cambia y término negado
+
+00:14:30.195 --> 00:14:30.936
+que no cambia
+
+00:14:39.387 --> 00:14:46.996
+el otro término que es 2 negado
+
+00:14:47.016 --> 00:14:54.465
+por un 0
+
+00:14:54.485 --> 00:14:58.350
+ahora vamos a agrupar un 1
+
+00:15:01.033 --> 00:15:04.337
+hay dos 1 acá que los podemos agrupar y a
+8
+
+00:15:06.900 --> 00:15:09.343
+y también podemos agrupar este 1 que quedó
+
+00:15:09.931 --> 00:15:10.512
+formando
+
+00:15:12.033 --> 00:15:13.114
+otro grupo de ocho y
+
+00:15:15.016 --> 00:15:19.120
+este uno que está acá también lo podemos
+agrupar con otro grupo de ocho
+
+00:15:36.056 --> 00:15:38.959
+en realidad este grupo de ocho que está
+acá
+
+00:15:40.593 --> 00:15:42.095
+Ese no es necesario.
+
+00:15:46.861 --> 00:15:47.662
+Lo voy a eliminar.
+
+00:15:52.449 --> 00:15:53.951
+Voy a volver a marcar los que quedan.
+
+00:15:54.572 --> 00:16:03.343
+Queda este, porque en realidad este agarra
+a los tres unos y este otro que agarra
+
+00:16:03.363 --> 00:16:04.525
+al uno que faltaba.
+
+00:16:07.610 --> 00:16:10.533
+Entonces, en definitiva, la ecuación de q1
+es
+
+00:16:13.256 --> 00:16:13.657
+q2
+
+00:16:18.883 --> 00:16:19.984
+q2 solo porque
+
+00:16:21.465 --> 00:16:26.291
+acá es el que no cambia y acá cambian
+todos más
+
+00:16:27.632 --> 00:16:28.493
+el otro término
+
+00:16:31.717 --> 00:16:31.957
+que
+
+00:16:33.439 --> 00:16:33.599
+es
+
+00:16:35.661 --> 00:16:37.363
+el de este grupo de acá
+
+00:16:39.807 --> 00:16:47.098
+que va a ser Q0 negado.
+
+00:16:47.118 --> 00:16:52.466
+Y en este Q2 no es negado, perdón, porque
+está en 1, el valor.
+
+00:16:52.486 --> 00:16:54.188
+¿Sí?
+
+00:16:54.208 --> 00:16:59.095
+Vieron que cuanto más grande es el grupo
+que yo formo, menos términos aparecen
+
+00:17:01.880 --> 00:17:02.480
+en la ecuación.
+
+00:17:02.521 --> 00:17:06.126
+Y después vamos a agrupar Q0.
+
+00:17:07.768 --> 00:17:08.970
+Acá tenemos...
+
+00:17:09.997 --> 00:17:11.880
+hay varios unos que están todos juntos
+
+00:17:13.502 --> 00:17:18.750
+hay uno que está un poquito más lejos del
+otro lado entonces podemos
+
+00:17:20.753 --> 00:17:23.878
+agrupar a este que está lejos con estos
+cuatro
+
+00:17:25.781 --> 00:17:28.184
+y estos dos los voy a agrupar
+
+00:17:30.448 --> 00:17:36.477
+en el grupo en lo más grande que pueda que
+sería de esa manera entonces
+
+00:17:37.672 --> 00:17:40.076
+Uno de los términos sería Q3 negado
+
+00:17:42.940 --> 00:17:48.047
+por nada porque los otros se van.
+
+00:17:49.389 --> 00:17:50.771
+Y el otro término sería
+
+00:17:54.517 --> 00:17:55.519
+Q2 negado.
+
+00:17:56.340 --> 00:17:58.984
+Que es el que se mantiene entre esta
+columna y esta columna.
+
+00:18:03.831 --> 00:18:05.974
+Bueno, entonces nosotros ahora tenemos...
+
+00:18:07.760 --> 00:18:09.041
+las cuatro ecuaciones de
+
+00:18:10.563 --> 00:18:12.745
+entrada de cada uno de nuestros flip-flops
+
+00:18:15.668 --> 00:18:18.191
+y lo que nos queda entonces es armar el
+circuito
+
+00:18:19.492 --> 00:18:21.294
+a partir de las ecuaciones que obtuvimos.
+
+00:18:21.875 --> 00:18:26.299
+Para eso voy a borrar la tabla y voy a
+empezar a hacer el dibujo del circuito.
+
+00:18:27.080 --> 00:18:29.223
+El circuito va a contar con cuatro
+flip-flops.
+
+00:18:30.384 --> 00:18:31.465
+Uno va a ser Q3,
+
+00:18:33.427 --> 00:18:33.927
+Q2,
+
+00:18:35.609 --> 00:18:37.311
+Q1 y Q0.
+
+00:18:39.721 --> 00:18:41.263
+Los flip-flops son tipo D,
+
+00:18:42.906 --> 00:18:44.128
+que es lo que nos dice la letra.
+
+00:18:46.772 --> 00:18:48.415
+Vamos a tener D3,
+
+00:18:50.238 --> 00:18:50.658
+D2, D1.
+
+00:18:54.705 --> 00:18:54.985
+Bueno,
+
+00:18:57.169 --> 00:19:00.033
+en realidad le vamos a poner ese nombre a
+las salidas.
+
+00:19:00.053 --> 00:19:01.976
+Q3,
+
+00:19:03.198 --> 00:19:06.724
+Q2, Q1 y Q0.
+
+00:19:12.728 --> 00:19:16.514
+Cada uno va a tener su entrada de reloj.
+
+00:19:16.534 --> 00:19:18.156
+Y la entrada sí va a ser de 3,
+
+00:19:20.019 --> 00:19:20.440
+de 2,
+
+00:19:22.122 --> 00:19:23.484
+de 1 y de 0.
+
+00:19:28.171 --> 00:19:37.886
+La entrada de reloj.
+
+00:19:37.906 --> 00:19:39.428
+Va a haber una señal de clock.
+
+00:19:40.910 --> 00:19:44.336
+Y entonces ahora lo que tenemos que
+empezar a hacer es utilizar las ecuaciones
+
+00:19:44.376 --> 00:19:45.618
+para poner los valores
+
+00:19:52.869 --> 00:19:56.235
+que espera la entrada de cada free-flop
+para el funcionamiento esperado.
+
+00:19:56.936 --> 00:19:59.600
+Entonces Q3 es un OR
+
+00:20:02.966 --> 00:20:04.909
+de dos ANDs.
+
+00:20:13.546 --> 00:20:14.868
+Uno que es Q2 y
+
+00:20:17.952 --> 00:20:18.893
+otro que es Q1.
+
+00:20:18.914 --> 00:20:18.934
+Y
+
+00:20:21.197 --> 00:20:26.003
+después tenemos el propio Q3 con Q2
+negado.
+
+00:20:28.066 --> 00:20:31.151
+Por eso le ponemos la negación adelante.
+
+00:20:32.152 --> 00:20:34.836
+Después Q2, la ecuación de Q2
+
+00:20:36.418 --> 00:20:38.020
+es nuevamente un OR de
+
+00:20:39.622 --> 00:20:42.186
+dos expresiones AND negado.
+
+00:20:49.152 --> 00:20:51.896
+Que es Q3 negado, es decir que acá lleva
+la
+
+00:20:54.459 --> 00:20:56.241
+pelotita por Q1 negado.
+
+00:20:58.364 --> 00:21:03.451
+Q3, Q1 y después tenemos Q2 negado
+también.
+
+00:21:03.471 --> 00:21:03.491
+Y
+
+00:21:06.815 --> 00:21:07.796
+Q0 directo.
+
+00:21:11.040 --> 00:21:12.522
+Esa es la entrada de Q2.
+
+00:21:13.504 --> 00:21:18.450
+Ahora vamos a ver cómo es la entrada de
+Q1, que es solamente un ORN.
+
+00:21:23.611 --> 00:21:28.016
+Entre Q2 y Q0 negado.
+
+00:21:31.319 --> 00:21:34.382
+Le ponemos una vez más el símbolo para
+invertir Q0.
+
+00:21:34.402 --> 00:21:34.422
+Y
+
+00:21:36.805 --> 00:21:39.988
+finalmente Q0 que también es un OR
+
+00:21:42.470 --> 00:21:43.411
+de Q3
+
+00:21:46.875 --> 00:21:49.838
+negado con Q2 negado.
+
+00:21:58.357 --> 00:22:01.863
+Bien, entonces con esto completamos el
+circuito.
+
+00:22:01.883 --> 00:22:07.132
+Nos falta solo poner una señal de reset
+para darle un valor inicial.
+
+00:22:08.454 --> 00:22:12.421
+Recuerden que entonces este valor de Q3 es
+el mismo que aparece acá.
+
+00:22:14.344 --> 00:22:18.070
+Este valor de Q2 es el que aparece en las
+distintas señales.
+
+00:22:18.185 --> 00:22:23.271
+O sea, si el cable tiene el mismo nombre,
+es como si fuera el mismo cable.
+
+00:22:23.812 --> 00:22:30.340
+Entonces, por dar un ejemplo de
+funcionamiento, en la entrada Q3 se van a
+
+00:22:30.460 --> 00:22:31.501
+presentar estos valores.
+
+00:22:32.282 --> 00:22:37.188
+Pero estos valores solo se van a
+transmitir a la salida cuando venga el
+
+00:22:37.248 --> 00:22:40.412
+flanco de subida en la señal de reloj.
+
+00:22:43.463 --> 00:22:48.869
+En ese momento estos valores se van a
+transmitir a la salida llevando a Q3 al
+
+00:22:48.949 --> 00:22:51.352
+nuevo valor que nosotros queríamos según
+nuestra tabla.
+
+00:22:51.932 --> 00:22:53.594
+Y lo mismo va a pasar con los otros.
+
+00:22:55.336 --> 00:23:00.562
+Lo único que faltaría es incorporarle una
+señal de reset que lo lleve, por ejemplo,
+
+00:23:00.582 --> 00:23:01.963
+al valor inicial 2.
+
+00:23:03.425 --> 00:23:03.926
+Entonces
+
+00:23:05.768 --> 00:23:10.753
+los flip-flops tienen dos entradas, una de
+preset y una de reset, de clear.
+
+00:23:10.784 --> 00:23:13.769
+Perdón, clear lo lleva a 0, preset lo
+lleva a 1.
+
+00:23:14.811 --> 00:23:15.973
+Entonces en nuestro caso
+
+00:23:17.355 --> 00:23:17.916
+vamos a
+
+00:23:21.141 --> 00:23:23.786
+hacer un AND con una señal de reset.
+
+00:23:25.128 --> 00:23:27.532
+En realidad vamos a poner la señal de
+reset directo,
+
+00:23:29.014 --> 00:23:30.717
+que es un poco más práctico.
+
+00:23:33.683 --> 00:23:40.472
+Entonces queremos que la señal de reset me
+presente en la salida 0010.
+
+00:23:42.575 --> 00:23:48.102
+Que eso va a poner al flip-flop en el
+estado 2, que equivale al valor 2.
+
+00:23:49.003 --> 00:23:56.193
+Entonces el reset en este caso tendría que
+ir al 0, o sea al clear
+
+00:23:57.354 --> 00:23:58.015
+del flip-flop.
+
+00:24:01.439 --> 00:24:02.661
+Acá va el reset.
+
+00:24:04.632 --> 00:24:06.514
+En este caso también tiene que ir
+
+00:24:07.915 --> 00:24:11.519
+al reset.
+
+00:24:11.539 --> 00:24:13.541
+En este caso el clear también va
+
+00:24:17.666 --> 00:24:19.708
+al reset.
+
+00:24:19.728 --> 00:24:25.754
+Y en este caso lo vamos a poner en la
+señal de preset que suele estar arriba en
+
+00:24:25.794 --> 00:24:26.315
+el dibujo.
+
+00:24:27.516 --> 00:24:28.517
+Este sería el preset.
+
+00:24:31.080 --> 00:24:33.222
+Y acá ponemos nuestra señal reset.
+
+00:24:36.998 --> 00:24:39.544
+Bueno, y con esto sí completamos el
+
+00:24:42.150 --> 00:24:43.733
+circuito del contador que
+
+00:24:45.197 --> 00:24:46.540
+pasa por los números primos.
+
+00:24:49.406 --> 00:24:50.569
+Bueno, esto es todo.
+

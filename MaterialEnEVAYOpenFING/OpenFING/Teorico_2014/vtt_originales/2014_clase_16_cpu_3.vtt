@@ -1,0 +1,5841 @@
+WEBVTT
+
+00:00:19.538 --> 00:00:21.300
+La preocupación es porque
+
+00:00:22.742 --> 00:00:22.862
+hoy
+
+00:00:24.063 --> 00:00:25.545
+vamos a tratar un tema que es
+
+00:00:27.487 --> 00:00:29.530
+leíble en las notas,
+
+00:00:30.992 --> 00:00:32.093
+no tiene demasiadas dificultades.
+
+00:00:32.213 --> 00:00:36.899
+A partir del día lunes
+
+00:00:38.901 --> 00:00:40.883
+arrancamos uno de los temas complejos.
+
+00:00:40.903 --> 00:00:44.888
+¿Se acuerdan cuando empezamos a presentar
+esta materia?
+
+00:00:44.928 --> 00:00:49.073
+Dijimos que había dos temas complicados.
+
+00:00:50.065 --> 00:00:51.046
+¿Alguien se acuerda cuáles eran?
+
+00:00:53.390 --> 00:00:56.895
+Reparación interna de datos, que ya lo
+dimos al principio, e interrupciones.
+
+00:00:57.155 --> 00:01:00.520
+Bueno, a partir del lunes vemos
+interrupciones.
+
+00:01:01.381 --> 00:01:07.851
+Con lo cual, yo les sugiero que vengan,
+primero ustedes, y que además les avisen a
+
+00:01:07.911 --> 00:01:09.793
+los compañeros que no están el día de hoy
+acá,
+
+00:01:11.236 --> 00:01:12.277
+que traten
+
+00:01:14.060 --> 00:01:17.204
+de venir especialmente porque es la
+oportunidad de hacer preguntas y sacarse
+
+00:01:17.324 --> 00:01:18.486
+las dudas que puedan tener.
+
+00:01:20.305 --> 00:01:27.393
+Porque al igual que el tema... Al igual
+
+00:01:27.513 --> 00:01:31.939
+que el tema de representación interna de
+datos, el tema de interrupciones tiene la
+
+00:01:32.039 --> 00:01:35.263
+dificultad adicional que parece fácil.
+
+00:01:35.643 --> 00:01:37.165
+En realidad no hay mucho que decir.
+
+00:01:38.326 --> 00:01:40.649
+Es un tema muy conceptual.
+
+00:01:40.909 --> 00:01:41.590
+Es un tema que...
+
+00:01:42.491 --> 00:01:46.716
+Solo va a ser muy difícil que me
+entiendas.
+
+00:01:48.879 --> 00:01:50.160
+O sea, si nadie de otros lo explica...
+
+00:01:50.849 --> 00:01:54.614
+Es realmente complejo de asimilar.
+
+00:01:56.477 --> 00:01:57.939
+Pero bueno, hoy es hoy.
+
+00:01:57.959 --> 00:01:59.541
+Y en definitiva,
+
+00:02:02.044 --> 00:02:04.207
+volviendo de este receso,
+
+00:02:07.812 --> 00:02:08.272
+ustedes
+
+00:02:09.634 --> 00:02:17.164
+avanzaron con Gustavo hasta terminar lo
+que es organización del CPU.
+
+00:02:17.184 --> 00:02:19.067
+Ustedes vieron, si no me equivoco,
+
+00:02:19.688 --> 00:02:21.330
+toda parte de microprogramación.
+
+00:02:21.370 --> 00:02:27.296
+Nosotros hemos llegado en la última clase
+que estuvieron conmigo hasta ver cómo
+
+00:02:27.356 --> 00:02:28.738
+estaba construido
+
+00:02:30.259 --> 00:02:36.826
+el ejemplo que tomamos aquí en el curso,
+que es el de Tanning Bound, la famosa
+
+00:02:36.886 --> 00:02:38.748
+arquitectura organización MIC-1.
+
+00:02:38.768 --> 00:02:40.370
+Y se acuerda que
+
+00:02:41.811 --> 00:02:45.355
+habíamos visto los distintos componentes,
+los registros, la luz.
+
+00:02:45.555 --> 00:02:48.278
+Y bueno, la unidad de control estaba por
+allí.
+
+00:02:49.608 --> 00:02:51.610
+Y luego con Gustavo
+
+00:02:52.992 --> 00:02:59.479
+vieron concretamente la implementación
+microprogramada, que es la que propone
+
+00:02:59.580 --> 00:03:01.422
+Tannemann para esa arquitectura,
+
+00:03:03.003 --> 00:03:09.731
+que, digamos, tiene la ventaja de estar
+documentada, hay un libro que, o más de un
+
+00:03:09.771 --> 00:03:14.357
+libro, no lea que lo tiene, tiene la
+ventaja de ser simple, tiene la ventaja,
+
+00:03:15.878 --> 00:03:16.459
+digamos...
+
+00:03:16.709 --> 00:03:21.318
+de naturales estructuras demasiado
+complejas para la cual se puede dar en un
+
+00:03:21.359 --> 00:03:22.365
+curso introductorio.
+
+00:03:23.611 --> 00:03:28.357
+Tiene la desventaja de que es media
+trucosa, por decirlo así.
+
+00:03:28.397 --> 00:03:31.260
+La forma que decodifica es realmente rara.
+
+00:03:31.761 --> 00:03:36.286
+Ustedes no piensen que eso que hace BIC1
+para decodificar una instrucción es lo que
+
+00:03:36.326 --> 00:03:37.788
+se hace en la práctica, en la realidad.
+
+00:03:38.829 --> 00:03:39.530
+Nada que ver.
+
+00:03:40.150 --> 00:03:44.616
+Eso de andar shifteando y mirando el bit
+más significativo con el signo, el halo,
+
+00:03:44.636 --> 00:03:50.783
+no sé qué, y definiendo los altos de las
+microinstrucciones en función de eso,
+
+00:03:51.505 --> 00:03:52.666
+Nadie lo hace.
+
+00:03:52.686 --> 00:03:53.627
+Solamente está
+
+00:03:55.309 --> 00:03:58.092
+CPU educativa, por decirlo así.
+
+00:03:58.112 --> 00:03:59.754
+Que bueno.
+
+00:03:59.774 --> 00:04:02.177
+De ese punto, digamos, en todo caso,
+enseña cosas
+
+00:04:03.438 --> 00:04:06.562
+que no se corresponden con la práctica
+real.
+
+00:04:06.582 --> 00:04:08.084
+Pero, en fin.
+
+00:04:08.104 --> 00:04:10.166
+Bueno.
+
+00:04:10.186 --> 00:04:14.731
+Con las microinstrucciones, la
+microprogramación, todo eso que vieron la
+
+00:04:14.791 --> 00:04:19.977
+vez pasada, cerramos el paréntesis
+
+00:04:20.699 --> 00:04:21.920
+que habíamos abierto.
+
+00:04:24.043 --> 00:04:28.848
+Dejá abierto, por favor, porque si no va a
+haber ruido infernal de puertas
+
+00:04:28.908 --> 00:04:31.911
+abriéndose.
+
+00:04:31.931 --> 00:04:36.736
+Cerramos ese paréntesis que dijimos que
+íbamos a tener de ir hacia adentro de la
+
+00:04:36.897 --> 00:04:41.481
+CPU, ir hacia la interna para ver cómo es
+que armábamos
+
+00:04:44.545 --> 00:04:49.390
+los componentes, los bloques constitutivos
+de la CPU,
+
+00:04:50.399 --> 00:04:55.788
+Y ahora volvemos a trabajar sobre la
+macroarquitectura, sobre la arquitectura
+
+00:04:55.808 --> 00:04:56.970
+que el programador ve.
+
+00:04:58.272 --> 00:05:01.938
+Volvemos a retomar, digamos, la
+aproximación que habíamos
+
+00:05:03.200 --> 00:05:08.348
+comenzado cuando llegamos a definir la
+arquitectura de Von Neumann y que es la
+
+00:05:08.388 --> 00:05:10.151
+que nos va a acompañar de aquí en más
+
+00:05:11.774 --> 00:05:12.916
+en lo que es
+
+00:05:14.318 --> 00:05:15.300
+el resto del curso.
+
+00:05:15.360 --> 00:05:16.221
+Entonces...
+
+00:05:17.315 --> 00:05:20.880
+Salgan algunos detalles de cómo se
+implementan cosas como el pipeline, cosas
+
+00:05:20.900 --> 00:05:22.663
+de la jerarquía de memoria que vamos a ver
+más al final.
+
+00:05:23.584 --> 00:05:28.031
+Ahora vamos a volver a los elementos
+constitutivos de la arquitectura de Von
+
+00:05:28.051 --> 00:05:28.411
+Neumann.
+
+00:05:29.773 --> 00:05:33.679
+Y se acuerdan que la arquitectura de Von
+Neumann definía para una computadora tres
+
+00:05:34.721 --> 00:05:37.885
+grandes bloques, tres grandes subsistemas.
+
+00:05:37.905 --> 00:05:39.428
+¿Cuáles eran?
+
+00:05:39.448 --> 00:05:45.577
+¿La memoria?
+
+00:05:45.597 --> 00:05:45.837
+¿La memoria?
+
+00:05:46.778 --> 00:05:50.605
+CPU y la entrada-salida.
+
+00:05:50.625 --> 00:05:50.866
+Perfecto.
+
+00:05:50.906 --> 00:05:57.578
+Ya vimos la memoria en su momento, ya
+vimos la CPU en su momento, o sea, en las
+
+00:05:57.638 --> 00:06:01.926
+últimas clases estuvimos viendo la CPU,
+nos queda para ver entrada-salida.
+
+00:06:02.587 --> 00:06:05.833
+Y efectivamente de eso se trata el tema de
+hoy.
+
+00:06:16.073 --> 00:06:17.815
+Entonces recordemos el diagrama.
+
+00:06:19.798 --> 00:06:24.143
+CPU.
+
+00:06:24.163 --> 00:06:24.724
+Memoria.
+
+00:06:24.744 --> 00:06:43.266
+¿Cuál
+
+00:06:43.286 --> 00:06:44.528
+es la función...
+
+00:06:46.010 --> 00:06:50.417
+que en la arquitectura de Von Neumann y en
+general en cualquier otra arquitectura que
+
+00:06:50.478 --> 00:06:52.401
+uno pudiera imaginarse,
+
+00:06:53.963 --> 00:06:56.187
+tiene este subsistema de entrada-salida.
+
+00:06:56.207 --> 00:06:57.990
+¿Qué es lo que hace la entrada-salida?
+
+00:06:59.433 --> 00:07:00.695
+Interacción con el usuario.
+
+00:07:00.715 --> 00:07:01.316
+Exacto.
+
+00:07:01.336 --> 00:07:05.743
+Interacción con el usuario, con el mundo
+exterior, digamos.
+
+00:07:05.763 --> 00:07:09.750
+Estrictamente hablando, la entrada-salida
+no participa de la ejecución de los
+
+00:07:09.810 --> 00:07:10.431
+programas.
+
+00:07:11.508 --> 00:07:14.973
+Los programas podrían ser autocontenidos
+entre la CPU y la memoria.
+
+00:07:15.033 --> 00:07:19.961
+Yo voy a buscar instrucciones, las
+ejecuto, computo resultados, los guardo en
+
+00:07:19.981 --> 00:07:21.663
+la memoria y así todo el mundo felices.
+
+00:07:21.703 --> 00:07:26.591
+El programa termina, hace todo el
+procesamiento de los datos que están en la
+
+00:07:26.651 --> 00:07:30.116
+memoria y transforma o, digamos,
+
+00:07:31.718 --> 00:07:36.445
+cambia la memoria por otros valores, o
+sea, altera el contenido de la memoria
+
+00:07:36.626 --> 00:07:38.308
+para que el programa...
+
+00:07:38.761 --> 00:07:45.030
+para que esa porción de memoria refleje el
+resultado del programa, que es la
+
+00:07:45.130 --> 00:07:48.054
+manipulación de la información que estaba
+almacenado previamente.
+
+00:07:49.736 --> 00:07:50.537
+Hasta ahí, nada.
+
+00:07:51.118 --> 00:07:51.959
+CPU, memoria.
+
+00:07:51.979 --> 00:07:53.061
+¿Pero qué pasa?
+
+00:07:53.922 --> 00:07:57.647
+Como decíamos, las computadoras, el
+objetivo es usarlas.
+
+00:07:57.667 --> 00:08:01.792
+Y para usar las computadoras necesito
+interactuar con ellas.
+
+00:08:02.173 --> 00:08:05.157
+Los humanos necesitamos interactuar con
+ellas, con lo cual...
+
+00:08:06.014 --> 00:08:10.220
+Mientras los seres humanos no
+desarrollemos habilidades que nos
+
+00:08:10.280 --> 00:08:16.990
+permitan, digamos, interpretar
+directamente las señales eléctricas que
+
+00:08:17.411 --> 00:08:20.896
+funcionan o que circulan dentro de una
+computadora, vamos a precisar
+
+00:08:22.238 --> 00:08:29.089
+de un transductor, algo que me pase de,
+
+00:08:29.409 --> 00:08:30.811
+digamos, un ambiente
+
+00:08:32.093 --> 00:08:33.355
+al otro, el ambiente...
+
+00:08:33.925 --> 00:08:38.171
+de la electrónica, ese ambiente que
+eventualmente en el futuro será la óptica,
+
+00:08:38.271 --> 00:08:41.696
+pero que por ahora es electrónica, a un
+ambiente donde
+
+00:08:43.138 --> 00:08:44.180
+tengamos elementos que
+
+00:08:45.401 --> 00:08:49.667
+puedan interactuar, por ejemplo, con los
+sentidos del ser humano, o sea, con la
+
+00:08:49.747 --> 00:08:51.590
+vista en particular,
+
+00:08:53.573 --> 00:08:54.734
+eventualmente con el oído,
+
+00:08:56.457 --> 00:09:00.102
+y que a su vez nos permitan, mediante
+algún
+
+00:09:00.993 --> 00:09:03.718
+dispositivo mecánico poder
+
+00:09:06.182 --> 00:09:10.529
+nosotros a su vez afectar a la
+computadora.
+
+00:09:10.549 --> 00:09:11.330
+Eso es lo que
+
+00:09:13.374 --> 00:09:15.698
+es responsabilidad de la entrada-salida.
+
+00:09:18.422 --> 00:09:18.963
+Entonces,
+
+00:09:20.686 --> 00:09:21.668
+antes de entrar,
+
+00:09:23.932 --> 00:09:27.017
+antes de avanzar más sobre la
+
+00:09:27.419 --> 00:09:32.906
+cómo es que vamos a, desde la
+programación, desde lo que podríamos
+
+00:09:33.006 --> 00:09:37.812
+decir, la visión que tiene el programador
+de bajo nivel, del lenguaje de máquina, de
+
+00:09:37.853 --> 00:09:42.458
+la entrada y salida, antes de definir cómo
+es que vamos a comunicarnos a nivel de
+
+00:09:42.559 --> 00:09:45.242
+programación con ese subsistema,
+
+00:09:47.145 --> 00:09:53.473
+conviene detenernos en algo que hasta
+ahora no hemos profundizado, que es el
+
+00:09:53.553 --> 00:09:55.215
+sistema de interconexión.
+
+00:09:56.242 --> 00:09:58.084
+O sea, los tres subsistemas, CPU,
+
+00:09:59.946 --> 00:10:02.629
+memoria y entrada y salida, están
+interconectados
+
+00:10:03.950 --> 00:10:06.032
+por estas flechas del diagrama.
+
+00:10:06.252 --> 00:10:07.454
+Bueno, ¿qué son estas flechas?
+
+00:10:08.555 --> 00:10:11.978
+Esas flechas son los... es el bus o buses.
+
+00:10:13.180 --> 00:10:15.482
+Aquí a veces se usa el singular o se usa
+el plural.
+
+00:10:20.707 --> 00:10:25.292
+¿Por qué se llama bus?
+
+00:10:25.312 --> 00:10:26.113
+Bueno, la palabra...
+
+00:10:28.017 --> 00:10:34.264
+tienen significado de que estos tipos de
+sistemas de interconexión, que básicamente
+
+00:10:34.344 --> 00:10:39.330
+lo que hacen es permitir el flujo de las
+señales eléctricas y por tanto el flujo de
+
+00:10:39.370 --> 00:10:43.816
+los bits de la información que está
+representada en señales eléctricas, entran
+
+00:10:43.836 --> 00:10:45.458
+a distintas partes de la computadora.
+
+00:10:47.840 --> 00:10:54.328
+Y como en definitiva, estas conexiones
+adoptan muchas veces la forma de
+
+00:10:55.253 --> 00:11:00.120
+o líneas o lo que sea, conectores,
+conductores, que recorren todos los
+
+00:11:00.220 --> 00:11:01.001
+componentes, de
+
+00:11:02.803 --> 00:11:04.465
+ahí reciben el nombre de bus.
+
+00:11:05.807 --> 00:11:11.895
+Es algo que recorre todas las partes de la
+computadora para lograr interconectarlo.
+
+00:11:15.020 --> 00:11:20.327
+A su vez, este bus de interconexión de los
+subsistemas de la computadora puede
+
+00:11:20.387 --> 00:11:24.973
+separarse en tres buses o en tres
+sub-buses, como quieran verlo.
+
+00:11:26.017 --> 00:11:30.986
+Entonces, tenemos un bus
+
+00:11:32.769 --> 00:11:38.419
+de dirección, tenemos un bus
+
+00:11:39.982 --> 00:11:40.603
+de datos y
+
+00:11:43.689 --> 00:11:44.670
+tenemos un bus
+
+00:11:46.494 --> 00:11:47.215
+de control.
+
+00:11:55.852 --> 00:11:57.334
+Uno puede modelizar
+
+00:12:03.843 --> 00:12:10.252
+que sobre este bus, en realidad sobre este
+conjunto de buses, el bus de dirección, de
+
+00:12:10.292 --> 00:12:11.133
+datos y de control,
+
+00:12:12.335 --> 00:12:16.661
+van a ocurrir transacciones que consisten
+en intercambio de información, en
+
+00:12:17.923 --> 00:12:23.590
+pasaje de bits de un subsistema o de un
+elemento, de un componente de la
+
+00:12:23.610 --> 00:12:24.812
+computadora a otro.
+
+00:12:26.058 --> 00:12:30.624
+O sea, en el buzo ocurren transferencias
+de información, ocurren transacciones que
+
+00:12:31.305 --> 00:12:39.475
+consisten en mover cierto número de bits
+de un lado hacia otro.
+
+00:12:39.495 --> 00:12:39.575
+¿OK?
+
+00:12:39.595 --> 00:12:46.544
+Entonces, a partir de ese modelo, a partir
+de esa
+
+00:12:46.624 --> 00:12:49.208
+consideración de, bueno, ¿para qué sirve
+esto?
+
+00:12:49.228 --> 00:12:50.209
+¿Para qué se usa?
+
+00:12:52.417 --> 00:12:55.883
+El bus de dirección lo que establece
+
+00:12:57.105 --> 00:12:57.345
+es
+
+00:12:58.567 --> 00:13:05.839
+la identificación de dónde va a ocurrir
+esa transacción.
+
+00:13:09.746 --> 00:13:11.689
+O sea, identifica
+
+00:13:13.332 --> 00:13:15.235
+el lugar físico
+
+00:13:17.510 --> 00:13:22.676
+en uno de los dos participantes de la
+transacción donde va a ocurrir la
+
+00:13:22.716 --> 00:13:23.157
+transacción.
+
+00:13:26.861 --> 00:13:30.045
+En general, en las transacciones que
+ocurren en estos buses, en las
+
+00:13:30.065 --> 00:13:35.993
+transferencias que ocurren en estos buses,
+las dos entidades que participan,
+
+00:13:37.715 --> 00:13:41.359
+porque si hay comunicación, obviamente hay
+dos extremos de comunicación,
+
+00:13:43.362 --> 00:13:46.065
+uno es el que controla
+
+00:13:46.467 --> 00:13:52.837
+en ese momento la transacción y otro es el
+que la obedece las órdenes.
+
+00:13:52.857 --> 00:13:58.065
+O sea, hay en cada transacción, en cada
+instante, cuando ocurre una transacción de
+
+00:13:58.125 --> 00:14:00.248
+transferencia, una relación jerárquica.
+
+00:14:00.989 --> 00:14:07.720
+Uno es el que controla la comunicación y
+otro es pasivo en esa transacción.
+
+00:14:07.740 --> 00:14:11.405
+Lo cual no quiere decir que esa relación
+no sea inversa en otro caso.
+
+00:14:11.906 --> 00:14:14.550
+En principio, en cada transacción ocurre
+eso.
+
+00:14:14.969 --> 00:14:22.299
+Entonces, el que controla la transición en
+el bus de direcciones indica el lugar
+
+00:14:22.620 --> 00:14:25.964
+dentro del otro subsistema donde quiere
+hacer la transacción.
+
+00:14:26.205 --> 00:14:26.846
+La dirección
+
+00:14:28.308 --> 00:14:34.897
+donde quiere leer o escribir información,
+que son básicamente las dos transferencias
+
+00:14:34.977 --> 00:14:35.358
+posibles.
+
+00:14:35.378 --> 00:14:40.044
+La transferencia puede ser en un sentido o
+en el otro.
+
+00:14:40.064 --> 00:14:44.250
+Puedo intentar leer información desde la
+entidad...
+
+00:14:44.888 --> 00:14:50.183
+que se llama esclavo en esa relación a la
+entidad maestra, la entidad que controla
+
+00:14:50.323 --> 00:14:55.056
+la transacción, o puedo querer escribir,
+con lo cual la transferencia es desde el
+
+00:14:55.076 --> 00:14:59.488
+que controla la transacción a quien es
+controlado en la misma.
+
+00:15:01.561 --> 00:15:04.925
+Entonces, el bus de direcciones lo que
+establece es la dirección de donde se va a
+
+00:15:04.945 --> 00:15:06.267
+hacer esa transferencia.
+
+00:15:06.647 --> 00:15:08.109
+¿Qué es el bus de datos?
+
+00:15:08.990 --> 00:15:13.716
+El bus de datos son las líneas, los
+conductores de información, de señales
+
+00:15:13.756 --> 00:15:17.741
+eléctricas, que en definitiva permiten
+llevar información, por el cual va a
+
+00:15:17.781 --> 00:15:21.625
+circular esa información que va a ser
+movida de un lado a otro.
+
+00:15:23.908 --> 00:15:27.973
+Y el bus de control, en definitiva, lo que
+es...
+
+00:15:28.713 --> 00:15:34.920
+Es un conjunto también de señales, señales
+booleanas, que están en definitiva
+
+00:15:34.960 --> 00:15:37.223
+implementadas como señales eléctricas,
+
+00:15:39.145 --> 00:15:43.750
+que hacen, justamente como el nombre lo
+dice, el control de la comunicación.
+
+00:15:45.552 --> 00:15:48.936
+Por ejemplo, el control más básico es el
+que dice en qué sentido es la
+
+00:15:48.976 --> 00:15:51.819
+transferencia, si va a ir como escritura o
+como lectura.
+
+00:15:51.899 --> 00:15:55.463
+Es una línea de control que se llama
+típicamente read-write.
+
+00:15:57.383 --> 00:15:58.745
+Ya lo habíamos visto para las memorias.
+
+00:15:58.765 --> 00:16:01.050
+¿Se acuerdan de la entrada de ReadWrite
+que tienen las memorias RAM?
+
+00:16:02.392 --> 00:16:08.303
+Bueno, eso cuando la memoria RAM está
+conectada a la CPU, esa entrada va
+
+00:16:08.363 --> 00:16:13.372
+conectado a una de las tantas señales de
+control que la CPU tiene para manejar la
+
+00:16:13.432 --> 00:16:18.561
+transacción.
+
+00:16:18.581 --> 00:16:20.725
+Bien, en buses más complejos hay...
+
+00:16:21.008 --> 00:16:25.893
+Pedidos de interrupción, hay cosas que
+vamos a ver más adelante.
+
+00:16:25.913 --> 00:16:30.218
+Otorgamiento de interrupción, pedido de
+acceso al bus, otorgamiento del acceso al
+
+00:16:30.278 --> 00:16:30.639
+bus.
+
+00:16:32.300 --> 00:16:33.161
+No sé, bueno.
+
+00:16:33.181 --> 00:16:38.107
+Otra cantidad de cosas que pueden haber o
+que pueden ser requeridos para controlar
+
+00:16:38.147 --> 00:16:42.312
+la transacción que ocurre en esa
+transferencia de información
+
+00:16:44.734 --> 00:16:48.338
+que se desarrolla utilizando el bus de
+interconexión.
+
+00:16:49.640 --> 00:16:50.020
+¿OK?
+
+00:16:51.518 --> 00:16:51.878
+¿Sí?
+
+00:16:51.898 --> 00:16:56.304
+¿Estamos de acuerdo?
+
+00:16:56.324 --> 00:17:12.285
+Bien.
+
+00:17:12.305 --> 00:17:15.669
+Los buses también fueron pensados o fueron
+diseñados
+
+00:17:16.931 --> 00:17:21.036
+para permitir expandir los sistemas, para
+poder agregar cosas.
+
+00:17:22.130 --> 00:17:27.458
+circuitos agregando tarjetas, agregando
+placas de circuito a una computadora.
+
+00:17:32.165 --> 00:17:32.765
+Por eso,
+
+00:17:35.810 --> 00:17:36.331
+un bus,
+
+00:17:37.833 --> 00:17:40.897
+para ser definido, para ser especificado,
+
+00:17:42.459 --> 00:17:48.929
+las características que definen un bus y
+permiten decir, bueno, esta parte o este
+
+00:17:49.049 --> 00:17:51.833
+banco de memoria, esta CPU o esta...
+
+00:17:52.015 --> 00:17:57.585
+unidad de disco, no sé qué, no importa,
+piensen en cualquier disparate,
+
+00:17:59.368 --> 00:18:06.320
+funciona en este bus porque sigue estas
+reglas, sigue esta especificación.
+
+00:18:07.702 --> 00:18:09.525
+La especificación de un bus
+
+00:18:11.969 --> 00:18:13.993
+tiene tres elementos
+
+00:18:15.816 --> 00:18:16.437
+básicos.
+
+00:18:24.989 --> 00:18:27.272
+tiene una especificación mecánica,
+
+00:18:29.315 --> 00:18:30.977
+una especificación eléctrica
+
+00:18:33.641 --> 00:18:36.505
+y una especificación de protocolo de
+comunicación.
+
+00:18:51.185 --> 00:18:51.286
+Bien.
+
+00:18:51.306 --> 00:18:54.490
+¿Qué es la especificación mecánica del
+bus?
+
+00:18:55.938 --> 00:18:58.882
+es la que tiene que ver con los
+conectores,
+
+00:19:00.444 --> 00:19:03.108
+con la forma que se conecta
+
+00:19:04.750 --> 00:19:04.930
+un
+
+00:19:06.372 --> 00:19:14.323
+circuito que quiere insertarse en ese
+sistema de uso.
+
+00:19:14.343 --> 00:19:20.211
+Entonces ahí estarán definidas las
+características mecánicas de los contactos
+
+00:19:20.271 --> 00:19:24.797
+del conector, qué dimensión tiene, cuántos
+pinitos tiene, cuántas patitas tiene,
+
+00:19:25.047 --> 00:19:31.156
+De qué tamaño son, de qué forma, si son
+cilíndricas, si son chatas, si son... De
+
+00:19:31.196 --> 00:19:37.946
+lo que sea.
+
+00:19:37.966 --> 00:19:39.008
+Para ir fijando ideas.
+
+00:19:41.151 --> 00:19:42.513
+¿Ustedes conocen algún bus?
+
+00:19:44.255 --> 00:19:48.602
+No me digan el 192 y esas cosas, no.
+
+00:19:48.622 --> 00:19:50.885
+Bus de computadoras.
+
+00:19:50.905 --> 00:19:50.985
+PCI.
+
+00:19:51.005 --> 00:19:51.245
+PCI.
+
+00:19:51.266 --> 00:19:51.967
+¿No?
+
+00:19:51.987 --> 00:19:52.287
+¿No?
+
+00:19:53.363 --> 00:19:57.648
+Ustedes saben, ya les adelanto, que hay
+muchos PCI.
+
+00:19:58.989 --> 00:20:04.415
+Está el PCI original y está el PCI
+Express.
+
+00:20:06.577 --> 00:20:07.939
+Si yo compro una tarjeta PCI,
+
+00:20:09.240 --> 00:20:15.487
+¿estoy seguro que la puedo usar en mi
+computadora?
+
+00:20:15.507 --> 00:20:17.269
+No.
+
+00:20:17.289 --> 00:20:17.609
+¿Por qué?
+
+00:20:17.629 --> 00:20:19.371
+¿Qué me tengo que fijar?
+
+00:20:21.967 --> 00:20:24.210
+Bueno, que la placa tenga PCI, pero no
+solamente eso.
+
+00:20:24.230 --> 00:20:28.455
+Ustedes deben saber qué PCI tiene, ¿no?
+
+00:20:28.475 --> 00:20:36.165
+Si es PCI del viejo, por decirlo así, el
+PCI 1.0, 2.0, o si es PCI Express,
+
+00:20:36.185 --> 00:20:38.468
+o sin entrar el PCI compacto, que ese es
+otro todavía.
+
+00:20:39.629 --> 00:20:44.055
+Pero además del PCI Express, ¿cuántas
+variantes tiene?
+
+00:20:44.075 --> 00:20:44.656
+Cuatro.
+
+00:20:45.116 --> 00:20:48.160
+El X1, el X4, el X8, el X6.
+
+00:20:48.899 --> 00:20:55.510
+Y si yo compro una tarjeta X16 y mi
+motherboard, mi computadora, no tiene un
+
+00:20:55.630 --> 00:20:58.695
+slot, un conector para eso,
+
+00:21:01.259 --> 00:21:01.740
+no, no funciona.
+
+00:21:04.605 --> 00:21:07.189
+Entonces, ese conector
+
+00:21:09.352 --> 00:21:14.461
+que está en la placa madre de la
+computadora es parte de la especificación
+
+00:21:14.481 --> 00:21:15.362
+del bus PCI.
+
+00:21:17.333 --> 00:21:25.161
+Si mi tarjeta no tiene la forma adecuada
+para insertarse en ese conector, no
+
+00:21:25.241 --> 00:21:26.463
+voy a poder enchufarla.
+
+00:21:28.725 --> 00:21:29.286
+Por tanto,
+
+00:21:31.068 --> 00:21:38.435
+el conector es parte del diseño, es parte
+de la especificación técnica del bus, PCI
+
+00:21:38.535 --> 00:21:40.978
+o cualquier otro bus que haya en la
+vuelta.
+
+00:21:42.882 --> 00:21:47.868
+Bien, también tenemos que un bus está
+caracterizado, está especificado
+
+00:21:49.770 --> 00:21:50.311
+por una
+
+00:21:52.634 --> 00:21:54.396
+especificación eléctrica.
+
+00:21:54.416 --> 00:21:55.978
+¿Qué quiere decir esto?
+
+00:21:55.998 --> 00:22:02.966
+Bueno, ustedes saben
+
+00:22:03.286 --> 00:22:03.547
+que
+
+00:22:06.931 --> 00:22:08.873
+los bits, los unos y los ceros,
+
+00:22:10.507 --> 00:22:14.232
+son llevados a señales eléctricas.
+
+00:22:17.056 --> 00:22:17.957
+Típicamente,
+
+00:22:19.199 --> 00:22:25.347
+el valor cero de un bit se representa por
+un potencial eléctrico cero.
+
+00:22:26.429 --> 00:22:27.130
+Típicamente.
+
+00:22:28.412 --> 00:22:29.613
+Pero el 1,
+
+00:22:31.195 --> 00:22:36.242
+hace años se representaba con 5 volts de
+potencial eléctrico.
+
+00:22:37.344 --> 00:22:39.687
+Pero también ahora hay de 3,3 volts.
+
+00:22:40.257 --> 00:22:41.599
+hoy hay de 1,7.
+
+00:22:43.681 --> 00:22:47.747
+O incluso podría ser el caso que en
+realidad no use diferencia de potencial
+
+00:22:47.807 --> 00:22:51.832
+para representar los bits, sino que use
+corriente o diferencial de corriente.
+
+00:22:53.714 --> 00:22:58.460
+Entonces, si yo tengo un bus, por más que
+el conector sea el mismo y yo pudiera
+
+00:22:58.520 --> 00:23:01.865
+enchufarlo, normalmente los diseños se
+hacen para que no pase eso, para no romper
+
+00:23:01.885 --> 00:23:09.114
+nada, presuponiendo eso, si el bit en 1 se
+
+00:23:09.194 --> 00:23:10.095
+representa...
+
+00:23:10.413 --> 00:23:17.220
+con 1,7 volt en mi tarjeta y en 5 volt en
+la motherboard, tampoco va a funcionar,
+
+00:23:17.320 --> 00:23:21.744
+porque no va a entender que eso es un 1.
+
+00:23:21.764 --> 00:23:28.831
+Peor si la tarjeta madre, digamos, trabaja
+en potencial eléctrico y la tarjeta hija
+
+00:23:28.951 --> 00:23:30.873
+trabaja en corriente.
+
+00:23:31.514 --> 00:23:32.314
+Ahí no tiene nada que ver.
+
+00:23:35.177 --> 00:23:35.998
+También...
+
+00:23:36.468 --> 00:23:40.395
+Parte de esa especificación eléctrica es
+la frecuencia de reloj a la cual se
+
+00:23:40.455 --> 00:23:40.856
+trabaja.
+
+00:23:40.876 --> 00:23:46.225
+¿Se acuerdan que nosotros dijimos todos
+estos sistemas que vamos a trabajar son
+
+00:23:46.305 --> 00:23:47.027
+sincrónicos?
+
+00:23:48.109 --> 00:23:52.857
+Hay un reloj que marca la cadencia con que
+ocurren las cosas.
+
+00:23:56.212 --> 00:24:01.779
+El reloj al cual trabaja el bus no tiene
+por qué ser el mismo reloj al cual trabaja
+
+00:24:01.959 --> 00:24:04.142
+el CPU o el resto del sistema.
+
+00:24:04.162 --> 00:24:10.310
+Y cada bus tiene una o más frecuencias de
+reloj posibles de trabajo.
+
+00:24:11.291 --> 00:24:11.912
+Nuevamente,
+
+00:24:13.294 --> 00:24:18.721
+mi tarjeta hija tiene que ser consistente
+con la frecuencia de reloj que trabaja
+
+00:24:20.243 --> 00:24:22.586
+la computadora en la cual voy a
+insertarla.
+
+00:24:22.626 --> 00:24:23.687
+Si no, eso no funciona.
+
+00:24:26.654 --> 00:24:32.782
+Entonces, un conector, los elementos
+eléctricos de representación de los bits y
+
+00:24:32.902 --> 00:24:37.127
+la frecuencia de trabajo son parte de la
+especificación de un bus.
+
+00:24:37.167 --> 00:24:43.074
+Y también es parte muy importante de la
+especificación de un bus el protocolo de
+
+00:24:43.195 --> 00:24:46.258
+comunicación.
+
+00:24:46.278 --> 00:24:53.868
+¿Qué es un protocolo?
+
+00:24:53.888 --> 00:24:54.028
+Sí, sí.
+
+00:24:55.797 --> 00:25:01.062
+¿En qué otra rama de la actividad humana,
+de la actividad social, hay protocolo?
+
+00:25:04.104 --> 00:25:04.805
+En la formal.
+
+00:25:05.025 --> 00:25:05.746
+En particular,
+
+00:25:09.329 --> 00:25:11.411
+en las relaciones internacionales, por
+ejemplo, ¿no?
+
+00:25:12.752 --> 00:25:18.096
+O en los actos públicos o en las
+ceremonias públicas, por decirlo así.
+
+00:25:18.116 --> 00:25:19.458
+Hay un protocolo que
+
+00:25:21.519 --> 00:25:24.522
+cuando se saludan dos presidentes de dos
+estados...
+
+00:25:24.788 --> 00:25:27.130
+Uno recibe a otro, hay cierto protocolo
+
+00:25:28.492 --> 00:25:30.514
+de quién saluda primero, cómo es la cosa.
+
+00:25:30.934 --> 00:25:36.400
+Cuando se sientan en un organismo
+internacional los presidentes en un evento
+
+00:25:36.440 --> 00:25:40.684
+así, hay un protocolo de quién se senta a
+cada lado y todo eso, todo está
+
+00:25:40.724 --> 00:25:41.165
+establecido.
+
+00:25:47.931 --> 00:25:51.555
+Porque en efectiva un protocolo es un
+conjunto de reglas.
+
+00:25:52.042 --> 00:25:56.228
+Es un conjunto de reglas que hay que
+seguir para hacer determinada cosa.
+
+00:25:56.348 --> 00:25:58.111
+Por ejemplo, para,
+
+00:25:59.533 --> 00:26:07.163
+digamos, dialogar a nivel
+
+00:26:07.223 --> 00:26:10.748
+internacional, dos países tienen que
+seguir un protocolo aceptado
+
+00:26:10.828 --> 00:26:14.153
+internacionalmente de respeto a ciertas
+costumbres que
+
+00:26:15.735 --> 00:26:17.678
+son universalmente aceptadas.
+
+00:26:21.168 --> 00:26:26.755
+Bueno, ese conjunto de reglas, acá son un
+conjunto de reglas de comunicación.
+
+00:26:26.775 --> 00:26:30.320
+¿Y qué busca este conjunto de reglas?
+
+00:26:30.360 --> 00:26:34.045
+Permitir que esa transferencia que dijimos
+tiene que ocurrir, ocurra.
+
+00:26:39.632 --> 00:26:41.334
+Este conjunto de reglas
+
+00:26:43.517 --> 00:26:44.458
+incluyen...
+
+00:26:46.801 --> 00:26:51.246
+distintos elementos de cómo se indica el
+comienzo de una transacción, cómo se
+
+00:26:51.726 --> 00:26:57.072
+indica que terminó, cómo se indica alguna
+situación de error, cómo se recuperan los
+
+00:26:57.132 --> 00:26:59.374
+errores, bla, bla, bla.
+
+00:26:59.394 --> 00:27:00.175
+Hay muchas cosas.
+
+00:27:02.097 --> 00:27:05.841
+Pero una característica muy importante
+
+00:27:07.903 --> 00:27:14.530
+que define o clasifica o separa los buses
+en distintos tipos,
+
+00:27:15.303 --> 00:27:19.687
+es lo que se llama el acceso al bus.
+
+00:27:19.707 --> 00:27:23.090
+¿Cómo está resuelto el problema del acceso
+al bus?
+
+00:27:30.878 --> 00:27:37.564
+O si quieren, el acceso, algo más, un paso
+anterior es, ¿cómo se resuelve el control
+
+00:27:37.664 --> 00:27:38.184
+del bus?
+
+00:27:38.204 --> 00:27:42.729
+¿Quién controla el bus en la transacción?
+
+00:27:42.749 --> 00:27:44.230
+Sí.
+
+00:27:49.306 --> 00:27:52.069
+Sí, se considera un bus de memoria.
+
+00:27:54.852 --> 00:28:00.659
+Es forzar un poquito la definición.
+
+00:28:00.679 --> 00:28:05.364
+Entra la definición porque tiene una
+definición mecánica, un slot, tiene una
+
+00:28:05.424 --> 00:28:06.405
+definición eléctrica y el
+
+00:28:07.666 --> 00:28:09.128
+protocolo de comunicación es bastante
+básico.
+
+00:28:10.510 --> 00:28:12.352
+Pero podés decir que es un bus.
+
+00:28:13.653 --> 00:28:15.415
+El bus interno, bus de memoria.
+
+00:28:20.778 --> 00:28:24.724
+Ahora, más adelante vamos a ver distintos
+tipos de buses.
+
+00:28:24.784 --> 00:28:30.132
+Son buses, sí, también, pero tienen otra
+característica que vamos a ver más dentro
+
+00:28:30.152 --> 00:28:30.673
+de un rato.
+
+00:28:30.693 --> 00:28:31.394
+Pero sí son buses.
+
+00:28:33.217 --> 00:28:39.486
+El ID no tanto, pero el ATA sí.
+
+00:28:39.506 --> 00:28:40.508
+Bien, estábamos en que
+
+00:28:41.770 --> 00:28:45.115
+un aspecto importante de ese conjunto de
+reglas de comunicación es
+
+00:28:45.635 --> 00:28:46.656
+¿Quién controla el bus?
+
+00:28:46.676 --> 00:28:51.421
+Habíamos dicho que en cada momento, en
+cada transferencia, hay una parte, hay una
+
+00:28:51.461 --> 00:28:54.284
+de las dos partes que interviene en la
+transferencia, que controla la
+
+00:28:54.344 --> 00:28:58.107
+comunicación y la otra es controlada,
+digamos, durante la transacción.
+
+00:28:59.028 --> 00:29:00.810
+Pero eso no tiene por qué ser así siempre.
+
+00:29:02.532 --> 00:29:09.539
+Y entonces, un problema que se plantea es,
+bueno, ¿cómo se resuelven los conflictos
+
+00:29:09.559 --> 00:29:13.903
+en función de si hay muchas entidades que
+quieren usar el bus?
+
+00:29:14.643 --> 00:29:18.768
+Porque claramente, si muchas quieren usar
+el bus, solo una puede usarlo en cada
+
+00:29:18.828 --> 00:29:19.188
+momento.
+
+00:29:20.510 --> 00:29:23.113
+Entonces ahí tenemos una situación en la
+cual hay que resolver.
+
+00:29:25.776 --> 00:29:26.397
+Entonces,
+
+00:29:28.600 --> 00:29:33.005
+en función de alguna manera de cómo es
+este protocolo de comunicación y en
+
+00:29:33.125 --> 00:29:40.273
+particular de cómo es que se encara la
+resolución del control del bus,
+
+00:29:40.313 --> 00:29:43.317
+es que aparece una primera clasificación
+clínica.
+
+00:29:44.377 --> 00:29:49.546
+de los buses.
+
+00:29:54.155 --> 00:29:58.422
+Esta primera clasificación separa a los
+buses en dos tipos.
+
+00:30:00.206 --> 00:30:01.187
+Los buses simples
+
+00:30:03.432 --> 00:30:05.355
+o los buses llamados inteligentes.
+
+00:30:14.532 --> 00:30:15.593
+El bus simple,
+
+00:30:18.277 --> 00:30:22.222
+como su nombre lo sugiere, igual que la
+redundancia, es simple.
+
+00:30:22.883 --> 00:30:23.684
+¿En qué sentido?
+
+00:30:24.846 --> 00:30:27.048
+Y bueno, no llega a tener el problema.
+
+00:30:29.932 --> 00:30:34.458
+En un bus simple hay una situación
+continua jerárquica.
+
+00:30:35.580 --> 00:30:38.524
+Son buses en los cuales siempre hay un
+maestro
+
+00:30:42.228 --> 00:30:44.151
+y siempre los demás...
+
+00:30:45.329 --> 00:30:46.050
+son esclavos
+
+00:30:47.371 --> 00:30:48.132
+en la transacción.
+
+00:30:48.292 --> 00:30:51.737
+Quiere decir que hay una entidad única
+
+00:30:53.098 --> 00:30:57.163
+que siempre controla todas las
+transferencias que ocurren en el bus.
+
+00:31:00.106 --> 00:31:00.467
+Todos
+
+00:31:03.550 --> 00:31:09.658
+los demás subsistemas solo pueden hacer
+transacciones con el maestro, con esa
+
+00:31:09.678 --> 00:31:10.559
+entidad principal,
+
+00:31:12.020 --> 00:31:14.323
+y si necesitan transferir entre ellos,
+
+00:31:14.860 --> 00:31:17.163
+Tienen que hacerlo con la intervención del
+maestro.
+
+00:31:17.243 --> 00:31:21.369
+O sea, no tienen capacidad propia de
+controlar la comunicación.
+
+00:31:21.810 --> 00:31:23.052
+Hay una sola entidad que controla todo.
+
+00:31:28.740 --> 00:31:28.840
+Bien.
+
+00:31:28.860 --> 00:31:35.289
+En estos casos, en estos sistemas, cuando
+nos hablamos en la computadora, ¿quién
+
+00:31:35.389 --> 00:31:41.037
+piensan ustedes que sería el candidato
+natural para ser el maestro del buzo?
+
+00:31:54.331 --> 00:31:55.132
+¿Qué?
+
+00:32:08.211 --> 00:32:12.838
+La CPU.
+
+00:32:12.858 --> 00:32:12.918
+Sí.
+
+00:32:12.938 --> 00:32:16.824
+En la computadora, después tenés así un
+sistema de discos donde tenés más de un
+
+00:32:16.864 --> 00:32:18.266
+disco colgado en un controlador.
+
+00:32:18.507 --> 00:32:22.212
+Por eso después vamos a ver por qué se
+llama maestro y esclavo en los discos.
+
+00:32:23.575 --> 00:32:26.819
+A ver,
+
+00:32:28.280 --> 00:32:32.165
+en la comunicación esta, en los buses,
+especialmente en este bus que estamos
+
+00:32:32.205 --> 00:32:39.233
+hablando acá, parece
+
+00:32:39.373 --> 00:32:40.033
+razonable
+
+00:32:41.595 --> 00:32:47.382
+que quien controle la comunicación dentro
+de la computadora sea la CPU, que es el
+
+00:32:47.502 --> 00:32:52.447
+cerebro, por decirlo así, de la
+computadora, es la entidad, el subsistema
+
+00:32:52.467 --> 00:32:53.008
+que...
+
+00:32:53.832 --> 00:32:58.017
+Responsable de ejecutar los programas, con
+lo cual parece razonable que sea quien
+
+00:32:58.357 --> 00:33:00.459
+además controle el bus.
+
+00:33:05.345 --> 00:33:05.445
+Bien.
+
+00:33:05.465 --> 00:33:12.753
+En los buses inteligentes no existe
+
+00:33:13.033 --> 00:33:14.775
+un único maestro.
+
+00:33:15.295 --> 00:33:20.161
+Acá en el simple este señor es único y es
+la CPU.
+
+00:33:20.661 --> 00:33:21.342
+¿De acuerdo?
+
+00:33:22.840 --> 00:33:27.945
+En los buses inteligentes no hay un único
+maestro.
+
+00:33:29.346 --> 00:33:33.350
+Cualquier entidad que esté conectada al
+bus
+
+00:33:34.631 --> 00:33:40.817
+puede controlar una comunicación, puede
+tener iniciativa para realizar una
+
+00:33:40.857 --> 00:33:41.357
+transferencia.
+
+00:33:44.520 --> 00:33:48.785
+Entonces, en estos buses aparece el
+problema adicional.
+
+00:33:48.805 --> 00:33:51.447
+¿Cuál?
+
+00:33:55.443 --> 00:33:56.744
+¿Qué pasa en estos buses
+
+00:33:58.566 --> 00:33:59.867
+que no pasaban en el anterior?
+
+00:34:05.892 --> 00:34:06.293
+Exacto.
+
+00:34:07.353 --> 00:34:09.195
+Podemos tener un conflicto de intereses.
+
+00:34:11.517 --> 00:34:13.819
+Una competencia por el uso del bus.
+
+00:34:14.019 --> 00:34:15.501
+Hay dos entidades, o más,
+
+00:34:16.702 --> 00:34:20.125
+que en el mismo tiempo necesitan hacer uso
+del bus.
+
+00:34:21.786 --> 00:34:23.948
+Y la pregunta que hay que resolver es...
+
+00:34:24.923 --> 00:34:27.386
+En ese caso, ¿quién es que hace uso de
+luz?
+
+00:34:29.288 --> 00:34:30.850
+Porque recuerden que
+
+00:34:32.391 --> 00:34:36.676
+en cada transferencia solamente puede
+haber un maestro, que es el que controla
+
+00:34:36.736 --> 00:34:37.297
+la transferencia.
+
+00:34:40.000 --> 00:34:45.326
+Si yo quiero que hay, yo tengo dos o tres
+o más, digamos, entidades que quieren ser
+
+00:34:45.466 --> 00:34:50.492
+maestro de luz, no puede haber más de un
+maestro que controle luz, porque si no...
+
+00:34:50.894 --> 00:34:52.776
+¿Quién definiría el sentido?
+
+00:34:52.796 --> 00:34:54.437
+¿Quién definiría la dirección?
+
+00:34:54.477 --> 00:34:56.680
+No se puede.
+
+00:34:56.700 --> 00:34:57.540
+Entonces hay un problema
+
+00:35:02.305 --> 00:35:05.368
+que, al igual que cuando tenemos
+conflictos internacionales,
+
+00:35:08.491 --> 00:35:12.415
+los protocolos internacionales que dicen
+respecto a cómo se resuelven los
+
+00:35:12.455 --> 00:35:13.316
+conflictos internacionales.
+
+00:35:16.078 --> 00:35:16.839
+Llamamos un tercero.
+
+00:35:16.859 --> 00:35:17.740
+¿Y el tercero cómo se llama?
+
+00:35:17.760 --> 00:35:18.741
+¿Cómo se denomina?
+
+00:35:20.172 --> 00:35:21.834
+Un árbitro, exactamente.
+
+00:35:22.675 --> 00:35:30.666
+Entonces, los buses inteligentes tienen
+arbitraje.
+
+00:35:30.686 --> 00:35:35.332
+El arbitraje es un protocolo, o sea, un
+conjunto de reglas que
+
+00:35:36.854 --> 00:35:44.363
+define cómo va a resolverse ese conflicto,
+cómo se va a resolver la contienda entre
+
+00:35:44.403 --> 00:35:47.968
+dos o más entidades por el acceso al uso
+del bus.
+
+00:35:51.509 --> 00:35:56.674
+Entonces, este mecanismo de arbitraje
+tiene que estar presente en todos los
+
+00:35:56.774 --> 00:35:57.695
+buses inteligentes.
+
+00:36:03.641 --> 00:36:10.689
+Y se distinguen dos tipos básicos de
+arbitraje, dos grandes categorías de
+
+00:36:10.749 --> 00:36:17.816
+arbitraje.
+
+00:36:17.836 --> 00:36:18.917
+Centralizado...
+
+00:36:21.361 --> 00:36:29.528
+y distribuir.
+
+00:36:29.548 --> 00:36:35.874
+Sí.
+
+00:36:35.894 --> 00:36:36.915
+Entre las cosas y...
+
+00:36:39.878 --> 00:36:40.918
+Nodos o entidades.
+
+00:36:49.266 --> 00:36:49.386
+Bien.
+
+00:36:49.406 --> 00:36:50.507
+Acabás de explicar...
+
+00:36:51.348 --> 00:36:58.298
+Bueno, acá el compañero me ahorró parte de
+la clase, ya explicó uno, pero a la hora
+
+00:36:58.318 --> 00:37:05.949
+de que quede registro para la grabación,
+vamos a repetirlo.
+
+00:37:05.969 --> 00:37:11.016
+Una solución simple al problema del
+conflicto de contienda es
+
+00:37:13.299 --> 00:37:14.020
+establezco
+
+00:37:15.803 --> 00:37:18.587
+una entidad árbitro en el sistema.
+
+00:37:20.221 --> 00:37:23.447
+Establezco una jerarquía en el sistema
+
+00:37:25.210 --> 00:37:31.861
+y por tanto, esa jerarquía, esa entidad,
+ese señor árbitro es el que define
+
+00:37:32.623 --> 00:37:33.424
+todos los conflictos.
+
+00:37:33.444 --> 00:37:40.416
+¿A ustedes quién pondrían
+
+00:37:40.517 --> 00:37:43.061
+como juez?
+
+00:37:43.081 --> 00:37:43.943
+La CPU.
+
+00:37:43.963 --> 00:37:44.203
+Exacto.
+
+00:37:46.951 --> 00:37:52.639
+Parece razonable que este juez sea la CPU,
+el árbitro que está contienda sea la CPU.
+
+00:37:54.241 --> 00:37:55.363
+Entonces la CPU
+
+00:37:58.166 --> 00:38:06.858
+es como el tribunal de la Haya, define y
+su sentencia es inapelable.
+
+00:38:06.878 --> 00:38:07.860
+Hay dos o tres
+
+00:38:09.081 --> 00:38:14.188
+slots, dos o tres tarjetas en mi
+computadora y quieren usar el bus, el PCI.
+
+00:38:14.208 --> 00:38:15.490
+Le dicen a la CPU, che...
+
+00:38:17.056 --> 00:38:18.858
+Yo, bueno, vos.
+
+00:38:18.878 --> 00:38:19.178
+Listo.
+
+00:38:21.601 --> 00:38:30.810
+Bueno, pues ahí no es así, pero el ejemplo
+es para ilustrar cómo funciona.
+
+00:38:30.830 --> 00:38:31.831
+Los distribuidos
+
+00:38:37.737 --> 00:38:38.038
+son
+
+00:38:40.440 --> 00:38:43.283
+algoritmos, son reglas,
+
+00:38:43.634 --> 00:38:50.364
+que permiten resolver la contienda sin que
+exista una entidad central
+
+00:38:52.067 --> 00:38:53.249
+a la cual consultar.
+
+00:38:53.750 --> 00:38:57.055
+El problema que tiene esta implementación
+de arbitraje centralizado
+
+00:38:58.858 --> 00:39:03.685
+es que... ¿Cuál dirían ustedes que es el
+problema?
+
+00:39:14.498 --> 00:39:15.319
+Sí, digo,
+
+00:39:17.382 --> 00:39:18.644
+¿qué problema le ven ustedes o
+
+00:39:19.846 --> 00:39:21.549
+qué contra,
+
+00:39:23.051 --> 00:39:27.858
+qué desventaja le ven ustedes al hecho de
+que el arbitraje sea centralizado?
+
+00:39:30.582 --> 00:39:36.491
+Sí, está ahí.
+
+00:39:36.511 --> 00:39:37.553
+Sí, el SPU dice vos.
+
+00:39:47.202 --> 00:39:53.772
+El problema es que dijimos,
+
+00:39:56.977 --> 00:40:01.765
+los buses simples resuelven simplemente,
+pero bueno, cualquier dos entidades que
+
+00:40:01.825 --> 00:40:05.230
+quieran hacer una transacción en un bus
+simple, tienen que hacerlo por la CPU, por
+
+00:40:05.250 --> 00:40:06.672
+ese maestro único.
+
+00:40:08.776 --> 00:40:12.902
+En los buses inteligentes con arbitraje
+centralizado, la transacción la pueden
+
+00:40:12.962 --> 00:40:14.104
+hacer entre ellos.
+
+00:40:14.759 --> 00:40:17.962
+pero están consultando la CPU siempre que
+hay un conflicto.
+
+00:40:19.143 --> 00:40:23.627
+No es exactamente lo mismo, porque en
+realidad no siempre ocurre la necesidad de
+
+00:40:23.647 --> 00:40:24.568
+tener que consultarla.
+
+00:40:25.309 --> 00:40:29.913
+Pero estás haciendo participar a un
+tercero que no tendría en principio por
+
+00:40:30.034 --> 00:40:30.874
+qué participar,
+
+00:40:32.116 --> 00:40:34.458
+estás como desgastando un recurso, estás
+
+00:40:35.719 --> 00:40:41.044
+utilizando un recurso que podría estar
+obviado en el sistema si hubiera un
+
+00:40:41.064 --> 00:40:43.146
+mecanismo de resolución de conflictos
+
+00:40:43.717 --> 00:40:44.458
+entre ellos,
+
+00:40:46.059 --> 00:40:50.323
+sin que participara la CPU.
+
+00:40:50.343 --> 00:40:53.086
+Esa es la idea de los arbitrajes
+distribuidos.
+
+00:40:53.106 --> 00:40:58.091
+La contienda por el bus se resuelve entre
+los competidores.
+
+00:40:59.872 --> 00:41:02.054
+Hay un algoritmo, hay una regla,
+
+00:41:03.576 --> 00:41:08.300
+un criterio que establece quién triunfa en
+una competencia por
+
+00:41:10.602 --> 00:41:11.243
+el bus.
+
+00:41:12.067 --> 00:41:13.488
+Y de estos hay dos tipos.
+
+00:41:17.312 --> 00:41:34.508
+El jerárquico y el equitativo.
+
+00:41:34.528 --> 00:41:35.229
+Por ejemplo,
+
+00:41:36.910 --> 00:41:38.952
+un algoritmo distribuido...
+
+00:41:39.590 --> 00:41:42.413
+un algoritmo de arbitraje distribuido
+
+00:41:44.135 --> 00:41:45.716
+bastante sencillo de hacer,
+
+00:41:47.017 --> 00:41:48.399
+es lo que en definitiva
+
+00:41:49.920 --> 00:41:52.423
+también es parte de la propuesta que
+estaba haciendo el compañero de acá
+
+00:41:52.443 --> 00:41:53.043
+adelante hoy.
+
+00:41:55.246 --> 00:41:59.249
+Que es, bueno, si hay dos que quieren el
+bus, el que lo usa es el que tiene el
+
+00:41:59.350 --> 00:42:03.474
+número más chico, el ID o identificador
+más bajo.
+
+00:42:04.755 --> 00:42:07.858
+O es el no sé qué, pero siempre es el
+mismo.
+
+00:42:08.092 --> 00:42:14.238
+hay una especie de jerarquía
+preestablecida por alguna forma, donde se
+
+00:42:14.338 --> 00:42:18.001
+dice, bueno, en caso que compita este con
+cualquiera de estos, gana este.
+
+00:42:18.061 --> 00:42:21.044
+Si compite este con cualquiera de estos,
+gana este.
+
+00:42:21.064 --> 00:42:23.626
+O sea, hay una lista ordenada jerárquica.
+
+00:42:24.868 --> 00:42:27.090
+Gana siempre el que esté más alto en la
+jerarquía.
+
+00:42:28.111 --> 00:42:34.637
+Que típicamente, para simplificarlo, es el
+número de slots.
+
+00:42:34.657 --> 00:42:34.977
+¿Qué?
+
+00:42:36.762 --> 00:42:40.346
+Creo que sí, que se apresionamos a lo que
+estabas pensando vos, que era que gane
+
+00:42:40.426 --> 00:42:47.273
+siempre el que tiene el slot o uno
+particular, el que está más a la
+
+00:42:47.313 --> 00:42:51.617
+izquierda, el que está más al, no sé, el
+número o lo que sea.
+
+00:42:54.400 --> 00:42:56.822
+Bien, este mecanismo
+
+00:42:58.264 --> 00:43:01.807
+tiene uno de los problemas que ustedes
+mencionaron hoy.
+
+00:43:04.530 --> 00:43:06.432
+¿Cuál es ese problema?
+
+00:43:07.458 --> 00:43:10.081
+Hoy lo comentaron al pasar el problema.
+
+00:43:11.783 --> 00:43:18.811
+El jerárquico, distribuido jerárquico.
+
+00:43:18.831 --> 00:43:25.098
+¿Qué pasa si yo coloco una entidad muy
+consumidora de recursos alto en la
+
+00:43:25.158 --> 00:43:25.699
+jerarquía?
+
+00:43:29.303 --> 00:43:33.988
+Tenés un problema de que las que están más
+abajo de la jerarquía, si vos tenés altos
+
+00:43:34.048 --> 00:43:35.710
+consumos de jerarquías altas,
+
+00:43:35.993 --> 00:43:38.617
+entonces pueden tener
+
+00:43:39.939 --> 00:43:41.181
+poco acceso al bus.
+
+00:43:41.862 --> 00:43:46.949
+O sea, tienden a generar una distribución
+del consumo
+
+00:43:48.511 --> 00:43:54.080
+de las cantidades de transferencias
+disponibles despareja entre las entidades
+
+00:43:54.100 --> 00:43:54.340
+disponibles.
+
+00:43:55.754 --> 00:43:58.799
+Claro, no solamente depende de la
+jerarquía, sino también depende de la
+
+00:43:58.859 --> 00:44:01.823
+intensidad de uso que requieren poder
+combinaciones.
+
+00:44:02.484 --> 00:44:08.453
+Pero si uno colocara todos los elementos
+más o menos demandantes, tendría
+
+00:44:09.955 --> 00:44:13.060
+a haber una preferencia por la jerarquía.
+
+00:44:15.183 --> 00:44:22.113
+Los algoritmos distribuidos de arbitraje,
+distribuidos equitativos, lo que buscan
+
+00:44:23.115 --> 00:44:25.238
+es de alguna forma compensar esto.
+
+00:44:27.040 --> 00:44:29.923
+e intentan resolver que no exista
+
+00:44:31.904 --> 00:44:32.265
+esta
+
+00:44:33.846 --> 00:44:34.427
+situación.
+
+00:44:37.710 --> 00:44:40.552
+Un algoritmo distribuido equitativo o
+
+00:44:42.674 --> 00:44:43.995
+cuasi equitativo
+
+00:44:45.977 --> 00:44:48.159
+es una variante del jerárquico
+
+00:44:49.921 --> 00:44:51.182
+que consiste en
+
+00:44:53.824 --> 00:44:55.866
+cuando ocurre una competencia
+
+00:44:58.850 --> 00:45:03.997
+y hay determinados nodos, determinadas
+entidades participantes, y gana el de
+
+00:45:04.017 --> 00:45:04.778
+mayor jerarquía,
+
+00:45:06.400 --> 00:45:11.087
+de la siguiente vez que, cuando el que
+ganó libera el bus, terminó la
+
+00:45:11.127 --> 00:45:11.647
+transacción,
+
+00:45:13.630 --> 00:45:18.336
+solo compiten en la siguiente los que
+habían competido y perdido en la primera.
+
+00:45:24.385 --> 00:45:27.709
+Entonces, si se fijan, piensan un poco,
+
+00:45:28.263 --> 00:45:31.526
+se dan cuenta que no resuelve del todo el
+problema,
+
+00:45:32.788 --> 00:45:34.390
+pero tiende a minimizarlo.
+
+00:45:34.470 --> 00:45:36.432
+Porque en realidad, ¿qué pasa?
+
+00:45:36.452 --> 00:45:42.378
+Si yo cada vez hiciera competencia y el
+que me pidió recién vuelve a pedir, gana
+
+00:45:42.418 --> 00:45:44.761
+de vuelta, gana de vuelta, gana de vuelta,
+gana de vuelta.
+
+00:45:45.942 --> 00:45:49.846
+En cambio, si yo las siguientes
+competencias, las siguientes contiendas,
+
+00:45:50.667 --> 00:45:52.549
+no dejo que participe el que ganó,
+
+00:45:54.841 --> 00:45:59.026
+los otros van a poder acceder al bus hasta
+que se terminen los que estaban en cola
+
+00:45:59.547 --> 00:45:59.947
+esperando
+
+00:46:01.149 --> 00:46:01.529
+por eso.
+
+00:46:01.569 --> 00:46:04.533
+Y ahí recién va a poder entrar de vuelta
+el de mayor jerarquía.
+
+00:46:05.514 --> 00:46:05.754
+Eso,
+
+00:46:07.356 --> 00:46:08.738
+por decirlo así, aplana
+
+00:46:09.979 --> 00:46:12.422
+esa preferencia por el jerarquía.
+
+00:46:12.442 --> 00:46:15.486
+No la elimina, pero la aplana, la diluye.
+
+00:46:19.531 --> 00:46:22.975
+Hay otro mecanismo que también lo que hace
+es básicamente...
+
+00:46:24.878 --> 00:46:31.828
+tener una especie de identificador pseudo
+aleatorio y
+
+00:46:34.072 --> 00:46:36.435
+se usa ese identificador pseudo aleatorio
+como el que gana.
+
+00:46:38.258 --> 00:46:41.763
+Entonces, al introducir un elemento pseudo
+aleatorio, se
+
+00:46:42.965 --> 00:46:47.072
+logra también uniformizar el uso del bus.
+
+00:46:51.298 --> 00:46:53.802
+Bien, ¿se entendió hasta acá?
+
+00:46:53.822 --> 00:46:54.042
+¿Preguntas?
+
+00:46:58.527 --> 00:47:05.775
+Bueno, esta es una de las clasificaciones
+posibles.
+
+00:47:07.577 --> 00:47:10.219
+Otra clasificación posible es en buses
+
+00:47:11.501 --> 00:47:12.061
+internos
+
+00:47:13.983 --> 00:47:23.133
+o buses externos.
+
+00:47:23.153 --> 00:47:25.716
+Esta clasificación es un poquito...
+
+00:47:27.940 --> 00:47:30.242
+difusa en algunos casos.
+
+00:47:30.342 --> 00:47:34.006
+O sea, hay algunos casos de frontera que a
+veces es difícil
+
+00:47:35.307 --> 00:47:37.910
+categorizar en la categoría interno o
+externo.
+
+00:47:37.930 --> 00:47:38.811
+¿Qué quiere decir esto?
+
+00:47:39.832 --> 00:47:46.738
+Bueno, un bus interno es el que sirve para
+interconectar elementos que están
+
+00:47:46.939 --> 00:47:48.320
+dentro de la computadora.
+
+00:47:49.561 --> 00:47:51.223
+Mientras que un bus externo
+
+00:47:53.045 --> 00:47:56.428
+es el que permite conectar cosas que están
+fuera de la computadora.
+
+00:47:58.552 --> 00:47:58.933
+Bien.
+
+00:48:03.880 --> 00:48:05.703
+Entonces, hay situaciones claras.
+
+00:48:08.608 --> 00:48:12.354
+El bus de memoria que ya hablamos hoy, que
+economiza la CPU con los bancos de
+
+00:48:12.414 --> 00:48:15.198
+memoria, ¿qué es en esta categoría?
+
+00:48:17.302 --> 00:48:18.303
+¿Interno o externo?
+
+00:48:22.209 --> 00:48:23.972
+Menos mal que es claro.
+
+00:48:23.992 --> 00:48:24.593
+Interno.
+
+00:48:25.062 --> 00:48:28.548
+Es interno y siempre es interno.
+
+00:48:28.568 --> 00:48:29.509
+Chau, no hay vuelta.
+
+00:48:30.852 --> 00:48:34.978
+Ojo, en las computadoras modernas, en las
+computadoras que creó Von Neumann, era
+
+00:48:35.018 --> 00:48:39.826
+externo, porque había un cable, una
+manguera, una boa que iba de la era CPU a
+
+00:48:39.846 --> 00:48:40.648
+la era memoria.
+
+00:48:42.290 --> 00:48:46.277
+Pero bueno, en las computadoras modernas
+es interno y nadie tiene duda.
+
+00:48:54.290 --> 00:49:01.400
+El bus PCI, ¿qué es?
+
+00:49:01.420 --> 00:49:03.042
+¿Es?
+
+00:49:03.062 --> 00:49:03.763
+Externo.
+
+00:49:04.163 --> 00:49:06.106
+Sí, podría estar de acuerdo con eso.
+
+00:49:07.388 --> 00:49:11.393
+Pero si alguien hubiera dicho interno,
+¿estaría
+
+00:49:14.317 --> 00:49:14.397
+mal?
+
+00:49:14.417 --> 00:49:20.606
+Entramos en un terreno medio resbaloso,
+que es interno o externo a la placa
+
+00:49:20.706 --> 00:49:22.969
+principal donde está ese pilo de memoria.
+
+00:49:22.989 --> 00:49:23.149
+¿Qué es?
+
+00:49:23.737 --> 00:49:28.062
+o al chasis que contiene la computadora,
+al gabinete.
+
+00:49:31.326 --> 00:49:36.051
+Entonces, habitualmente se lo reconoce
+como que es bus externo.
+
+00:49:37.633 --> 00:49:37.993
+¿Por qué?
+
+00:49:38.093 --> 00:49:42.698
+Porque permite colocar tarjetas de
+expansión que son en principio externas,
+
+00:49:42.798 --> 00:49:48.565
+entre comillas, a la computadora principal
+o la computadora base, que es la que está
+
+00:49:48.605 --> 00:49:49.626
+en la placa principal.
+
+00:49:50.973 --> 00:49:59.021
+Pero, a ver, es una definición compleja
+por eso, porque en realidad, ¿externo
+
+00:49:59.041 --> 00:50:00.683
+o interno respecto a qué?
+
+00:50:02.084 --> 00:50:07.249
+Respecto a la placa principal, pero si
+dijéramos eso, hay computadoras que se
+
+00:50:07.850 --> 00:50:12.774
+implementan en múltiples placas, los
+multiprocesadores, ese tipo de cosas.
+
+00:50:13.735 --> 00:50:17.419
+Es un terreno resbaloso, pero más o menos
+uno entiende...
+
+00:50:18.344 --> 00:50:22.349
+que un bus interno es aquel que se usa
+para interconectar cosas
+
+00:50:23.571 --> 00:50:29.678
+que nunca van a ser accesibles al usuario.
+
+00:50:30.920 --> 00:50:33.523
+Y ahí ya me van a salir con el banco de
+memoria que yo puedo cambiarlo.
+
+00:50:33.723 --> 00:50:37.168
+Entonces, también entramos en un terreno
+que es difícil.
+
+00:50:37.208 --> 00:50:41.533
+Entonces, lo que puedo decir es, bueno,
+vamos a ver, la intuición dice que
+
+00:50:42.290 --> 00:50:47.197
+El bus de memoria y los buses que conectan
+toda la circuitería que va por la placa
+
+00:50:47.277 --> 00:50:49.520
+principal es un bus interno.
+
+00:50:50.201 --> 00:50:56.729
+Mientras que los buses de los slots o el
+bus SATA que conecta discos o el SCASI,
+
+00:50:56.810 --> 00:50:58.852
+vamos a ver que también conecta discos,
+son buses externos.
+
+00:50:59.874 --> 00:51:05.321
+Porque por más que el disco esté dentro
+del chasis, del gabinete, está fuera,
+
+00:51:05.421 --> 00:51:11.770
+digamos, de la placa base, de la placa
+madre del sistema.
+
+00:51:11.790 --> 00:51:11.890
+Bien.
+
+00:51:11.910 --> 00:51:12.010
+Bien.
+
+00:51:27.245 --> 00:51:32.438
+De los distintos tipos de buses,
+posiblemente los que más nos interesen
+
+00:51:34.643 --> 00:51:40.478
+como usuarios ahora de las computadoras,
+son los denominados...
+
+00:51:57.788 --> 00:51:59.370
+buses de expansión.
+
+00:52:07.459 --> 00:52:13.006
+Los buses de expansión son aquellos buses
+que se utilizan
+
+00:52:14.307 --> 00:52:14.708
+para
+
+00:52:16.049 --> 00:52:22.657
+conectar nuevos módulos a la computadora y
+ampliar sus capacidades nativas, las que
+
+00:52:22.737 --> 00:52:25.180
+vienen con el sistema base.
+
+00:52:29.311 --> 00:52:32.995
+Los buses de expansión son
+
+00:52:37.401 --> 00:52:42.547
+muy importantes en la historia de los
+computadores personales.
+
+00:52:44.169 --> 00:52:45.210
+Los buses de expansión
+
+00:52:47.713 --> 00:52:53.119
+de alguna manera marcaron la historia de
+la industria de la computación porque son
+
+00:52:53.179 --> 00:52:53.580
+los que
+
+00:52:55.362 --> 00:52:56.263
+definieron
+
+00:52:57.307 --> 00:53:00.691
+el modelo industrial de la computadora
+personal.
+
+00:53:00.712 --> 00:53:07.701
+¿Ustedes se acuerdan cuando
+
+00:53:07.781 --> 00:53:11.065
+en la primer clase vimos un poco el relato
+histórico de
+
+00:53:12.747 --> 00:53:14.710
+la computación, de cómo fue evolucionando?
+
+00:53:14.730 --> 00:53:14.750
+Y
+
+00:53:16.392 --> 00:53:17.193
+mencionamos qué
+
+00:53:18.435 --> 00:53:21.058
+compañía había sido la que revolucionó de
+
+00:53:22.320 --> 00:53:26.065
+alguna manera el mundo de la computación
+en ese momento.
+
+00:53:26.568 --> 00:53:28.130
+Y había generado un nuevo paradigma.
+
+00:53:28.150 --> 00:53:30.072
+¿De qué compañía estamos hablando?
+
+00:53:31.054 --> 00:53:32.255
+Apple.
+
+00:53:32.275 --> 00:53:34.238
+¿Y qué máquina fue la que creó Apple?
+
+00:53:34.258 --> 00:53:34.979
+¿Y cuál fue
+
+00:53:37.021 --> 00:53:39.224
+ese cambio paradigmático, cambio de
+paradigma?
+
+00:53:41.988 --> 00:53:43.249
+La arquitectura abierta.
+
+00:53:43.430 --> 00:53:44.010
+Exactamente.
+
+00:53:44.150 --> 00:53:46.954
+Creó una computadora con arquitectura
+abierta.
+
+00:53:47.174 --> 00:53:51.860
+Y una clave, una parte esencial de esa
+arquitectura abierta, ¿qué era?
+
+00:53:53.983 --> 00:53:55.545
+Era el slot de expansión.
+
+00:53:56.133 --> 00:54:01.581
+Era la ranura, ese conector que permitía
+que otras fábricas
+
+00:54:02.802 --> 00:54:09.071
+construyeran tarjetas que se insertaban en
+ese slot y le ampliaban la capacidad a la
+
+00:54:09.131 --> 00:54:14.799
+Apple II.
+
+00:54:14.819 --> 00:54:18.124
+Eso creó ese modelo industrial, un modelo
+donde...
+
+00:54:18.644 --> 00:54:26.514
+Las computadoras y sus componentes, sus
+adicionales, sus expansiones, dejaron
+
+00:54:26.554 --> 00:54:29.498
+de ser fabricadas por el mismo fabricante,
+por uno solo y que
+
+00:54:30.880 --> 00:54:31.621
+te vendía todo.
+
+00:54:33.263 --> 00:54:35.586
+Y se arma una industria donde hay
+múltiples
+
+00:54:38.309 --> 00:54:46.440
+proveedores que trabajan para las mismas
+computadoras.
+
+00:54:48.158 --> 00:54:51.222
+O entonces, claramente, a partir de ahí,
+
+00:54:53.806 --> 00:54:54.246
+cambió.
+
+00:54:54.266 --> 00:54:55.468
+Y de hecho,
+
+00:54:56.830 --> 00:54:57.471
+IBM,
+
+00:54:58.933 --> 00:55:01.036
+como decíamos en aquel momento, muerde el
+anzuelo,
+
+00:55:02.678 --> 00:55:07.565
+preocupado por el crecimiento de Apple, y
+diseña su primer computador personal, el
+
+00:55:07.705 --> 00:55:08.346
+PC1,
+
+00:55:10.469 --> 00:55:11.951
+y acepta esa regla de juego.
+
+00:55:12.312 --> 00:55:13.373
+Y en particular...
+
+00:55:16.525 --> 00:55:19.950
+le coloca un bus de expansión al primer
+PC,
+
+00:55:21.291 --> 00:55:28.481
+que con pequeñas modificaciones a partir
+del siguiente modelo, que es el siguiente
+
+00:55:28.601 --> 00:55:34.950
+PC con pequeñas modificaciones, se
+convirtió en
+
+00:55:38.895 --> 00:55:41.539
+el slot que todas las máquinas
+
+00:55:43.662 --> 00:55:44.423
+querían utilizar.
+
+00:55:45.652 --> 00:55:48.776
+Todos los que trabajaban para IBM querían
+usar para generar
+
+00:55:50.037 --> 00:55:54.062
+tarjetas de expansión y después de la
+copia, el clonado.
+
+00:55:54.082 --> 00:55:54.102
+Y
+
+00:55:57.507 --> 00:56:05.597
+cuando ese bus, que era usado por las
+computadoras tipo XT, que
+
+00:56:05.617 --> 00:56:07.459
+era un bus muy simple, un bus
+
+00:56:09.021 --> 00:56:10.883
+que usaba básicamente...
+
+00:56:13.107 --> 00:56:17.693
+Prácticamente era el bus de memoria de la
+CPU con amplificadores, nada más.
+
+00:56:19.235 --> 00:56:25.542
+¿Se acuerdan que yo les conté el primer
+procesador que usó IBM por una situación
+
+00:56:25.562 --> 00:56:29.027
+de que las memorias eran caras en ese
+momento y los tipos de chips que había?
+
+00:56:29.067 --> 00:56:31.630
+Además, eligió un bus de datos de 8 bits.
+
+00:56:33.272 --> 00:56:37.797
+El primer PC salió con 8088, no 8086.
+
+00:56:38.218 --> 00:56:41.562
+La diferencia es que el 8086...
+
+00:56:41.896 --> 00:56:46.541
+tenía bus de datos de 16 bits y el 8088 de
+8.
+
+00:56:47.402 --> 00:56:50.405
+Adentro la CPU era de 16 bits ambas.
+
+00:56:51.486 --> 00:56:54.329
+Sus registros eran de 16 bits, eran
+igualitas.
+
+00:56:55.230 --> 00:56:57.652
+Tanto el 8086 como el 8088.
+
+00:56:58.553 --> 00:57:03.979
+Pero el bus de datos, el que iba hacia la
+memoria en particular, en un caso de 16
+
+00:57:03.999 --> 00:57:05.220
+bits y en otro caso de 8.
+
+00:57:06.101 --> 00:57:11.667
+Fue una estrategia de diseño bastante
+cuestionable a la distancia.
+
+00:57:12.676 --> 00:57:14.258
+eligieron usar el 8088.
+
+00:57:14.278 --> 00:57:21.346
+Entonces ese bus de expansión tenía bus de
+datos de 8 bits porque copiaba el bus de
+
+00:57:21.386 --> 00:57:25.411
+datos del XT.
+
+00:57:25.531 --> 00:57:29.376
+Cuando IBM diseña su computadora PC AT,
+
+00:57:30.978 --> 00:57:32.780
+AT creo que era Advanced Technology,
+
+00:57:33.981 --> 00:57:41.130
+cambia de microprocesador y deja de usar
+el 8088 y pasa a usar el 8286,
+
+00:57:42.258 --> 00:57:43.840
+que ese sí era full
+
+00:57:47.626 --> 00:57:47.787
+16
+
+00:57:49.289 --> 00:57:55.940
+bits en su bus de datos, pero a su vez
+tenía un bus de
+
+00:57:56.721 --> 00:57:58.143
+direcciones más amplio.
+
+00:57:59.004 --> 00:58:05.835
+El 8086 tenía 20 bits de dirección, de bus
+de direcciones, con lo cual podía
+
+00:58:05.855 --> 00:58:07.658
+direccionar, ¿cuánto?
+
+00:58:10.928 --> 00:58:12.530
+Con 20 bits de dirección, ¿cuánto
+direcciono?
+
+00:58:16.054 --> 00:58:16.795
+Vamos a ver más fácil.
+
+00:58:16.875 --> 00:58:18.837
+Con 10 bits de dirección, ¿cuánto
+direcciono?
+
+00:58:23.002 --> 00:58:23.483
+1,024.
+
+00:58:23.643 --> 00:58:24.263
+1K.
+
+00:58:24.283 --> 00:58:25.545
+¿No?
+
+00:58:25.565 --> 00:58:31.171
+Con 20 bits, 1K por 1K.
+
+00:58:31.211 --> 00:58:33.454
+Y eso es 1 mega.
+
+00:58:34.796 --> 00:58:39.501
+Entonces, el 8088 y el 8086, el PC
+original, el PC XT,
+
+00:58:39.751 --> 00:58:42.374
+Direccionaba un megabyte.
+
+00:58:42.514 --> 00:58:43.054
+El 80286
+
+00:58:44.656 --> 00:58:50.842
+cambió radicalmente y pasa a tener 24 bits
+de dirección y, por tanto,
+
+00:58:52.524 --> 00:58:59.451
+¿cuánto direccionaba?
+
+00:58:59.471 --> 00:59:01.614
+Estamos lentos para la potencia de 2.
+
+00:59:01.634 --> 00:59:03.736
+No.
+
+00:59:03.756 --> 00:59:05.738
+No.
+
+00:59:05.758 --> 00:59:05.978
+No.
+
+00:59:08.152 --> 00:59:11.437
+Repitamos, 20 bits, 1 mega, 24 bits, 16
+
+00:59:16.924 --> 00:59:17.024
+mega.
+
+00:59:17.044 --> 00:59:17.225
+Muy bien.
+
+00:59:17.245 --> 00:59:17.805
+Entonces,
+
+00:59:20.068 --> 00:59:27.018
+uno de los trucos que usó IBM en la
+especificación mecánica
+
+00:59:27.178 --> 00:59:29.401
+del bus de la computadora T,
+
+00:59:30.763 --> 00:59:31.684
+es que el slot
+
+00:59:33.647 --> 00:59:34.969
+estaba partido en dos.
+
+00:59:44.045 --> 00:59:47.390
+Acá estoy viendo el slot de arriba, la
+tarjeta va así.
+
+00:59:47.410 --> 00:59:51.716
+¿Por qué estaba partido en dos?
+
+00:59:53.558 --> 00:59:57.264
+Porque esta parte era igual que la parte
+de XT.
+
+00:59:58.786 --> 01:00:01.229
+Tenía 20 bits de dirección y 8 bits de
+datos.
+
+01:00:01.249 --> 01:00:07.838
+Y esta parte tenía lo que le faltaba, los
+otros 8 bits de datos y los 4 bits
+
+01:00:07.918 --> 01:00:11.183
+adicionales de dirección, más alguna señal
+de control adicional.
+
+01:00:12.226 --> 01:00:17.072
+¿Por qué piensan ustedes que hizo esto?
+
+01:00:17.112 --> 01:00:22.640
+IBM.
+
+01:00:22.660 --> 01:00:23.120
+Exacto.
+
+01:00:23.140 --> 01:00:28.588
+Para que las tarjetas que estaban
+diseñadas para el bus del XT funcionaran
+
+01:00:29.008 --> 01:00:39.963
+en el AT. ¿Y por qué piensan ustedes que
+pensaron en eso?
+
+01:00:39.983 --> 01:00:40.083
+¿Qué?
+
+01:00:40.103 --> 01:00:40.343
+¿Qué?
+
+01:00:41.538 --> 01:00:44.762
+Exacto, por un tema estrictamente de
+estrategia comercial.
+
+01:00:46.824 --> 01:00:51.509
+Una computadora que sale al mercado para
+la cual no hay tarjetas de expansión, no
+
+01:00:51.549 --> 01:00:56.074
+hay demasiado interés, porque las tarjetas
+de expansión justamente lo que hacían era
+
+01:00:56.114 --> 01:01:01.861
+ampliar las capacidades de la máquina y
+adaptarlo a distintos funcionamientos, a
+
+01:01:02.441 --> 01:01:03.282
+distintas necesidades.
+
+01:01:04.724 --> 01:01:08.288
+Yo saco al mercado una máquina que no
+tiene una tarjeta de expansión,
+
+01:01:09.179 --> 01:01:14.186
+Y entonces veo muy restringido la
+usabilidad, la aplicabilidad de esa
+
+01:01:14.226 --> 01:01:14.527
+máquina.
+
+01:01:15.969 --> 01:01:21.316
+En cambio, si salgo con una máquina nueva,
+pero que ya desde el día cero, cuando la
+
+01:01:21.336 --> 01:01:27.445
+pongo a la venta en las estanterías, tiene
+todo el conjunto de tarjetas disponibles
+
+01:01:27.485 --> 01:01:28.547
+que estaban para el modelo anterior,
+
+01:01:29.768 --> 01:01:30.810
+entonces no tengo ese problema.
+
+01:01:31.871 --> 01:01:35.777
+Claro, van a ser menos performantes, ¿no?
+
+01:01:35.842 --> 01:01:36.303
+¿Por qué?
+
+01:01:37.084 --> 01:01:41.251
+Porque transfieren solamente 8 bits por
+vez, mientras que las tarjetas que usan
+
+01:01:41.391 --> 01:01:50.405
+todos los 16 bits de datos transfieren 16
+bits por vez.
+
+01:01:50.425 --> 01:01:50.525
+Bien.
+
+01:01:50.545 --> 01:01:51.106
+Este bus
+
+01:01:52.628 --> 01:02:00.180
+se convirtió en el bus más popular porque
+claramente al usar 16 bits, al usar 24
+
+01:02:00.200 --> 01:02:02.524
+bits de dirección y todo lo demás, bueno,
+fue...
+
+01:02:02.926 --> 01:02:07.013
+A partir de ese momento lo cruzó todo el
+resto de industria, de industria que
+
+01:02:07.093 --> 01:02:09.817
+giraba alrededor de la aplicación de PC.
+
+01:02:10.638 --> 01:02:13.443
+Y entonces este bus se llamó ISA.
+
+01:02:17.028 --> 01:02:27.265
+ISA quiere decir Industry Standard
+Architecture.
+
+01:02:27.285 --> 01:02:30.570
+O Arquitectura Estándar de Industria.
+
+01:02:32.542 --> 01:02:34.124
+Un nombre muy pretencioso, ¿no?
+
+01:02:34.144 --> 01:02:37.430
+O sea, este es el estándar industrial para
+el mundo PC.
+
+01:02:40.434 --> 01:02:46.764
+Que, como dijimos, era un bus abierto, al
+igual que el bus XT, este seguía siendo un
+
+01:02:46.824 --> 01:02:47.645
+bus abierto.
+
+01:02:48.386 --> 01:02:49.788
+La especificación estaba publicada.
+
+01:02:51.892 --> 01:02:53.594
+Características del bus ISA.
+
+01:02:53.614 --> 01:02:57.300
+Y bueno, básicamente, como dijimos, el
+bus...
+
+01:02:58.310 --> 01:03:04.716
+Además del conector mecánico que tenía, el
+resto de la especificación era el bus
+
+01:03:04.797 --> 01:03:06.238
+interno de la CPU
+
+01:03:07.760 --> 01:03:13.946
+con amplificador de señal para que no
+fuera muy cargada la CPU cuando yo colgaba
+
+01:03:14.006 --> 01:03:14.466
+tarjetas.
+
+01:03:16.889 --> 01:03:18.390
+Pero usaba el reloj de la CPU,
+
+01:03:21.153 --> 01:03:24.096
+usaba los bits de dirección de la CPU,
+usaba los bits de datos de la CPU,
+
+01:03:25.317 --> 01:03:26.038
+todo la CPU.
+
+01:03:28.195 --> 01:03:30.878
+A nivel de la clasificación, era
+
+01:03:33.061 --> 01:03:34.923
+un bus simple, muy simple.
+
+01:03:36.045 --> 01:03:38.828
+Todas las transacciones que ocurrían en un
+bus ISA
+
+01:03:40.070 --> 01:03:43.514
+necesitaban, requerían de la participación
+del CPU.
+
+01:03:44.375 --> 01:03:46.798
+Era un bus maestro esclavo simple.
+
+01:03:48.481 --> 01:03:51.745
+¿OK?
+
+01:03:51.765 --> 01:03:53.026
+A medida que avanzaron
+
+01:03:55.930 --> 01:03:57.612
+los PCs y se...
+
+01:03:59.161 --> 01:04:04.455
+comenzó a hablar de la posibilidad de
+pasar a 32 bits o de los nuevos
+
+01:04:04.495 --> 01:04:05.958
+procesadores que iban a pasar a 32 bits.
+
+01:04:06.380 --> 01:04:11.212
+También se vio la necesidad
+
+01:04:13.678 --> 01:04:15.904
+de empezar a mejorar
+
+01:04:30.498 --> 01:04:35.343
+de mejorar en particular la transferencia
+en esa búsqueda bastante baja.
+
+01:04:36.725 --> 01:04:41.270
+Empezaron a aparecer requerimientos más
+altos de discos, de controladores
+
+01:04:41.290 --> 01:04:43.673
+gráficos, una cantidad de cosas y entonces
+
+01:04:46.296 --> 01:04:50.200
+ahí ocurrió un fenómeno bastante
+interesante en la industria, que se
+
+01:04:50.240 --> 01:04:51.442
+acuerdan que yo les mencioné,
+
+01:04:53.164 --> 01:04:58.750
+que IBM intenta retomar el control de la
+industria
+
+01:04:59.168 --> 01:05:03.252
+y pasar de un modelo de arquitectura
+abierta a un modelo de arquitectura
+
+01:05:03.352 --> 01:05:03.853
+cerrada.
+
+01:05:05.435 --> 01:05:10.660
+Es aquella ya famosa máquina PS2, que
+dijeron que era inclonable y a los dos
+
+01:05:10.720 --> 01:05:12.302
+días ya están todos chips copiados.
+
+01:05:14.044 --> 01:05:19.950
+Y esa máquina tenía un diseño adicional,
+también licenciable, o sea, patentado por
+
+01:05:21.511 --> 01:05:23.934
+IBM, que era el bus de expansión.
+
+01:05:23.974 --> 01:05:27.758
+El bus de expansión se llamaba MCA.
+
+01:05:28.649 --> 01:05:33.574
+por Micro Channel Architecture,
+arquitectura de micro canal.
+
+01:05:38.118 --> 01:05:45.325
+El micro canal era un bus inteligente de
+32 bits
+
+01:05:47.948 --> 01:05:54.514
+con arbitraje...
+
+01:05:54.534 --> 01:05:55.836
+Yo me acuerdo que era centralizado.
+
+01:05:56.576 --> 01:05:57.357
+Bueno, no importa.
+
+01:05:57.725 --> 01:06:00.950
+Como bus inteligente tiene que tener
+arbitraje.
+
+01:06:06.619 --> 01:06:11.726
+El lot claramente era distinto, totalmente
+distinto del bus ISA, o sea, no tenía nada
+
+01:06:11.826 --> 01:06:12.227
+que ver.
+
+01:06:14.591 --> 01:06:21.081
+Y lo que hacía IBM era, te licenciaba el
+uso del bus y tenías que pagarle al IBM no
+
+01:06:21.101 --> 01:06:23.344
+sé cuántos dólares por cada tarjeta que
+vendías.
+
+01:06:24.607 --> 01:06:28.293
+Los fabricantes de tarjetas, los
+fabricantes de PCs compatibles, toda esa
+
+01:06:28.373 --> 01:06:35.184
+gente, dijo, no, no, no, esto, pagarle a
+IBM, no, no hay locos.
+
+01:06:36.746 --> 01:06:39.591
+Nos juntamos y hacemos otro bus.
+
+01:06:41.754 --> 01:06:48.425
+Y ahí deciden hacer el bus EISA.
+
+01:06:48.445 --> 01:06:51.289
+El bus EISA, la E es de...
+
+01:06:51.877 --> 01:06:54.501
+Extended Enhancer, ISA,
+
+01:06:57.345 --> 01:06:57.786
+también
+
+01:06:59.829 --> 01:07:03.574
+es un bus inteligente de 32 bits.
+
+01:07:09.202 --> 01:07:11.325
+Pero hicieron un truco
+
+01:07:15.611 --> 01:07:21.580
+que, en realidad, usar el mismo truco que
+había usado IBM al pasar de 8 bits a 16,
+
+01:07:22.032 --> 01:07:23.494
+para pasar de 16 a 32.
+
+01:07:25.936 --> 01:07:27.218
+Definieron un slot
+
+01:07:32.343 --> 01:07:33.244
+de forma tal
+
+01:07:34.786 --> 01:07:37.970
+que fuera compatible con las tarjetas ISA.
+
+01:07:39.271 --> 01:07:41.013
+Y fue realmente muy ingenioso.
+
+01:07:42.515 --> 01:07:45.198
+El slot uno lo miraba y era el mismo.
+
+01:07:46.439 --> 01:07:49.002
+O sea, tiene la misma forma que el slot
+ISA.
+
+01:07:50.213 --> 01:07:51.895
+pero visto de costado,
+
+01:07:53.317 --> 01:07:54.118
+las tarjetas
+
+01:07:55.480 --> 01:08:13.882
+tenían...
+
+01:08:13.902 --> 01:08:19.309
+Si esto de acá, son los contactos
+
+01:08:20.622 --> 01:08:21.163
+había
+
+01:08:22.545 --> 01:08:24.488
+dos filas de contactos.
+
+01:08:26.031 --> 01:08:27.613
+Los contactos ISA y
+
+01:08:29.737 --> 01:08:32.501
+los contactos EISA.
+
+01:08:33.302 --> 01:08:41.615
+En realidad, los EISA son los que les
+falta la ISA para llevar a 32 bits.
+
+01:08:41.635 --> 01:08:44.780
+Entonces, yo venía con la tarjeta ISA, la
+insertaba.
+
+01:08:45.081 --> 01:08:45.602
+La tarjeta ISA
+
+01:08:46.864 --> 01:08:47.625
+termina acá.
+
+01:08:50.086 --> 01:08:55.759
+Entraba en contacto nada más que con los
+contactos correspondientes al ISA.
+
+01:08:55.779 --> 01:08:59.487
+Yo venía con una tarjeta EISA, tenía como
+un peine más grande.
+
+01:09:00.168 --> 01:09:06.683
+La insertaba y tocaba los ISA y los EISA.
+
+01:09:06.703 --> 01:09:07.605
+¿Qué lograron con eso?
+
+01:09:08.327 --> 01:09:09.850
+Lograron el mismo efecto.
+
+01:09:09.931 --> 01:09:15.999
+Al día siguiente de la puesta en venta de
+las computadoras con bus EISA, había
+
+01:09:16.861 --> 01:09:20.846
+cientos de miles, millones de tarjetas
+disponibles en el mercado para esas
+
+01:09:20.886 --> 01:09:21.247
+máquinas.
+
+01:09:22.909 --> 01:09:28.577
+Cuando IBM largó el PC2, había algunas
+decenas de tarjetas máximo.
+
+01:09:30.980 --> 01:09:36.808
+También, bueno, sí, las tarjetas EISA
+insertadas en un bus EISA lo hacían
+
+01:09:36.909 --> 01:09:39.432
+trabajar mientras estuviera trabajando esa
+tarjeta,
+
+01:09:40.070 --> 01:09:42.153
+en forma simple, como un bus simple.
+
+01:09:43.916 --> 01:09:47.962
+Pero, a medida que se iba reemplazando por
+tarjetas EISA, a medida que iban saliendo
+
+01:09:47.982 --> 01:09:54.452
+al mercado, lograba que funcionaran esos
+slots en modo inteligente, con la máxima
+
+01:09:54.492 --> 01:09:55.293
+velocidad de transferencia.
+
+01:09:57.536 --> 01:10:02.424
+Entonces, tenían un protocolo de
+comunicación más complejo,
+
+01:10:04.286 --> 01:10:08.052
+que hacía que cuando el pedido del bus lo
+hacían en tarjeta EISA,
+
+01:10:08.943 --> 01:10:10.986
+conmutaba a bus simple.
+
+01:10:12.508 --> 01:10:15.993
+La CPU tomaba el control, la hacía la
+transacción y después le devolvía el
+
+01:10:16.053 --> 01:10:17.054
+control al bus.
+
+01:10:18.797 --> 01:10:24.344
+Si el pedido del bus lo hacía una tarjeta
+EISA, se aplicaba el protocolo de
+
+01:10:24.364 --> 01:10:28.670
+arbitraje en caso que hubiera más de una y
+seguía trabajando en 32 bits y a máxima
+
+01:10:28.731 --> 01:10:29.271
+transferencia.
+
+01:10:34.018 --> 01:10:36.942
+Resultado, la industria...
+
+01:10:38.120 --> 01:10:39.201
+Ignoró IBM,
+
+01:10:40.422 --> 01:10:41.383
+se fueron todos por acá.
+
+01:10:42.785 --> 01:10:46.909
+IBM a los dos o tres años tuvo que retirar
+del mercado las PS2 porque
+
+01:10:48.191 --> 01:10:50.093
+era una línea de producción totalmente
+
+01:10:51.434 --> 01:10:52.375
+no rentable.
+
+01:10:54.578 --> 01:10:59.723
+Y tuvo que construir máquinas con bus
+EISA.
+
+01:10:59.743 --> 01:11:02.766
+Que como no pagaba derechos, no tuvo
+problemas porque no había que pagarle nada
+
+01:11:02.786 --> 01:11:03.087
+a nadie.
+
+01:11:03.587 --> 01:11:07.131
+Era una especificación abierta igual que
+la EISA.
+
+01:11:10.385 --> 01:11:26.603
+Bueno, algún otro ejemplo de bus para
+que...
+
+01:11:26.623 --> 01:11:27.324
+Pasó que
+
+01:11:29.646 --> 01:11:32.570
+siempre buscando aumentar la velocidad y
+mejorar, hubo
+
+01:11:33.971 --> 01:11:35.633
+varios intentos ahí...
+
+01:11:38.228 --> 01:11:41.631
+Uno de los principales problemas que había
+era el tema de los gráficos.
+
+01:11:42.872 --> 01:11:47.857
+Ya cuando empezaron a aparecer las
+máquinas de 32 bits, apareció la Macintosh
+
+01:11:47.877 --> 01:11:51.280
+y los países tuvieron que salir a competir
+con toda esa gráfica y todo eso.
+
+01:11:51.941 --> 01:11:54.143
+El problema de mover gráficos
+
+01:11:55.704 --> 01:11:57.826
+se convirtió en un problema pesado para
+los users.
+
+01:11:58.047 --> 01:12:00.429
+Había que transferir grandes volúmenes de
+información.
+
+01:12:01.450 --> 01:12:02.551
+Por ejemplo, imágenes.
+
+01:12:04.653 --> 01:12:05.974
+Entonces, eso...
+
+01:12:06.190 --> 01:12:10.094
+Forzó un poco la búsqueda, el diseño de
+buses más
+
+01:12:11.856 --> 01:12:14.139
+veloces, por decirlo así.
+
+01:12:14.159 --> 01:12:17.843
+Y ahí apareció lo que llamamos el local
+bus, y apareció algún otro.
+
+01:12:18.744 --> 01:12:20.846
+Ustedes pueden leerlo en las notas.
+
+01:12:22.808 --> 01:12:28.775
+Pero que tuvieron una vida relativamente
+efímera, porque no hubo un consenso en la
+
+01:12:28.835 --> 01:12:29.376
+industria.
+
+01:12:29.736 --> 01:12:34.061
+Eran propuestas de un fabricante, que
+algún fabricante, por ejemplo, de tarjetas
+
+01:12:34.101 --> 01:12:36.163
+de video, que algún fabricante de tarjetas
+de
+
+01:12:36.346 --> 01:12:40.231
+madre, adoptaba, pues no todos,
+competencia,
+
+01:12:41.472 --> 01:12:48.741
+hasta que Intel decide que era hora de
+jubilar al bus EISA
+
+01:12:48.761 --> 01:12:53.186
+y mandarse, mandar un bus de mayor
+performance
+
+01:12:54.468 --> 01:12:55.989
+que lo llamó
+
+01:12:58.552 --> 01:12:59.113
+PSI.
+
+01:13:02.722 --> 01:13:07.507
+El bus PCI, inicialmente un bus de 32
+bits, inteligente,
+
+01:13:22.323 --> 01:13:27.889
+apareció ya por los principios de la
+década del 90 y se convirtió rápidamente
+
+01:13:27.929 --> 01:13:29.090
+en el estándar de facto.
+
+01:13:29.170 --> 01:13:30.872
+De hecho, las computadoras
+
+01:13:31.375 --> 01:13:38.286
+pasaban a tener varios buses, varios slots
+PCI, algún slot EISA, y
+
+01:13:38.386 --> 01:13:42.332
+progresivamente hasta el año 2000, más o
+menos, se fueron retirando al mercado las
+
+01:13:42.392 --> 01:13:46.138
+máquinas con EISA hasta que quedó el PCI,
+que tuvo varias versiones.
+
+01:13:47.200 --> 01:13:51.566
+Esto era la versión 1.0, la versión 2.0,
+que cambiaba básicamente la frecuencia de
+
+01:13:51.627 --> 01:13:52.027
+reloj.
+
+01:13:52.788 --> 01:13:55.813
+Después hubo una ampliación a 64 bits del
+bus.
+
+01:13:56.603 --> 01:14:03.189
+Y así estuvimos más o menos en la vuelta
+con varios sabores del PCI, hasta que
+
+01:14:05.671 --> 01:14:14.119
+hace unos años apareció una nueva...
+
+01:14:14.139 --> 01:14:15.481
+un nuevo bus.
+
+01:14:15.501 --> 01:14:17.623
+Porque en realidad, por más que se llama
+igual,
+
+01:14:19.364 --> 01:14:20.485
+por más que se llama
+
+01:14:22.207 --> 01:14:23.488
+PCI Express...
+
+01:14:25.477 --> 01:14:33.449
+El PCI Express no tiene nada que ver con
+el PCI, pero nada que ver.
+
+01:14:33.469 --> 01:14:34.251
+En particular,
+
+01:14:36.334 --> 01:14:40.360
+el bus PCI original en todas sus versiones
+es
+
+01:14:41.822 --> 01:14:43.745
+un bus lo que se llama paralelo.
+
+01:14:44.947 --> 01:14:46.610
+Quiere decir que todos los bits,
+
+01:14:47.912 --> 01:14:50.556
+los 32 bits de la transacción,
+
+01:14:50.705 --> 01:14:53.850
+se transmiten en paralelo por líneas
+independientes.
+
+01:14:54.651 --> 01:14:57.295
+El PCI Express es un bus serial.
+
+01:14:58.377 --> 01:14:59.398
+Los bits se transfieren,
+
+01:15:01.402 --> 01:15:03.385
+digamos, serialmente.
+
+01:15:05.888 --> 01:15:11.798
+Entonces, una tarjeta diseñada para un PCI
+Express no funciona ni a palos en un bus
+
+01:15:12.298 --> 01:15:15.063
+PCI y viceversa.
+
+01:15:15.083 --> 01:15:17.927
+En el medio, junto con el PCI,
+
+01:15:19.949 --> 01:15:20.890
+apareció
+
+01:15:24.853 --> 01:15:25.514
+el AGP,
+
+01:15:29.197 --> 01:15:30.459
+que básicamente,
+
+01:15:33.581 --> 01:15:39.166
+AGP creo que es Advanced Graphic Port o
+algo por el estilo, es un slot, es un slot
+
+01:15:39.186 --> 01:15:42.490
+de expansión diseñado específicamente para
+tarjetas de video.
+
+01:15:44.671 --> 01:15:48.555
+Con el PSI Express, Intel,
+
+01:15:49.565 --> 01:15:55.555
+intentó darle una velocidad de
+transferencia al PCI Express que pudiera
+
+01:15:56.457 --> 01:16:02.106
+servir tanto para funcionar como tarjeta
+de expansión de discos o de lo que sea, y
+
+01:16:02.186 --> 01:16:03.048
+también de gráficos.
+
+01:16:03.188 --> 01:16:07.195
+Con lo cual, las computadoras de hoy
+prácticamente todas las que usan son
+
+01:16:07.215 --> 01:16:09.218
+solamente PCI Express.
+
+01:16:09.238 --> 01:16:09.619
+No hay
+
+01:16:10.961 --> 01:16:13.165
+casi computadoras con AGP al día de hoy.
+
+01:16:15.188 --> 01:16:15.589
+Bueno.
+
+01:16:17.020 --> 01:16:19.183
+Después hubo otros buses en la historia,
+
+01:16:23.029 --> 01:16:23.790
+pero
+
+01:16:25.252 --> 01:16:26.234
+no interesa mucho.
+
+01:16:28.357 --> 01:16:28.998
+¿Alguna pregunta?
+
+01:16:40.655 --> 01:16:41.256
+Bien, entonces...
+
+01:16:48.745 --> 01:16:49.706
+Vamos a ver ahora
+
+01:16:57.816 --> 01:17:01.921
+un poco cómo es que nosotros nos
+comunicamos con la entrada-salida.
+
+01:17:02.501 --> 01:17:05.925
+En la entrada-salida, en definitiva, en
+última instancia,
+
+01:17:07.147 --> 01:17:07.788
+van a estar
+
+01:17:11.152 --> 01:17:11.812
+los llamados
+
+01:17:13.254 --> 01:17:14.095
+periféricos.
+
+01:17:17.365 --> 01:17:18.666
+Yo creo que ya hice este comentario.
+
+01:17:18.686 --> 01:17:21.589
+¿Por qué se llaman periféricos a la
+impresora, al
+
+01:17:23.231 --> 01:17:24.312
+teclado,
+
+01:17:25.693 --> 01:17:26.594
+eventualmente al
+
+01:17:28.376 --> 01:17:31.800
+módem de interconexión con internet y
+cosas por el estilo?
+
+01:17:31.820 --> 01:17:33.041
+¿Por qué se llaman periféricos?
+
+01:17:35.984 --> 01:17:39.187
+Exactamente, porque históricamente estaban
+en la periferia.
+
+01:17:39.207 --> 01:17:44.132
+En el medio del cuarto estaba la CPU y la
+memoria y en la periferia...
+
+01:17:45.192 --> 01:17:51.963
+En salas adjuntas o contiguas estaban las
+impresoras, las terminales, todas esas
+
+01:17:52.003 --> 01:17:57.952
+cosas.
+
+01:17:57.972 --> 01:18:03.621
+Entonces, en estos periféricos, en las
+computadoras, tenemos de distinto tipo.
+
+01:18:06.565 --> 01:18:08.288
+Tenemos básicamente lo que llamamos
+
+01:18:09.550 --> 01:18:12.094
+los transductores, que dijimos hoy.
+
+01:18:17.086 --> 01:18:18.308
+¿Cuáles son los traductores?
+
+01:18:18.408 --> 01:18:19.409
+Son los que me permiten
+
+01:18:20.831 --> 01:18:27.479
+interactuar con la computadora.
+
+01:18:35.709 --> 01:18:36.230
+Por ejemplo,
+
+01:18:37.551 --> 01:18:38.112
+teclado.
+
+01:18:38.252 --> 01:18:38.793
+Por ejemplo,
+
+01:18:40.235 --> 01:18:40.876
+el monitor.
+
+01:18:40.936 --> 01:18:41.476
+Por ejemplo,
+
+01:18:43.559 --> 01:18:46.823
+el mouse, la impresora, el escáner.
+
+01:18:47.832 --> 01:18:49.134
+¿Qué más?
+
+01:18:49.475 --> 01:18:51.118
+La tableta digitalizadora.
+
+01:18:55.205 --> 01:18:55.826
+El proyector.
+
+01:18:55.846 --> 01:18:55.866
+O
+
+01:18:57.288 --> 01:19:04.380
+sea, todos los elementos que lo que hacen
+es esa conversión de señales eléctricas
+
+01:19:04.400 --> 01:19:09.389
+en algo que los humanos podamos manipular,
+podamos ver, escuchar, sentir.
+
+01:19:11.533 --> 01:19:12.895
+O al revés.
+
+01:19:13.162 --> 01:19:17.347
+Los traductores permiten que nosotros
+mediante acciones, típicamente acciones
+
+01:19:17.367 --> 01:19:22.373
+físicas, logremos que la computadora
+reciba la información que nosotros
+
+01:19:22.453 --> 01:19:23.234
+queremos que reciba.
+
+01:19:25.737 --> 01:19:27.519
+En principio la entrada-salida
+
+01:19:30.603 --> 01:19:32.405
+tiene ese objetivo básico.
+
+01:19:33.206 --> 01:19:34.047
+Sin embargo,
+
+01:19:35.329 --> 01:19:36.550
+históricamente
+
+01:19:38.112 --> 01:19:42.257
+se usó el mecanismo de entrada-salida, ya
+desde la época de Von Neumann,
+
+01:19:43.418 --> 01:19:47.747
+para otras funciones adicionales a la
+función de transducción, que no tienen
+
+01:19:47.807 --> 01:19:51.295
+estrictamente que ver con la interacción
+hombre-máquina.
+
+01:19:52.177 --> 01:19:57.067
+Y se usaron para dos funciones
+adicionales, la función de almacenamiento
+
+01:20:01.016 --> 01:20:02.659
+y la función de comunicación.
+
+01:20:10.925 --> 01:20:13.728
+El almacenamiento me refiero a los discos.
+
+01:20:15.490 --> 01:20:17.171
+Al almacenamiento llamado masivo.
+
+01:20:17.191 --> 01:20:18.693
+O sea, ¿cuál es el problema?
+
+01:20:19.514 --> 01:20:23.458
+Normalmente la memoria que usamos, esta,
+la que está acá,
+
+01:20:25.379 --> 01:20:28.022
+es cara y es volátil.
+
+01:20:28.983 --> 01:20:30.044
+¿En qué sentido es volátil?
+
+01:20:30.064 --> 01:20:33.127
+Yo le quito la energía a la computadora y
+esa memoria se borra.
+
+01:20:34.889 --> 01:20:35.950
+Entonces necesito
+
+01:20:37.291 --> 01:20:38.873
+memorias que...
+
+01:20:39.427 --> 01:20:44.515
+Sean baratas para poder tener mucha
+cantidad y memorias que sean no volátiles
+
+01:20:44.595 --> 01:20:46.638
+para poder mantener información a
+
+01:20:48.121 --> 01:20:49.543
+pesar de no tener energía eléctrica.
+
+01:20:51.486 --> 01:20:54.872
+Bueno, entonces ahí aparecen todas las
+unidades de almacenamiento que conocemos.
+
+01:20:54.972 --> 01:20:55.573
+Por ejemplo,
+
+01:20:57.556 --> 01:21:02.163
+los discos rígidos o discos duros, los
+discos magnéticos en efectiva, por
+
+01:21:02.223 --> 01:21:05.248
+ejemplo, los CDs, los DVDs, los Blu-ray...
+
+01:21:05.903 --> 01:21:09.128
+Los pendrives, almacenamientos de tipo
+
+01:21:10.950 --> 01:21:11.711
+memoria flash.
+
+01:21:18.160 --> 01:21:20.924
+Y también se usa la entrada-salida
+
+01:21:22.546 --> 01:21:25.250
+para los sistemas de comunicación.
+
+01:21:25.290 --> 01:21:26.612
+Y acá vamos a estar...
+
+01:21:28.195 --> 01:21:32.841
+Hablando no de interacción hombre-máquina,
+sino de interacción máquina-máquina.
+
+01:21:32.861 --> 01:21:38.087
+O sea, la forma en que yo comunico y
+transfiero información entre dos
+
+01:21:38.307 --> 01:21:39.008
+computadoras.
+
+01:21:39.028 --> 01:21:42.352
+Y eso se hace a través del subsistema de
+comunicación.
+
+01:21:42.392 --> 01:21:42.412
+Y
+
+01:21:43.954 --> 01:21:45.015
+también para
+
+01:21:47.759 --> 01:21:53.265
+el subsistema de comunicación se usa la
+entrada-salida para conectarlo al resto de
+
+01:21:53.385 --> 01:21:57.090
+computadoras.
+
+01:21:57.110 --> 01:21:57.190
+¿OK?
+
+01:21:59.144 --> 01:21:59.505
+Bien,
+
+01:22:00.866 --> 01:22:06.374
+pero entonces, yo para poder comunicarme
+con el teclado o con el monitor o con el
+
+01:22:06.414 --> 01:22:10.700
+disco duro o con el puerto serie o el
+puerto internet
+
+01:22:12.042 --> 01:22:12.663
+o lo que sea,
+
+01:22:16.508 --> 01:22:17.870
+¿qué mecanismo voy a usar?
+
+01:22:20.334 --> 01:22:21.475
+¿Cómo es el modelo
+
+01:22:23.218 --> 01:22:26.923
+de implementación de todos estos
+periféricos?
+
+01:22:28.253 --> 01:22:29.955
+Básicamente ese modelo
+
+01:22:42.514 --> 01:22:43.836
+pasa por los llamados
+
+01:22:45.057 --> 01:22:46.099
+controladores
+
+01:22:50.605 --> 01:22:51.747
+de entrada-salida.
+
+01:22:56.317 --> 01:22:58.860
+¿Qué es un controlador de entrada-salida?
+
+01:22:58.880 --> 01:23:04.909
+Bueno, es algo que le da la inteligencia
+al periférico para que funcione con el
+
+01:23:04.949 --> 01:23:06.230
+objetivo que está diseñado.
+
+01:23:09.154 --> 01:23:11.157
+El controlador de entrada-salida es el que
+permite
+
+01:23:12.919 --> 01:23:17.466
+que el teclado me mande el código de la
+tecla que yo apreté.
+
+01:23:19.248 --> 01:23:23.133
+O es el que hace que la impresora imprima
+la letra
+
+01:23:24.395 --> 01:23:25.176
+que yo le envié.
+
+01:23:27.772 --> 01:23:33.640
+O es el que permite que ocurra la
+grabación en las capas magnéticas que
+
+01:23:33.920 --> 01:23:35.322
+tiene la superficie del disco duro.
+
+01:23:37.285 --> 01:23:41.751
+O el que comanda la luz láser que graba el
+DVD.
+
+01:23:44.375 --> 01:23:46.318
+O es el que
+
+01:23:48.761 --> 01:23:52.446
+manipula las señales eléctricas que
+precisa para...
+
+01:23:52.848 --> 01:23:57.693
+hacer funcionar una comunicación mediante
+el protocolo Ethernet en una red local.
+
+01:24:00.376 --> 01:24:02.318
+O sea, es la inteligencia el periférico.
+
+01:24:02.678 --> 01:24:04.380
+Ese es el controlador de entrada-salida.
+
+01:24:05.841 --> 01:24:15.311
+Es el que le da la inteligencia, es el que
+hace que funcione de esa manera.
+
+01:24:15.331 --> 01:24:19.075
+Entonces, en función...
+
+01:24:26.665 --> 01:24:32.851
+de dónde esté localizada esa inteligencia,
+de dónde esté localizado ese
+
+01:24:34.852 --> 01:24:36.654
+controlador de entrada-salida,
+
+01:24:38.155 --> 01:24:38.896
+se pueden
+
+01:24:40.417 --> 01:24:44.141
+ver distintas topologías o distintos
+escenarios,
+
+01:24:47.224 --> 01:24:48.665
+en particular referido a
+
+01:24:52.508 --> 01:24:54.310
+la inteligencia del periférico,
+
+01:24:55.032 --> 01:24:58.175
+¿Está en el computador o está en el
+periférico?
+
+01:25:00.077 --> 01:25:05.662
+¿Está en la caja de la computadora o está
+en la caja del periférico?
+
+01:25:05.682 --> 01:25:06.643
+Depende, exacto.
+
+01:25:06.663 --> 01:25:12.048
+Y en función de ese depende, se pueden
+ver, se pueden visualizar los escenarios.
+
+01:25:13.129 --> 01:25:14.691
+El primero, el más sencillo,
+
+01:25:17.393 --> 01:25:20.316
+es así.
+
+01:25:20.336 --> 01:25:24.280
+Tengo la CPU, tengo la memoria,
+
+01:25:28.546 --> 01:25:30.708
+tengo el controlador
+
+01:25:32.250 --> 01:25:33.331
+de entrada-salida
+
+01:25:41.659 --> 01:25:54.271
+y tengo el periférico.
+
+01:25:54.291 --> 01:25:55.532
+Estos punteados
+
+01:25:56.930 --> 01:26:01.836
+representan los gabinetes que contienen la
+computadora y el gabinete que contiene el
+
+01:26:01.896 --> 01:26:02.456
+periférico.
+
+01:26:05.139 --> 01:26:08.724
+Entonces, en este caso, la inteligencia
+del periférico está dentro de la
+
+01:26:08.764 --> 01:26:13.409
+computadora.
+
+01:26:13.429 --> 01:26:14.570
+Históricamente,
+
+01:26:16.533 --> 01:26:20.557
+estamos hablando de la prehistoria de
+computación en las primeras máquinas, las
+
+01:26:20.597 --> 01:26:21.518
+de Von Neumann, digamos,
+
+01:26:23.581 --> 01:26:26.464
+este esquema era el que tenían las
+impresoras, por ejemplo.
+
+01:26:29.212 --> 01:26:32.196
+Lo que estaba en el cuarto contiguo
+
+01:26:33.437 --> 01:26:36.641
+eran los motores que movían el papel y los
+
+01:26:38.243 --> 01:26:43.249
+martillos electromagnéticos que disparaban
+las
+
+01:26:44.811 --> 01:26:50.157
+letras, los punzones para imprimir las
+hojas y pegar sobre las tintas.
+
+01:26:51.299 --> 01:26:53.041
+La inteligencia que hacía todo eso
+
+01:26:54.302 --> 01:26:58.307
+estaba en la CPU, estaba en una caja al
+lado de la CPU.
+
+01:27:00.565 --> 01:27:04.130
+O sea, la impresora tiene dos partes, la
+inteligencia por un lado y la impresora
+
+01:27:04.170 --> 01:27:06.534
+por otro.
+
+01:27:06.554 --> 01:27:10.379
+Por supuesto que ese diseño se dejó usar
+hace muchísimo tiempo.
+
+01:27:11.761 --> 01:27:17.770
+Sin embargo, hay un diseño actual de las
+computadoras actuales que responde a esto.
+
+01:27:21.735 --> 01:27:22.656
+¿Cuál es ese diseño?
+
+01:27:24.319 --> 01:27:26.001
+¿Qué periférico tiene esta característica
+
+01:27:27.323 --> 01:27:28.665
+en las computadoras actuales?
+
+01:27:32.020 --> 01:27:33.501
+El monitor, exacto.
+
+01:27:35.583 --> 01:27:36.164
+El monitor
+
+01:27:38.806 --> 01:27:45.933
+recibe señales donde básicamente le dicen
+qué punto
+
+01:27:45.973 --> 01:27:47.615
+prender y con qué color.
+
+01:27:50.297 --> 01:27:52.179
+Pero toda inteligencia que decide
+
+01:27:53.620 --> 01:27:55.022
+qué punto prender y de qué color
+
+01:27:56.763 --> 01:27:58.805
+está en el control de video.
+
+01:27:58.825 --> 01:27:59.766
+¿Dónde está el control de video?
+
+01:28:01.197 --> 01:28:06.305
+está en un slot de expansión o en la placa
+madre, si está integrado, en la
+
+01:28:06.365 --> 01:28:06.805
+computadora.
+
+01:28:09.289 --> 01:28:12.073
+El chasis, la caja del monitor,
+
+01:28:13.375 --> 01:28:16.901
+sí, hoy tienen, hasta tienen un
+microcontrolador, tienen un
+
+01:28:16.921 --> 01:28:21.367
+microprocesador, tienen cosas para elegir
+el contraste, el brillo, todas esas cosas.
+
+01:28:23.130 --> 01:28:28.057
+La relación de ajustar la pantalla para
+acá, para allá, los rombos, todo.
+
+01:28:28.077 --> 01:28:28.538
+Pero,
+
+01:28:30.813 --> 01:28:32.235
+Quien dibuja,
+
+01:28:33.637 --> 01:28:36.260
+quien genera la imagen, es el controlador
+de video.
+
+01:28:36.280 --> 01:28:40.886
+La inteligencia que muestra las imágenes
+está en el controlador de video que está
+
+01:28:40.926 --> 01:28:41.426
+dentro de la
+
+01:28:49.196 --> 01:28:49.357
+máquina.
+
+01:28:49.377 --> 01:28:49.477
+Bien.
+
+01:28:49.497 --> 01:28:50.798
+En realidad yo les dije
+
+01:28:52.941 --> 01:28:56.966
+que esto es lo actual.
+
+01:28:56.986 --> 01:28:58.628
+Bueno, no les dije toda la verdad.
+
+01:28:58.648 --> 01:28:59.489
+¿Por qué?
+
+01:28:59.509 --> 01:29:00.010
+¿Por qué?
+
+01:29:01.424 --> 01:29:06.291
+¿Por qué esto, que el controlador de
+video, en este caso, esté conectado
+
+01:29:06.331 --> 01:29:11.038
+directamente al bus interno, o casi al bus
+interno,
+
+01:29:12.500 --> 01:29:15.965
+ocurría en las máquinas con bus simple?
+
+01:29:16.065 --> 01:29:19.209
+Quiere decir, en las máquinas que fueron a
+la época del bus ISA.
+
+01:29:20.351 --> 01:29:26.820
+Hoy por hoy, el diseño, si es basado en
+PCI en particular, en PCI Express
+
+01:29:27.802 --> 01:29:28.663
+o en AGP,
+
+01:29:30.314 --> 01:29:31.736
+Aquí tiene otra cosa
+
+01:29:33.539 --> 01:29:37.585
+que normalmente se llama bridge o puente.
+
+01:29:38.547 --> 01:29:39.448
+Hay un puente
+
+01:29:43.475 --> 01:29:47.361
+entre el bus interno o bus de memoria y
+
+01:29:49.164 --> 01:29:50.766
+el bus externo
+
+01:29:52.689 --> 01:29:56.355
+o bus PCI o PCI Express o el que ustedes
+quieran.
+
+01:29:57.297 --> 01:30:05.027
+Entonces, este es el bus de memoria, este
+es el PCI.
+
+01:30:05.047 --> 01:30:10.134
+Pero el control de dividida, en
+definitiva, responde a esta topología.
+
+01:30:12.597 --> 01:30:17.704
+Como ejemplo.
+
+01:30:17.724 --> 01:30:25.254
+Después tenemos...
+
+01:30:25.274 --> 01:30:26.275
+La variante...
+
+01:30:28.600 --> 01:30:29.533
+Siguiente
+
+01:31:23.326 --> 01:31:48.018
+Esto que está acá es una interfase.
+
+01:31:48.038 --> 01:31:48.979
+En este caso...
+
+01:31:52.807 --> 01:31:56.170
+La inteligencia del periférico está en el
+periférico.
+
+01:32:00.815 --> 01:32:01.556
+Y lo que hay
+
+01:32:04.038 --> 01:32:05.480
+dentro de la CPU
+
+01:32:07.041 --> 01:32:07.222
+es
+
+01:32:08.723 --> 01:32:15.670
+algo que permite vincular el bus, en este
+caso el bus interno, o el
+
+01:32:15.750 --> 01:32:16.451
+bus ISA,
+
+01:32:17.792 --> 01:32:21.396
+con ese periférico a través de una
+conexión, porque claro,
+
+01:32:21.562 --> 01:32:25.567
+Esto está fuera de la CPU, está fuera de
+la computadora, hay que poner un cable o
+
+01:32:25.708 --> 01:32:29.813
+algo para poder conectar esto con esto.
+
+01:32:29.833 --> 01:32:34.499
+Los cables no son muy compatibles con un
+bus de alta velocidad, bus interno y
+
+01:32:34.540 --> 01:32:39.706
+demás, entonces hay que poner una
+interfaz.
+
+01:32:39.747 --> 01:32:48.278
+Ejemplo típico de esta topología son las
+impresoras, las impresoras paralelo.
+
+01:32:49.270 --> 01:32:52.194
+ya están entrando un poco en desuso,
+porque todavía existen impresoras
+
+01:32:52.274 --> 01:32:53.496
+paralelo, en la vuelta,
+
+01:32:56.681 --> 01:32:56.921
+que
+
+01:32:58.484 --> 01:33:00.707
+utilizan una interfaz
+
+01:33:04.012 --> 01:33:08.419
+que es un protocolo de comunicación, en
+definitiva, un conector, es una especie de
+
+01:33:09.620 --> 01:33:14.107
+definición que incluye los conectores,
+incluye la parte eléctrica y de
+
+01:33:15.249 --> 01:33:17.472
+comunicación, que permite mandar
+
+01:33:18.329 --> 01:33:22.973
+la información que hay que imprimir al
+impresor.
+
+01:33:22.993 --> 01:33:24.394
+El famoso puerto paralelo.
+
+01:33:25.195 --> 01:33:26.216
+Eso es una interfaz.
+
+01:33:29.018 --> 01:33:30.960
+La interfaz en sí no tiene inteligencia.
+
+01:33:30.980 --> 01:33:37.846
+Simplemente lo que hace es una especie de
+adaptación para que
+
+01:33:38.146 --> 01:33:39.127
+a través del bus yo
+
+01:33:40.508 --> 01:33:44.812
+pueda acceder a enviar la información al
+controlador, que es el que tiene
+
+01:33:44.892 --> 01:33:45.453
+inteligencia.
+
+01:33:46.494 --> 01:33:46.834
+¿OK?
+
+01:33:51.505 --> 01:33:53.608
+Bien, el siguiente que vamos a ver
+
+01:34:00.196 --> 01:34:01.578
+es ya un poco más elaborado.
+
+01:34:06.164 --> 01:34:16.297
+Es así.
+
+01:34:16.317 --> 01:34:19.842
+Ah, por supuesto, acá yo puedo agregarle
+el bridge, o sea, lo que hice allá.
+
+01:34:20.952 --> 01:34:23.064
+También puede ser en este caso, o sea,
+siempre es
+
+01:34:24.753 --> 01:34:28.212
+la variante con bus inteligente siempre
+está.
+
+01:35:24.250 --> 01:35:31.759
+En este caso, tenemos múltiples
+
+01:35:32.059 --> 01:35:34.562
+periféricos, cada uno con su inteligencia.
+
+01:35:36.844 --> 01:35:40.228
+En principio podrían ser del mismo tipo o
+eventualmente de tipo distinto.
+
+01:35:42.411 --> 01:35:48.678
+Y la conexión, dado que recorre a todos,
+es una conexión de tipo bus.
+
+01:35:52.442 --> 01:35:53.143
+Esto es un bus.
+
+01:35:55.790 --> 01:35:57.933
+Una interfaz conecta
+
+01:35:59.676 --> 01:36:02.320
+dos entidades entre sí.
+
+01:36:02.340 --> 01:36:05.264
+Si yo tengo más de dos entidades, siempre
+tengo que usar un bus.
+
+01:36:12.314 --> 01:36:18.183
+Y entonces, dado que aquí afuera tengo un
+bus y aquí adentro tengo otro bus,
+
+01:36:19.425 --> 01:36:20.326
+voy a precisar qué.
+
+01:36:21.448 --> 01:36:24.452
+Voy a precisar un adaptador de bus.
+
+01:36:24.512 --> 01:36:25.594
+Algo que adapte
+
+01:36:27.785 --> 01:36:32.874
+la parte mecánica, la parte eléctrica y el
+protocolo de comunicación de este bus con
+
+01:36:33.796 --> 01:36:36.120
+todas esas características de este bus,
+que son otras.
+
+01:36:43.633 --> 01:36:48.161
+¿Alguien conoce ejemplos de esta
+topología?
+
+01:36:51.307 --> 01:36:51.367
+Sí.
+
+01:36:51.387 --> 01:36:51.447
+Sí.
+
+01:36:58.379 --> 01:37:08.452
+Repetimos hasta que te escuche bien.
+
+01:37:08.472 --> 01:37:08.532
+Sí.
+
+01:37:08.552 --> 01:37:09.493
+Bien.
+
+01:37:09.513 --> 01:37:11.195
+Sí.
+
+01:37:11.215 --> 01:37:11.355
+OK.
+
+01:37:11.375 --> 01:37:12.877
+¿Y qué me estás queriendo decir con eso?
+
+01:37:14.179 --> 01:37:14.539
+Correcto.
+
+01:37:14.559 --> 01:37:17.363
+Entonces, ¿esto qué podría ser?
+
+01:37:20.026 --> 01:37:20.507
+Este bus.
+
+01:37:20.527 --> 01:37:25.753
+¿Alguien sabe qué quiere decir USB?
+
+01:37:30.121 --> 01:37:31.983
+Esto, por ejemplo, es el UCB.
+
+01:37:37.610 --> 01:37:37.691
+¿No?
+
+01:37:37.711 --> 01:37:38.492
+El UCB es un bus.
+
+01:37:40.374 --> 01:37:46.061
+El tema es que la forma de implementación
+usa hubs por un tema eléctrico.
+
+01:37:46.702 --> 01:37:48.785
+No importa, pero es un bus
+
+01:37:50.106 --> 01:37:54.872
+porque todos pasan por el mismo lugar, con
+lo cual solamente uno puede estar
+
+01:37:54.912 --> 01:37:55.413
+transfiriendo.
+
+01:37:56.234 --> 01:37:56.314
+¿No?
+
+01:37:59.568 --> 01:38:03.031
+Y como efectivamente, comenta el
+compañero,
+
+01:38:04.553 --> 01:38:10.659
+yo en realidad, si bien a mí me parecen
+como muchos puertos en el PC, o compro un
+
+01:38:10.739 --> 01:38:17.806
+hub USB y lo enchufo en un puerto del PC y
+lo convierto en cuatro, o más, lo que sea.
+
+01:38:17.826 --> 01:38:24.012
+En definitiva, lo que estoy haciendo es al
+único, o a veces tienen dos, al
+
+01:38:24.352 --> 01:38:28.056
+controlador USB o al adaptador USB que
+tiene definida la computadora,
+
+01:38:29.707 --> 01:38:32.290
+le conecto múltiples dispositivos.
+
+01:38:33.552 --> 01:38:35.854
+Que en el caso de USB, típicamente son
+distintos.
+
+01:38:36.435 --> 01:38:42.382
+Allí conecto un teclado, conecto un mouse,
+puedo conectar un pendrive, puedo conectar
+
+01:38:42.402 --> 01:38:44.665
+un disco duro, puedo conectar una
+impresora.
+
+01:38:45.426 --> 01:38:50.812
+O sea, hay muchas cosas que puedo conectar
+a un bus USB.
+
+01:38:50.832 --> 01:38:56.659
+Bien, otro ejemplo más de esto.
+
+01:38:56.875 --> 01:38:57.276
+No.
+
+01:38:58.858 --> 01:38:58.978
+No.
+
+01:38:59.519 --> 01:39:00.441
+Las tarjetas de red
+
+01:39:02.064 --> 01:39:08.214
+son más parecido a esto.
+
+01:39:08.234 --> 01:39:10.918
+No, porque la tarjeta de red tiene el
+controlador adentro del PC.
+
+01:39:11.920 --> 01:39:17.209
+Lo que sale básicamente es el caletamento.
+
+01:39:17.229 --> 01:39:17.449
+Sí.
+
+01:39:21.580 --> 01:39:23.843
+Pero es un bus de red, es otra cosa.
+
+01:39:24.184 --> 01:39:28.430
+Estamos hablando de una red de
+comunicación y no de un bus de
+
+01:39:28.470 --> 01:39:28.930
+periféricos.
+
+01:39:31.294 --> 01:39:35.139
+Por supuesto que con las interfaces de 10
+gigabits Ethernet ya se entra a confundir
+
+01:39:35.159 --> 01:39:38.544
+qué es un bus externo y un bus interno y
+eso podría ser considerado como un bus de
+
+01:39:38.584 --> 01:39:39.145
+interconexión.
+
+01:39:39.205 --> 01:39:42.570
+Pero bueno, estamos en un terreno ya más
+resbaloso.
+
+01:39:44.492 --> 01:39:45.073
+Otro ejemplo.
+
+01:39:50.943 --> 01:39:53.087
+Hay dos ejemplos más que hay en el mundo
+de los discos.
+
+01:40:02.246 --> 01:40:03.890
+Ese justo es una excepción media rara.
+
+01:40:03.910 --> 01:40:05.994
+¿Estás hablando de cuál vos?
+
+01:40:08.900 --> 01:40:09.361
+Estás hablando de lata.
+
+01:40:09.381 --> 01:40:10.403
+¿Estás hablando de lata?
+
+01:40:11.665 --> 01:40:12.386
+Bien.
+
+01:40:12.406 --> 01:40:14.749
+Bueno, a ese vamos a explicarlo en un
+ratito.
+
+01:40:14.929 --> 01:40:16.251
+Sí, es parecido a esto.
+
+01:40:16.711 --> 01:40:17.192
+Tenés razón.
+
+01:40:18.513 --> 01:40:18.834
+Pero
+
+01:40:20.496 --> 01:40:37.016
+se parece más al último que vamos a ver.
+
+01:40:37.036 --> 01:40:38.618
+Hay dos más que cumplen esto.
+
+01:40:39.419 --> 01:40:40.440
+Uno se les casi...
+
+01:40:42.209 --> 01:40:44.411
+Small Computer System Interface.
+
+01:40:45.432 --> 01:40:47.194
+Una interfaz, un bus
+
+01:40:48.455 --> 01:40:50.617
+muy usado en discos hasta hace un tiempo.
+
+01:40:51.598 --> 01:40:56.343
+Hoy por hoy, en realidad, se usaba el SCSI
+cuando uno quería discos de alta
+
+01:40:56.363 --> 01:40:59.686
+performance o cuando uno quería construir
+RAIDs.
+
+01:41:00.306 --> 01:41:00.767
+O sea,
+
+01:41:01.988 --> 01:41:04.110
+¿alguien sabe lo que es un RAID de discos?
+
+01:41:07.213 --> 01:41:09.195
+Sí, bueno, en realidad es un arreglo,
+
+01:41:09.547 --> 01:41:10.669
+de discos redundantes.
+
+01:41:12.051 --> 01:41:14.514
+Donde básicamente el raíz más simple es el
+espejo.
+
+01:41:15.255 --> 01:41:16.757
+Tenés un disco espejado del otro.
+
+01:41:17.579 --> 01:41:19.902
+Y arreglo más complejo tenés N más 1.
+
+01:41:19.922 --> 01:41:26.231
+O sea, hay cuatro discos y hay un quinto
+que de una forma permite reconstruir
+
+01:41:26.271 --> 01:41:27.253
+cualquiera que se rompa.
+
+01:41:32.480 --> 01:41:37.748
+Hasta hace un tiempo, la forma de hacer
+raíz y la forma...
+
+01:41:40.613 --> 01:41:46.443
+y la forma de tener alta performance en
+los discos se usa escasez.
+
+01:41:47.425 --> 01:41:48.888
+Hoy por hoy hay otra alternativa.
+
+01:41:48.908 --> 01:41:56.922
+¿Cuál es?
+
+01:41:56.942 --> 01:42:00.148
+No compran máquinas ustedes últimamente,
+no están en el mercado.
+
+01:42:02.612 --> 01:42:04.916
+Hoy lo dijeron.
+
+01:42:04.936 --> 01:42:05.237
+Exacto, exacto.
+
+01:42:11.933 --> 01:42:16.579
+El Serialata, que eso significa SATA, es
+un bus
+
+01:42:18.181 --> 01:42:21.666
+especializado en discos.
+
+01:42:21.686 --> 01:42:22.667
+Pero permite hacer esas cosas.
+
+01:42:24.449 --> 01:42:29.596
+Entonces, si bien uno, por una cierta
+deformación del lenguaje,
+
+01:42:31.078 --> 01:42:37.707
+habla de controlador SATA o de controlador
+SCSI, para
+
+01:42:38.568 --> 01:42:40.050
+este alminículo que va acá,
+
+01:42:42.747 --> 01:42:50.158
+Estrictamente hablando, si estamos
+hablando de discos
+
+01:42:50.458 --> 01:42:55.105
+usados en forma independiente, o sea,
+discos simples, puestos muchos, ya sea en
+
+01:42:55.125 --> 01:42:59.351
+SATA o sea en SCSI, estamos hablando de un
+adaptador.
+
+01:42:59.512 --> 01:43:00.012
+¿Por qué?
+
+01:43:00.033 --> 01:43:01.955
+Porque no tiene mucha inteligencia.
+
+01:43:03.478 --> 01:43:06.602
+No tiene inteligencia vinculada a los
+discos.
+
+01:43:06.863 --> 01:43:10.588
+Tiene inteligencia vinculada a convertir
+de un bus a otro bus.
+
+01:43:11.389 --> 01:43:11.910
+Nada más.
+
+01:43:12.768 --> 01:43:13.189
+Pero
+
+01:43:15.011 --> 01:43:16.032
+cuando hablamos de
+
+01:43:20.117 --> 01:43:24.663
+raíz, cuando hablamos de armar arreglos de
+discos redundantes,
+
+01:43:25.964 --> 01:43:41.884
+ahí esto se convierte en un controlador.
+
+01:43:41.904 --> 01:43:42.505
+¿Por qué?
+
+01:43:44.729 --> 01:43:48.554
+Porque la inteligencia del armado del
+arreglo está
+
+01:43:49.896 --> 01:43:50.877
+en ese lugar.
+
+01:43:52.960 --> 01:43:57.706
+La inteligencia de cómo grabo en el disco,
+de cómo muevo las cabezas, cómo hago todo
+
+01:43:57.747 --> 01:43:59.269
+el sistema ese, está en el disco.
+
+01:44:01.091 --> 01:44:08.000
+Y si solamente me dedico a eso, a que el
+disco grabe y lea, entonces
+
+01:44:08.541 --> 01:44:14.449
+con un adaptador de bus simplemente
+transfiero del bus PCI al bus PCI.
+
+01:44:14.885 --> 01:44:18.649
+SATA y llego al disco, ya sea para
+escribir en el disco o para leer.
+
+01:44:20.071 --> 01:44:27.299
+Pero si yo quiero que haya espejo o yo
+quiero que haya ese N más 1 de redundancia
+
+01:44:27.319 --> 01:44:27.339
+y
+
+01:44:29.241 --> 01:44:33.405
+no quiero hacerlo por software, o sea que
+quiero que sea transparente para el
+
+01:44:33.445 --> 01:44:37.249
+programador, yo mando a escribir en el
+disco y se escribe automáticamente en los
+
+01:44:37.330 --> 01:44:37.770
+dos.
+
+01:44:38.324 --> 01:44:44.272
+y si uno falla me lee de uno y si todo
+demás que significa un arreglo de discos
+
+01:44:44.332 --> 01:44:44.853
+redundantes,
+
+01:44:46.134 --> 01:44:49.399
+esa inteligencia se pone en este lugar.
+
+01:44:51.982 --> 01:44:59.672
+Entonces, el controlador del arreglo está
+
+01:44:59.692 --> 01:45:05.700
+acá y la inteligencia del arreglo está acá
+y la inteligencia de los discos está ahí.
+
+01:45:05.720 --> 01:45:07.943
+Hay como una distribución de la función.
+
+01:45:09.644 --> 01:45:12.327
+aunque con un cierto grado de
+especialización.
+
+01:45:12.347 --> 01:45:17.032
+La inteligencia del arreglo es la que está
+dentro del PC, en el controlador.
+
+01:45:17.593 --> 01:45:29.806
+La inteligencia de la lectura del disco es
+la que está en el disco.
+
+01:45:29.826 --> 01:45:30.046
+¿OK?
+
+01:45:30.066 --> 01:45:31.748
+Vayamos ahora al ejemplo de lata.
+
+01:45:31.768 --> 01:45:37.194
+El cable es el chato grande que dijo el
+compañero.
+
+01:45:37.214 --> 01:45:38.976
+Bien, eso se parece más a esto.
+
+01:45:40.627 --> 01:45:41.588
+Porque en realidad
+
+01:45:44.031 --> 01:45:51.140
+hay que ir a la historia del ATA o del IDE
+para entender cómo se llegó
+
+01:45:51.961 --> 01:45:52.982
+a lo que vamos a explicar.
+
+01:45:54.844 --> 01:46:00.551
+Los discos originales, o sea, los primeros
+discos, los discos de PCXT, de PCAT, los
+
+01:46:00.932 --> 01:46:02.274
+discos de las máquinas viejas,
+
+01:46:04.316 --> 01:46:07.180
+respondían a este esquema.
+
+01:46:07.240 --> 01:46:10.043
+¿No?
+
+01:46:11.626 --> 01:46:17.011
+La inteligencia del disco estaba en el
+controlador de entrada, sería el
+
+01:46:17.051 --> 01:46:18.953
+controlador de discos.
+
+01:46:18.973 --> 01:46:22.936
+La tarjeta que iba en el PC era la que
+tenía inteligencia.
+
+01:46:22.956 --> 01:46:26.580
+¿Qué había acá?
+
+01:46:26.600 --> 01:46:27.000
+Había
+
+01:46:28.241 --> 01:46:29.883
+un motor para hacer girar el plato,
+
+01:46:31.384 --> 01:46:34.948
+había un motor, un motor llamado motor
+lineal para mover las cabezas y
+
+01:46:34.988 --> 01:46:36.949
+amplificadores de
+
+01:46:38.371 --> 01:46:40.873
+las cabezas de grabación y de lectura.
+
+01:46:42.963 --> 01:46:48.448
+Y había cables, eran dos cables, un cable
+un poquito más fino, un cable finito y un
+
+01:46:48.528 --> 01:46:52.733
+poquito más grueso, eran dos cables por
+cada disco que iban acá.
+
+01:46:53.894 --> 01:46:58.959
+El controlador típicamente tenía dos
+puertos, manejaba hasta dos discos.
+
+01:46:58.979 --> 01:47:00.560
+Entonces había dos juegos de cables,
+
+01:47:02.082 --> 01:47:07.647
+uno de ellos era el mismo que iba a los
+dos discos y después había uno individual,
+
+01:47:07.887 --> 01:47:10.590
+el finito, iba uno a cada disco.
+
+01:47:13.439 --> 01:47:14.800
+¿Qué viajaban esos cables?
+
+01:47:14.961 --> 01:47:20.166
+Viajaban las órdenes al motor para que se
+moviera, el que girara, las órdenes al
+
+01:47:20.186 --> 01:47:24.991
+motor para que desplazara las cabezas y
+por los cables finitos viajaba las señales
+
+01:47:25.031 --> 01:47:28.715
+eléctricas de las cabezas, tanto la que
+grababa como la que leía.
+
+01:47:32.199 --> 01:47:34.342
+Ese modelo luego evolucionó
+
+01:47:36.964 --> 01:47:39.447
+cuando alguien dijo, ¿por qué no
+ponemos...
+
+01:47:40.490 --> 01:47:45.035
+Toda esa inteligencia, la que hace mover
+las cabezas, la que define dónde está la
+
+01:47:45.055 --> 01:47:49.921
+información, cuánto tengo que mover, qué
+motor tengo que accionar, bla, bla, bla,
+
+01:47:49.941 --> 01:47:51.043
+la he movido en el disco.
+
+01:47:53.325 --> 01:47:56.749
+Y ahí crearon el IDE o ATA.
+
+01:47:58.672 --> 01:48:02.556
+Que en realidad lo que precisa ahora es
+más parecido
+
+01:48:05.200 --> 01:48:05.800
+a esto,
+
+01:48:08.023 --> 01:48:08.944
+a un adaptador.
+
+01:48:10.983 --> 01:48:16.270
+que lo que tiene que hacer básicamente es
+comunicar el bus que uses, ya sea PCI o
+
+01:48:16.451 --> 01:48:20.857
+ISA o bus interno, lo que sea, comunicarlo
+con el bus IDE, con la inteligencia que
+
+01:48:20.877 --> 01:48:21.578
+está en el disco.
+
+01:48:23.280 --> 01:48:28.348
+Pero este adaptador lo hicieron respetando
+el tema de cuántos discos puedo poner.
+
+01:48:28.388 --> 01:48:32.413
+Entonces, le generaron dos puertos también
+y a cada uno de esos puedo conectar dos
+
+01:48:32.493 --> 01:48:32.974
+discos.
+
+01:48:34.861 --> 01:48:40.851
+porque siguen manteniendo parte de la
+especificación original de los discos
+
+01:48:40.911 --> 01:48:44.958
+originales de PC.
+
+01:48:44.978 --> 01:48:50.266
+El serialata rompe con eso, no tiene nada
+que ver, es un bus serial, totalmente
+
+01:48:50.386 --> 01:48:54.553
+distinto, y entonces sí vaya a un esquema
+de este tipo,
+
+01:48:57.859 --> 01:49:00.463
+con eventualmente inteligencia para hacer
+el raíz.
+
+01:49:07.480 --> 01:49:10.707
+¿Preguntas?
+
+01:49:10.727 --> 01:49:22.893
+¿Se entendió esto?
+
+01:49:22.913 --> 01:49:22.994
+¿Sí?
+
+01:49:23.014 --> 01:49:23.134
+Bueno.
+
+01:49:23.154 --> 01:49:26.421
+Bueno, ya vimos cómo más o menos se
+conectan las cosas, dónde puede estar la
+
+01:49:26.461 --> 01:49:27.784
+inteligencia.
+
+01:49:35.712 --> 01:49:37.695
+Y lo que nos falta ver para terminar
+
+01:49:39.378 --> 01:49:44.627
+es, en definitiva, cómo me comunico
+
+01:49:46.129 --> 01:49:48.172
+con esa inteligencia.
+
+01:49:48.773 --> 01:49:49.935
+Cómo yo, programador,
+
+01:49:51.979 --> 01:49:52.519
+hago que
+
+01:49:53.842 --> 01:49:59.010
+el programa interactúe con la impresora,
+con el teclado, con el disco.
+
+01:49:59.030 --> 01:50:00.893
+O sea, vamos a ver la comunicación.
+
+01:50:04.906 --> 01:50:06.749
+con el controlador
+
+01:50:08.391 --> 01:50:20.731
+de entrada-salida.
+
+01:50:20.751 --> 01:50:26.380
+Hay dos formas básicas de hacer la
+comunicación con el controlador de
+
+01:50:26.400 --> 01:50:27.181
+entrada-salida.
+
+01:50:29.765 --> 01:50:31.808
+Por ahora, vamos a ver.
+
+01:50:33.340 --> 01:50:34.902
+Hay un detalle que es importante
+
+01:50:36.363 --> 01:50:39.406
+mencionarlo, pero después en realidad para
+nosotros va a ser transparente.
+
+01:50:40.627 --> 01:50:46.993
+Si la transacción va a ocurrir sobre un
+bus PCI o un bus inteligente, antes que
+
+01:50:47.053 --> 01:50:50.056
+ocurra la transacción tengo que hacer algo
+sobre el bus.
+
+01:50:51.197 --> 01:50:55.061
+Antes de hablar directamente con el
+control de salida voy a tener que indicar
+
+01:50:55.081 --> 01:50:56.122
+al bus que voy a hacer la transacción.
+
+01:50:56.723 --> 01:50:58.044
+Vamos a obviar esa parte.
+
+01:50:59.085 --> 01:51:02.648
+Vamos a suponer que no existe, simplemente
+me va a preocupar en este caso de cómo
+
+01:51:02.749 --> 01:51:03.229
+hablo
+
+01:51:03.935 --> 01:51:07.178
+con el control de entrada y salida.
+
+01:51:07.198 --> 01:51:10.822
+Cómo hablo con el bus va a ser muy
+parecido a cómo hablo con el control de
+
+01:51:10.842 --> 01:51:11.383
+entrada y salida.
+
+01:51:11.403 --> 01:51:11.423
+Y
+
+01:51:13.785 --> 01:51:15.948
+hay dos formas de hablar con el control de
+entrada y salida.
+
+01:51:18.570 --> 01:51:23.415
+A través de memoria compartida, o sea, a
+través de direcciones de memoria que son
+
+01:51:23.536 --> 01:51:26.759
+vistas como memoria para la CPU, como si
+fuera en memoria.
+
+01:51:28.661 --> 01:51:30.583
+O a través de registros.
+
+01:51:32.335 --> 01:51:34.437
+¿Qué son los registros de entrada-salida?
+
+01:51:40.124 --> 01:51:41.726
+Los registros de entrada-salida
+
+01:51:44.169 --> 01:51:50.236
+son posiciones de memoria, o sea, son
+memorias de tipo registro
+
+01:51:51.838 --> 01:51:54.121
+que están en los controladores de
+entrada-salida.
+
+01:51:58.366 --> 01:52:00.148
+Y a los cuales yo accedo
+
+01:52:02.018 --> 01:52:07.046
+mediante una de las dos formas que vimos
+en su momento cuando estuvimos
+
+01:52:07.106 --> 01:52:07.827
+describiendo
+
+01:52:09.169 --> 01:52:12.494
+cómo se caracterizaban las arquitecturas
+von Neumann.
+
+01:52:13.395 --> 01:52:14.958
+¿Se acuerdan cuál eran esas dos formas?
+
+01:52:14.998 --> 01:52:16.620
+Una era
+
+01:52:19.424 --> 01:52:26.074
+entrada-salida con espacio de direcciones
+compartido con la memoria o entrada-salida
+
+01:52:26.215 --> 01:52:27.857
+con espacio de direcciones propios.
+
+01:52:29.170 --> 01:52:33.474
+¿Se acuerdan que cuando usábamos, o cuando
+la arquitectura definía parte de su
+
+01:52:33.514 --> 01:52:39.100
+diseño, que iba a usar un espacio de
+direcciones compartido, acceder a la
+
+01:52:39.140 --> 01:52:40.381
+entrada-salida, dijimos,
+
+01:52:41.803 --> 01:52:45.006
+se hacía con las mismas instrucciones que
+accedíamos a memoria.
+
+01:52:46.047 --> 01:52:50.712
+Mientras que si usábamos un espacio de
+direcciones propio para la entrada-salida,
+
+01:52:51.552 --> 01:52:54.656
+el acceso a la entrada-salida se hacía a
+través de instrucciones específicas.
+
+01:52:54.676 --> 01:52:56.157
+¿Cuáles?
+
+01:52:58.583 --> 01:52:59.705
+Las mencionamos, son dos.
+
+01:53:01.327 --> 01:53:02.589
+Una para leer y otra para escribir.
+
+01:53:08.278 --> 01:53:10.181
+No.
+
+01:53:10.201 --> 01:53:11.363
+Se llama entrada-salida.
+
+01:53:11.383 --> 01:53:12.625
+¿Cómo se llaman las instrucciones?
+
+01:53:14.067 --> 01:53:14.968
+In y out.
+
+01:53:17.953 --> 01:53:21.358
+Ahora bien.
+
+01:53:21.378 --> 01:53:23.241
+Acá se puede generar un poco de confusión.
+
+01:53:26.123 --> 01:53:29.227
+Yo estoy hablando de registros de
+entrada-salida.
+
+01:53:32.050 --> 01:53:33.091
+Estos registros,
+
+01:53:37.577 --> 01:53:46.668
+este es el controlador, los registros
+están acá.
+
+01:53:46.688 --> 01:53:47.929
+Es un banco de registros
+
+01:53:49.291 --> 01:53:54.718
+como el de la CPU, como el que tiene la
+CPU, solo que está en el controlador de
+
+01:53:54.738 --> 01:53:55.118
+entrada-salida.
+
+01:53:58.608 --> 01:54:01.210
+Para acceder a estos registros
+
+01:54:03.292 --> 01:54:07.736
+es que tengo las dos variantes
+arquitectónicas en la CPU.
+
+01:54:08.877 --> 01:54:13.041
+Tengo arquitecturas de espacio
+
+01:54:15.263 --> 01:54:19.246
+de direcciones compartido y
+
+01:54:23.109 --> 01:54:23.530
+tengo
+
+01:54:24.731 --> 01:54:25.452
+de espacio
+
+01:54:27.053 --> 01:54:28.294
+de direcciones
+
+01:54:29.978 --> 01:54:34.242
+Esto tiene que ver
+
+01:54:36.324 --> 01:54:42.430
+con cómo veo yo o cómo accedo desde la CPU
+a estos registros.
+
+01:54:54.482 --> 01:54:59.867
+Después dijimos que hay otra forma de
+comunicación
+
+01:55:00.556 --> 01:55:02.518
+con el control de entrada y salida, que es
+
+01:55:04.360 --> 01:55:05.882
+memoria compartida.
+
+01:55:05.902 --> 01:55:13.850
+¿Qué
+
+01:55:13.870 --> 01:55:14.951
+es la memoria compartida?
+
+01:55:14.971 --> 01:55:17.133
+Es una generalización de esto.
+
+01:55:17.934 --> 01:55:22.519
+O sea, en vez de tener un conjunto
+limitado de posiciones, tengo memoria.
+
+01:55:22.699 --> 01:55:30.107
+Tengo 2 giga de memoria en la tarjeta de
+video.
+
+01:55:32.686 --> 01:55:33.467
+Entonces,
+
+01:55:35.108 --> 01:55:39.412
+para este caso, solo se usa espacio
+
+01:55:40.894 --> 01:55:44.217
+de direcciones compartidas.
+
+01:55:53.606 --> 01:55:54.867
+Y no es por una razón teórica.
+
+01:55:55.127 --> 01:55:56.249
+Acá no estamos haciendo teoría.
+
+01:55:56.969 --> 01:55:58.571
+Estamos hablando de presentaciones
+prácticas.
+
+01:55:58.591 --> 01:55:59.892
+¿No?
+
+01:56:01.171 --> 01:56:05.837
+La implementación práctica que tiene
+espacio y direcciones propio para entrada
+
+01:56:05.857 --> 01:56:10.742
+y salida es la 8086, la familia, o si
+quieren, arquitectura X86.
+
+01:56:11.363 --> 01:56:11.403
+A
+
+01:56:13.806 --> 01:56:20.614
+pesar de tener un espacio de memoria
+propio para entrada y salida, cuando se
+
+01:56:20.694 --> 01:56:21.996
+implementa la arquitectura PC,
+
+01:56:23.538 --> 01:56:26.301
+la parte de video se hace por memoria
+compartida.
+
+01:56:27.597 --> 01:56:32.626
+Al video se accede usando instrucciones
+iguales que la de un móvil.
+
+01:56:33.647 --> 01:56:35.791
+¿Por qué es eso?
+
+01:56:35.811 --> 01:56:39.678
+Bueno, porque una razón histórica del
+diseño de Intel hizo que el espacio de
+
+01:56:39.758 --> 01:56:43.103
+decisiones propio de entrada a salida
+fuera 64K.
+
+01:56:43.123 --> 01:56:49.574
+Y 64K obviamente no da para nada
+
+01:56:50.356 --> 01:56:51.698
+para los controladores móviles.
+
+01:56:51.965 --> 01:56:57.972
+de video que aparecieron ya mismo en las
+primeras épocas de los PCs.
+
+01:57:00.655 --> 01:57:03.358
+Ese es el problema por el cual pasamos a
+la media compartida.
+
+01:57:04.759 --> 01:57:12.028
+Pero bueno, de estos dos casos, cuando es
+media compartida, es media compartida,
+
+01:57:12.068 --> 01:57:17.574
+no tiene mucho misterio, o sea, no la
+puedo escribir, la puedo leer, no hay
+
+01:57:17.594 --> 01:57:18.495
+demasiado misterio.
+
+01:57:22.745 --> 01:57:25.548
+Pero los registros de entrada-salida
+
+01:57:28.011 --> 01:57:32.056
+tienen comportamientos un tanto extraños
+que conviene
+
+01:57:33.498 --> 01:57:34.039
+detallar.
+
+01:57:35.901 --> 01:57:37.763
+Hay de solo escritura.
+
+01:57:42.769 --> 01:57:44.151
+Hay de solo lectura.
+
+01:57:48.736 --> 01:57:50.338
+Hay de lectura...
+
+01:57:51.905 --> 01:57:52.766
+Escritura
+
+01:57:55.310 --> 01:57:56.011
+independiente.
+
+01:57:57.753 --> 01:57:58.414
+Por realidad,
+
+01:58:00.737 --> 01:58:02.459
+llamémosle solapados.
+
+01:58:04.943 --> 01:58:09.929
+Vamos a escribirlo bien, así queda más
+claro.
+
+01:58:09.949 --> 01:58:11.471
+Solo lectura y
+
+01:58:13.394 --> 01:58:17.980
+solo escritura solapados.
+
+01:58:21.875 --> 01:58:24.178
+Hay de lectura-escritura
+
+01:58:29.103 --> 01:58:31.646
+y hay estructuras de stack de registros.
+
+01:58:38.854 --> 01:58:42.358
+Bien.
+
+01:58:42.378 --> 01:58:45.342
+¿Qué es un registro de solo escritura?
+
+01:58:47.464 --> 01:58:50.467
+Es un registro que solo puedo escribirlo.
+
+01:58:50.487 --> 01:58:51.088
+Estoy atravesando.
+
+01:58:52.958 --> 01:58:55.641
+Un registro de solo escritura, solo puedo
+escribirlo.
+
+01:58:57.404 --> 01:59:00.127
+Si lo leo, me da cualquier cosa.
+
+01:59:00.447 --> 01:59:01.789
+No sé qué me da.
+
+01:59:01.809 --> 01:59:05.934
+¿Qué me devuelve?
+
+01:59:05.954 --> 01:59:09.659
+Un registro de solo lectura, solo puedo
+leerlo.
+
+01:59:11.341 --> 01:59:13.444
+Si lo escribo, no altero su valor.
+
+01:59:17.970 --> 01:59:21.514
+Un registro de solo escritura, solo
+lectura...
+
+01:59:22.051 --> 01:59:27.939
+o solo lectura, solo escritura, solapados,
+es una cosa bastante extraña.
+
+01:59:31.004 --> 01:59:34.468
+Lo puedo leer y me da un valor, lo puedo
+escribir,
+
+01:59:36.411 --> 01:59:38.133
+pero lo que yo leo no es el valor que yo
+escribí.
+
+01:59:41.518 --> 01:59:45.664
+Son dos registros, uno de solo lectura y
+uno de solo escritura, que están en la
+
+01:59:45.684 --> 01:59:46.405
+misma dirección.
+
+01:59:50.249 --> 01:59:54.335
+Notemos que esto es un mecanismo de
+comunicación con el control de entrada y
+
+01:59:54.355 --> 01:59:54.616
+salida.
+
+01:59:54.636 --> 01:59:55.698
+Esto no es memoria.
+
+01:59:57.100 --> 02:00:00.605
+Parecen memoria, no son memoria.
+
+02:00:00.645 --> 02:00:03.490
+Los de lectura y escritura son los más
+normales, por decirlo así.
+
+02:00:03.510 --> 02:00:04.552
+Yo escribo y leo
+
+02:00:05.773 --> 02:00:06.354
+lo que escribí.
+
+02:00:07.797 --> 02:00:09.119
+¿No?
+
+02:00:09.139 --> 02:00:11.162
+En principio.
+
+02:00:11.182 --> 02:00:13.826
+Y el estado de registro es una cosa
+bastante extravagante,
+
+02:00:15.088 --> 02:00:15.649
+que es...
+
+02:00:16.810 --> 02:00:20.975
+Cada vez que yo leo una dicción, la
+dicción que de entrada a salida donde está
+
+02:00:21.055 --> 02:00:21.636
+el registro,
+
+02:00:23.058 --> 02:00:26.883
+lo que hace es que la próxima vez que yo
+lea el registro sea otro.
+
+02:00:28.104 --> 02:00:31.288
+La próxima vez que yo lea es otro, la
+próxima vez que yo lea es otro, es otro y
+
+02:00:31.368 --> 02:00:33.792
+así cíclicamente.
+
+02:00:33.812 --> 02:00:35.193
+Lo mismo pasa con la escritura.
+
+02:00:36.495 --> 02:00:42.042
+Ustedes preguntarán, ¿a qué retorcido
+mental se ocurrió todo esto, no?
+
+02:00:43.372 --> 02:00:47.939
+Bueno, una cosa, vale aclarar que no es a
+los docentes de arquitectura que pensemos
+
+02:00:47.999 --> 02:00:49.501
+maldades para poner los exámenes.
+
+02:00:49.782 --> 02:00:50.944
+No, estos son diseños reales.
+
+02:00:50.964 --> 02:00:52.927
+¿Qué pasa?
+
+02:00:53.988 --> 02:00:54.209
+En una
+
+02:00:55.571 --> 02:00:59.697
+época, como he dicho, el diseño original
+Intel, dijimos, tenía pocos bits de
+
+02:00:59.717 --> 02:01:00.097
+dirección.
+
+02:01:00.999 --> 02:01:03.583
+Había poco espacio.
+
+02:01:03.603 --> 02:01:03.883
+Con lo
+
+02:01:06.247 --> 02:01:09.632
+cual, también para ahorrarnos unas patitas
+en algunos lugares y otras cositas,
+
+02:01:10.928 --> 02:01:14.572
+Los diseñadores dijeron, bueno, vamos a
+ahorrar, vamos a poner demasiadas
+
+02:01:14.612 --> 02:01:15.433
+direcciones de
+
+02:01:17.536 --> 02:01:18.097
+los registros.
+
+02:01:20.720 --> 02:01:24.725
+Y entonces empezaron a aparecer los stacks
+de registros, una cosa bastante
+
+02:01:24.805 --> 02:01:29.591
+extravagante, consecuencia de no querer
+usar muchas direcciones de entrada y
+
+02:01:29.631 --> 02:01:30.772
+salida para el mismo controlador.
+
+02:01:32.034 --> 02:01:35.278
+¿Por qué solo escritura y por qué solo
+lectura?
+
+02:01:35.378 --> 02:01:36.379
+Bueno, porque en realidad...
+
+02:01:36.713 --> 02:01:40.176
+No lo pienses como memoria, piénselo como
+una vía de comunicación con el
+
+02:01:40.336 --> 02:01:41.497
+controlador.
+
+02:01:42.879 --> 02:01:46.122
+Por ejemplo, si yo quiero mandar un
+comando
+
+02:01:47.543 --> 02:01:49.064
+al controlador para que haga algo,
+
+02:01:50.346 --> 02:01:52.768
+¿para qué quiero leerlo?
+
+02:01:52.788 --> 02:01:55.571
+Si yo sé lo que escribí, yo quiero
+mandarle un comando.
+
+02:01:56.371 --> 02:02:00.715
+Esto no quiero guardar el comando, quiero
+que lo ejecute.
+
+02:02:01.416 --> 02:02:03.598
+Entonces, en realidad, volver a leerlo no
+me importa.
+
+02:02:05.654 --> 02:02:07.576
+De ahí salen los de solo lectura.
+
+02:02:09.178 --> 02:02:13.943
+Si el controlador, que es un controlador
+de comunicaciones, o el teclado, el
+
+02:02:13.983 --> 02:02:16.145
+teclado me quiere decir la tecla que leyó.
+
+02:02:17.726 --> 02:02:19.568
+¿Para qué quiero escribir encima de la
+tecla?
+
+02:02:19.588 --> 02:02:23.212
+¿Para qué querría escribir encima de la
+tecla que me informa el teclado?
+
+02:02:24.574 --> 02:02:26.816
+Entonces ese registro es el estado de
+lectura.
+
+02:02:27.977 --> 02:02:29.839
+Solo tiene sentido leer la tecla.
+
+02:02:31.085 --> 02:02:35.750
+Si yo escribo en el teclado, la tecla no
+se va a bajar sola.
+
+02:02:35.870 --> 02:02:38.453
+Eso no funciona así.
+
+02:02:38.473 --> 02:02:41.276
+Entonces, de ahí surgen los de solo
+lectura.
+
+02:02:43.999 --> 02:02:47.082
+Lo de solo lectura y solo escritura
+solapados es justamente para ahorrar
+
+02:02:47.102 --> 02:02:47.523
+direcciones.
+
+02:02:48.464 --> 02:02:51.888
+Es cuando tengo necesidad de usar tanto
+escritura para mandar comandos como
+
+02:02:51.928 --> 02:02:55.311
+lectura para recibir datos, pero no quiero
+gastar demasiadas direcciones.
+
+02:02:56.493 --> 02:02:59.556
+Entonces, además de los bits de dirección,
+
+02:03:00.295 --> 02:03:04.701
+uso el rewrite para seleccionar el
+registro respondido.
+
+02:03:04.721 --> 02:03:06.464
+Cuando escribo, selecciono un registro.
+
+02:03:06.544 --> 02:03:07.645
+Cuando le digo, selecciono otro.
+
+02:03:07.665 --> 02:03:12.913
+¿OK?
+
+02:03:12.933 --> 02:03:13.474
+Si bien
+
+02:03:16.037 --> 02:03:17.740
+no es obligatorio,
+
+02:03:19.763 --> 02:03:23.067
+es común que los control de entrada y
+salida, especialmente los que tienen que
+
+02:03:23.147 --> 02:03:28.615
+ver con las comunicaciones, los que tienen
+que ver con los teclados o los
+
+02:03:29.067 --> 02:03:35.955
+algunos otros dispositivos de ese tipo,
+las impresoras, tienen algunos
+
+02:03:36.135 --> 02:03:39.819
+registros cuyas funciones son
+características.
+
+02:03:43.002 --> 02:03:48.468
+Hay un registro de estado siempre, o casi
+siempre.
+
+02:03:48.488 --> 02:03:49.429
+Un registro de estado
+
+02:03:51.752 --> 02:03:55.576
+que es un registro por el cual el
+controlador del periférico me informa el
+
+02:03:55.636 --> 02:03:56.657
+estado del periférico.
+
+02:03:58.039 --> 02:03:59.040
+Me dice, por ejemplo...
+
+02:03:59.442 --> 02:04:00.563
+La impresora no tiene papel.
+
+02:04:01.644 --> 02:04:02.605
+La impresora está en línea.
+
+02:04:03.966 --> 02:04:06.848
+La impresora se atascó.
+
+02:04:06.869 --> 02:04:07.829
+La impresora está disponible.
+
+02:04:14.035 --> 02:04:16.517
+Este registro típicamente es de solo
+lectura.
+
+02:04:16.637 --> 02:04:20.520
+Solo puedo leer porque me está informando
+del estado
+
+02:04:21.802 --> 02:04:23.603
+del periférico.
+
+02:04:25.765 --> 02:04:29.128
+Habitualmente hay un registro que es un
+registro de control.
+
+02:04:30.779 --> 02:04:33.463
+Ojo, los nombres no tienen por qué ser
+exactamente estos.
+
+02:04:33.904 --> 02:04:36.929
+Lo que estamos describiendo son las
+funciones, las funcionalidades de los
+
+02:04:36.949 --> 02:04:37.990
+respectivos registros.
+
+02:04:43.619 --> 02:04:46.123
+En los registros de control, lo que hacen
+
+02:04:47.866 --> 02:04:54.617
+es permitirle al programa que controle
+características del funcionamiento del
+
+02:04:54.677 --> 02:04:55.238
+periférico.
+
+02:04:56.239 --> 02:04:56.820
+Por ejemplo...
+
+02:04:57.762 --> 02:05:01.353
+Si estoy controlando, no sé, a ver,
+
+02:05:04.803 --> 02:05:06.709
+una comunicación serial.
+
+02:05:07.263 --> 02:05:12.888
+le controlo qué velocidad va a tener esa
+comunicación, cuántos bits voy a traficar
+
+02:05:12.908 --> 02:05:16.171
+cada vez, cosas por el estilo.
+
+02:05:16.191 --> 02:05:16.811
+Si estoy
+
+02:05:18.192 --> 02:05:25.419
+controlando un disco duro, le mando un
+comando que sea escribir
+
+02:05:25.439 --> 02:05:32.085
+o un comando que sea formatear el disco,
+un comando que sea lo que sea.
+
+02:05:32.105 --> 02:05:32.805
+Y después tenemos
+
+02:05:34.226 --> 02:05:36.088
+el o los registros de datos.
+
+02:05:38.077 --> 02:05:39.599
+Este puede ser uno solo,
+
+02:05:44.947 --> 02:05:50.575
+que puede ser de solo lectura, de solo
+escritura, en caso que sean periféricos
+
+02:05:50.615 --> 02:05:51.656
+unidireccionales.
+
+02:05:51.696 --> 02:05:51.736
+En
+
+02:05:54.380 --> 02:05:57.384
+el teclado, como dijimos recién, soy a
+poder leer teclas.
+
+02:05:57.424 --> 02:06:03.072
+En la impresora, típicamente, solamente
+voy a mandar caracteres a imprimir.
+
+02:06:04.047 --> 02:06:05.489
+O puede ser lectura y escritura.
+
+02:06:06.210 --> 02:06:08.112
+Hay periféricos que son bidireccionales.
+
+02:06:08.152 --> 02:06:11.577
+Por ejemplo, un puerto de comunicación es
+Ethernet, una interfaz Ethernet.
+
+02:06:13.699 --> 02:06:15.502
+Y esos registros de datos pueden ser,
+
+02:06:17.284 --> 02:06:18.265
+a su vez, separados.
+
+02:06:18.726 --> 02:06:20.488
+Pueden ser datos de entrada, datos de
+salida.
+
+02:06:20.528 --> 02:06:21.910
+Están separados.
+
+02:06:22.410 --> 02:06:26.435
+Por ejemplo, el de salida solamente es
+escritura, datos de entrada solamente es
+
+02:06:26.455 --> 02:06:26.916
+lectura.
+
+02:06:30.136 --> 02:06:33.521
+Entonces, no es obligatorio que estén
+estos, pero ustedes van a poder
+
+02:06:33.862 --> 02:06:38.408
+identificar, si miran la hoja de
+especificación de un control de entrada y
+
+02:06:38.469 --> 02:06:42.034
+salida típico, van a encontrar estas
+funciones disponibles.
+
+02:06:42.054 --> 02:06:45.379
+O sea, un registro en el cual más o menos
+puede saber cómo está el estado del
+
+02:06:45.419 --> 02:06:48.644
+periférico, uno o más, porque capaz que
+son muchos registros.
+
+02:06:49.645 --> 02:06:52.369
+Si el periférico es muy complejo, capaz
+que no me alcanza con un solo registro
+
+02:06:52.410 --> 02:06:53.010
+para saber su estado.
+
+02:06:53.772 --> 02:06:55.094
+Necesito tener varios registros.
+
+02:06:55.795 --> 02:06:56.996
+Lo mismo con el registro de control.
+
+02:06:57.036 --> 02:06:59.400
+Si capaz que el periférico es complejo,
+
+02:06:59.853 --> 02:07:03.919
+Tengo que programarle muchas cosas para
+que se comporte de la manera que yo
+
+02:07:03.979 --> 02:07:04.220
+quiero.
+
+02:07:04.781 --> 02:07:07.525
+En ese caso tendré más de un registro de
+control.
+
+02:07:07.545 --> 02:07:09.408
+Y bueno, con los registros de datos que
+dijimos recién.
+
+02:07:09.468 --> 02:07:11.371
+Pueden ser bidireccionales o
+unidireccionales.
+
+02:07:12.432 --> 02:07:15.076
+¿OK?
+
+02:07:15.096 --> 02:07:15.597
+Preguntas.
+
+02:07:19.523 --> 02:07:21.286
+Si no hay preguntas, buen fin de semana.
+
+02:07:21.326 --> 02:07:22.047
+Nos vemos el lunes.
+

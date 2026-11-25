@@ -1,0 +1,6484 @@
+WEBVTT
+
+00:00:00.537 --> 00:00:04.181
+Buenas noches.
+
+00:00:04.201 --> 00:00:09.285
+Antes de empezar, el jueves se hace la
+clase de consulta para el primer parcial,
+
+00:00:09.386 --> 00:00:12.829
+que es el lunes, como todos se imaginan, o
+sabrán, supongo.
+
+00:00:14.611 --> 00:00:17.654
+Va a haber dos horarios, uno de mañana
+
+00:00:18.855 --> 00:00:19.535
+y otro de tarde.
+
+00:00:19.615 --> 00:00:22.058
+Mañana es a las 10 de mañana y de tarde es
+a las 19 horas.
+
+00:00:22.118 --> 00:00:26.822
+Se va a publicar, el de la mañana es
+solamente presencial, el de la tarde es
+
+00:00:26.842 --> 00:00:29.565
+híbrido, presencial y virtual.
+
+00:00:29.917 --> 00:00:33.180
+Publicamos los detalles cuando consigamos
+los salones.
+
+00:00:33.300 --> 00:00:36.423
+Mañana seguramente ya va a estar publicado
+el detalle.
+
+00:00:36.543 --> 00:00:44.511
+Pero ya para que tengan en cuenta que el
+jueves están en la clase de consulta.
+
+00:00:44.531 --> 00:00:48.374
+Bueno.
+
+00:00:48.394 --> 00:00:54.540
+Hoy nos toca completar esta parte del
+microprocesador 8086, de la arquitectura
+
+00:00:54.580 --> 00:00:57.443
+x86 que comenzamos la vez pasada.
+
+00:00:58.250 --> 00:01:00.275
+En este caso vamos a hablar
+
+00:01:01.759 --> 00:01:04.306
+básicamente de lo que tiene que ver con
+los datos.
+
+00:01:06.272 --> 00:01:11.406
+La primera parte que es cómo se manejan
+las variables, los tipos de datos que se
+
+00:01:11.426 --> 00:01:14.554
+soportan y cómo se arman en la memoria.
+
+00:01:15.125 --> 00:01:22.191
+Y finalmente vamos a ver el tema de las
+funciones, o sea, cómo hacemos
+
+00:01:22.231 --> 00:01:27.937
+la invocación a funciones y en particular
+aquellas funciones recursivas, es decir,
+
+00:01:28.137 --> 00:01:33.021
+funciones que se llaman a sí mismo, donde
+el uso del stack es fundamental.
+
+00:01:34.202 --> 00:01:34.923
+Entonces,
+
+00:01:36.304 --> 00:01:39.947
+antes de arrancar con el tema de hoy,
+¿alguna pregunta, alguna consulta de lo
+
+00:01:40.007 --> 00:01:41.048
+que vimos la vez pasada?
+
+00:01:41.068 --> 00:01:43.971
+¿Está todo más o menos claro?
+
+00:01:44.852 --> 00:01:45.132
+¿Sí?
+
+00:01:46.478 --> 00:01:48.821
+Bueno, entonces arranquemos con lo de hoy.
+
+00:01:52.465 --> 00:01:54.327
+Bueno, ustedes ya conocen el concepto de
+variable.
+
+00:01:54.367 --> 00:01:56.029
+El concepto de variable es un lenguaje
+alto nivel.
+
+00:01:56.209 --> 00:02:02.176
+Es, digamos, un nombre que se le asigna a
+un lugar de memoria donde puedo guardar
+
+00:02:03.798 --> 00:02:04.059
+datos.
+
+00:02:04.439 --> 00:02:09.125
+En definitiva, guardar operando resultados
+intermedios, es decir,
+
+00:02:11.207 --> 00:02:15.372
+los datos que voy procesando en la
+computadora.
+
+00:02:16.634 --> 00:02:24.507
+En alto nivel ustedes están acostumbrados
+
+00:02:24.527 --> 00:02:32.240
+a usar, por ejemplo, funciones del tipo
+new o delete.
+
+00:02:32.260 --> 00:02:38.431
+O sea, pueden crear en forma dinámica
+variables o áreas de memoria, reclamar
+
+00:02:38.531 --> 00:02:42.658
+áreas de memoria para guardar estructuras
+en forma dinámica.
+
+00:02:43.178 --> 00:02:49.611
+y luego utilizadas las pueden borrar, las
+pueden devolver la memoria al sistema
+
+00:02:49.671 --> 00:02:50.132
+operativo.
+
+00:02:50.994 --> 00:02:51.495
+Eso, el
+
+00:02:52.697 --> 00:02:55.683
+lenguaje de máquina, eso no se puede
+hacer.
+
+00:02:55.703 --> 00:02:56.745
+O sea, es un concepto que los
+
+00:02:58.088 --> 00:03:01.575
+compiladores de los lenguajes de alto
+nivel que usamos
+
+00:03:01.859 --> 00:03:07.870
+implementan en base a distintas técnicas
+que no viene al caso analizar.
+
+00:03:08.612 --> 00:03:11.858
+Pero lo que es importante entender que
+nosotros, cuando estamos trabajando en el
+
+00:03:11.938 --> 00:03:16.667
+ensamblador, el lenguaje de máquina,
+solamente nos podemos referir a
+
+00:03:17.148 --> 00:03:23.259
+estructuras de memoria que van a estar
+establecidas y reservadas, o sea,
+
+00:03:23.299 --> 00:03:25.183
+reservado el espacio para poder
+
+00:03:25.568 --> 00:03:30.897
+ocuparlas, digamos, para poder
+utilizarlas, desde el momento que escribo
+
+00:03:30.957 --> 00:03:33.541
+el programa y que lo ensamblo.
+
+00:03:33.561 --> 00:03:41.094
+O sea, no tengo forma de conseguir espacio
+de memoria alocado
+
+00:03:41.134 --> 00:03:42.156
+en forma dinámica.
+
+00:03:42.296 --> 00:03:47.084
+Eso es propio de los sistemas, de los
+lenguajes de alto nivel y no se puede
+
+00:03:47.164 --> 00:03:50.530
+hacer en lenguaje ensamblador.
+
+00:03:52.417 --> 00:03:56.062
+Sí se podría hacer una combinación del
+lenguaje asamblador con alguna invocación
+
+00:03:56.122 --> 00:03:59.807
+al sistema operativo que permitiera
+solicitar al sistema operativo una fase de
+
+00:03:59.827 --> 00:04:01.389
+memoria y algún tipo de cosas.
+
+00:04:02.090 --> 00:04:07.857
+Pero, digamos, no forma parte del lenguaje
+en sí mismo como si es el new o el delete,
+
+00:04:08.418 --> 00:04:10.000
+el lenguaje de alto nivel que los usa.
+
+00:04:11.021 --> 00:04:12.083
+O sea, yo podría usar
+
+00:04:13.925 --> 00:04:19.372
+desde el lenguaje asamblador invocaciones
+al sistema operativo donde esté corriendo
+
+00:04:19.412 --> 00:04:19.993
+el programa.
+
+00:04:20.547 --> 00:04:25.292
+que cumplir una función parecida, pero no
+es algo que esté integral al lenguaje.
+
+00:04:25.312 --> 00:04:30.817
+El lenguaje solamente maneja instrucciones
+y ninguna instrucción corresponde a un new
+
+00:04:30.997 --> 00:04:34.661
+o un delete referido a estructuras de
+memoria.
+
+00:04:36.382 --> 00:04:42.609
+Entonces, en definitiva, aquí vemos cómo
+se guardan en memoria y en particular en
+
+00:04:42.629 --> 00:04:47.693
+el 8086, que se acuerdan, es una
+arquitectura Little Indian, con lo cual
+
+00:04:47.754 --> 00:04:49.255
+las palabras se guardan
+
+00:04:49.910 --> 00:04:55.635
+primero la parte baja y la dirección más
+alta, la parte alta.
+
+00:04:55.655 --> 00:05:01.881
+O sea, se guardan al revés de lo que se
+mantiene en el registro, por ejemplo.
+
+00:05:03.062 --> 00:05:04.924
+Ahí vemos, por ejemplo, que si yo
+
+00:05:06.385 --> 00:05:11.229
+tengo las siguientes direcciones de
+movilidad, 31, 302, 31, 303, 31, 304.
+
+00:05:11.269 --> 00:05:17.655
+Es decir, estas direcciones crecen hacia
+la parte de abajo de la lámina.
+
+00:05:18.243 --> 00:05:19.765
+y coloco 37247A0B.
+
+00:05:19.845 --> 00:05:22.968
+Estos son los contenidos.
+
+00:05:23.909 --> 00:05:26.913
+Están escritos en hexadecimal, pero son
+códigos binarios.
+
+00:05:27.173 --> 00:05:31.017
+Los escribo en hexadecimal por la
+simplicidad de no estar escribiendo tantos
+
+00:05:31.137 --> 00:05:31.418
+bits.
+
+00:05:32.739 --> 00:05:37.204
+Bueno, si yo interpreto estos contenidos
+de memoria en esta columna están
+
+00:05:37.224 --> 00:05:41.389
+interpretados como char, están
+interpretados como que aquí hay un
+
+00:05:41.489 --> 00:05:43.491
+carácter, hay
+
+00:05:43.707 --> 00:05:46.910
+Un código ASCII, por ejemplo, que
+representa caracteres.
+
+00:05:47.191 --> 00:05:48.332
+Esto sería el 7.
+
+00:05:48.853 --> 00:05:49.994
+Esto sería el signo de pesos.
+
+00:05:50.034 --> 00:05:51.435
+Esto sería la Z minúscula.
+
+00:05:51.475 --> 00:05:54.479
+Esto es el vertical tab, el tabulado
+vertical.
+
+00:05:54.679 --> 00:05:56.000
+Esto es la letra C mayúscula.
+
+00:05:56.020 --> 00:05:58.263
+Este es el signo numeral.
+
+00:05:59.103 --> 00:06:04.229
+Este es el, creo que es el, no sé, algún
+símbolo raro.
+
+00:06:05.951 --> 00:06:10.756
+Aquí está el data control 1 y el M, que es
+otro carácter de control.
+
+00:06:11.176 --> 00:06:12.718
+Eso sería la interpretación.
+
+00:06:13.795 --> 00:06:18.484
+de esos códigos binarios almacenados en
+esas posiciones de memoria si yo entiendo
+
+00:06:18.564 --> 00:06:19.366
+que son char.
+
+00:06:20.508 --> 00:06:22.933
+Si yo los mirara como un short, como un
+entero,
+
+00:06:24.175 --> 00:06:30.989
+entero con signo de 16 bits, el short acá
+está definido como lo define
+
+00:06:31.891 --> 00:06:33.694
+el C, digamos,
+
+00:06:34.180 --> 00:06:40.988
+el C en 8086, el short coincide con el int
+en 8086
+
+00:06:41.389 --> 00:06:43.632
+puro porque son máquinas de 16 bits.
+
+00:06:43.652 --> 00:06:49.539
+El C original tiene una complicación de
+que es la definición del entero y del
+
+00:06:49.659 --> 00:06:53.544
+short, el tipo, la cantidad de bits
+depende de la máquina, depende de la
+
+00:06:53.564 --> 00:06:56.948
+arquitectura, lo cual da un poco lugar a
+confusión.
+
+00:06:57.586 --> 00:07:04.998
+Acá estamos asumiendo shorts de 16 bits,
+que es el short más habitual disponible.
+
+00:07:06.660 --> 00:07:11.648
+Entonces, en ese caso, como es de 16 bits,
+yo voy a interpretar esto que está acá
+
+00:07:11.788 --> 00:07:16.856
+como un número complemento a 2, donde esto
+de acá es la parte baja y esta parte alta.
+
+00:07:16.876 --> 00:07:24.268
+O sea, sería el número 0x2437, el código
+binario 0x2437,
+
+00:07:24.569 --> 00:07:30.518
+Convertido o visto como si fuera entero,
+el entero es el 9271.
+
+00:07:32.681 --> 00:07:38.569
+Lo siguiente que es 0B7A, nuevamente se
+acuerdan que es siempre la parte alta
+
+00:07:38.609 --> 00:07:41.133
+hasta después, lo que está primero es la
+parte baja.
+
+00:07:41.674 --> 00:07:48.804
+0B7A sería el siguiente entero, que es el
+2938 y así con los demás.
+
+00:07:50.446 --> 00:07:54.272
+Pero acá, por ejemplo, podríamos
+interpretar que...
+
+00:07:54.657 --> 00:08:00.946
+Estos lugares de memoria están ocupados
+por floats, por floats de simple precisión
+
+00:08:00.966 --> 00:08:01.808
+que son de 32 bits.
+
+00:08:01.868 --> 00:08:10.981
+Y en ese sentido tengo que considerar
+todos estos de vuelta sería el 0B7A2437.
+
+00:08:11.181 --> 00:08:11.722
+Esto,
+
+00:08:13.645 --> 00:08:19.013
+considerado como 32 bits y siempre leído
+al revés, la parte baja lo que está
+
+00:08:19.093 --> 00:08:21.677
+primero, termina siendo este
+
+00:08:23.412 --> 00:08:28.382
+número de puntos rotantes y esto que está
+acá después termina siendo este número de
+
+00:08:28.402 --> 00:08:31.668
+puntos rotantes.
+
+00:08:31.688 --> 00:08:37.680
+Y acá volvemos a poner, digamos, sobre el
+tapete algo que ya charlamos y discutimos
+
+00:08:37.800 --> 00:08:39.523
+cuando vimos representación interna de
+datos.
+
+00:08:39.543 --> 00:08:44.172
+¿Qué representa un código binario?
+
+00:08:45.198 --> 00:08:48.924
+Es responsabilidad del programador que lo
+usa.
+
+00:08:49.705 --> 00:08:55.033
+Para la computadora es tanto un carácter,
+un entero, un flotante, no sé, ni le
+
+00:08:55.093 --> 00:08:56.234
+importa, es un código binario que está
+ahí.
+
+00:08:57.677 --> 00:09:01.883
+Si yo voy a hacer operaciones con eso como
+si fueran enteros, es responsabilidad del
+
+00:09:01.983 --> 00:09:08.573
+programador que le asigna ese carácter de
+número entero de 16 bits a cada pareja de
+
+00:09:08.693 --> 00:09:11.357
+bytes de la memoria en esa zona, en esa
+región.
+
+00:09:11.911 --> 00:09:16.180
+Pero si quisiera usarlo como float o como
+enteos de 32 bits o como otra cosa,
+
+00:09:17.883 --> 00:09:18.565
+lo puedo hacer.
+
+00:09:18.585 --> 00:09:22.673
+Porque en realidad la computadora, el
+procesador, ni se preocupa.
+
+00:09:23.735 --> 00:09:29.247
+Va a ser la operación que uno le indique
+con los códigos binarios que encuentre y
+
+00:09:29.307 --> 00:09:29.748
+va a serlo.
+
+00:09:30.309 --> 00:09:33.295
+Por ejemplo, yo puedo sumar caracteres.
+
+00:09:34.237 --> 00:09:37.301
+que es una función que
+
+00:09:38.623 --> 00:09:43.790
+en el universo de caracteres no parece
+tener mucho sentido, pero yo puedo
+
+00:09:43.851 --> 00:09:45.753
+perfectamente sumar 37 y 24.
+
+00:09:46.214 --> 00:09:46.735
+Sí, lo puedo hacer.
+
+00:09:48.237 --> 00:09:50.199
+Porque la máquina va a tomar esos
+coordenadores y va a sumar.
+
+00:09:51.521 --> 00:09:52.022
+¿Y qué va a dar?
+
+00:09:52.222 --> 00:09:56.568
+No sé, va a dar algún otro carácter, pero
+que no tiene ningún sentido si lo
+
+00:09:56.648 --> 00:09:57.930
+analizamos como caracteres.
+
+00:09:58.832 --> 00:10:04.159
+Si lo analizamos como números positivos de
+8 bits, capaz que sí tiene sentido.
+
+00:10:05.168 --> 00:10:10.714
+Porque también pueden ser, los char muchas
+veces se usan como números enteros con
+
+00:10:10.814 --> 00:10:11.755
+signo de 8 bits.
+
+00:10:12.135 --> 00:10:19.242
+De hecho, el lenguaje C no distingue entre
+un entero de 8 bits y un char.
+
+00:10:20.183 --> 00:10:25.048
+Y también existe el unsigned char, que es
+un entero de 8 bits.
+
+00:10:26.629 --> 00:10:27.730
+Sin signo, perdón.
+
+00:10:27.750 --> 00:10:33.336
+Un entero sin signo, o sea, un positivo o
+cero de 8 bits.
+
+00:10:35.189 --> 00:10:35.590
+Bien.
+
+00:10:40.037 --> 00:10:44.103
+Las variables, o sea, cuando yo tengo una
+variable de un programa de alto nivel,
+
+00:10:44.244 --> 00:10:46.467
+tengo la variable A, pongámosle,
+
+00:10:47.709 --> 00:10:53.218
+cuando van a la memoria van a tener una
+cierta posición asignada y esa posición va
+
+00:10:53.258 --> 00:10:55.442
+a depender de muchas cosas.
+
+00:10:55.882 --> 00:10:59.408
+Pero puede estar, por ejemplo, en la
+memoria principal,
+
+00:10:59.725 --> 00:11:02.207
+puede estar, por ejemplo, en el stack.
+
+00:11:02.568 --> 00:11:07.252
+Yo puedo definir variables en el stack o
+está en un registro también.
+
+00:11:07.272 --> 00:11:08.934
+Yo puedo definir variables en un registro.
+
+00:11:10.175 --> 00:11:11.857
+De hecho, los compiladores,
+
+00:11:13.599 --> 00:11:20.345
+por ejemplo, los compiladores C, lo que
+hacen es las variables globales las
+
+00:11:20.405 --> 00:11:27.032
+definen en una región de memoria, digamos,
+específica, pero las variables locales
+
+00:11:27.637 --> 00:11:30.601
+a un procedimiento, o sea, las que están
+definidas dentro del cuerpo del
+
+00:11:30.762 --> 00:11:33.506
+procedimiento, las define en el stack.
+
+00:11:33.526 --> 00:11:38.212
+Reserva un espacio de stack para alocar
+allí las variables.
+
+00:11:38.533 --> 00:11:42.739
+Como el stack es algo que dura solamente
+lo que dura la invocación, al
+
+00:11:44.321 --> 00:11:48.588
+volver de la invocación, esa región de
+memoria deja de estar alocada al
+
+00:11:48.628 --> 00:11:49.229
+procedimiento.
+
+00:11:49.289 --> 00:11:51.532
+Y por eso las variables locales solamente
+viven lo
+
+00:11:52.854 --> 00:11:54.977
+que dura el procedimiento.
+
+00:11:55.953 --> 00:12:00.058
+Pero, por ejemplo, si yo tengo una
+variable muy utilizada, el compilador
+
+00:12:00.218 --> 00:12:06.365
+puede ser lo suficientemente ingenioso
+como ubicar esa variable en un registro
+
+00:12:06.565 --> 00:12:10.069
+para que sea más rápido acceder a ella.
+
+00:12:10.950 --> 00:12:11.891
+Entonces, ¿dónde están?
+
+00:12:12.132 --> 00:12:12.652
+En memoria.
+
+00:12:12.672 --> 00:12:13.633
+¿Qué memoria?
+
+00:12:13.854 --> 00:12:18.439
+Y bueno, depende un poco de la estrategia
+del compilador o eventualmente de lo que
+
+00:12:18.459 --> 00:12:19.480
+hagamos nosotros también, ¿no?
+
+00:12:20.061 --> 00:12:23.665
+Cuando nosotros trabajamos con lenguajes
+de... con lenguaje asambleador,
+
+00:12:24.083 --> 00:12:29.169
+Podemos seguir una estrategia similar a la
+que es el compilador y tratar de ubicar
+
+00:12:29.569 --> 00:12:31.752
+las variables en el lugar más conveniente.
+
+00:12:32.092 --> 00:12:36.518
+Por ejemplo, en un registro, si es una
+variable que es muy utilizada y si tengo
+
+00:12:36.618 --> 00:12:39.521
+registros libres, siempre conviene poner
+variables en registro.
+
+00:12:44.828 --> 00:12:45.248
+Bien.
+
+00:12:48.535 --> 00:12:51.898
+Acá lo que decíamos, las variables
+globales tienen que tener un espacio de
+
+00:12:51.918 --> 00:12:56.142
+memoria principal, las variables de
+alcance corto, las que están en
+
+00:12:56.182 --> 00:13:00.326
+procedimientos, ahí dice únicamente un
+registro, en realidad puede ser un
+
+00:13:00.386 --> 00:13:06.131
+registro, también podría ser el stack,
+porque en particular el 8086 es un
+
+00:13:06.531 --> 00:13:11.115
+procesador que no tiene tantos registros,
+con lo cual limitarnos a solamente un
+
+00:13:11.175 --> 00:13:11.596
+registro
+
+00:13:13.057 --> 00:13:18.542
+puede ser muy limitante y por eso es que
+también se usa el stack en ese caso.
+
+00:13:20.969 --> 00:13:21.410
+Bueno,
+
+00:13:25.657 --> 00:13:29.124
+algunos comentarios que conviene hacer
+siempre.
+
+00:13:30.626 --> 00:13:35.214
+Siempre que nosotros tratamos de explicar
+cómo se programa el ensamblador, nos
+
+00:13:35.495 --> 00:13:38.961
+topamos con que ustedes vienen ya
+configurados
+
+00:13:39.262 --> 00:13:43.347
+vienen moldeados por las materias de
+programación, que les han enseñado
+
+00:13:45.290 --> 00:13:51.017
+varias cosas que no se deben hacer, que
+son prácticamente una herejía de
+
+00:13:51.097 --> 00:13:51.718
+programación, y
+
+00:13:53.220 --> 00:13:57.846
+esos fundamentalismos que nuestros colegas
+de programación les inculcan a ustedes,
+
+00:13:57.886 --> 00:14:03.893
+nosotros venimos acá a derribar todas esas
+leyendas urbanas, esos mitos, porque,
+
+00:14:05.015 --> 00:14:08.239
+comenzando, por ejemplo, primer mito
+urbano.
+
+00:14:09.856 --> 00:14:11.738
+Los programas deben terminar.
+
+00:14:13.561 --> 00:14:14.121
+Entonces,
+
+00:14:15.383 --> 00:14:20.309
+las condiciones de tipo while en los
+programas principales tienen que tener una
+
+00:14:20.349 --> 00:14:22.191
+condición de escapatoria, condición de
+salida.
+
+00:14:24.013 --> 00:14:29.000
+Bueno, yo les aclaro que la mayor parte de
+los programas que sirven para algo nunca
+
+00:14:29.020 --> 00:14:30.481
+terminan.
+
+00:14:30.682 --> 00:14:31.763
+Tienen un while true.
+
+00:14:33.228 --> 00:14:35.151
+y después el cuerpo del wire.
+
+00:14:35.171 --> 00:14:38.196
+Y, de hecho, la mayoría de programas que
+ustedes van a hacer en esta asignatura son
+
+00:14:38.236 --> 00:14:40.299
+del tipo wire true.
+
+00:14:40.319 --> 00:14:40.780
+La mayoría.
+
+00:14:41.882 --> 00:14:42.182
+O más allá, no.
+
+00:14:42.202 --> 00:14:43.184
+Vamos al 50%.
+
+00:14:45.567 --> 00:14:52.338
+Por ejemplo, ejemplos de programas que son
+de tipo wire true, el que les permite a
+
+00:14:52.398 --> 00:14:57.987
+ustedes estar leyendo las notas en la
+tablet o siguiendo el curso en la tablet.
+
+00:14:58.540 --> 00:15:01.625
+O lo que hace funcionar su teléfono
+celular.
+
+00:15:01.645 --> 00:15:06.632
+O lo que hace funcionar el semáforo de la
+esquina que
+
+00:15:08.034 --> 00:15:11.179
+ordena el tránsito para que ustedes
+lleguen a la facultad en forma segura.
+
+00:15:11.940 --> 00:15:15.446
+Todos esos programas no terminan.
+
+00:15:15.466 --> 00:15:18.210
+Porque si terminan el programa de
+semáforo, tenemos un problemita.
+
+00:15:18.330 --> 00:15:19.792
+O sea, está bastante serio.
+
+00:15:21.114 --> 00:15:24.379
+Bueno, así que pierden el miedo al white
+truth.
+
+00:15:26.215 --> 00:15:33.141
+Y yo sé que cuesta, porque uno ve en los
+exámenes que hacen cosas como
+
+00:15:35.423 --> 00:15:39.147
+a igual 1 o a igual 1, ¿no?
+
+00:15:39.167 --> 00:15:42.350
+Porque dicen, bueno, tal, yo qué sé, en el
+peor de los casos, capaz que a cambia y
+
+00:15:43.331 --> 00:15:44.332
+termina esto, ¿no?
+
+00:15:44.352 --> 00:15:49.156
+O sea, no, pongan while true, while 1,
+listo, así, de una.
+
+00:15:50.317 --> 00:15:50.657
+Funciona.
+
+00:15:51.198 --> 00:15:51.778
+No tengan miedo.
+
+00:15:54.441 --> 00:15:55.682
+Variables globales.
+
+00:15:56.084 --> 00:15:56.985
+Otra herejía.
+
+00:15:57.987 --> 00:16:03.614
+Las variables tienen que tener su scope,
+tienen que tener su alcance, bla, bla,
+
+00:16:03.634 --> 00:16:03.814
+bla, bla.
+
+00:16:03.834 --> 00:16:05.797
+Bueno, les aviso que no.
+
+00:16:06.318 --> 00:16:09.802
+Está muy bueno el lenguaje de alto nivel,
+pero el lenguaje de cuando uno trabaja a
+
+00:16:09.843 --> 00:16:14.389
+nivel de máquina precisa las variables
+globales y tienen que estar en la memoria
+
+00:16:14.489 --> 00:16:14.929
+principal.
+
+00:16:15.570 --> 00:16:15.851
+Listo.
+
+00:16:16.091 --> 00:16:17.653
+No hay otra alternativa.
+
+00:16:18.275 --> 00:16:20.939
+No hay forma de esconderlo.
+
+00:16:21.520 --> 00:16:25.626
+Es lo que hacen los lenguajes de alto
+nivel cuando uno hace programación
+
+00:16:25.646 --> 00:16:28.430
+orientada a objetos y una cantidad de
+cosas fantásticas.
+
+00:16:29.071 --> 00:16:32.015
+Pero eso es en muy alto nivel.
+
+00:16:32.416 --> 00:16:34.599
+Nosotros estamos trabajando por acá abajo.
+
+00:16:35.100 --> 00:16:36.642
+Nos estamos barrando.
+
+00:16:37.784 --> 00:16:42.010
+Así que, bienvenidos al barro.
+
+00:16:42.030 --> 00:16:46.797
+Y la mayor de las elegidas es el go-to.
+
+00:16:48.548 --> 00:16:54.636
+Supongo que a ustedes les dijeron, no se
+pueden usar go-tos en los programas.
+
+00:16:55.697 --> 00:17:00.903
+A pesar que hay lenguajes como el C que
+tienen el go-to, no usen un go-to, eso es
+
+00:17:01.104 --> 00:17:02.185
+descalificatorio.
+
+00:17:03.246 --> 00:17:04.448
+Los expulsan de la facultad.
+
+00:17:06.170 --> 00:17:13.239
+Bueno, acá no se llama go-to, go-to se
+llama jump, pero son go-to, son saltos,
+
+00:17:13.259 --> 00:17:14.100
+saltos directos.
+
+00:17:14.485 --> 00:17:19.993
+No hay otra forma de hacer control de
+flujo, o sea, el control de la lógica del
+
+00:17:20.033 --> 00:17:24.640
+programa, en lenguaje de ensambladores, en
+lenguaje de máquinas, si no es con un
+
+00:17:24.680 --> 00:17:26.062
+salto.
+
+00:17:26.082 --> 00:17:29.026
+Entonces, también piérdanle el miedo
+
+00:17:30.528 --> 00:17:38.700
+a eso.
+
+00:17:38.720 --> 00:17:38.820
+Bien.
+
+00:17:38.840 --> 00:17:42.045
+Bueno, vamos entonces a ver algunas cosas
+que, si bien...
+
+00:17:42.582 --> 00:17:44.745
+se pueden aplicar a otras arquitecturas.
+
+00:17:45.406 --> 00:17:51.153
+Lo vamos a estar viendo fundamentalmente
+pensando en esta arquitectura de ejemplo
+
+00:17:51.233 --> 00:17:53.256
+que estamos analizando, la 8086 o
+
+00:17:54.758 --> 00:17:56.960
+más conocida como x86.
+
+00:18:01.606 --> 00:18:01.707
+Bien.
+
+00:18:01.727 --> 00:18:06.733
+Los tipos básicos que soporta esta
+arquitectura son dos el byte
+
+00:18:07.253 --> 00:18:09.158
+y el 2 bytes, la palabra.
+
+00:18:09.739 --> 00:18:16.136
+O sea, es un microprocesador de 16 bits,
+por lo tanto, su palabra es de 16 bits y
+
+00:18:16.717 --> 00:18:21.831
+tiene como alternativa la media palabra,
+que es de 8 bits el byte.
+
+00:18:21.851 --> 00:18:24.317
+A nivel de trabajar el lenguaje C,
+
+00:18:25.630 --> 00:18:28.975
+Siempre nosotros insistimos con el
+lenguaje C porque el lenguaje C en
+
+00:18:29.056 --> 00:18:35.686
+definitiva es posiblemente, o sí
+posiblemente, el lenguaje más próximo al
+
+00:18:35.706 --> 00:18:36.828
+hardware.
+
+00:18:36.848 --> 00:18:43.839
+Es el que de alguna manera está más cerca
+de la arquitectura y por tanto
+
+00:18:43.859 --> 00:18:48.567
+es el que sugerimos utilizar para trabajar
+en esta asignatura.
+
+00:18:49.019 --> 00:18:54.264
+porque es más fácil de pasar un código C
+al lenguaje ensamblador, a instrucciones,
+
+00:18:54.284 --> 00:18:58.989
+que hacerlo con otros lenguajes de alto
+nivel, que son más de un nivel de
+
+00:18:59.069 --> 00:19:05.115
+abstracción mayor y, por tanto, es más
+dificultoso pasar de una sentencia de
+
+00:19:05.135 --> 00:19:09.740
+lenguaje de alto nivel, de ese nivel de
+abstracción, a lenguaje de máquina e
+
+00:19:09.760 --> 00:19:10.300
+instrucciones.
+
+00:19:12.042 --> 00:19:15.786
+En C, entonces, el byte corresponde al
+char
+
+00:19:16.508 --> 00:19:20.013
+que puede ser char o unsigned char
+también.
+
+00:19:20.033 --> 00:19:27.063
+Y los dos bytes corresponden al short y al
+unsigned short, que también en la
+
+00:19:27.083 --> 00:19:32.571
+arquitectura 8086 pura corresponden
+también al int y al unsigned int.
+
+00:19:33.313 --> 00:19:39.181
+Pero para evitar esa incertidumbre que
+tiene el C, nosotros preferimos usar la
+
+00:19:39.221 --> 00:19:44.709
+palabra short siempre, short int, para que
+quede claro de que estamos hablando de 16
+
+00:19:44.749 --> 00:19:45.250
+bits.
+
+00:19:45.938 --> 00:19:53.109
+Porque en la mayoría de las arquitecturas
+el short siempre es de 16.
+
+00:19:53.129 --> 00:19:56.835
+Bien, a nivel de punteros, los punteros
+son
+
+00:19:58.758 --> 00:20:01.021
+esos elementos que sirven para
+
+00:20:02.984 --> 00:20:08.472
+obtener o para definir la dirección de
+elementos, de variables.
+
+00:20:09.754 --> 00:20:12.739
+Los punteros en 8086 hay dos tipos.
+
+00:20:14.322 --> 00:20:15.865
+Los puntejos corresponden a
+
+00:20:17.327 --> 00:20:21.715
+direcciones que están dentro del mismo
+segmento en el cual estoy actualmente.
+
+00:20:21.736 --> 00:20:24.681
+¿Se acuerdan que tenemos un modelo de
+memoria segmentada?
+
+00:20:25.462 --> 00:20:30.812
+Eso nos impone algunas restricciones o
+algunas facilidades, como quieran verlo.
+
+00:20:31.298 --> 00:20:37.806
+Por ejemplo, si yo estoy en el mismo
+segmento que está activo, en el segmento,
+
+00:20:37.886 --> 00:20:41.690
+por ejemplo, en el segmento de datos
+activo, y la variable que yo quiero
+
+00:20:41.730 --> 00:20:45.294
+acceder, la posición de memoria que yo
+quiero acceder, pertenece al mismo
+
+00:20:45.374 --> 00:20:51.802
+segmento activo, entonces alcanza a codar
+un desplazamiento de dos bytes.
+
+00:20:52.963 --> 00:20:58.610
+Esos se dicen que son punteros intra
+segment, o sea, están dentro del segmento.
+
+00:20:59.431 --> 00:20:59.871
+Pero,
+
+00:21:00.644 --> 00:21:05.330
+También tenemos lo que sucede que la
+dirección a la cual quiero acceder está en
+
+00:21:05.390 --> 00:21:07.012
+un segmento que ahora no está activo.
+
+00:21:08.393 --> 00:21:13.660
+Y por tanto, para establecer ese puntero,
+para establecer esa dirección, tengo que
+
+00:21:13.720 --> 00:21:16.142
+dar 4 bytes, en realidad.
+
+00:21:16.923 --> 00:21:21.869
+Porque tengo que dar los dos elementos
+constitutivos de una dirección segmentada.
+
+00:21:21.889 --> 00:21:23.091
+¿Qué cuáles son?
+
+00:21:23.992 --> 00:21:26.635
+El segmento y el desplazamiento.
+
+00:21:27.560 --> 00:21:32.207
+Cada uno de esos dos elementos que
+constituyen una dirección segmentada ocupa
+
+00:21:32.227 --> 00:21:33.549
+2 bytes.
+
+00:21:33.569 --> 00:21:40.841
+Con lo cual, para dar un puntero que
+apunte intersegment, o sea, que pueda irse
+
+00:21:40.861 --> 00:21:46.850
+del segmento actual e ir hacia otro
+segmento, tengo que dar 4 bytes.
+
+00:21:46.890 --> 00:21:50.656
+2 bytes corresponde al valor de segmento,
+al identificador de segmento.
+
+00:21:50.676 --> 00:21:55.744
+2 bytes corresponden al desplazamiento
+dentro de ese segmento.
+
+00:21:57.344 --> 00:21:58.585
+¿Se entiende?
+
+00:21:58.605 --> 00:22:01.008
+¿Sí?
+
+00:22:01.028 --> 00:22:07.316
+Nosotros en el curso normalmente
+trabajamos dentro de un segmento.
+
+00:22:07.336 --> 00:22:12.502
+O sea que en general es lo que se llama el
+direccionamiento NIR.
+
+00:22:14.224 --> 00:22:19.690
+En 8086 el ensamblador maneja la idea de
+NIR y la idea de FAR.
+
+00:22:20.731 --> 00:22:22.733
+El NIR es algo que está cerca.
+
+00:22:23.755 --> 00:22:25.056
+Algo que está cerca...
+
+00:22:25.576 --> 00:22:29.622
+es accesible dentro del mismo segmento,
+con lo cual es accesible con un
+
+00:22:29.642 --> 00:22:30.263
+desplazamiento.
+
+00:22:31.225 --> 00:22:34.270
+Lo que está FAR es porque está en otro
+segmento.
+
+00:22:36.073 --> 00:22:40.500
+A veces ese concepto NIDA y FAR en
+realidad se analiza desde el punto de
+
+00:22:40.520 --> 00:22:46.329
+vista más bien estructural o lógico, como
+quieran verlo, y no está íntimamente
+
+00:22:46.349 --> 00:22:47.231
+relacionado
+
+00:22:48.853 --> 00:22:51.938
+a específicamente la distancia física
+
+00:22:52.188 --> 00:22:55.714
+que hay entre los dos elementos que estoy
+considerando,
+
+00:22:57.137 --> 00:22:58.740
+donde estoy ahora y donde quiero ir.
+
+00:22:59.701 --> 00:23:01.805
+¿Por qué?
+
+00:23:01.825 --> 00:23:08.036
+Porque podría estar sucediendo que yo
+tendría definido etiquetas, por ejemplo, o
+
+00:23:08.637 --> 00:23:10.641
+sea, posiciones de memoria en otro
+segmento.
+
+00:23:10.961 --> 00:23:14.347
+Por más que esté cerca, yo quiero
+estructurar y tener varios segmentos de
+
+00:23:14.427 --> 00:23:14.888
+datos, por ejemplo.
+
+00:23:15.965 --> 00:23:17.707
+que podrían estar solapados parcialmente.
+
+00:23:18.448 --> 00:23:22.432
+Entonces, la distancia entre ellos puede
+ser menos 84 acá, pero yo quiero
+
+00:23:22.793 --> 00:23:24.554
+referenciarlos en forma diferenciada.
+
+00:23:24.574 --> 00:23:29.540
+Y entonces, para saltar de uno a otro,
+también tengo que usar direcciones de 32
+
+00:23:29.680 --> 00:23:33.945
+bits, o sea, de forma segmento de
+espaciamiento.
+
+00:23:36.728 --> 00:23:41.533
+Pero nosotros normalmente, repito,
+trabajamos todo en IR, en el mismo
+
+00:23:41.553 --> 00:23:43.255
+segmento, para no complicarnos mucho.
+
+00:23:46.660 --> 00:23:49.284
+Bien.
+
+00:23:49.304 --> 00:23:55.393
+Entonces, vamos a ver ahora cómo empezamos
+a guardar cosas en memoria.
+
+00:23:55.413 --> 00:24:00.621
+O sea, cómo hacemos para, pensando en un
+lenguaje de alto nivel, en un programa
+
+00:24:00.661 --> 00:24:05.268
+escrito en C, por ejemplo, cómo hacemos
+para reflejar eso en 8086.
+
+00:24:05.288 --> 00:24:12.599
+Y comencemos con cómo guardamos o cómo
+conviene guardar arreglos
+
+00:24:13.581 --> 00:24:15.604
+de memoria, o sea, vectores,
+
+00:24:15.753 --> 00:24:20.019
+en lenguaje ensamblador.
+
+00:24:20.039 --> 00:24:27.029
+Entonces, por ejemplo, acá estoy viendo un
+ejemplo en el cual voy a sumar
+
+00:24:27.049 --> 00:24:30.654
+10 elementos de un arreglo de enteros que
+comienzan en
+
+00:24:31.936 --> 00:24:33.098
+donde apunta bx.
+
+00:24:34.359 --> 00:24:36.883
+O sea, en el registro bx
+
+00:24:37.336 --> 00:24:42.001
+Tengo el desplazamiento, tengo la
+dirección relativa al segmento de datos de
+
+00:24:42.021 --> 00:24:48.328
+donde comienza mi array de 10 elementos
+enteros
+
+00:24:49.730 --> 00:24:52.834
+que quiero sumar.
+
+00:24:52.894 --> 00:24:59.661
+Entonces, para eso, primero, tengo que
+tener claro que los 10 elementos están
+
+00:24:59.721 --> 00:25:02.044
+guardados en la memoria uno atrás del
+otro.
+
+00:25:02.868 --> 00:25:10.357
+O sea, el elemento de índice 0 va a estar
+en la dirección indicada
+
+00:25:10.458 --> 00:25:11.118
+por BX.
+
+00:25:12.120 --> 00:25:15.945
+El elemento de índice 1 va a estar en qué
+dirección.
+
+00:25:18.928 --> 00:25:25.156
+Si el elemento de índice 0 está en la que
+apunta BX, el elemento de índice 1, ¿dónde
+
+00:25:25.176 --> 00:25:25.417
+está?
+
+00:25:31.204 --> 00:25:32.065
+Más cuál distancia.
+
+00:25:34.525 --> 00:25:37.850
+Cantidad bits.
+
+00:25:37.870 --> 00:25:39.452
+Cantidad de bytes.
+
+00:25:39.472 --> 00:25:39.572
+Bien.
+
+00:25:39.592 --> 00:25:40.634
+Y dije que son enteros.
+
+00:25:43.558 --> 00:25:47.524
+Son en principio enteros, si no digo algo
+específicamente, son de 16.
+
+00:25:47.544 --> 00:25:48.405
+16 bits.
+
+00:25:48.425 --> 00:25:52.291
+Entonces es... BX más 2.
+
+00:25:52.771 --> 00:25:55.395
+BX más 2 es el elemento de índice 1.
+
+00:25:55.435 --> 00:25:57.578
+BX más 4 es el elemento de índice 2.
+
+00:25:57.678 --> 00:25:57.979
+Y así.
+
+00:25:58.960 --> 00:26:02.946
+En general, BX más 2 por Y, siendo Y el
+índice...
+
+00:26:03.517 --> 00:26:10.068
+Es la dirección relativa al segmento de
+cada uno de los elementos de ese array.
+
+00:26:10.088 --> 00:26:15.857
+Y voy a escribir acá un código en
+Assembler 8086 que lo que va a hacer es
+
+00:26:15.878 --> 00:26:17.901
+hacer esa operación, sumar esos 10
+elementos.
+
+00:26:19.043 --> 00:26:23.210
+Y para hacer eso, primero voy a usar el
+acumulador para sumar.
+
+00:26:24.011 --> 00:26:28.258
+Voy a usar el CX para contar los 10
+elementos.
+
+00:26:28.627 --> 00:26:35.778
+Y voy a usar el SI como un puntero
+auxiliar para moverme
+
+00:26:35.898 --> 00:26:36.780
+dentro del array.
+
+00:26:38.602 --> 00:26:40.245
+Entonces, pongo todo en cero.
+
+00:26:41.787 --> 00:26:43.450
+Comparo CX con 10.
+
+00:26:43.810 --> 00:26:47.356
+Si llego a 10, me voy a fin y continúo con
+lo que tengo que hacer.
+
+00:26:47.957 --> 00:26:55.208
+Y si no, lo que voy a hacer es, voy a
+sumar en AX lo apuntado por BX más SI.
+
+00:26:56.605 --> 00:27:01.272
+Cuando estoy en la primera iteración de
+este loop, que después fíjense que acá hay
+
+00:27:01.372 --> 00:27:07.702
+un jump a evaluar, está también en un loop
+y vuelve a comenzar y va a repetir este
+
+00:27:07.783 --> 00:27:08.684
+loop ¿cuántas veces?
+
+00:27:11.388 --> 00:27:15.455
+Le va a repetir 10 veces, porque por acá
+está incrementando CX
+
+00:27:16.777 --> 00:27:18.259
+hasta llegar a 10 veces.
+
+00:27:19.522 --> 00:27:24.371
+Y lo que hacemos es, cuando arrancamos, SI
+vale en cero, con lo cual lo que estoy
+
+00:27:24.431 --> 00:27:28.458
+haciendo es sumarle a X, a lo que tenga X
+que da cero,
+
+00:27:30.141 --> 00:27:35.069
+el operando cuya dirección está indicada
+en el registro BX, ¿verdad?
+
+00:27:35.130 --> 00:27:37.354
+Porque SI vale cero.
+
+00:27:37.374 --> 00:27:41.040
+Sumo BX más cero, me da BX, lo que haya en
+BX.
+
+00:27:42.168 --> 00:27:48.860
+A continuación le sumo 2 a SI y voy, luego
+de incrementar el contador, a evaluar de
+
+00:27:48.900 --> 00:27:49.141
+nuevo.
+
+00:27:49.281 --> 00:27:51.265
+Con lo cual en la siguiente iteración SI
+
+00:27:52.607 --> 00:27:54.270
+va a tener el valor 2.
+
+00:27:55.172 --> 00:27:59.740
+Con lo cual el siguiente elemento que le
+sumo a X es lo que está en la dirección de
+
+00:27:59.800 --> 00:28:02.505
+memoria contenido de BX más 2.
+
+00:28:04.662 --> 00:28:09.749
+Luego le sumo dos SI, con lo cual el
+siguiente elemento va a ser contenido de
+
+00:28:09.809 --> 00:28:12.674
+BX más 4, BX más 6 y así sucesivamente.
+
+00:28:12.694 --> 00:28:17.260
+O sea, estoy recorriendo los elementos de
+ese vector uno a uno,
+
+00:28:18.722 --> 00:28:23.229
+usando el SI para justamente moverme.
+
+00:28:24.691 --> 00:28:31.261
+Podría usar el BX también, podría sumarle
+dos a BX, pero eso tendría el
+
+00:28:31.321 --> 00:28:32.222
+inconveniente...
+
+00:28:32.557 --> 00:28:36.944
+que estoy de alguna forma alterando la
+dirección de origen y si yo necesito
+
+00:28:37.025 --> 00:28:41.292
+después de alguna manera acceder a esa
+dirección del origen
+
+00:28:46.020 --> 00:28:49.285
+tendría que recuperarla de alguna manera.
+
+00:28:49.385 --> 00:28:51.209
+O sea, deberíamos
+
+00:28:52.631 --> 00:28:53.873
+tener la posibilidad
+
+00:28:54.747 --> 00:29:01.695
+de guardar BX y recuperarlo después o al
+final de todo restarle 10, restarle 20,
+
+00:29:01.835 --> 00:29:03.117
+que sería lo que le sumé
+
+00:29:04.498 --> 00:29:07.902
+para completar los 10 elementos del
+vector.
+
+00:29:09.063 --> 00:29:15.911
+De esta manera, usando SI, tenemos la
+ventaja de que está BX intocado y con lo
+
+00:29:15.971 --> 00:29:17.633
+cual puedo perfectamente
+
+00:29:18.001 --> 00:29:18.842
+volver a
+
+00:29:20.244 --> 00:29:26.093
+utilizar BX luego de que terminé este loop
+sin ningún tipo de problema como dirección
+
+00:29:26.173 --> 00:29:27.175
+inicial de ese vector.
+
+00:29:27.195 --> 00:29:30.279
+¿Dudas?
+
+00:29:35.086 --> 00:29:35.487
+Bueno.
+
+00:29:37.525 --> 00:29:39.428
+Esto es lo que vimos hace un rato.
+
+00:29:39.548 --> 00:29:43.954
+O sea, yo estoy considerando las
+posiciones de memoria crecientes y acá
+
+00:29:44.495 --> 00:29:50.724
+estoy interpretando cada una de las
+parejas de bytes como un elemento del
+
+00:29:50.744 --> 00:29:51.265
+arreglo.
+
+00:29:51.946 --> 00:29:59.296
+Si BX estuviera 3F302, ese numerito,
+quiere decir que este elemento
+
+00:29:59.737 --> 00:30:05.305
+formado por dos bytes va a ser el primer
+elemento del arreglo, el de índice cero.
+
+00:30:06.247 --> 00:30:10.957
+El segundo que está comenzando dos más
+después de la dirección base.
+
+00:30:12.901 --> 00:30:17.090
+También tengo dos bytes, va a ser el
+arreglo de uno, después el arreglo de dos
+
+00:30:17.310 --> 00:30:18.393
+y así sucesivamente.
+
+00:30:19.615 --> 00:30:20.076
+¿Se entiende?
+
+00:30:21.299 --> 00:30:22.682
+¿Cómo es?
+
+00:30:22.702 --> 00:30:25.247
+Bien.
+
+00:30:25.267 --> 00:30:25.588
+Bueno.
+
+00:30:37.921 --> 00:30:43.366
+Cuando tengo estructuras un poquito más
+complejas, las que se arman con el struct
+
+00:30:44.307 --> 00:30:46.910
+de C, pasa algo similar.
+
+00:30:46.930 --> 00:30:53.737
+Los elementos se guardan en memoria uno a
+continuación de otro de lo que está
+
+00:30:53.797 --> 00:30:58.001
+definido en el struct.
+
+00:30:58.021 --> 00:31:04.628
+Entonces, por ejemplo, yo tengo el
+siguiente struct que tiene un short
+
+00:31:05.609 --> 00:31:06.730
+x y un short y.
+
+00:31:07.739 --> 00:31:09.341
+y un char A y un char B.
+
+00:31:11.263 --> 00:31:16.889
+Entonces, si asumimos que BX apunta al
+inicio donde está guardado ejemplo en
+
+00:31:17.149 --> 00:31:17.629
+memoria, X
+
+00:31:19.371 --> 00:31:25.818
+va a estar en BX, Y va a estar en BX más
+2, A va a estar en BX más 4 y B
+
+00:31:26.659 --> 00:31:27.980
+va a estar en BX más 5.
+
+00:31:28.000 --> 00:31:31.204
+¿Por qué?
+
+00:31:31.224 --> 00:31:36.109
+Porque esto que está acá equivale a short
+X, short Y.
+
+00:31:37.625 --> 00:31:43.697
+Char a, char b, porque la coma simplemente
+lo que hace es ahorrarme escribir, pero no
+
+00:31:43.797 --> 00:31:46.262
+cambia el orden en el cual está la
+definición.
+
+00:31:47.104 --> 00:31:52.695
+Y lo que se hace, el compilador de hecho
+se hace eso, y por lo tanto la
+
+00:31:52.915 --> 00:31:57.745
+recomendación es que ustedes hagan lo
+mismo, es que da todo en memoria uno a
+
+00:31:57.825 --> 00:31:59.228
+continuación de otro.
+
+00:31:59.900 --> 00:32:03.425
+Como primero se definió la variable X,
+queda la variable X.
+
+00:32:03.546 --> 00:32:07.652
+Como la siguiente que se definió fue la
+variable Y, queda la variable Y.
+
+00:32:07.672 --> 00:32:09.915
+Como la siguiente fue la variable A, queda
+la A.
+
+00:32:10.176 --> 00:32:12.780
+Y finalmente la última es la B.
+
+00:32:16.906 --> 00:32:22.214
+Bien.
+
+00:32:22.234 --> 00:32:26.160
+Entonces, para acceder, simplemente lo que
+tengo que hacer es...
+
+00:32:27.001 --> 00:32:31.466
+saber la dirección inicial, que puede
+estar contenida en un registro o puede
+
+00:32:31.506 --> 00:32:33.668
+estar en una posición conocida.
+
+00:32:33.968 --> 00:32:36.131
+O sea, no tengo por qué usar siempre un
+registro para diccionar.
+
+00:32:36.231 --> 00:32:37.912
+Este ejemplo que estamos poniendo es
+
+00:32:39.734 --> 00:32:45.000
+un caso cualquiera, que en este caso
+imaginamos o suponemos que la dirección
+
+00:32:45.140 --> 00:32:49.184
+inicial de la estructura viene en BX, pero
+no tiene por qué ser así.
+
+00:32:49.705 --> 00:32:56.772
+Podría estar la estructura en la posición,
+no sé, 0x120 de memoria
+
+00:32:57.055 --> 00:33:03.142
+Y a partir de ahí va a estar en la 120 va
+a estar X, en la 122 va a estar Y, en la
+
+00:33:03.162 --> 00:33:11.171
+124 va a estar A, en la 125
+
+00:33:11.191 --> 00:33:11.552
+va a estar B.
+
+00:33:11.572 --> 00:33:15.496
+Acá estamos viendo de vuelta el mismo
+ejemplo con los mismos datos.
+
+00:33:15.516 --> 00:33:21.323
+Acá voy a tener los dos primeros bytes
+forman el ejemplo punto X, el elemento X
+
+00:33:21.363 --> 00:33:22.084
+de ejemplo.
+
+00:33:22.587 --> 00:33:28.836
+en los siguientes dos bytes forman el
+elemento Y de ejemplo y el siguiente byte
+
+00:33:29.577 --> 00:33:36.967
+el ejemplo A y el otro byte el ejemplo B.
+
+00:33:36.987 --> 00:33:39.931
+Bien.
+
+00:33:39.951 --> 00:33:45.118
+Cuando tenemos tipos compuestos, o sea que
+mezclamos distintas estructuras,
+
+00:33:46.077 --> 00:33:49.020
+Lo que hacemos es aplicar las reglas estas
+en forma repetida.
+
+00:33:49.060 --> 00:33:54.505
+O sea, los arreglos se guardan un elemento
+a continuación de otro, las estructuras se
+
+00:33:54.565 --> 00:33:56.628
+guardan un elemento a continuación de
+otro.
+
+00:33:57.188 --> 00:34:01.112
+Y si yo tengo combinación de estructuras y
+arreglos o arreglos de estructuras,
+
+00:34:01.152 --> 00:34:06.838
+aplicaré las mismas reglas en forma,
+digamos, consecutiva.
+
+00:34:08.299 --> 00:34:12.203
+Por ejemplo, si yo tengo un arreglo
+
+00:34:12.352 --> 00:34:17.277
+El arreglo de 10 elementos ahora en vez de
+ser enteros es de la estructura ejemplo.
+
+00:34:19.059 --> 00:34:23.785
+Entonces, y ejemplo en este caso es un
+chart A y un chart X.
+
+00:34:26.988 --> 00:34:31.834
+Para recorrer el arreglo este, yo por
+ejemplo voy a tener que
+
+00:34:33.175 --> 00:34:40.323
+si BXSI, si yo quiero sumar, en este caso
+el ejemplo es voy a sumar los 10 elementos
+
+00:34:40.623 --> 00:34:42.105
+X, los 10 enteros.
+
+00:34:42.845 --> 00:34:44.366
+que están dentro de ese
+
+00:34:45.648 --> 00:34:48.570
+arreglo de estructura ejemplo.
+
+00:34:49.471 --> 00:34:53.895
+Por lo cual voy a hacer el mismo código
+que hice hoy, voy a usar SI como auxiliar,
+
+00:34:53.975 --> 00:34:57.118
+AX para acumular, CX como contador y
+
+00:34:58.339 --> 00:35:01.422
+lo que sumo es BX más SI más 1.
+
+00:35:01.442 --> 00:35:04.705
+¿Por qué sumo el 1 este acá en la
+dirección?
+
+00:35:07.528 --> 00:35:08.709
+Quiero sumar X.
+
+00:35:10.591 --> 00:35:11.772
+En BX...
+
+00:35:12.089 --> 00:35:15.542
+Está la dirección donde empieza el array,
+el arreglo.
+
+00:35:16.565 --> 00:35:22.005
+Ese i inicialmente tiene 0 para acceder al
+primer elemento del array, el arreglo.
+
+00:35:22.908 --> 00:35:23.972
+¿Y por qué le sumo 1?
+
+00:35:27.040 --> 00:35:33.088
+porque quiero acceder al short x y tengo
+que saltearme el a, que está antes en esa
+
+00:35:33.148 --> 00:35:33.569
+estructura.
+
+00:35:33.689 --> 00:35:38.896
+Ese elemento ya no tiene solamente un
+entero, tiene un elemento entero y un char
+
+00:35:38.996 --> 00:35:42.061
+que está antes, con lo cual me lo tengo
+que saltear y por eso el más uno.
+
+00:35:43.002 --> 00:35:46.447
+Y luego le tengo que sumar tres a ese y.
+
+00:35:46.527 --> 00:35:50.432
+¿Por qué tengo que sumarle tres a ese y?
+
+00:35:50.452 --> 00:35:52.074
+Sí.
+
+00:35:52.094 --> 00:35:52.535
+Exacto.
+
+00:35:52.835 --> 00:35:54.718
+Uno del char más dos del short.
+
+00:35:54.985 --> 00:35:57.968
+el tamaño del elemento de arreglo.
+
+00:36:00.071 --> 00:36:02.974
+Arreglo ahora no es un
+
+00:36:04.196 --> 00:36:08.501
+array, un arreglo de enteros, es un
+arreglo de esta estructura que tiene un
+
+00:36:08.641 --> 00:36:09.842
+carácter y un entero.
+
+00:36:10.663 --> 00:36:17.591
+Por lo tanto, el tamaño de un elemento de
+ese arreglo es un byte
+
+00:36:17.952 --> 00:36:20.875
+del char más dos bytes del short, son tres
+bytes.
+
+00:36:22.390 --> 00:36:25.618
+Para moverme en el arreglo tengo que ir
+sumando de a 3.
+
+00:36:26.721 --> 00:36:30.771
+En el ejemplo anterior sumábamos de a 2,
+ahora sumamos de a 3.
+
+00:36:30.791 --> 00:36:35.945
+¿Cómo quedaría esto?
+
+00:36:35.965 --> 00:36:37.328
+Bueno, queda...
+
+00:36:39.653 --> 00:36:46.760
+Con este ejemplo tenemos el arreglo de 0.a
+tiene la letra C, el arreglo
+
+00:36:46.780 --> 00:36:53.106
+0 de X tiene este número, el arreglo 1 de
+A tiene esta letra, el arreglo 1 de X
+
+00:36:53.126 --> 00:36:54.547
+tiene así y así sucesivamente.
+
+00:36:54.687 --> 00:37:00.152
+Cada elemento del arreglo, el arreglo de
+0, en realidad ocupa un carácter y
+
+00:37:01.814 --> 00:37:06.438
+un short, o sea, un byte y dos bytes.
+
+00:37:06.458 --> 00:37:06.538
+¿Ok?
+
+00:37:13.387 --> 00:37:18.793
+Bien, ¿se entendió esto de cómo se guarda
+en memoria
+
+00:37:20.775 --> 00:37:21.356
+las variables?
+
+00:37:21.456 --> 00:37:26.281
+O sea, ¿cómo llevamos las definiciones que
+tenemos en el lenguaje de alto nivel como
+
+00:37:26.401 --> 00:37:26.582
+C?
+
+00:37:26.602 --> 00:37:32.888
+¿Las podemos llevar a definir, digamos,
+estructuras en memoria?
+
+00:37:32.908 --> 00:37:35.832
+¿Y cómo hacemos para definir estructuras
+en memoria?
+
+00:37:35.872 --> 00:37:39.396
+Usamos las directivas que explicamos la
+vez pasada.
+
+00:37:39.416 --> 00:37:42.499
+¿Se acuerdan qué directivas me reservaban
+espacio?
+
+00:37:42.800 --> 00:37:45.203
+para variables en memoria.
+
+00:37:48.027 --> 00:37:51.812
+Las directivas se acuerdan que eran
+instrucciones, que no eran instrucciones
+
+00:37:51.852 --> 00:37:56.298
+de máquina, sino que eran instrucciones o
+cosas que yo le decía al ensamblador que
+
+00:37:56.338 --> 00:38:03.767
+tenía que hacer para que mi programa
+quedara bien ensamblado, bien generado.
+
+00:38:04.368 --> 00:38:09.995
+Y entre ellas había directivas que se
+usaban para reservar memoria con fines de
+
+00:38:10.116 --> 00:38:11.237
+ser utilizado
+
+00:38:11.740 --> 00:38:12.981
+en variables.
+
+00:38:13.982 --> 00:38:15.163
+¿Se acuerdan qué directivas eran?
+
+00:38:19.027 --> 00:38:19.548
+Exactamente.
+
+00:38:19.608 --> 00:38:24.272
+Las más usadas son db, define byte, y dw,
+define word.
+
+00:38:25.113 --> 00:38:28.416
+Después estaba el dup, que era para
+hacerlo más fácil y que tenía muchas para
+
+00:38:28.456 --> 00:38:29.558
+hacer.
+
+00:38:29.578 --> 00:38:35.563
+Entonces, con esas directivas, yo reservo
+memoria e inclusive podría asignarle una
+
+00:38:35.623 --> 00:38:40.228
+etiqueta al comienzo de un arreglo, por
+ejemplo.
+
+00:38:40.377 --> 00:38:46.203
+Supónganse que yo quisiera reservar lugar
+para este arreglo, el que dijimos recién,
+
+00:38:46.263 --> 00:38:47.124
+10 elementos
+
+00:38:48.686 --> 00:38:56.954
+de 3 bytes cada uno, ¿tengo que reservar
+cuántos bytes?
+
+00:38:56.974 --> 00:38:58.416
+Para el arreglo de ejemplo.
+
+00:38:59.877 --> 00:39:00.698
+10 elementos,
+
+00:39:02.440 --> 00:39:03.101
+30 bytes.
+
+00:39:03.121 --> 00:39:03.501
+Perfecto.
+
+00:39:03.541 --> 00:39:04.602
+Entonces, ¿cómo hago eso?
+
+00:39:04.682 --> 00:39:05.503
+Por ejemplo, hago
+
+00:39:07.245 --> 00:39:09.287
+arreglo define byte,
+
+00:39:09.824 --> 00:39:12.228
+30, dup, 0.
+
+00:39:12.748 --> 00:39:13.550
+Y se inicia con 0.
+
+00:39:13.730 --> 00:39:14.391
+No importa, después
+
+00:39:15.773 --> 00:39:15.873
+veo.
+
+00:39:15.893 --> 00:39:18.417
+Entonces, con eso ya definí 30 bytes.
+
+00:39:18.677 --> 00:39:24.486
+Reservé 30 bytes de lugar para que allí
+pueda alojar este arreglo.
+
+00:39:25.347 --> 00:39:25.768
+¿Se entiende?
+
+00:39:26.689 --> 00:39:27.270
+Bien, perfecto.
+
+00:39:29.954 --> 00:39:34.941
+Bueno, ahora vamos a ver, vamos a entrar a
+considerar los temas de flujo.
+
+00:39:35.442 --> 00:39:35.983
+O sea,
+
+00:39:37.212 --> 00:39:42.018
+Volver ahora al control de flujo, pero
+como vimos la vez pasada, las estructuras
+
+00:39:42.038 --> 00:39:44.081
+y igual y todo demás.
+
+00:39:45.002 --> 00:39:50.770
+Ahora vamos a ver el tema de cómo hago
+para invocar funciones o procedimientos.
+
+00:39:51.991 --> 00:39:58.960
+¿Cómo llamo a otras partes del código para
+
+00:39:59.140 --> 00:40:01.123
+poder hacer rutinas?
+
+00:40:02.705 --> 00:40:06.510
+Los procedimientos de básicamente las
+funciones.
+
+00:40:08.785 --> 00:40:09.486
+Entonces,
+
+00:40:11.289 --> 00:40:17.259
+supóngase que yo quiero escribir el
+lenguaje de máquina, o sea, el
+
+00:40:17.279 --> 00:40:25.594
+ensamblador, lo equivalente a este código
+en lenguaje C. El código es definir una
+
+00:40:25.834 --> 00:40:31.303
+función sumar que devuelve un entero que
+recibe dos enteros como parámetro y
+
+00:40:32.686 --> 00:40:33.527
+retorna la suma.
+
+00:40:35.009 --> 00:40:41.775
+Y en el programa principal, en un cierto
+momento, defino un dato y le asigno a ese
+
+00:40:41.875 --> 00:40:42.696
+dato la
+
+00:40:44.037 --> 00:40:46.059
+función sumar cuatro y cinco.
+
+00:40:47.100 --> 00:40:47.860
+Lo hice así porque
+
+00:40:49.202 --> 00:40:53.065
+obviamente nadie va a hacer esta función
+para sumar, pero es simplemente para usar
+
+00:40:53.105 --> 00:40:57.089
+el ejemplo que voy a tener un
+procedimiento que llamar, una función que
+
+00:40:57.169 --> 00:40:57.449
+llamar.
+
+00:41:00.552 --> 00:41:03.554
+Bueno, entonces, ¿qué tenemos que hacer?
+
+00:41:03.574 --> 00:41:04.155
+Y bueno,
+
+00:41:05.300 --> 00:41:09.545
+Por un lado tenemos que tener un mecanismo
+para pasar los parámetros 4 y 5, que son
+
+00:41:09.585 --> 00:41:10.787
+los parámetros de esa función.
+
+00:41:11.848 --> 00:41:17.435
+Tengo que, de alguna manera, ir a la parte
+de la memoria donde están las
+
+00:41:17.515 --> 00:41:21.500
+instrucciones que corresponden para
+ejecutar ese procedimiento, para sumar 4 y
+
+00:41:21.841 --> 00:41:25.345
+5, los argumentos que le pasé.
+
+00:41:25.425 --> 00:41:29.931
+Luego tengo que devolver un resultado y
+tengo que tener un mecanismo para pasar
+
+00:41:29.951 --> 00:41:31.813
+ese resultado que tengo que devolver.
+
+00:41:32.182 --> 00:41:37.690
+Y tengo que retornar y continuar
+ejecutando el programa desde el lugar a
+
+00:41:38.331 --> 00:41:41.917
+continuación de la invocación que tuve a
+sumar.
+
+00:41:43.760 --> 00:41:46.123
+Y tengo que asignarle a
+
+00:41:47.646 --> 00:41:52.193
+la variable dato, porque he usado el
+nombre de ese dato, tengo que asignarle el
+
+00:41:52.253 --> 00:41:54.236
+resultado de esa función.
+
+00:41:54.256 --> 00:41:56.499
+Eso es lo que tengo que hacer.
+
+00:41:56.519 --> 00:41:56.820
+Bien.
+
+00:41:56.840 --> 00:41:56.940
+Bien.
+
+00:41:58.034 --> 00:42:05.084
+Para pasar argumentos, para pasar
+parámetros a una función y para devolver
+
+00:42:05.204 --> 00:42:06.726
+los resultados de esa función,
+
+00:42:07.948 --> 00:42:09.631
+en 8086,
+
+00:42:11.393 --> 00:42:12.815
+en cualquier arquitectura,
+
+00:42:14.197 --> 00:42:18.103
+pero en particular en 8086, tenemos dos
+mecanismos.
+
+00:42:18.904 --> 00:42:20.346
+Una es hacerlo por registro.
+
+00:42:22.537 --> 00:42:26.281
+Para pasar los parámetros, lo que hacemos
+es los parámetros los cargamos en
+
+00:42:26.781 --> 00:42:31.106
+registros antes de hacer el llamado.
+
+00:42:31.126 --> 00:42:36.111
+Y entonces uso, por ejemplo, el registro A
+y el B, les guardo el 4 y el 5 en A y B.
+
+00:42:37.413 --> 00:42:43.018
+Y la alternativa, en particular en 8086,
+es hacerlos por el stack.
+
+00:42:44.880 --> 00:42:49.405
+Dado que el 8086 implementa por hardware
+un stack,
+
+00:42:50.633 --> 00:42:56.420
+Es muy común en 8086 hacer el pasaje de
+los argumentos a través del stack.
+
+00:42:57.261 --> 00:43:05.891
+Y para ello hacemos el push de los
+argumentos antes de invocar a la función.
+
+00:43:05.911 --> 00:43:09.916
+El retorno del resultado tiene las mismas
+dos alternativas.
+
+00:43:09.956 --> 00:43:15.282
+Se puede retornar el resultado en un
+registro o se puede retornar el resultado
+
+00:43:15.843 --> 00:43:16.624
+por el stack.
+
+00:43:21.127 --> 00:43:28.214
+Como decíamos recién, en Intel lo más
+natural es hacerlo por stack, porque
+
+00:43:28.274 --> 00:43:34.861
+es lo que la arquitectura previó al dar
+soporte por hardware de esa operación.
+
+00:43:37.704 --> 00:43:44.430
+Las instrucciones de lenguaje de máquina
+de Intel para realizar la invocación a
+
+00:43:44.851 --> 00:43:49.075
+las funciones o los procedimientos son el
+call
+
+00:43:49.257 --> 00:43:52.383
+La instrucción call y la instrucción read.
+
+00:43:52.403 --> 00:43:58.275
+La instrucción call lo que hace es
+realizar el llamado y la instrucción read
+
+00:43:58.676 --> 00:44:00.900
+devuelve el control al llamador.
+
+00:44:00.940 --> 00:44:05.529
+O sea, vuelve al punto siguiente, a la
+instrucción siguiente, al call
+
+00:44:06.832 --> 00:44:10.118
+por el cual fue invocado el nuevo
+procedimiento.
+
+00:44:16.797 --> 00:44:20.884
+Lo que hace el col realmente son dos
+instrucciones.
+
+00:44:21.045 --> 00:44:28.679
+O sea, la instrucción col equivale a ser
+push ip jump función.
+
+00:44:28.699 --> 00:44:33.187
+O sea, lo que hace desde el punto de vista
+semántico la instrucción col es guardar en
+
+00:44:33.227 --> 00:44:36.714
+el stack el valor de punteo de
+instrucción, el valor del IP.
+
+00:44:36.734 --> 00:44:38.637
+¿Qué tiene el IP?
+
+00:44:41.519 --> 00:44:42.060
+Exacto.
+
+00:44:43.361 --> 00:44:44.382
+Es el puntero de instrucción.
+
+00:44:44.462 --> 00:44:48.607
+Y en particular, en el momento de ejecutar
+el call, cuando yo ejecuto la instrucción
+
+00:44:48.888 --> 00:44:53.153
+call, ¿qué tiene ese registro IP?
+
+00:44:54.675 --> 00:44:57.138
+Tiene la instrucción siguiente al call.
+
+00:44:58.459 --> 00:45:01.082
+O sea, tiene...
+
+00:45:01.102 --> 00:45:02.164
+El call actualiza el IP.
+
+00:45:02.184 --> 00:45:06.389
+¿Se acuerdan que durante el fetch se
+actualiza el valor del puntero de
+
+00:45:06.409 --> 00:45:09.332
+instrucción para apuntar a la siguiente
+instrucción a ser ejecutada?
+
+00:45:10.139 --> 00:45:14.644
+Por lo tanto, el puntero de instrucción,
+el IP, tiene la siguiente instrucción a
+
+00:45:14.664 --> 00:45:21.552
+ser ejecutada, que por ser el call, va a
+ser la que está a continuación en la
+
+00:45:21.612 --> 00:45:21.992
+memoria.
+
+00:45:22.012 --> 00:45:22.052
+El
+
+00:45:23.254 --> 00:45:30.101
+call modifica, va a modificar el puntero
+de instrucción porque va a ser un salto.
+
+00:45:30.121 --> 00:45:34.206
+Pero antes que se modifique ese puntero de
+instrucción para hacer el salto,
+
+00:45:34.405 --> 00:45:39.410
+lo que hace el col es guardarlo en el
+stack, guardar el valor actual del punteo
+
+00:45:39.430 --> 00:45:45.476
+de instrucción que apunta a la siguiente
+instrucción luego del col en la memoria y
+
+00:45:45.516 --> 00:45:57.527
+luego hace un salto a la dirección donde
+esté la función.
+
+00:45:57.547 --> 00:46:02.252
+El col permite invocar en realidad
+cualquier dirección
+
+00:46:03.920 --> 00:46:06.362
+En particular que puede estar definido a
+través de una etiqueta.
+
+00:46:07.544 --> 00:46:14.350
+Las etiquetas para hacer calls se
+recomienda que estén definidas a través de
+
+00:46:14.390 --> 00:46:15.531
+la directiva proc.
+
+00:46:17.213 --> 00:46:19.155
+Aunque no es estrictamente necesario.
+
+00:46:19.816 --> 00:46:23.699
+De hecho, en general los ensambladores te
+admiten que la definas con dos puntos.
+
+00:46:23.719 --> 00:46:26.882
+¿Se acuerdan que ustedes pueden, por
+ejemplo,
+
+00:46:28.304 --> 00:46:33.289
+hoy como vimos acá, ¿no?
+
+00:46:33.309 --> 00:46:33.589
+Acá.
+
+00:46:34.177 --> 00:46:41.103
+evaluar, dos puntos, define la etiqueta
+evaluar que corresponde a la posición de
+
+00:46:41.163 --> 00:46:45.928
+memoria donde está este compare, esta
+instrucción.
+
+00:46:45.948 --> 00:46:53.374
+Bueno, yo podría hacer un call evaluar, no
+hay problema, aunque se recomienda hacerlo
+
+00:46:53.675 --> 00:46:53.855
+a
+
+00:46:55.376 --> 00:46:58.219
+una etiqueta que esté definida a través de
+la directiva proc.
+
+00:46:58.239 --> 00:47:02.543
+¿Se acuerdan que en la directiva proc
+dijimos lo que hace es definir etiquetas
+
+00:47:02.583 --> 00:47:03.964
+de procedimientos?
+
+00:47:04.147 --> 00:47:09.560
+Bueno, entonces, se recomienda, o sea, las
+buenas prácticas del lenguaje asambleador
+
+00:47:09.580 --> 00:47:16.537
+8886 dicen que conviene que los saltos
+sean a etiquetas que estén definidas
+
+00:47:16.598 --> 00:47:18.021
+a través de la directiva PROC.
+
+00:47:25.696 --> 00:47:32.063
+Bueno, a su vez como había dos categorías
+de punteros, ¿se acuerdan que mencioné
+
+00:47:32.724 --> 00:47:36.408
+los punteros cercanos, near y los punteros
+lejanos, far?
+
+00:47:37.109 --> 00:47:43.216
+Los punteros que son intra-segment, o sea
+que son direcciones alcanzables dentro del
+
+00:47:43.276 --> 00:47:50.004
+segmento activo actual y otros que son
+inter-segment, que son para lograr pasar
+
+00:47:50.024 --> 00:47:51.265
+de un segmento a otro.
+
+00:47:52.477 --> 00:47:52.738
+Para
+
+00:47:54.020 --> 00:47:58.429
+el segmento de código, el apuntado por el
+CS, ocurre lo mismo.
+
+00:48:00.212 --> 00:48:05.924
+Tenemos direcciones NIR de instrucciones
+que están cerca y están en el mismo
+
+00:48:06.064 --> 00:48:10.393
+segmento que estoy yo, en el mismo
+segmento de código actual, o tenemos
+
+00:48:10.433 --> 00:48:12.156
+direcciones lejanas, FAR,
+
+00:48:12.794 --> 00:48:19.962
+que necesitan ser definidas en formato
+segmento, desplazamiento, en el formato
+
+00:48:19.982 --> 00:48:25.689
+de 32 bits, donde 16 corresponden al valor
+de segmento y 16 corresponden al valor del
+
+00:48:25.709 --> 00:48:28.993
+desplazamiento.
+
+00:48:29.013 --> 00:48:33.879
+El call es un salto en definitiva, porque
+dijimos hace el push y después un salto.
+
+00:48:35.521 --> 00:48:39.325
+Al igual que los saltos comunes, que el
+salto jump puro y duro,
+
+00:48:40.655 --> 00:48:46.341
+Tiene dos formatos, el colNear y el
+colFar.
+
+00:48:46.361 --> 00:48:52.327
+El colNear es el que vimos recién, que
+guarda la dirección IP y hace un salto a
+
+00:48:52.367 --> 00:48:52.867
+la función.
+
+00:48:52.907 --> 00:48:57.211
+Y esta función tiene que estar alcanzable
+en el mismo segmento.
+
+00:48:58.132 --> 00:49:00.014
+Si yo no puedo usar el colNear.
+
+00:49:01.355 --> 00:49:03.838
+Y después tengo el colFar.
+
+00:49:03.858 --> 00:49:05.920
+Y el colFar, en realidad,
+
+00:49:07.469 --> 00:49:13.995
+Lo que hace es guarda la dirección actual,
+pero ahora, como la dirección a la que va
+
+00:49:14.015 --> 00:49:18.939
+a ir es lejana, no alcanza con guardar el
+punteo de instrucción, porque tengo que
+
+00:49:18.979 --> 00:49:24.424
+también acordarme cuál era el segmento de
+código en el cual estaba ejecutando la
+
+00:49:24.444 --> 00:49:26.146
+instrucción del call.
+
+00:49:26.186 --> 00:49:30.850
+Entonces guardo el CS y guardo el IP y lo
+guardo en ese orden.
+
+00:49:31.090 --> 00:49:35.434
+Primero puyeo el IP y después puyeo el CS
+y después el IP.
+
+00:49:36.359 --> 00:49:40.567
+Y finalmente salto a la nueva función y
+ahí en este salto
+
+00:49:41.789 --> 00:49:43.833
+voy a dar dos valores, uno
+
+00:49:45.096 --> 00:49:47.620
+para el segmento y otro para el
+desplazamiento.
+
+00:49:48.362 --> 00:49:53.632
+O sea, el jump este que hago, en realidad
+es el jump que está implícito en el call,
+
+00:49:54.413 --> 00:49:56.858
+necesita que le dé una dirección
+segmentada.
+
+00:49:57.479 --> 00:49:58.080
+Le diga
+
+00:49:59.073 --> 00:50:03.363
+El valor del nuevo segmento y el valor del
+nuevo desplazamiento.
+
+00:50:03.383 --> 00:50:08.295
+Para que con esa dirección segmentada
+pueda acceder efectivamente a la rutina
+
+00:50:08.355 --> 00:50:12.967
+que estoy llamando.
+
+00:50:12.987 --> 00:50:13.588
+El RET.
+
+00:50:15.307 --> 00:50:22.118
+El RET es la operación contraria al call y
+es la instrucción que debo utilizar para
+
+00:50:22.359 --> 00:50:28.269
+terminar la ejecución de una rutina, una
+función, y volver al punto que me habían
+
+00:50:28.289 --> 00:50:28.689
+llamado.
+
+00:50:29.090 --> 00:50:35.100
+O sea, volver a ejecutar la siguiente
+instrucción al call.
+
+00:50:35.160 --> 00:50:40.369
+Para hacer eso, lo que hace la semántica
+de la instrucción RET es un POP y P.
+
+00:50:42.492 --> 00:50:45.276
+Como la call hizo el push IP,
+
+00:50:47.238 --> 00:50:52.345
+yo ejecuto la rutina, encuentro el red,
+hago pop IP y ¿qué voy a hacer?
+
+00:50:53.186 --> 00:50:58.052
+Voy a poner en el puntero de instrucción,
+como dirección de la próxima instrucción a
+
+00:50:58.092 --> 00:50:58.793
+ejecutar,
+
+00:51:00.055 --> 00:51:02.018
+lo que había guardado el call.
+
+00:51:02.698 --> 00:51:03.660
+¿Y qué guardó el call?
+
+00:51:04.301 --> 00:51:08.466
+Guardó la dirección de la siguiente
+instrucción de memoria después del call.
+
+00:51:09.104 --> 00:51:12.668
+O sea que vuelvo al lugar siguiente al
+call.
+
+00:51:12.688 --> 00:51:17.995
+Efectivamente, vuelvo al punto en que me
+llamaron y continúo la ejecución del
+
+00:51:18.035 --> 00:51:19.957
+programa a partir de allí.
+
+00:51:24.083 --> 00:51:28.168
+Ahora bien, la instrucción red, como
+siempre hace la máquina,
+
+00:51:29.670 --> 00:51:32.854
+hace eso.
+
+00:51:32.874 --> 00:51:36.478
+La instrucción red no vuelve al lugar
+siguiente
+
+00:51:36.830 --> 00:51:40.035
+Siguiente al que llamó el call.
+
+00:51:40.055 --> 00:51:45.904
+La distribución red hace poco que...
+Bueno, pero no es lo mismo.
+
+00:51:46.225 --> 00:51:48.688
+Acabo de decir que exactamente lo mismo.
+
+00:51:50.812 --> 00:51:51.753
+Pero insiste en una cosa.
+
+00:51:53.836 --> 00:51:55.178
+Lo que yo quiero que haga
+
+00:51:56.721 --> 00:51:57.742
+es lo que expliqué.
+
+00:51:58.083 --> 00:52:00.647
+Volver al punto luego del call.
+
+00:52:01.588 --> 00:52:03.872
+Pero que efectivamente lo haga, ¿de qué
+depende?
+
+00:52:03.892 --> 00:52:04.693
+¿De qué depende?
+
+00:52:05.770 --> 00:52:12.460
+Depende que al ejecutarse el red, lo que
+esté en el tope del stack y por tanto
+
+00:52:12.961 --> 00:52:19.029
+al hacer pop levante correctamente, tiene
+que ser el valor de IP guardado por el
+
+00:52:19.130 --> 00:52:19.390
+call.
+
+00:52:21.173 --> 00:52:22.294
+Si allí hay otra
+
+00:52:25.018 --> 00:52:31.468
+cosa, la CPU va a tomar esa otra cosa como
+la dirección de la próxima instrucción a
+
+00:52:31.488 --> 00:52:33.010
+ejecutar y chau.
+
+00:52:34.171 --> 00:52:34.952
+Y lo va a hacer.
+
+00:52:35.473 --> 00:52:40.781
+Y va a ejecutar esa instrucción que esté
+apuntada por ese elemento, ese valor que
+
+00:52:40.801 --> 00:52:41.181
+esté ahí.
+
+00:52:42.083 --> 00:52:47.691
+Y si ahí hay un argumento, si hay un
+resultado, si hay basura,
+
+00:52:48.973 --> 00:52:49.454
+lo va a tomar.
+
+00:52:51.717 --> 00:52:54.782
+Porque la CPU no entiende de semánticas.
+
+00:52:55.302 --> 00:52:56.384
+No entiende esta explicación.
+
+00:52:56.524 --> 00:53:01.211
+No, yo lo que quiero hacer es volver al
+lugar siguiente a donde hice el call.
+
+00:53:01.251 --> 00:53:01.832
+No, no, no, no.
+
+00:53:02.420 --> 00:53:03.942
+La máquina hace POP IP.
+
+00:53:05.263 --> 00:53:05.663
+Listo.
+
+00:53:07.125 --> 00:53:08.967
+Que allí esté el IP
+
+00:53:10.168 --> 00:53:13.812
+es responsabilidad exclusiva del
+programador.
+
+00:53:16.275 --> 00:53:22.641
+Si yo cuando programo no tengo cuidado en
+hacer lo que se llama el balance de stack,
+
+00:53:23.903 --> 00:53:29.929
+es decir, que la cantidad de push y pops
+que yo haga en mi programa sea coherente,
+
+00:53:31.698 --> 00:53:32.339
+¿Qué va a pasar?
+
+00:53:32.820 --> 00:53:37.786
+Va a pasar que cuando yo llegue al red y
+la instrucción haga el pop, va a encontrar
+
+00:53:37.826 --> 00:53:38.307
+otra cosa.
+
+00:53:39.308 --> 00:53:41.511
+Y mi programa va a ir a cualquier lado.
+
+00:53:44.335 --> 00:53:49.782
+La CPU no entiende que ahí eso que hizo el
+pop no es una dirección IP.
+
+00:53:50.483 --> 00:53:52.286
+No es una dirección de instrucción.
+
+00:53:53.047 --> 00:53:54.328
+No es el IP que guardó.
+
+00:53:54.349 --> 00:53:54.689
+No sabe.
+
+00:53:55.650 --> 00:53:56.251
+No le importa.
+
+00:53:57.753 --> 00:54:01.038
+La máquina hace lo que sabe hacer.
+
+00:54:01.058 --> 00:54:01.418
+Pop, IP.
+
+00:54:03.254 --> 00:54:08.242
+que eso haga lo que yo quiero que haga,
+depende de mí.
+
+00:54:11.768 --> 00:54:18.960
+Bueno, a ver, vamos a ver este test al
+final.
+
+00:54:18.980 --> 00:54:20.823
+Este es el retorno Near.
+
+00:54:22.426 --> 00:54:23.828
+¿Cómo sería el retorno Far?
+
+00:54:36.413 --> 00:54:38.156
+O sea, la semántica del retorno FAR.
+
+00:54:38.176 --> 00:54:39.979
+O sea, ¿qué haría el retorno FAR?
+
+00:54:39.999 --> 00:54:41.903
+El retorno NIGAR hace POP y P.
+
+00:54:47.753 --> 00:54:52.821
+¿Qué tiene que hacer el retorno FAR para
+cumplir el mismo cometido que el retorno
+
+00:54:52.902 --> 00:55:01.617
+NIGAR?
+
+00:55:01.637 --> 00:55:01.797
+¿Perdón?
+
+00:55:04.038 --> 00:55:04.939
+Exactamente.
+
+00:55:04.959 --> 00:55:06.381
+El compañero dice que hace dos pops.
+
+00:55:07.223 --> 00:55:09.566
+Primero pop IP y después pop CS.
+
+00:55:10.687 --> 00:55:11.168
+Correcto.
+
+00:55:12.190 --> 00:55:19.140
+Dado que estamos hablando de saltos FAR,
+yo fui en un call con un salto
+
+00:55:19.260 --> 00:55:21.343
+FAR y guardé dos cosas.
+
+00:55:21.643 --> 00:55:27.031
+Guardé el puntero de instrucción y guardé
+el registro de segmento de donde estaba
+
+00:55:27.091 --> 00:55:27.992
+ejecutando.
+
+00:55:29.715 --> 00:55:32.138
+O sea, de la siguiente instrucción al call
+principal.
+
+00:55:32.455 --> 00:55:34.519
+que a la que hubiera ejecutado si el call
+
+00:55:35.962 --> 00:55:37.144
+no hubiera generado el salto.
+
+00:55:38.346 --> 00:55:42.113
+Y entonces el retorno far tiene que hacer
+algo parecido.
+
+00:55:42.153 --> 00:55:48.786
+Tiene que recuperar del stack los dos
+componentes de la dirección de la próxima
+
+00:55:48.906 --> 00:55:50.268
+instrucción luego del call
+
+00:55:51.591 --> 00:55:55.999
+que están guardados en el stack y son el
+IP y el CS.
+
+00:55:56.097 --> 00:56:01.627
+Y en ese orden, pop ip y pop cs, porque
+fue el orden inverso en el cual fueron
+
+00:56:01.867 --> 00:56:02.328
+guardados.
+
+00:56:02.348 --> 00:56:07.477
+¿Se entendió?
+
+00:56:07.497 --> 00:56:12.626
+¿Sí?
+
+00:56:12.646 --> 00:56:12.766
+Bueno.
+
+00:56:12.786 --> 00:56:17.194
+Vamos a, por ejemplo, volver al ejemplo de
+la suma y ver cómo se invoca.
+
+00:56:19.486 --> 00:56:24.511
+Por ejemplo, vamos a suponer que
+inicialmente queremos analizar el caso en
+
+00:56:24.571 --> 00:56:29.877
+que los parámetros se reciben en registros
+y el resultado se devuelve en registro.
+
+00:56:31.418 --> 00:56:38.426
+El registro A y el registro B, AX y BX,
+reciben los argumentos a
+
+00:56:38.446 --> 00:56:44.572
+sumar y el resultado se devuelve en el
+registro AX.
+
+00:56:44.592 --> 00:56:47.535
+Entonces, en ese caso, el procedimiento
+sumar
+
+00:56:49.237 --> 00:56:56.066
+Es sencillo porque hace ADD AX BX y eso ya
+cumple el objetivo de guardar en AX el
+
+00:56:56.126 --> 00:56:59.290
+resultado de sumar AX con BX.
+
+00:56:59.310 --> 00:57:01.132
+Obviamente este ejemplo es medio
+
+00:57:02.354 --> 00:57:02.954
+tonto, ¿no?
+
+00:57:02.974 --> 00:57:06.319
+Nadie usaría un COIL para hacer una
+instrucción, ¿no?
+
+00:57:06.359 --> 00:57:07.480
+O sea, porque es para el tiempo.
+
+00:57:08.361 --> 00:57:12.226
+Pero es simplemente de los efectos
+ilustrativos, didácticos.
+
+00:57:12.246 --> 00:57:15.210
+¿La invocación cómo sería?
+
+00:57:15.731 --> 00:57:17.573
+Y bueno, tengo que mover...
+
+00:57:18.970 --> 00:57:24.718
+4 en AX, tengo que ponerle el 4 en AX,
+tengo que ponerle el 5 en BX, hago el call
+
+00:57:24.738 --> 00:57:30.487
+sumar y cuando retorno del sumar, o sea,
+cuando el sumar se ejecute y llega al red,
+
+00:57:31.308 --> 00:57:36.456
+voy a venir a lo que venga aquí a
+continuación con el valor 9, resultado de
+
+00:57:36.496 --> 00:57:38.559
+la suma, en el registro AX.
+
+00:57:38.579 --> 00:57:42.304
+¿Se entiende?
+
+00:57:42.324 --> 00:57:44.627
+¿Sí?
+
+00:57:44.647 --> 00:57:45.028
+Bueno.
+
+00:57:49.548 --> 00:57:50.549
+Vamos a introducir a
+
+00:57:53.252 --> 00:57:56.415
+otro concepto que es el contexto.
+
+00:57:56.435 --> 00:57:59.938
+Vamos a hablar de lo que es el contexto de
+un programa que está siendo ejecutado.
+
+00:58:01.700 --> 00:58:05.624
+El contexto de un programa que está siendo
+ejecutado es
+
+00:58:06.945 --> 00:58:13.792
+el valor actual de todas sus variables, ya
+sean variables explícitas o variables
+
+00:58:13.832 --> 00:58:14.893
+implícitas.
+
+00:58:16.594 --> 00:58:19.217
+En particular incluye toda su estructura
+de memoria,
+
+00:58:20.345 --> 00:58:23.750
+e incluye también el valor de todos los
+registros que
+
+00:58:25.072 --> 00:58:28.557
+en un cierto momento del tiempo tienen
+esos registros.
+
+00:58:29.599 --> 00:58:30.840
+Eso se llama el contexto.
+
+00:58:32.683 --> 00:58:39.533
+Si yo por algún mecanismo modifico ese
+contexto por fuera del programa que
+
+00:58:39.994 --> 00:58:44.901
+está siendo ejecutado, voy a cambiar la
+lógica del programa.
+
+00:58:45.488 --> 00:58:50.855
+Si yo toco desde afuera, vengo de alguna
+forma, cambio el registro, el valor del
+
+00:58:50.895 --> 00:58:57.323
+registro AX entre la asignación del número
+4 y el col a sumar, va a sumar otra cosa.
+
+00:58:59.626 --> 00:59:04.291
+Entonces, esto es algo importante que
+luego vamos a profundizar y vamos a usar
+
+00:59:04.432 --> 00:59:09.598
+con mucho detenimiento cuando veamos el
+tema de interrupciones.
+
+00:59:10.559 --> 00:59:11.260
+Por ahora,
+
+00:59:13.332 --> 00:59:17.478
+Quedémonos que es un concepto que también
+está disponible en alto nivel y
+
+00:59:17.579 --> 00:59:20.082
+corresponde con el alcance de las
+variables.
+
+00:59:21.244 --> 00:59:25.310
+O sea, cuánto, qué visibilidad, dónde
+viven las variables.
+
+00:59:25.411 --> 00:59:30.699
+Si las variables viven una instancia,
+permanecen, digamos, en otra instancia,
+
+00:59:30.719 --> 00:59:34.605
+ese tipo de cosas, son conceptos parecidos
+al contexto.
+
+00:59:37.469 --> 00:59:37.990
+Bien.
+
+00:59:44.467 --> 00:59:51.536
+Eso, el contexto, también nos preocupa
+cuando
+
+00:59:51.856 --> 00:59:58.184
+yo llamo a funciones y esas funciones,
+esos procedimientos tocan cosas
+
+00:59:59.005 --> 01:00:00.346
+que yo podría estar utilizando.
+
+01:00:00.366 --> 01:00:03.550
+En particular, lo más sencillo es en los
+registros.
+
+01:00:04.651 --> 01:00:06.434
+Porque los registros se usan para muchas
+cosas, ¿no?
+
+01:00:07.935 --> 01:00:11.740
+Y típicamente se usan para resultados
+intermedios, para...
+
+01:00:12.192 --> 01:00:18.283
+variables volátiles, pero que en un cierto
+momento del tiempo pueden tener un dato
+
+01:00:18.303 --> 01:00:20.126
+que necesiten a continuación.
+
+01:00:21.909 --> 01:00:22.510
+Entonces,
+
+01:00:25.355 --> 01:00:29.442
+aquí cuando nosotros en un código de alto
+nivel
+
+01:00:30.839 --> 01:00:35.749
+necesitamos que las variables que yo tengo
+en el alto nivel, yo definir una cierta
+
+01:00:35.829 --> 01:00:41.100
+instancia de mi alto nivel y hago una
+invocación a otro programa, a otra
+
+01:00:41.140 --> 01:00:42.984
+subrutina, a un procedimiento,
+
+01:00:44.667 --> 01:00:49.537
+yo asumo en el lenguaje de alto nivel que
+cuando yo termine ese procedimiento,
+
+01:00:50.760 --> 01:00:51.902
+mis variables
+
+01:00:52.523 --> 01:00:56.549
+variables que no compartí, que no son
+globales y que están definidas solamente
+
+01:00:57.190 --> 01:01:02.498
+en mi alcance, no fueron tocadas por el
+procedimiento que invoqué, que es una
+
+01:01:02.578 --> 01:01:03.159
+separación.
+
+01:01:03.199 --> 01:01:06.464
+Los lenguajes de alto nivel me aseguran
+eso.
+
+01:01:07.686 --> 01:01:09.168
+Entonces, yo cuando tengo aquí,
+
+01:01:10.791 --> 01:01:15.698
+tengo int sumar acá y tengo
+
+01:01:16.980 --> 01:01:21.467
+int dato sumar a con 5 y
+
+01:01:21.548 --> 01:01:28.216
+Yo tengo una cierta variable que tenía un
+dato previo, que la guardé en un dato
+
+01:01:28.236 --> 01:01:28.736
+previo ahí.
+
+01:01:31.099 --> 01:01:35.885
+Yo espero que esto que está acá no va a
+tocarme nada de lo que está en el programa
+
+01:01:35.905 --> 01:01:36.966
+que la invocó.
+
+01:01:39.249 --> 01:01:42.032
+Eso en lenguaje de bajo nivel no es tan
+así.
+
+01:01:43.954 --> 01:01:45.316
+Porque yo voy a usar los registros.
+
+01:01:45.356 --> 01:01:50.502
+Y los registros pueden contener variables.
+
+01:01:50.522 --> 01:01:50.762
+¿No?
+
+01:01:51.147 --> 01:01:54.771
+Entonces, yo tengo que tener mucho cuidado
+cuando programo el lenguaje de bajo nivel,
+
+01:01:54.831 --> 01:01:58.395
+el lenguaje de máquina, el ensamblador,
+con los contextos.
+
+01:01:59.396 --> 01:02:00.597
+Entonces, si yo
+
+01:02:02.299 --> 01:02:06.483
+voy a usar variables en registros, que por
+un lado es conveniente por temas de
+
+01:02:06.564 --> 01:02:11.429
+performance y por comodidad de no estar
+definiendo cosas de memoria, pero llamo
+
+01:02:11.529 --> 01:02:15.773
+funciones, tengo que tener cuidado al
+retorno de esa función,
+
+01:02:17.415 --> 01:02:21.019
+que esa función no me haya toqueteado, no
+me haya modificado,
+
+01:02:21.539 --> 01:02:23.923
+un registro que yo precise.
+
+01:02:23.943 --> 01:02:26.547
+Capaz que el registro no lo precise, así
+que no me importa, los dejo, que los
+
+01:02:26.607 --> 01:02:27.569
+destruya, tranquilo.
+
+01:02:28.450 --> 01:02:33.158
+Pero hay registros que pueden contener
+variables que sí me importan y que no
+
+01:02:33.238 --> 01:02:34.019
+pueden ser destruidas.
+
+01:02:35.101 --> 01:02:38.687
+Eso en los lenguajes altos de nivel yo no
+tengo ese problema, no me preocupo de eso.
+
+01:02:39.072 --> 01:02:44.481
+De eso se preocupa el compilador.
+
+01:02:45.122 --> 01:02:49.610
+Cuando yo escribo este código C, es el
+compilador que aloca las cosas de manera
+
+01:02:49.710 --> 01:02:55.740
+tal de que las variables que corresponden
+o las cosas que usa en sumar son distintas
+
+01:02:55.780 --> 01:02:59.927
+de las que usa en el programa principal o
+el programa que lo llama.
+
+01:03:01.470 --> 01:03:04.675
+Pero el ensamblador tengo que tener
+atención con eso.
+
+01:03:08.654 --> 01:03:15.042
+Porque, como veis acá, cuando ejecutamos
+una función en lenguaje de máquina, no se
+
+01:03:15.142 --> 01:03:19.126
+preserva el contexto en forma automática
+como sí ocurre en los lenguajes de alto
+
+01:03:19.146 --> 01:03:19.387
+nivel.
+
+01:03:20.969 --> 01:03:24.232
+Aquí yo tengo que hacer la tarea que hace
+el compilador
+
+01:03:25.494 --> 01:03:26.856
+porque no hay nadie que lo haga por mí.
+
+01:03:28.598 --> 01:03:35.185
+Recuerden que el ensamblador solo traduce
+códigos mnemónicos a código binario.
+
+01:03:36.407 --> 01:03:37.328
+Nada más.
+
+01:03:37.544 --> 01:03:41.210
+Bueno, calcula direcciones de etiquetas
+para simplificar las cuentas.
+
+01:03:42.412 --> 01:03:48.842
+Pero no genera más instrucciones que las
+que yo digo que tiene que hacer.
+
+01:03:48.862 --> 01:03:53.469
+Por lo cual, este tema del contexto, que
+después vamos a ver cómo se hace, no lo va
+
+01:03:53.509 --> 01:03:54.010
+a hacer solo.
+
+01:03:54.631 --> 01:03:56.313
+Lo tengo que hacer yo en forma explícita.
+
+01:03:59.518 --> 01:04:02.623
+Entonces, supónganse que yo tuviera este
+código, ¿no?
+
+01:04:03.852 --> 01:04:09.219
+Que por alguna extraña razón me levanté
+iluminado y dije, bueno, yo qué sé.
+
+01:04:09.239 --> 01:04:11.542
+Me dijeron que sumara, pero yo de paso voy
+a borrar CX.
+
+01:04:12.724 --> 01:04:14.126
+XOR CX con CX.
+
+01:04:15.387 --> 01:04:17.490
+Es una instrucción que hace el XOR bit a
+bit.
+
+01:04:18.752 --> 01:04:23.338
+Que ustedes la van a ver muchas veces si
+bucean Assemble 8036.
+
+01:04:23.358 --> 01:04:29.106
+¿A qué equivale hacer XOR CX, CX?
+
+01:04:29.126 --> 01:04:32.290
+¿Qué resultado da en CX eso?
+
+01:04:34.295 --> 01:04:36.077
+Cero, ¿no?
+
+01:04:36.097 --> 01:04:43.405
+El XOR de CX consigo mismo da cero, ¿no?
+
+01:04:43.425 --> 01:04:49.252
+Y se usa mucho como, mejor dicho, ¿qué
+otra instrucción tendría el mismo
+
+01:04:49.292 --> 01:04:49.772
+resultado?
+
+01:04:49.792 --> 01:04:59.363
+¿Cómo podría ser eso mismo con una
+instrucción?
+
+01:04:59.383 --> 01:05:01.365
+No, sumar no, porque sumar suma.
+
+01:05:03.893 --> 01:05:04.974
+Restar sí mismo.
+
+01:05:05.094 --> 01:05:06.736
+Sí, restar podría ser.
+
+01:05:06.756 --> 01:05:07.817
+Sub CX, CX.
+
+01:05:07.918 --> 01:05:08.959
+Podría ser.
+
+01:05:08.979 --> 01:05:11.622
+La más fácil.
+
+01:05:11.642 --> 01:05:11.762
+Mover.
+
+01:05:11.782 --> 01:05:12.543
+Mover.
+
+01:05:12.563 --> 01:05:13.103
+CX, 0.
+
+01:05:13.123 --> 01:05:14.845
+No, la más fácil.
+
+01:05:14.865 --> 01:05:17.689
+La que no se le ocurre, la mover.
+
+01:05:17.709 --> 01:05:18.510
+Bueno, ¿cuál es el tema?
+
+01:05:18.790 --> 01:05:24.757
+La XOR CX, CX se ejecuta mucho más rápido
+que la MOV CX, 0.
+
+01:05:25.718 --> 01:05:26.919
+Porque se codifica más chico
+
+01:05:28.381 --> 01:05:29.862
+y entonces es más rápida.
+
+01:05:31.284 --> 01:05:32.145
+Con lo cual...
+
+01:05:32.767 --> 01:05:35.891
+Como este es el mundo del assembler, este
+es el mundo de la performance,
+
+01:05:37.272 --> 01:05:42.779
+es de estilo que un buen programador en
+assembler no ponga mobcx,0, sino que ponga
+
+01:05:42.799 --> 01:05:47.765
+XOR cx con cx.
+
+01:05:47.785 --> 01:05:53.372
+Y si ustedes no usan mobcx,0, está
+perdiendo el examen ya, directamente.
+
+01:05:53.392 --> 01:05:55.174
+De una.
+
+01:05:55.194 --> 01:06:00.220
+Ni vengan a la muestra porque ya está.
+
+01:06:00.240 --> 01:06:00.341
+Bien.
+
+01:06:00.361 --> 01:06:00.681
+Bien.
+
+01:06:03.530 --> 01:06:10.381
+En el main de este ejemplo tenemos mov CX
+30, mov AX 4, mov AX 5,
+
+01:06:10.561 --> 01:06:11.162
+col sumar.
+
+01:06:13.646 --> 01:06:17.312
+El col sumar me devuelve lo que yo espero,
+en AX me devuelve 9.
+
+01:06:18.674 --> 01:06:25.985
+Pero tengo un efecto lateral no deseado,
+que yo había movido CX 30 en CX y ahora CX
+
+01:06:26.005 --> 01:06:27.107
+no vale 30, vale 0.
+
+01:06:29.348 --> 01:06:29.749
+¿Por qué?
+
+01:06:29.929 --> 01:06:33.434
+Porque sumar no me preservó mi contexto.
+
+01:06:34.936 --> 01:06:37.019
+Cx era parte de mi contexto.
+
+01:06:39.001 --> 01:06:44.810
+Yo puedo asumir que lo que yo uso como
+argumentos me lo va a destruir, en
+
+01:06:44.870 --> 01:06:49.336
+particular que uso como resultado, como
+retorno en a x me va a destruir.
+
+01:06:50.518 --> 01:06:53.702
+Pero nadie me avisó que iban a destruirme
+
+01:06:54.307 --> 01:06:59.533
+Si yo, esto lo escribió un equipo y esto
+lo escribió otro equipo de programadores,
+
+01:07:00.014 --> 01:07:03.638
+estoy en un problema.
+
+01:07:03.658 --> 01:07:10.566
+Porque esta rutina que es usada por este
+programa no respeta el contexto del
+
+01:07:10.586 --> 01:07:18.735
+programa.
+
+01:07:18.755 --> 01:07:18.875
+Bueno.
+
+01:07:18.895 --> 01:07:20.517
+Esto después vamos a volver de nuevo.
+
+01:07:21.374 --> 01:07:25.218
+porque para preservar el contexto lo que
+se hace es usar el stack, vayamos
+
+01:07:25.299 --> 01:07:25.819
+adelantando.
+
+01:07:28.202 --> 01:07:34.089
+Tengo que guardar el stack, los registros
+que voy a usar y recuperarlos del stack
+
+01:07:35.070 --> 01:07:35.731
+antes de volver.
+
+01:07:36.352 --> 01:07:40.156
+De esa manera le preservo el contexto al
+programa llamado.
+
+01:07:42.919 --> 01:07:47.905
+Bueno, en particular para...
+
+01:07:50.045 --> 01:07:53.490
+los casos en los cuales no voy a preservar
+el contexto, lo
+
+01:07:54.832 --> 01:08:01.362
+que sí es fundamental es que cuando yo
+defina mi función, diga explícitamente
+
+01:08:01.402 --> 01:08:06.950
+dónde recibo los parámetros, dónde recibo
+los argumentos, dónde devuelvo el
+
+01:08:07.351 --> 01:08:11.437
+resultado y qué registros utilizo o
+destruyo.
+
+01:08:13.360 --> 01:08:14.702
+O sea, no alcanza
+
+01:08:14.952 --> 01:08:20.378
+Decir, digamos, el prototipo de la función
+no alcanza a decir qué argumentos recibo y
+
+01:08:20.498 --> 01:08:27.606
+qué resultados devuelvo, sino que también
+preciso indicar qué registros destruyo.
+
+01:08:28.347 --> 01:08:31.510
+Porque eso es fundamental para que el
+programa llamador
+
+01:08:33.352 --> 01:08:34.253
+se proteja de eso.
+
+01:08:34.714 --> 01:08:39.019
+Eventualmente sea el programa llamador el
+que guarda las cosas adecuadamente antes
+
+01:08:39.039 --> 01:08:41.922
+de invocarme y no pierde su contexto
+entonces.
+
+01:08:44.197 --> 01:08:50.703
+Para preservar el contexto, si yo quiero
+hacerlo no a nivel del programa llamador,
+
+01:08:50.803 --> 01:08:54.346
+sino en la propia rutina y ser una rutina
+prolija, digamos por decirlo así, que se
+
+01:08:54.466 --> 01:09:01.492
+porta bien, tengo que hacerlo en el stack.
+
+01:09:01.512 --> 01:09:06.096
+El programador debe encargarse de guardar
+los registros que va a utilizar en el
+
+01:09:06.236 --> 01:09:07.978
+stack mediante la instrucción de push
+
+01:09:09.219 --> 01:09:13.883
+y hacer el pop equivalente, o sea,
+recuperar
+
+01:09:14.251 --> 01:09:18.440
+del stack, los valores originales de
+registros, antes del ret.
+
+01:09:20.584 --> 01:09:23.771
+Y como tengo que hacer eso, ese push y
+esos pops,
+
+01:09:25.475 --> 01:09:30.525
+puede suceder que si no lo programo bien,
+si no hago bien los push y los pops, no
+
+01:09:30.646 --> 01:09:33.171
+los hago en la cantidad y en el orden
+correcto,
+
+01:09:34.737 --> 01:09:39.342
+Me puede pasar que no solamente destruya
+el contexto, si no lo hago, por ejemplo,
+
+01:09:39.362 --> 01:09:42.545
+en el orden correcto, hago la misma
+cantidad de push que de pops, pero los
+
+01:09:42.565 --> 01:09:46.749
+hago en orden distinto, con lo cual van a
+quedar los registros entrevedados.
+
+01:09:48.691 --> 01:09:51.274
+Y si le erro en la cantidad, es peor aún.
+
+01:09:51.394 --> 01:09:54.217
+¿Por qué?
+
+01:09:54.237 --> 01:09:59.702
+Porque pierdo dónde está el IP y entonces
+el red vaya a buscar un IP que no es el
+
+01:09:59.722 --> 01:09:59.923
+IP.
+
+01:10:01.644 --> 01:10:02.365
+Entonces,
+
+01:10:03.290 --> 01:10:09.560
+Lo que se llama el balance de stack tiene
+que estar correctamente hecho, tanto en
+
+01:10:09.701 --> 01:10:11.303
+cantidad como en calidad.
+
+01:10:12.285 --> 01:10:15.991
+Tienen que hacerse la misma cantidad de
+pops en el orden inverso en que se
+
+01:10:16.011 --> 01:10:16.812
+hicieron los push.
+
+01:10:19.437 --> 01:10:21.139
+Lo cual suena fácil de decirlo, ¿no?
+
+01:10:21.159 --> 01:10:24.064
+Hago push, push, push, hago pop, pop, pop
+y listo.
+
+01:10:24.084 --> 01:10:25.106
+No puede ser muy complicado.
+
+01:10:25.246 --> 01:10:26.428
+Pero, ¿qué pasa?
+
+01:10:27.202 --> 01:10:32.810
+Sucede que en programas que tengan
+condiciones de saltos y demás, no siempre
+
+01:10:33.010 --> 01:10:37.337
+guardo todo lo mismo en cada rama de los
+saltos.
+
+01:10:37.357 --> 01:10:42.665
+Entonces, si no voy con cuidado, puede ser
+que en una rama guardé cuatro cosas y en
+
+01:10:42.705 --> 01:10:44.047
+otra rama guardé tres cosas.
+
+01:10:44.067 --> 01:10:49.955
+Y cuando llegué al final me olvidé ese
+detalle y las recupero y recupero
+
+01:10:49.975 --> 01:10:51.738
+solamente tres.
+
+01:10:51.758 --> 01:10:53.901
+Y ahí destruí el stack.
+
+01:10:55.838 --> 01:10:57.681
+Entonces, el concepto es sencillo.
+
+01:10:57.721 --> 01:11:03.409
+Su implementación práctica no siempre lo
+es por este temita de que
+
+01:11:04.931 --> 01:11:11.561
+hay que ver si no tenemos diferencias si
+voy por una cierta, digamos, estructura de
+
+01:11:11.661 --> 01:11:16.728
+if and else, que si voy por la otra, y si
+tengo condiciones anidadas y cosas por el
+
+01:11:16.929 --> 01:11:22.116
+estilo, se me vuelve un poquito más
+complejo darme cuenta tan fácil
+
+01:11:22.450 --> 01:11:29.179
+Siempre conviene revisar y hacer los
+distintos caminos posibles de la lógica
+
+01:11:29.299 --> 01:11:34.125
+para ver si el número y el orden de los
+push y los pops es el correcto.
+
+01:11:40.593 --> 01:11:45.640
+Entonces, lo que se hace habitualmente es,
+lo comentábamos recién,
+
+01:11:45.839 --> 01:11:51.027
+almacenar al comenzar la función el valor
+de los registros en el stack, ejecutar la
+
+01:11:51.107 --> 01:11:52.930
+función y restaurar
+
+01:11:54.352 --> 01:11:55.974
+en el orden inverso los registros.
+
+01:11:58.678 --> 01:12:01.503
+Claramente, si yo uso un registro como
+
+01:12:02.805 --> 01:12:08.493
+pasaje de parámetros, claramente no tengo
+que recuperarlo, porque ni tengo que
+
+01:12:08.533 --> 01:12:11.698
+salvarlo ni tengo que recuperarlo, porque
+si no, no voy a poder devolver el
+
+01:12:11.718 --> 01:12:12.319
+resultado.
+
+01:12:13.379 --> 01:12:19.468
+Si en el ejemplo anterior del sumar hago
+push a x al principio y pop a x antes del
+
+01:12:19.548 --> 01:12:25.237
+red, no devuelvo la suma, devuelvo otra
+cosa, devuelvo el argumento original.
+
+01:12:26.639 --> 01:12:31.967
+Entonces, esto de hacer los push al
+principio y los pop al final, hay que
+
+01:12:32.047 --> 01:12:36.193
+matizarlo con cuál es el pasaje de
+parámetros que estoy utilizando.
+
+01:12:36.514 --> 01:12:40.720
+Tengo que tener ese cuidado para no
+errarle en eso.
+
+01:12:42.742 --> 01:12:46.105
+Bueno, acá tenemos, por ejemplo, este
+procedimiento sumar.
+
+01:12:46.165 --> 01:12:52.972
+Ahora lo que hacemos es le agregué al
+XORSXX el ADDXDX,
+
+01:12:53.432 --> 01:12:58.257
+porque tenía ganas de romper otro
+registro, y la suma que es el código
+
+01:12:58.317 --> 01:12:58.758
+original.
+
+01:12:59.659 --> 01:13:04.744
+Entonces, esto, así como está, me
+destruye, me devuelve la suma
+
+01:13:04.824 --> 01:13:09.808
+correctamente en la X, pero me destruye el
+valor de ese X y me destruye el valor de
+
+01:13:10.309 --> 01:13:10.369
+DX.
+
+01:13:11.362 --> 01:13:17.570
+Para que eso no ocurra, voy a hacer este
+cambio y al principio de sumar voy a hacer
+
+01:13:17.750 --> 01:13:23.678
+push de X, push de X, porque son dos
+registros que voy a usar que no tienen que
+
+01:13:23.798 --> 01:13:25.020
+ver, digamos que
+
+01:13:26.322 --> 01:13:28.244
+no participan del pasaje de parámetros.
+
+01:13:28.425 --> 01:13:31.288
+No son ni argumentos ni son resultado.
+
+01:13:32.810 --> 01:13:37.116
+Después hago el XOR, hago el XOR, no sé
+qué, nada ahí, ya cambié el código.
+
+01:13:37.720 --> 01:13:42.727
+Después hago la suma, hago pop , fíjense
+que es en orden inverso, ¿no?
+
+01:13:42.747 --> 01:13:50.058
+Y pop hago red y entonces ahora cuando
+ejecute el código del programa llamador,
+
+01:13:50.299 --> 01:13:52.141
+el valor de y el valor de
+
+01:13:53.523 --> 01:13:55.967
+siguen siendo los que estaban antes de la
+llamada.
+
+01:13:56.989 --> 01:14:02.697
+Logré preservar el contexto del programa
+llamador.
+
+01:14:02.717 --> 01:14:03.698
+¿Se entiende?
+
+01:14:03.718 --> 01:14:04.099
+¿Sí?
+
+01:14:09.192 --> 01:14:09.613
+Bueno,
+
+01:14:11.154 --> 01:14:15.180
+ahora vamos a ver que el stack no
+solamente se usa para preservar el
+
+01:14:15.260 --> 01:14:18.303
+contexto, sino que también se puede usar
+para pasar los parámetros.
+
+01:14:18.904 --> 01:14:24.431
+Era la segunda opción de las dos que vimos
+al principio que dijimos los argumentos se
+
+01:14:24.691 --> 01:14:31.800
+pasan por registro o por stack y los
+resultados se devuelven por registro
+
+01:14:32.021 --> 01:14:33.462
+o por stack.
+
+01:14:33.502 --> 01:14:34.744
+Uno podría combinar
+
+01:14:35.281 --> 01:14:37.645
+Pasar por stack, devolver por registro.
+
+01:14:37.706 --> 01:14:39.269
+Pasar por registro, devolver por stack.
+
+01:14:40.331 --> 01:14:44.879
+Normalmente lo que se hace es mantenernos
+dentro de la estrategia.
+
+01:14:45.039 --> 01:14:47.183
+Si paso por registro, devuelvo por
+registro.
+
+01:14:47.264 --> 01:14:54.016
+Si paso por stack, devuelvo por stack.
+
+01:14:54.036 --> 01:14:54.277
+Bien.
+
+01:14:56.180 --> 01:14:57.002
+Entonces...
+
+01:14:58.366 --> 01:15:02.130
+En la anterior, que es el pasaje por
+registro, esto está repitiendo un poco.
+
+01:15:02.731 --> 01:15:08.398
+Sumar dice, es una función que preserva el
+contexto, reciben a X y BX esperando a
+
+01:15:08.418 --> 01:15:11.802
+sumar y retornan a X el valor de la suma.
+
+01:15:14.305 --> 01:15:16.488
+¿Cuál es el problema con el pasaje por
+registro?
+
+01:15:16.508 --> 01:15:19.471
+El pasaje por registro, el problema que
+tiene es que tenemos pocos.
+
+01:15:20.933 --> 01:15:21.954
+Y en particular Intel.
+
+01:15:23.356 --> 01:15:26.900
+Hay otras arquitecturas que tienen 32
+registros de uso general.
+
+01:15:26.920 --> 01:15:27.681
+Con lo cual...
+
+01:15:28.285 --> 01:15:31.270
+Tengo muchos más para jugar y no me
+preocupa tanto.
+
+01:15:31.350 --> 01:15:32.592
+Pero en Intel son escasos.
+
+01:15:35.437 --> 01:15:41.948
+Entonces, conviene usar el stack.
+
+01:15:42.108 --> 01:15:47.237
+Porque el stack sí me permite un número
+limitado, pero muchísimo más grande.
+
+01:15:48.059 --> 01:15:50.142
+Limitado porque el stack es limitado,
+simplemente, ¿no?
+
+01:15:50.577 --> 01:15:54.501
+pero el número de parámetros, de
+argumentos que le puedo pasar a la función
+
+01:15:54.521 --> 01:15:59.285
+es muchísimo más grande porque no está tan
+constringido como el número de registros
+
+01:15:59.325 --> 01:15:59.926
+que son poquitos.
+
+01:16:02.108 --> 01:16:02.989
+Entonces, ¿cómo se hace?
+
+01:16:03.389 --> 01:16:08.273
+Bueno, en vez de mover a los registros los
+argumentos, hago el push de los argumentos
+
+01:16:08.313 --> 01:16:08.854
+en el stack,
+
+01:16:10.155 --> 01:16:12.117
+invoco a la función, hago el call
+
+01:16:14.119 --> 01:16:18.643
+y al retorno de la función con pop saco
+los resultados.
+
+01:16:19.130 --> 01:16:20.532
+El o los resultados.
+
+01:16:27.423 --> 01:16:31.950
+A igual que antes, porque eso es
+independiente del pasaje de parámetros, la
+
+01:16:32.070 --> 01:16:35.215
+función puede o no preservar el contexto.
+
+01:16:35.776 --> 01:16:40.423
+Pues algo que se debe aclarar, porque si
+no lo preserva, el programa llamador tiene
+
+01:16:40.464 --> 01:16:42.707
+que tomar sus precauciones para hacerlo.
+
+01:16:43.936 --> 01:16:44.837
+Pero en definitiva,
+
+01:16:46.420 --> 01:16:52.068
+eso de vuelta se define en el momento de
+especificar la función.
+
+01:16:52.088 --> 01:16:54.732
+Y ahora vamos a ver un ejemplo de
+
+01:16:56.355 --> 01:16:58.398
+una función, por ejemplo, de división
+entera.
+
+01:16:59.299 --> 01:17:01.082
+Una función que preserva el contexto.
+
+01:17:01.102 --> 01:17:04.166
+Es decir, vamos a considerar que el
+programa llamador no tiene que hacer nada.
+
+01:17:04.667 --> 01:17:10.095
+La rutina es prolija y no va a destruir
+nada que no sea necesario.
+
+01:17:10.666 --> 01:17:14.674
+Recibe en el stack dividendo y divisor con
+el último en el tope.
+
+01:17:14.915 --> 01:17:17.199
+O sea, divisor está en el tope del stack.
+
+01:17:18.562 --> 01:17:21.648
+Y devuelve resto y consciente con el
+último en el tope.
+
+01:17:21.728 --> 01:17:25.316
+O sea, consciente va a estar en el tope
+del stack.
+
+01:17:25.376 --> 01:17:31.588
+Eso es lo que hace la función división
+entera que vamos a ver como ejemplo.
+
+01:17:31.608 --> 01:17:32.370
+Entonces...
+
+01:17:36.232 --> 01:17:39.297
+Abusando, como dice acá, un poquito de la
+notación.
+
+01:17:39.317 --> 01:17:41.080
+¿Por qué decimos abusando de la notación?
+
+01:17:41.120 --> 01:17:45.427
+Porque no se puede hacer push dividendo,
+no se puede hacer el push de una etiqueta
+
+01:17:45.467 --> 01:17:46.849
+en Intel.
+
+01:17:46.869 --> 01:17:51.476
+O sea, puede hacer el push de un registro,
+pero no puede hacer el push de una
+
+01:17:51.496 --> 01:17:51.837
+etiqueta.
+
+01:17:52.858 --> 01:17:55.843
+Pero para que se entienda, lo vamos a
+hacer.
+
+01:17:56.667 --> 01:18:00.292
+Push dividendo es guardar el argumento
+dividendo.
+
+01:18:00.312 --> 01:18:03.175
+Push divisor es guardar el argumento
+divisor.
+
+01:18:03.195 --> 01:18:08.121
+Esto tengan en cuenta que dijimos divisor
+en el tope del stack.
+
+01:18:08.862 --> 01:18:13.348
+Como divisor está en el tope del stack,
+tiene que ser el último push.
+
+01:18:15.671 --> 01:18:17.693
+El último push es el que queda en el tope
+del stack.
+
+01:18:18.534 --> 01:18:21.057
+Entonces dijimos que divisor estaba en el
+tope.
+
+01:18:21.878 --> 01:18:25.543
+Y después el retorno era
+
+01:18:26.502 --> 01:18:31.549
+resto y cociente, y cociente está en el
+top del stack, con lo cual el primer pop
+
+01:18:32.110 --> 01:18:38.720
+luego del call va a traer como la parte de
+resultado cociente y el siguiente pop
+
+01:18:39.140 --> 01:18:39.941
+va a sacar el resto.
+
+01:18:39.962 --> 01:18:41.524
+¿Por qué es esto?
+
+01:18:41.804 --> 01:18:48.734
+Porque cociente, dijimos en la firma de la
+función, dijimos que estaba en el top del
+
+01:18:48.754 --> 01:18:49.055
+stack.
+
+01:18:51.258 --> 01:18:53.421
+Entonces, eso es la definición
+
+01:18:54.194 --> 01:18:58.583
+que yo di aquí abajo en la página anterior
+de lo que es la división entera, esa
+
+01:18:58.623 --> 01:18:59.745
+función que vamos a implementar.
+
+01:19:00.486 --> 01:19:04.414
+Aquí estamos viendo cómo hago la
+invocación y cómo
+
+01:19:05.717 --> 01:19:07.981
+obtengo los resultados que vienen en el
+stack.
+
+01:19:08.643 --> 01:19:10.025
+Y ahora vamos a ver el código.
+
+01:19:13.452 --> 01:19:16.198
+Bien.
+
+01:19:16.218 --> 01:19:16.438
+Bueno.
+
+01:19:18.123 --> 01:19:23.594
+Para el ejemplo concreto, pasado ahora a
+un ensamblador más prolijo, es decir, sin
+
+01:19:23.675 --> 01:19:25.078
+usar licencias poéticas,
+
+01:19:26.721 --> 01:19:33.936
+hacemos MOV CX un número, unos argumentos,
+PUSH CX, MOV
+
+01:19:33.956 --> 01:19:38.646
+CX 6, otros argumentos, PUSH CX, el
+dividendo y el divisor.
+
+01:19:39.250 --> 01:19:46.179
+Y hago a continuación col división entera
+y al hacer el pop de la X,
+
+01:19:46.399 --> 01:19:52.206
+aquí obtengo el cociente y el siguiente
+pop obtengo el resultado.
+
+01:19:52.326 --> 01:19:58.814
+Esto sería la invocación prolijicamente
+hecha, o sea, sin usar etiquetas que no
+
+01:19:58.854 --> 01:19:59.475
+está permitido.
+
+01:20:00.296 --> 01:20:04.161
+O sea, muevo a un registro y hago el push
+del registro.
+
+01:20:04.310 --> 01:20:08.855
+Recuerden siempre los push son de
+palabras, son de 16 bits.
+
+01:20:09.655 --> 01:20:17.623
+Por más que 6 es un número que entra en un
+byte, no puedo hacer move
+
+01:20:17.643 --> 01:20:19.305
+cl 6 push cl.
+
+01:20:19.565 --> 01:20:21.147
+Eso no es admitido.
+
+01:20:22.348 --> 01:20:25.792
+El stack funciona solamente de a 16 bits
+de a palabra.
+
+01:20:28.114 --> 01:20:28.935
+Bien.
+
+01:20:28.955 --> 01:20:30.857
+Ahora bien, ¿cómo quedó esto?
+
+01:20:32.078 --> 01:20:34.080
+Y bueno, revisemos.
+
+01:20:35.022 --> 01:20:38.425
+Cuando supongamos que el stack pointer
+estaba acá
+
+01:20:40.948 --> 01:20:43.330
+y entonces voy haciendo los push.
+
+01:20:43.451 --> 01:20:46.954
+Cuando hago el primer push del CX voy a
+guardar.
+
+01:20:48.396 --> 01:20:53.341
+Se acuerdan que el stack pointer en el
+caso del push primero se decrementa y
+
+01:20:53.401 --> 01:20:54.141
+después se guarda.
+
+01:20:55.002 --> 01:20:55.683
+Queda esto.
+
+01:20:57.785 --> 01:21:03.051
+En el siguiente push pasa lo mismo, se
+decrementa y se guarda.
+
+01:21:03.511 --> 01:21:04.472
+Pongo el 6.
+
+01:21:05.262 --> 01:21:10.829
+Y cuando hago el call, se acuerdan que el
+call hace el push del IP, con lo cual va a
+
+01:21:10.949 --> 01:21:16.115
+incrementar el puntero del stack y va a
+guardar la dirección de retorno.
+
+01:21:16.216 --> 01:21:22.243
+Cuando entro a la rutina, porque después
+de este push IP voy a hacer el jump, la
+
+01:21:22.383 --> 01:21:27.009
+rutina división entera comienza a ejecutar
+con este stack.
+
+01:21:27.029 --> 01:21:27.810
+El stack es este.
+
+01:21:28.921 --> 01:21:34.849
+Los dos argumentos que están acá, este es
+el dividendo, este es el divisor y tiene
+
+01:21:34.949 --> 01:21:36.672
+la división de retorno.
+
+01:21:36.692 --> 01:21:41.258
+Entonces, para acceder a los argumentos
+hay que hacer alguna cosita.
+
+01:21:42.019 --> 01:21:42.760
+No es tan sencillo.
+
+01:21:43.681 --> 01:21:44.562
+¿Por qué es tan sencillo?
+
+01:21:45.604 --> 01:21:46.866
+Porque tengo la división de retorno.
+
+01:21:47.386 --> 01:21:50.811
+No solamente están los argumentos, tengo
+además en el stack la división de retorno.
+
+01:21:54.065 --> 01:21:57.850
+Eso lo vamos a ver luego, pero primero
+vamos a ver el retorno.
+
+01:21:58.491 --> 01:22:05.480
+Cuando retornamos, lo que debería ocurrir
+es que el puntero del stack
+
+01:22:06.081 --> 01:22:12.529
+tiene que apuntar al cociente y en el
+stack debe estar el resto.
+
+01:22:14.252 --> 01:22:20.440
+Cuando hago el popax, recupero el cociente
+y el puntero de stack se actualiza, se
+
+01:22:20.520 --> 01:22:21.321
+decrementa.
+
+01:22:23.545 --> 01:22:25.207
+Perdón, se incrementa.
+
+01:22:25.227 --> 01:22:25.908
+Se incrementa.
+
+01:22:27.250 --> 01:22:34.240
+Y en el siguiente Pope X obtengo el 1 y de
+vuelta incremento el puntero
+
+01:22:34.280 --> 01:22:37.063
+del stack para dejarlo en el tope
+original.
+
+01:22:39.286 --> 01:22:40.308
+Eso es lo que debe ocurrir.
+
+01:22:40.528 --> 01:22:46.416
+Ahora, que allí, en este lugar del stack,
+esté esto y esto al retorno de división
+
+01:22:46.456 --> 01:22:47.798
+entera, cuando vuelve...
+
+01:22:49.128 --> 01:22:53.914
+es responsabilidad de quien programa la
+rutina de división entera.
+
+01:22:54.014 --> 01:22:55.596
+Eso no lo hace el procesador porque sí.
+
+01:22:56.557 --> 01:22:57.278
+Va a ser lo que
+
+01:22:58.699 --> 01:23:03.185
+la secuencia de instrucciones que yo
+escriba para la división entera le indica
+
+01:23:03.225 --> 01:23:07.189
+que tiene que hacer.
+
+01:23:07.209 --> 01:23:12.896
+Bueno, una forma de hacer esto es acceder
+al stack,
+
+01:23:14.498 --> 01:23:16.300
+trabajar sobre el stack
+
+01:23:17.242 --> 01:23:23.889
+Y para eso, para poder direccionar dentro
+del stack, voy a usar el BP.
+
+01:23:25.170 --> 01:23:28.814
+¿Se acuerdan que dentro de los registros
+que se pueden usar para direccionar
+
+01:23:28.874 --> 01:23:32.778
+memoria, se acuerdan dentro de los
+formatos de direccionamiento indirecto,
+
+01:23:33.939 --> 01:23:40.806
+podríamos usar el SI y el DI, podríamos
+usar el BX y también podríamos usar el BP.
+
+01:23:40.826 --> 01:23:42.608
+¿Ok?
+
+01:23:47.954 --> 01:23:48.795
+¿Alguien se acuerda
+
+01:23:50.096 --> 01:23:55.582
+qué otra particularidad respecto al
+direccionamiento tenía el registro BP?
+
+01:24:06.052 --> 01:24:07.814
+¿Qué segmento usa por defecto
+
+01:24:09.235 --> 01:24:11.217
+en caso que se use BP como
+
+01:24:12.458 --> 01:24:13.219
+dirección?
+
+01:24:16.928 --> 01:24:19.032
+¿Se acuerdan que dijimos tenemos registro
+por segmento?
+
+01:24:20.174 --> 01:24:23.980
+O se pueden, digamos, asignar por prefijo.
+
+01:24:24.942 --> 01:24:25.042
+¿No?
+
+01:24:27.506 --> 01:24:33.577
+En particular, ¿cuál es el registro de
+segmento por defecto que usa BP para
+
+01:24:33.637 --> 01:24:34.599
+calcular sus direcciones?
+
+01:24:36.782 --> 01:24:40.589
+SS. ¿Y ese cuál es?
+
+01:24:40.609 --> 01:24:40.950
+El stack segment.
+
+01:24:40.970 --> 01:24:41.210
+Exactamente.
+
+01:24:41.230 --> 01:24:42.312
+Entonces BP...
+
+01:24:43.017 --> 01:24:46.321
+Que además, como siempre lo dice, base
+pointer y stack pointer son los dos
+
+01:24:46.381 --> 01:24:47.922
+registros de stack, básicamente.
+
+01:24:48.783 --> 01:24:52.087
+Entonces, vamos a usar justamente BP
+porque está diseñado para eso.
+
+01:24:54.209 --> 01:24:58.354
+Su registro de segmento por defecto es SS,
+que es el registro de stack, el segmento
+
+01:24:58.394 --> 01:25:02.378
+de stack.
+
+01:25:02.398 --> 01:25:07.023
+Entonces, ¿cómo hacemos esto?
+
+01:25:07.043 --> 01:25:08.485
+Primero, guardamos BP.
+
+01:25:10.355 --> 01:25:12.758
+En particular porque queremos preservar el
+contexto.
+
+01:25:12.798 --> 01:25:14.140
+En principio no queremos destruirlo.
+
+01:25:15.843 --> 01:25:19.347
+Y movemos el valor de SP a BP.
+
+01:25:25.075 --> 01:25:31.063
+Entonces copiamos lo que hay en el puntero
+de stack al BP.
+
+01:25:31.084 --> 01:25:35.269
+¿Qué es lo que hay en el puntero de stack
+
+01:25:36.912 --> 01:25:40.176
+luego del call y luego del push BP?
+
+01:25:47.378 --> 01:25:52.886
+O sea, en el tope del stack, en el tope de
+la pila, ¿qué hay en ese momento?
+
+01:25:52.906 --> 01:25:53.166
+BP.
+
+01:25:54.007 --> 01:25:55.629
+Porque es el último push que hice.
+
+01:25:56.811 --> 01:25:57.332
+Ahora bien,
+
+01:25:59.074 --> 01:26:00.836
+en BP más 2, ¿qué hay?
+
+01:26:02.439 --> 01:26:02.819
+El IP.
+
+01:26:04.221 --> 01:26:05.423
+¿En BP más 4?
+
+01:26:09.729 --> 01:26:11.331
+No.
+
+01:26:11.351 --> 01:26:12.953
+El divisor, el segundo argumento.
+
+01:26:12.973 --> 01:26:13.914
+¿Y en BP más 6?
+
+01:26:15.116 --> 01:26:16.558
+El dividendo, el primer argumento.
+
+01:26:17.922 --> 01:26:23.888
+Como dice acá, ¿no?
+
+01:26:23.908 --> 01:26:24.468
+Era una pregunta fácil esta.
+
+01:26:24.488 --> 01:26:26.070
+La pueden leer nomás.
+
+01:26:26.090 --> 01:26:31.915
+O sea, la gracia de usar BP para
+direccionar es que una vez que yo guardé
+
+01:26:31.935 --> 01:26:32.296
+BP y
+
+01:26:34.217 --> 01:26:39.983
+copié en BP el valor del puntero de stack,
+ahora sin tocar el puntero de stack, el
+
+01:26:40.003 --> 01:26:47.490
+stack queda incambiado, lo dejo ahí, no
+hago nada con él, direccionando con BP,
+
+01:26:48.196 --> 01:26:53.605
+BP más 2, BP más 4, BP más 6, puedo
+acceder a los distintos elementos que me
+
+01:26:53.665 --> 01:26:54.066
+interesan.
+
+01:26:54.406 --> 01:26:56.670
+En particular, los dos que me van a
+interesar son estos dos.
+
+01:26:58.133 --> 01:27:01.618
+BP más 4, que es el divisor, BP más 6, que
+es el dividendo, los argumentos.
+
+01:27:07.869 --> 01:27:09.732
+Entonces, cuando yo...
+
+01:27:11.163 --> 01:27:18.435
+Luego de obtener la IP de retorno, guardo
+el IP, le desconté 2 al SP, guardé
+
+01:27:19.897 --> 01:27:26.948
+el backup del base pointer y aquí igualé
+base pointer con el stack pointer
+
+01:27:26.988 --> 01:27:29.813
+y entonces apunta a esto.
+
+01:27:30.265 --> 01:27:37.356
+Y yo sumándole a 2 puedo saltearme la IP
+de retorno, puedo acceder
+
+01:27:37.376 --> 01:27:43.385
+entonces al divisor y si le sumo de vuelta
+2 puedo acceder al dividend.
+
+01:27:43.686 --> 01:27:49.234
+Es decir, los argumentos quedan accesibles
+en el modo de direccionamiento indirecto
+
+01:27:50.135 --> 01:27:50.937
+usando BP.
+
+01:27:55.504 --> 01:27:58.348
+Entonces, ahora sí voy a hacer el código.
+
+01:28:00.185 --> 01:28:06.491
+De vuelta, pushBP, respaldo, moveBP, cp,
+copio el valor de cp, salvo
+
+01:28:07.492 --> 01:28:11.515
+los tres registros que voy a usar, pushAX,
+pushDX, pushCX.
+
+01:28:12.216 --> 01:28:16.040
+Fíjense en que yo estoy salvando el
+contexto en dos momentos.
+
+01:28:17.001 --> 01:28:21.885
+El BP al principio y el resto del contexto
+después de haber
+
+01:28:23.246 --> 01:28:29.332
+dejado fijo el BP apuntando al BP,
+digamos, al BP viejo.
+
+01:28:29.352 --> 01:28:29.432
+¿Ok?
+
+01:28:32.703 --> 01:28:37.387
+Luego lo que hago es, traigo en AX lo
+apuntado por BPMA6.
+
+01:28:37.407 --> 01:28:38.408
+¿Eso qué es?
+
+01:28:42.092 --> 01:28:43.353
+No, el dividendo.
+
+01:28:45.415 --> 01:28:48.658
+Traigo a CX lo apuntado por BPMA4.
+
+01:28:49.178 --> 01:28:51.180
+Eso sí es el divisor.
+
+01:28:52.281 --> 01:28:53.742
+Hago div CX.
+
+01:28:54.423 --> 01:28:59.368
+Si revisan la cartilla, la instrucción de
+división entera es una instrucción
+
+01:29:01.029 --> 01:29:01.950
+compleja.
+
+01:29:02.707 --> 01:29:06.071
+que cuando uso un operando de 16 bits,
+
+01:29:07.292 --> 01:29:07.973
+en realidad
+
+01:29:09.174 --> 01:29:09.595
+toma
+
+01:29:11.076 --> 01:29:14.520
+la pareja de x a x como un número de 32
+bits y
+
+01:29:16.142 --> 01:29:19.986
+lo divide entre el operando que yo coloque
+acá.
+
+01:29:20.006 --> 01:29:25.412
+Por eso puse de x en cero, porque de x
+participa de la instrucción div.
+
+01:29:26.794 --> 01:29:31.279
+Entonces, yo armo un número de 32 bits con
+cero y el contenido de x
+
+01:29:32.339 --> 01:29:39.005
+que es el dividendo, y lo divido entre el
+contenido Sx, que es el divisor.
+
+01:29:39.025 --> 01:29:40.747
+Eso da como resultado en
+
+01:29:42.769 --> 01:29:47.053
+Ax el cociente y en Dx el resto.
+
+01:29:49.375 --> 01:29:53.178
+Esa es la semántica de la instrucción
+división entera que la encuentran en la
+
+01:29:53.218 --> 01:29:53.659
+cartilla.
+
+01:29:54.820 --> 01:29:59.224
+Espero haberme acordado bien, pero
+revísenla porque lo hice de memoria.
+
+01:30:00.858 --> 01:30:02.501
+bien entonces
+
+01:30:05.746 --> 01:30:06.047
+aquí
+
+01:30:07.669 --> 01:30:11.556
+lo que tengo que hacer ahora es en dx dije
+está el resto y
+
+01:30:12.758 --> 01:30:19.529
+en ax dije está el divisor, el cociente
+entonces yo tengo que lograr poner
+
+01:30:20.471 --> 01:30:27.422
+las cosas de forma tal que lo primero que
+aparezca cuando haga el pop
+
+01:30:28.229 --> 01:30:30.112
+sea el cociente.
+
+01:30:30.132 --> 01:30:38.224
+¿Y eso cuál es?
+
+01:30:38.244 --> 01:30:44.633
+Claro, tengo que hacer, digamos, tengo que
+escribir el cociente encima del divisor,
+
+01:30:44.653 --> 01:30:44.773
+¿no?
+
+01:30:45.314 --> 01:30:49.000
+Que fue el último push que hice, porque va
+a ser el primer pop que haga.
+
+01:30:49.600 --> 01:30:52.304
+Eso quiere decir que tengo que hacerlo en
+BP más 4.
+
+01:30:53.186 --> 01:30:56.751
+Entonces, en BP más 4 pongo...
+
+01:30:57.220 --> 01:31:01.466
+el cociente y en BPMA6 pongo el resto.
+
+01:31:03.609 --> 01:31:11.201
+Luego que ya actualicé el stack para que
+ahora en vez de los argumentos estén
+
+01:31:11.461 --> 01:31:16.408
+los resultados, fíjense que acá le escribí
+encima a los argumentos, porque yo los
+
+01:31:16.428 --> 01:31:17.169
+argumentos los necesito más.
+
+01:31:19.132 --> 01:31:22.958
+Yo estoy asumiendo que los argumentos
+quedan reemplazados por los resultados.
+
+01:31:23.832 --> 01:31:27.438
+Luego de eso hago pop, pop, pop, pop.
+
+01:31:27.458 --> 01:31:30.403
+Pop CX, pop DX, pop AX.
+
+01:31:30.503 --> 01:31:35.090
+Lo hago en el orden inverso CX de X a X,
+CX de X a X.
+
+01:31:35.691 --> 01:31:39.257
+Finalmente hago el pop BP que corresponde
+a este push inicial.
+
+01:31:39.958 --> 01:31:42.402
+Y ahora hago
+
+01:31:43.784 --> 01:31:46.909
+RET.
+
+01:31:46.929 --> 01:31:47.270
+¿A dónde retorno?
+
+01:31:47.290 --> 01:31:48.051
+¿A dónde retorno?
+
+01:31:48.605 --> 01:31:53.090
+retorno a lo que esté en el tope del stack
+en ese momento, que como hice
+
+01:31:53.210 --> 01:31:59.016
+correctamente el número de push, el número
+de pops es el mismo y está en el orden
+
+01:31:59.096 --> 01:31:59.477
+inverso.
+
+01:32:00.518 --> 01:32:04.482
+Cuando haga el read voy a tener la
+dirección IP de retorno.
+
+01:32:04.502 --> 01:32:06.604
+Y todo va a funcionar correctamente.
+
+01:32:09.868 --> 01:32:12.470
+Bueno, acá está un poco detallado los
+pasos.
+
+01:32:12.490 --> 01:32:12.531
+No
+
+01:32:13.732 --> 01:32:16.755
+lo vamos a ver en detalle, es largo.
+
+01:32:17.984 --> 01:32:21.708
+Porque quiero ir a ver ejemplos que son un
+poquito más complejos.
+
+01:32:23.209 --> 01:32:28.755
+Acá tuvimos la suerte, en el ejemplo de
+división entera, donde la cantidad de
+
+01:32:28.795 --> 01:32:32.058
+argumentos y la cantidad de resultados era
+la misma.
+
+01:32:33.119 --> 01:32:38.925
+Con lo cual me alcanzó con escribir encima
+de la ubicación de los argumentos en el
+
+01:32:38.945 --> 01:32:41.248
+stack los resultados y ya está.
+
+01:32:42.269 --> 01:32:43.130
+No tuve que hacer más nada.
+
+01:32:43.730 --> 01:32:46.573
+Simplemente recuperé los registros y me
+fui y listo.
+
+01:32:48.663 --> 01:32:55.792
+Eso no siempre pasa y puede suceder en
+lugares o situaciones en las cuales el
+
+01:32:55.872 --> 01:33:00.338
+número de argumentos sea mayor que el de
+resultados o el número de resultados mayor
+
+01:33:00.358 --> 01:33:01.119
+que el de argumentos.
+
+01:33:02.541 --> 01:33:07.447
+Y ahí la cosa es un poquito más compleja
+porque voy a tener que acomodar un poco
+
+01:33:07.467 --> 01:33:11.312
+las cosas en el stack para que cuando yo
+haga el read
+
+01:33:13.705 --> 01:33:19.754
+vuelva a la dirección IP correcta y además
+el programa llamador encuentre allí lo que
+
+01:33:19.814 --> 01:33:23.620
+tiene que encontrar, el resultado o los
+resultados, dependiendo cuál sea el caso.
+
+01:33:26.965 --> 01:33:30.349
+Vamos a un ejemplo donde vamos a restar
+ahora.
+
+01:33:31.772 --> 01:33:32.312
+Es una resta y
+
+01:33:33.714 --> 01:33:36.799
+la resta tiene dos argumentos, como es
+obvio, y un solo resultado.
+
+01:33:37.099 --> 01:33:41.586
+Entonces es push minuendo, push
+sustraendo, col resta, pop diferencia.
+
+01:33:43.085 --> 01:33:46.710
+Y espero encontrar el retorno, solamente
+la diferencia.
+
+01:33:47.010 --> 01:33:49.273
+No espero encontrar más nada en el stack.
+
+01:33:49.413 --> 01:33:51.536
+Ahí tiene que... Ya está.
+
+01:33:51.556 --> 01:33:55.662
+O sea, dos push argumentos, un pop el
+resultado.
+
+01:33:57.244 --> 01:34:03.752
+Por lo tanto, tengo que tener cuidado cómo
+logro que esto suceda de esta manera.
+
+01:34:03.772 --> 01:34:05.795
+Entonces, el procedimiento resta.
+
+01:34:07.557 --> 01:34:07.978
+Hago...
+
+01:34:10.979 --> 01:34:13.963
+Hago un truco parecido al que venía
+haciendo hoy.
+
+01:34:14.524 --> 01:34:16.527
+Voy a redireccionar con el BP.
+
+01:34:16.547 --> 01:34:20.133
+Push BP.
+
+01:34:20.153 --> 01:34:21.495
+Push Cx.
+
+01:34:22.036 --> 01:34:22.937
+Salvo Cx.
+
+01:34:24.079 --> 01:34:27.243
+Traigo BP más 6 a Cx.
+
+01:34:27.624 --> 01:34:29.186
+Le resto BP más 4.
+
+01:34:29.206 --> 01:34:35.375
+Y ahora muevo a BP más 6 el resultado.
+
+01:34:35.556 --> 01:34:37.318
+No lo muevo más a BP más 4.
+
+01:34:37.739 --> 01:34:38.059
+¿Por qué?
+
+01:34:39.442 --> 01:34:40.463
+Porque en realidad...
+
+01:34:41.050 --> 01:34:43.293
+el resultado tiene que
+
+01:34:44.855 --> 01:34:46.298
+reemplazar al sustraendo.
+
+01:34:48.441 --> 01:34:53.067
+Tiene que reemplazar al minuendo, que fue
+el primer push.
+
+01:34:53.929 --> 01:34:57.834
+Yo de alguna forma voy a tener que sacar
+el sustraendo para que
+
+01:35:00.558 --> 01:35:04.364
+quede correctamente el stack, porque si no
+me va a quedar acá algo metido en el
+
+01:35:04.424 --> 01:35:04.624
+medio.
+
+01:35:04.664 --> 01:35:10.472
+O sea, si yo pongo esto encima del
+sustraendo, el minuendo se va a quedar en
+
+01:35:10.492 --> 01:35:10.973
+el stack.
+
+01:35:11.830 --> 01:35:12.792
+Y eso no tiene sentido.
+
+01:35:12.832 --> 01:35:15.776
+O sea, eso me va a generar un problema de
+stack más adelante.
+
+01:35:16.898 --> 01:35:23.909
+Entonces, lo que hago es mover el
+resultado sobre el minuendo.
+
+01:35:27.094 --> 01:35:30.159
+Y ahora voy a tener que acomodar la
+dirección de retorno.
+
+01:35:30.179 --> 01:35:30.840
+¿Por qué?
+
+01:35:32.102 --> 01:35:38.532
+Porque yo pretendo que lo que esté en el
+primer pop luego del retorno sea el
+
+01:35:38.612 --> 01:35:39.373
+minuendo.
+
+01:35:40.214 --> 01:35:46.962
+tengo que sacar de alguna forma el
+sustraendo y tengo que reemplazarlo por la
+
+01:35:46.982 --> 01:35:49.544
+dirección ip para que cuando haga el ret
+
+01:35:50.766 --> 01:35:56.773
+no vaya al sustraendo, que va a ser por
+cualquier dirección, sino que vaya al ip
+
+01:35:58.194 --> 01:36:00.317
+de la instrucción siguiente.
+
+01:36:01.418 --> 01:36:06.704
+Entonces, tengo que traer la dirección de
+retorno que estaba en bp más 2 y
+
+01:36:06.764 --> 01:36:09.647
+escribirla encima de bp menos 4.
+
+01:36:12.310 --> 01:36:16.735
+Eso me acomoda la ubicación de la
+dirección de retorno en el stack.
+
+01:36:19.478 --> 01:36:21.761
+Recupero Cx, recupero Vp.
+
+01:36:22.862 --> 01:36:29.109
+Y ahora, ahora sí estoy habilitado porque
+como tengo dos veces la dirección de Vp
+
+01:36:29.630 --> 01:36:33.975
+donde estaba originalmente, Vp más 2, y
+ahora tengo Vp más 4,
+
+01:36:35.277 --> 01:36:36.458
+me tengo que quedar con una sola.
+
+01:36:36.478 --> 01:36:37.799
+¿Cuál de ellas?
+
+01:36:38.260 --> 01:36:40.022
+La que está pegadita al resultado.
+
+01:36:41.032 --> 01:36:47.642
+Y entonces para hacer eso hago una especie
+de, digamos, de pop ficticio.
+
+01:36:49.124 --> 01:36:51.407
+O sea, un pop que no guarde nada en ningún
+lado.
+
+01:36:51.427 --> 01:36:53.110
+¿Y cómo hago un pop ficticio?
+
+01:36:54.452 --> 01:36:58.438
+Hago lo mismo que hace un pop sin guardar
+nada, sin traer nada a la memoria.
+
+01:36:58.458 --> 01:36:59.419
+¿Y eso cómo se hace?
+
+01:36:59.639 --> 01:37:01.602
+Sumándole 2 al stack point.
+
+01:37:03.906 --> 01:37:10.195
+Entonces me salteo la edición IP que no
+voy a usar y estoy posicionado en la que
+
+01:37:10.275 --> 01:37:10.836
+sí voy a usar.
+
+01:37:12.385 --> 01:37:16.951
+Vamos a ver un poco cómo es el stack en
+los movimientos estos.
+
+01:37:18.553 --> 01:37:22.017
+Al llamar a resta, cuando hago el call, yo
+voy a tener
+
+01:37:24.841 --> 01:37:27.203
+el minuendo, el sustraendo y
+
+01:37:28.485 --> 01:37:30.247
+voy a tener la dirección IP de retorno.
+
+01:37:33.131 --> 01:37:36.435
+Cuando entro a la función, voy a
+
+01:37:37.377 --> 01:37:42.267
+guardar el BP y voy a asimilar el BP al
+valor actual SP.
+
+01:37:44.712 --> 01:37:45.654
+A continuación voy
+
+01:37:48.379 --> 01:37:55.694
+a guardar un CX que usé ahí, voy a traer a
+CX el
+
+01:37:56.135 --> 01:37:56.756
+argumento,
+
+01:37:58.219 --> 01:37:59.301
+voy a
+
+01:38:00.715 --> 01:38:02.417
+traer a Cx,
+
+01:38:04.119 --> 01:38:09.827
+perdón, a restarle Cx, que es 5, le voy a
+restar el 6, y va a quedar menos 1.
+
+01:38:11.669 --> 01:38:13.412
+Y acá viene el acomodo de stack.
+
+01:38:16.356 --> 01:38:23.365
+Primero, tengo acá, guardo lo que está en
+el resultado, lo guardo acá,
+
+01:38:24.006 --> 01:38:27.510
+donde estaba el minuendo, donde estaba el
+primer argumento.
+
+01:38:28.972 --> 01:38:29.693
+Luego,
+
+01:38:30.230 --> 01:38:36.479
+levanto en Cx la dirección de retorno y la
+guardo en donde estaba el
+
+01:38:38.081 --> 01:38:38.722
+sustraendo.
+
+01:38:40.705 --> 01:38:45.452
+Fíjense que me quedan dos direcciones de
+retorno, la original y esta que la copié
+
+01:38:45.472 --> 01:38:46.594
+yo a este lugar.
+
+01:38:46.614 --> 01:38:48.356
+¿Por qué la copié?
+
+01:38:48.657 --> 01:38:54.906
+Porque ahora, cuando empiece a acomodar,
+voy a sacar esto de acá y voy a saltearme
+
+01:38:54.926 --> 01:38:55.126
+esta.
+
+01:38:55.968 --> 01:38:59.713
+Para que al ser el red aquí, sobre esta
+que está en negrita,
+
+01:39:00.638 --> 01:39:04.321
+Lo siguiente que haya en el stack sea el
+resultado.
+
+01:39:05.783 --> 01:39:08.885
+A continuación, empiezo a hacer los pops
+inversos.
+
+01:39:09.106 --> 01:39:12.849
+Saqué, recuperé el CX, recuperé el BP.
+
+01:39:12.869 --> 01:39:19.975
+Y ahora, antes de irme, le sumo 2 a SP,
+muevo el SP
+
+01:39:19.995 --> 01:39:24.900
+y desde el punto de vista lógico, borré
+esa división IP de retorno.
+
+01:39:24.920 --> 01:39:25.360
+Ya no está más.
+
+01:39:26.581 --> 01:39:29.464
+Ojo, dije desde el punto de vista lógico.
+
+01:39:30.170 --> 01:39:33.975
+Físicamente sigue ahí, pero desde el punto
+de vista lógico no.
+
+01:39:33.995 --> 01:39:35.317
+¿Cuál es la IP de retorno que vale?
+
+01:39:35.598 --> 01:39:35.878
+Esta.
+
+01:39:36.920 --> 01:39:37.821
+Ahora hago el RET
+
+01:39:39.303 --> 01:39:44.590
+y cuando hago el RET lo que sucede es que
+voy a esta dirección de retorno y me queda
+
+01:39:44.731 --> 01:39:48.055
+como en el tope del stack, me queda el
+resultado.
+
+01:39:50.298 --> 01:39:54.304
+¿Se entendió cómo es la técnica de ajustar
+el stack?
+
+01:39:58.891 --> 01:40:02.937
+Bueno, ahí les dejamos una indicación de
+un examen de febrero de 2016
+
+01:40:05.101 --> 01:40:10.749
+para que vean cómo se hace en el caso en
+el cual es al revés la situación, donde
+
+01:40:10.909 --> 01:40:11.290
+tengo
+
+01:40:12.933 --> 01:40:14.395
+más resultados que parámetros.
+
+01:40:14.795 --> 01:40:17.760
+Por ejemplo, tengo un argumento y dos
+resultados.
+
+01:40:18.871 --> 01:40:22.515
+Para hacer eso, básicamente lo que hay que
+hacer es hacer espacio en el stack al
+
+01:40:22.555 --> 01:40:23.275
+principio de la función.
+
+01:40:23.876 --> 01:40:26.819
+O sea, lo primero que hay que hacer es
+sumarle 2
+
+01:40:28.681 --> 01:40:32.805
+al stack para hacer espacio y después
+recién hacer el push BP.
+
+01:40:33.586 --> 01:40:35.408
+Y ahí ya tengo para guardar los dos
+resultados.
+
+01:40:35.688 --> 01:40:37.470
+Tengo que mover la edición IP de vuelta a
+todo eso.
+
+01:40:37.550 --> 01:40:38.030
+Tengo que hacerlo.
+
+01:40:39.011 --> 01:40:39.852
+Pero ese es el truco.
+
+01:40:40.493 --> 01:40:42.935
+Queda ahí para tarea domiciliaria.
+
+01:40:43.056 --> 01:40:46.219
+Vean el examen ese como la solución y se
+van a dar cuenta.
+
+01:40:46.319 --> 01:40:47.460
+No es tan complicado.
+
+01:40:50.225 --> 01:40:55.352
+Bueno, y llegamos a uno de los últimos
+puntos de este tema,
+
+01:40:59.037 --> 01:40:59.458
+que son
+
+01:41:05.706 --> 01:41:07.188
+las rutinas recursivas.
+
+01:41:09.792 --> 01:41:09.972
+Sí.
+
+01:41:22.068 --> 01:41:22.849
+Bien.
+
+01:41:22.869 --> 01:41:26.132
+El compañero de aquí pregunta, ¿por qué
+usamos el stack para los argumentos y
+
+01:41:27.894 --> 01:41:31.198
+no la memoria?
+
+01:41:31.218 --> 01:41:36.764
+Bueno, a ver, usar la memoria, ¿qué
+dirías?
+
+01:41:36.784 --> 01:41:38.726
+O sea, usar variables globales, por
+ejemplo.
+
+01:41:47.535 --> 01:41:48.256
+Sí, está bien.
+
+01:41:48.276 --> 01:41:48.396
+A ver.
+
+01:41:49.085 --> 01:41:52.592
+La propuesta de usar ciertas direcciones
+como argumentos de entrada y ciertas
+
+01:41:52.612 --> 01:41:54.817
+direcciones como argumentos de salida
+podría ser.
+
+01:41:57.042 --> 01:42:02.112
+Lo que pasa es que se aleja bastante los
+conceptos de argumentos y resultados de
+
+01:42:02.172 --> 01:42:03.355
+las funciones de alto nivel.
+
+01:42:03.375 --> 01:42:03.415
+O
+
+01:42:04.898 --> 01:42:06.722
+sea...
+
+01:42:07.073 --> 01:42:14.303
+Tampoco podemos ser tan dramáticos, tan
+herejes y alejarnos tanto de
+
+01:42:14.323 --> 01:42:17.167
+las buenas prácticas que nos enseña el
+lenguaje alto nivel.
+
+01:42:19.210 --> 01:42:20.251
+Tiene que ver más bien con eso.
+
+01:42:21.092 --> 01:42:24.357
+Se podría usar la memoria, sí.
+
+01:42:24.377 --> 01:42:26.981
+Pero la otra razón, en realidad, es esto.
+
+01:42:28.202 --> 01:42:31.046
+La otra razón por la cual no conviene usar
+la memoria es la que vamos a ver a
+
+01:42:31.106 --> 01:42:31.647
+continuación.
+
+01:42:32.825 --> 01:42:37.210
+Pero hasta lo que vimos hasta ahora estoy
+de acuerdo contigo que sería una opción
+
+01:42:37.230 --> 01:42:39.753
+usar la memoria en ciertas áreas.
+
+01:42:40.153 --> 01:42:42.336
+Acá puse los argumentos, acá puse
+resultados.
+
+01:42:42.356 --> 01:42:42.977
+¿Ok?
+
+01:42:44.158 --> 01:42:44.999
+No es la práctica.
+
+01:42:45.840 --> 01:42:50.085
+Por eso que digo que serían variables
+globales y eso no es muy elegante.
+
+01:42:51.346 --> 01:42:56.212
+O sea, cuando yo dije que se necesitan
+variables globales porque hay algunas
+
+01:42:56.252 --> 01:42:59.475
+variables que no hay otra forma de
+modelarlas.
+
+01:42:59.856 --> 01:43:01.077
+Tenés que usar la variable global.
+
+01:43:02.052 --> 01:43:06.860
+Por ejemplo, variables que se actualizan
+en múltiples procedimientos, cosas por el
+
+01:43:06.880 --> 01:43:08.122
+estilo.
+
+01:43:08.142 --> 01:43:11.989
+Cuando es pasaje de parámetros, habiendo
+una forma de hacerlo más o menos prolija,
+
+01:43:13.191 --> 01:43:15.615
+bueno, capaz que no es buena práctica usar
+memoria.
+
+01:43:16.396 --> 01:43:20.543
+La otra razón es que están las funciones
+recursivas, que con eso
+
+01:43:22.647 --> 01:43:22.847
+marchaste.
+
+01:43:22.867 --> 01:43:22.947
+¿No?
+
+01:43:24.361 --> 01:43:27.967
+Porque si vas a usar la misma área de
+memoria en
+
+01:43:29.449 --> 01:43:33.796
+cada invocación o función recursiva,
+destruís la anterior y no vas a poder
+
+01:43:33.836 --> 01:43:35.559
+volver, básicamente.
+
+01:43:35.759 --> 01:43:38.924
+O no vas a poder recuperar correctamente
+el resultado.
+
+01:43:41.789 --> 01:43:42.911
+Bien.
+
+01:43:42.931 --> 01:43:47.458
+En particular, para el tema de las
+funciones que se llaman a sí mismo, las
+
+01:43:47.518 --> 01:43:48.900
+funciones recursivas,
+
+01:43:49.741 --> 01:43:55.049
+Nos va a interesar, además de, claro, hay
+que tener algunos cuidaditos con el pasaje
+
+01:43:55.089 --> 01:43:58.214
+de parámetros, que sí, generalmente va a
+ser por stack y demás,
+
+01:43:59.436 --> 01:44:02.000
+aunque se pueda estar bien por retorno.
+
+01:44:02.020 --> 01:44:05.967
+Nos va a interesar cuál es el consumo de
+stack.
+
+01:44:05.987 --> 01:44:07.209
+¿Por qué?
+
+01:44:07.229 --> 01:44:07.890
+Bueno, porque
+
+01:44:09.092 --> 01:44:14.220
+al menos, al menos, el stack se usa para
+algo
+
+01:44:15.462 --> 01:44:17.605
+en las llamadas recursivas.
+
+01:44:17.973 --> 01:44:21.298
+Mínimamente, ¿para qué se usa el stack?
+
+01:44:21.318 --> 01:44:23.342
+Aunque pasada por parámetros, por
+registros.
+
+01:44:23.362 --> 01:44:27.608
+¿Para qué precisa el stack?
+
+01:44:27.628 --> 01:44:28.330
+Para el retorno.
+
+01:44:28.490 --> 01:44:31.034
+La dirección de retorno siempre se guarda
+en el stack.
+
+01:44:31.374 --> 01:44:34.980
+Con lo cual, siempre consumo stack.
+
+01:44:35.000 --> 01:44:36.943
+El stack tiene un tamaño limitado.
+
+01:44:36.983 --> 01:44:39.307
+Ocupa como máximo un segmento.
+
+01:44:40.068 --> 01:44:44.335
+Un segmento son 65.536 bytes, 64K.
+
+01:44:45.310 --> 01:44:47.332
+que corresponden a 32K palabras.
+
+01:44:47.833 --> 01:44:48.394
+Tenemos 32K
+
+01:44:51.177 --> 01:44:52.178
+posiciones de stack.
+
+01:44:52.198 --> 01:44:56.283
+Porque se acuerdan que el stack va siempre
+de palabra, no es de byte.
+
+01:44:56.303 --> 01:44:57.604
+Con lo cual, ¿qué sucede?
+
+01:44:59.106 --> 01:45:00.328
+Tengo una limitante allí.
+
+01:45:01.349 --> 01:45:06.835
+Esa limitante es no toda función recursiva
+va a poder ejecutar en mi sistema
+
+01:45:08.097 --> 01:45:13.343
+porque al menos una función recursiva
+near, que use un stack
+
+01:45:14.251 --> 01:45:19.820
+acotado de un segmento solo y no hacemos
+trucos de cambio de stack, cosas por el
+
+01:45:19.840 --> 01:45:25.128
+estilo que se podrían hacer, pero
+asumiendo que me mantengo siempre dentro
+
+01:45:25.168 --> 01:45:26.690
+del mismo stack de 64K.
+
+01:45:28.433 --> 01:45:33.080
+Eso me impone una cantidad de límites a
+los calls que yo puedo hacer, aunque no
+
+01:45:33.180 --> 01:45:34.302
+guardada en ningún parámetro.
+
+01:45:35.446 --> 01:45:40.972
+Pero como además tengo parámetros, tengo
+resultados, tengo resultados intermedios
+
+01:45:41.012 --> 01:45:44.716
+que tengo que guardar, contexto de una
+instancia anterior que guardar,
+
+01:45:47.218 --> 01:45:52.564
+la restricción del stack me impone
+restricciones en, digamos,
+
+01:45:55.707 --> 01:45:58.831
+cuántas veces puedo llamar a mí mismo,
+cuántas veces puedo
+
+01:46:00.112 --> 01:46:01.133
+hacer la recursión.
+
+01:46:01.822 --> 01:46:06.146
+Y eso condiciona, por ejemplo, los valores
+de los parámetros, las estructuras y otro
+
+01:46:06.167 --> 01:46:12.633
+tipo de cosas que va a poder procesar una
+función recursiva escrita en lenguaje
+
+01:46:12.653 --> 01:46:13.774
+Assembler 8086.
+
+01:46:16.437 --> 01:46:22.383
+Vamos a ver la función factorial n para
+estudiar los distintos casos, los
+
+01:46:23.324 --> 01:46:27.369
+distintos elementos, situaciones posibles
+y entender cómo es que funciona.
+
+01:46:28.710 --> 01:46:31.693
+La factorial que vamos a usar es la
+clásica
+
+01:46:31.859 --> 01:46:38.666
+que recibe un argumento único n, que si n
+es 0 retorna 1 y si no retorna n
+
+01:46:39.267 --> 01:46:40.689
+por factorial de n-1.
+
+01:46:41.710 --> 01:46:42.050
+La famosa
+
+01:46:44.032 --> 01:46:47.136
+función recursiva por excelencia, se
+podría decir.
+
+01:46:48.357 --> 01:46:50.459
+Bien.
+
+01:46:50.479 --> 01:46:54.644
+Entonces, una compilación posible, o sea,
+
+01:46:55.885 --> 01:47:00.330
+escribir en lenguaje 8086 ese código que
+vimos recién,
+
+01:47:01.137 --> 01:47:07.247
+es asumir que vamos a recibir en AX un
+número positivo mayor o igual que cero y
+
+01:47:07.287 --> 01:47:12.095
+que se va a devolver en BX sub factorial y
+que no tengo que preservar ningún
+
+01:47:12.175 --> 01:47:12.556
+registro.
+
+01:47:12.816 --> 01:47:15.160
+O sea, arreglate como puedas.
+
+01:47:16.943 --> 01:47:24.195
+Entonces, la llamada de esa función va a
+ser MOV N en AX, call fact,
+
+01:47:24.215 --> 01:47:25.457
+MOV BX es resultado.
+
+01:47:26.599 --> 01:47:27.280
+O sea,
+
+01:47:28.103 --> 01:47:31.307
+paso en aXn y obtengo en bX el resultado.
+
+01:47:32.488 --> 01:47:34.470
+El código sería algo por el estilo.
+
+01:47:35.431 --> 01:47:38.115
+Comparo aX, que es el argumento, con cero.
+
+01:47:38.155 --> 01:47:43.481
+Si es cero, vengo acá abajo, muevo en bX1
+y hago ret, o el b.
+
+01:47:44.382 --> 01:47:49.748
+Si no, decremento aX, ajusto, hago la
+invocación n-1,
+
+01:47:51.170 --> 01:47:53.893
+col factorial, hago int aX.
+
+01:47:53.913 --> 01:47:55.815
+¿Por qué hago int aX?
+
+01:47:56.572 --> 01:47:59.755
+Porque yo tengo que calcular n por
+factorial n-1.
+
+01:47:59.835 --> 01:48:05.661
+Acá hice n-1, llamé a factorial, calculé
+factorial de n-1 y ahora tengo que
+
+01:48:06.002 --> 01:48:08.464
+multiplicar por n. ¿Quién es n?
+
+01:48:08.665 --> 01:48:13.189
+Y bueno, dado que no estoy guardando
+registros, no estoy preservando contexto,
+
+01:48:13.229 --> 01:48:19.456
+hago el truquito de sumarle 1 a x, que le
+había hecho un decremento de 1, le había
+
+01:48:19.496 --> 01:48:21.718
+restado 1, le sumo 1 y recupero n.
+
+01:48:23.318 --> 01:48:27.543
+Lo guardo en Cx y multiplico Bx,
+
+01:48:29.164 --> 01:48:30.706
+lo multiplico por
+
+01:48:32.248 --> 01:48:32.929
+Ax.
+
+01:48:34.110 --> 01:48:37.774
+Acá faltó poner en cero Dx, ¿no?
+
+01:48:37.794 --> 01:48:39.296
+Está, pero eso no...
+
+01:48:39.316 --> 01:48:40.177
+Falta poner en cero Dx.
+
+01:48:40.217 --> 01:48:41.738
+Supongan que Dx está en cero.
+
+01:48:42.739 --> 01:48:49.967
+Entonces, guardo Cx, guardo Ax en Cx
+porque la multiplicación va a darme
+
+01:48:50.007 --> 01:48:52.330
+el resultado de la multiplicación en Ax.
+
+01:48:53.542 --> 01:48:57.447
+En realidad es el problema, no hay que
+poner de X en 0.
+
+01:48:57.848 --> 01:49:00.351
+El resultado de la multiplicación es al
+revés que la división.
+
+01:49:01.433 --> 01:49:08.862
+Toma un registro de 16 bits, lo multiplica
+por AX, o sea, BX lo multiplica por AX,
+
+01:49:08.922 --> 01:49:12.327
+lo convierte en un número de 32 bits que
+lo guardan de X a X.
+
+01:49:13.910 --> 01:49:20.398
+Voy a asumir que lo que me interesa son
+solamente, dado que voy a devolver en BX,
+
+01:49:20.838 --> 01:49:24.182
+estoy considerando factoriales que puedan
+entrar en 16 bits.
+
+01:49:24.202 --> 01:49:27.446
+No hay muchos, pero vamos a suponer eso.
+
+01:49:27.466 --> 01:49:35.196
+Entonces, multiplico por BX, esto hace BX
+por AX y da el resultado en AX.
+
+01:49:35.997 --> 01:49:38.820
+Por eso tuve que salvarlo, porque me lo va
+a destruir.
+
+01:49:39.526 --> 01:49:46.714
+muevo a x a bx que es el resultado y ahora
+restauro el valor de a x recupero
+
+01:49:46.794 --> 01:49:52.641
+de vuelta lo que guardé en cx lo pongo de
+vuelta en a x para tener n de nuevo ya en
+
+01:49:52.661 --> 01:49:53.042
+bafín
+
+01:49:54.984 --> 01:49:59.289
+vuelvo entonces este código es la forma de
+hacer el factorial n
+
+01:50:00.891 --> 01:50:02.553
+cuánto stack consume
+
+01:50:03.994 --> 01:50:04.555
+y bueno
+
+01:50:05.665 --> 01:50:10.792
+En el paso base, o sea, el paso inicial,
+la invocación que sale, que hace volver y
+
+01:50:10.832 --> 01:50:15.018
+empieza a volver para atrás, es lo que se
+llama el paso base de la recursión,
+
+01:50:17.161 --> 01:50:21.767
+es consume dos, porque es básicamente el
+col.
+
+01:50:22.689 --> 01:50:26.674
+Dado que pasé por argumentos por
+registros, no hago más nada que el col.
+
+01:50:27.556 --> 01:50:30.019
+Entonces, para el factorial de cero, el
+consumo es dos.
+
+01:50:31.062 --> 01:50:37.551
+En general, el consumo del factorial n, si
+yo asumo que conozco el consumo de stack
+
+01:50:38.432 --> 01:50:40.315
+del factorial n-1,
+
+01:50:41.757 --> 01:50:46.043
+va a ser 2 más, porque es una invocación
+más, es un call más.
+
+01:50:47.525 --> 01:50:51.350
+Es el call que hago cuando n no es igual a
+0.
+
+01:50:52.291 --> 01:50:55.676
+Entonces, en definitiva,
+
+01:50:57.098 --> 01:50:58.740
+para n...
+
+01:51:00.425 --> 01:51:06.792
+Un valor n tengo 2 bytes por cada
+invocación más 2 bytes por el paso base,
+
+01:51:06.832 --> 01:51:11.418
+con lo cual me queda que el consumo es 2
+por n más 1.
+
+01:51:11.438 --> 01:51:18.526
+2 por n, 2 por el número de invocaciones
+recursivas más el paso base es 2
+
+01:51:18.666 --> 01:51:19.968
+por n más
+
+01:51:21.490 --> 01:51:21.910
+1.
+
+01:51:23.223 --> 01:51:26.247
+Bueno, este es un caso muy sencillo
+porque, bueno, pasé por registro, no
+
+01:51:26.307 --> 01:51:32.955
+guardé nada, lo único que consume el stack
+es el puntero de instrucción nada más, el
+
+01:51:32.975 --> 01:51:36.079
+IP.
+
+01:51:36.099 --> 01:51:41.386
+Bueno, vamos a ver otra compilación
+posible donde ahora voy a salvar el
+
+01:51:41.506 --> 01:51:46.772
+contexto en vez de recuperarlo con el
+trunquito de sumarle uno porque le había
+
+01:51:46.812 --> 01:51:47.213
+restado uno.
+
+01:51:47.393 --> 01:51:48.274
+Ahora voy a hacer
+
+01:51:49.596 --> 01:51:51.458
+un poco más...
+
+01:51:51.843 --> 01:51:58.954
+el estricto en la implementación y voy a
+salvar el contexto haciendo
+
+01:51:58.994 --> 01:52:01.458
+push a x guardo el n
+
+01:52:02.700 --> 01:52:08.509
+decremento el a x para hacer la invocación
+con n-1 y cuando retorno
+
+01:52:09.831 --> 01:52:16.862
+pop a x para recuperar n y después sigue
+igual multiplico por bx, muevo a x a bx
+
+01:52:17.503 --> 01:52:18.424
+y le retorno igual
+
+01:52:21.458 --> 01:52:23.240
+¿Qué pasa en este caso?
+
+01:52:23.260 --> 01:52:27.724
+El consumo del paso base, que es el paso
+inicial cuando aX es cero,
+
+01:52:28.966 --> 01:52:31.889
+es lo mismo, porque cuando aX es cero, yo
+no salgo aX.
+
+01:52:32.329 --> 01:52:35.212
+Voy directamente a E0, que mueve
+
+01:52:36.794 --> 01:52:37.234
+bX y se va.
+
+01:52:38.335 --> 01:52:43.280
+Con lo cual, el paso base sigue siendo 2
+bytes, la dirección de retorno.
+
+01:52:44.602 --> 01:52:45.663
+Pero ya después,
+
+01:52:47.685 --> 01:52:50.588
+entre el paso n-1 y el paso n,
+
+01:52:51.479 --> 01:52:55.043
+tengo 2 bytes más porque estoy guardando
+la X.
+
+01:52:55.984 --> 01:53:00.589
+Además de la llamada recursiva, además de
+hacer el call a sí mismo, estoy guardando
+
+01:53:00.609 --> 01:53:05.875
+a X, con lo cual tengo 4 bytes en cada
+paso recursivo que doy.
+
+01:53:06.456 --> 01:53:13.584
+Por lo tanto, en este caso, el resultado
+del consumo de stack total es 4 por
+
+01:53:13.604 --> 01:53:14.165
+N más 2.
+
+01:53:14.185 --> 01:53:17.789
+¿Se entendió por qué?
+
+01:53:18.910 --> 01:53:21.233
+Simplemente agregamos un push
+
+01:53:22.124 --> 01:53:23.786
+en el caso de
+
+01:53:26.970 --> 01:53:27.731
+n nada más.
+
+01:53:27.751 --> 01:53:33.799
+O sea, no se hace en el paso base, se hace
+en el resto de los pasos, por eso queda 4n
+
+01:53:34.100 --> 01:53:34.440
+más 2.
+
+01:53:37.324 --> 01:53:41.970
+Vamos a ver ahora una compilación en la
+cual voy a usar pasaje de parámetros por
+
+01:53:42.070 --> 01:53:42.351
+stack.
+
+01:53:43.272 --> 01:53:44.594
+Y ahora se va a complicar un poco más.
+
+01:53:46.496 --> 01:53:51.523
+Entonces voy a hacer un push n col
+factorial pop resultado.
+
+01:53:51.554 --> 01:53:52.837
+Con esto voy a tener
+
+01:53:54.099 --> 01:53:59.210
+que reemplazar el argumento con el
+resultado del factorial
+
+01:54:00.533 --> 01:54:01.154
+y lo hago así.
+
+01:54:02.717 --> 01:54:09.411
+Acá voy a usar un método que no es el que
+vimos recién de direccionar el stack,
+
+01:54:09.644 --> 01:54:14.111
+Es un método que cuando tengo pocos
+argumentos y pocos resultados es
+
+01:54:15.633 --> 01:54:17.937
+más rápido, es más eficiente.
+
+01:54:19.479 --> 01:54:22.304
+Típicamente consumo menos stack haciendo
+esto.
+
+01:54:23.646 --> 01:54:24.407
+Pero
+
+01:54:26.410 --> 01:54:27.211
+se puede usar cualquiera.
+
+01:54:29.415 --> 01:54:32.039
+Consiste en directamente uso registros.
+
+01:54:32.119 --> 01:54:33.842
+Como nadie me dijo que tenía que preservar
+nada,
+
+01:54:35.204 --> 01:54:37.187
+voy a destruir el registro de x.
+
+01:54:37.555 --> 01:54:41.881
+Haciendo un pop y trayendo del stack lo
+que está en el tope de stack.
+
+01:54:42.081 --> 01:54:43.303
+¿Qué está en el tope de stack?
+
+01:54:45.386 --> 01:54:48.049
+Luego del call.
+
+01:54:48.069 --> 01:54:48.971
+La dirección de retorno.
+
+01:54:48.991 --> 01:54:51.234
+Entonces en dx coloco la dirección de
+retorno.
+
+01:54:52.035 --> 01:54:55.379
+Si hago un pop a continuación, ¿qué
+obtengo?
+
+01:54:55.419 --> 01:54:58.644
+Lo que estaba antes de la dirección de
+retorno.
+
+01:54:59.064 --> 01:55:01.808
+El argumento, que es n. Lo pongo en a.
+
+01:55:02.260 --> 01:55:07.125
+Y enseguida pongo push de x, repongo la
+dirección de retorno en el stack porque si
+
+01:55:07.145 --> 01:55:09.928
+no después cuando haga el ret voy a hacer
+un desastre.
+
+01:55:10.769 --> 01:55:15.655
+Entonces pongo de vuelta la dirección de
+retorno, dejé el stack como estaba.
+
+01:55:15.695 --> 01:55:18.678
+Como estaba no, retiré el argumento del
+stack.
+
+01:55:21.001 --> 01:55:24.224
+Después hago compare con cero, me voy a
+cero.
+
+01:55:24.244 --> 01:55:25.706
+Revisemos el paso base.
+
+01:55:25.746 --> 01:55:29.550
+Voy a cero, en cero pongo uno en bx,
+
+01:55:30.273 --> 01:55:35.203
+Y ahora tengo que poner el resultado en el
+stack, con lo cual tengo que hacer al
+
+01:55:35.283 --> 01:55:35.584
+revés.
+
+01:55:35.904 --> 01:55:40.774
+Saco la edición de retorno, guardo el
+resultado, guardo la edición de retorno y
+
+01:55:40.794 --> 01:55:43.579
+ya vuelvo porque estoy en el paso base.
+
+01:55:44.421 --> 01:55:45.042
+El paso
+
+01:55:46.445 --> 01:55:48.990
+recursivo, voy a guardar el contexto del
+n.
+
+01:55:49.358 --> 01:55:53.903
+Igual que el anterior, decremento a x, lo
+guardo en el stack como argumento, llamo a
+
+01:55:53.923 --> 01:55:59.148
+factorial, recupero del stack el
+resultado, recupero del stack el n,
+
+01:55:59.869 --> 01:56:05.094
+multiplico, muevo el resultado y me voy a
+acomodar el stack.
+
+01:56:05.194 --> 01:56:07.596
+Entonces acá la diferencia fue
+
+01:56:09.358 --> 01:56:10.019
+que estuve
+
+01:56:12.021 --> 01:56:13.422
+sacando del stack
+
+01:56:15.664 --> 01:56:19.348
+la edición de retorno y el argumento y
+después reponiéndolo.
+
+01:56:21.708 --> 01:56:24.372
+Bien, fíjense en que el paso base
+
+01:56:26.575 --> 01:56:30.140
+en este caso es un poco distinto porque
+
+01:56:38.893 --> 01:56:44.802
+va a consumir 4 bytes porque yo voy a
+devolver el resultado del stack.
+
+01:56:45.523 --> 01:56:49.048
+Voy a recibir el argumento y voy a
+devolver el resultado.
+
+01:56:49.585 --> 01:56:53.751
+Con lo cual el stack en todo momento, o
+mejor dicho, cuando entro a la función y
+
+01:56:53.831 --> 01:56:57.276
+cuando salgo, va a tener, además de la
+dirección IP,
+
+01:56:58.998 --> 01:57:05.087
+va a tener el argumento 0 cuando invoco el
+paso base o el resultado del factorial 0
+
+01:57:05.147 --> 01:57:07.390
+que es 1 cuando retorno.
+
+01:57:08.211 --> 01:57:14.620
+Con lo cual el paso base es 4 bytes en
+este caso y no 2 como era
+
+01:57:15.401 --> 01:57:17.584
+cuando hacía el pasaje de parámetros por
+registro.
+
+01:57:18.880 --> 01:57:25.888
+el consumo de la recursión, o sea, del
+paso recursivo, es el mismo 4
+
+01:57:26.669 --> 01:57:28.952
+bytes porque no cambió nada en ese caso.
+
+01:57:29.773 --> 01:57:31.935
+Sigue siendo lo mismo que teníamos alto.
+
+01:57:32.456 --> 01:57:37.121
+Si bien yo retiré el argumento, después
+volví a poner,
+
+01:57:39.824 --> 01:57:40.725
+volví a agregar el
+
+01:57:43.068 --> 01:57:47.453
+contexto que voy a salvar, con lo cual voy
+a tener de vuelta
+
+01:57:48.277 --> 01:57:54.927
+4 bytes y por lo tanto en este caso vuelve
+a ser 4 por n más 1, 4n más 4.
+
+01:57:58.973 --> 01:58:04.001
+Bien, vamos ahora a hacer otra combinación
+preservando el contexto y ahora vamos a la
+
+01:58:04.121 --> 01:58:07.787
+técnica de direccionar sobre el stack con
+BP.
+
+01:58:08.830 --> 01:58:15.798
+Y entonces voy a tener el push BP, el push
+BP, o sea el move BP SP, voy a copiar SP
+
+01:58:15.818 --> 01:58:16.118
+BP.
+
+01:58:16.819 --> 01:58:18.340
+Voy a salvar los registros a X
+
+01:58:19.842 --> 01:58:20.523
+y de X.
+
+01:58:21.844 --> 01:58:23.626
+Voy a comparar N
+
+01:58:26.669 --> 01:58:27.250
+con 0.
+
+01:58:28.832 --> 01:58:33.537
+Acá nos aparece una directiva que yo creo
+que no se las mencioné.
+
+01:58:33.557 --> 01:58:34.618
+Bueno, vamos a aprovechar ahora.
+
+01:58:36.218 --> 01:58:37.880
+Sí, esto creo que no se los di el otro
+día.
+
+01:58:38.822 --> 01:58:39.803
+No estaban las transparencias.
+
+01:58:39.823 --> 01:58:44.931
+¿Por qué pone ahí compare work PTR BPM4
+con 0?
+
+01:58:48.716 --> 01:58:49.878
+El tema es el siguiente.
+
+01:58:51.801 --> 01:58:52.582
+Cuando yo tengo
+
+01:58:54.585 --> 01:58:56.828
+una instrucción con dos operandos,
+
+01:58:59.031 --> 01:59:02.496
+el ensamblador tiene que definir, tiene
+que...
+
+01:59:03.252 --> 01:59:08.196
+tener elementos para decidir si la
+instrucción es de byte o de word.
+
+01:59:09.638 --> 01:59:15.143
+¿Se acuerdan que en el momento cuando le
+mostré el formato de instrucción que tiene
+
+01:59:15.163 --> 01:59:18.806
+836, le dije olvídense de esto, salvo del
+bit W,
+
+01:59:20.067 --> 01:59:25.592
+un bit de word que si está en 1 dice esta
+instrucción trabaja con palabras y que si
+
+01:59:25.612 --> 01:59:28.034
+está en 0 dice esta instrucción trabaja
+con bytes.
+
+01:59:29.756 --> 01:59:31.217
+Para codificar
+
+01:59:32.395 --> 01:59:39.224
+el código binario correcto, el ensamblador
+tiene que poder determinar si la
+
+01:59:39.324 --> 01:59:43.150
+instrucción que queremos hacer es de byte
+o es de word.
+
+01:59:43.771 --> 01:59:44.792
+¿Y cómo hace eso?
+
+01:59:45.773 --> 01:59:48.357
+Se fija en el tamaño de los operandos.
+
+01:59:50.840 --> 01:59:54.025
+El tamaño de los operandos puede ser tres
+distintos.
+
+01:59:54.685 --> 01:59:58.791
+Puede ser 8 bits, un byte, por ejemplo, el
+registro CL.
+
+01:59:59.395 --> 02:00:03.539
+Puede ser 16 bits, un Word, por ejemplo,
+el registro DX.
+
+02:00:04.540 --> 02:00:05.701
+O puede estar indefinido.
+
+02:00:08.063 --> 02:00:10.165
+Por ejemplo, la constante 15.
+
+02:00:11.626 --> 02:00:12.707
+La constante 15
+
+02:00:14.889 --> 02:00:17.392
+puede ser tanto de 8 bits como 16 bits,
+¿no?
+
+02:00:17.412 --> 02:00:19.374
+Porque se podría representar en cualquiera
+de los dos.
+
+02:00:20.515 --> 02:00:25.059
+Y otro caso de indefinición es una
+referencia a memoria indirecta.
+
+02:00:25.539 --> 02:00:28.542
+Por ejemplo, a el contenido de BX.
+
+02:00:29.247 --> 02:00:30.469
+¿Qué es el contenido de BX?
+
+02:00:31.710 --> 02:00:33.052
+Lo apuntado por BX.
+
+02:00:33.633 --> 02:00:33.994
+Bárbaro.
+
+02:00:34.294 --> 02:00:35.235
+¿Y qué es lo apuntado por BX?
+
+02:00:35.255 --> 02:00:36.277
+¿Es un byte o es un word?
+
+02:00:38.560 --> 02:00:41.865
+El ensamblador aplica la siguiente regla.
+
+02:00:44.188 --> 02:00:48.814
+Se fija en los dos operandos y en los
+tamaños de los dos operandos que conoce.
+
+02:00:49.676 --> 02:00:51.458
+Si conoce los dos operandos,
+
+02:00:53.412 --> 02:00:56.995
+chequea que sean iguales, porque
+claramente no puedo hacer una operación
+
+02:00:57.035 --> 02:00:59.998
+con un operador de 8 bits y uno de 16.
+
+02:01:00.018 --> 02:01:00.619
+No es aceptado.
+
+02:01:01.760 --> 02:01:04.122
+O los dos son de 16 o los dos son de 8.
+
+02:01:04.142 --> 02:01:08.346
+¿Ok?
+
+02:01:08.366 --> 02:01:12.931
+Si tiene un operador conocido y otro
+indefinido, otro desconocido, no está
+
+02:01:12.991 --> 02:01:15.533
+definido, asume que el segundo
+
+02:01:16.935 --> 02:01:18.917
+es del mismo tamaño que el conocido.
+
+02:01:19.938 --> 02:01:20.398
+Por ejemplo,
+
+02:01:21.728 --> 02:01:25.232
+Compare AX con BP más 4.
+
+02:01:25.252 --> 02:01:27.754
+¿No?
+
+02:01:27.774 --> 02:01:30.577
+Conchete de paréntesis recto, BP más 4.
+
+02:01:31.418 --> 02:01:34.822
+BP más 4, o sea, el apuntado por BP más 4
+es
+
+02:01:36.563 --> 02:01:39.947
+una dirección de memoria cuyo tamaño es
+desconocido, no está determinado.
+
+02:01:40.047 --> 02:01:42.490
+Puede ser byte, puede ser word.
+
+02:01:42.510 --> 02:01:47.515
+Pero AX, como yo dije, compare AX, AX es
+16 bits.
+
+02:01:48.476 --> 02:01:50.638
+Y el instalador asume que
+
+02:01:51.783 --> 02:01:55.208
+El operando de memoria entonces, que está
+direccionado por el accionamiento
+
+02:01:55.268 --> 02:01:57.491
+indirecto, también es de 16 bits.
+
+02:01:58.652 --> 02:02:01.577
+Y ensambla esa instrucción como de 16
+bits.
+
+02:02:03.379 --> 02:02:07.425
+Pero en este caso, compare BP más 4 con 0.
+
+02:02:07.445 --> 02:02:10.068
+¿Qué problema tenemos?
+
+02:02:12.291 --> 02:02:13.112
+BP más 4,
+
+02:02:14.755 --> 02:02:18.600
+lo apuntado por BP más 4, no sabemos si es
+byte o si es word.
+
+02:02:20.082 --> 02:02:25.529
+y cero no sabemos si es byte o si es word.
+
+02:02:25.549 --> 02:02:28.594
+Los dos operandos están indefinidos.
+
+02:02:30.416 --> 02:02:33.901
+Pueden ser tanto word o byte.
+
+02:02:33.921 --> 02:02:35.663
+El ensamblador no tiene forma
+
+02:02:36.885 --> 02:02:37.466
+de determinarlo.
+
+02:02:39.428 --> 02:02:40.690
+Y entonces va a decir
+
+02:02:41.328 --> 02:02:48.358
+No va a ensamblar y va a decir, ¿cómo es?
+
+02:02:48.378 --> 02:02:50.681
+No, no, por el estilo, va a decir tamaño
+desconocido.
+
+02:02:51.983 --> 02:02:53.826
+O sea, no puedo determinar el tipo
+
+02:02:56.129 --> 02:02:56.870
+de instrucción.
+
+02:02:58.613 --> 02:03:03.079
+Para eso se usa una directiva llamada
+pointer
+
+02:03:04.581 --> 02:03:05.703
+que le asigna
+
+02:03:06.964 --> 02:03:10.930
+un tamaño a una dirección de memoria.
+
+02:03:13.289 --> 02:03:16.794
+No se le puede asignar tamaño a una
+constante, se le asigna un tamaño a una
+
+02:03:16.834 --> 02:03:17.535
+dirección de memoria.
+
+02:03:19.417 --> 02:03:23.282
+Y puede tener como argumentos el WOR o el
+BYTE.
+
+02:03:23.302 --> 02:03:28.950
+Entonces, WOR PTR significa que lo
+apuntado por P4 es una palabra.
+
+02:03:29.751 --> 02:03:36.900
+Si acá dijera BYTE PTR, diría que lo
+apuntado por P4 es un BYTE.
+
+02:03:38.956 --> 02:03:45.912
+Entonces, acá esto significa que estoy
+comparando la palabra apuntada por bp más
+
+02:03:45.972 --> 02:03:46.774
+4 con 0.
+
+02:03:48.097 --> 02:03:49.680
+Que eso es comparar n con 0.
+
+02:03:51.264 --> 02:03:51.665
+¿Por qué?
+
+02:03:51.685 --> 02:03:56.796
+Porque en ese lugar bp más 4 está
+justamente el argumento de la función.
+
+02:03:58.649 --> 02:04:05.838
+Si es 0, me voy por acá, muevo a x 1 en a
+x y escribo encima
+
+02:04:05.898 --> 02:04:12.046
+del argumento, en vez de más 4, después
+restauro los registros y retorno.
+
+02:04:12.066 --> 02:04:18.594
+La invocación recursiva es lo mismo,
+traigo n desde el stack, lo decremento, lo
+
+02:04:18.614 --> 02:04:23.340
+guardo, llamo el factorial y cuando
+recupero, multiplico
+
+02:04:23.995 --> 02:04:29.862
+El resultado del factorial que viene a x
+lo multiplico por lo apuntado por bp más
+
+02:04:29.922 --> 02:04:30.242
+4.
+
+02:04:30.422 --> 02:04:37.210
+Como estoy en el stack, lo apuntado por bp
+más 4 es
+
+02:04:37.711 --> 02:04:37.851
+n.
+
+02:04:39.313 --> 02:04:40.794
+No tengo que preservar n porque
+
+02:04:42.096 --> 02:04:43.878
+ya lo tengo en el stack.
+
+02:04:43.898 --> 02:04:47.482
+Si hice todas las cosas prolijas, sigue
+allí en el stack.
+
+02:04:48.884 --> 02:04:52.568
+Bueno, ¿cuál es en este caso el consumo de
+stack?
+
+02:04:53.425 --> 02:04:55.929
+El paso base, cuando es con cero,
+
+02:04:57.130 --> 02:05:01.436
+tengo...
+
+02:05:01.456 --> 02:05:03.860
+Puedo contarlo así, por ejemplo, puedo
+contarlo.
+
+02:05:04.080 --> 02:05:09.247
+Tengo dos bytes por la función recursiva,
+el argumento.
+
+02:05:10.649 --> 02:05:12.011
+Dos bytes por la división IP.
+
+02:05:13.033 --> 02:05:16.978
+Dos bytes por este, dos bytes por este,
+dos bytes por este.
+
+02:05:18.681 --> 02:05:19.722
+Y ya me fui a cero.
+
+02:05:21.985 --> 02:05:23.247
+Y aquí tengo...
+
+02:05:23.547 --> 02:05:26.051
+que quito este, quito este, quito este.
+
+02:05:26.071 --> 02:05:32.742
+Entonces tengo que ver cuál fue el peor
+caso del paso, o sea, cuánto consumí
+
+02:05:32.782 --> 02:05:39.954
+máximo de stack, que fue 1, 2, 3, 4,
+
+02:05:39.974 --> 02:05:44.762
+5 y aquí ya, a partir de este último push,
+
+02:05:45.653 --> 02:05:51.602
+ya empezaste a los POPs, con lo cual lo
+máximo cantidad de PUSH, hice un PUSH de
+
+02:05:51.642 --> 02:05:57.170
+argumento, un PUSH del IP, un PUSH de BP,
+un PUSH de X y un PUSH de X.
+
+02:05:57.290 --> 02:05:58.391
+Cinco PUSH en total.
+
+02:05:59.793 --> 02:06:05.562
+Cada PUSH son dos bytes, con lo cual tengo
+diez bytes en el paso base.
+
+02:06:07.905 --> 02:06:08.726
+El otro paso,
+
+02:06:10.188 --> 02:06:15.576
+cuando hago la recursión, es parecido.
+
+02:06:17.935 --> 02:06:21.039
+Porque en definitiva lo que tengo
+
+02:06:23.342 --> 02:06:23.562
+es,
+
+02:06:27.307 --> 02:06:33.436
+para la recursión conviene contar desde
+que entro hasta que llamo de vuelta.
+
+02:06:35.018 --> 02:06:38.222
+Porque es lo que se va a repetir siempre,
+desde que entro hasta que llamo.
+
+02:06:39.788 --> 02:06:42.751
+Entro, push, push, push.
+
+02:06:43.351 --> 02:06:44.732
+Hice tres push.
+
+02:06:44.752 --> 02:06:50.577
+Después de venirme acá, hice un push de
+argumento, una invocación.
+
+02:06:51.578 --> 02:06:58.024
+O sea, hice un, dos, tres, cuatro del
+argumento, cinco de la llamada.
+
+02:06:58.064 --> 02:06:59.705
+Normalmente tengo cinco push
+
+02:07:01.167 --> 02:07:03.309
+cada vez que entro en la recursión.
+
+02:07:05.230 --> 02:07:08.293
+Desde que entré hasta que llamé de vuelta,
+hago cinco push.
+
+02:07:09.151 --> 02:07:12.234
+Por lo cual, la llamada recursiva también
+consume 10.
+
+02:07:16.219 --> 02:07:22.465
+En general, cuando yo uso esta técnica de
+direccionar el stack, normalmente el paso
+
+02:07:22.565 --> 02:07:25.028
+base consume lo mismo que el paso
+recursivo.
+
+02:07:25.428 --> 02:07:30.394
+Siempre consume lo mismo por la estructura
+que tiene, por direccionar el stack.
+
+02:07:31.234 --> 02:07:33.657
+Entonces, en este caso, va a dar 10 por n
+más 1.
+
+02:07:36.472 --> 02:07:38.133
+Bueno, en definitiva, ¿qué vimos?
+
+02:07:38.174 --> 02:07:42.057
+Los tipos de datos estructurados, las
+funciones, la importancia de salvar el
+
+02:07:42.117 --> 02:07:47.442
+contexto, el pasaje de parámetros con el
+stack y la recursión.
+
+02:07:49.083 --> 02:07:49.524
+¿Preguntas?
+
+02:07:51.105 --> 02:07:51.806
+¿Quedó claro esto?
+
+02:07:52.306 --> 02:07:56.110
+Sí.
+
+02:07:56.130 --> 02:07:57.451
+¿Podés guardar una estructura en el stack?
+
+02:07:57.471 --> 02:07:58.892
+Sí, claro.
+
+02:07:58.912 --> 02:08:02.235
+O sea, para guardar una estructura en el
+stack tenés que guardar cada uno de sus
+
+02:08:02.275 --> 02:08:02.675
+elementos.
+
+02:08:03.636 --> 02:08:04.437
+Sí, sí, no hay problema.
+
+02:08:05.817 --> 02:08:08.600
+Después, lo que se suele hacer en esos
+casos,
+
+02:08:10.342 --> 02:08:13.145
+especialmente, por ejemplo, en lenguaje
+alto nivel, es el famoso pasaje por
+
+02:08:13.205 --> 02:08:13.766
+referencia.
+
+02:08:14.767 --> 02:08:19.152
+Vos no pasás la estructura dentro del
+stack como un push, sino que pasás un
+
+02:08:19.252 --> 02:08:23.056
+puntero a la estructura y ahí sí usás la
+memoria como vos querías.
+
+02:08:25.679 --> 02:08:28.022
+Pero, digamos, pasás el puntero.
+
+02:08:29.824 --> 02:08:31.926
+Después vos te mueves con el puntero
+inicial, con el puntero.
+
+02:08:33.543 --> 02:08:33.904
+Bueno,
+
+02:08:35.848 --> 02:08:36.289
+nos vemos
+
+02:08:37.633 --> 02:08:42.123
+en la clase de consulta si viene el jueves
+y si no el lunes en el parcial.
+
+02:08:42.785 --> 02:08:47.054
+Las clases se retoman el siguiente lunes.
+
+02:08:47.075 --> 02:08:48.598
+O sea, nos vamos a seguir viendo los lunes
+básicamente.
+

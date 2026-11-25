@@ -1,0 +1,2276 @@
+WEBVTT
+
+00:00:00.672 --> 00:00:05.879
+Buenos días, hoy vamos a ver el ejercicio
+3 del práctico 10,
+
+00:00:07.240 --> 00:00:10.104
+que a su vez está basado en el ejercicio 7
+del
+
+00:00:11.646 --> 00:00:12.046
+práctico 4.
+
+00:00:12.727 --> 00:00:13.749
+Les voy a leer la letra y
+
+00:00:15.791 --> 00:00:16.572
+ahí lo resolvemos.
+
+00:00:17.393 --> 00:00:22.460
+Dice así, se desea modelar el escape de
+gas en una fábrica de recarga de garrafas.
+
+00:00:22.680 --> 00:00:26.685
+Por este motivo se instala un sistema de
+seguridad controlado por un procesador
+
+00:00:26.705 --> 00:00:30.510
+8086 utilizado en forma dedicada.
+
+00:00:31.452 --> 00:00:36.078
+El sistema está formado por un sensor de
+gas, un extractor y una válvula de corte.
+
+00:00:37.500 --> 00:00:40.704
+El sensor controla la concentración de gas
+en el ambiente.
+
+00:00:41.905 --> 00:00:46.231
+Es posible conocer si la concentración de
+gas es peligrosa o no consultando en el
+
+00:00:46.291 --> 00:00:48.654
+registro de entrada-salida del sensor.
+
+00:00:50.015 --> 00:00:53.200
+El extractor y la válvula pueden
+controlarse manipulando el registro de
+
+00:00:53.220 --> 00:00:54.982
+lectura-escritura asociado a ellos.
+
+00:00:55.803 --> 00:00:59.147
+La válvula, una vez cerrada, sólo podrá
+abrirse manualmente.
+
+00:00:59.701 --> 00:01:04.246
+El sistema debe encender el extractor toda
+vez que este detecte escape de gas, o sea
+
+00:01:04.426 --> 00:01:09.150
+que la concentración de gas es peligrosa,
+y apagarlo cuando dicho escape culmina.
+
+00:01:10.031 --> 00:01:13.935
+Si el escape persiste por más de 30
+segundos, se debe cerrar la válvula y
+
+00:01:14.075 --> 00:01:17.078
+apagar el extractor cuando el escape haya
+finalizado.
+
+00:01:18.460 --> 00:01:24.866
+Se dispone de un reloj externo que genera
+una interrupción cada 100 milisegundos, la
+
+00:01:24.966 --> 00:01:27.649
+cual es atendida por la rutina TIEMPO.
+
+00:01:28.473 --> 00:01:30.615
+Bien, y luego tenemos la información de
+
+00:01:32.157 --> 00:01:33.439
+los puertos de entrada-salida,
+
+00:01:37.483 --> 00:01:38.164
+que son los siguientes.
+
+00:01:38.304 --> 00:01:38.985
+Para el sensor,
+
+00:01:48.215 --> 00:01:51.079
+está en la dirección de
+entrada-salida-sensor y
+
+00:01:54.703 --> 00:01:56.725
+es un byte para los cuales
+
+00:01:58.460 --> 00:02:02.464
+del bit 7 al 1 están reservados y
+
+00:02:07.089 --> 00:02:09.212
+el bit 0 indica
+
+00:02:11.234 --> 00:02:15.418
+con un 0 si no hay concentración peligrosa
+y
+
+00:02:22.726 --> 00:02:23.247
+con un 1
+
+00:02:24.468 --> 00:02:26.070
+si hay concentración peligrosa.
+
+00:02:36.547 --> 00:02:41.335
+y luego para manejar el extractor y la
+válvula se tiene otro puerto de entrada y
+
+00:02:41.375 --> 00:02:44.000
+salida en la dirección accesorio
+
+00:02:48.428 --> 00:02:49.449
+que también es de un byte
+
+00:02:52.454 --> 00:02:52.935
+y donde
+
+00:02:54.919 --> 00:02:55.600
+el bit cero
+
+00:02:59.907 --> 00:03:02.031
+controla el extractor
+
+00:03:07.748 --> 00:03:08.589
+Y el bit 1,
+
+00:03:10.832 --> 00:03:11.433
+la válvula.
+
+00:03:16.860 --> 00:03:19.744
+Y del bit 2 al 7 están reservados.
+
+00:03:23.950 --> 00:03:26.873
+Bien.
+
+00:03:26.894 --> 00:03:32.541
+La letra es básicamente la misma del
+práctico 4.
+
+00:03:32.639 --> 00:03:35.802
+Ustedes ya vieron una solución al mismo.
+
+00:03:35.922 --> 00:03:38.645
+Yo simplemente voy a comentar una solución
+posible y
+
+00:03:40.067 --> 00:03:43.750
+vamos a ver de qué efectivamente funciona,
+que es la que vamos a compilar en 8086.
+
+00:03:43.770 --> 00:03:48.035
+Entonces en esta solución, que yo ya la
+escribí,
+
+00:03:50.337 --> 00:03:55.943
+tenemos un estado normal, un estado de
+escape.
+
+00:03:55.983 --> 00:04:00.047
+En el estado normal el extractor está
+apagado.
+
+00:04:01.647 --> 00:04:07.354
+Y me voy a quedar acá mientras la
+concentración del sensor me diga que no
+
+00:04:07.454 --> 00:04:09.377
+hay peligro.
+
+00:04:10.338 --> 00:04:16.986
+Cuando la concentración está peligrosa, o
+sea, hay un escape de gas, ahí pongo una
+
+00:04:17.026 --> 00:04:22.473
+variable global que va a llevar en cuenta
+el tiempo, en tics.
+
+00:04:23.434 --> 00:04:28.841
+La pongo en cero y me paso a un estado
+escape.
+
+00:04:28.861 --> 00:04:30.523
+Estando en el estado escape...
+
+00:04:31.060 --> 00:04:34.884
+Si la concentración baja nuevamente de
+
+00:04:36.265 --> 00:04:39.208
+ser peligrosa, o sea no hay escape, me
+vuelvo al estado normal.
+
+00:04:40.149 --> 00:04:45.474
+Así que puedo estar pasando de acá para
+acá, cuando hay escape pongo TICS en cero,
+
+00:04:45.794 --> 00:04:48.817
+prendo el extractor y me quedo acá con el
+extractor prendido.
+
+00:04:49.918 --> 00:04:55.043
+Si deja haber escape me voy al estado
+normal y apago el extractor.
+
+00:04:55.464 --> 00:04:56.605
+Dejo el extractor apagado.
+
+00:04:57.466 --> 00:05:00.949
+Ahora, si estando en el estado de escape
+
+00:05:02.347 --> 00:05:05.791
+Pasan 300 ticks, o sea 30 segundos.
+
+00:05:05.832 --> 00:05:11.719
+En ese caso cierro la válvula y me paso a
+un estado de emergencia.
+
+00:05:12.460 --> 00:05:18.248
+En el estado de emergencia simplemente si
+hay escape, mientras siga habiendo escape
+
+00:05:18.608 --> 00:05:22.954
+dejo el extractor prendido y si deja de
+haber escape apago el extractor.
+
+00:05:23.434 --> 00:05:28.141
+Y de este estado no me voy porque la letra
+me dice por ahí que una vez que cerré la
+
+00:05:28.161 --> 00:05:32.286
+válvula hay que abrirla manualmente y
+bueno ahí habría que resetear el sistema.
+
+00:05:33.245 --> 00:05:33.586
+Bien,
+
+00:05:35.508 --> 00:05:39.755
+bueno así que este es el modelo que
+ustedes ya lo habían visto en un modelo
+
+00:05:39.835 --> 00:05:45.684
+similar en el práctico 4 y ahora
+rápidamente vamos a ver si esta solución
+
+00:05:45.724 --> 00:05:49.149
+cumple este modelo.
+
+00:05:49.169 --> 00:05:51.072
+Entonces para eso
+
+00:05:52.715 --> 00:05:58.864
+me defino una variable global llamada tx
+que va a manejar el tiempo.
+
+00:05:59.097 --> 00:06:01.901
+Y tengo acá la definición de
+
+00:06:03.603 --> 00:06:05.746
+cuántos son 30 segundos, que son 300
+ticks.
+
+00:06:06.407 --> 00:06:09.552
+Y tres estados, que son los estados que
+estoy trabajando.
+
+00:06:09.612 --> 00:06:11.594
+Normal, escape y emergencia.
+
+00:06:13.737 --> 00:06:16.942
+Así que inicializo una variable de estado
+diciendo que es normal.
+
+00:06:18.704 --> 00:06:22.550
+Luego un comentario que dice que se
+instalan las rutinas de atención a las
+
+00:06:22.630 --> 00:06:23.211
+interrupciones.
+
+00:06:23.431 --> 00:06:25.594
+En este caso es la rutina tiempo.
+
+00:06:26.384 --> 00:06:27.768
+Se habilitan las interrupciones.
+
+00:06:27.808 --> 00:06:31.018
+Esta era una máquina dedicada, así que
+arrancaba con las interrupciones
+
+00:06:31.038 --> 00:06:31.760
+deshabilitadas.
+
+00:06:32.241 --> 00:06:34.909
+Bueno, instalo las interrupciones, las
+habilito.
+
+00:06:35.345 --> 00:06:42.031
+y hago un while true en el cual en este
+bucle lo que hago es fíjense que en todos
+
+00:06:42.752 --> 00:06:46.175
+los estados yo necesito saber si hay
+escape o no
+
+00:06:48.418 --> 00:06:52.441
+chequear en el sensor a ver si hay
+concentración o no por lo tanto lo hago
+
+00:06:52.662 --> 00:06:56.085
+acá fuera de cualquiera de los estados
+porque lo voy a precisar para todos y
+
+00:06:56.125 --> 00:07:02.331
+bueno hago char escape igual in sensor
+
+00:07:03.070 --> 00:07:08.819
+Ampersand 1, o sea le aplico una máscara
+con 1 de tal manera de que la variable
+
+00:07:08.979 --> 00:07:12.205
+escape quede con todos ceros y el
+
+00:07:13.667 --> 00:07:13.887
+bit
+
+00:07:16.231 --> 00:07:20.037
+menos significativo del sensor que es el
+que me dice si hay o no hay concentración.
+
+00:07:23.863 --> 00:07:24.464
+Luego leo
+
+00:07:26.127 --> 00:07:30.073
+el puerto accesorio y lo coloco en una
+variable ACC
+
+00:07:30.830 --> 00:07:33.133
+aplicándole la máscara 0xFE.
+
+00:07:33.313 --> 00:07:39.100
+La máscara 0xFE básicamente es decir,
+déjame todos los bits
+
+00:07:43.485 --> 00:07:48.451
+del 1 al 7 como están y el bit 0 déjalo
+apagado.
+
+00:07:49.372 --> 00:07:57.141
+Porque este número en binario es 1111110.
+
+00:07:58.589 --> 00:08:04.836
+Así que al aplicar la máscara entre lo que
+entra del puerto accesorio y la constante
+
+00:08:04.896 --> 00:08:11.664
+hexadecimal FE, lo que estoy dejando es la
+palabra que leí con el bit menos
+
+00:08:11.704 --> 00:08:12.765
+significativo en cero.
+
+00:08:13.866 --> 00:08:15.008
+¿Por qué quiero hacer esto?
+
+00:08:15.729 --> 00:08:21.896
+Porque tengo que calcular después si voy a
+prender o apagar el extractor.
+
+00:08:22.637 --> 00:08:24.799
+Mirando estos estados vemos que
+
+00:08:24.931 --> 00:08:31.299
+Siempre que hay escape tengo que prender
+el extractor y cuando no hay escape tengo
+
+00:08:31.319 --> 00:08:32.120
+que apagar el extractor.
+
+00:08:33.782 --> 00:08:38.148
+Así que eso lo hace esta línea que dice
+ACK hora igual escape.
+
+00:08:38.949 --> 00:08:39.369
+O sea,
+
+00:08:40.571 --> 00:08:41.732
+la variable ACK
+
+00:08:43.214 --> 00:08:43.554
+queda
+
+00:08:44.996 --> 00:08:49.622
+con lo que había leído del puerto hasta
+acá más ACK.
+
+00:08:51.307 --> 00:08:52.909
+el bit menos significativo de
+
+00:08:55.111 --> 00:08:58.515
+lo que leí en sensor, o sea el escape.
+
+00:08:59.356 --> 00:09:04.301
+Cuando hay escape tengo que prender el
+extractor y cuando no hay escape lo tengo
+
+00:09:04.321 --> 00:09:04.761
+que apagar.
+
+00:09:07.384 --> 00:09:11.048
+Luego si entro en lo que sería la
+implementación de la maquinita de estados,
+
+00:09:11.108 --> 00:09:16.774
+hago un switch estado, si estoy en el
+estado normal, en ese caso
+
+00:09:17.378 --> 00:09:23.787
+Si hay escape, tengo que cambiarme al
+estado escape y poner tics en cero, que es
+
+00:09:23.807 --> 00:09:26.370
+lo que hago acá.
+
+00:09:26.390 --> 00:09:28.313
+Y luego salgo, break.
+
+00:09:28.333 --> 00:09:30.716
+Si estuviese en el estado escape,
+
+00:09:31.957 --> 00:09:36.944
+si no hay escape, tengo que volver al
+estado normal.
+
+00:09:36.964 --> 00:09:36.984
+Y
+
+00:09:43.393 --> 00:09:45.816
+si pasaron los 30 tics,
+
+00:09:46.792 --> 00:09:53.219
+Los 30 segundos, o sea, si tix es mayor o
+igual a 300.
+
+00:09:53.259 --> 00:09:55.241
+En ese caso,
+
+00:09:58.024 --> 00:09:59.546
+paso al estado de emergencia y
+
+00:10:02.149 --> 00:10:04.571
+tengo que cerrar la válvula.
+
+00:10:05.372 --> 00:10:10.117
+Para cerrar la válvula, lo que tengo que
+hacer es, en la variable ACK,
+
+00:10:11.359 --> 00:10:16.444
+poner un 0 en el bit 1.
+
+00:10:22.448 --> 00:10:24.811
+tengo que poner un 0 acá.
+
+00:10:25.792 --> 00:10:34.522
+Para eso le puedo aplicar la máscara con
+hexadecimal fd que
+
+00:10:34.622 --> 00:10:42.472
+es 0xfd en binario es 11111101.
+
+00:10:44.955 --> 00:10:50.481
+Con lo cual apaga el bit que había en la
+posición 1.
+
+00:10:52.857 --> 00:10:59.587
+Bueno, salgo de este switch y en cualquier
+caso hago un out al puerto de entrada,
+
+00:10:59.627 --> 00:11:03.934
+salida y accesorio con el valor de
+accesorio nuevo calculado.
+
+00:11:04.495 --> 00:11:08.741
+El valor nuevo lo que tiene son de los
+bits 2 al 7, que
+
+00:11:10.183 --> 00:11:14.410
+los deja con el valor que tenían, que
+habían sido leídos del puerto accesorio.
+
+00:11:16.233 --> 00:11:17.835
+El bit 0 queda con...
+
+00:11:18.642 --> 00:11:24.388
+El bit 0 del sensor, o sea, con 0 apaga el
+extractor y con 1 prende el extractor.
+
+00:11:24.408 --> 00:11:31.576
+Y en el bit 1 queda como estaba si no
+estoy en esta transición y si estoy
+
+00:11:31.616 --> 00:11:36.581
+en esta transición le pone un 0 que es
+para cerrar la válvula.
+
+00:11:38.824 --> 00:11:41.747
+Bien, y ahí terminaría mi programa main.
+
+00:11:43.145 --> 00:11:46.468
+Noten que en el switch estado este no puse
+
+00:11:49.010 --> 00:11:53.314
+un caso para emergencia porque de acá no
+salgo.
+
+00:11:53.654 --> 00:11:55.576
+No hay transiciones para salir a ningún
+lado.
+
+00:11:55.676 --> 00:11:56.477
+Siempre me quedo acá.
+
+00:11:56.817 --> 00:12:02.622
+Y lo único que hago es apagar o prender el
+extractor de acuerdo a el valor del
+
+00:12:02.682 --> 00:12:03.042
+sensor.
+
+00:12:03.062 --> 00:12:05.585
+Y eso se hace con estas dos líneas.
+
+00:12:06.385 --> 00:12:08.287
+Con estas tres líneas, perdón.
+
+00:12:08.307 --> 00:12:10.649
+Y este out.
+
+00:12:10.669 --> 00:12:11.650
+Bien.
+
+00:12:12.305 --> 00:12:16.230
+Bueno, y lo último que me queda es la
+interrupción del tiempo, que en este
+
+00:12:16.290 --> 00:12:19.715
+ejercicio lo único que preciso hacer es
+tics++.
+
+00:12:22.258 --> 00:12:25.503
+Así que esta sería la parte A del
+problema.
+
+00:12:25.523 --> 00:12:31.731
+Ahora vamos a compilarlo en 80 o 86.
+
+00:12:34.090 --> 00:12:40.583
+Bueno, ahora vamos a hacer la parte B del
+ejercicio que nos pide compilar el
+
+00:12:40.864 --> 00:12:44.070
+programa que escribimos en la parte A en
+8086.
+
+00:12:44.271 --> 00:12:50.243
+En este caso tengan siempre la cartilla a
+mano cuando van a compilar.
+
+00:12:52.130 --> 00:12:57.200
+Tengan en cuenta que para los problemas de
+interrupciones, eso lo vamos a ver cuando
+
+00:12:58.783 --> 00:13:00.826
+implemente la interrupción del tiempo.
+
+00:13:01.448 --> 00:13:03.992
+Para los problemas de interrupciones vamos
+a suponer que
+
+00:13:06.237 --> 00:13:10.645
+cuando este programa se va a poner en
+memoria para ejecutar,
+
+00:13:10.827 --> 00:13:16.435
+El segmento de datos y el segmento de
+código van a ser el mismo.
+
+00:13:17.417 --> 00:13:19.079
+O sea, van a tener el mismo valor.
+
+00:13:19.420 --> 00:13:20.141
+Eso van a ver
+
+00:13:21.924 --> 00:13:28.954
+asociado a lo que es el mapa de modelo de
+8086, en el cual algunos de los segmentos
+
+00:13:28.994 --> 00:13:34.202
+están apuntando a la misma región de la
+memoria.
+
+00:13:35.515 --> 00:13:35.835
+Bueno,
+
+00:13:37.077 --> 00:13:38.319
+así que pasamos a compilar.
+
+00:13:39.040 --> 00:13:41.664
+Lo primero que tengo que hacer es
+
+00:13:45.409 --> 00:13:51.097
+colocar esta variable que va en memoria,
+tix,
+
+00:13:52.760 --> 00:13:54.162
+ensamblarla, digamos.
+
+00:13:54.362 --> 00:13:57.186
+Así que la definimos en Assembler poniendo
+tix.
+
+00:14:01.790 --> 00:14:04.153
+dw porque es una palabra y
+
+00:14:06.096 --> 00:14:06.617
+le podemos poner
+
+00:14:08.179 --> 00:14:09.300
+0 como valor inicial.
+
+00:14:11.303 --> 00:14:12.064
+Las constantes
+
+00:14:13.586 --> 00:14:16.910
+que estaban definidas en alto nivel como
+defines ahora son eqs
+
+00:14:19.093 --> 00:14:24.060
+para ensamblarlas pero básicamente es lo
+mismo en vez de poner define algo valor es
+
+00:14:24.761 --> 00:14:27.645
+etiqueta eq y el valor.
+
+00:14:27.760 --> 00:14:29.063
+Y por acá definí
+
+00:14:31.650 --> 00:14:38.688
+la constante sensor y accesorio, que son
+los puertos donde se accedería al
+
+00:14:38.748 --> 00:14:39.830
+sensor y al accesorio.
+
+00:14:40.773 --> 00:14:40.993
+Bien.
+
+00:14:42.357 --> 00:14:43.660
+Así que...
+
+00:14:43.640 --> 00:14:46.683
+Vamos a tener una variable tics que está
+en memoria.
+
+00:14:47.484 --> 00:14:49.166
+Le reservo espacio con
+
+00:14:50.667 --> 00:14:51.208
+la directiva dw.
+
+00:14:51.248 --> 00:14:57.214
+Así que la etiqueta tics tiene una palabra
+reservada inicialmente con el valor cero.
+
+00:14:58.395 --> 00:15:02.620
+Recuerden que si quería definir un byte
+hubiera usado db, por ejemplo.
+
+00:15:03.260 --> 00:15:04.782
+En este caso quiero una palabra.
+
+00:15:04.802 --> 00:15:06.223
+Así que hiciera una doble palabra.
+
+00:15:08.726 --> 00:15:10.007
+D, d, dw.
+
+00:15:10.268 --> 00:15:11.689
+Y bueno, así funciona.
+
+00:15:14.757 --> 00:15:24.632
+Así que compilamos el PROC main.
+
+00:15:24.652 --> 00:15:24.872
+Main, PROC.
+
+00:15:24.892 --> 00:15:25.473
+Tenemos que
+
+00:15:27.135 --> 00:15:28.697
+ver las variables locales
+
+00:15:30.540 --> 00:15:32.723
+a la rutina donde las voy a colocar.
+
+00:15:32.743 --> 00:15:39.634
+Como tengo en principio suficientes
+registros libres, puedo usar alguno de
+
+00:15:39.694 --> 00:15:41.997
+ellos para...
+
+00:15:42.196 --> 00:15:46.123
+Para mantener las variables, por ejemplo,
+CL
+
+00:15:47.345 --> 00:15:51.813
+lo puedo usar, que es de 8 bits, lo puedo
+usar para mantener el estado.
+
+00:15:53.536 --> 00:15:55.720
+Así que podría poner XOR
+
+00:15:57.763 --> 00:15:59.226
+CL, CL.
+
+00:16:02.851 --> 00:16:06.395
+Vamos a ponerlo en medio con un sordado
+que usé las etiquetas MOV por si alguien
+
+00:16:06.435 --> 00:16:07.196
+cambiara los valores.
+
+00:16:07.256 --> 00:16:08.558
+Así que haría MOV
+
+00:16:10.260 --> 00:16:10.400
+CL,
+
+00:16:12.462 --> 00:16:13.003
+E normal.
+
+00:16:16.867 --> 00:16:21.293
+Y voy poniendo acá cuáles son las
+variables que vengo usando.
+
+00:16:21.793 --> 00:16:24.076
+Qué mapeo de variable a registro estoy
+haciendo.
+
+00:16:25.237 --> 00:16:26.358
+Así que en CL
+
+00:16:27.860 --> 00:16:29.382
+voy a mantener el estado.
+
+00:16:37.799 --> 00:16:38.660
+Ahora tengo que
+
+00:16:39.982 --> 00:16:40.342
+leer,
+
+00:16:43.105 --> 00:16:44.747
+guardar en escape el sensor.
+
+00:16:45.268 --> 00:16:46.429
+Voy a usar AH
+
+00:16:48.572 --> 00:16:48.832
+para
+
+00:16:50.134 --> 00:16:50.735
+la variable
+
+00:16:52.837 --> 00:16:53.238
+escape
+
+00:16:56.722 --> 00:16:59.105
+y AL para la variable
+
+00:17:00.807 --> 00:17:03.970
+ACK.
+
+00:17:03.990 --> 00:17:04.431
+Bien.
+
+00:17:05.828 --> 00:17:07.450
+Ahora para leer el puerto
+
+00:17:08.972 --> 00:17:11.115
+hay dos variantes si ustedes miran la
+cartilla en
+
+00:17:15.501 --> 00:17:15.721
+IN
+
+00:17:18.765 --> 00:17:25.634
+van a ver que hay dos variantes de la
+instrucción IN una que recibe un inmediato
+
+00:17:25.674 --> 00:17:27.036
+que es el número de puerto
+
+00:17:29.680 --> 00:17:31.482
+como segundo parámetro
+
+00:17:32.120 --> 00:17:36.446
+Y otra que recibe dx como segundo
+parámetro.
+
+00:17:36.646 --> 00:17:41.132
+O sea, cuando yo voy a leer de un puerto,
+tengo estas variantes.
+
+00:17:41.633 --> 00:17:42.775
+IN puede ser
+
+00:17:44.056 --> 00:17:46.320
+AL o AX.
+
+00:17:48.082 --> 00:17:50.045
+Y luego puede ser un inmediato
+
+00:17:53.750 --> 00:17:55.212
+o DX.
+
+00:17:56.053 --> 00:17:56.794
+Ahora...
+
+00:17:58.023 --> 00:18:01.107
+Y lo que hace es leer en el puerto
+apuntado por el segundo parámetro y
+
+00:18:01.207 --> 00:18:03.030
+cargarlo en AL o en AX.
+
+00:18:03.571 --> 00:18:07.075
+Se usa AL cuando estoy leyendo un puerto
+de 8 bits.
+
+00:18:10.860 --> 00:18:13.584
+Se usa AX cuando estoy leyendo un puerto
+de 16 bits.
+
+00:18:14.846 --> 00:18:17.169
+En este ejercicio los puertos eran de 8
+bits.
+
+00:18:19.051 --> 00:18:26.882
+Y le puedo pasar directamente un inmediato
+con el número de puerto si es menor a 256.
+
+00:18:27.183 --> 00:18:28.906
+si el puerto es menor a 256.
+
+00:18:29.066 --> 00:18:35.535
+Ahora, si el puerto puede ser mayor,
+recuerden que el espacio de
+
+00:18:35.615 --> 00:18:41.765
+direccionamiento de entrada a salida de
+886 es de 16 bits, o sea tengo 65.536
+
+00:18:42.165 --> 00:18:44.128
+puertos distintos.
+
+00:18:44.108 --> 00:18:46.151
+Si
+
+00:18:48.394 --> 00:18:55.545
+el dispositivo atiende, escucha, en algún
+puerto mayor a 255, entonces tengo que
+
+00:18:55.825 --> 00:18:59.170
+usar sí o sí dx, para indicar el número de
+puerto.
+
+00:18:59.952 --> 00:19:05.260
+En este ejercicio yo no sé cuál es el
+puerto asociado a ascensor y tampoco sé
+
+00:19:05.300 --> 00:19:12.450
+cuál es el puerto asociado a accesorio,
+así que voy a usar la variante in al, dx.
+
+00:19:13.151 --> 00:19:13.592
+¿Bien?
+
+00:19:17.453 --> 00:19:21.798
+Y para usar esa variante entonces lo
+primero que tengo que hacer es cargar en
+
+00:19:22.018 --> 00:19:22.578
+dx
+
+00:19:27.624 --> 00:19:29.266
+la constante del puerto que quiero leer.
+
+00:19:29.606 --> 00:19:32.529
+En este caso estoy compilando int sensor.
+
+00:19:33.150 --> 00:19:35.693
+Así que movdx, sensor.
+
+00:19:39.497 --> 00:19:40.838
+Y luego tengo que usar
+
+00:19:42.260 --> 00:19:45.503
+int al, dx.
+
+00:19:47.052 --> 00:19:54.000
+esta variante de la instrucción para leer
+el puerto y colocar el resultado de 8 bits
+
+00:19:54.280 --> 00:19:55.041
+en AL.
+
+00:19:55.702 --> 00:19:58.685
+Bien.
+
+00:19:58.705 --> 00:20:03.611
+Pero yo dije que esto está leyendo sensor,
+lo quiero cargar una variable escape, pero
+
+00:20:03.651 --> 00:20:05.032
+aplicándole la máscara 1.
+
+00:20:06.534 --> 00:20:08.316
+Así que puedo hacer
+
+00:20:09.718 --> 00:20:09.978
+AND
+
+00:20:14.924 --> 00:20:16.165
+AL,1.
+
+00:20:16.347 --> 00:20:19.391
+Eso se queda con el bit menos
+significativo de lo que acabo de leer.
+
+00:20:21.194 --> 00:20:27.142
+Y lo tengo que copiar en AH, que es donde
+dije que voy a almacenar la variable
+
+00:20:27.162 --> 00:20:27.703
+escape.
+
+00:20:28.084 --> 00:20:34.833
+Así que MOV AH, AL.
+
+00:20:35.594 --> 00:20:38.338
+Y ahí terminé de compilar.
+
+00:20:46.148 --> 00:20:50.394
+char escape es igual a int
+
+00:20:54.020 --> 00:20:57.305
+sensor ampersand 1 bien
+
+00:21:00.169 --> 00:21:00.530
+ahora
+
+00:21:01.912 --> 00:21:05.457
+voy a pasar a compilar la segunda línea
+que dice char acc
+
+00:21:05.521 --> 00:21:10.348
+igual inaccesorio ampersand 0xfe
+
+00:21:11.871 --> 00:21:16.077
+así que nuevamente tengo que cargar en dx
+
+00:21:18.441 --> 00:21:28.075
+la constante asociada al puerto de
+accesorio leer
+
+00:21:29.137 --> 00:21:29.858
+el puerto
+
+00:21:36.267 --> 00:21:44.082
+Detalle, yo acá... Entre estado normal,
+acá
+
+00:21:44.102 --> 00:21:47.187
+está comentado instalar interrupciones y
+habilitar interrupciones.
+
+00:21:47.248 --> 00:21:54.321
+Eso todavía no lo hice porque está
+comentado acá, pero lo vamos a dejar
+
+00:21:54.341 --> 00:21:59.370
+el espacio para ponerlo.
+
+00:21:59.390 --> 00:21:59.811
+Así que main, proc...
+
+00:22:05.022 --> 00:22:15.774
+Esto
+
+00:22:15.814 --> 00:22:16.815
+lo dejo como comentario.
+
+00:22:16.835 --> 00:22:18.637
+Acá va a ir instalar
+
+00:22:22.821 --> 00:22:23.082
+ISDR.
+
+00:22:23.722 --> 00:22:27.246
+Habilitar las interrupciones es una
+instrucción de Assembler que es
+
+00:22:28.668 --> 00:22:29.128
+STI.
+
+00:22:30.530 --> 00:22:31.671
+Así que ya la pongo.
+
+00:22:34.250 --> 00:22:39.476
+Porque luego la parte C del problema va a
+ser compilar esta parte, la que está
+
+00:22:39.516 --> 00:22:39.937
+comentada.
+
+00:22:40.517 --> 00:22:43.481
+Instalar las rutinas de atención a
+interrupción.
+
+00:22:46.224 --> 00:22:50.389
+Así que ahora leo en el puerto de
+accesorio.
+
+00:22:55.956 --> 00:22:58.879
+Y le tengo que aplicar una máscara con FE.
+
+00:22:58.899 --> 00:23:00.561
+Así que hago AND.
+
+00:23:02.414 --> 00:23:07.179
+AL, 0XFE.
+
+00:23:15.067 --> 00:23:15.888
+Y ahora me dice
+
+00:23:17.389 --> 00:23:25.117
+que la siguiente instrucción, esta ya es,
+
+00:23:25.138 --> 00:23:25.778
+char ac,
+
+00:23:27.120 --> 00:23:29.502
+es igual a in, accesorio,
+
+00:23:31.996 --> 00:23:33.098
+Hasta ahí compilé esto.
+
+00:23:39.411 --> 00:23:40.834
+Esto se compila directo, es un OR.
+
+00:23:42.798 --> 00:23:44.602
+OR AL,
+
+00:23:45.965 --> 00:23:46.426
+AH.
+
+00:23:49.151 --> 00:23:50.494
+Ahí actualizo el extractor.
+
+00:23:53.393 --> 00:23:59.462
+Y ahora tengo que compilar el switch
+estado, que tiene algunos case.
+
+00:23:59.642 --> 00:24:03.207
+Esto se compila como si fuese una
+secuencia de if then else.
+
+00:24:04.449 --> 00:24:06.151
+Así que tengo que comparar
+
+00:24:09.817 --> 00:24:14.624
+la variable estado con cada uno de los
+estados por los cuales quisiera estar,
+
+00:24:14.884 --> 00:24:15.245
+pasar.
+
+00:24:16.747 --> 00:24:20.312
+Así que hago cmp, el estado lo teníamos en
+cl.
+
+00:24:22.233 --> 00:24:23.775
+Lo comparamos con el primer case,
+
+00:24:25.096 --> 00:24:27.098
+con el valor del primer case que es
+enormal.
+
+00:24:34.005 --> 00:24:40.091
+Y si no es igual salto a la comparación
+con el siguiente caso.
+
+00:24:40.972 --> 00:24:42.393
+Así que jump
+
+00:24:44.936 --> 00:24:45.276
+not equal a
+
+00:24:47.418 --> 00:24:48.139
+escape.
+
+00:24:54.886 --> 00:25:02.033
+Y si sí eran iguales es porque entré
+adentro de este
+
+00:25:02.114 --> 00:25:02.394
+caso.
+
+00:25:03.875 --> 00:25:07.399
+Y en ese momento si llego a entrar lo que
+tengo que compilar es if escape.
+
+00:25:08.020 --> 00:25:11.944
+Y eso es comparar el valor de h.
+
+00:25:13.425 --> 00:25:15.087
+Así que cmp
+
+00:25:17.350 --> 00:25:17.370
+a
+
+00:25:19.151 --> 00:25:19.712
+h, h.
+
+00:25:24.569 --> 00:25:25.030
+cero
+
+00:25:27.474 --> 00:25:30.440
+comparo a h con cero y
+
+00:25:35.449 --> 00:25:42.042
+si es distinto de cero no tengo que hacer
+nada porque se saltea el if que va al
+
+00:25:42.102 --> 00:25:42.763
+break
+
+00:25:43.604 --> 00:25:49.795
+Así que puedo suponer que al final de este
+switch voy a poner una etiqueta por acá,
+
+00:25:49.835 --> 00:25:53.180
+que lo que hace es que cada vez que
+encuentre un break salto por acá.
+
+00:25:54.743 --> 00:25:56.045
+Así que le puedo decir
+
+00:26:00.894 --> 00:26:04.279
+jam not equal a una etiqueta que va a
+existir más adelante que se va a llamar
+
+00:26:04.600 --> 00:26:05.241
+finSwitch.
+
+00:26:13.405 --> 00:26:14.787
+Y ahí lo que compile
+
+00:26:16.268 --> 00:26:26.260
+es if escape.
+
+00:26:26.280 --> 00:26:26.981
+Si entró,
+
+00:26:28.663 --> 00:26:32.127
+o sea que si era igual...
+
+00:26:32.567 --> 00:26:33.989
+Perdón, acá es je.
+
+00:26:37.173 --> 00:26:37.914
+Si es igual
+
+00:26:40.056 --> 00:26:40.797
+a cero...
+
+00:26:41.789 --> 00:26:44.153
+Pongo la condición opuesta, si es igual
+salto.
+
+00:26:44.854 --> 00:26:50.022
+Si es distinto de cero es porque tengo que
+continuar.
+
+00:26:50.903 --> 00:26:57.113
+En ese caso tengo que poner estado en
+escape.
+
+00:26:57.133 --> 00:27:03.162
+Estado lo tenía en el registro CL, así que
+eso es un MOV
+
+00:27:05.025 --> 00:27:08.050
+CL, escape.
+
+00:27:15.185 --> 00:27:17.368
+Y tengo que poner la variable tix en cero.
+
+00:27:18.289 --> 00:27:20.552
+Y la variable tix está en memoria.
+
+00:27:26.060 --> 00:27:26.440
+Así que
+
+00:27:29.865 --> 00:27:33.530
+voy a hacer un mod world ptr
+
+00:27:37.315 --> 00:27:38.317
+en la dirección tix
+
+00:27:40.800 --> 00:27:42.222
+con el valor cero.
+
+00:27:43.349 --> 00:27:46.373
+Y le digo que es workptr porque
+
+00:27:47.874 --> 00:27:53.041
+lo que hay en esta etiqueta era que quiero
+mantener una variable de 16 bits, un short
+
+00:27:54.202 --> 00:27:58.988
+de tics de 16 bits.
+
+00:27:59.008 --> 00:28:03.894
+Bueno, hago todo eso y llega de vuelta al
+break, así que hace un jump
+
+00:28:05.836 --> 00:28:06.657
+a fin switch.
+
+00:28:14.669 --> 00:28:16.552
+Y el programa sigue por acá.
+
+00:28:22.661 --> 00:28:27.148
+Así que lo siguiente que tengo que
+compilar es el chequeo de si estoy en el
+
+00:28:27.208 --> 00:28:28.290
+estado escape.
+
+00:28:29.893 --> 00:28:32.457
+Y eso venía de acá.
+
+00:28:32.477 --> 00:28:35.942
+Si no estaba en el estado normal, saltaba
+una etiqueta escape que es la que va a
+
+00:28:36.022 --> 00:28:36.643
+chequear
+
+00:28:40.133 --> 00:28:41.776
+si estoy en el estado escape.
+
+00:28:42.637 --> 00:28:45.321
+En ese caso tengo que hacer un CMP
+
+00:28:47.906 --> 00:29:00.947
+estado que está en CL con E escape.
+
+00:29:00.967 --> 00:29:04.032
+Si no estoy en ese estado
+
+00:29:10.390 --> 00:29:12.293
+Tendría que ir a la etiqueta default
+
+00:29:14.296 --> 00:29:16.719
+de este switch, pero no tengo una etiqueta
+default.
+
+00:29:16.980 --> 00:29:19.163
+Por lo tanto, directamente me voy del
+switch.
+
+00:29:19.944 --> 00:29:23.570
+Así que si no estoy en escape, me voy a
+fin switch.
+
+00:29:26.995 --> 00:29:27.996
+Porque no tengo más casos.
+
+00:29:31.141 --> 00:29:35.167
+Si no, tengo que preguntar por la variable
+escape.
+
+00:29:38.853 --> 00:29:39.874
+Que eso...
+
+00:29:41.558 --> 00:29:54.878
+Esta va en ah, la variable escape, cmp.
+
+00:29:54.898 --> 00:29:58.924
+Y si no está en escape, el estado es
+normal.
+
+00:29:59.204 --> 00:29:59.284
+Y
+
+00:30:00.586 --> 00:30:07.216
+si sigue habiendo escape, tengo que saltar
+a una etiqueta que va a ser el segundo if,
+
+00:30:07.316 --> 00:30:08.618
+o sea, una etiqueta else.
+
+00:30:08.638 --> 00:30:10.080
+O sea que si son iguales,
+
+00:30:12.946 --> 00:30:14.829
+Voy a una etiqueta, le voy a llamar else.
+
+00:30:15.009 --> 00:30:20.558
+Entonces, pregunto por escape.
+
+00:30:22.782 --> 00:30:25.386
+Si es igual
+
+00:30:28.010 --> 00:30:28.411
+a cero.
+
+00:30:32.137 --> 00:30:32.457
+Perdón, si es...
+
+00:30:38.596 --> 00:30:42.902
+Si sigue habiendo escape, así que si no es
+igual a cero,
+
+00:30:48.749 --> 00:30:48.809
+ahí
+
+00:30:51.793 --> 00:30:55.458
+tengo que preguntar por el siguiente if,
+que es el else.
+
+00:30:55.478 --> 00:30:57.180
+Si sí era igual a cero,
+
+00:30:58.802 --> 00:31:03.068
+en ese caso, estado es igual a normal.
+
+00:31:03.588 --> 00:31:10.198
+Así que ahí hago mob cl,e normal.
+
+00:31:16.669 --> 00:31:23.720
+Y en ese caso sale de este if then else y
+llega hasta el break, por lo tanto hace
+
+00:31:23.780 --> 00:31:25.022
+un jump fin switch.
+
+00:31:37.591 --> 00:31:38.032
+Si no,
+
+00:31:39.714 --> 00:31:44.381
+sigo compilando la etiqueta del else y en
+este caso lo que tengo que hacer es
+
+00:31:44.461 --> 00:31:47.025
+comparar la variable tics con
+
+00:31:50.069 --> 00:31:55.497
+los 30 segundos, que era esta etiqueta,
+esta eq.
+
+00:31:57.940 --> 00:32:02.046
+Así que esto lo puedo compilar
+directamente haciendo una comparación.
+
+00:32:07.426 --> 00:32:11.916
+de la variable que está en memoria, tx,
+
+00:32:13.219 --> 00:32:13.440
+con
+
+00:32:15.124 --> 00:32:15.805
+la constante
+
+00:32:17.028 --> 00:32:18.752
+t30seg.
+
+00:32:23.609 --> 00:32:28.658
+entonces si es mayor tengo que hacer todo
+esto y si es mayor o igual tengo que hacer
+
+00:32:28.718 --> 00:32:34.168
+todo esto y si es menor sale de este if
+llega al break y se va al fin del switch
+
+00:32:34.208 --> 00:32:36.953
+otra vez así que hago un jb
+
+00:32:38.255 --> 00:32:41.701
+si es menor a fin switch
+
+00:32:45.288 --> 00:32:48.233
+y si no es porque es mayor y en ese caso
+lo que tengo que hacer es
+
+00:32:49.124 --> 00:32:53.188
+Aplicarle la máscara con 0xfd a la
+variable acc.
+
+00:32:53.208 --> 00:32:55.770
+Y la variable acc la mantengo en al.
+
+00:32:56.070 --> 00:32:58.192
+Así que eso lo pondría con
+
+00:33:03.297 --> 00:33:06.680
+and al, 0xfd.
+
+00:33:07.301 --> 00:33:13.106
+Esto es para que la variable ahora ponga
+en 0 el bit que iba a cerrar la válvula.
+
+00:33:14.047 --> 00:33:15.809
+Y me paso al estado de emergencia.
+
+00:33:16.910 --> 00:33:17.410
+Mob.
+
+00:33:19.769 --> 00:33:20.330
+CL,
+
+00:33:21.611 --> 00:33:23.332
+E, emergencia.
+
+00:33:32.701 --> 00:33:32.801
+Bien.
+
+00:33:32.821 --> 00:33:34.383
+Bueno, y acá tengo un break que
+
+00:33:35.644 --> 00:33:39.528
+hoy lo estuve compilando todo a un jump a
+FinSwitch, pero este es el último break y
+
+00:33:39.568 --> 00:33:42.430
+de ahí ya voy a seguir ejecutando el
+código.
+
+00:33:42.470 --> 00:33:44.272
+Así que simplemente pongo
+
+00:33:46.734 --> 00:33:47.515
+FinSwitch
+
+00:33:49.823 --> 00:33:52.107
+Esta es la etiqueta y tengo que
+
+00:33:53.330 --> 00:33:59.842
+compilar el out accesorio, acc.
+
+00:33:59.862 --> 00:34:05.993
+En dx de hecho ya tengo la constante
+accesorio, porque no modifique
+
+00:34:07.441 --> 00:34:15.951
+DX, DH ni DL en este código, así que en DX
+ya tengo accesorio, pero si ustedes están
+
+00:34:16.012 --> 00:34:19.376
+ensamblando ahí no tienen por qué darse
+cuenta de ese detalle, así que lo pueden
+
+00:34:19.416 --> 00:34:20.036
+volver a poner.
+
+00:34:21.518 --> 00:34:24.282
+Lo vuelvo a poner.
+
+00:34:24.302 --> 00:34:28.006
+DX como accesorio.
+
+00:34:28.026 --> 00:34:30.670
+Pero ya estaba, DX ya tenía este valor.
+
+00:34:32.171 --> 00:34:33.533
+Y ahora hago OUT.
+
+00:34:38.693 --> 00:34:45.381
+dx, al.
+
+00:34:45.401 --> 00:34:46.322
+Out es igual a in
+
+00:34:47.663 --> 00:34:52.529
+en el sentido de las combinaciones de
+parámetros que reciben.
+
+00:34:53.169 --> 00:34:56.433
+Puede ser dx o un inmediato de 8 bits
+
+00:34:57.694 --> 00:35:03.861
+y lo que se hace out puede ser al o ax
+dependiendo si estoy escribiendo un puerto
+
+00:35:03.901 --> 00:35:06.304
+de 8 bits o un puerto de 16 bits.
+
+00:35:07.432 --> 00:35:10.356
+Y ahora tengo que compilar este fin de
+bucle
+
+00:35:13.099 --> 00:35:15.942
+que tendría que ser una etiqueta while que
+a dónde va a
+
+00:35:18.045 --> 00:35:20.328
+la parte que lee el sensor.
+
+00:35:20.348 --> 00:35:23.491
+O sea que acá tendría que haber puesto una
+etiqueta while
+
+00:35:28.117 --> 00:35:29.659
+y acá hago un salto
+
+00:35:31.721 --> 00:35:32.342
+a while.
+
+00:35:40.827 --> 00:35:45.474
+Y ahí terminé de compilar mi programa
+principal.
+
+00:35:45.514 --> 00:35:55.188
+Así que esto sería mainnp.
+
+00:35:55.208 --> 00:36:00.536
+Y ahora tendría que compilar la rutina que
+atiende la interrupción del tiempo.
+
+00:36:02.319 --> 00:36:06.345
+Y eso es tiempo.
+
+00:36:12.063 --> 00:36:15.868
+Es un procpar, pero en realidad no lo voy
+a llamar directamente, sino que se
+
+00:36:17.170 --> 00:36:17.631
+va a llamar
+
+00:36:19.514 --> 00:36:20.535
+cuando ocurra una interrupción.
+
+00:36:21.477 --> 00:36:22.859
+No lo voy a llamar yo directamente.
+
+00:36:25.002 --> 00:36:29.188
+Y lo que tengo que hacer en cualquier
+rutina que tiene interrupciones es
+
+00:36:30.129 --> 00:36:32.052
+preservar el contexto que voy a modificar.
+
+00:36:34.035 --> 00:36:35.657
+Hacer lo que tenga que hacer rápido.
+
+00:36:37.713 --> 00:36:42.421
+recuperar el contexto y retornar de la
+interrupción.
+
+00:36:43.944 --> 00:36:48.112
+En este caso, en realidad, no tengo más
+contexto para preservar porque lo único
+
+00:36:48.172 --> 00:36:51.638
+que tengo que hacer es modificar la
+variable tics.
+
+00:36:51.702 --> 00:36:56.710
+Y acá va lo que les comentaba al principio
+de que cuando veamos problemas de
+
+00:36:56.730 --> 00:37:03.840
+interrupciones vamos a suponer que el
+segmento de códigos y el segmento de datos
+
+00:37:03.860 --> 00:37:07.506
+apuntan a la misma región de la memoria.
+
+00:37:08.587 --> 00:37:11.932
+En este problema particular, como era una
+máquina dedicada y solo yo estoy
+
+00:37:12.013 --> 00:37:15.918
+modificando el código y supongo que no hay
+nada externo que modifique ningún
+
+00:37:15.999 --> 00:37:18.202
+registro, igual funcionaría todo.
+
+00:37:18.222 --> 00:37:20.325
+Pero, en general...
+
+00:37:20.305 --> 00:37:21.687
+Si no pueden pasar cosas,
+
+00:37:23.369 --> 00:37:26.553
+puede llegar a funcionar mal mi rutina si
+no tengo en cuenta estas cosas.
+
+00:37:27.254 --> 00:37:28.455
+Yo tengo mi mapa de memoria.
+
+00:37:30.518 --> 00:37:33.462
+Por acá están las direcciones altas y por
+acá las direcciones bajas.
+
+00:37:35.004 --> 00:37:36.005
+Y normalmente tengo
+
+00:37:40.271 --> 00:37:42.734
+mi segmento de códigos que apunta a cierta
+región.
+
+00:37:42.754 --> 00:37:46.579
+Mi segmento extra que apunta a alguna otra
+región.
+
+00:37:46.599 --> 00:37:47.680
+El de stack.
+
+00:37:50.444 --> 00:37:52.487
+Puede estar solapado por acá, por ejemplo.
+
+00:37:53.468 --> 00:37:54.229
+Bueno, el de ese
+
+00:37:56.873 --> 00:37:58.475
+puede estar también por acá, por ejemplo.
+
+00:37:59.837 --> 00:38:00.658
+Solapado.
+
+00:38:01.038 --> 00:38:03.381
+Eso, en principio, puede ser una cosa así.
+
+00:38:06.065 --> 00:38:08.769
+Y en los ejercicios de interrupciones, el
+problema es el siguiente.
+
+00:38:09.149 --> 00:38:16.178
+Que cuando ocurre una interrupción, ¿cuál
+es lo único que yo sé a ciencia cierta
+
+00:38:16.198 --> 00:38:18.882
+cuando empiezo a ejecutar esta
+interrupción?
+
+00:38:20.380 --> 00:38:23.004
+Solamente sé el valor del registro CS.
+
+00:38:24.287 --> 00:38:26.230
+El registro de código.
+
+00:38:27.131 --> 00:38:29.355
+Es el único registro que sé cuál es su
+valor.
+
+00:38:29.675 --> 00:38:32.580
+Bueno, y el IP, pero el IP no tengo acceso
+a él.
+
+00:38:32.600 --> 00:38:33.281
+Acceso directo.
+
+00:38:34.303 --> 00:38:39.372
+Entonces, si yo quiero acceder a una
+variable memoria, lo que yo quisiera es
+
+00:38:39.452 --> 00:38:44.741
+que tanto el segmento de datos como el
+segmento de códigos estén mapeados
+
+00:38:44.761 --> 00:38:45.021
+directamente.
+
+00:38:45.828 --> 00:38:51.795
+a la misma región de la memoria, de tal
+manera que yo pueda acceder a una variable
+
+00:38:53.157 --> 00:38:57.542
+prefijando el segmento de código, que es
+el único que sé su valor.
+
+00:38:58.583 --> 00:39:03.670
+Porque supónganse, no es el caso de este
+ejercicio, que por algún lado del programa
+
+00:39:03.690 --> 00:39:10.758
+yo cambio el valor del registro de S para
+un valor mío que me interesa
+
+00:39:10.938 --> 00:39:12.240
+usar para alguna cosa.
+
+00:39:13.587 --> 00:39:14.829
+Y luego ocurre una interrupción.
+
+00:39:15.109 --> 00:39:19.394
+Si yo en ese momento quiero acceder a
+través de DS, si me lo cambiaron de lugar,
+
+00:39:19.454 --> 00:39:21.977
+estoy accediendo a una región de memoria
+que no era la que quería.
+
+00:39:22.839 --> 00:39:26.683
+Entonces, si yo supongo que tanto CS como
+DS apuntan a la misma región de la
+
+00:39:26.763 --> 00:39:31.249
+memoria, entonces si alguien me modifica
+DS y ocurre una interrupción, no importa
+
+00:39:31.309 --> 00:39:37.637
+porque yo puedo igual seguir usando CS que
+sé que tenía el valor original de DS.
+
+00:39:40.132 --> 00:39:46.062
+Entonces, es por esto que ahora para
+compilar tics++ lo único que voy a hacer
+
+00:39:46.362 --> 00:39:52.332
+es escribir inc workptr
+
+00:39:55.457 --> 00:39:56.920
+cs://tics
+
+00:40:01.948 --> 00:40:02.629
+O sea...
+
+00:40:05.765 --> 00:40:11.886
+Voy a modificar la palabra de memoria
+apuntada por la base, el segmento CS, que
+
+00:40:12.026 --> 00:40:16.502
+estoy suponiendo que era el mismo que el
+DS cuando se ensambló todo esto y se puso
+
+00:40:16.562 --> 00:40:17.445
+en memoria.
+
+00:40:18.370 --> 00:40:25.380
+Y en la ubicación tics, que es donde tengo
+reservada la memoria
+
+00:40:25.480 --> 00:40:28.344
+para mi variable de tics.
+
+00:40:28.765 --> 00:40:29.506
+Bien.
+
+00:40:29.526 --> 00:40:32.410
+Y esta es la única instrucción que preciso
+ejecutar en tics.
+
+00:40:32.611 --> 00:40:35.595
+Y lo que tengo que hacer después es
+retornar de la interrupción.
+
+00:40:36.236 --> 00:40:38.419
+Eso se hace con irret.
+
+00:40:39.541 --> 00:40:45.409
+No se olviden que las interrupciones no
+retornan con ret, retornan con irret,
+
+00:40:45.429 --> 00:40:46.791
+porque además...
+
+00:40:47.530 --> 00:40:47.870
+de
+
+00:40:49.112 --> 00:40:55.502
+quitar el CS y el IP, desplazamiento y
+offset de donde estaban cuando ocurrió la
+
+00:40:55.522 --> 00:40:57.505
+interrupción, también retiran las flags.
+
+00:40:59.267 --> 00:41:01.911
+Así que termino con esto y hago
+
+00:41:03.493 --> 00:41:03.834
+tiempo
+
+00:41:06.838 --> 00:41:13.889
+en P. Bien, y con eso termina
+
+00:41:13.969 --> 00:41:16.272
+la parte B de este ejercicio.
+
+00:41:20.285 --> 00:41:22.568
+Y vamos a ver la parte C.
+
+00:41:27.054 --> 00:41:30.980
+La parte C dice...
+
+00:41:31.000 --> 00:41:33.984
+Si la interrupción del reloj, la del
+tiempo,
+
+00:41:35.666 --> 00:41:36.327
+es la 9...
+
+00:41:41.234 --> 00:41:41.955
+O sea...
+
+00:41:47.099 --> 00:41:50.847
+La interrupción del temporizador
+
+00:41:54.756 --> 00:41:55.277
+es la 9.
+
+00:42:00.830 --> 00:42:06.222
+Y la rutina de tiempo se ensambla a partir
+de la dirección de memoria física.
+
+00:42:14.605 --> 00:42:21.032
+0x3340A Esta es la dirección de
+
+00:42:22.534 --> 00:42:29.542
+memoria absoluta donde se ensambló, se
+colocó
+
+00:42:29.562 --> 00:42:31.805
+en memoria esta rutina.
+
+00:42:33.367 --> 00:42:35.589
+Escriba el código assembler que instala la
+interrupción.
+
+00:42:36.791 --> 00:42:36.891
+Bien.
+
+00:42:36.911 --> 00:42:43.178
+Entonces, primero, esto es lo que iría
+acá, donde dice instalar interrupción.
+
+00:42:47.562 --> 00:42:49.464
+Es lo que voy a hacer ahora.
+
+00:42:49.484 --> 00:42:52.647
+Primero voy a escribir como uno, si no me
+dijeran
+
+00:42:53.909 --> 00:42:59.034
+dónde está la dirección exacta donde
+quiero, donde se coloca la rutina y
+
+00:42:59.074 --> 00:43:03.438
+simplemente quiero hacer un código que
+cuando lo ensamble ya instale la
+
+00:43:03.479 --> 00:43:07.443
+interrupción, lo que usaría serían las
+directivas segment y offset
+
+00:43:09.425 --> 00:43:13.949
+del ensamblador que ubican en qué segmento
+y en qué desplazamiento supone que está la
+
+00:43:14.050 --> 00:43:16.472
+rutina que quiero acceder.
+
+00:43:17.836 --> 00:43:22.561
+Para instalar las interrupciones hay que
+tener en cuenta dónde está el vector de
+
+00:43:22.601 --> 00:43:23.241
+interrupciones.
+
+00:43:23.441 --> 00:43:28.026
+Instalar una interrupción es simplemente
+ubicar en el vector de interrupciones la
+
+00:43:29.367 --> 00:43:30.889
+ubicación de la interrupción que quiero
+
+00:43:32.991 --> 00:43:39.417
+instalar y poner ahí el segmento de
+desplazamiento de donde arranca la rutina
+
+00:43:39.477 --> 00:43:41.038
+que atiende las interrupciones.
+
+00:43:42.239 --> 00:43:46.003
+Entonces recuerden que el vector de
+interrupciones
+
+00:43:47.671 --> 00:43:49.393
+si por acá están las direcciones altas y
+
+00:43:52.016 --> 00:43:58.783
+por acá las direcciones bajas de memoria,
+el vector de interrupciones ocupa
+
+00:43:59.144 --> 00:44:06.171
+las primeras 1024 bytes de
+
+00:44:06.391 --> 00:44:06.972
+la memoria.
+
+00:44:09.114 --> 00:44:11.036
+Los primeros 4 bytes
+
+00:44:13.519 --> 00:44:16.142
+son para la interrupción cero.
+
+00:44:18.232 --> 00:44:25.639
+los segundos 4 bytes para la interrupción
+1 y así sucesivamente hasta
+
+00:44:25.960 --> 00:44:33.667
+los del byte 1020, 1021, 1022 y 1023
+
+00:44:33.908 --> 00:44:41.435
+que ahí está el puntero a la interrupción
+255 y a su vez
+
+00:44:42.896 --> 00:44:44.458
+cada uno ocupa 4 bytes
+
+00:44:49.872 --> 00:44:51.754
+Primero,
+
+00:44:54.878 --> 00:44:59.865
+en la parte baja está el desplazamiento.
+
+00:44:59.885 --> 00:44:59.905
+Y
+
+00:45:05.933 --> 00:45:06.714
+en la parte alta
+
+00:45:10.499 --> 00:45:11.300
+está el segmento.
+
+00:45:12.121 --> 00:45:14.023
+Bien.
+
+00:45:14.043 --> 00:45:19.170
+Entonces lo que tengo que hacer para
+instalar la interrupción es...
+
+00:45:19.994 --> 00:45:24.944
+Guardar en el vector de interrupciones, en
+la posición 9 en este caso, porque me
+
+00:45:25.004 --> 00:45:26.647
+dicen que la interrupción del
+
+00:45:28.230 --> 00:45:30.435
+tiempo está en la interrupción 9.
+
+00:45:30.575 --> 00:45:30.715
+En
+
+00:45:32.398 --> 00:45:36.527
+la posición 9 de ese vector tengo que
+guardar el desplazamiento y el segmento de
+
+00:45:37.228 --> 00:45:38.130
+la rutina tiempo.
+
+00:45:39.312 --> 00:45:41.817
+Bien, para acceder...
+
+00:45:42.522 --> 00:45:47.609
+a la región de memoria baja, lo que tengo
+que hacer es colocar en algún registro de
+
+00:45:47.749 --> 00:45:52.195
+segmento el segmento que mapea la parte
+baja de la memoria, el segmento cero.
+
+00:45:53.436 --> 00:45:54.278
+Pero no puedo
+
+00:45:55.960 --> 00:45:58.143
+mover una constante a un registro de
+segmento.
+
+00:45:58.183 --> 00:46:02.488
+Lo tengo que hacer a través de, por
+ejemplo, un registro de uso general.
+
+00:46:02.649 --> 00:46:03.830
+Entonces puedo poner mov
+
+00:46:05.532 --> 00:46:05.572
+ax
+
+00:46:07.014 --> 00:46:07.615
+coma cero
+
+00:46:09.257 --> 00:46:09.778
+mov
+
+00:46:11.632 --> 00:46:14.515
+ES coma AX.
+
+00:46:15.175 --> 00:46:20.801
+Ahora ES está apuntando a esta región de
+la memoria, la parte baja de la memoria.
+
+00:46:20.841 --> 00:46:20.861
+Y
+
+00:46:26.406 --> 00:46:28.929
+como cada elemento ocupa 4
+
+00:46:30.810 --> 00:46:31.251
+bytes, en
+
+00:46:33.513 --> 00:46:39.358
+realidad si bien IRQ tiempo es la
+interrupción 9, yo puedo definirme otras
+
+00:46:39.439 --> 00:46:40.980
+constantes IRQ
+
+00:46:43.390 --> 00:46:44.952
+tiempo offset
+
+00:46:48.357 --> 00:46:48.557
+es
+
+00:46:50.820 --> 00:46:51.581
+IRQ tiempo
+
+00:46:56.188 --> 00:46:56.769
+por 4
+
+00:47:00.634 --> 00:47:05.180
+y IRQ tiempo
+
+00:47:07.844 --> 00:47:08.605
+segmento
+
+00:47:12.820 --> 00:47:13.782
+Es IRQ
+
+00:47:16.348 --> 00:47:16.708
+tiempo
+
+00:47:20.196 --> 00:47:22.040
+por 4 más 2.
+
+00:47:24.125 --> 00:47:27.592
+Bien.
+
+00:47:27.612 --> 00:47:32.162
+Entonces, lo que yo haría es un MOV.
+
+00:47:41.542 --> 00:47:43.044
+Vuelve de R, S,
+
+00:47:45.127 --> 00:47:45.648
+dos puntos
+
+00:47:48.993 --> 00:47:59.128
+y arreglo tiempo
+
+00:47:59.148 --> 00:47:59.569
+offset con
+
+00:48:04.115 --> 00:48:05.237
+offset tiempo.
+
+00:48:06.736 --> 00:48:10.101
+Acá sería si estuviera usando las
+directivas que me provee el ensamblador.
+
+00:48:10.161 --> 00:48:15.288
+OC tiempo ya ubica dónde estaría el
+desplazamiento de la rutina tiempo.
+
+00:48:17.211 --> 00:48:18.213
+De acuerdo al ensamblador.
+
+00:48:18.233 --> 00:48:18.613
+Y...
+
+00:48:27.226 --> 00:48:29.068
+Mod... ES dos puntos IRQ.
+
+00:48:30.090 --> 00:48:33.715
+Tiempo.
+
+00:48:33.735 --> 00:48:34.296
+Segment...
+
+00:48:37.820 --> 00:48:38.962
+con segment.
+
+00:48:45.411 --> 00:48:46.532
+Esto es lo que haría si yo
+
+00:48:47.834 --> 00:48:52.300
+no me hubieran dicho que lo tengo que
+poner exactamente en la dirección efectiva
+
+00:48:52.320 --> 00:48:54.263
+0x3340a.
+
+00:48:54.283 --> 00:49:01.313
+O sea que IRQ tiempo 11 es
+
+00:49:02.963 --> 00:49:05.365
+IRQ tiempo que es 9 por 4, o sea 36.
+
+00:49:05.566 --> 00:49:08.068
+Esto es la dirección 36.
+
+00:49:08.368 --> 00:49:14.494
+El desplazamiento 36 respecto del segmento
+ES.
+
+00:49:14.514 --> 00:49:16.756
+Y el segmento ES vale 0.
+
+00:49:17.837 --> 00:49:19.139
+Y por eso estoy apuntando
+
+00:49:20.360 --> 00:49:28.267
+por acá.
+
+00:49:28.287 --> 00:49:31.030
+En la dirección 36 está offset 0.
+
+00:49:33.490 --> 00:49:41.502
+Voy a poner offset de timer.
+
+00:49:41.522 --> 00:49:43.805
+Y acá segment de timer.
+
+00:49:43.845 --> 00:49:45.187
+La 38.
+
+00:49:46.429 --> 00:49:50.576
+Que es IRQ tiempo, que es 9 por 4, 36, más
+2, 38.
+
+00:49:51.216 --> 00:49:52.258
+Bien.
+
+00:49:53.386 --> 00:49:57.712
+Pero el ejercicio en particular ya me está
+diciendo en qué dirección ponerlo así que
+
+00:49:57.973 --> 00:50:01.918
+no voy a usar estas directivas offset
+tiempo y segment tiempo sino que tengo que
+
+00:50:01.978 --> 00:50:02.980
+ponerlas constantes.
+
+00:50:03.681 --> 00:50:05.984
+Entonces para eso tengo que separar la
+
+00:50:07.506 --> 00:50:08.968
+dirección efectiva
+
+00:50:11.332 --> 00:50:19.343
+que era 0x3340a en un segmento y un
+desplazamiento.
+
+00:50:19.711 --> 00:50:23.956
+Y bueno, la manera más fácil, ustedes
+recuerden que la dirección efectiva se
+
+00:50:23.996 --> 00:50:28.602
+calcula como un segmento por 16 más el
+desplazamiento.
+
+00:50:30.485 --> 00:50:36.172
+Entonces ustedes ya saben que el
+desplazamiento siempre tiene los 4 bits
+
+00:50:36.392 --> 00:50:41.078
+menos significativos de la dirección
+efectiva.
+
+00:50:42.070 --> 00:50:46.634
+Ese es el desplazamiento y el segmento
+siempre tiene que tener si o si los 4 bits
+
+00:50:46.774 --> 00:50:49.357
+más significativos de la dirección
+efectiva.
+
+00:50:49.377 --> 00:50:54.682
+Y los del medio pueden estar tanto en el
+desplazamiento como en el segmento, a
+
+00:50:54.702 --> 00:50:55.482
+gusto de cada uno.
+
+00:50:55.843 --> 00:50:58.665
+Pero en realidad en este caso el más
+sencillo es decir que el segmento
+
+00:51:01.468 --> 00:51:06.052
+puedo poner 0x3340 y el desplazamiento
+
+00:51:09.515 --> 00:51:11.537
+que sea simplemente 0xa.
+
+00:51:12.783 --> 00:51:18.771
+De tal manera que si yo hago segmento por
+16, corro los cuatro lugares a la
+
+00:51:18.811 --> 00:51:19.212
+izquierda,
+
+00:51:21.475 --> 00:51:28.104
+y a eso le agrego el desplazamiento, y eso
+forma la dirección 0X3340A.
+
+00:51:30.768 --> 00:51:35.314
+Así que acá, como va el desplazamiento,
+pondría 0XA.
+
+00:51:38.112 --> 00:51:44.440
+y acá como va el segmento pondría 0x3340.
+
+00:51:45.141 --> 00:51:47.264
+Así que este código
+
+00:51:49.647 --> 00:51:50.048
+iría
+
+00:51:51.590 --> 00:51:53.813
+acá.
+
+00:51:55.034 --> 00:52:01.523
+Si la máquina fuese no dedicada, no es
+este caso, en la instalación de las
+
+00:52:01.563 --> 00:52:07.090
+interrupciones antes habría que
+deshabilitarla porque no sabría si
+
+00:52:08.183 --> 00:52:13.235
+si estaban habilitadas o no, y si llego a
+toquetear por acá el vector y voy por la
+
+00:52:13.255 --> 00:52:15.781
+mitad y ocurre una interrupción, podría
+ser una catástrofe.
+
+00:52:17.224 --> 00:52:23.779
+Así que con esto terminamos el ejercicio 3
+del práctico 10.
+

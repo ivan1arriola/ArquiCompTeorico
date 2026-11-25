@@ -1,0 +1,6432 @@
+WEBVTT
+
+00:00:00.031 --> 00:00:04.888
+Ejemplito más para fijar ideas, porque de
+hecho, una vez que aprenden a compilar
+
+00:00:04.928 --> 00:00:09.805
+cualquiera de estas construcciones, pueden
+compilar todas.
+
+00:00:10.713 --> 00:00:12.055
+Era el caso de un while.
+
+00:00:12.075 --> 00:00:16.583
+En este caso también pongo una etiqueta al
+principio del while, que es a donde voy a
+
+00:00:16.623 --> 00:00:19.267
+saltar mientras no se cumpla la condición.
+
+00:00:19.948 --> 00:00:24.216
+De vuelta, lo que yo quiero es, si la
+condición no se cumple, saltearme todo el
+
+00:00:24.256 --> 00:00:25.518
+código asociado al while.
+
+00:00:25.538 --> 00:00:29.945
+Y por lo tanto, acá había puesto i menor
+que n. Por lo tanto, acá yo hago una
+
+00:00:29.985 --> 00:00:33.531
+comparación entre i y n, que va a afectar
+las flags.
+
+00:00:33.511 --> 00:00:38.259
+Y en vez de saltar si es menor, pongo la
+condición opuesta que es saltar si es
+
+00:00:38.319 --> 00:00:39.180
+mayor o igual.
+
+00:00:39.521 --> 00:00:44.169
+O sea que si i es mayor o igual a n, en
+ese caso saltaría al fin del bucle.
+
+00:00:44.810 --> 00:00:48.576
+Si no, ejecuto el código y otra vez no se
+olviden de hacer un salto para acá arriba
+
+00:00:48.656 --> 00:00:54.646
+otra vez para que vuelva a testear la
+condición.
+
+00:00:54.666 --> 00:00:58.472
+Bueno, después de que vimos eso,
+arrancamos a ver ya cómo sería...
+
+00:00:58.874 --> 00:01:01.337
+Ya sabemos compilar un trozo de código en
+alto nivel.
+
+00:01:01.738 --> 00:01:07.366
+Pasamos al siguiente estadio que viene a
+ser compilar una función.
+
+00:01:07.746 --> 00:01:10.950
+El ejemplito que habíamos agarrado era uno
+muy sencillo.
+
+00:01:10.971 --> 00:01:16.358
+Era la función len que calcula a largo un
+string, suponiendo que el string es un
+
+00:01:16.378 --> 00:01:18.361
+arreglo de caracteres
+
+00:01:19.943 --> 00:01:20.123
+de bytes.
+
+00:01:20.103 --> 00:01:22.507
+y que termina con un carácter de nulo.
+
+00:01:23.028 --> 00:01:27.495
+O sea, un ASCII Z. Los que vieron el curso
+previamente, como un string de tipo ASCII
+
+00:01:27.515 --> 00:01:30.760
+Z. O sea, que termina con un nulo.
+
+00:01:30.780 --> 00:01:37.270
+Entonces, siempre que quieran implementar
+algo en 8086 en Assembler, no se tiren
+
+00:01:37.310 --> 00:01:41.717
+directo a escribir de una el código en
+Assembler, sino que primero escriban el
+
+00:01:41.797 --> 00:01:43.921
+código en un lenguaje de alto nivel.
+
+00:01:44.261 --> 00:01:46.785
+Por ejemplo, en este caso es Pascal, pero
+podría haber sido C.
+
+00:01:47.558 --> 00:01:52.306
+Y recién después, en sample, en el código
+en alto nivel, como ustedes ya saben, son
+
+00:01:52.366 --> 00:01:57.053
+compiladores manuales, van compilando
+recién después de que tienen el código en
+
+00:01:57.113 --> 00:01:58.976
+alto nivel y que saben que esto está
+funcionando.
+
+00:02:00.118 --> 00:02:05.246
+Porque es mucho más difícil ver si hay un
+error, encontrarlo, si uno de derecho se
+
+00:02:05.446 --> 00:02:07.069
+tira a escribir el código en assembler.
+
+00:02:08.180 --> 00:02:13.169
+Bueno, en este casito tengo un string que
+va a estar en algún lugar de la memoria.
+
+00:02:13.189 --> 00:02:17.517
+Veo que está definido como un arreglo de
+caracteres por ahí.
+
+00:02:18.018 --> 00:02:18.920
+Lo que me va a llegar
+
+00:02:20.443 --> 00:02:23.749
+no es una copia del string, sino un
+puntero al string.
+
+00:02:23.769 --> 00:02:28.197
+O sea, lo que me va a llegar es la
+dirección donde comienza el string.
+
+00:02:28.919 --> 00:02:33.767
+Y luego tengo una variable interna por acá
+llamada iterstr que lo que hago es la
+
+00:02:33.807 --> 00:02:39.736
+inicializo con cero y hasta que no sea
+nulo voy sumando uno a esta variable y me
+
+00:02:39.836 --> 00:02:45.244
+fijo el contenido del índice iterstr
+décimo a partir de
+
+00:02:46.486 --> 00:02:49.811
+la base que fue lo que me pasaron, el
+puntero al comienzo del string que fue lo
+
+00:02:49.831 --> 00:02:50.893
+que le pasaron a la función.
+
+00:02:51.494 --> 00:02:53.096
+Y eso es lo que retorno como la función.
+
+00:02:53.617 --> 00:02:56.682
+Entonces cuando pasamos esto a assembler,
+
+00:02:58.028 --> 00:03:02.876
+Primero definimos fuera del dominio de
+cualquier procedimiento, o sea, por fuera
+
+00:03:02.916 --> 00:03:05.881
+definimos la constante null, que era igual
+a cero.
+
+00:03:05.901 --> 00:03:05.921
+Y
+
+00:03:07.784 --> 00:03:12.211
+acá esto me lo dicen como tiene que ser la
+interfaz con las funciones.
+
+00:03:12.552 --> 00:03:15.637
+En este caso la interfaz va a ser a través
+de registros.
+
+00:03:17.279 --> 00:03:19.463
+Cuando me llamen al procedimiento len...
+
+00:03:20.101 --> 00:03:27.208
+El desplazamiento del string respecto al
+segmento DS viene dado en el registro BX.
+
+00:03:27.348 --> 00:03:32.393
+Eso me lo dijeron cuando me dijeron
+compile esto en Assemble 8086, suponga que
+
+00:03:32.453 --> 00:03:35.596
+el desplazamiento del string viene en el
+registro BX.
+
+00:03:35.636 --> 00:03:39.840
+Y en este caso asumimos que, dado que
+todas las direcciones de memoria son
+
+00:03:41.402 --> 00:03:43.744
+de 20 bits, el desplazamiento es de
+solamente 16 bits.
+
+00:03:44.024 --> 00:03:45.906
+Tiene que ser una dirección segmentada.
+
+00:03:46.190 --> 00:03:49.894
+Por lo tanto, acá, si no me dicen nada,
+voy a asumir que es el segmento de este,
+
+00:03:49.934 --> 00:03:51.075
+que es el segmento de los datos.
+
+00:03:53.117 --> 00:03:56.361
+Y también me dicen que el resultado lo voy
+a devolver en el registro de i.
+
+00:03:57.742 --> 00:04:00.885
+Entonces, ahora sí puedo hacer la
+compilación uno a uno del código.
+
+00:04:02.107 --> 00:04:05.450
+La función llamada blend, digo que es un
+procedimiento, no le digo que es far.
+
+00:04:06.752 --> 00:04:09.995
+Y por defecto, nosotros en ese caso vamos
+a asumir que es un procedimiento near, o
+
+00:04:10.115 --> 00:04:14.580
+sea que está en el mismo segmento, el
+llamador y la función están en el mismo
+
+00:04:14.660 --> 00:04:15.741
+segmento de código.
+
+00:04:16.750 --> 00:04:21.055
+Y bueno, y la asignación que voy a hacer
+era que len str, creo que se llamaba la
+
+00:04:21.095 --> 00:04:25.901
+variable, o iter str, le voy a asociar el
+registro de i.
+
+00:04:26.141 --> 00:04:31.227
+Voy a hacer esa asignación de variables de
+que la variable iter str es el registro de
+
+00:04:31.367 --> 00:04:32.969
+i.
+
+00:04:33.009 --> 00:04:36.874
+Por lo tanto, lo primero que había en el
+código era inicializaba la variable iter
+
+00:04:37.114 --> 00:04:37.815
+str en cero.
+
+00:04:37.855 --> 00:04:41.980
+Eso yo lo escribo como un sort de di con
+di, que pone el registro en cero.
+
+00:04:42.380 --> 00:04:45.424
+Otra opción podría haber puesto mob de i
+coma cero.
+
+00:04:45.742 --> 00:04:49.588
+pero esa instrucción es un poquito más
+costosa en tiempo de cómputo que esta y
+
+00:04:49.628 --> 00:04:50.810
+por lo tanto me conviene usar esta.
+
+00:04:51.751 --> 00:04:55.818
+Luego viene la compilación de un while,
+que fue lo que vimos recién, que lo que
+
+00:04:55.838 --> 00:05:02.869
+tenía que hacer era comparar el contenido
+de la posición iter str décima del
+
+00:05:02.889 --> 00:05:03.310
+string.
+
+00:05:03.891 --> 00:05:08.598
+Como yo sé que la base del string, o sea,
+donde comienza el string, está apuntado
+
+00:05:08.698 --> 00:05:11.783
+por bx, puedo hacer direccionamiento
+
+00:05:12.218 --> 00:05:16.844
+indirecto utilizando BX como base y DI
+como desplazamiento y
+
+00:05:18.807 --> 00:05:23.533
+sabemos de que implícitamente va a usar el
+registro de segmento DS.
+
+00:05:23.893 --> 00:05:30.081
+Por lo tanto, esto va a comparar la
+dirección segmentada DS dos puntos BX más
+
+00:05:30.121 --> 00:05:32.104
+DI con la constante nulo.
+
+00:05:32.525 --> 00:05:37.972
+Como esa constante podría ser tanto de 8
+como de 16 bits, le tengo que decir con el
+
+00:05:38.032 --> 00:05:39.694
+prefijo byte PTR
+
+00:05:39.674 --> 00:05:44.985
+que con la directiva IPTR le digo que en
+realidad estoy accediendo a un byte y que
+
+00:05:45.005 --> 00:05:49.515
+esta comparación quiera que sea de 8 bits
+o sea de un byte y no de una palabra
+
+00:05:51.259 --> 00:05:53.363
+luego pongo la condición opuesta o sea
+
+00:05:53.765 --> 00:05:55.668
+No, en este caso no puse, perdón.
+
+00:05:55.688 --> 00:05:57.270
+Puse la condición por igual.
+
+00:05:57.350 --> 00:05:57.991
+O sea, salto.
+
+00:05:58.091 --> 00:05:59.814
+Es como que hubiera puesto un break en el
+while.
+
+00:06:00.095 --> 00:06:01.657
+Si son iguales, voy a fin.
+
+00:06:01.677 --> 00:06:03.540
+O sea que si es nulo, voy a fin.
+
+00:06:04.141 --> 00:06:07.325
+Si no, incremento el desplazamiento un
+lugar.
+
+00:06:07.365 --> 00:06:09.769
+Porque estoy recorriendo el string de un
+byte por vez.
+
+00:06:10.350 --> 00:06:12.113
+Y vuelvo al while.
+
+00:06:12.133 --> 00:06:13.274
+Y otra vez puedo hacer la comparación.
+
+00:06:13.294 --> 00:06:18.422
+Y así sucesivamente hasta que en algún
+momento, acá esta comparación de true...
+
+00:06:18.993 --> 00:06:25.726
+Porque el carácter diésimo, digamos, es
+nulo y por lo tanto salgo por el while y
+
+00:06:25.907 --> 00:06:32.059
+ya retorno de la rutina y el contenido, en
+este caso, dado que hice la asociación de
+
+00:06:32.079 --> 00:06:36.849
+la variable iter str, dije que era di, que
+era justo lo que quería devolver, ya me
+
+00:06:36.889 --> 00:06:38.993
+quedé y no tengo que hacer nada más.
+
+00:06:42.365 --> 00:06:47.937
+Después vimos cómo era que podía invocar a
+la función de acuerdo a la interfaz que se
+
+00:06:47.977 --> 00:06:52.687
+había definido cuando recién implementé la
+función.
+
+00:06:52.727 --> 00:06:57.798
+Vi que en BX tenía que ir el
+desplazamiento del string respecto de DS.
+
+00:06:58.560 --> 00:07:00.103
+Eso lo hago utilizando...
+
+00:07:00.455 --> 00:07:05.983
+la directiva offset del ensamblador que me
+va a devolver cuál es el desplazamiento
+
+00:07:06.003 --> 00:07:12.371
+que el ensamblador entiende que tiene este
+string respecto de DS.
+
+00:07:14.034 --> 00:07:19.381
+Luego llamo a la función len y la interfaz
+me decía que retornaba en DI el resultado.
+
+00:07:19.441 --> 00:07:21.484
+Podría compararlo, hacer lo que quisiera.
+
+00:07:22.375 --> 00:07:26.500
+Importante en este caso recordar de que,
+como yo dije que era un string ascii z,
+
+00:07:27.881 --> 00:07:29.083
+tiene que terminar con un nulo.
+
+00:07:29.123 --> 00:07:32.226
+Si no termina con un nulo, esta rutina va
+a seguir buscando hasta que en algún
+
+00:07:32.286 --> 00:07:35.330
+momento encuentre un byte que sea nulo,
+que puede estar en cualquier lado.
+
+00:07:36.851 --> 00:07:40.736
+Ahora, si yo no tengo definido el string
+dentro de mi propio programa, sino que me
+
+00:07:40.796 --> 00:07:44.500
+dicen que está en alguna ubicación, tengo
+que ver cómo hacer para pasarle los
+
+00:07:44.580 --> 00:07:46.122
+argumentos a la función.
+
+00:07:46.658 --> 00:07:50.924
+que no fue definida así, sino que me
+dijeron está en tal lugar.
+
+00:07:51.465 --> 00:07:55.731
+Por ejemplo, si me dicen que el string
+está en la dirección segmentada 102.1000,
+
+00:07:56.452 --> 00:08:01.038
+tengo que cargar en el registro DS el
+valor 100 y en el registro BX el valor
+
+00:08:01.178 --> 00:08:01.459
+1000.
+
+00:08:02.680 --> 00:08:08.408
+Entonces pongo 1000 en BX, por ejemplo,
+100 en AX y ahí recién cargo el registro
+
+00:08:08.468 --> 00:08:09.630
+DS con 100.
+
+00:08:10.271 --> 00:08:13.375
+No puedo cargarle al registro DS una
+constante, pero sí le puedo cargar un
+
+00:08:13.395 --> 00:08:14.657
+registro como AX.
+
+00:08:14.789 --> 00:08:17.672
+Que es lo que hago y ahí llamo a la
+función.
+
+00:08:17.692 --> 00:08:22.518
+Y la última opción es que me digan que en
+vez de darme la dirección segmentada, me
+
+00:08:22.578 --> 00:08:25.421
+dicen que el string está en una dirección
+absoluta.
+
+00:08:25.441 --> 00:08:27.564
+Ya una dirección de 20 bits.
+
+00:08:27.604 --> 00:08:30.807
+En ese caso lo que hago es, de vuelta lo
+tengo que partir en un segmento y un
+
+00:08:30.827 --> 00:08:31.488
+desplazamiento.
+
+00:08:32.509 --> 00:08:38.076
+Y en este caso digo que el desplazamiento
+es 5 y en AX cargo el segmento 9876 en
+
+00:08:38.156 --> 00:08:41.860
+hexadecimal y eso es lo que cargo en DS y
+ahí llamo a la función.
+
+00:08:42.768 --> 00:08:46.680
+Así que ahí serían tres maneras distintas
+de llamar a la función, suponiendo la
+
+00:08:46.720 --> 00:08:52.900
+interfaz en la cual lo que recibo yo es el
+desplazamiento en BX y en DI retorno en
+
+00:08:53.080 --> 00:08:53.622
+largo.
+
+00:08:57.449 --> 00:09:01.455
+Después vimos que en realidad los
+argumentos puede ser que en algunos casos
+
+00:09:01.515 --> 00:09:04.640
+me los pasen por registro, como en el
+ejemplito este, pero también puede ser que
+
+00:09:04.660 --> 00:09:09.367
+me los pasen a través del stack, que es
+bastante común y muchas veces es la única
+
+00:09:09.427 --> 00:09:09.727
+manera.
+
+00:09:09.767 --> 00:09:13.673
+Si tengo muchos parámetros a la función o
+la función retorna también muchos
+
+00:09:13.813 --> 00:09:18.460
+resultados como retorno, no me van a dar
+los registros para guardar los resultados.
+
+00:09:18.480 --> 00:09:22.486
+En ese caso tengo que usar alguna otra
+estructura y la que nos sirve más para
+
+00:09:22.526 --> 00:09:25.330
+este caso es el stack en el cual yo puedo
+
+00:09:25.310 --> 00:09:29.555
+colocar ahí la cantidad de parámetros que
+yo quiera de entrada y después de que se
+
+00:09:29.575 --> 00:09:33.519
+evalúe la función podría retirar la
+cantidad de resultados de acuerdo a lo que
+
+00:09:33.559 --> 00:09:34.701
+la funcionaba.
+
+00:09:35.121 --> 00:09:35.882
+En este ejemplito,
+
+00:09:37.584 --> 00:09:41.328
+suponiendo ahora que los parámetros se van
+a pasar por el stack, lo que tendría que
+
+00:09:41.428 --> 00:09:46.394
+pasarle, en este caso ya no le estoy
+pasando, la interfala cambió un poquito y
+
+00:09:46.534 --> 00:09:49.798
+le estoy pasando no solo el desplazamiento
+respecto de
+
+00:09:50.234 --> 00:09:53.758
+DS, sino que además le estoy pasando el
+segmento.
+
+00:09:53.778 --> 00:09:57.762
+O sea, puedo suponer de que este string
+puede estar en cualquier lugar de la
+
+00:09:57.822 --> 00:10:02.467
+memoria, no solo en el registro DS actual.
+
+00:10:02.647 --> 00:10:07.593
+Entonces lo que hago es utilizar la
+directiva segment para obtener cuál es el
+
+00:10:07.673 --> 00:10:12.658
+segmento del string y pujeo ese valor.
+
+00:10:12.678 --> 00:10:16.202
+Y luego obtengo cuál es el offset del
+string, pujeo el offset, por lo tanto en
+
+00:10:16.222 --> 00:10:17.423
+el stack quedó
+
+00:10:17.943 --> 00:10:23.033
+Primero el segmento, luego el
+desplazamiento y luego el call length va a
+
+00:10:23.093 --> 00:10:27.862
+dejar en el tope del stack la dirección de
+retorno del llamador.
+
+00:10:27.882 --> 00:10:27.902
+Y
+
+00:10:29.525 --> 00:10:32.812
+como estoy suponiendo que el resultado me
+lo devuelven también por el stack, a la
+
+00:10:32.872 --> 00:10:34.635
+salida debería ser algo tipo un pop.
+
+00:10:34.936 --> 00:10:38.581
+algún registro o alguna cosa para operar
+con el resultado.
+
+00:10:40.204 --> 00:10:44.210
+Estos dos casos eran similares,
+simplemente que en vez de utilizar las
+
+00:10:44.250 --> 00:10:47.875
+directivas segment y offset me lo están
+dando como los ejemplos anteriores que me
+
+00:10:47.895 --> 00:10:51.020
+dan la dirección segmentada o absoluta del
+string.
+
+00:10:52.442 --> 00:10:57.349
+Ahora, si yo tengo eso, el cuerpo del
+programa en sí
+
+00:10:57.616 --> 00:10:59.579
+El que había implementado en principio no
+cambia.
+
+00:11:00.681 --> 00:11:04.307
+Podría mantenerse como estaba, pero tengo
+que cambiar como es el manejo de los
+
+00:11:04.347 --> 00:11:04.788
+parámetros.
+
+00:11:05.048 --> 00:11:06.250
+Los de entrada y los de salida.
+
+00:11:07.492 --> 00:11:12.079
+Para el caso de los parámetros de entrada,
+hay que acordarse siempre que en el tope
+
+00:11:12.100 --> 00:11:15.505
+de la pila, cuando alguien llama una
+función, no va a estar el último parámetro
+
+00:11:15.545 --> 00:11:19.592
+que se pusió ahí, sino que va a estar la
+dirección de retorno del llamador.
+
+00:11:20.413 --> 00:11:21.675
+Y eso no hay que olvidárselo.
+
+00:11:21.715 --> 00:11:24.720
+Entonces lo que hago primero en este
+ejemplito es...
+
+00:11:24.700 --> 00:11:26.724
+Poner en AX la dirección de retorno.
+
+00:11:26.764 --> 00:11:30.592
+Ahora sí puedo obtener el desplazamiento y
+el offset.
+
+00:11:30.772 --> 00:11:32.376
+Cada uno de los registros que le
+corresponda.
+
+00:11:32.416 --> 00:11:35.181
+En BX, que era el desplazamiento que tenía
+en mi programa original.
+
+00:11:35.201 --> 00:11:38.167
+Y en DS, para que utilice el segmento de
+datos.
+
+00:11:39.169 --> 00:11:41.454
+Ahora sí va todo el bloque del programita.
+
+00:11:41.494 --> 00:11:43.418
+Igual a como estaba, no lo toqué esto.
+
+00:11:43.820 --> 00:11:48.045
+Y lo que tengo que hacer ahora es dejar en
+el stack primero el resultado.
+
+00:11:48.065 --> 00:11:51.570
+En este caso solo hay un valor de retorno.
+
+00:11:51.650 --> 00:11:52.391
+Podría tener varios.
+
+00:11:52.431 --> 00:11:54.053
+En ese caso tendría varios push.
+
+00:11:54.493 --> 00:11:57.577
+En este caso guardo el resultado que era
+de Y.
+
+00:11:57.998 --> 00:12:02.403
+Y luego tengo que volver a colocar el
+estado anterior que es la dirección de
+
+00:12:02.483 --> 00:12:02.804
+retorno.
+
+00:12:02.844 --> 00:12:06.468
+En este caso lo que tengo que dejar otra
+vez es la dirección de retorno para poder
+
+00:12:06.528 --> 00:12:11.194
+hacer un read y que ese read quite otra
+vez lo que había acá.
+
+00:12:11.275 --> 00:12:14.342
+en AX, que era la dirección de retorno y
+pueda volver al llamador.
+
+00:12:17.148 --> 00:12:22.119
+Y esto está muy bien, pero es medio
+chancho en el sentido de que rompe varios,
+
+00:12:22.139 --> 00:12:24.023
+el valor de los registros los pierde.
+
+00:12:24.784 --> 00:12:28.272
+Dado que lo primero que hace son tres POP,
+estos tres POP,
+
+00:12:28.893 --> 00:12:32.997
+quitan del stack los valores que habían y
+los colocan en estos registros.
+
+00:12:33.098 --> 00:12:37.382
+AX, DX y DS fue lo que yo usé y por lo
+tanto estoy perdiendo el valor de estos
+
+00:12:37.422 --> 00:12:37.823
+registros.
+
+00:12:38.484 --> 00:12:42.188
+El valor que tenía originalmente los perdí
+porque al hacerles pop les sobre escribo
+
+00:12:42.228 --> 00:12:44.630
+el valor con lo que haya en el tope de la
+pila en ese momento.
+
+00:12:45.431 --> 00:12:50.316
+Además de eso, este programita borra DI,
+porque la instrucción siguiente hace un
+
+00:12:50.377 --> 00:12:52.639
+sort DI con DI, por lo tanto borra DI.
+
+00:12:53.530 --> 00:12:57.635
+Así que perdí estos cuatro registros AX,
+BX, DS y DI.
+
+00:12:57.655 --> 00:13:00.918
+Ya no tienen el valor que tenían cuando la
+función fue llamada.
+
+00:13:00.978 --> 00:13:02.860
+Muchas veces yo quiero mantener esos
+valores.
+
+00:13:02.980 --> 00:13:03.461
+Para eso,
+
+00:13:05.103 --> 00:13:06.164
+lo que habíamos visto era
+
+00:13:07.886 --> 00:13:12.231
+que podíamos, por ejemplo, usar el
+registro BP y sacarle provecho a eso.
+
+00:13:12.251 --> 00:13:15.394
+El registro BP era el puntero a la base de
+la pila.
+
+00:13:15.534 --> 00:13:18.778
+Esa era la personalidad que tenía el
+registro BP.
+
+00:13:18.995 --> 00:13:24.446
+Entonces, la idea en este esquema es más o
+menos siempre el mismo, si utilizan BP, es
+
+00:13:24.486 --> 00:13:28.074
+que cuando arranca la función, el
+procedimiento que quieren implementar,
+
+00:13:28.114 --> 00:13:32.022
+para cual quieren mantener el estado de
+los registros, lo primero que hacen es
+
+00:13:32.082 --> 00:13:33.666
+guardar BP en el stack.
+
+00:13:33.686 --> 00:13:37.473
+O sea, guarda el valor de BP original en
+el stack para poder recuperarlo después y
+
+00:13:37.493 --> 00:13:38.235
+no perderlo.
+
+00:13:39.160 --> 00:13:44.107
+Luego colocan en BP el valor actual del
+puntero del stack, del stack pointer.
+
+00:13:44.487 --> 00:13:50.175
+Y a partir de ese momento es como que
+dejan fijado una fichita, dejan una
+
+00:13:50.256 --> 00:13:50.756
+marquita,
+
+00:13:51.978 --> 00:13:52.879
+etcétera, del stack.
+
+00:13:54.441 --> 00:13:55.403
+Por acá tienen datos.
+
+00:13:55.863 --> 00:13:56.644
+Puyean BP.
+
+00:13:58.988 --> 00:14:01.031
+SP queda apuntando a BP en ese momento.
+
+00:14:01.051 --> 00:14:05.657
+Y ahora cuando hacen mod BP, SP, hacen que
+BP quede apuntado.
+
+00:14:07.021 --> 00:14:09.085
+ahí planchado apuntando a este lugar.
+
+00:14:09.445 --> 00:14:12.691
+Entonces, a partir de ese momento, ustedes
+tienen acceso de acá para arriba, pueden
+
+00:14:12.771 --> 00:14:17.519
+ver todos los parámetros de la función que
+fue llamada, del procedimiento que fue
+
+00:14:17.579 --> 00:14:17.820
+llamado.
+
+00:14:17.880 --> 00:14:21.366
+Ustedes saben dónde están parados y, por
+lo tanto, pueden ver los valores que hay
+
+00:14:21.386 --> 00:14:22.768
+en la memoria de acá para arriba.
+
+00:14:24.048 --> 00:14:28.973
+Entonces, a partir de ese momento que
+cargué en BP el valor de SP, ahora sí
+
+00:14:29.113 --> 00:14:32.696
+puedo pushear todos los registros que voy
+a usar en mi rutina.
+
+00:14:32.716 --> 00:14:36.520
+A veces ustedes no están del todo seguros
+cuáles registros van a usar cuando están
+
+00:14:36.600 --> 00:14:37.501
+haciendo esta compilación.
+
+00:14:37.541 --> 00:14:42.766
+Se dejan un huequito y después van
+agregando los push que realmente van a
+
+00:14:42.846 --> 00:14:44.688
+usar según los registros que van a usar.
+
+00:14:45.308 --> 00:14:48.852
+Ya les conviene ir mirando y a veces ya
+saben que van a usar DS, por ejemplo,
+
+00:14:48.872 --> 00:14:49.832
+entonces ya lo van poniendo.
+
+00:14:49.953 --> 00:14:53.616
+Pero si se olvidan de alguno, después lo
+vuelven a poner y no hay ningún problema.
+
+00:14:54.001 --> 00:14:58.545
+En este caso, habíamos visto que usábamos
+DS, BX y DI, que eran los que rompía, así
+
+00:14:58.585 --> 00:15:01.328
+que los puyeo, así guardo el valor
+original.
+
+00:15:01.848 --> 00:15:03.269
+DS, DBX, DDI.
+
+00:15:04.891 --> 00:15:11.397
+Y luego, para cargar los valores, utilizo
+el hecho de que BP está apuntando a este
+
+00:15:11.477 --> 00:15:12.117
+lugar fijo.
+
+00:15:12.538 --> 00:15:15.961
+Y por lo tanto, en mi ejemplito, yo tengo
+arriba la dirección de retorno.
+
+00:15:16.001 --> 00:15:19.504
+Luego acá tenía, creo que era el segmento.
+
+00:15:19.524 --> 00:15:19.544
+Y
+
+00:15:21.105 --> 00:15:24.008
+acá el offset, al revés, no me acuerdo del
+llamador, a ver.
+
+00:15:26.620 --> 00:15:28.643
+El segmento lo tenía acá arriba y
+
+00:15:29.924 --> 00:15:31.186
+acá tenía el desplazamiento
+
+00:15:32.868 --> 00:15:33.509
+en el llamador.
+
+00:15:33.929 --> 00:15:37.113
+Entonces yo sé que BP apunta a BP.
+
+00:15:37.934 --> 00:15:43.441
+Acá el segmento, cuando no nombro nada,
+cuando no prefijo nada, como estoy usando
+
+00:15:43.541 --> 00:15:45.984
+BP, va a usar el segmento de stack, el SS.
+
+00:15:46.164 --> 00:15:51.531
+Por lo tanto, este modo BX, BP más 6, lo
+que está haciendo es...
+
+00:15:51.511 --> 00:15:57.160
+Viendo a dónde está apuntado SS2.bp, que
+apunta a BP, le sumo dos lugares en la
+
+00:15:57.180 --> 00:16:01.326
+dirección de retorno, dos lugares más es
+el desplazamiento y dos lugares más es el
+
+00:16:01.346 --> 00:16:01.847
+segmento.
+
+00:16:01.867 --> 00:16:07.075
+O sea que BP más 6 me devuelve el valor
+del segmento que había puesto como
+
+00:16:07.115 --> 00:16:08.757
+argumento, como parámetro de la función.
+
+00:16:09.559 --> 00:16:10.380
+Sería el procedimiento.
+
+00:16:11.061 --> 00:16:15.888
+Ahí lo cargo en DS, luego hago lo mismo,
+pero con BP más 4, ahí obtengo el
+
+00:16:15.928 --> 00:16:20.235
+desplazamiento, ya lo cargo en BX y ahí
+arranco el mismo programita que tenía hoy.
+
+00:16:20.789 --> 00:16:21.832
+Sigue igual como estaba.
+
+00:16:22.795 --> 00:16:26.325
+Y la parte final es en la cual tengo que
+acomodar el stack.
+
+00:16:26.345 --> 00:16:27.910
+Acomodar el stack quiere decir,
+
+00:16:30.437 --> 00:16:35.271
+si yo voy a retornar, me vinieron n
+parámetros y voy a devolver m parámetros,
+
+00:16:35.909 --> 00:16:39.813
+resultados, tengo que acomodar el stack
+para que la dirección de retorno quede
+
+00:16:40.213 --> 00:16:42.556
+justo después del último parámetro que voy
+a devolver.
+
+00:16:43.356 --> 00:16:48.201
+En este caso recibía dos argumentos que
+era segmento y desplazamiento y devolvía
+
+00:16:48.662 --> 00:16:51.124
+una variable de retorno que era el largo.
+
+00:16:51.705 --> 00:16:56.249
+Por lo tanto, la dirección de retorno en
+realidad tiene que estar dos lugares más
+
+00:16:56.269 --> 00:16:57.951
+arriba, o sea, un lugar más arriba en el
+stack.
+
+00:16:58.231 --> 00:17:01.935
+Eso es dos bytes más arriba, dos
+direcciones más arriba.
+
+00:17:02.776 --> 00:17:04.077
+Entonces lo que hago ahí es
+
+00:17:07.921 --> 00:17:11.086
+Primero, en este caso, el resultado que
+está en DI lo deja
+
+00:17:13.309 --> 00:17:16.994
+en lo que era donde estuvo el primer
+parámetro que pasé.
+
+00:17:17.034 --> 00:17:18.536
+Ahí pongo el primer resultado.
+
+00:17:18.797 --> 00:17:20.579
+En este caso solo tengo uno, así que hago
+eso.
+
+00:17:20.599 --> 00:17:23.083
+BP más 6, que antes tenía el segmento.
+
+00:17:23.103 --> 00:17:26.588
+Ahora le cargo DI, que es el largo del
+string que acabo de computar.
+
+00:17:28.291 --> 00:17:28.511
+Luego
+
+00:17:29.813 --> 00:17:33.338
+hago este truquito que es leer en BP más
+2.
+
+00:17:34.398 --> 00:17:37.822
+que va a tener siempre la dirección de
+retorno, porque lo primero que hice fue
+
+00:17:37.862 --> 00:17:40.545
+pushear BP y era lo que estaba en este
+dibujito acá.
+
+00:17:40.985 --> 00:17:43.228
+BP más 2 siempre tiene la dirección de
+retorno.
+
+00:17:43.828 --> 00:17:48.213
+Y luego tengo que ver cuántos lugares
+hacia arriba tengo que ubicar la dirección
+
+00:17:48.233 --> 00:17:48.714
+de retorno.
+
+00:17:48.774 --> 00:17:53.439
+En este caso tengo que subirla un lugar
+para arriba, por lo tanto le sumo 2 más BP
+
+00:17:53.859 --> 00:17:55.021
+más 2 más 2 es BP más 4.
+
+00:17:55.782 --> 00:18:00.427
+Y eso es lo que coloco entonces en la
+posición BP más 4, el valor que tenía la
+
+00:18:00.487 --> 00:18:02.769
+dirección de retorno que acabo de leer.
+
+00:18:02.789 --> 00:18:02.869
+¿Sí?
+
+00:18:02.889 --> 00:18:03.510
+¿Se entendió?
+
+00:18:05.684 --> 00:18:09.980
+Una vez que hice eso, ahora sí ya puedo
+recuperar todos los valores de los
+
+00:18:10.040 --> 00:18:14.817
+registros que había guardado en el orden
+inverso en el cual los almacené.
+
+00:18:15.218 --> 00:18:19.943
+Entonces el último que había guardado era
+DI, así que hago POP DI, recupero el valor
+
+00:18:20.024 --> 00:18:20.784
+original de DI.
+
+00:18:21.085 --> 00:18:23.908
+Luego POP DX, recupero el valor original
+de DX.
+
+00:18:23.988 --> 00:18:26.691
+Luego POP DS, recupero el valor original
+de DS.
+
+00:18:27.392 --> 00:18:29.955
+POP BP, recupero el valor original de BP.
+
+00:18:30.396 --> 00:18:37.103
+Y ahí está casi todo como estaba, salvo
+que... Está casi todo bien, salvo que...
+
+00:18:37.123 --> 00:18:38.325
+Acá copié la dirección de retorno.
+
+00:18:38.345 --> 00:18:38.385
+La
+
+00:18:39.766 --> 00:18:40.928
+dirección de retorno quedó acá.
+
+00:18:41.448 --> 00:18:42.930
+Acá quedó el largo.
+
+00:18:45.745 --> 00:18:47.853
+SP está apuntando acá.
+
+00:18:48.195 --> 00:18:51.508
+Y yo no quiero que esté apuntando ahí,
+quiero que esté apuntando acá arriba donde
+
+00:18:51.588 --> 00:18:52.853
+copié la dirección de retorno.
+
+00:18:53.288 --> 00:18:56.753
+Entonces, tengo que ver cuánto le tengo
+que sumar al stack pointer para poder
+
+00:18:56.833 --> 00:19:01.761
+retornar de la rutina y que me quede el
+stack correctamente bien.
+
+00:19:01.781 --> 00:19:06.228
+Como yo había recibido dos argumentos y
+devuelvo uno, tengo que sumarle dos al
+
+00:19:06.288 --> 00:19:09.233
+stack pointer para saltearme un lugar en
+el stack.
+
+00:19:09.793 --> 00:19:16.704
+Así que hago ADSP,2 y luego sí, un red que
+retorna de la función y no modificó
+
+00:19:16.744 --> 00:19:18.327
+ninguno de los demás registros.
+
+00:19:19.268 --> 00:19:21.912
+El único registro que acá no guardé, ¿cuál
+fue?
+
+00:19:23.073 --> 00:19:23.654
+¿Qué se usó?
+
+00:19:25.377 --> 00:19:28.122
+¿Cuál?
+
+00:19:28.142 --> 00:19:29.845
+No, BP lo guardé acá, fue el primero que
+guardé.
+
+00:19:30.265 --> 00:19:30.986
+Y ese lo recuperé.
+
+00:19:31.327 --> 00:19:35.654
+Hay un registro que es implícito, no lo
+usé directamente, pero indirectamente sí,
+
+00:19:35.835 --> 00:19:36.997
+que es el registro de las flags.
+
+00:19:38.239 --> 00:19:42.085
+Yo estuve jugando acá, estuve haciendo
+comparaciones que alteran las flags.
+
+00:19:42.206 --> 00:19:43.107
+Ese no lo guardé.
+
+00:19:43.508 --> 00:19:47.332
+Salvo que me digan que también quiero
+guardar el valor de las flags, ese en
+
+00:19:47.392 --> 00:19:48.453
+general no lo guardamos.
+
+00:19:48.933 --> 00:19:52.676
+Si me dicen que sí quiero que además se
+mantenga en alterado el valor de las
+
+00:19:52.736 --> 00:19:58.322
+flags, tendría que haber puesto por acá un
+push F para pushar las flags y un pop F
+
+00:19:58.422 --> 00:19:59.463
+para quitarlas.
+
+00:20:00.143 --> 00:20:01.865
+El problema de eso es que este A de acá
+
+00:20:03.226 --> 00:20:04.547
+me toca las flags.
+
+00:20:05.448 --> 00:20:09.232
+Por lo tanto, en realidad ahí tendría que
+usar otra cosa que es el red con un
+
+00:20:09.292 --> 00:20:11.794
+parámetro, pero que nosotros en este curso
+no lo vemos aquí.
+
+00:20:12.736 --> 00:20:14.658
+Por lo tanto, en general, por eso no lo
+van a ver.
+
+00:20:14.699 --> 00:20:17.342
+Olvídense, en general las flags estas, en
+estas rutinas,
+
+00:20:18.724 --> 00:20:21.888
+no les vamos a pedir que las preserven
+porque tendrían este problemita acá con
+
+00:20:21.928 --> 00:20:23.450
+esta.
+
+00:20:23.470 --> 00:20:24.972
+Igual lo pueden resolver de otra manera,
+pero
+
+00:20:26.173 --> 00:20:28.015
+podrían guardar acá el valor de las flags
+
+00:20:30.559 --> 00:20:36.086
+y en vez de hacer ADSP,2, hacen POPF acá y
+por lo tanto ahí recuperan las flags y ahí
+
+00:20:36.246 --> 00:20:38.449
+sí hacen un RET y no perderían el valor.
+
+00:20:40.451 --> 00:20:42.574
+Eso es para que lo piensen un rato, a ver
+cómo lo harían.
+
+00:20:44.630 --> 00:20:48.775
+Bueno, y después ahí sí arrancamos con las
+rutinas recursivas que el
+
+00:20:50.076 --> 00:20:50.957
+problema que tienen
+
+00:20:54.461 --> 00:20:57.925
+es que, como se llaman a sí mismas, van
+gastando stack.
+
+00:20:58.325 --> 00:21:03.311
+Cada vez que yo me llamo a la rutina, si
+me llamo a mí mismo, voy a estar gastando
+
+00:21:03.331 --> 00:21:06.674
+stack, por lo menos en la dirección de
+retorno y los parámetros que le esté
+
+00:21:06.754 --> 00:21:07.175
+poniendo a
+
+00:21:08.536 --> 00:21:09.237
+la rutina.
+
+00:21:10.060 --> 00:21:13.225
+Y nosotros vamos a asumir que siempre
+trabajamos con un segmento de stack.
+
+00:21:13.705 --> 00:21:19.374
+Por lo tanto, tengo 64K como máximo para
+guardar cosas ahí en el stack.
+
+00:21:19.614 --> 00:21:21.417
+Si me paso de eso, da la vuelta el
+
+00:21:23.140 --> 00:21:27.306
+puntero y empieza a sobreescribir valores
+que no quiero que lo sobreescriba.
+
+00:21:27.526 --> 00:21:28.828
+Por lo tanto...
+
+00:21:28.808 --> 00:21:33.373
+Tengo que saber cuando hago una rutina
+recursiva hasta qué punto puedo, qué
+
+00:21:33.454 --> 00:21:38.540
+consumo va a tener esa rutina para poder
+decir, bueno, esta rutina se puede llamar
+
+00:21:38.580 --> 00:21:42.584
+sin problemas hasta un parámetro tal.
+
+00:21:43.225 --> 00:21:44.066
+Que es el que hay que calcular.
+
+00:21:44.126 --> 00:21:47.330
+En el caso del ejemplito era el más
+sencillo que era un factorial y uno podría
+
+00:21:47.430 --> 00:21:51.175
+calcular el factorial de hasta qué número
+pueda llamar.
+
+00:21:51.575 --> 00:21:55.600
+De hecho, en realidad el factorial tiene
+otro problema y es que esto explota en el
+
+00:21:55.640 --> 00:21:58.123
+resultado no va a ser el correcto porque
+el factorial...
+
+00:21:58.475 --> 00:22:02.159
+Cada vez que va multiplicando, va
+duplicando la cantidad de bits del
+
+00:22:02.219 --> 00:22:02.700
+resultado.
+
+00:22:02.720 --> 00:22:06.123
+Y el ejemplito este supone que va a
+devolver el resultado en 16 bits.
+
+00:22:06.604 --> 00:22:10.548
+Por lo tanto, va a poder calcular
+correctamente el factorial muy chico,
+
+00:22:10.588 --> 00:22:11.169
+digamos.
+
+00:22:11.189 --> 00:22:11.649
+Pero igual,
+
+00:22:13.271 --> 00:22:16.755
+suponiendo que no nos importa realmente
+que calcule el factorial correcto, sino
+
+00:22:17.115 --> 00:22:20.359
+solo ver el funcionamiento de la rutina
+recursiva, nos sirve el ejemplito.
+
+00:22:21.200 --> 00:22:23.402
+Todas las rutinas recursivas, en general,
+
+00:22:24.108 --> 00:22:28.393
+se pueden separar en lo que son los pasos
+base que puede ser uno o más de uno y los
+
+00:22:28.473 --> 00:22:31.877
+pasos recursivos que también pueden ser
+uno o más de uno en este ejemplito que es
+
+00:22:31.897 --> 00:22:36.202
+el más sencillo el factorial
+matemáticamente se definía el factorial de
+
+00:22:36.262 --> 00:22:41.509
+cero igual a uno y luego factorial de n es
+el factorial de n-1 por n por lo tanto
+
+00:22:42.410 --> 00:22:47.235
+tengo el caso base y el paso recursivo en
+el paso base simplemente retorno el valor
+
+00:22:47.336 --> 00:22:52.782
+y nada más en el paso recursivo tengo que
+llamar recursivamente a la propia función
+
+00:22:53.318 --> 00:22:57.045
+Alterando un poco el argumento, en general
+alterándolo de tal manera que el problema
+
+00:22:57.486 --> 00:22:58.307
+se achique un poco.
+
+00:22:58.347 --> 00:23:01.252
+Si el problema se agranda, voy a tener
+problemas, no me va a funcionar.
+
+00:23:01.974 --> 00:23:05.480
+Estos problemas siempre están hechos de
+tal manera de que cuando hago el paso
+
+00:23:05.520 --> 00:23:07.865
+recursivo, el problema lo voy achicando
+cada vez más.
+
+00:23:08.967 --> 00:23:12.413
+Luego a la vuelta de la llamada,
+multiplico por n según este ejemplito y
+
+00:23:12.793 --> 00:23:14.196
+eso es lo que voy a retornar.
+
+00:23:18.057 --> 00:23:22.167
+Entonces ahí en el ejemplito también va a
+depender un poco de cómo haga el pasaje de
+
+00:23:22.247 --> 00:23:22.748
+parámetros.
+
+00:23:22.868 --> 00:23:28.622
+En el caso más sencillo que no me interesa
+preservar registros y que además los estoy
+
+00:23:28.722 --> 00:23:31.729
+pasando los argumentos por registro y no
+por el stack.
+
+00:23:32.772 --> 00:23:37.443
+Colocaría el n en un registro, por
+ejemplo, ax y digo que la interfaz va a
+
+00:23:37.463 --> 00:23:38.926
+ser que en ax voy a recibir el
+
+00:23:41.231 --> 00:23:46.644
+parámetro de la función y en este caso en
+bx va a estar el resultado del factorial.
+
+00:23:47.806 --> 00:23:50.773
+Entonces esto en el stack lo que va a
+hacer es simplemente colocar la dirección
+
+00:23:50.853 --> 00:23:51.675
+de retorno.
+
+00:23:52.499 --> 00:23:55.042
+Cada vez que hago una llamada, coloca la
+dirección de retorno.
+
+00:23:55.162 --> 00:24:00.569
+De vuelta, suponíamos que es un llamado
+Nier, por lo tanto, solo guarda el IP del
+
+00:24:00.649 --> 00:24:03.252
+llamador y no guarda el segmento de
+código.
+
+00:24:05.194 --> 00:24:09.539
+Entonces, en el ejemplito, ahora sí es la
+compilación como ya estuvimos viendo.
+
+00:24:10.200 --> 00:24:14.886
+Compara si es cero, si es cero, en este
+caso salta para acá, pone el resultado que
+
+00:24:15.006 --> 00:24:18.490
+era uno, que es el resultado del paso base
+y retorna.
+
+00:24:18.858 --> 00:24:23.624
+Así que si yo quiero saber el consumo de
+stack para el paso base, como acá solo hay
+
+00:24:23.684 --> 00:24:28.890
+un paso base, que es cuando n vale 0, en
+ese caso el consumo del stack, entre acá y
+
+00:24:28.910 --> 00:24:30.693
+acá no toqué para nada el stack.
+
+00:24:31.514 --> 00:24:35.118
+Y como no recibo argumentos en el stack,
+lo único que se gastó fue la dirección de
+
+00:24:35.218 --> 00:24:36.260
+retorno del llamador.
+
+00:24:36.600 --> 00:24:38.903
+Por lo tanto, son 2 bytes para el paso
+base.
+
+00:24:40.024 --> 00:24:43.889
+En el paso recursivo, en esta
+implementación, decrementa x, llama
+
+00:24:43.929 --> 00:24:44.730
+factorial.
+
+00:24:45.942 --> 00:24:51.030
+A la vuelta tiene el resultado, incrementa
+X, hace unas cuentitas y de vuelta va para
+
+00:24:51.130 --> 00:24:52.772
+fin, que hace simplemente el red.
+
+00:24:52.853 --> 00:24:55.937
+Por lo tanto, tampoco usa el stack para
+nada, salvo para hacer la llamada
+
+00:24:56.017 --> 00:24:56.538
+recursiva.
+
+00:24:56.598 --> 00:25:01.366
+Por lo tanto, en esta implementación, cada
+llamada recursiva también consume dos
+
+00:25:01.686 --> 00:25:07.555
+bytes, que son los de la dirección de
+retorno de esta llamada que está acá.
+
+00:25:08.757 --> 00:25:10.560
+Y eso era lo que se veía en el dibujito.
+
+00:25:10.800 --> 00:25:12.102
+Cada llamada...
+
+00:25:12.284 --> 00:25:15.308
+Uno plantea la recurrencia, tiene que
+saber cuál es el paso base.
+
+00:25:15.328 --> 00:25:17.811
+En este caso hay uno solo, consume 2
+bytes.
+
+00:25:17.831 --> 00:25:23.398
+Los pasos recursivos para N es 2 más, o
+sea, es el paso base más el consumo de
+
+00:25:23.438 --> 00:25:23.799
+N-1.
+
+00:25:24.039 --> 00:25:25.721
+Y calculo cuál era el consumo para N-1.
+
+00:25:26.042 --> 00:25:30.107
+Cuando voy viendo cada llamada, lo único
+que hacía era hacer un call que ponía la
+
+00:25:30.147 --> 00:25:32.230
+dirección de retorno del llamador.
+
+00:25:32.310 --> 00:25:35.854
+Por lo tanto, el consumo para N es 2 por N
+más 1.
+
+00:25:37.957 --> 00:25:40.300
+Si la complicamos un poquito más y...
+
+00:25:41.140 --> 00:25:45.587
+Suponemos que antes de llamar, quiero que
+se preserve el valor de los registros, por
+
+00:25:45.607 --> 00:25:46.709
+lo menos los importantes.
+
+00:25:46.769 --> 00:25:50.456
+En este caso, registro importante es el
+argumento que es AX.
+
+00:25:52.239 --> 00:25:55.744
+Si yo quiero asegurarme, había hecho un
+truquito que era decrementar AX y luego
+
+00:25:55.825 --> 00:25:58.229
+incrementarlo, que es una operación
+reversible.
+
+00:25:59.070 --> 00:26:02.035
+Suponiendo que no, puedo hacer ese tipo de
+cosas.
+
+00:26:02.504 --> 00:26:06.669
+El otro lugar donde puedo almacenar estado
+es justamente el stack.
+
+00:26:06.889 --> 00:26:10.273
+En una función recursiva puedo guardar
+contexto dentro del stack.
+
+00:26:10.734 --> 00:26:11.515
+¿Cómo hago eso?
+
+00:26:11.715 --> 00:26:16.520
+Simplemente hago push del contexto que
+quiero guardar antes de hacer la llamada
+
+00:26:16.581 --> 00:26:21.907
+recursiva y cuando vuelvo puedo quitar,
+recuperar el contexto anterior haciendo
+
+00:26:22.047 --> 00:26:23.929
+pop.
+
+00:26:23.949 --> 00:26:26.352
+Entonces en este ejemplito el paso A se
+queda como estaba.
+
+00:26:27.057 --> 00:26:33.367
+Pero el paso recursivo guarda el valor
+original de N, que estaba en AX, que venía
+
+00:26:33.427 --> 00:26:33.828
+en AX.
+
+00:26:34.328 --> 00:26:39.416
+Recién ahí decrementa AX para hacer la
+llamada recursiva y a la vuelta hace un
+
+00:26:39.516 --> 00:26:44.845
+pop de AX para obtener el valor original
+que tenía N cuando fue llamado.
+
+00:26:44.865 --> 00:26:46.888
+O sea, de AX cuando fue llamada la
+función.
+
+00:26:47.172 --> 00:26:53.078
+O sea que en este caso el paso base sigue
+consumiendo solamente 2 bytes, que es la
+
+00:26:53.118 --> 00:26:54.539
+dirección de retorno del llamador.
+
+00:26:55.080 --> 00:26:59.944
+Pero cada paso recursivo le agrega 2 bytes
+más del contexto que guardé en este caso.
+
+00:26:59.984 --> 00:27:04.729
+Solamente guardé el contexto de AX, o sea,
+el registro que tenía, el valor que tenía
+
+00:27:04.769 --> 00:27:05.049
+AX.
+
+00:27:05.069 --> 00:27:08.973
+Por lo tanto, estoy gastando 2 bytes más
+por cada llamada recursiva.
+
+00:27:08.993 --> 00:27:15.559
+Y entonces ahí veíamos que el consumo es 2
+para el paso base y 4
+
+00:27:15.910 --> 00:27:19.099
+Más consumo de n-1 paso recursivo.
+
+00:27:19.882 --> 00:27:22.088
+Si sigo la recurrencia, mirá que es 4 por
+n más 2.
+
+00:27:24.014 --> 00:27:27.524
+Porque en cada llamada recursiva, además
+de la dirección de retorno, en este caso
+
+00:27:27.544 --> 00:27:29.008
+guardé una palabra más.
+
+00:27:32.330 --> 00:27:37.439
+Luego, complicándola un poquito más, si
+hacemos que el pasaje de parámetros sea a
+
+00:27:37.499 --> 00:27:41.465
+través del stack y el resultado también se
+reciba en el stack, ahí vamos a ver que el
+
+00:27:41.505 --> 00:27:42.948
+balance en el stack va a ser un poco
+distinto.
+
+00:27:42.988 --> 00:27:46.894
+Va a ser más costosa cada una de las
+llamadas recursivas porque voy a tener que
+
+00:27:46.914 --> 00:27:49.459
+estar guardando los parámetros en el
+stack.
+
+00:27:49.479 --> 00:27:51.141
+Me van a estar llegando en vez de en un
+registro.
+
+00:27:52.263 --> 00:27:54.507
+En este ejemplito, entonces, cuando me
+llaman...
+
+00:27:57.068 --> 00:28:01.796
+colocan el valor de N, luego hacen el
+call, por lo tanto queda la dirección de
+
+00:28:01.876 --> 00:28:02.337
+retorno.
+
+00:28:03.579 --> 00:28:10.431
+Así que el paso base, ya cuando me llaman
+están gastando 4 bytes, o sea, dos
+
+00:28:10.471 --> 00:28:10.972
+palabras.
+
+00:28:12.134 --> 00:28:15.400
+Pero la rutina del primero que hace es
+quita la dirección de retorno, hace
+
+00:28:15.460 --> 00:28:19.607
+parecido a lo que habíamos visto con la
+rutina que no era recursiva, quita la
+
+00:28:19.647 --> 00:28:21.490
+dirección de retorno, quita el parámetro.
+
+00:28:21.757 --> 00:28:23.619
+vuelve a guardar la dirección de retorno.
+
+00:28:23.639 --> 00:28:27.002
+Ahora el programa es más o menos similar a
+como veníamos viendo.
+
+00:28:27.242 --> 00:28:31.786
+Si es el paso base, salta para el final,
+para acá para el cero, perdón, que carga
+
+00:28:31.846 --> 00:28:35.429
+el resultado, BX en uno, pero lo tiene que
+guardar en el stack.
+
+00:28:35.990 --> 00:28:38.392
+Entonces lo que hace es vuelve a quitar la
+dirección de retorno.
+
+00:28:38.972 --> 00:28:41.454
+Ahora coloca el resultado en el stack.
+
+00:28:42.555 --> 00:28:46.339
+Coloca de vuelta la dirección de retorno
+que había quitado acá y retorna.
+
+00:28:46.879 --> 00:28:50.042
+O sea que el paso base, en este caso, me
+gastó...
+
+00:28:50.967 --> 00:28:52.368
+4 bytes.
+
+00:28:52.388 --> 00:28:56.752
+2 bytes para el parámetro y 2 bytes para
+la dirección de retorno.
+
+00:28:56.912 --> 00:29:00.035
+Y cuando retorna en el stack, quedan
+gastados 2 bytes.
+
+00:29:00.675 --> 00:29:04.339
+Porque es el resultado que queda en el
+stack.
+
+00:29:05.540 --> 00:29:09.783
+En el paso recursivo, lo que hace en este
+ejemplito es, de vuelta, guarda el
+
+00:29:09.823 --> 00:29:10.324
+contexto.
+
+00:29:10.364 --> 00:29:12.886
+Igual como vimos en la PPT anterior.
+
+00:29:12.926 --> 00:29:14.467
+O sea que guarda a x.
+
+00:29:14.668 --> 00:29:15.068
+Así que
+
+00:29:17.730 --> 00:29:20.873
+lo que hizo fue, sacó dirección de
+retorno, sacó a x.
+
+00:29:22.102 --> 00:29:25.330
+Guardó dirección de retorno, vuelve a
+guardar a X,
+
+00:29:27.154 --> 00:29:29.199
+decrementa, o sea que ahora quedó como
+estaba,
+
+00:29:30.502 --> 00:29:33.890
+hasta ese punto sigue como estaba, N y
+dirección de retorno, simplemente que en
+
+00:29:33.911 --> 00:29:36.617
+AX tiene el valor de N.
+
+00:29:37.610 --> 00:29:41.195
+Decrementa x y ahora se llama
+recursivamente y para llamarse
+
+00:29:41.255 --> 00:29:46.282
+recursivamente tiene que poner el valor
+ahora n-1, como decrementó a x que tenía
+
+00:29:46.482 --> 00:29:48.405
+n, ahora a x tiene n-1.
+
+00:29:48.946 --> 00:29:51.690
+Coloca a x en el stack y hace el call.
+
+00:29:51.770 --> 00:29:55.675
+Por lo tanto, la llamada recursiva está
+gastando otros 4 bytes.
+
+00:29:56.857 --> 00:29:59.761
+Uno del parámetro y otro de la dirección
+de retorno.
+
+00:30:00.662 --> 00:30:04.808
+A la vuelta lo que tiene que hacer es
+quitar del stack el resultado.
+
+00:30:04.828 --> 00:30:06.030
+¿Sí?
+
+00:30:07.377 --> 00:30:11.843
+restaura el contexto, que era AX, lo que
+había guardado por ahí en el contexto,
+
+00:30:11.863 --> 00:30:12.925
+hace las cuentitas y al
+
+00:30:14.267 --> 00:30:15.588
+final sigue todo como está.
+
+00:30:15.608 --> 00:30:16.650
+Entonces, en este ejemplito,
+
+00:30:17.992 --> 00:30:23.419
+si vemos el consumo del stack, es que el
+paso base está gastando 4 bytes y el paso
+
+00:30:23.439 --> 00:30:27.445
+recursivo también gasta 4 bytes de la
+llamada recursiva.
+
+00:30:30.952 --> 00:30:33.136
+Y el último que vimos es lo mismo, pero
+
+00:30:35.179 --> 00:30:36.481
+perdía el valor de los registros.
+
+00:30:36.541 --> 00:30:40.588
+La misma implementación, pero ahora
+manteniendo el valor de los registros,
+
+00:30:40.628 --> 00:30:43.012
+salvo el de flags, como comenté hoy.
+
+00:30:44.354 --> 00:30:46.017
+Lo que tiene que hacer es de vuelta usar
+BP.
+
+00:30:46.377 --> 00:30:52.167
+Y ahí aplica lo mismo que hicimos hoy,
+solo que ahora usando BP para pinchar.
+
+00:30:52.568 --> 00:30:54.910
+hacer el mismo truquito.
+
+00:30:54.930 --> 00:30:57.193
+Lo primero que hago es pushear BP para no
+perderlo.
+
+00:30:57.493 --> 00:31:02.919
+Luego hago mob BP como SP para tener un
+puntero a ese lugar a donde está apuntando
+
+00:31:02.979 --> 00:31:06.383
+BP y de ahí ya puedo acceder al stack.
+
+00:31:06.983 --> 00:31:12.569
+Y bueno, en este caso, guarda de vuelta
+los registros que iba a modificar, los
+
+00:31:12.649 --> 00:31:14.911
+pushea, los vuelve a guardar para no
+perderlos y a
+
+00:31:16.173 --> 00:31:17.534
+la salida los recupera
+
+00:31:18.796 --> 00:31:21.158
+para recuperar el valor anterior.
+
+00:31:21.442 --> 00:31:26.048
+Entonces, en este caso, veíamos que la
+llamada tiene para el paso base, tiene N,
+
+00:31:26.549 --> 00:31:30.675
+o sea, una palabra por el argumento, una
+palabra por la dirección de retorno, una
+
+00:31:30.735 --> 00:31:34.060
+palabra por BP, una palabra por AX, una
+por DX.
+
+00:31:34.100 --> 00:31:35.462
+Tengo cinco palabras.
+
+00:31:35.502 --> 00:31:38.987
+Luego, si es el paso base, ahí recupera
+todo para atrás.
+
+00:31:39.287 --> 00:31:42.471
+Por lo tanto, gastó 10 bytes, que son
+cinco palabras.
+
+00:31:43.012 --> 00:31:46.437
+Y en el paso recursivo, estoy acá parado.
+
+00:31:46.957 --> 00:31:52.664
+Si no era cero, vemos que no hace nada
+porque este push junto con este call
+
+00:31:52.844 --> 00:31:55.107
+conforman la siguiente llamada recursiva.
+
+00:31:55.327 --> 00:32:00.193
+Por lo tanto, cada llamada recursiva va a
+gastar lo mismo que la que está gastando
+
+00:32:00.233 --> 00:32:01.415
+en este caso el paso base.
+
+00:32:01.455 --> 00:32:03.056
+Por lo tanto, son cinco palabras.
+
+00:32:03.117 --> 00:32:07.882
+Así que ahí cuando se planteaba la
+recursión, vemos que son 10 bytes para el
+
+00:32:07.922 --> 00:32:08.543
+paso base.
+
+00:32:09.284 --> 00:32:12.148
+Paso recursivo son 10 bytes más el paso
+anterior.
+
+00:32:12.388 --> 00:32:14.230
+Por lo tanto, 10 por n más 1.
+
+00:32:14.699 --> 00:32:18.945
+Y acá mantuve el valor de los registros,
+no los perdí.
+
+00:32:20.748 --> 00:32:24.093
+Entonces ahora pasamos a la siguiente
+parte.
+
+00:32:29.481 --> 00:32:36.491
+Vamos a ver un poquito, comentar nomás de
+las unidades funcionales
+
+00:32:36.531 --> 00:32:38.614
+del 886 y el 888.
+
+00:32:39.421 --> 00:32:42.845
+Lo que estuvimos viendo fue cómo
+programar, vimos
+
+00:32:44.127 --> 00:32:48.412
+cuál es la arquitectura y luego cómo
+ensamblar programas utilizando
+
+00:32:49.973 --> 00:32:52.256
+todas las características de los 186.
+
+00:32:52.296 --> 00:32:56.761
+Y ahora vamos a hacer un repasito por
+arriba de otras unidades funcionales que
+
+00:32:56.822 --> 00:32:56.982
+tiene.
+
+00:32:57.062 --> 00:33:01.507
+Lo que estuvimos viendo es, de hecho,
+parte de lo que sería la unidad de
+
+00:33:01.527 --> 00:33:06.593
+ejecución, la que ejecuta el ciclo de
+instrucción, que agarra la instrucción,
+
+00:33:06.978 --> 00:33:11.287
+vimos las que hay más o menos con las que
+vamos a trabajar, la ejecuta y luego tiene
+
+00:33:11.427 --> 00:33:16.437
+cierta interfaz con la memoria para leer
+instrucciones o leer parámetros o hacer
+
+00:33:16.517 --> 00:33:17.178
+entrada-salida.
+
+00:33:19.102 --> 00:33:20.746
+Luego, en un esquema,
+
+00:33:22.589 --> 00:33:28.161
+en un sistema con un 8086 o 8088, también
+tenemos lo que es la unidad de interfaz
+
+00:33:28.201 --> 00:33:28.902
+del bus.
+
+00:33:29.202 --> 00:33:35.057
+que lo que hace es el encargado de manejar
+el bus de direcciones y de datos.
+
+00:33:35.839 --> 00:33:40.151
+Recuerden que cuando uno quiere acceder a
+la memoria, solo uno puede estar
+
+00:33:40.211 --> 00:33:41.895
+accediendo a la vez a la memoria.
+
+00:33:42.280 --> 00:33:46.764
+Si suponemos que la CPU no está aislada,
+sino que tiene otros periféricos que
+
+00:33:46.824 --> 00:33:52.210
+también pueden querer acceder a la
+memoria, por ejemplo, no sé, eso lo van a
+
+00:33:52.250 --> 00:33:57.435
+ver en otros cursos, pero cuando quiero
+mandar sonido por la tarjeta de sonido,
+
+00:33:57.475 --> 00:34:02.600
+normalmente lo que hago es le programa un
+dispositivo que lea de cierto rango de
+
+00:34:02.640 --> 00:34:07.144
+direcciones de memoria donde va a estar el
+sonido que quiero reproducir y eso lo va a
+
+00:34:07.164 --> 00:34:10.768
+hacer independientemente de que la CPU
+esté ejecutando otro código.
+
+00:34:10.748 --> 00:34:13.913
+Y va a estar accediendo a la memoria que
+también accede la CPU.
+
+00:34:14.414 --> 00:34:18.100
+Entonces, en ese caso, alguien tiene que
+arbitrar en los buses y saber quién en
+
+00:34:18.160 --> 00:34:22.106
+cada momento tiene permiso para acceder a
+la memoria.
+
+00:34:22.707 --> 00:34:24.009
+Porque si no, se arma lío.
+
+00:34:24.630 --> 00:34:27.975
+No pueden dos a la vez estar tratando de
+acceder a distintas direcciones de
+
+00:34:28.055 --> 00:34:28.816
+memoria, por ejemplo.
+
+00:34:30.679 --> 00:34:35.507
+Entonces, la interfaz esta del bus es la
+encargada de
+
+00:34:36.871 --> 00:34:40.057
+Comunicarse con la memoria, traer
+instrucciones, operandos.
+
+00:34:40.338 --> 00:34:44.887
+Una vez que se realizó la operación, se
+hizo la etapa execute, va a la etapa de
+
+00:34:45.067 --> 00:34:48.053
+write, donde se guardan los resultados que
+van a memoria.
+
+00:34:48.634 --> 00:34:50.037
+También es la encargada de hacer esto.
+
+00:34:50.489 --> 00:34:55.838
+Y algo que había comentado al principio es
+que para optimizar la eficiencia de la
+
+00:34:55.918 --> 00:35:01.668
+CPU, Intel agregó lo que se llama una cola
+de prefetch.
+
+00:35:02.148 --> 00:35:07.477
+La idea es que independientemente de la
+unidad de ejecución, hay otro pedacito de
+
+00:35:07.497 --> 00:35:11.644
+hardware que va trayendo lo que cree que
+va a ser las siguientes instrucciones que
+
+00:35:11.684 --> 00:35:12.666
+va a ejecutar.
+
+00:35:12.646 --> 00:35:18.974
+Esto es porque el 8086 y el 8088 original,
+la arquitectura esta,
+
+00:35:19.996 --> 00:35:24.141
+necesitaba cuatro ciclos de reloj para
+hacer una lectura de memoria.
+
+00:35:25.142 --> 00:35:28.246
+En el caso del 8086, cada lectura de
+memoria podía traer dos bytes.
+
+00:35:28.346 --> 00:35:34.014
+En el caso del 8088, que usaba un bus de 8
+bits, cada acceso a memoria iba a ser de
+
+00:35:34.054 --> 00:35:36.777
+solamente 8 bits, o sea, de un solo byte.
+
+00:35:36.797 --> 00:35:38.940
+Por lo tanto, si yo tengo instrucciones,
+
+00:35:38.920 --> 00:35:43.667
+que pueden ser de uno o más bytes, puede
+estar gastando varios ciclos solo para
+
+00:35:43.747 --> 00:35:45.049
+traer la instrucción a ejecutar.
+
+00:35:46.250 --> 00:35:49.575
+Por lo tanto, podría haber tiempos en los
+cuales la CPU se quedara sin hacer nada
+
+00:35:49.715 --> 00:35:53.140
+porque necesitaba tiempo solamente para
+traer la próxima instrucción o los
+
+00:35:53.220 --> 00:35:54.282
+operandos que precisara.
+
+00:35:54.823 --> 00:35:58.848
+Bueno, para el caso de las instrucciones,
+en general la ejecución es lineal, salvo
+
+00:35:58.888 --> 00:36:01.232
+que haya una bifurcación, la ejecución es
+lineal.
+
+00:36:01.312 --> 00:36:02.093
+Por lo tanto,
+
+00:36:03.170 --> 00:36:08.518
+la cola esta lo que puede hacer es ir
+trayendo lo que cree que van a ser las
+
+00:36:08.558 --> 00:36:11.563
+siguientes instrucciones que se van a
+ejecutar, que son las que linealmente
+
+00:36:11.903 --> 00:36:13.486
+vendrían si no hubiera un salto.
+
+00:36:13.906 --> 00:36:19.755
+Entonces voy aprovechando que la CPU está
+ejecutando una instrucción que puede
+
+00:36:19.835 --> 00:36:24.182
+ocupar varios ciclos y mientras tanto ya
+voy trayendo a esta cola
+
+00:36:24.483 --> 00:36:28.188
+lo que en teoría van a ser las próximas
+instrucciones que va a ejecutar la CPU.
+
+00:36:28.449 --> 00:36:32.314
+Entonces, cuando la CPU precisa traer la
+próxima instrucción, primero, si está
+
+00:36:32.374 --> 00:36:36.581
+cargada esta cola, va a ir obteniendo los
+valores de esa cola, suponiendo que no
+
+00:36:36.641 --> 00:36:37.282
+hubo un salto.
+
+00:36:37.322 --> 00:36:42.749
+Si hay un salto, la cola esta simplemente
+se descarta, se limpia y no pasó nada, no
+
+00:36:42.810 --> 00:36:46.675
+perdí nada, porque lo único que pasó fue
+que estuve leyendo lo que creía que iban a
+
+00:36:46.695 --> 00:36:50.481
+ser las próximas instrucciones a ejecutar
+y al final no fueron las próximas
+
+00:36:50.541 --> 00:36:51.402
+instrucciones.
+
+00:36:51.382 --> 00:36:54.849
+O sea, esto lo que hace simplemente es de
+solo lectura, va leyendo lo que cree que
+
+00:36:54.909 --> 00:36:55.510
+va a ejecutar.
+
+00:36:56.251 --> 00:37:01.943
+En el caso del 886, esta cola era
+originalmente de 6 bytes y el 8088 de 4
+
+00:37:02.003 --> 00:37:02.544
+bytes.
+
+00:37:02.564 --> 00:37:09.076
+Esto, de vuelta, suponiendo que tengo
+instrucciones que en la CPU del 886
+
+00:37:10.018 --> 00:37:11.922
+demoran muchos ciclos en ejecutarse.
+
+00:37:12.222 --> 00:37:17.130
+Va aprovechando ese tiempo para, en
+paralelo, si la instrucción no precisa
+
+00:37:17.170 --> 00:37:21.236
+acceder a memoria en ese momento, la CPU,
+perdón, no precisa acceder a memoria en
+
+00:37:21.256 --> 00:37:21.677
+ese momento,
+
+00:37:23.099 --> 00:37:27.266
+esta cola va trayendo lo que cree que va a
+precisar cuando termine la instrucción de
+
+00:37:27.286 --> 00:37:27.887
+ejecutarse.
+
+00:37:28.848 --> 00:37:32.635
+Y con eso aumentamos la eficiencia global
+de todo el sistema.
+
+00:37:34.217 --> 00:37:37.582
+Esto es simplemente para comentarlo cómo
+es más o menos la organización interna.
+
+00:37:37.683 --> 00:37:39.225
+Teníamos los registros.
+
+00:37:40.184 --> 00:37:43.651
+Los que se partían los puedo acceder a la
+parte alta y parte baja.
+
+00:37:43.691 --> 00:37:46.858
+AH y AL que conforman a X. DH, BL, BX.
+
+00:37:46.998 --> 00:37:48.041
+DH, CL, SX.
+
+00:37:48.061 --> 00:37:49.083
+DH, DL, DX.
+
+00:37:49.764 --> 00:37:53.332
+El stack pointer, el base pointer, DI, SI.
+
+00:37:53.352 --> 00:37:53.873
+Luego...
+
+00:37:54.207 --> 00:37:57.151
+Tengo la unidad de control, que es la que
+va a
+
+00:37:58.533 --> 00:37:59.955
+mantener el ciclo de instrucción,
+
+00:38:01.697 --> 00:38:04.681
+la que le comanda a la ALU qué operación
+hacer en cada momento, etcétera.
+
+00:38:04.862 --> 00:38:09.047
+Como ya vieron en el caso de Miku, no
+puedo tener registros temporales para
+
+00:38:09.167 --> 00:38:09.828
+ciertas cosas.
+
+00:38:09.868 --> 00:38:14.655
+Las operaciones de la ALU van a actualizar
+las flags que van a ser parcialmente
+
+00:38:14.695 --> 00:38:17.599
+visibles entonces para el programador de
+bajo nivel.
+
+00:38:18.457 --> 00:38:21.241
+Tengo por otro lado los registros de
+segmento y el IP.
+
+00:38:21.281 --> 00:38:24.106
+El CS junto con el IP.
+
+00:38:24.787 --> 00:38:26.429
+Hay cierta circuitería que suma.
+
+00:38:27.571 --> 00:38:31.758
+Corre el segmento cuatro lugares y hace la
+suma con el IP para obtener la dirección
+
+00:38:31.778 --> 00:38:34.742
+para acceder a la próxima instrucción.
+
+00:38:36.285 --> 00:38:38.989
+Va a estar el que maneja el bus, que fue
+lo que comenté recién.
+
+00:38:39.009 --> 00:38:43.135
+La interfaz esta que maneja el bus tiene
+que saber cuándo puede o no puede acceder
+
+00:38:43.155 --> 00:38:44.397
+a la memoria.
+
+00:38:45.305 --> 00:38:48.230
+Bueno, acá está mostrado el 8088 y
+nosotros en general trabajamos con el 886,
+
+00:38:48.771 --> 00:38:53.861
+por eso como es 888, tiene una cola de
+instrucción de solo 4 bytes.
+
+00:38:53.881 --> 00:38:55.584
+En el 886 serían de 6 bytes.
+
+00:38:56.686 --> 00:38:59.291
+Pero cada vez que se quiera acceder a
+memoria va a usar alguno de estos
+
+00:38:59.351 --> 00:39:03.859
+registros de segmento y le va a aplicar la
+combinatoria esta con el algoritmo de la
+
+00:39:03.939 --> 00:39:08.848
+suma para obtener una dirección efectiva
+de 20 bits que es lo que hayamos visto.
+
+00:39:16.102 --> 00:39:21.729
+Bueno, entonces los elementos de la unidad
+de interfaz del bus era la Instruction
+
+00:39:21.809 --> 00:39:25.474
+Queue, que es la que me va a mejorar la
+eficiencia.
+
+00:39:27.637 --> 00:39:31.622
+Tenemos los registros de segmento que
+junto con un desplazamiento van a formar
+
+00:39:31.682 --> 00:39:35.607
+una dirección efectiva de 20 bits, que ya
+vimos varias veces cómo se formaba a
+
+00:39:35.847 --> 00:39:39.612
+partir de una dirección segmentada, una
+dirección lineal o efectiva.
+
+00:39:40.773 --> 00:39:45.202
+y es el que me permite acceder a distintas
+regiones de memoria dentro del espacio de
+
+00:39:45.262 --> 00:39:48.929
+un megabyte, que es lo que puede
+direccionar el 8086.
+
+00:39:49.110 --> 00:39:49.270
+Esto
+
+00:39:54.240 --> 00:39:55.783
+ya se lo tienen más que conocido.
+
+00:39:57.406 --> 00:40:02.376
+Bueno, si queremos construir un sistema
+basado en 8086, 8088,
+
+00:40:03.065 --> 00:40:06.890
+Originalmente la CPU tenía dos modos de
+funcionamiento.
+
+00:40:06.910 --> 00:40:11.796
+Uno, que era el que generalmente tenían en
+un PC, que es el modo máximo, en el cual
+
+00:40:12.116 --> 00:40:16.462
+la CPU, además de la memoria, que sí o sí
+va a precisar siempre, precisa otras
+
+00:40:16.502 --> 00:40:20.227
+circuiterías para manejar la CPU.
+
+00:40:20.267 --> 00:40:24.151
+O sea que la CPU no es la única que
+controla las señales de todo el sistema.
+
+00:40:25.413 --> 00:40:26.615
+Ese es el modo máximo.
+
+00:40:26.635 --> 00:40:28.617
+Hay otro modo que se llama mínimo, en el
+cual...
+
+00:40:29.069 --> 00:40:35.319
+Se utilizan menos patitas del chip
+original, del 886, 888, y me permite tener
+
+00:40:35.379 --> 00:40:37.122
+un sistema que es un poco más embebido.
+
+00:40:37.763 --> 00:40:41.610
+O sea que preciso menos cosas para tener
+el sistema funcionando y está asumiendo de
+
+00:40:41.670 --> 00:40:46.538
+que no va a haber mucha interacción con
+otros periféricos del sistema.
+
+00:40:46.906 --> 00:40:50.531
+En el caso del modo máximo, por ejemplo,
+tenemos un controlador de bus, un
+
+00:40:53.334 --> 00:40:54.276
+generador de reloj.
+
+00:40:54.596 --> 00:40:54.816
+Estos
+
+00:40:57.600 --> 00:41:00.163
+son buffers y flops y ese tipo de cosas.
+
+00:41:00.223 --> 00:41:01.665
+Eso se ve más o menos en este ejemplito.
+
+00:41:04.149 --> 00:41:08.114
+El 886 tenía ciertas patitas que estaban
+multiplexadas.
+
+00:41:08.154 --> 00:41:10.557
+Quiere decir que la patita es usada para
+más de una cosa.
+
+00:41:10.777 --> 00:41:11.879
+Son las que dicen AD.
+
+00:41:12.480 --> 00:41:14.382
+Son patitas que se usan tanto para...
+
+00:41:14.868 --> 00:41:18.272
+manejar el bus de direcciones como para
+manejar el bus de datos.
+
+00:41:18.292 --> 00:41:21.035
+La A en inglés viene de address, la D de
+data.
+
+00:41:21.075 --> 00:41:24.299
+Entonces, estas patitas, por ejemplo,
+están multiplexadas.
+
+00:41:24.399 --> 00:41:28.303
+Cuando estoy accediendo a, quiero colocar
+una dirección por el bus de direcciones,
+
+00:41:28.324 --> 00:41:29.785
+por acá van a salir las direcciones.
+
+00:41:29.805 --> 00:41:31.407
+Eventualmente puede venir un dato.
+
+00:41:34.471 --> 00:41:38.075
+Luego tengo ciertas patitas que son para
+hacer el arbitraje, el arbitraje del bus,
+
+00:41:38.175 --> 00:41:41.719
+que es quién en cada momento tiene acceso
+al bus de datos y al bus de direcciones.
+
+00:41:42.220 --> 00:41:44.402
+En particular, esto es importante porque
+
+00:41:44.686 --> 00:41:49.913
+A veces yo quiero que la CPU bloquee, por
+ejemplo, el bus de direcciones.
+
+00:41:50.053 --> 00:41:53.518
+Quiero que nadie por fuera de la CPU toque
+la memoria.
+
+00:41:53.738 --> 00:41:55.901
+Entonces, por ahí hay una patita por acá
+que le dice,
+
+00:41:57.163 --> 00:41:59.847
+deja trancada el bus solo para mí.
+
+00:42:00.668 --> 00:42:04.153
+O al revés, puede haber un pedido de
+alguien que quiera acceder a la memoria y
+
+00:42:04.193 --> 00:42:09.020
+la CPU le da el permiso, le dice, está
+bien, ahora te permito acceder a vos a la
+
+00:42:09.080 --> 00:42:09.500
+memoria.
+
+00:42:10.141 --> 00:42:11.503
+Todo para poder arbitrar.
+
+00:42:11.888 --> 00:42:12.909
+el manejo.
+
+00:42:12.929 --> 00:42:17.596
+Recuerden, siempre que quieran varios
+pedacitos de circuito, digamos, acceder a
+
+00:42:18.197 --> 00:42:22.242
+la memoria, si los caminos son uno solo,
+que tengo un bus de datos, un bus de
+
+00:42:22.262 --> 00:42:26.108
+direcciones, tengo que ver quién es el que
+tiene permiso en cada momento para acceder
+
+00:42:26.128 --> 00:42:27.530
+al recurso memoria.
+
+00:42:28.551 --> 00:42:31.695
+Igual esto visto muy por arriba, solo para
+comentarlo es nomás.
+
+00:42:34.059 --> 00:42:36.182
+Así que esto lo vamos a saltear así
+directamente.
+
+00:42:36.762 --> 00:42:40.107
+Acá en el ejemplito, este está en el modo
+máximo.
+
+00:42:40.508 --> 00:42:42.631
+que precisa un controlador de bus.
+
+00:42:43.672 --> 00:42:49.959
+Estos son latches o flip-flops para
+manejar direcciones y datos.
+
+00:42:50.000 --> 00:42:53.344
+Y este es el que genera la señal de reloj.
+
+00:42:53.364 --> 00:42:54.885
+Originalmente, 8086 y 8088
+
+00:42:57.589 --> 00:43:02.234
+trabajaban a la friolera de 3,5 MHz, una
+cosa así.
+
+00:43:03.616 --> 00:43:07.981
+Para que tengan una idea, hoy en día las
+CPUs trabajan a... Y aparte, cada
+
+00:43:08.001 --> 00:43:10.144
+instrucción consumía varios ciclos de
+reloj.
+
+00:43:10.630 --> 00:43:14.275
+Y hoy en día las CPUs trabajan en miles de
+megahertz.
+
+00:43:15.337 --> 00:43:17.320
+Así que noten el salto que hubo en estos
+años.
+
+00:43:18.201 --> 00:43:19.503
+Bueno, ahora, ¿qué pasa?
+
+00:43:19.523 --> 00:43:22.207
+¿Cómo pongo un sistema en funcionamiento?
+
+00:43:22.608 --> 00:43:23.790
+Esto aplica hasta hoy en día.
+
+00:43:24.871 --> 00:43:27.876
+Como cualquier circuito secuencial, yo,
+para que esto empiece a funcionar, tengo
+
+00:43:27.916 --> 00:43:28.657
+que resetearlo.
+
+00:43:29.097 --> 00:43:32.983
+Y resetearlo en un estado consistente y
+conocido.
+
+00:43:33.985 --> 00:43:34.866
+En particular...
+
+00:43:35.285 --> 00:43:38.290
+El 886 tiene una patita de reset, activa a
+nivel bajo.
+
+00:43:38.611 --> 00:43:41.035
+Lo que hace es poner el sistema en un
+estado.
+
+00:43:41.135 --> 00:43:42.938
+Ustedes ya hicieron varios circuitos
+secuenciales.
+
+00:43:42.999 --> 00:43:47.687
+Siempre tienen una señal de reset que pone
+el sistema en un estado conocido.
+
+00:43:47.707 --> 00:43:50.452
+¿Cuál es el estado conocido del 886?
+
+00:43:50.492 --> 00:43:56.322
+Limpiar los registros de flag, segmento,
+etc. Y poner en el segmento de código el
+
+00:43:56.582 --> 00:43:58.626
+valor 0F000.
+
+00:43:59.720 --> 00:44:03.304
+Acá le sobra un cero.
+
+00:44:03.605 --> 00:44:06.388
+Acá este cero no importa, en realidad es
+un cero de la izquierda que no importa.
+
+00:44:07.109 --> 00:44:09.552
+Y el IP lo pone en FFF.
+
+00:44:10.093 --> 00:44:16.100
+Por lo tanto, cuando yo reseteo la CPU, la
+próxima instrucción a ejecutar va a ser la
+
+00:44:16.140 --> 00:44:20.165
+que esté en la dirección efectiva FFFF0.
+
+00:44:21.126 --> 00:44:23.449
+Esa es la dirección efectiva donde voy a
+ejecutar.
+
+00:44:24.205 --> 00:44:27.910
+ejecutar lo primero que va a hacer la CPU
+cuando se resetee.
+
+00:44:28.050 --> 00:44:33.238
+Además de resetear los registros,
+limpiarlos todos con el CS con este valor
+
+00:44:33.278 --> 00:44:34.700
+e IP con este.
+
+00:44:34.720 --> 00:44:38.245
+Entonces, ¿qué tiene que pasar para que la
+computadora arranque y encienda y
+
+00:44:38.325 --> 00:44:38.725
+funcione?
+
+00:44:40.848 --> 00:44:43.812
+Tiene que haber algo útil en esta
+dirección de memoria.
+
+00:44:44.553 --> 00:44:47.798
+Si no hay nada útil en esta dirección de
+memoria, el resultado va a ser
+
+00:44:47.878 --> 00:44:48.559
+impredecible.
+
+00:44:49.147 --> 00:44:53.311
+Lo que normalmente hay, y hasta hoy en día
+pasa, es que cuando ustedes prenden la
+
+00:44:53.351 --> 00:44:55.272
+computadora, ¿vieron lo que aparece?
+
+00:44:56.193 --> 00:44:56.994
+Dice POST.
+
+00:44:58.375 --> 00:45:00.157
+Dice una cosa que dice POST.
+
+00:45:00.177 --> 00:45:03.840
+Algunos lo habrán visto cuando enciendo la
+computadora o dice BIOS a veces por ahí,
+
+00:45:03.860 --> 00:45:04.360
+ROM BIOS.
+
+00:45:04.620 --> 00:45:09.405
+Bueno, la idea es que tiene que haber
+algún programita que arranque en este
+
+00:45:09.465 --> 00:45:10.265
+lugar de memoria.
+
+00:45:10.325 --> 00:45:12.007
+Tiene que ser alguna memoria de solo
+lectura.
+
+00:45:12.047 --> 00:45:14.289
+O sea, que cuando yo lo arranque siga
+estando los datos.
+
+00:45:14.309 --> 00:45:17.972
+No puede ser una RAM porque se perdería
+cuando pierde la energía.
+
+00:45:19.319 --> 00:45:21.503
+que tiene que inicializar el sistema.
+
+00:45:22.726 --> 00:45:28.057
+Lo que hace esto es ejecutar lo que se
+llama el POST, que es Power On Self Test,
+
+00:45:28.077 --> 00:45:35.212
+que lo que hace normalmente es analizar la
+memoria, a ver si está bien, que no esté
+
+00:45:35.492 --> 00:45:38.779
+ningún chip de memoria roto, chequea que
+la memoria esté correcta.
+
+00:45:39.383 --> 00:45:44.029
+Y luego salta a una rutina de lo que se
+llama el BIOS.
+
+00:45:44.209 --> 00:45:46.432
+El BIOS es el... A ver si está ahí
+escrito.
+
+00:45:46.452 --> 00:45:47.793
+No.
+
+00:45:47.813 --> 00:45:50.336
+Salta una rutina del BIOS que es Basic
+
+00:46:02.291 --> 00:46:02.691
+Input Output System.
+
+00:46:02.711 --> 00:46:04.834
+Que la idea es que...
+
+00:46:05.877 --> 00:46:09.443
+Es un programita que también tiene que
+venir con la computadora que está usando
+
+00:46:09.484 --> 00:46:14.533
+esta CPU para poder realmente arrancar la
+computadora, leer el sistema operativo,
+
+00:46:14.553 --> 00:46:19.201
+saber por lo menos lo básico, cómo
+conectarse con un disco duro y leer algún
+
+00:46:19.241 --> 00:46:21.405
+bloque del disco duro para poder cargar
+
+00:46:21.385 --> 00:46:23.269
+el cargador del sistema operativo.
+
+00:46:23.750 --> 00:46:29.482
+O cómo poder acceder a un lector de CD-ROM
+o un USB hoy en día y poder de ahí cargar
+
+00:46:29.582 --> 00:46:33.470
+bloques de datos que tengan información
+suficiente como para poder levantar un
+
+00:46:33.510 --> 00:46:36.897
+sistema operativo y tener toda la
+computadora andando.
+
+00:46:37.872 --> 00:46:42.360
+Normalmente esto tiene que ser, se
+mantiene hasta hoy en día, digamos, hay
+
+00:46:42.480 --> 00:46:48.250
+ciertas rutinas con una interfaz ya
+definida que va a permitirme hacer
+
+00:46:48.270 --> 00:46:49.412
+entradas y salidas sencillas.
+
+00:46:49.432 --> 00:46:51.275
+O sea, el teclado y la pantalla.
+
+00:46:51.655 --> 00:46:55.181
+Todas las computadoras tienen una interfaz
+conocida para poder interactuar con el
+
+00:46:55.221 --> 00:46:59.168
+teclado y con la pantalla, por lo menos,
+para poder arrancar el sistema y poder sí
+
+00:46:59.188 --> 00:47:00.370
+cargar un sistema operativo.
+
+00:47:03.320 --> 00:47:09.348
+Ahora, ¿cómo hace este BIOS para poder
+trabajar con el teclado y con la pantalla,
+
+00:47:09.428 --> 00:47:09.908
+por ejemplo?
+
+00:47:10.069 --> 00:47:13.913
+Bueno, lo hace a través de interrupciones.
+
+00:47:13.974 --> 00:47:15.475
+Son dispositivos de entrada y salida.
+
+00:47:15.495 --> 00:47:16.657
+Y la
+
+00:47:18.099 --> 00:47:22.564
+BIOS también presenta servicios para poder
+realizar esa entrada y salida.
+
+00:47:22.905 --> 00:47:28.071
+Independientemente del BIOS, por el cual
+yo puedo arrancar el sistema, poner con el
+
+00:47:28.111 --> 00:47:31.796
+teclado, elegir dónde bootear y ver en la
+pantalla información de estado de la
+
+00:47:31.836 --> 00:47:32.517
+computadora,
+
+00:47:33.998 --> 00:47:37.802
+Voy a precisar en general el uso de
+interrupciones para modelar los problemas
+
+00:47:37.863 --> 00:47:38.543
+de día a día.
+
+00:47:39.965 --> 00:47:44.410
+Ustedes ya vieron que en un sistema que no
+maneja interrupciones, cuando uno quiere
+
+00:47:44.470 --> 00:47:48.735
+hacer entrada salida, tendría que hacer
+entrada salida programada, que es muy
+
+00:47:48.775 --> 00:47:51.899
+ineficiente en el recurso CPU, en el uso
+de la CPU.
+
+00:47:51.959 --> 00:47:55.864
+Es muy ineficiente porque tiene que estar
+haciendo polling para ver el estado de
+
+00:47:55.944 --> 00:47:56.985
+cada dispositivo.
+
+00:47:57.691 --> 00:47:59.897
+Y realizar la entrada-salida.
+
+00:47:59.957 --> 00:48:01.743
+Los dispositivos demoran en general.
+
+00:48:02.806 --> 00:48:05.112
+Mientras tanto, tengo que quedarme
+esperando a que el dispositivo me
+
+00:48:05.192 --> 00:48:05.674
+responda.
+
+00:48:06.255 --> 00:48:07.920
+Por lo tanto, eso es bastante ineficiente.
+
+00:48:09.115 --> 00:48:13.323
+Por lo tanto, me convenía utilizar un
+mecanismo que utilizara interrupciones.
+
+00:48:13.784 --> 00:48:17.611
+Que yo le pido un servicio a un
+dispositivo y que luego ese dispositivo me
+
+00:48:17.651 --> 00:48:22.360
+interrumpa cuando esté el resultado o que
+si aprieto una tecla, eso asincrónicamente
+
+00:48:22.380 --> 00:48:26.769
+genere una interrupción que la atienda una
+rutina sin que mi programa tenga que estar
+
+00:48:26.809 --> 00:48:28.592
+en todo momento chequeando por
+
+00:48:29.213 --> 00:48:33.439
+el valor del periférico del teclado.
+
+00:48:33.479 --> 00:48:39.788
+Además de eso, la CPU tiene que tener...
+separamos las interrupciones básicamente
+
+00:48:39.808 --> 00:48:43.574
+en tres clases.
+
+00:48:43.934 --> 00:48:48.060
+Las interrupciones que se generan por
+programa son cuando yo ejecuto alguna
+
+00:48:48.120 --> 00:48:49.182
+operación inválida.
+
+00:48:49.642 --> 00:48:51.525
+En el caso del 8086,
+
+00:48:52.282 --> 00:48:54.565
+El caso más común es la división por cero.
+
+00:48:54.926 --> 00:48:57.950
+La división por cero no está definida,
+pero yo tengo una instrucción que hace
+
+00:48:57.990 --> 00:48:58.771
+división entera.
+
+00:48:58.791 --> 00:49:01.795
+¿Qué pasa si quiero hacer una división por
+cero?
+
+00:49:02.376 --> 00:49:03.317
+Bueno, eso es un error.
+
+00:49:04.018 --> 00:49:05.259
+No está definido el resultado.
+
+00:49:05.360 --> 00:49:09.986
+Por lo tanto, lo que ocurre es que en ese
+momento el flujo de ejecución del programa
+
+00:49:10.006 --> 00:49:12.349
+lo que va a hacer es cortarse y va a
+saltar.
+
+00:49:12.329 --> 00:49:17.483
+va a generar una interrupción en esta
+división por cero que va a llamar a una
+
+00:49:17.603 --> 00:49:19.047
+rutina que atienda a
+
+00:49:20.731 --> 00:49:22.957
+la interrupción división por cero y hará
+algo.
+
+00:49:22.977 --> 00:49:26.707
+Por ejemplo, pondrá un mensaje a la
+pantalla que diga, usted hizo una división
+
+00:49:26.767 --> 00:49:28.752
+por cero y se bloquea la máquina, por
+ejemplo.
+
+00:49:30.267 --> 00:49:31.869
+Otro tipo de
+
+00:49:33.191 --> 00:49:35.835
+interrupciones que se pueden generar
+automáticamente por la ejecución de un
+
+00:49:35.875 --> 00:49:40.903
+programa es el de la protección de
+memoria, que en el 8086 y el 888 no existe
+
+00:49:41.083 --> 00:49:42.866
+porque no tiene protección de memoria.
+
+00:49:43.507 --> 00:49:49.616
+Pero en las siguientes generaciones de la
+CPU sí traen incluido hardware para
+
+00:49:49.656 --> 00:49:50.457
+protección de memoria.
+
+00:49:50.517 --> 00:49:54.123
+Por lo tanto, hoy en día, si yo trato de
+acceder a una dirección, a cualquier
+
+00:49:54.183 --> 00:49:57.228
+dirección, un puntero que lo pongo
+apuntando a cualquier lugar de la memoria,
+
+00:49:57.288 --> 00:49:58.890
+generalmente lo que va a pasar
+
+00:49:58.870 --> 00:50:03.076
+es que va a generar un fallo de página o
+un segmentation fault, es lo que
+
+00:50:03.537 --> 00:50:07.302
+probablemente hayan visto cuando programan
+en C y se equivocan con un puntero.
+
+00:50:08.284 --> 00:50:11.909
+Lo que va a pasar es que el mecanismo de
+protección de memoria lo va a detectar y
+
+00:50:12.069 --> 00:50:16.075
+va a generar una interrupción que en ese
+caso lo atendería el sistema operativo.
+
+00:50:17.337 --> 00:50:20.081
+Luego tenemos interrupciones generadas por
+distintos dispositivos.
+
+00:50:20.101 --> 00:50:24.287
+En particular está un dispositivo que es
+muy útil, que es un temporizador.
+
+00:50:25.128 --> 00:50:30.794
+IBM PC originalmente traía lo que llamaba
+un Pit Programmable Interval Timer.
+
+00:50:31.415 --> 00:50:35.560
+Era nada más que un dispositivo con un
+temporizador que uno le podía cargar en
+
+00:50:35.620 --> 00:50:39.244
+distintos canales cada cuánto tiempo
+quería generar una interrupción.
+
+00:50:40.586 --> 00:50:45.351
+En general es una interrupción que se va
+dando cada cierto tiempo.
+
+00:50:45.471 --> 00:50:50.697
+Por ejemplo, uno tenía una que se
+ejecutaba 18,2 veces por segundo.
+
+00:50:51.217 --> 00:50:55.545
+La idea de esa es que me permite cambiar
+el flujo del programa.
+
+00:50:55.585 --> 00:50:59.793
+Si yo tengo un sistema operativo que está
+manejando la CPU, puedo cada cierto tiempo
+
+00:50:59.833 --> 00:51:01.917
+interrumpir lo que se estaba ejecutando.
+
+00:51:01.937 --> 00:51:06.927
+Ahí toma el control, la rutina de atención
+a la interrupción del temporizador y el
+
+00:51:06.967 --> 00:51:10.333
+temporizador puede decir, bueno, ahora en
+vez de volver a ejecutar lo que venía,
+
+00:51:10.373 --> 00:51:12.938
+cambio para ejecutar ahora lo que venía.
+
+00:51:13.205 --> 00:51:17.831
+otra cosa y de esa manera puedo tener lo
+que se llama multitarea preventiva.
+
+00:51:18.011 --> 00:51:22.417
+Todo esto lo van a ver en cursos más
+adelante en sistemas operativos, van a ver
+
+00:51:22.477 --> 00:51:23.278
+cómo se maneja esto.
+
+00:51:24.580 --> 00:51:30.228
+Luego puedo tener dispositivos de
+entrada-salida que ellos mismos quieran
+
+00:51:30.508 --> 00:51:31.550
+generar una interrupción.
+
+00:51:31.790 --> 00:51:32.631
+Por ejemplo,
+
+00:51:33.488 --> 00:51:37.675
+Mando a leer del disco duro un bloque de
+datos.
+
+00:51:37.735 --> 00:51:42.183
+Ese bloque generalmente se va a copiar
+asincrónicamente a memoria con un
+
+00:51:42.223 --> 00:51:45.649
+mecanismo que no lo vamos a ver hoy que se
+llama acceso directo a memoria.
+
+00:51:46.090 --> 00:51:49.837
+Pero es parecido a lo que estuve hablando
+hoy de que no solo la CPU puede querer
+
+00:51:49.877 --> 00:51:50.618
+acceder a la memoria.
+
+00:51:50.738 --> 00:51:53.263
+Puede ser que otro dispositivo también
+quiera acceder a la memoria.
+
+00:51:53.744 --> 00:51:57.250
+Por ejemplo, para copiar un bloque de
+datos del disco duro para que después se
+
+00:51:57.310 --> 00:51:58.011
+utilice.
+
+00:51:58.582 --> 00:52:02.166
+en vez de pasar por la CPU,
+automáticamente el dispositivo se
+
+00:52:02.226 --> 00:52:04.990
+conectaría con la memoria y le pasaría los
+datos.
+
+00:52:05.710 --> 00:52:09.915
+En ese caso, cuando terminó de copiar el
+bloque, le tiene que avisar al programa, a
+
+00:52:09.935 --> 00:52:16.443
+la CPU, que terminó la copia y para eso
+puede provocar una interrupción,
+
+00:52:16.483 --> 00:52:20.087
+avisándole que terminó la operación que le
+habían pedido.
+
+00:52:20.728 --> 00:52:25.253
+O cuando aprieta una tecla, que también se
+genera una interrupción, que yo voy y leo
+
+00:52:25.293 --> 00:52:27.576
+de tal puerto cuál es la tecla que apreté,
+por ejemplo.
+
+00:52:28.602 --> 00:52:31.265
+Y el último que puede pasar es que haya un
+fallo de hardware.
+
+00:52:31.326 --> 00:52:35.651
+Por ejemplo, no era muy común hace mucho
+tiempo y ahora tampoco es tan común que
+
+00:52:36.552 --> 00:52:38.976
+haya memorias que tengan chequeo de
+paridad.
+
+00:52:39.016 --> 00:52:41.178
+Lo que generalmente hay es memorias que
+tienen,
+
+00:52:42.520 --> 00:52:45.564
+perdón, no, hoy en día sí tienen.
+
+00:52:45.584 --> 00:52:46.766
+Cuando salió no era tan común.
+
+00:52:46.786 --> 00:52:48.568
+Hoy en día en realidad sí tienen chequeo
+de paridad.
+
+00:52:48.886 --> 00:52:54.119
+La idea es que una memoria puede fallar,
+un bit puede cambiarse por otro y
+
+00:52:55.542 --> 00:52:58.289
+la propia memoria puede detectar que ese
+bit cambió.
+
+00:52:58.730 --> 00:52:59.672
+Si eso pasa,
+
+00:53:00.563 --> 00:53:03.950
+Es catastrófico en el sentido de que puede
+ser que justo cambie un dato que era muy
+
+00:53:04.010 --> 00:53:07.377
+importante o que cambie una instrucción
+que voy a ejecutar y la cambie por otra.
+
+00:53:07.538 --> 00:53:09.261
+Así que eso es muy peligroso.
+
+00:53:09.863 --> 00:53:13.651
+Si hay hardware que detecta, por ejemplo,
+utilizando mecanismos de paridad que
+
+00:53:13.751 --> 00:53:17.860
+cambió un bit, se cambió de valor, eso
+automáticamente genera un fallo de
+
+00:53:18.080 --> 00:53:19.483
+hardware, una interrupción.
+
+00:53:19.463 --> 00:53:21.325
+que alguien tiene que atenderla.
+
+00:53:21.405 --> 00:53:26.130
+Normalmente, el ROMBIO lo que hacía era,
+si había un error de paridad, bloqueaba la
+
+00:53:26.190 --> 00:53:28.133
+computadora porque era lo más seguro para
+hacer.
+
+00:53:28.713 --> 00:53:33.819
+Si hay un bit que se cambió en la memoria
+por ahí y la memoria lo detectó, lo mejor
+
+00:53:33.919 --> 00:53:39.065
+que puedo hacer es avisar que la CPU
+ejecute una interrupción, o sea, producir
+
+00:53:39.085 --> 00:53:44.811
+una interrupción para que se tranque todo
+lo que esté haciendo ahí la CPU en ese
+
+00:53:44.871 --> 00:53:46.753
+momento, porque no sé lo que puede llegar
+a pasar.
+
+00:53:47.307 --> 00:53:51.633
+Originalmente esto sí creo que no venía
+mucho, pero hoy en día vienen con un
+
+00:53:51.653 --> 00:53:52.254
+chequeo de paridad.
+
+00:53:52.615 --> 00:53:57.382
+Bueno, ¿y cuál es entonces el ciclo de
+interrupciones?
+
+00:54:00.006 --> 00:54:02.529
+Ustedes vieron lo que era el ciclo de
+instrucción, ¿se acuerdan?
+
+00:54:02.589 --> 00:54:04.672
+Que típicamente lo veíamos en cinco
+etapas.
+
+00:54:05.273 --> 00:54:10.541
+Que era el fetch, decode, read, execute y
+write.
+
+00:54:10.681 --> 00:54:11.222
+¿Se acuerdan?
+
+00:54:11.703 --> 00:54:13.365
+Bueno, ahora vamos a agregarle...
+
+00:54:13.902 --> 00:54:20.812
+un pasito más al ciclo de instrucción, que
+a su vez es todo un ciclo en sí mismo, que
+
+00:54:20.832 --> 00:54:22.635
+es el ciclo de interrupciones.
+
+00:54:23.055 --> 00:54:26.180
+En algún momento tengo que ver si hay una
+interrupción pendiente.
+
+00:54:27.742 --> 00:54:31.027
+Ahora, normalmente las interrupciones no
+cortan,
+
+00:54:32.289 --> 00:54:34.712
+no se producen en el medio de una
+instrucción.
+
+00:54:34.953 --> 00:54:38.057
+Las únicas que se pueden producir en el
+medio de una instrucción son algunas de
+
+00:54:38.137 --> 00:54:39.740
+las interrupciones internas.
+
+00:54:39.840 --> 00:54:43.285
+Por ejemplo, división por cero, que fue la
+que comenté hoy, esa...
+
+00:54:44.193 --> 00:54:48.621
+se produciría en el momento que en la
+etapa execute me doy cuenta de que hice
+
+00:54:48.661 --> 00:54:49.482
+una división por cero.
+
+00:54:50.203 --> 00:54:53.509
+La de protección de memoria también podría
+ocurrir en el medio de la ejecución de una
+
+00:54:53.529 --> 00:54:56.595
+instrucción, pero esas no las estamos
+viendo en este curso, las vamos a ver en
+
+00:54:56.675 --> 00:55:00.261
+cursos siguientes, cuando hay un problema
+de protección de memoria.
+
+00:55:02.182 --> 00:55:05.445
+Si no, en general, para las comunes y
+corrientes, cuando un dispositivo
+
+00:55:05.545 --> 00:55:09.149
+simplemente quiere notificarme de algo, o
+sea, no es algo extraordinario, sino que
+
+00:55:09.229 --> 00:55:13.693
+es simplemente que un dispositivo quiere
+avisarme de algo y por lo tanto me quiere
+
+00:55:13.733 --> 00:55:14.253
+interrumpir.
+
+00:55:15.414 --> 00:55:17.436
+Esto se tiene que chequear en un momento
+
+00:55:19.178 --> 00:55:19.678
+conocido.
+
+00:55:19.758 --> 00:55:23.862
+En particular se hace al final del ciclo
+de instrucción que vimos nosotros.
+
+00:55:23.962 --> 00:55:30.428
+O sea, luego de la etapa de write y antes
+de hacer el próximo fetch, ahí se chequea
+
+00:55:30.469 --> 00:55:32.070
+si hay una interrupción pendiente.
+
+00:55:32.422 --> 00:55:36.966
+Entonces, lo que tiene que hacer el
+procesador es cuando termina el ciclo de
+
+00:55:37.006 --> 00:55:39.909
+instrucción que habíamos visto hasta
+ahora, será luego del write, tiene que ver
+
+00:55:39.969 --> 00:55:42.071
+si hay una interrupción pendiente.
+
+00:55:42.612 --> 00:55:46.455
+Si no hay ninguna interrupción pendiente,
+sigue con el próximo fetch a donde le
+
+00:55:46.515 --> 00:55:48.717
+corresponda y seguirá ejecutando
+instrucciones.
+
+00:55:49.158 --> 00:55:53.802
+Si había una interrupción pendiente, tiene
+que ver qué interrupción es
+
+00:55:55.144 --> 00:55:58.767
+la que en ese momento, quién está tratando
+de interrumpir al sistema y...
+
+00:55:59.641 --> 00:56:03.606
+ir y saltar a una rutina que atienda la
+interrupción dada.
+
+00:56:04.027 --> 00:56:08.013
+Pero además, para hacer eso, lo que tiene
+que hacer es parar la ejecución donde
+
+00:56:08.033 --> 00:56:12.939
+estaba en ese momento, guardar un contexto
+mínimo para poder retomar la ejecución una
+
+00:56:12.979 --> 00:56:15.082
+vez que termine la rutina que atiende la
+interrupción.
+
+00:56:15.763 --> 00:56:19.168
+Por ejemplo, aprieto una tecla, estoy
+ejecutando instrucciones,
+
+00:56:19.638 --> 00:56:21.701
+luego que aprieto una tecla, hay un pedido
+de interrupción.
+
+00:56:21.721 --> 00:56:26.068
+En ese momento, si yo voy, la CPU va a
+aceptar la interrupción, que ahora vamos a
+
+00:56:26.169 --> 00:56:28.412
+ver en qué casos va a aceptar o no una
+interrupción.
+
+00:56:28.593 --> 00:56:32.218
+Si la va a aceptar, entonces lo que tiene
+que hacer es guardar un contexto mínimo
+
+00:56:32.819 --> 00:56:36.245
+para poder poner a ejecutar la rutina que
+atiende la interrupción.
+
+00:56:36.285 --> 00:56:38.429
+Ahí se ejecutaría la interrupción.
+
+00:56:38.469 --> 00:56:42.976
+Cuando termina de ejecutarse, tiene que
+restaurar el contexto y seguir ejecutando
+
+00:56:42.996 --> 00:56:43.036
+lo
+
+00:56:44.278 --> 00:56:46.742
+que venía ejecutando la CPU en ese
+momento.
+
+00:56:48.157 --> 00:56:49.800
+Bien, para hacer eso,
+
+00:56:53.806 --> 00:56:57.873
+acá hay un diagramita, supóngase que hay
+un programa que se está ejecutando, en
+
+00:56:58.094 --> 00:57:02.461
+cierto momento ocurre una interrupción, un
+dispositivo quiere apretar una tecla y eso
+
+00:57:02.621 --> 00:57:03.883
+produce una interrupción, por ejemplo.
+
+00:57:03.903 --> 00:57:07.970
+Lo que tiene que pasar es que la CPU, si
+las interrupciones están activas y se
+
+00:57:08.511 --> 00:57:09.793
+puede procesar esa interrupción,
+
+00:57:10.111 --> 00:57:11.733
+Al final de la etapa de
+
+00:57:13.296 --> 00:57:16.240
+write, digamos, antes de hacer el próximo
+fetch, hay una interrupción.
+
+00:57:16.340 --> 00:57:18.764
+Por lo tanto, guardan el contexto en algún
+lugar.
+
+00:57:18.804 --> 00:57:23.090
+En particular, para 8086, el lugar para
+guardar el contexto, ¿cuál sería?
+
+00:57:24.452 --> 00:57:25.514
+El stack.
+
+00:57:25.674 --> 00:57:29.520
+Guardará un contexto mínimo en el stack y
+luego va a fijarse en...
+
+00:57:30.715 --> 00:57:33.839
+Un vector de interrupciones, cuál es la
+interrupción que le corresponda.
+
+00:57:34.080 --> 00:57:37.465
+Para eso tiene que saber cuál es el
+dispositivo que pidió la interrupción.
+
+00:57:37.505 --> 00:57:40.789
+Ahora vamos a ver cómo hace para saber qué
+dispositivo pidió la interrupción.
+
+00:57:41.230 --> 00:57:44.955
+Una vez que sabe qué dispositivo pidió la
+interrupción, va y se fija en un vector de
+
+00:57:44.995 --> 00:57:49.382
+interrupciones dónde está la dirección de
+memoria, dónde está la primera instrucción
+
+00:57:49.402 --> 00:57:51.465
+de la rutina que atiende esa interrupción.
+
+00:57:51.985 --> 00:57:53.888
+En ese momento guarda el contexto en el
+stack.
+
+00:57:54.661 --> 00:57:59.367
+Se fija eso, salta a esa dirección, ahí va
+a haber una rutina, en teoría, que va a
+
+00:57:59.487 --> 00:58:00.428
+procesar la interrupción.
+
+00:58:00.929 --> 00:58:05.735
+Cuando termine esa rutina, tiene que
+restaurar el contexto mínimo ese que
+
+00:58:05.855 --> 00:58:09.841
+veníamos hablando para poder seguir
+ejecutando el programa por donde venía.
+
+00:58:17.110 --> 00:58:18.091
+Bueno, esto ya lo comenté.
+
+00:58:18.652 --> 00:58:20.915
+Los tipos de interrupciones hardware,
+dispositivo de entrada y salida, las
+
+00:58:20.975 --> 00:58:23.318
+internas, por ejemplo, visiones de cero,
+software...
+
+00:58:23.838 --> 00:58:25.640
+Son las llamadas al sistema.
+
+00:58:25.660 --> 00:58:30.367
+Hay una instrucción que yo no la comenté,
+no la vimos todavía, que es...
+
+00:58:30.387 --> 00:58:31.248
+Yo tengo...
+
+00:58:31.268 --> 00:58:36.334
+La CPU puede manejar, de hecho, 866, puede
+manejar 256 interrupciones distintas.
+
+00:58:36.835 --> 00:58:44.184
+O sea que yo podría, en teoría,
+identificar 256 rutinas distintas que cada
+
+00:58:44.265 --> 00:58:47.609
+una atiende a un tipo distinto de
+dispositivo, en principio, o de
+
+00:58:47.689 --> 00:58:48.150
+interrupción.
+
+00:58:48.350 --> 00:58:50.573
+Algunas son de software.
+
+00:58:50.613 --> 00:58:52.275
+La idea de esto es que yo puedo...
+
+00:58:52.627 --> 00:58:57.333
+Tengo una instrucción que dice ejecutar la
+interrupción número 21, por ejemplo, que
+
+00:58:57.353 --> 00:59:01.558
+era la que usaba un sistema operativo hace
+mucho tiempo y la llamaba DOS, para hacer
+
+00:59:01.618 --> 00:59:02.480
+un llamado al sistema.
+
+00:59:02.520 --> 00:59:08.647
+Entonces, coloco ciertos parámetros en
+ciertos registros y llamo a 21, ejecuta
+
+00:59:08.667 --> 00:59:08.788
+la...
+
+00:59:08.808 --> 00:59:11.791
+Entonces, eso lo que hace es ir a buscar
+en el vector interrupciones la
+
+00:59:11.832 --> 00:59:16.578
+interrupción número 21, guardar el
+contexto y ejecutar la interrupción.
+
+00:59:16.598 --> 00:59:19.201
+Y cuando termine, seguir por donde venía.
+
+00:59:19.241 --> 00:59:21.604
+Eso me sirve para hacer, por ejemplo...
+
+00:59:22.006 --> 00:59:24.449
+presentar servicios al sistema.
+
+00:59:24.489 --> 00:59:31.478
+En particular, el BIOS que vimos hoy es
+uno de los que presenta servicios al
+
+00:59:31.498 --> 00:59:34.141
+programador a partir de interrupciones.
+
+00:59:34.521 --> 00:59:38.226
+En particular, por ejemplo, usé la
+interrupción número 10 para hacer acceso
+
+00:59:38.246 --> 00:59:39.407
+de entrada a salida.
+
+00:59:41.270 --> 00:59:44.934
+Y luego recuerden siempre que eso lo
+habíamos visto cuando vimos las flags, que
+
+00:59:44.994 --> 00:59:48.739
+las interrupciones en las flags había un
+bit que era
+
+00:59:49.462 --> 00:59:52.467
+que indicaba si las interrupciones estaban
+habilitadas o deshabilitadas.
+
+00:59:52.488 --> 00:59:52.988
+¿Se acuerdan?
+
+00:59:53.570 --> 00:59:54.952
+Entonces, dentro de
+
+00:59:56.254 --> 01:00:00.342
+el ciclo de interrupción, lo primero que
+voy a hacer es chequear que las
+
+01:00:00.402 --> 01:00:02.366
+interrupciones estén habilitadas.
+
+01:00:02.546 --> 01:00:05.952
+Porque si las interrupciones no están
+habilitadas, en general, ni voy a
+
+01:00:06.052 --> 01:00:06.573
+chequearlas.
+
+01:00:07.054 --> 01:00:09.679
+O sea que no voy a chequear a ver si hay
+una interrupción pendiente para
+
+01:00:09.739 --> 01:00:10.320
+ejecutarla.
+
+01:00:10.781 --> 01:00:13.005
+O sea que las interrupciones estas de
+hardware
+
+01:00:13.829 --> 01:00:17.477
+Un dispositivo que quiere hacer cierta
+entrada-salida, si las interrupciones
+
+01:00:17.538 --> 01:00:20.184
+están deshabilitadas, la CPU1 las chequea.
+
+01:00:20.986 --> 01:00:24.273
+Automáticamente hace el fecha de la
+próxima instrucción que venía para
+
+01:00:24.313 --> 01:00:24.754
+ejecutar.
+
+01:00:25.195 --> 01:00:28.102
+Y solo las va a chequear si las
+interrupciones están habilitadas.
+
+01:00:28.924 --> 01:00:29.425
+Salvo...
+
+01:00:29.725 --> 01:00:32.329
+lo que se llama las interrupciones no
+enmascarables.
+
+01:00:32.930 --> 01:00:37.636
+Las interrupciones no enmascarables van a
+tener una patita especial en la CPU que es
+
+01:00:37.696 --> 01:00:39.699
+un pedido de interrupción no enmascarable.
+
+01:00:40.220 --> 01:00:43.825
+No enmascarable quiere decir que yo no la
+puedo deshabilitar y generalmente están
+
+01:00:43.865 --> 01:00:48.051
+asociadas a peticiones que sí o sí las
+tengo que atender porque hay un riesgo
+
+01:00:48.171 --> 01:00:49.714
+catastrófico de que algo ocurra.
+
+01:00:49.914 --> 01:00:52.037
+Por ejemplo, era el caso que decía hoy, si
+tengo
+
+01:00:52.574 --> 01:00:56.499
+El que chequea la paridad de la memoria,
+un circuito que chequea la paridad de la
+
+01:00:56.559 --> 01:01:00.665
+memoria y detecta que hay un error en la
+memoria, yo quiero sí o sí interrumpir lo
+
+01:01:00.705 --> 01:01:04.570
+que esté ejecutando y llamar a la rutina
+que atiende al error de paridad.
+
+01:01:04.611 --> 01:01:10.719
+Independientemente de si alguien por
+programa había deshabilitado las
+
+01:01:10.779 --> 01:01:11.340
+interrupciones.
+
+01:01:11.901 --> 01:01:16.607
+Entonces, las no enmascarables igual se
+llaman aunque el bit S esté apagado.
+
+01:01:18.190 --> 01:01:21.273
+Bueno, y luego si lo que comentaba hoy,
+cada interrupción tiene asociado un número
+
+01:01:21.293 --> 01:01:23.095
+que identifica el servicio que debe
+invocar.
+
+01:01:23.115 --> 01:01:26.238
+Y el 8086 tiene 256
+
+01:01:27.439 --> 01:01:28.380
+números distintos.
+
+01:01:29.040 --> 01:01:29.821
+O sea, de 0 a 155.
+
+01:01:29.841 --> 01:01:30.342
+Entonces,
+
+01:01:32.724 --> 01:01:36.868
+tenemos lo que se llama en memoria un
+vector de interrupciones.
+
+01:01:37.668 --> 01:01:42.253
+Este vector está ubicado en un lugar
+conocido de la memoria que es a partir de
+
+01:01:42.313 --> 01:01:44.535
+la dirección física 0.
+
+01:01:45.663 --> 01:01:51.320
+Y llega hasta la dirección física 3FF.
+
+01:01:51.340 --> 01:01:53.265
+O sea, tiene 256 por 4.
+
+01:01:53.286 --> 01:01:57.879
+O sea, un kilobyte de memoria está
+reservado desde la dirección física 0
+
+01:01:58.441 --> 01:02:00.567
+hasta la dirección física 1023.
+
+01:02:01.373 --> 01:02:03.655
+para el vector de interrupciones.
+
+01:02:03.675 --> 01:02:05.757
+Cada interrupción va a tener asociado un
+numerito.
+
+01:02:05.857 --> 01:02:10.321
+Cuando yo genero una interrupción, ya sea
+por software utilizando la instrucción int
+
+01:02:10.622 --> 01:02:16.127
+o ya sea por hardware en el cual, ahora
+vamos a ver cómo sé cuál de las 256 es la
+
+01:02:16.167 --> 01:02:17.308
+que pidió la interrupción.
+
+01:02:18.409 --> 01:02:21.392
+Pero hay un argumento de interrupción que
+es el número de interrupción.
+
+01:02:21.732 --> 01:02:26.457
+Ese número me va a indicar una posición
+dentro del vector de interrupciones donde
+
+01:02:26.737 --> 01:02:27.718
+está
+
+01:02:28.036 --> 01:02:34.047
+el segmento de código y el desplazamiento
+dentro de ese segmento de la primera
+
+01:02:34.087 --> 01:02:35.429
+instrucción que va a atender la
+
+01:02:36.912 --> 01:02:37.993
+interrupción esa.
+
+01:02:38.014 --> 01:02:41.920
+O sea, de la rutina que atiende la
+interrupción que había en ese momento.
+
+01:02:42.461 --> 01:02:45.707
+Entonces, yo voy a tener a partir de la
+dirección 0 hasta la 1023,
+
+01:02:47.122 --> 01:02:51.507
+En la dirección cero tengo dos bytes,
+recuerden siempre Little Endian, para el
+
+01:02:51.547 --> 01:02:56.332
+desplazamiento de la interrupción con
+argumento cero.
+
+01:02:57.714 --> 01:03:01.337
+Bytes dos y tres tienen el segmento de la
+interrupción cero.
+
+01:03:01.398 --> 01:03:05.062
+Luego viene desplazamiento de la
+interrupción uno, segmento de interrupción
+
+01:03:05.102 --> 01:03:11.288
+uno y así sucesivamente de a cuatro bytes
+por cada una de las rutinas que van a
+
+01:03:11.308 --> 01:03:12.209
+atender la interrupción.
+
+01:03:12.730 --> 01:03:14.732
+O sea, tengo un vector de 256
+
+01:03:15.775 --> 01:03:19.461
+QuadWords, palabras de 4 bytes.
+
+01:03:20.002 --> 01:03:22.346
+Dos para el segmento y dos para el
+desplazamiento.
+
+01:03:24.629 --> 01:03:29.097
+Entonces, cuando arranca el sistema, como
+parte del post, lo que tiene que hacer el
+
+01:03:29.337 --> 01:03:32.502
+BIOS, digamos, es cargar este...
+
+01:03:33.578 --> 01:03:38.585
+este vector de interrupciones con punteros
+a rutinas que va a atender, en particular
+
+01:03:38.625 --> 01:03:40.428
+al principio, las rutinas que va a atender
+el BIOS.
+
+01:03:40.989 --> 01:03:44.915
+Por ejemplo, la del teclado sería una de
+las rutinas que va a atender.
+
+01:03:44.935 --> 01:03:48.961
+La del temporizador también es una rutina
+que en principio se inicializa con cierto
+
+01:03:49.021 --> 01:03:49.281
+valor.
+
+01:03:49.762 --> 01:03:52.566
+Luego que arranca el sistema, yo si quiero
+le puedo cambiar
+
+01:03:53.272 --> 01:03:56.876
+el contenido acá para que lo atienda otra
+rutina.
+
+01:03:56.916 --> 01:03:58.758
+Por ejemplo, una rutina que implemente yo.
+
+01:03:59.338 --> 01:04:02.522
+Lo que nosotros normalmente les pedimos
+cuando hay un problema, le decimos que hay
+
+01:04:02.542 --> 01:04:05.925
+un dispositivo que va a atender en tal
+número de interrupción, ustedes van a
+
+01:04:05.965 --> 01:04:10.930
+tener que colocar en el vector de
+interrupción asociado a esa interrupción,
+
+01:04:10.990 --> 01:04:15.775
+por ejemplo, la 25, van a tener que
+colocar el desplazamiento y el segmento
+
+01:04:15.795 --> 01:04:19.399
+asociado a la rutina que ustedes
+implementaron que va a atender la
+
+01:04:19.459 --> 01:04:20.140
+interrupción.
+
+01:04:24.659 --> 01:04:25.541
+Bueno, entonces...
+
+01:04:26.684 --> 01:04:27.945
+Esto ya lo comenté más o menos.
+
+01:04:27.985 --> 01:04:30.188
+Tenemos interrupciones enmascarables y no
+enmascarables.
+
+01:04:30.408 --> 01:04:34.713
+Cuando están enmascaradas las
+interrupciones es porque hay una flag que
+
+01:04:34.733 --> 01:04:39.618
+es la interrupt enable, la IE, que era uno
+de los bits de las flags, que me dice si
+
+01:04:39.718 --> 01:04:41.480
+están habilitadas o no las interrupciones.
+
+01:04:42.441 --> 01:04:47.667
+Ese bit yo lo puedo controlar
+indirectamente con las instrucciones STI
+
+01:04:47.987 --> 01:04:52.172
+para habilitar las interrupciones y CLI
+para deshabilitarlas.
+
+01:04:52.853 --> 01:04:56.657
+Y además la propia CPU también hace uso y
+modifica ese bit
+
+01:04:57.886 --> 01:05:01.510
+para en ciertos momentos apagarla o
+volverla a encender.
+
+01:05:02.030 --> 01:05:07.456
+Cuando arranca la CPU, las interrupciones
+están deshabilitadas.
+
+01:05:07.476 --> 01:05:10.359
+¿Por qué están deshabilitadas las
+interrupciones cuando arranca la CPU?
+
+01:05:10.820 --> 01:05:14.383
+Porque hasta que el programita ese que yo
+les comenté que se tiene que ejecutar
+
+01:05:14.423 --> 01:05:18.548
+cuando arranca la CPU, cuando se resetea,
+hasta que no instale en el vector de
+
+01:05:18.588 --> 01:05:23.153
+interrupciones las rutinas que atienden
+por lo menos al temporizador, la rutina
+
+01:05:23.193 --> 01:05:26.576
+que atiende división por cero y todo ese
+tipo de cosas, si se llega a producir una
+
+01:05:26.636 --> 01:05:27.437
+interrupción,
+
+01:05:27.772 --> 01:05:28.974
+saltaría a cualquier lado.
+
+01:05:29.074 --> 01:05:32.981
+Por lo tanto, la CPU arranca con las
+interrupciones deshabilitadas.
+
+01:05:33.041 --> 01:05:38.430
+El pequeño programita de inicialización
+instala sus rutinas, o sea, en el vector
+
+01:05:38.450 --> 01:05:42.516
+de interrupciones instala los punteros a
+las rutinas que van a atender a cada uno
+
+01:05:42.557 --> 01:05:46.283
+de los servicios que quiere brindar el
+BIOS y recién ahí habilitar las
+
+01:05:46.363 --> 01:05:46.904
+interrupciones.
+
+01:05:48.566 --> 01:05:50.169
+Luego teníamos las interrupciones no
+enmascarables.
+
+01:05:50.309 --> 01:05:53.354
+Esas no las puedo deshabilitar.
+
+01:05:53.575 --> 01:05:54.336
+Si ocurren,
+
+01:05:54.923 --> 01:05:59.495
+Es porque hay algo de alto nivel, digamos,
+muy importante que pasó.
+
+01:05:59.555 --> 01:06:03.966
+Por ejemplo, paridad, un error de energía
+o lo que sea.
+
+01:06:03.986 --> 01:06:07.896
+Y por lo tanto, sí o sí se tienen que
+atender y no importa que las haya tratado
+
+01:06:07.937 --> 01:06:08.498
+de deshabilitar.
+
+01:06:08.959 --> 01:06:11.987
+Entonces, para eso la CPU tiene dos
+patitas distintas.
+
+01:06:11.967 --> 01:06:16.613
+Una patita que se llama intr, que viene de
+interrupt request o pedido de
+
+01:06:16.653 --> 01:06:17.154
+interrupción.
+
+01:06:17.474 --> 01:06:22.921
+Estas son las interrupciones que la CPU va
+a ver si están habilitadas o no en el bit
+
+01:06:23.202 --> 01:06:25.204
+de interrupciones para ver si la va a
+atender o no.
+
+01:06:25.885 --> 01:06:29.890
+Y luego tiene una patita separada que se
+llama nmi, que era no mascarable
+
+01:06:29.950 --> 01:06:31.973
+interrupt, o sea, interrupción no es
+mascarable.
+
+01:06:32.514 --> 01:06:34.897
+Esta patita no me importa el valor de la
+flag.
+
+01:06:35.157 --> 01:06:40.404
+Si acá hay un pedido de interrupción, lo
+siguiente que va a hacer la CPU es atender
+
+01:06:40.464 --> 01:06:41.265
+esa interrupción.
+
+01:06:41.684 --> 01:06:49.326
+Bueno,
+
+01:06:49.346 --> 01:06:52.977
+entonces ahora veamos cómo queda el ciclo
+de instrucción al cual...
+
+01:06:53.395 --> 01:06:57.239
+Le vamos a agregar ahora la etapa de ver
+si hay interrupciones o no.
+
+01:06:57.379 --> 01:06:59.802
+Justo ahí quedó media cortadita la parte
+de interrupciones.
+
+01:07:00.223 --> 01:07:04.467
+Pero si ustedes miran esto van a ver que
+más o menos es igual a lo que veníamos
+
+01:07:04.487 --> 01:07:05.649
+viendo, las cinco etapas.
+
+01:07:06.490 --> 01:07:08.131
+Tengo el fetch
+
+01:07:09.473 --> 01:07:10.414
+de la próxima instrucción.
+
+01:07:10.914 --> 01:07:13.317
+En teoría, primero tiene que haber cierto
+cálculo.
+
+01:07:13.557 --> 01:07:18.002
+Recuerden siempre la próxima instrucción
+está en CS, en la dirección segmentada CS
+
+01:07:18.483 --> 01:07:19.264
+dos puntos IP.
+
+01:07:19.704 --> 01:07:22.187
+Tiene que haber cierto cálculo para ver
+cuál es esa.
+
+01:07:22.589 --> 01:07:25.332
+Luego la traigo, la tengo que decodificar.
+
+01:07:25.352 --> 01:07:30.356
+Luego puedo tener ciertos argumentos que
+hacen reads a memoria.
+
+01:07:30.396 --> 01:07:33.599
+Cuando hay parámetros que están en
+memoria, los tiene que ir a buscar.
+
+01:07:33.760 --> 01:07:34.821
+Puede haber más de uno operando.
+
+01:07:35.942 --> 01:07:38.945
+En realidad en los otros que vimos solo
+hay uno operando siempre que va a memoria.
+
+01:07:40.446 --> 01:07:41.647
+Puede ser el call far.
+
+01:07:43.008 --> 01:07:45.931
+Hace más de uno operando porque tiene que
+traer segmento y desplazamiento de
+
+01:07:46.011 --> 01:07:46.352
+memoria.
+
+01:07:47.012 --> 01:07:50.215
+Luego de eso vendría la etapa de
+ejecución, que es donde dice acá
+
+01:07:50.235 --> 01:07:50.976
+DataOperation.
+
+01:07:51.749 --> 01:07:56.182
+Luego vendría la etapa de write, donde se
+guardan los resultados en memoria, si
+
+01:07:56.242 --> 01:07:56.763
+corresponde.
+
+01:07:58.007 --> 01:08:03.462
+Y luego de eso, en vez de volver
+automáticamente al fetch, voy a una nueva
+
+01:08:03.523 --> 01:08:07.193
+etapa que se fija a ver si hay alguna
+interrupción pendiente.
+
+01:08:07.358 --> 01:08:14.328
+Si no hay ninguna interrupción pendiente o
+si las interrupciones están enmascaradas
+
+01:08:14.408 --> 01:08:19.055
+y no es una NMI lo que está ocurriendo,
+entonces vuelvo otra vez para acá y voy al
+
+01:08:19.135 --> 01:08:20.918
+fetch y era como habíamos visto hasta
+ahora.
+
+01:08:21.278 --> 01:08:26.206
+Si en cambio hay una interrupción
+pendiente, ahora voy al ciclo de
+
+01:08:26.326 --> 01:08:30.191
+interrupción, que es lo que calculo que en
+la próxima PPT va a estar un poquito más
+
+01:08:30.532 --> 01:08:34.758
+acotado, que es el que tiene que ver cómo
+hacer para saber cuál dispositivo trató de
+
+01:08:34.818 --> 01:08:36.100
+interrumpir y...
+
+01:08:36.907 --> 01:08:38.872
+llamar a la rutina que corresponda.
+
+01:08:40.957 --> 01:08:43.042
+Entonces.
+
+01:08:43.062 --> 01:08:44.766
+Bueno, todo esto es lo que acabo de
+comentar.
+
+01:08:44.826 --> 01:08:46.129
+Se ubica al final del ciclo de
+instrucción.
+
+01:08:46.149 --> 01:08:46.189
+Si
+
+01:08:47.933 --> 01:08:53.086
+la flag de interrupción está apagada, las
+interrupciones en mascarales no las voy a
+
+01:08:53.166 --> 01:08:53.667
+chequear.
+
+01:08:55.030 --> 01:08:57.895
+Sin una interrupción, por lo tanto, voy al
+fetch de la próxima instrucción.
+
+01:08:57.915 --> 01:09:00.540
+Si llega a haber una interrupción,
+entonces ahí tengo que suspender la
+
+01:09:00.560 --> 01:09:03.585
+ejecución de lo que esté el CSIP.
+
+01:09:03.605 --> 01:09:07.111
+O sea, lo que esté ejecutando en ese
+momento, en vez de ejecutar lo que
+
+01:09:07.211 --> 01:09:10.938
+vendría, tengo que ver qué es lo que me
+toca ejecutar.
+
+01:09:10.958 --> 01:09:14.744
+Para eso primero tengo que guardar el
+contexto mínimo que voy a precisar para
+
+01:09:14.865 --> 01:09:15.967
+poder volver a ejecutar.
+
+01:09:16.107 --> 01:09:20.194
+El contexto mínimo va a ser el valor
+actual de las flags.
+
+01:09:20.663 --> 01:09:26.230
+El valor actual del segmento de código y
+el valor actual del puntero de
+
+01:09:26.250 --> 01:09:27.091
+instrucción, del IP.
+
+01:09:27.452 --> 01:09:32.898
+Esas tres cosas es el contexto mínimo que
+la CPU tiene que mantener cuando ocurra
+
+01:09:32.918 --> 01:09:33.559
+una interrupción.
+
+01:09:34.380 --> 01:09:38.726
+Luego, cuando termine la interrupción, voy
+a poder recuperar la flags, el segmento de
+
+01:09:38.806 --> 01:09:41.349
+código que había en ese momento y el IP
+que había en ese momento y seguir
+
+01:09:41.409 --> 01:09:42.891
+ejecutando donde estaba parado.
+
+01:09:44.609 --> 01:09:48.475
+Luego de salvar el contexto, tengo que
+hacer que el IP, no el program counter, en
+
+01:09:48.495 --> 01:09:52.001
+realidad no, el 8086 sería, tengo que
+hacer que el segmento de código y el
+
+01:09:52.041 --> 01:09:56.789
+instruction pointer apunten a la primera
+instrucción del manejador de la
+
+01:09:56.829 --> 01:09:59.854
+interrupción que acaba de ocurrir, que
+quiero procesar.
+
+01:09:59.874 --> 01:10:01.376
+Proceso la interrupción.
+
+01:10:01.396 --> 01:10:04.741
+En algún momento la rutina que tiene la
+interrupción indica que se acabó la
+
+01:10:04.801 --> 01:10:07.145
+interrupción, o sea que ya atendió la
+interrupción.
+
+01:10:07.666 --> 01:10:10.110
+Eso lo va a hacer con una instrucción
+particular especializada.
+
+01:10:10.546 --> 01:10:15.491
+Esa instrucción lo que va a hacer es
+restaurar el contexto, o sea, volver la
+
+01:10:15.571 --> 01:10:20.877
+flag a su estado original, recuperar el
+segmento de código y el IP que había en el
+
+01:10:20.917 --> 01:10:24.320
+momento que había ocurrido la interrupción
+para que siga todo como estaba.
+
+01:10:24.821 --> 01:10:28.124
+Noten que solamente se guarda ese
+contexto, es el contexto mínimo.
+
+01:10:28.625 --> 01:10:31.868
+Cualquier otro contexto que yo quiera
+guardar, en particular si hay otros
+
+01:10:31.948 --> 01:10:36.253
+registros que la rutina que atiende la
+interrupción va a modificar, tendría que
+
+01:10:36.493 --> 01:10:40.097
+guardarlos en algún lugar y después
+recuperarlos, porque si no,
+
+01:10:40.077 --> 01:10:44.203
+no estaría exactamente en el mismo estado
+que había ocurrido cuando volví.
+
+01:10:44.223 --> 01:10:45.585
+Eso es un problema de programador.
+
+01:10:45.985 --> 01:10:48.709
+La CPU solo se encarga de mantener el
+contexto mínimo.
+
+01:10:52.495 --> 01:10:56.541
+Entonces tenemos, antes de ver lo que es
+el controlador este, que es el PIC8259, es
+
+01:10:57.001 --> 01:10:59.605
+un controlador de interrupciones
+programable.
+
+01:11:01.087 --> 01:11:03.851
+La CPU original lo que tenía era dos
+patitas.
+
+01:11:04.172 --> 01:11:05.734
+Int, que es un pedido de interrupción.
+
+01:11:05.754 --> 01:11:11.342
+E Int A, que es Int Acknowledge o te
+reconocí la interrupción.
+
+01:11:11.583 --> 01:11:15.168
+Eso es lo que tenía la CPU 886 original.
+
+01:11:15.208 --> 01:11:17.311
+Entonces, cuando un dispositivo
+
+01:11:18.813 --> 01:11:23.681
+quería interrumpir a la CPU, lo que hacía
+era levantaba la patita de interrupción a
+
+01:11:23.961 --> 01:11:24.462
+la CPU.
+
+01:11:24.482 --> 01:11:26.605
+Le decía, tengo un pedido de interrupción.
+
+01:11:26.905 --> 01:11:29.870
+La CPU cuando le acepta la interrupción
+
+01:11:31.112 --> 01:11:34.638
+porque terminó la instrucción que había
+actualmente y las interrupciones están
+
+01:11:34.678 --> 01:11:39.767
+habilitadas o porque en algún momento de
+la ejecución estaban deshabilitadas las
+
+01:11:39.807 --> 01:11:42.872
+interrupciones y las volví a habilitar yo
+poniendo STI.
+
+01:11:43.544 --> 01:11:48.517
+En ese momento la CPU puede atender la
+interrupción, lo que hace es levanta la
+
+01:11:48.617 --> 01:11:53.068
+patita Int Acknowledge, que quiere decir
+te reconocí que hay una interrupción.
+
+01:11:53.429 --> 01:11:57.961
+En ese momento el dispositivo que pidió la
+interrupción, que está pendiente de esta
+
+01:11:58.021 --> 01:12:00.928
+patita, pone en el bus de datos
+
+01:12:01.617 --> 01:12:04.603
+un número de 8 bits, de 0 a 255.
+
+01:12:04.723 --> 01:12:09.373
+Y ahí le indica cuál es la interrupción
+que el dispositivo que quiere interrumpir.
+
+01:12:09.834 --> 01:12:13.762
+Cada dispositivo tiene que poder
+identificarse con un número de 0 a 255.
+
+01:12:14.383 --> 01:12:15.486
+Ese era el esquema original.
+
+01:12:15.566 --> 01:12:16.588
+Ahora, ese esquema
+
+01:12:17.092 --> 01:12:20.235
+no es muy bueno, por no decir que es malo,
+digamos.
+
+01:12:20.255 --> 01:12:23.759
+El problema de ese esquema es que, ¿cómo
+nos ponemos de acuerdo entre los distintos
+
+01:12:23.859 --> 01:12:28.583
+periféricos para que cada uno tenga su
+propio numerito y no haya ningún problema
+
+01:12:28.603 --> 01:12:31.166
+y que todos trabajen coordinadamente bien?
+
+01:12:32.067 --> 01:12:36.171
+Y no vaya a pasar de que un dispositivo
+pidió una interrupción y otro dispositivo
+
+01:12:36.191 --> 01:12:41.316
+que está censando la patita inta, cuando
+se la levantan pone ahí su dato y hace
+
+01:12:41.376 --> 01:12:41.896
+cualquier lío.
+
+01:12:42.557 --> 01:12:43.938
+Se armaba mucho problema.
+
+01:12:43.998 --> 01:12:46.761
+Entonces, lo que se agregó...
+
+01:12:47.112 --> 01:12:52.798
+automáticamente, digamos, con las primeras
+PCs, es un programable interrupt
+
+01:12:52.818 --> 01:12:54.920
+controller, un controlador programable de
+interrupciones.
+
+01:12:55.200 --> 01:12:58.604
+Este viene a ser como un chip que maneja
+dispositivos.
+
+01:12:59.084 --> 01:13:03.328
+En vez de que los dispositivos se conecten
+directamente a través de estas patitas,
+
+01:13:03.549 --> 01:13:09.795
+INTA, INTA, a la CPU, el que se conecta a
+la CPU es el PIC, es este chip.
+
+01:13:10.376 --> 01:13:16.782
+Y los dispositivos se conectan al chip y
+hacen pedidos a través de este circuito
+
+01:13:17.217 --> 01:13:19.721
+Hacen pedidos a través del PIC a la CPU.
+
+01:13:20.081 --> 01:13:22.865
+Entonces, el único que se conecta con la
+CPU es el PIC.
+
+01:13:23.426 --> 01:13:27.633
+De hecho, normalmente cada uno de estos
+PIC puede atender a ocho dispositivos
+
+01:13:27.673 --> 01:13:29.876
+distintos, ocho periféricos distintos.
+
+01:13:29.896 --> 01:13:29.916
+Y
+
+01:13:31.839 --> 01:13:37.487
+en el IBM lo que había era que ponían en
+cascada dos de estos PIC y, por lo tanto,
+
+01:13:37.808 --> 01:13:42.775
+uno de los PIC se ponía en cascada con
+este PIC y, por lo tanto, había en total
+
+01:13:42.795 --> 01:13:44.558
+15 dispositivos disponibles.
+
+01:13:46.411 --> 01:13:48.054
+Y este maneja prioridades.
+
+01:13:48.375 --> 01:13:51.702
+Entonces, cada dispositivo se conecta a
+una de estas patitas que se llaman IRQ,
+
+01:13:52.724 --> 01:13:54.468
+que en inglés es Interrupt Request.
+
+01:13:54.668 --> 01:13:56.773
+La idea es que son hardware IRQs.
+
+01:13:56.953 --> 01:14:01.703
+O sea, cada dispositivo, cada vez que
+quiera conectarse, avisarle algo a la CPU,
+
+01:14:02.510 --> 01:14:08.519
+Lo que hace es levanta la patita de si
+está conectado a uno de estos ocho, estas
+
+01:14:08.599 --> 01:14:13.787
+ocho entradas de petición de interrupción
+y levanta la patita.
+
+01:14:14.108 --> 01:14:19.335
+Este chip ya sabe cada uno de estos ocho
+dispositivos qué número de interrupción
+
+01:14:19.376 --> 01:14:21.098
+tiene asociado, de 0 a 155.
+
+01:14:21.178 --> 01:14:25.665
+Entonces cuando hay uno de estos que está
+pidiendo interrumpir,
+
+01:14:25.645 --> 01:14:30.851
+el PIC le pide a la CPU a través de INT
+que interrumpa.
+
+01:14:31.392 --> 01:14:35.977
+Cuando la CPU le acepta la interrupción,
+en ese momento el PIC pone el numerito
+
+01:14:36.037 --> 01:14:38.500
+asociado al dispositivo que corresponda.
+
+01:14:39.281 --> 01:14:42.565
+Y además de eso tiene las ventajas de que,
+por ejemplo, uno puede definir
+
+01:14:42.605 --> 01:14:43.246
+prioridades.
+
+01:14:43.426 --> 01:14:48.312
+Si hay más de uno, más de un dispositivo a
+la vez que quiera una petición,
+
+01:14:49.625 --> 01:14:52.009
+Estas, por ejemplo, tienen prioridad sobre
+estas.
+
+01:14:52.309 --> 01:14:54.773
+Las que tienen número más chico tienen
+prioridad sobre las que tienen número más
+
+01:14:54.793 --> 01:14:55.014
+grande.
+
+01:14:55.034 --> 01:14:57.618
+Entonces, si yo reordeno bien mis
+dispositivos, capaz que quiera un
+
+01:14:57.658 --> 01:14:59.561
+dispositivo que se atienda más rápido que
+otro.
+
+01:14:59.601 --> 01:15:04.669
+O sea que si hay dos peticiones que
+quieran ocurrir a la vez, atienda primero
+
+01:15:04.730 --> 01:15:07.935
+a la que tenga más prioridad, por ejemplo.
+
+01:15:07.955 --> 01:15:12.723
+Entonces, la idea es que ahora el PIC, que
+es el encargado de hacer esto, cuando un
+
+01:15:12.743 --> 01:15:14.746
+dispositivo quiere hacer algo, levanta la
+patita.
+
+01:15:14.846 --> 01:15:16.729
+Cuando la CPU le acepta la interrupción,
+
+01:15:17.435 --> 01:15:19.198
+Le levanta la patita de Intact Knowledge.
+
+01:15:19.478 --> 01:15:26.288
+Ahí el PIC le pone en el bus de datos el
+número de 0 a 255 de la interrupción
+
+01:15:26.328 --> 01:15:27.950
+asociada al dispositivo que esté.
+
+01:15:28.451 --> 01:15:31.816
+Y ahí se desencadena ahora sí la llamada a
+la rutina.
+
+01:15:35.141 --> 01:15:37.484
+Por otro lado, eso es para los
+dispositivos por hardware.
+
+01:15:37.504 --> 01:15:40.869
+Pero por software era lo que comentaba yo
+hace un ratito.
+
+01:15:41.350 --> 01:15:42.111
+Puedo querer
+
+01:15:43.553 --> 01:15:46.918
+cambiar el flujo de ejecución de un
+programa sin hacer un call o un jump.
+
+01:15:47.540 --> 01:15:52.768
+Digamos que yo no sé a dónde están las
+rutinas para las cuales yo quiero pedir un
+
+01:15:52.808 --> 01:15:53.229
+servicio.
+
+01:15:53.269 --> 01:15:53.309
+Lo
+
+01:15:54.812 --> 01:15:57.736
+hago a través de una interfaz que es
+utilizando interrupciones.
+
+01:15:58.477 --> 01:16:03.666
+O sea que alguien va a brindar un servicio
+colocando una rutina que atiende a una de
+
+01:16:03.686 --> 01:16:06.490
+estas interrupciones, de estas 256
+posibles interrupciones.
+
+01:16:06.610 --> 01:16:11.438
+Por ejemplo, la 200 dice, bueno, yo voy a
+atenderte pedidos a partir de la
+
+01:16:11.498 --> 01:16:12.059
+interrupción 200.
+
+01:16:12.420 --> 01:16:13.902
+Entonces, el programa...
+
+01:16:14.303 --> 01:16:20.798
+Por código puedo poner una interrupción
+int y un número de 0 a 255 que dice genera
+
+01:16:20.838 --> 01:16:22.181
+una interrupción tal.
+
+01:16:22.362 --> 01:16:23.324
+Por ejemplo, la interrupción 200.
+
+01:16:23.384 --> 01:16:27.814
+Eso lo que hace es lo mismo que ocurriría
+con el hardware.
+
+01:16:27.834 --> 01:16:32.565
+Hacer un push F, o sea, guardar las flags
+en el stack, apagar
+
+01:16:32.832 --> 01:16:38.759
+los bits de enmascarar las interrupciones,
+o sea, pone el bit de interrupción enable
+
+01:16:38.779 --> 01:16:42.744
+en cero y el de trap, ¿se acuerdan que era
+ese que generaba interrupción por cada
+
+01:16:42.984 --> 01:16:44.066
+instrucción que se ejecutaba?
+
+01:16:44.646 --> 01:16:48.391
+Y hace una llamada a la dirección apuntada
+por
+
+01:16:49.712 --> 01:16:52.536
+el vector yésimo de interrupción que le
+corresponda.
+
+01:16:52.976 --> 01:16:58.603
+Entonces, lo que hace esto es generar una
+interrupción por tipo software.
+
+01:16:58.955 --> 01:17:02.040
+Normalmente esta interrupción, son como
+dos de vuelta.
+
+01:17:02.120 --> 01:17:05.766
+Tenemos el caso, como en el caso del COI y
+los RET, que habían dos variantes.
+
+01:17:05.786 --> 01:17:09.752
+Hay un int con un parámetro, que es int y
+un número de interrupción.
+
+01:17:09.772 --> 01:17:14.700
+Y hay una instrucción que es solo int, que
+ocupa un byte y que genera una
+
+01:17:14.740 --> 01:17:15.221
+interrupción 3.
+
+01:17:16.242 --> 01:17:19.107
+La interrupción 3 es la misma que se
+genera si yo tengo...
+
+01:17:19.441 --> 01:17:22.706
+la trap flag en uno, que era la de debug.
+
+01:17:23.367 --> 01:17:25.930
+O sea que genera en un solo...
+
+01:17:25.950 --> 01:17:30.477
+Puedo cambiar cualquier dirección de
+memoria y ponerle que sea una int3 y de
+
+01:17:30.517 --> 01:17:32.861
+esa manera puedo debuggear un programa
+paso a paso.
+
+01:17:33.101 --> 01:17:33.642
+Esa es la idea.
+
+01:17:34.964 --> 01:17:38.669
+Entonces, cuando ocurre la interrupción,
+ya sea de hardware o de software, lo que
+
+01:17:38.709 --> 01:17:44.858
+hace la CPU es guardar el contexto mínimo
+que es pushar las flags, apagar
+
+01:17:45.513 --> 01:17:50.879
+las interrupciones porque cualquier rutina
+que tiene una interrupción arranca con las
+
+01:17:50.939 --> 01:17:52.120
+interrupciones deshabilitadas.
+
+01:17:52.641 --> 01:17:58.287
+Por eso pone en cero el bit de
+interrupción y el bit de trap.
+
+01:17:58.307 --> 01:17:58.427
+Y
+
+01:17:59.729 --> 01:18:02.712
+obtener del vector de interrupciones el CS
+y el IP.
+
+01:18:03.553 --> 01:18:05.135
+Por eso acá está mostrado como un call.
+
+01:18:05.195 --> 01:18:10.080
+Este call far lo que va a hacer es guardar
+el CS y guardar el IP actual y
+
+01:18:11.802 --> 01:18:14.625
+ir a buscar al vector de interrupciones
+
+01:18:14.926 --> 01:18:20.011
+la posición opésima o si vino por el bus,
+si hubiera una interrupción por hardware,
+
+01:18:20.031 --> 01:18:21.552
+ya también tengo el numerito de
+interrupción.
+
+01:18:21.612 --> 01:18:23.434
+Ahí voy a buscar cuál es la que voy a
+ejecutar.
+
+01:18:23.554 --> 01:18:33.462
+Ahí ejecuta la interrupción y cuando
+termine de atender la interrupción, acá
+
+01:18:33.542 --> 01:18:38.767
+cuando termine, voy a llamar a otra
+instrucción parecida al RET que retornaba
+
+01:18:38.807 --> 01:18:39.508
+de un procedimiento.
+
+01:18:39.548 --> 01:18:44.292
+Tengo una que se llama IRET que lo que
+hace es restaurar
+
+01:18:44.592 --> 01:18:50.899
+el segmento de código y el IP del stack y
+también restaura las flags que había
+
+01:18:50.959 --> 01:18:52.761
+almacenado cuando se produjo la
+interrupción.
+
+01:18:52.781 --> 01:18:56.125
+Y acá queda una preguntita de quién
+habilita las interrupciones.
+
+01:18:56.145 --> 01:18:58.748
+¿Quién se les ocurre que habilite las
+interrupciones?
+
+01:19:01.691 --> 01:19:05.696
+Las habilita el hecho de que yo hago pop
+de las flags.
+
+01:19:06.237 --> 01:19:11.242
+Entonces, cuando yo había hecho una
+interrupción, ya sea de hardware o de
+
+01:19:11.382 --> 01:19:11.983
+software,
+
+01:19:12.402 --> 01:19:14.505
+lo primero que se hacía era pushear las
+flags.
+
+01:19:14.786 --> 01:19:17.069
+Eso guardaba el valor actual de las
+interrupciones.
+
+01:19:17.129 --> 01:19:23.239
+Así que cuando hago un irret, que quita el
+IP y el segmento de código del llamador, o
+
+01:19:24.100 --> 01:19:27.406
+sea, de donde estaba ejecutando en ese
+momento, y además hace un pop de las
+
+01:19:27.486 --> 01:19:27.826
+flags,
+
+01:19:29.229 --> 01:19:32.554
+este push se hizo antes de apagar, de
+deshabilitar las interrupciones.
+
+01:19:32.634 --> 01:19:35.298
+Por lo tanto, el pop, si las
+interrupciones estaban habilitadas, las
+
+01:19:35.579 --> 01:19:36.520
+vuelve a habilitar él.
+
+01:19:40.499 --> 01:19:42.621
+Bueno, y esto acá, ¿por qué aparece el in
+y el out?
+
+01:19:42.641 --> 01:19:45.705
+Porque en general cuando uno trabaja con
+interrupciones es porque está trabajando
+
+01:19:45.805 --> 01:19:46.646
+con un dispositivo.
+
+01:19:46.766 --> 01:19:50.270
+Salvo las interrupciones por software,
+cuando es un servicio, ahí no
+
+01:19:50.310 --> 01:19:52.272
+necesariamente estoy trabajando con un
+dispositivo.
+
+01:19:52.893 --> 01:19:56.197
+Pero las de hardware en general están
+asociadas a un dispositivo.
+
+01:19:56.317 --> 01:20:00.061
+Por lo tanto, la rutina que atiende la
+interrupción probablemente quiera hacer
+
+01:20:00.321 --> 01:20:02.364
+algún tipo de acceso al dispositivo.
+
+01:20:02.384 --> 01:20:04.226
+¿Y esto cómo lo hace?
+
+01:20:04.306 --> 01:20:06.188
+Normalmente con in y out.
+
+01:20:06.428 --> 01:20:07.249
+Salvo que...
+
+01:20:08.191 --> 01:20:12.957
+quiera que lo tenga mapeado a memoria y en
+ese caso sería con accesos a memoria.
+
+01:20:12.997 --> 01:20:15.821
+Pero normalmente va a ser con in y out.
+
+01:20:15.841 --> 01:20:20.227
+Y recuerden siempre que cuando uno
+implementa una rutina que atiende una
+
+01:20:20.267 --> 01:20:20.768
+interrupción,
+
+01:20:22.610 --> 01:20:24.573
+el contexto que se guardó siempre fue el
+mínimo.
+
+01:20:24.673 --> 01:20:28.418
+Por lo tanto, si yo toco cualquier otra
+cosa, preciso
+
+01:20:29.920 --> 01:20:33.405
+probablemente guardarlas en algún lugar,
+por ejemplo, en el stack.
+
+01:20:34.006 --> 01:20:35.768
+Y tengan en cuenta que el stack...
+
+01:20:36.220 --> 01:20:39.004
+que está en cada momento era el stack del
+llamador.
+
+01:20:39.024 --> 01:20:43.129
+O sea, cuando se produce una interrupción
+no se modifica el valor del stack.
+
+01:20:43.690 --> 01:20:46.874
+O sea, que el segmento de stack y el stack
+pointer estaban como estaban al momento
+
+01:20:46.894 --> 01:20:48.156
+que se produjo la interrupción.
+
+01:20:48.697 --> 01:20:55.225
+Por lo tanto, es importantísimo cuando uno
+accedía a través del puntero BP al stack,
+
+01:20:55.245 --> 01:20:58.870
+nunca traten de acceder más abajo del
+puntero del stack.
+
+01:20:59.373 --> 01:21:03.738
+Siempre traten de acceder de donde está el
+punto de stack hacia arriba y nunca hacia
+
+01:21:03.778 --> 01:21:04.119
+abajo.
+
+01:21:04.159 --> 01:21:10.927
+Si acceden hacia abajo y graban ahí datos
+y se produce una interrupción, lo que va a
+
+01:21:10.967 --> 01:21:14.872
+pasar es que esos datos se van a perder
+porque cuando se produce una interrupción
+
+01:21:14.952 --> 01:21:19.358
+se usa el stack como estaba en el momento
+que se produjo la interrupción.
+
+01:21:19.398 --> 01:21:21.520
+Así que si ustedes tenían el stack,
+
+01:21:23.543 --> 01:21:25.445
+estaba acá apuntando, ¿no?
+
+01:21:25.465 --> 01:21:26.967
+El BP lo habían apuntado acá.
+
+01:21:28.465 --> 01:21:29.887
+Y el stack pointer también está acá.
+
+01:21:29.908 --> 01:21:33.514
+Y ustedes después graban datos por acá
+abajo.
+
+01:21:33.614 --> 01:21:36.379
+Si llega a producir una interrupción, lo
+primero que va a hacer la interrupción es
+
+01:21:36.439 --> 01:21:39.424
+guardar acá las flags, guardar el IP y
+guardar el CS.
+
+01:21:39.444 --> 01:21:42.489
+O sea que les va a pasar por arriba los
+datos que ustedes modificaron.
+
+01:21:42.890 --> 01:21:46.577
+La única región segura del stack es la que
+está hacia arriba del stack pointer.
+
+01:21:46.617 --> 01:21:47.959
+Nunca hacia abajo del stack pointer.
+
+01:21:50.032 --> 01:21:53.858
+Bueno, esta CLC, no sé por qué acá dice
+CLC.
+
+01:21:53.898 --> 01:21:58.165
+CLC era la que apagaba el bit de flag, de
+acarreo, perdón, de las flags.
+
+01:21:58.185 --> 01:22:00.509
+Que había una que la prendía.
+
+01:22:00.529 --> 01:22:04.014
+De hecho, la que nos interesan son CLI y
+STI.
+
+01:22:04.595 --> 01:22:07.500
+CLI deshabilita las flags.
+
+01:22:08.948 --> 01:22:10.710
+y STI las habilita.
+
+01:22:11.091 --> 01:22:15.257
+Y tengan presente que la propia CPU,
+cuando se genera una interrupción, ella
+
+01:22:15.337 --> 01:22:20.724
+misma deshabilita las flags para que no
+vaya a producirse una interrupción dentro
+
+01:22:20.764 --> 01:22:22.486
+de una rutina que atiende una
+interrupción.
+
+01:22:23.708 --> 01:22:27.954
+Ustedes no deberían de activar las
+interrupciones dentro de una rutina que
+
+01:22:27.974 --> 01:22:28.855
+atiende una interrupción.
+
+01:22:29.496 --> 01:22:29.556
+Eso
+
+01:22:30.042 --> 01:22:34.149
+Solo hay que hacerlo si uno sabe muy bien
+lo que está haciendo porque es peligroso
+
+01:22:34.189 --> 01:22:36.673
+porque el contexto actual es bastante
+desconocido.
+
+01:22:36.693 --> 01:22:37.614
+Es lo que yo les comentaba.
+
+01:22:37.654 --> 01:22:42.703
+El stack, no estamos del todo seguros de
+cuál es el estado actual del stack.
+
+01:22:42.783 --> 01:22:47.010
+Por lo tanto, dentro de una rutina de
+atención a interrupción, ustedes no
+
+01:22:47.050 --> 01:22:49.013
+aprenden nunca las interrupciones.
+
+01:22:49.133 --> 01:22:50.195
+Déjenlas apagadas.
+
+01:22:50.836 --> 01:22:54.582
+Cuando la interrupción termina, se van a
+volver a activar solas.
+
+01:22:55.574 --> 01:23:00.181
+Y dejen la parte de hacer esas chanchadas
+solo para casos que no vamos a ver en este
+
+01:23:00.201 --> 01:23:05.028
+curso.
+
+01:23:05.048 --> 01:23:09.575
+Bueno, de acá lo interesante, bueno, la
+CPU que les comentaba, guarda las
+
+01:23:09.615 --> 01:23:13.281
+banderas, deshabilita las interrupciones,
+guarda el CSI-LIP, salta la rutina.
+
+01:23:13.381 --> 01:23:15.965
+Lo importante es que esto es el contexto
+mínimo.
+
+01:23:16.405 --> 01:23:20.792
+Cualquier otro contexto que ustedes vayan
+a tocar, o sea, registro que ustedes vayan
+
+01:23:20.812 --> 01:23:23.656
+a tocar en la rutina que tiene la
+interrupción, lo tienen que guardar
+
+01:23:23.696 --> 01:23:24.197
+ustedes.
+
+01:23:24.599 --> 01:23:30.107
+O sea que guarden ustedes el contexto que
+precisan para la rutina que atiende la
+
+01:23:30.168 --> 01:23:30.668
+interrupción.
+
+01:23:31.570 --> 01:23:33.292
+Porque si yo estaba haciendo una suma,
+
+01:23:34.915 --> 01:23:38.200
+el programita que habíamos visto la otra
+vez que era la sumatoria, está en el loop
+
+01:23:38.240 --> 01:23:40.884
+haciendo la sumatoria y usaba un registro
+que creo que era el DI.
+
+01:23:41.625 --> 01:23:45.271
+Si se produce una interrupción y ustedes
+modifican adentro de esa interrupción el
+
+01:23:45.992 --> 01:23:50.459
+registro DI y no lo recuperan cuando
+termina, la sumatoria va a dar cualquier
+
+01:23:50.519 --> 01:23:50.759
+cosa.
+
+01:23:51.560 --> 01:23:53.323
+Por lo tanto, tengan mucho cuidado con
+eso.
+
+01:23:54.113 --> 01:23:57.759
+Y por otro lado, hay que ser cauteloso con
+el uso del stack.
+
+01:23:57.939 --> 01:24:02.186
+En este curso nosotros no le vamos a dar
+tanto corte a eso, pero de hecho en la
+
+01:24:02.266 --> 01:24:05.811
+práctica hay que tener mucho cuidado con
+el uso del stack dentro de las
+
+01:24:05.912 --> 01:24:06.513
+interrupciones.
+
+01:24:06.993 --> 01:24:10.399
+Por lo que yo les decía, ustedes están
+tomándole prestado el stack
+
+01:24:11.961 --> 01:24:13.664
+a lo que estaba ejecutando en ese momento.
+
+01:24:14.024 --> 01:24:18.111
+Por lo tanto, si lo que estaba ejecutando
+en ese momento tenía un stack que era
+
+01:24:18.191 --> 01:24:18.872
+inválido,
+
+01:24:19.797 --> 01:24:23.662
+Estaba apuntando a cualquier lado el
+segmento stack, por ejemplo, eso va a ser
+
+01:24:23.742 --> 01:24:25.605
+cualquier cosa, va a ser un desastre.
+
+01:24:25.625 --> 01:24:30.471
+En este curso vamos a suponer en general
+que el stack no está mal, sino que está
+
+01:24:30.551 --> 01:24:34.036
+bien apuntado y que tengo por lo menos un
+par de palabras de memoria libres en el
+
+01:24:34.116 --> 01:24:37.160
+stack para que se pueda producir la
+interrupción y se pueda guardar el
+
+01:24:37.200 --> 01:24:38.582
+contexto mínimo que decía.
+
+01:24:41.498 --> 01:24:45.803
+Bien, el IRRED, entonces, ya lo comenté,
+que es el que retorna en la interrupción.
+
+01:24:46.143 --> 01:24:49.807
+Sepan que para este curso es suficiente
+que una rutina que atiende una
+
+01:24:49.868 --> 01:24:53.792
+interrupción termine con IRRED en la vida
+real y con el 8086.
+
+01:24:53.852 --> 01:24:56.996
+No era así porque estaba el PIC.
+
+01:24:57.336 --> 01:25:01.981
+Si era una interrupción atendida por el
+controlador de interrupciones
+
+01:25:02.041 --> 01:25:06.426
+programables, por esos que yo les mostré
+hoy, que controlaba ocho periféricos cada
+
+01:25:06.506 --> 01:25:07.928
+uno de los PIC, esos...
+
+01:25:08.650 --> 01:25:12.095
+No es suficiente que la rutina termine con
+un IRRED, sino que hay que avisarle al
+
+01:25:12.175 --> 01:25:15.420
+controlador de interrupciones que
+efectivamente ya atendí la interrupción.
+
+01:25:16.601 --> 01:25:20.427
+En este curso nos vamos a olvidar de ese
+problema y simplemente suponiendo que
+
+01:25:20.507 --> 01:25:25.915
+hacen un IRRED, aunque sea una
+interrupción generada por el PIC, igual va
+
+01:25:25.935 --> 01:25:27.257
+a ser suficiente para nosotros.
+
+01:25:28.178 --> 01:25:30.962
+Entonces, para terminar la clase de hoy
+vamos a ver un ejemplito.
+
+01:25:31.803 --> 01:25:37.110
+sobre qué es lo que nos pueden pedir un
+problemita completo, pero muy sencillo,
+
+01:25:37.130 --> 01:25:41.496
+que nos pide, utilizando interrupciones,
+cómo trabajar con el 886.
+
+01:25:41.656 --> 01:25:47.083
+El problema dice, se desea controlar un
+LED que está conectado al bit menos
+
+01:25:47.143 --> 01:25:52.651
+significativo del byte de entrada-salida
+de solo escritura en la dirección, en el
+
+01:25:52.751 --> 01:25:53.952
+puerto, ese LED,
+
+01:25:55.354 --> 01:25:59.880
+de modo que permanezca por siempre un
+segundo prendido y un segundo apagado.
+
+01:26:00.000 --> 01:26:00.561
+O sea,
+
+01:26:01.064 --> 01:26:07.175
+Se prende el LED, luego un segundo se
+apaga el LED, al siguiente segundo se
+
+01:26:07.235 --> 01:26:10.220
+vuelve a prender, al siguiente segundo se
+vuelve a apagar y así sucesivamente.
+
+01:26:10.741 --> 01:26:14.267
+Teniendo en cuenta que el procesador no
+está dedicado para esta aplicación.
+
+01:26:14.287 --> 01:26:18.194
+O sea, queremos a través de interrupciones
+prender y apagar el LED, pero dejar la CPU
+
+01:26:18.274 --> 01:26:19.436
+para que haga otras cosas.
+
+01:26:19.917 --> 01:26:22.802
+Alguien llamó a la rutina que instala...
+
+01:26:22.782 --> 01:26:23.704
+el
+
+01:26:25.971 --> 01:26:30.102
+manejador de la interrupción del
+temporizador y después la CPU estará
+
+01:26:30.142 --> 01:26:31.024
+ejecutando otra cosa.
+
+01:26:31.044 --> 01:26:36.017
+Y como está ejecutando otra cosa, no puedo
+mantener solo el contexto mínimo, tengo
+
+01:26:36.057 --> 01:26:38.865
+que mantener todo el contexto, porque yo
+no sé lo que está ejecutando en ese
+
+01:26:38.925 --> 01:26:39.306
+momento.
+
+01:26:40.417 --> 01:26:43.941
+Y lo otro que hay que tener en cuenta es
+que la interrupción del temporizador es la
+
+01:26:44.021 --> 01:26:44.642
+número 8.
+
+01:26:45.322 --> 01:26:46.884
+Esto era así también en el PC.
+
+01:26:46.924 --> 01:26:48.886
+El temporizador estaba asociado
+
+01:26:51.449 --> 01:26:52.670
+a la interrupción número 8.
+
+01:26:53.411 --> 01:26:55.533
+Elemento índice 8 dentro del vector de
+interrupciones.
+
+01:26:55.773 --> 01:26:58.737
+Y esto también es cierto en el IBM PC
+original.
+
+01:26:59.177 --> 01:27:02.040
+Se ejecuta 18 veces por segundo.
+
+01:27:02.160 --> 01:27:06.124
+En realidad se ejecutaba 18,2 veces por
+segundo, pero a efectos de este ejercicio
+
+01:27:06.625 --> 01:27:09.428
+vamos a suponer que el temporizador me
+interrumpe
+
+01:27:09.678 --> 01:27:11.640
+18 veces por segundo.
+
+01:27:11.660 --> 01:27:15.365
+Obviamente, me interrumpe 18 veces por
+segundo suponiendo que las interrupciones
+
+01:27:15.385 --> 01:27:16.246
+estén habilitadas.
+
+01:27:16.366 --> 01:27:20.672
+Si yo deshabilito las interrupciones, el
+temporizador no me interrumpe 18 veces por
+
+01:27:20.712 --> 01:27:21.032
+segundo.
+
+01:27:21.232 --> 01:27:23.375
+Hasta que no las vuelva a habilitar, no me
+va a volver a interrumpir.
+
+01:27:26.018 --> 01:27:28.481
+Bueno, entonces, en alto nivel, ¿qué es lo
+que tenemos?
+
+01:27:28.501 --> 01:27:31.786
+Tenemos por acá una variable que mantiene
+la cantidad de ticks.
+
+01:27:31.946 --> 01:27:34.169
+Lo que quiero hacer es bastante sencillo.
+
+01:27:35.110 --> 01:27:38.554
+Quiero contar 18 interrupciones del
+temporizador
+
+01:27:38.855 --> 01:27:41.304
+Y en ese momento, cambiar el valor del
+LED.
+
+01:27:41.766 --> 01:27:43.071
+Si estaba en 1, lo pongo en 0.
+
+01:27:43.111 --> 01:27:44.195
+Si estaba en 0, lo pongo en 1.
+
+01:27:44.657 --> 01:27:47.768
+Reseteo el contador y vuelvo a contar 18
+veces.
+
+01:27:48.271 --> 01:27:52.740
+Ahora esto lo tengo que hacer todo del
+lado de la rutina que atiende a la
+
+01:27:52.760 --> 01:27:54.042
+interrupción del temporizador.
+
+01:27:54.143 --> 01:27:55.866
+No lo puedo hacer del lado del main.
+
+01:27:55.886 --> 01:27:57.469
+¿Por qué no lo puedo hacer del lado del
+main?
+
+01:27:57.509 --> 01:28:01.738
+Porque dijimos que no estaba dedicada a
+esto, la CPU.
+
+01:28:01.998 --> 01:28:05.706
+Por lo tanto, lo que tiene que hacer el
+programa principal es instalar la rutina
+
+01:28:05.766 --> 01:28:09.874
+que atiende la interrupción número 8, que
+es la del temporizador, y terminar.
+
+01:28:10.934 --> 01:28:14.526
+Para hacer eso, bueno, voy a precisar
+alguna variable global.
+
+01:28:14.666 --> 01:28:18.298
+En este caso necesito, utiliza este
+programa, dos variables globales.
+
+01:28:18.378 --> 01:28:22.773
+Una que lleva, es un byte que lleva la
+cantidad de ticks, que va a contar de 0 a
+
+01:28:22.793 --> 01:28:23.475
+17.
+
+01:28:24.788 --> 01:28:29.596
+Y otra que mantiene el estado del LED,
+porque el LED era un dispositivo de solo
+
+01:28:29.616 --> 01:28:30.096
+escritura.
+
+01:28:30.176 --> 01:28:34.904
+Decía que era un que escuchaba en el
+puerto de entrada, salida, LED o algo así
+
+01:28:34.924 --> 01:28:36.967
+y que era de solo escritura.
+
+01:28:36.987 --> 01:28:40.793
+O sea, no puedo saber si el LED está
+prendido o apagado, lo tengo que mantener
+
+01:28:40.813 --> 01:28:41.654
+yo por programa.
+
+01:28:42.736 --> 01:28:46.181
+Entonces lo que hace el programita es
+inicializa los datos
+
+01:28:47.483 --> 01:28:51.049
+del programa, pone tics en cero y pone el
+estado en algún lugar conocido.
+
+01:28:52.970 --> 01:28:56.816
+Esta variable que es la que está asociada
+al estado, acá la efectivizo, o sea, hago
+
+01:28:56.856 --> 01:29:01.324
+el out al dispositivo, al puerto de
+entrada y salida LED con el estado, o sea,
+
+01:29:01.344 --> 01:29:02.646
+lo apago al LED, creo que es.
+
+01:29:02.666 --> 01:29:03.768
+Apaga el LED en este momento.
+
+01:29:04.329 --> 01:29:08.075
+Luego, algo muy importante es que antes de
+instalar el manejador de interrupción
+
+01:29:08.115 --> 01:29:10.679
+número 8, tengo que deshabilitar las
+interrupciones.
+
+01:29:10.699 --> 01:29:12.362
+¿Por qué tengo que hacer esto?
+
+01:29:14.333 --> 01:29:17.468
+Porque la instalación de las
+interrupciones no es una única
+
+01:29:17.528 --> 01:29:18.010
+instrucción.
+
+01:29:18.030 --> 01:29:22.993
+Si fuese una sola instrucción lo que
+instala el manejador del temporizador,
+
+01:29:23.463 --> 01:29:30.593
+No importaría porque dijimos que el ciclo
+de interrupciones se hace al final de
+
+01:29:32.095 --> 01:29:33.377
+la ejecución de cada instrucción.
+
+01:29:33.597 --> 01:29:38.184
+Por lo tanto, si solo la instalación del
+manejador fuera una instrucción, no
+
+01:29:38.244 --> 01:29:39.406
+tendría por qué deshabilitarla.
+
+01:29:39.526 --> 01:29:43.331
+Pero como consume varias instrucciones,
+porque lo que tengo que hacer es modificar
+
+01:29:43.391 --> 01:29:46.095
+el vector de interrupciones para apuntar
+
+01:29:47.257 --> 01:29:52.265
+el segmento y el desplazamiento de la
+posición 8 del vector para que apunte al
+
+01:29:52.325 --> 01:29:57.012
+temporizador, eso me va a requerir varias
+instrucciones.
+
+01:29:57.032 --> 01:29:57.052
+Y
+
+01:29:58.254 --> 01:30:02.400
+si yo no deshabilito las interrupciones y
+mientras estoy instalando la rutina que
+
+01:30:02.560 --> 01:30:06.045
+atiende la interrupción, se produce la
+interrupción del temporizador, ahí
+
+01:30:06.126 --> 01:30:07.167
+saltaría a cualquier lado.
+
+01:30:08.449 --> 01:30:09.991
+Lo cual sería muy peligroso.
+
+01:30:10.011 --> 01:30:13.757
+Por lo tanto, antes de instalar el
+manejador del temporizador, lo que tengo
+
+01:30:13.777 --> 01:30:15.660
+que hacer es deshabilitar las
+interrupciones.
+
+01:30:16.096 --> 01:30:19.842
+Ahí sí instalo el manejador y luego
+habilito las interrupciones.
+
+01:30:20.443 --> 01:30:24.550
+Eso en alto nivel lo escribimos así nomás.
+
+01:30:24.570 --> 01:30:28.736
+Y ahora vamos a ver cómo lo hago en 8086,
+o sea, en bajo nivel en Assembler.
+
+01:30:29.538 --> 01:30:33.825
+La rutina que atiende al temporizador, que
+va a ser siempre una rutina que atiende un
+
+01:30:33.865 --> 01:30:36.970
+temporizador, en Assembler va a ser una
+rutina de tipo FAR.
+
+01:30:38.392 --> 01:30:40.956
+Lo que tiene que hacer es chequear el
+contador de ticks.
+
+01:30:41.116 --> 01:30:43.420
+Si es 18, entonces lo pone en 0.
+
+01:30:44.075 --> 01:30:47.880
+le cambia el valor al estado y hace un out
+con el nuevo valor.
+
+01:30:48.340 --> 01:30:49.522
+O sea, es un programa muy sencillo.
+
+01:30:49.922 --> 01:30:50.342
+Y si no,
+
+01:30:52.025 --> 01:30:53.626
+le suma uno a tics.
+
+01:30:54.968 --> 01:30:55.889
+Bien.
+
+01:30:55.909 --> 01:31:00.655
+Entonces.
+
+01:31:00.675 --> 01:31:02.277
+Vamos a ver cómo sería en Assembler esto.
+
+01:31:03.518 --> 01:31:07.163
+Tenemos en algún lado definido el puerto
+de entrada-salida LED.
+
+01:31:07.263 --> 01:31:08.324
+No sabemos cuál es el valor.
+
+01:31:09.065 --> 01:31:09.846
+Es algún puerto.
+
+01:31:10.266 --> 01:31:12.529
+De hecho, no sabemos si es un puerto...
+
+01:31:13.707 --> 01:31:14.848
+menor a 256.
+
+01:31:15.529 --> 01:31:19.693
+Por lo tanto, va a ocurrir que voy a
+precisar usar el registro DX.
+
+01:31:19.713 --> 01:31:20.694
+¿Se acuerdan?
+
+01:31:20.934 --> 01:31:25.399
+El registro DX era el único que me
+permitía hacer entrada-salida a un puerto
+
+01:31:25.419 --> 01:31:27.581
+que sea mayor a 255.
+
+01:31:27.922 --> 01:31:32.426
+Como yo no sé cuál es el número de puerto,
+voy a tener que asumir que puede ser
+
+01:31:32.506 --> 01:31:34.989
+cualquier puerto, en particular uno mayor
+a 255.
+
+01:31:35.850 --> 01:31:39.934
+Así que voy a tener que usar DX para
+manejar este dispositivo.
+
+01:31:39.914 --> 01:31:41.176
+Luego me defino otras
+
+01:31:42.438 --> 01:31:42.999
+constantes.
+
+01:31:43.019 --> 01:31:46.524
+El desplazamiento de la interrupción 8 es
+8 por 4.
+
+01:31:46.544 --> 01:31:48.307
+¿Por qué es 8 por 4?
+
+01:31:50.230 --> 01:31:54.296
+Porque cada manejador de interrupción va a
+ocupar 8 bytes.
+
+01:31:54.356 --> 01:31:57.341
+2 bytes para el segmento y 2 bytes para el
+desplazamiento.
+
+01:31:57.521 --> 01:32:00.145
+Por lo tanto, si yo quiero la rutina
+número 8,
+
+01:32:01.547 --> 01:32:02.549
+es 8 por 4.
+
+01:32:02.769 --> 01:32:07.997
+La rutina 0 arranca en la dirección 0, la
+rutina 8 arranca en la dirección 8 por 4.
+
+01:32:09.125 --> 01:32:15.051
+El segmento asociado a la rutina 8 va a
+arrancar 2 bytes después del
+
+01:32:15.091 --> 01:32:15.752
+desplazamiento.
+
+01:32:16.873 --> 01:32:18.594
+Por lo tanto es 8 por 4 más 2.
+
+01:32:18.835 --> 01:32:20.176
+Estas son constantes, 32 y 34.
+
+01:32:20.797 --> 01:32:25.221
+Luego me defino dos variables globales.
+
+01:32:26.002 --> 01:32:29.926
+CantTix de B0 es una variable global que
+la inicializo con 0.
+
+01:32:30.226 --> 01:32:33.830
+EstadoLed es una variable global que
+también la inicializo con 0.
+
+01:32:33.870 --> 01:32:36.032
+Esto tiene que estar fuera de cualquier
+procedimiento.
+
+01:32:36.072 --> 01:32:38.254
+Si yo llevo a poner esto acá...
+
+01:32:38.858 --> 01:32:41.781
+Cuando lo ejecute, voy a ejecutar cero en
+algún momento.
+
+01:32:42.282 --> 01:32:44.964
+O sea que estas cosas tienen que ir fuera
+de cualquier procedimiento.
+
+01:32:46.606 --> 01:32:47.928
+Bueno, ¿qué tiene que hacer el principal?
+
+01:32:48.068 --> 01:32:48.949
+Lo que habíamos visto.
+
+01:32:50.110 --> 01:32:51.752
+En este caso, inicializar las variables.
+
+01:32:51.772 --> 01:32:55.155
+Si bien acá ya en teoría están
+inicializadas con cero, pero si alguien
+
+01:32:55.275 --> 01:32:59.780
+llama otra vez a la rutina, una vez que la
+modifique, esto solo vale por una vez.
+
+01:33:00.081 --> 01:33:04.125
+Y en teoría no tenemos idea de quién llama
+a esto, así que lo mejor es inicializar
+
+01:33:04.165 --> 01:33:05.706
+las variables como estaban en el programa.
+
+01:33:06.748 --> 01:33:08.089
+Hago move byte
+
+01:33:08.440 --> 01:33:11.544
+ptr cs dos puntos cantix coma cero.
+
+01:33:12.886 --> 01:33:16.310
+Tanto cantix como estado led están en el
+segmento de código.
+
+01:33:16.350 --> 01:33:20.896
+Estoy asumiendo que el segmento de código
+y el segmento de datos, cuando arranca el
+
+01:33:20.916 --> 01:33:22.678
+programa, son iguales.
+
+01:33:24.921 --> 01:33:26.443
+Y eso va a ser importante para el caso
+
+01:33:28.685 --> 01:33:30.067
+de la rutina que atiende la interrupción.
+
+01:33:30.087 --> 01:33:35.053
+En particular, el DS de la rutina que
+atiende la interrupción, ¿qué valor va a
+
+01:33:35.114 --> 01:33:35.334
+tener?
+
+01:33:35.374 --> 01:33:37.857
+El registro DS va a tener el valor que
+tenía
+
+01:33:38.360 --> 01:33:40.403
+el programa que estaba ejecutando en ese
+momento.
+
+01:33:41.185 --> 01:33:45.832
+Que no necesariamente es el mismo valor de
+ds que tiene la rutina cuando acá arranca.
+
+01:33:46.674 --> 01:33:49.959
+Por lo tanto, todas las variables globales
+que yo use
+
+01:33:51.581 --> 01:33:55.247
+van a tener que estar asociadas al
+segmento de código, que es el único
+
+01:33:55.328 --> 01:33:59.294
+segmento que cuando arranca la
+interrupción yo lo tengo conocido.
+
+01:34:00.155 --> 01:34:03.000
+Yo solo tengo conocido cuando arranca la
+interrupción
+
+01:34:03.672 --> 01:34:04.794
+El valor de CS y
+
+01:34:06.116 --> 01:34:07.077
+de hecho el valor de IP.
+
+01:34:07.518 --> 01:34:12.265
+El IP es el IP de la rutina y el CS es el
+CS, el código de segmento de esta rutina.
+
+01:34:12.345 --> 01:34:14.808
+Y como estoy suponiendo que todo el
+programa está en el mismo segmento,
+
+01:34:15.369 --> 01:34:19.736
+entonces estas dos variables también están
+en el segmento de código.
+
+01:34:20.557 --> 01:34:23.301
+Así que por eso tengo que usar CS que lo
+voy a usar allá.
+
+01:34:23.281 --> 01:34:25.524
+Pero por ahora estamos acá en la
+inicialización.
+
+01:34:25.604 --> 01:34:28.368
+Lo que hago es cargarle el valor cero.
+
+01:34:28.948 --> 01:34:34.275
+No me olvido de ponerle el byte PTR porque
+estas constantes no sé si son de 8 o 16
+
+01:34:34.516 --> 01:34:34.956
+bits.
+
+01:34:35.277 --> 01:34:42.266
+Por lo tanto, le prefijo acá la directiva
+byte PTR para indicar que estoy accediendo
+
+01:34:42.446 --> 01:34:44.188
+a bytes.
+
+01:34:44.208 --> 01:34:45.130
+Luego cargo en dx
+
+01:34:46.551 --> 01:34:47.753
+el número de puerto.
+
+01:34:48.374 --> 01:34:50.319
+y hago el out con la salida.
+
+01:34:50.680 --> 01:34:53.707
+Pongo al,l para ponerle el valor cero y
+hago
+
+01:34:55.712 --> 01:34:57.537
+el out de x,al.
+
+01:34:57.577 --> 01:34:58.840
+Luego, llamo
+
+01:34:59.208 --> 01:35:03.997
+Ejecuto la instrucción CLI que deshabilita
+las interrupciones y ahora caería la parte
+
+01:35:04.017 --> 01:35:06.120
+que yo dije voy a instalar las
+interrupciones.
+
+01:35:06.621 --> 01:35:09.907
+Antes de instalarla, lo que tengo que
+hacer es deshabilitarla para que no vaya a
+
+01:35:09.927 --> 01:35:10.508
+ocurrir una.
+
+01:35:10.909 --> 01:35:13.434
+Fíjense que las vuelvo a habilitar recién
+acá.
+
+01:35:13.734 --> 01:35:19.605
+Lo que hay entre el CLI y el STI es todo
+el código que yo preciso para instalar la
+
+01:35:19.665 --> 01:35:20.607
+rutina de interrupciones.
+
+01:35:21.628 --> 01:35:23.612
+De hecho, estas tres instrucciones...
+
+01:35:24.706 --> 01:35:25.828
+Yo las podría haber puesto arriba del CLI
+y
+
+01:35:27.270 --> 01:35:27.951
+también estaba bien.
+
+01:35:28.051 --> 01:35:32.898
+Lo que importa, lo que realmente instala
+la rutina de atención e interrupciones son
+
+01:35:33.119 --> 01:35:34.260
+estos dos MOV de acá.
+
+01:35:35.422 --> 01:35:37.225
+Veamos qué es lo que hace este código.
+
+01:35:37.245 --> 01:35:39.849
+SOR AX, AX, SOR BX, BX.
+
+01:35:39.869 --> 01:35:42.252
+O sea, pongo en AX y en BX y los dejo con
+cero.
+
+01:35:43.514 --> 01:35:46.459
+Luego muevo el segmento extra con AX.
+
+01:35:47.841 --> 01:35:52.468
+De hecho, no importa cuál use, pero en
+particular en este caso use ELS.
+
+01:35:52.528 --> 01:35:53.970
+Podría haber usado el DS también.
+
+01:35:55.368 --> 01:36:00.876
+Entonces, ¿por qué pongo que el segmento
+ES valga 0?
+
+01:36:01.477 --> 01:36:02.838
+Yo hice sol a X a X.
+
+01:36:03.660 --> 01:36:06.724
+Y luego cargué en el segmento ES el valor
+0.
+
+01:36:07.205 --> 01:36:11.631
+Le pongo 0 porque el vector de
+interrupciones arranca en la dirección
+
+01:36:11.671 --> 01:36:14.094
+efectiva 0, 0, 0, 0, 0, 0.
+
+01:36:14.255 --> 01:36:14.735
+Todos ceros.
+
+01:36:15.176 --> 01:36:19.963
+Por lo tanto, el segmento en el cual
+arranca el vector de interrupciones es el
+
+01:36:20.003 --> 01:36:20.764
+segmento 0.
+
+01:36:21.044 --> 01:36:25.290
+Entonces acá en ES cargué el valor 0 para
+que tenga segmento 0.
+
+01:36:26.148 --> 01:36:31.617
+Luego, ahora sí va lo que realmente
+instala el manejador de interrupciones.
+
+01:36:31.937 --> 01:36:37.486
+Hago un mob world ptr es 2.bx más int8
+offset.
+
+01:36:38.648 --> 01:36:42.233
+Eso quiere decir, en realidad no es
+preciso el bx, porque bx también le puse
+
+01:36:42.253 --> 01:36:42.834
+cero.
+
+01:36:42.854 --> 01:36:44.717
+O sea que podría evitarme este bx.
+
+01:36:45.499 --> 01:36:50.907
+De hecho, lo que importa es que lo que
+quiero es que la dirección apuntada por...
+
+01:36:52.692 --> 01:36:58.839
+el segmento ES, que tiene el valor 0, o
+sea, la dirección segmentada 0, 2 puntos,
+
+01:36:59.941 --> 01:37:01.463
+into 8 offset, que es 32,
+
+01:37:02.784 --> 01:37:07.670
+a eso le tengo que cargar el offset de la
+rutina.
+
+01:37:07.810 --> 01:37:09.733
+Acá dice timer, pero debería decir tiempo.
+
+01:37:10.894 --> 01:37:12.476
+Porque le llamé tiempo, en realidad.
+
+01:37:12.496 --> 01:37:14.178
+O sea, acá no es timer, sino que es
+tiempo.
+
+01:37:15.500 --> 01:37:21.467
+O sea que en la posición, si yo tengo acá
+toda la memoria, acá...
+
+01:37:21.650 --> 01:37:22.591
+Es donde arranca.
+
+01:37:23.172 --> 01:37:25.736
+Tengo 4 bytes para la rutina 0.
+
+01:37:26.176 --> 01:37:27.678
+Luego tengo 4 para la 1.
+
+01:37:28.620 --> 01:37:29.641
+Para la 2, pam, pam.
+
+01:37:30.422 --> 01:37:33.847
+Acá en la dirección 32 tengo el offset.
+
+01:37:34.448 --> 01:37:34.828
+Offset
+
+01:37:37.732 --> 01:37:39.495
+de la rutina que atiende la rutina 8.
+
+01:37:39.775 --> 01:37:41.818
+Y luego tengo el segmento 32.
+
+01:37:44.549 --> 01:37:50.382
+que atiende acá en la 34, que atiende a la
+rutina temporizadora.
+
+01:37:50.562 --> 01:37:56.055
+Entonces pongo la dirección 32, el offset
+del temporizador, pongo la dirección 34,
+
+01:37:56.075 --> 01:37:59.402
+que es 8 por 4 más 2,
+
+01:37:59.821 --> 01:38:01.123
+Segmento de código.
+
+01:38:01.263 --> 01:38:05.429
+También podría haber puesto segment timer
+y sería equivalente en este caso.
+
+01:38:05.489 --> 01:38:08.574
+Pero acá le puse CSS porque era el
+segmento de código.
+
+01:38:08.594 --> 01:38:12.960
+Estoy asumiendo que tanto la rutina esta
+como la de principal están dentro del
+
+01:38:13.361 --> 01:38:14.442
+mismo segmento de código.
+
+01:38:15.043 --> 01:38:17.106
+Y recién ahí puedo habilitar las
+interrupciones.
+
+01:38:17.487 --> 01:38:19.810
+Y en este caso, esta rutina acá termina.
+
+01:38:20.311 --> 01:38:23.736
+En realidad le faltaría poner un reto o
+algo así para que termine la rutina.
+
+01:38:25.100 --> 01:38:26.362
+Ahora veamos lo que va a pasar.
+
+01:38:26.402 --> 01:38:29.526
+Una vez que instalé esto y me fui,
+supónganse que acá hay un red.
+
+01:38:29.907 --> 01:38:31.730
+Faltaría un red acá.
+
+01:38:31.750 --> 01:38:33.953
+Que hay un red ahí, o sea que termina la
+rutina.
+
+01:38:35.014 --> 01:38:36.096
+Ahora quedó instalada
+
+01:38:37.758 --> 01:38:40.282
+el manejador de interrupciones para el
+timer.
+
+01:38:40.302 --> 01:38:42.765
+Entonces, cuando pase 1
+
+01:38:44.308 --> 01:38:45.449
+sobre 18 de segundo,
+
+01:38:47.192 --> 01:38:49.074
+va a generarse una interrupción de
+hardware.
+
+01:38:49.876 --> 01:38:52.980
+El PIC va a pedirle a la CPU que
+interrumpa.
+
+01:38:53.382 --> 01:38:56.845
+Va a ponerle Int, levantar la patita Int,
+la CPU, como va a ver que las
+
+01:38:56.905 --> 01:39:00.148
+interrupciones están habilitadas,
+supónganse que nadie más las deshabilitó,
+
+01:39:01.049 --> 01:39:04.953
+va a poner Int Acknowledge, lo va a
+prender, el PIC va a decir, bueno, lo que
+
+01:39:04.973 --> 01:39:09.277
+está interrumpiendo es el temporizador,
+entonces va a poner 8 en el bus de datos.
+
+01:39:10.138 --> 01:39:14.081
+Entonces, la CPU va a leer ese 8 y va a
+decir, bueno, la interrupción que el
+
+01:39:14.122 --> 01:39:17.825
+dispositivo que interrumpió fue el número
+8, que es el que está asociado al
+
+01:39:17.865 --> 01:39:18.446
+temporizador.
+
+01:39:18.906 --> 01:39:19.947
+En ese momento,
+
+01:39:20.433 --> 01:39:21.435
+Puye a las flags,
+
+01:39:23.277 --> 01:39:28.806
+apaga las interrupciones, las deshabilita
+automáticamente y va a fijarse en la
+
+01:39:28.886 --> 01:39:35.417
+posición efectiva 32 y segmento ubicado en
+34.
+
+01:39:35.777 --> 01:39:39.864
+De ahí va a sacar dónde está la rutina que
+atiende al dispositivo 8, que es lo que
+
+01:39:39.924 --> 01:39:41.146
+nosotros acabamos de instalar.
+
+01:39:41.907 --> 01:39:44.010
+Por lo tanto, va a hacer un salto acá.
+
+01:39:44.547 --> 01:39:48.259
+Va a guardar el CS y el IP de lo que
+estaba ejecutando en ese momento.
+
+01:39:48.299 --> 01:39:49.483
+Ya había guardado las flags.
+
+01:39:50.226 --> 01:39:51.530
+Ya había deshabilitado las interrupciones.
+
+01:39:51.590 --> 01:39:56.025
+Entonces ahora guarda el CS y el IP y
+empieza a ejecutar acá.
+
+01:39:56.748 --> 01:40:03.458
+Solo guardo eso y como este código ustedes
+van a ver que usa AX, AL y BL, o sea que
+
+01:40:03.658 --> 01:40:10.048
+en particular está usando AX y BX, lo que
+hace esta rutina es pujear los valores de
+
+01:40:10.088 --> 01:40:11.930
+esos registros para no perderlos.
+
+01:40:12.171 --> 01:40:17.238
+Porque si no, si los pierde, cuando
+retorne de la interrupción le cambia los
+
+01:40:17.278 --> 01:40:20.964
+valores de los registros y puede hacer
+cualquier cosa el programa que estaba
+
+01:40:21.004 --> 01:40:21.845
+ejecutando antes.
+
+01:40:22.586 --> 01:40:24.169
+Entonces lo que hago es guardar el
+contexto.
+
+01:40:24.489 --> 01:40:26.552
+Ahora sí guardé todo el contexto que voy a
+usar.
+
+01:40:27.477 --> 01:40:33.948
+Carga en BL el valor de la variable Cantix
+prefijado con el segmento de código.
+
+01:40:34.089 --> 01:40:38.276
+Si no le prefijo esto, está todo mal
+porque el segmento de datos no tengo idea
+
+01:40:38.316 --> 01:40:38.877
+cuánto vale.
+
+01:40:39.819 --> 01:40:42.003
+O sea, en este momento el segmento de
+datos puede valer cualquier cosa.
+
+01:40:42.043 --> 01:40:44.587
+El segmento de código sí vale lo que tiene
+que valer.
+
+01:40:44.647 --> 01:40:47.853
+Por lo tanto, BL, CS, Cantix.
+
+01:40:47.913 --> 01:40:50.177
+Con esto cargo en BL el valor actual de
+Cantix.
+
+01:40:50.317 --> 01:40:51.780
+Lo comparo con 18.
+
+01:40:52.435 --> 01:40:54.958
+Si no es igual, entonces salto al else.
+
+01:40:55.058 --> 01:40:57.420
+Ahí va la parte de escribo la condición
+opuesta.
+
+01:40:57.440 --> 01:40:59.562
+En ese caso incremento BL.
+
+01:41:00.903 --> 01:41:04.487
+Y por lo tanto, ahora vale, si valía, no
+sé, 5, ahora vale 6.
+
+01:41:05.388 --> 01:41:07.610
+Vuelvo a guardar el valor de la variable.
+
+01:41:08.931 --> 01:41:10.113
+Cantics con BL.
+
+01:41:10.213 --> 01:41:14.757
+De hecho, podía haber puesto inc cs dos
+puntos cantic.
+
+01:41:15.278 --> 01:41:18.341
+Eso también podía haberlo hecho, pero
+bueno, tal vez este programa está así.
+
+01:41:19.362 --> 01:41:20.603
+Recupero el contexto.
+
+01:41:21.798 --> 01:41:23.680
+POP BX, POP AX.
+
+01:41:23.800 --> 01:41:26.584
+No me puedo olvidar del orden correcto en
+el cual hago los POP.
+
+01:41:26.824 --> 01:41:30.869
+Y termino, en vez de con un RET, con un
+IRET.
+
+01:41:30.889 --> 01:41:31.950
+El IRET, ¿qué va a hacer?
+
+01:41:32.230 --> 01:41:33.792
+Va a quitar las flags.
+
+01:41:34.993 --> 01:41:36.635
+Y va a quitar el CS y el IP.
+
+01:41:36.655 --> 01:41:39.979
+Y va a volver a ejecutar donde estaba
+ejecutando.
+
+01:41:40.460 --> 01:41:43.283
+Si es justo el 18, en ese caso...
+
+01:41:44.056 --> 01:41:45.999
+No salta por el LED, sino que va por acá.
+
+01:41:46.519 --> 01:41:49.023
+Lo que hace es poner el contador en cero.
+
+01:41:49.944 --> 01:41:51.967
+BL le pone en cero, que se vuelve acá a
+cargar.
+
+01:41:52.127 --> 01:41:54.510
+Cuando termine va a poner el contador de
+TIC en cero.
+
+01:41:55.551 --> 01:41:57.614
+Carga el estado de LED en AL.
+
+01:41:58.075 --> 01:41:59.517
+Le aplica el NOT
+
+01:42:01.459 --> 01:42:01.960
+bit a bit.
+
+01:42:04.263 --> 01:42:04.383
+Y
+
+01:42:06.326 --> 01:42:07.027
+lo vuelve a cargar.
+
+01:42:07.868 --> 01:42:11.052
+No sé por qué lo hace así, pero bueno.
+
+01:42:11.072 --> 01:42:13.776
+Si estaba todo en cero, le pone todos
+unos.
+
+01:42:15.443 --> 01:42:17.445
+Y hace el out.
+
+01:42:17.465 --> 01:42:19.648
+Perdón, carga en dx el valor de esled.
+
+01:42:19.808 --> 01:42:22.231
+Se olvidó de guardar.
+
+01:42:22.251 --> 01:42:22.711
+Esto está mal.
+
+01:42:22.811 --> 01:42:23.993
+Se olvidó de guardar dx.
+
+01:42:24.553 --> 01:42:26.015
+Tenía que haber pusheado dx acá.
+
+01:42:26.235 --> 01:42:26.776
+Esto está mal.
+
+01:42:27.857 --> 01:42:29.439
+Es lo que dije hoy que no puede pasar.
+
+01:42:30.099 --> 01:42:32.222
+No puede pasar que yo toque dx acá y
+
+01:42:34.825 --> 01:42:36.807
+no lo haya guardado porque pierdo dx.
+
+01:42:37.027 --> 01:42:40.791
+O sea que a esta rutina, para que esto
+funcione, le falta acá, por lo menos acá,
+
+01:42:40.811 --> 01:42:42.193
+hacer un push dx.
+
+01:42:42.697 --> 01:42:44.178
+Y acá pop de X.
+
+01:42:44.579 --> 01:42:46.981
+Eso después lo arreglo yo en el código, en
+las PPTs.
+
+01:42:48.002 --> 01:42:53.207
+Acá ponen de X el valor de ese LED, hace
+el out que cambia el valor del LED y salta
+
+01:42:53.227 --> 01:42:53.828
+a fin.
+
+01:42:53.848 --> 01:42:57.992
+Le está faltando pushear de X en algún
+lugar, por ejemplo, acá.
+
+01:42:58.452 --> 01:43:02.376
+En algún lugar antes de ser usado y
+después de ser usado recuperarlo.
+
+01:43:02.757 --> 01:43:03.537
+Ahí lo recuperaría.
+
+01:43:03.577 --> 01:43:07.541
+Así como está este código, probablemente
+rompa algo porque le estoy cambiando el
+
+01:43:07.581 --> 01:43:08.282
+valor de X.
+
+01:43:09.528 --> 01:43:13.336
+Y esto, cuando hace el IRRED, vuelve a
+habilitar las interrupciones y por lo
+
+01:43:13.376 --> 01:43:16.262
+tanto, cuando pase el tiempo suficiente,
+se llamará de vuelta.
+
+01:43:16.282 --> 01:43:18.105
+¿Te quedó alguna duda de esto?
+
+01:43:18.967 --> 01:43:20.330
+Van a tener varios ejercicios en
+
+01:43:23.376 --> 01:43:26.001
+exámenes y eso sobre el tema.
+
+01:43:26.588 --> 01:43:29.773
+Lo que cambia, en el alto nivel los
+problemas de interrupciones son los que ya
+
+01:43:29.813 --> 01:43:33.379
+vinieron viendo, solo que ahora puede ser
+que les pidamos que los compilen en el
+
+01:43:33.399 --> 01:43:34.240
+8086.
+
+01:43:34.281 --> 01:43:39.128
+Y a veces les pedimos que solamente
+implementen estas rutinas y no hagan la
+
+01:43:39.189 --> 01:43:43.476
+instalación, pero siempre a veces sí les
+pedimos que hagan la instalación.
+
+01:43:43.816 --> 01:43:46.200
+La instalación no es más que deshabilitar
+las interrupciones.
+
+01:43:46.822 --> 01:43:51.538
+Y cargar en las direcciones fijas que
+correspondan el offset y el desplazamiento
+
+01:43:52.080 --> 01:43:54.207
+de la rutina que atiende la interrupción.
+
+01:43:54.729 --> 01:43:55.411
+Y no es más que eso.
+
+01:43:55.432 --> 01:43:56.716
+Y volver a habilitar las interrupciones.
+
+01:43:57.820 --> 01:43:58.502
+No es más que eso.
+

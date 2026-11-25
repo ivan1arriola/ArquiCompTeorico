@@ -1,0 +1,4503 @@
+WEBVTT
+
+00:00:00.942 --> 00:00:01.943
+Bueno, ¿qué tal?
+
+00:00:02.443 --> 00:00:03.284
+Soy Federico Rivero.
+
+00:00:03.925 --> 00:00:08.149
+Hoy vamos a trabajar en el práctico 6 de
+arquitectura de computadoras, que trata
+
+00:00:08.229 --> 00:00:13.975
+sobre formato de instrucción y manejo de
+instrucciones y arquitectura con Neumann.
+
+00:00:13.995 --> 00:00:15.236
+El ejercicio a resolver es el ejercicio 1.
+
+00:00:16.497 --> 00:00:21.001
+Copié un pedacito de la letra, pero
+obviamente lean la letra primero antes de
+
+00:00:21.042 --> 00:00:21.842
+poder saber el video.
+
+00:00:23.424 --> 00:00:28.789
+Nos presenta mi procesador RISC de 16 bits
+con 16 registros.
+
+00:00:29.630 --> 00:00:30.471
+Está anunciado acá arriba.
+
+00:00:31.412 --> 00:00:34.776
+Y nos dan un set de instrucciones que
+implementa esa CPU.
+
+00:00:34.796 --> 00:00:34.816
+Y
+
+00:00:36.018 --> 00:00:39.522
+la idea es trabajar con esas instrucciones
+para resolver algún programa y luego
+
+00:00:40.423 --> 00:00:40.944
+compilarlo.
+
+00:00:42.826 --> 00:00:48.534
+Las instrucciones las escribí acá, pero
+voy a explicar un poquito qué hace cada
+
+00:00:48.614 --> 00:00:50.596
+una porque en la letra tiene una
+descripción.
+
+00:00:50.616 --> 00:00:50.656
+La
+
+00:00:52.178 --> 00:00:54.361
+instrucción NOP no realiza ninguna
+operación.
+
+00:00:54.401 --> 00:00:54.441
+La
+
+00:00:55.702 --> 00:00:59.367
+instrucción MOBI recibe un inmediato y un
+registro.
+
+00:01:00.443 --> 00:01:04.287
+y guarda el inmediato en los bits menos
+significativos del registro 1.
+
+00:01:04.327 --> 00:01:06.389
+Este inmediato es de 8 bits, como está
+aclarado en la letra.
+
+00:01:07.971 --> 00:01:11.514
+La instrucción moveR toma el contenido del
+registro 1 y lo guarda en el registro 2.
+
+00:01:12.495 --> 00:01:13.236
+La instrucción load
+
+00:01:16.219 --> 00:01:19.563
+carga el contenido de memoria apuntado por
+registro 1 en el registro 2.
+
+00:01:20.504 --> 00:01:24.868
+La instrucción save guarda el registro 1,
+o sea, el contenido del registro 1, en la
+
+00:01:24.928 --> 00:01:27.531
+dirección apuntada por el registro 2.
+
+00:01:29.165 --> 00:01:32.132
+Luego vienen una serie de operaciones
+aritmético-lógicas que todas tienen un
+
+00:01:32.172 --> 00:01:35.740
+formato de tres registros, donde los
+primeros dos son el origen y el tercero es
+
+00:01:36.802 --> 00:01:37.644
+el registro de destino.
+
+00:01:38.867 --> 00:01:41.593
+Esto ya les da una pista de que la
+arquitectura es una arquitectura de tres
+
+00:01:41.633 --> 00:01:41.834
+vías,
+
+00:01:43.116 --> 00:01:46.043
+porque se utilizan tres registros para
+algunas de sus operaciones.
+
+00:01:47.491 --> 00:01:49.113
+Bueno, ADD y SUB son suma y resta.
+
+00:01:49.153 --> 00:01:53.998
+No está explicitado, pero son en
+complemento a 2, se sobreentiende.
+
+00:01:54.959 --> 00:01:56.902
+Suma registro 1, registro 2 y guardan
+registro 3.
+
+00:01:57.602 --> 00:02:00.285
+Resta registro 1, registro 2 y lo guardan
+registro 3.
+
+00:02:00.846 --> 00:02:05.832
+Luego está shift left y shift right, que
+toman registro 1 y lo corren hacia
+
+00:02:05.872 --> 00:02:09.956
+izquierda o derecha tantos bits como diga
+registro 2 y lo guardan registro 3.
+
+00:02:11.258 --> 00:02:15.102
+AND, OR, XOR son las operaciones clásicas
+lógicas bit a bit.
+
+00:02:16.870 --> 00:02:21.157
+Luego tenemos el NOT, que toma el
+contenido del registro 1, lo niega bit a
+
+00:02:21.177 --> 00:02:22.660
+bit y lo guarda en el registro 2.
+
+00:02:23.902 --> 00:02:25.425
+Y finalmente unas operaciones de salto.
+
+00:02:26.988 --> 00:02:32.798
+Salto incondicional, que toma la dirección
+apuntada por registro 1 y salta a esa
+
+00:02:32.858 --> 00:02:33.258
+dirección.
+
+00:02:35.643 --> 00:02:39.890
+Y jump carry y jump zeta, que lo que hacen
+es saltar hacia la dirección apuntada por
+
+00:02:39.930 --> 00:02:41.072
+registro 1.
+
+00:02:41.626 --> 00:02:44.773
+Si las banderas carry y z valen 1
+respectivamente.
+
+00:02:45.614 --> 00:02:48.601
+Estos son saltos condicionales que, como
+vamos a ver, se utilizan para
+
+00:02:49.924 --> 00:02:51.988
+implementar ifs, whiles
+
+00:02:53.892 --> 00:02:56.277
+y otro tipo de saltos condicionales.
+
+00:02:58.383 --> 00:03:01.650
+Bueno, algunas cosas más que dice la
+letra.
+
+00:03:02.110 --> 00:03:05.437
+Las flags z y carry son afectadas por las
+operaciones aritmético-lógicas.
+
+00:03:05.517 --> 00:03:08.102
+Eso es normal en las arquitecturas.
+
+00:03:08.122 --> 00:03:13.914
+Es decir, cuando se ejecuta un add, un
+sub, un XOR, un NOT y cualquiera entre
+
+00:03:13.974 --> 00:03:14.215
+medio,
+
+00:03:15.537 --> 00:03:18.383
+al final del cálculo se actualizan las
+banderas z y carry.
+
+00:03:19.898 --> 00:03:24.344
+Típicamente ustedes ya saben que las
+arquitecturas dan otros bits de condición,
+
+00:03:24.385 --> 00:03:25.987
+otras flags.
+
+00:03:26.007 --> 00:03:30.553
+Esta es bastante reducida y parte de la
+dificultad del ejercicio que vamos a ver
+
+00:03:30.594 --> 00:03:36.863
+más adelante es, bueno, cómo implementar
+ciertas condiciones con lo limitado del
+
+00:03:36.903 --> 00:03:37.544
+set de registros.
+
+00:03:38.285 --> 00:03:40.027
+Eso es algo que aparece bastante a lo
+largo del práctico.
+
+00:03:40.448 --> 00:03:43.913
+Les vamos a dar set de instrucciones que
+no son tan poderosos como los que vamos a
+
+00:03:43.933 --> 00:03:46.817
+ver a final del curso, como en 8086.
+
+00:03:47.152 --> 00:03:50.136
+Y la gracia es que pueden resolver los
+ejercicios con lo que tienen.
+
+00:03:53.902 --> 00:03:57.107
+La parte del programa lo voy a explicar
+después en la parte B y C, que son de
+
+00:03:57.628 --> 00:03:58.309
+inscribir un programa.
+
+00:04:00.011 --> 00:04:04.297
+La parte A dice, define un formato de
+instrucción para la CPU e indique el largo
+
+00:04:04.317 --> 00:04:04.838
+de instrucción.
+
+00:04:07.883 --> 00:04:10.807
+Podemos empezar por la parte, por lo
+último que dice, indique el largo de
+
+00:04:10.827 --> 00:04:11.208
+instrucción.
+
+00:04:11.849 --> 00:04:14.813
+Ustedes ya saben que cuando la
+arquitectura es RISC,
+
+00:04:17.206 --> 00:04:19.788
+Creo que no lo escribí en el pizarrón,
+pero dice conseguir un microprocesador
+
+00:04:19.989 --> 00:04:21.410
+RISC de 16 bits.
+
+00:04:21.430 --> 00:04:25.133
+Cuando la arquitectura es RISC, todas las
+instrucciones tienen el mismo largo.
+
+00:04:25.794 --> 00:04:28.517
+Y típicamente coinciden con el largo del
+registro.
+
+00:04:28.597 --> 00:04:31.840
+Por lo menos en los ejercicios que ponemos
+nosotros, coincide con el largo del
+
+00:04:31.880 --> 00:04:33.601
+registro, coincide con el ancho de la
+arquitectura.
+
+00:04:33.621 --> 00:04:33.962
+¿Por qué?
+
+00:04:34.022 --> 00:04:37.345
+Para que durante el inicio del ciclo de
+instrucción, cuando se busque una
+
+00:04:37.385 --> 00:04:42.330
+instrucción desde memoria, baste con hacer
+una transferencia de bus, o sea, una
+
+00:04:42.430 --> 00:04:44.952
+palabra de memoria, y eso ya contenga la
+instrucción.
+
+00:04:46.366 --> 00:04:48.248
+Con eso se simplifica mucho
+
+00:04:49.750 --> 00:04:53.634
+la construcción del CPU porque el
+Instruction Register puede ser de 16 bits.
+
+00:04:57.237 --> 00:05:01.222
+Todo lo que es el camino de datos puede
+mantenerse en 16 bits, así como los
+
+00:05:01.262 --> 00:05:01.642
+registros.
+
+00:05:04.125 --> 00:05:06.727
+Voy a hacer un paréntesis ya porque hay
+una de las preguntas teóricas del inicio
+
+00:05:06.767 --> 00:05:08.109
+del práctico que dice,
+
+00:05:09.450 --> 00:05:12.894
+¿qué implica decir que una arquitectura es
+de n bits?
+
+00:05:12.914 --> 00:05:15.917
+Los tamaños de cuáles recursos de hardware
+quedan determinados.
+
+00:05:16.100 --> 00:05:17.923
+Y bueno, eso es lo que estaba comentando
+en medio de ahora.
+
+00:05:19.105 --> 00:05:20.887
+Ya lo contesté a la pasada.
+
+00:05:21.308 --> 00:05:26.216
+Típicamente, si una arquitectura es de N
+bits, los registros tienen N bits.
+
+00:05:26.236 --> 00:05:30.302
+El registro de instrucción tiene N bits.
+
+00:05:30.322 --> 00:05:34.970
+La ALU opera con palabras de memoria, con
+datos de 16 bits, de N bits, perdón.
+
+00:05:35.731 --> 00:05:37.213
+Y el camino de datos es de N bits.
+
+00:05:40.518 --> 00:05:44.465
+Todo esto vuelve a la parte A, que decía
+define un formato de instrucción para el
+
+00:05:44.565 --> 00:05:46.168
+CPU e indique el largo de instrucción.
+
+00:05:47.430 --> 00:05:50.255
+El largo de instrucción ya dijimos que es
+de 16 bits en este caso, por lo que la
+
+00:05:50.275 --> 00:05:52.759
+arquitectura es RISC.
+
+00:05:52.779 --> 00:05:53.881
+Vamos a definir los formatos.
+
+00:05:53.901 --> 00:05:54.983
+La idea es...
+
+00:05:55.418 --> 00:05:56.339
+¿Qué es lo que estamos tratando de hacer?
+
+00:05:56.580 --> 00:05:58.202
+Codificar toda esta información de
+
+00:05:59.565 --> 00:06:04.052
+las instrucciones para que la CPU, una vez
+que toma una palabra de memoria con una
+
+00:06:04.072 --> 00:06:06.055
+instrucción, sepa qué es lo que tiene que
+hacer.
+
+00:06:06.515 --> 00:06:11.644
+O sea que la CPU tiene que leer una cadena
+de bits de 16 bits y lograr discernir si
+
+00:06:11.744 --> 00:06:17.653
+es un sub, que voy a hacer una resta de
+registros, o un jump carry, o un knob.
+
+00:06:18.354 --> 00:06:20.177
+Para eso lo que hay que hacer es definir
+formatos.
+
+00:06:21.355 --> 00:06:25.361
+Vamos a poner un ejemplo y mientras lo
+escribo lo voy explicando.
+
+00:06:25.802 --> 00:06:28.225
+Le voy a poner un formato NOP.
+
+00:06:28.245 --> 00:06:28.786
+Le voy a decir OK.
+
+00:06:29.407 --> 00:06:33.353
+Mi instrucción NOP se va a representar de
+esta manera.
+
+00:06:33.593 --> 00:06:36.537
+Hago una tira de 16 bits.
+
+00:06:36.557 --> 00:06:37.779
+Un byte de un lado y un byte del otro.
+
+00:06:42.206 --> 00:06:42.406
+Y digo OK.
+
+00:06:42.426 --> 00:06:42.486
+Sí.
+
+00:06:42.854 --> 00:06:47.221
+Porque está explicado en teórico que lo
+primero que va a hacer la CPU cuando
+
+00:06:47.721 --> 00:06:51.988
+cargue una instrucción desde memoria es
+fijarse en el código de operación.
+
+00:06:52.589 --> 00:06:55.874
+Es decir, típicamente los primeros bits de
+una instrucción se
+
+00:06:57.757 --> 00:07:00.060
+designan para identificar qué instrucción
+es.
+
+00:07:01.062 --> 00:07:03.105
+¿Cómo puedo identificar qué instrucción
+es?
+
+00:07:03.145 --> 00:07:08.013
+Le asigno un código binario a cada tipo de
+instrucción y con eso la CPU va a poder
+
+00:07:08.073 --> 00:07:10.937
+decir, ok, bueno, estoy leyendo un sub o
+estoy leyendo un jumpset.
+
+00:07:12.419 --> 00:07:14.161
+¿Qué se necesita para poder determinar
+eso?
+
+00:07:14.221 --> 00:07:17.045
+Hay que saber, dada la cantidad de
+instrucciones, en este caso, 1, 2, 3, 4,
+
+00:07:17.065 --> 00:07:21.631
+5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16.
+
+00:07:21.992 --> 00:07:28.480
+Dado que son 16 instrucciones, se precisan
+4 bits para
+
+00:07:32.686 --> 00:07:33.327
+identificarlas.
+
+00:07:39.535 --> 00:07:40.015
+Algo importante
+
+00:07:41.437 --> 00:07:42.038
+que es que
+
+00:07:42.625 --> 00:07:47.490
+para que el opcode sea útil y la CPU pueda
+decodificar de qué instrucción estamos
+
+00:07:47.530 --> 00:07:50.592
+hablando, el opcode tiene que estar
+siempre en esa posición para todas las
+
+00:07:50.633 --> 00:07:51.073
+instrucciones.
+
+00:07:51.093 --> 00:07:51.694
+¿Por qué?
+
+00:07:51.734 --> 00:07:53.856
+Porque cuando yo cargo desde memoria una
+instrucción,
+
+00:07:55.257 --> 00:07:57.219
+no tengo ni idea de con qué estoy
+trabajando.
+
+00:07:57.239 --> 00:08:00.662
+O sea, que tengo que ir siempre a una
+sección fija a ver con qué instrucción es.
+
+00:08:03.485 --> 00:08:05.847
+Entonces, volviendo al formato NOP.
+
+00:08:05.867 --> 00:08:10.371
+Si yo tengo una instrucción de 16 bits y
+con 4 bits yo ya determino que es un NOP,
+
+00:08:11.920 --> 00:08:14.323
+qué hago con los 0x12?
+
+00:08:15.704 --> 00:08:17.266
+acá me están sobrando 4 del primer byte
+
+00:08:19.129 --> 00:08:24.255
+y 8 del segundo byte bueno típicamente lo
+que hace es dejarse en 0 porque como no se
+
+00:08:24.295 --> 00:08:24.695
+van a usar
+
+00:08:25.977 --> 00:08:26.998
+le vamos a poner algún valor
+
+00:08:28.680 --> 00:08:31.603
+que podría ser otro podríamos ponerle 1 si
+quisieramos pero lo típicamente lo que
+
+00:08:31.623 --> 00:08:35.548
+hacemos típicamente es poner 0 está bien
+con esto estoy diciendo
+
+00:08:36.035 --> 00:08:36.355
+¿Qué?
+
+00:08:36.956 --> 00:08:39.799
+Escribe un formato de instrucción, le
+estoy llamando formato NOP.
+
+00:08:39.819 --> 00:08:40.119
+¿Por qué?
+
+00:08:40.199 --> 00:08:41.961
+Porque la instrucción que la usa es el
+NOP.
+
+00:08:43.142 --> 00:08:48.648
+Voy a escribir formato, nombre de formato,
+dos puntos, las instrucciones que la usan.
+
+00:08:48.668 --> 00:08:51.471
+Como es solo el NOP, le pongo formato.
+
+00:08:51.491 --> 00:08:52.492
+Luego, si miramos
+
+00:08:54.134 --> 00:08:56.997
+el resto de las instrucciones, vamos a ver
+que ninguno tiene esta forma.
+
+00:08:57.037 --> 00:08:58.578
+Ninguno es solo el código de operación.
+
+00:08:58.618 --> 00:08:59.679
+Todos los demás tienen operandos.
+
+00:09:00.200 --> 00:09:03.503
+Entonces, para poder codificar los
+operandos, hay que usar un formato
+
+00:09:03.543 --> 00:09:04.084
+diferente.
+
+00:09:05.093 --> 00:09:05.914
+Vamos a usar, por ejemplo,
+
+00:09:07.156 --> 00:09:09.719
+un formato para las instrucciones que
+tienen dos tipos de registros.
+
+00:09:11.622 --> 00:09:14.365
+Típicamente uno de origen y uno de
+destino, pero son dos registros y un
+
+00:09:14.525 --> 00:09:15.126
+código de operación.
+
+00:09:15.947 --> 00:09:20.233
+Salté brevemente el inmediato, que ya voy
+a aprovechar y voy a poner inmediato de 8
+
+00:09:20.433 --> 00:09:23.738
+para recordar que es de 8 bits.
+
+00:09:23.758 --> 00:09:26.461
+Salté este porque este es más sencillo de
+entender y vamos a hacerlo primero.
+
+00:09:26.521 --> 00:09:28.544
+Son dos registros y también incluye el
+NOT.
+
+00:09:29.445 --> 00:09:30.306
+Vamos a ponerle formato.
+
+00:09:34.131 --> 00:09:34.712
+RR.
+
+00:09:35.688 --> 00:09:37.410
+para decir que es un formato con dos
+registros.
+
+00:09:41.275 --> 00:09:44.279
+Si se fijan en las soluciones que ponemos
+típicamente, no le ponemos nombre a los
+
+00:09:44.319 --> 00:09:46.762
+formatos, pero en las otras instrucciones
+reales sí lo hacen.
+
+00:09:46.802 --> 00:09:47.864
+O sea que esta vez vamos a innovar.
+
+00:09:48.284 --> 00:09:50.787
+Voy a innovar y le voy a poner nombre a
+los formatos.
+
+00:09:50.807 --> 00:09:54.232
+RR, por ejemplo, lo utilizan las
+instrucciones movr,
+
+00:09:56.214 --> 00:09:57.155
+load, save
+
+00:10:02.622 --> 00:10:03.163
+y not.
+
+00:10:05.506 --> 00:10:13.495
+Y va a empezar con un opcode de 4 bits.
+
+00:10:13.515 --> 00:10:15.057
+Luego el registro 1.
+
+00:10:17.780 --> 00:10:18.761
+Y luego el registro 2.
+
+00:10:20.963 --> 00:10:25.348
+Y acá me tengo que preguntar, bueno,
+¿cuántos bits le asigno al registro 1 y al
+
+00:10:25.388 --> 00:10:25.808
+registro 2?
+
+00:10:26.950 --> 00:10:32.075
+Como son 16 registros en total, al igual
+que con las instrucciones, se precisan 4
+
+00:10:32.436 --> 00:10:32.796
+bits.
+
+00:10:34.784 --> 00:10:36.105
+para poder identificarlos.
+
+00:10:39.770 --> 00:10:44.955
+Y igual que en el caso del NOP, como me
+sobran cuatro vistas al final, los dejo en
+
+00:10:44.975 --> 00:10:46.938
+cero.
+
+00:10:46.958 --> 00:10:53.124
+Entonces con esto ya puedo determinar cada
+vez que en mi programa yo escriba save del
+
+00:10:53.184 --> 00:10:58.891
+registro 2 al registro 14, voy a tener una
+forma de almacenarlo en binario, poder
+
+00:10:58.951 --> 00:11:00.893
+cargarlo en memoria y que luego la CPU lo
+entienda.
+
+00:11:02.003 --> 00:11:03.725
+Vamos a hacer el resto bastante rapidito
+porque
+
+00:11:04.946 --> 00:11:07.628
+en general esta parte es bastante
+automática una vez que la entiendan.
+
+00:11:08.329 --> 00:11:14.455
+Voy a llamar el formato registro RRR a
+estos de acá, a los de tres vías, desde el
+
+00:11:14.475 --> 00:11:15.056
+ADD al XOR.
+
+00:11:15.977 --> 00:11:19.420
+Voy a decir que las instrucciones que lo
+usan son el ADD, el SUB,
+
+00:11:21.142 --> 00:11:23.103
+el SHIFT LEFT, el SHIFT RIGHT,
+
+00:11:24.465 --> 00:11:27.808
+el OR, el AND y el XOR.
+
+00:11:29.590 --> 00:11:31.892
+Y decir, bueno, esto es exactamente igual
+que lo anterior,
+
+00:11:34.167 --> 00:11:41.258
+Pero en lugar de tener cuatro ceros al
+final, voy a tener el registro 3,
+
+00:11:41.358 --> 00:11:42.179
+que es el registro de destino.
+
+00:11:44.262 --> 00:11:46.866
+Registro 2 acá.
+
+00:11:46.886 --> 00:11:47.827
+Y luego registro 3.
+
+00:11:51.132 --> 00:11:54.938
+Y aquí, 4 bits.
+
+00:11:54.958 --> 00:11:57.221
+4 bits.
+
+00:11:57.241 --> 00:12:01.207
+Indefectiblemente, a medida que avanzo
+escribiendo, mi letra se va volviendo cada
+
+00:12:01.267 --> 00:12:01.828
+vez más...
+
+00:12:03.749 --> 00:12:05.671
+poco elegible, así que perdón por eso.
+
+00:12:07.293 --> 00:12:08.975
+Y para acondicionarme más voy a hacer el
+resto ahí.
+
+00:12:11.679 --> 00:12:13.100
+Bueno, quedan dos formatos.
+
+00:12:13.761 --> 00:12:18.447
+Uno que es para los altos, porque tienen
+solo un registro, y otro que es para el
+
+00:12:18.507 --> 00:12:18.948
+inmediato.
+
+00:12:21.431 --> 00:12:23.934
+Para los altos, esto sí es bastante
+universal.
+
+00:12:25.095 --> 00:12:26.237
+En general se le llama formato J,
+
+00:12:27.658 --> 00:12:28.980
+porque es para el formato de los jumps.
+
+00:12:30.867 --> 00:12:32.409
+Bueno, puede haber varios.
+
+00:12:32.429 --> 00:12:34.952
+Las arquitecturas típicas no tienen todos
+los saltos iguales.
+
+00:12:35.312 --> 00:12:37.715
+Tienen saltos con diferentes formatos.
+
+00:12:38.316 --> 00:12:39.517
+Pero en esta es bastante sencilla.
+
+00:12:39.678 --> 00:12:40.238
+Vamos a ponerle
+
+00:12:44.063 --> 00:12:44.984
+opcode al principio.
+
+00:12:46.786 --> 00:12:50.671
+Recuerden que todas las instrucciones
+tienen que tener el opcode al mismo lugar.
+
+00:12:53.114 --> 00:12:55.196
+Por lo que expliqué de que la CPU
+
+00:12:57.259 --> 00:13:00.823
+cuando carga los 16 bits no tiene ni idea
+de que registro es y no puede decir
+
+00:13:01.951 --> 00:13:05.396
+Tal formato tiene el upload en un lado y
+tal formato tiene el upload en otro lado,
+
+00:13:05.456 --> 00:13:06.878
+porque todavía no sabe de qué formato está
+
+00:13:08.261 --> 00:13:09.082
+leyendo la instrucción.
+
+00:13:09.102 --> 00:13:09.142
+El
+
+00:13:13.428 --> 00:13:19.678
+jump, el jump carry y el jump z. 4 bits
+más para acá.
+
+00:13:21.781 --> 00:13:23.824
+Y 4 bits nuevamente de ceros.
+
+00:13:25.778 --> 00:13:32.574
+Como se empieza a ver acá, sí es bastante
+ineficiente el RISC a veces, porque sobran
+
+00:13:32.634 --> 00:13:38.228
+muchos bits que no se utilizan, pero eso
+se compensa con la simplicidad de lo que
+
+00:13:38.248 --> 00:13:39.270
+es la implementación de la CPU.
+
+00:13:39.871 --> 00:13:43.500
+Decodificar cinco formatos donde todos
+tienen el mismo largo,
+
+00:13:44.088 --> 00:13:47.593
+Y estructuras bastante similares, por
+ejemplo el registro 1 está siempre
+
+00:13:48.795 --> 00:13:50.517
+en la misma posición, por lo menos traté
+de que fuera así.
+
+00:13:54.002 --> 00:13:55.204
+Simplifica bastante la decodificación.
+
+00:13:55.244 --> 00:14:03.636
+Distinto sería en una CISC donde de
+repente el NOP tuviera solo un byte.
+
+00:14:03.656 --> 00:14:07.001
+Bueno, donde tuviera que hacer una lógica
+diferente de cargar un byte en un lado,
+
+00:14:07.021 --> 00:14:07.682
+dos bytes en otro.
+
+00:14:08.704 --> 00:14:13.150
+Donde los operandos tuvieran además otros
+modos de direccionamiento opcionales.
+
+00:14:14.969 --> 00:14:19.234
+Ya lo verán cuando vean Arquitectura 1886
+y se fijen en los formatos de instrucción.
+
+00:14:20.816 --> 00:14:23.178
+Bueno, finalmente dejé el MOBI para el
+final.
+
+00:14:23.198 --> 00:14:27.243
+Le voy a poner el formato I.
+
+00:14:27.263 --> 00:14:30.547
+No porque sea particularmente más difícil,
+pero bueno, si es un poquito más distinto.
+
+00:14:32.509 --> 00:14:33.891
+El MOBI usa el formato I.
+
+00:14:35.192 --> 00:14:35.593
+Y acá
+
+00:14:37.234 --> 00:14:40.318
+tenemos que poner el opcode de vuelta en
+el mismo lugar.
+
+00:14:43.657 --> 00:14:48.582
+y ya aprovecho para mencionar que por más
+que la instrucción acá diga movi de
+
+00:14:48.642 --> 00:14:52.306
+inmediato 8 registro 1 que esto es un
+contrato si entre
+
+00:14:53.968 --> 00:14:57.432
+la definición de la arquitectura y el
+programador el programador tiene que
+
+00:14:57.452 --> 00:14:59.514
+escribir primero el inmediato y luego el
+registro
+
+00:15:00.715 --> 00:15:06.001
+una vez que se escribió esto el compilador
+puede usar el orden que quiera es decir yo
+
+00:15:06.021 --> 00:15:07.943
+voy a poner primero el registro 1 acá
+
+00:15:12.327 --> 00:15:17.815
+Y luego el inmediato de 8 bits en el
+siguiente byte.
+
+00:15:17.835 --> 00:15:18.776
+¿Por qué estoy haciendo así?
+
+00:15:18.876 --> 00:15:21.941
+Porque...
+
+00:15:21.961 --> 00:15:24.985
+Por obsesivo me gusta más que el inmediato
+de 8 bits esté en el segundo byte.
+
+00:15:25.646 --> 00:15:26.407
+No hay razón, en realidad.
+
+00:15:26.427 --> 00:15:31.815
+Podría estar acá los primeros 4 bits del
+inmediato de 8, acá los siguientes 4 bits
+
+00:15:31.835 --> 00:15:35.320
+del inmediato de 8 bits y al final el
+registro 1.
+
+00:15:36.181 --> 00:15:39.166
+Pero me parece que así queda más bonito
+los registros 1 siempre en el mismo lugar.
+
+00:15:39.546 --> 00:15:41.389
+Es más fácil de decodificar para el CPU.
+
+00:15:43.208 --> 00:15:44.830
+De vuelta, esto no causa problemas.
+
+00:15:46.172 --> 00:15:48.655
+Porque la arquitectura lo define así.
+
+00:15:49.456 --> 00:15:51.920
+El programador escribe esto.
+
+00:15:56.426 --> 00:15:57.147
+El compilador,
+
+00:15:58.449 --> 00:16:03.175
+o mejor dicho, el ensamblador, una vez que
+va a pasar esto a binario, dice, OK, esta
+
+00:16:03.315 --> 00:16:07.260
+inmediato 8 registro 1, tomo el registro
+1, lo pongo en los segundos 4 bits del
+
+00:16:07.280 --> 00:16:12.928
+primer byte, tomo el inmediato de 8 bits y
+los pongo en el segundo byte.
+
+00:16:12.993 --> 00:16:14.555
+Y la CPU ya sabe que lo tiene que leer.
+
+00:16:14.935 --> 00:16:15.116
+Así.
+
+00:16:21.924 --> 00:16:22.024
+Bien.
+
+00:16:22.044 --> 00:16:24.948
+La parte de arriba define un formato de
+instrucción para la CPU e indica el largo
+
+00:16:24.988 --> 00:16:25.369
+de la instrucción.
+
+00:16:25.409 --> 00:16:26.450
+Ya dijimos el largo de la instrucción.
+
+00:16:26.470 --> 00:16:27.311
+No lo escribí.
+
+00:16:27.331 --> 00:16:28.072
+16 bits.
+
+00:16:28.092 --> 00:16:29.454
+Está implícito.
+
+00:16:29.474 --> 00:16:30.375
+Escribimos los formatos.
+
+00:16:30.976 --> 00:16:34.880
+Y lo último que falta, en realidad, para
+terminar, es asignarle un código de
+
+00:16:34.921 --> 00:16:36.422
+operación a cada instrucción.
+
+00:16:38.465 --> 00:16:39.326
+Para no hacerla larga,
+
+00:16:40.548 --> 00:16:42.510
+vamos a ponerla directamente...
+
+00:16:42.760 --> 00:16:48.009
+0 0 0 0 al NOP y ir para abajo
+incrementando en 1.
+
+00:16:48.330 --> 00:16:51.435
+MOBI 0 0 0 1, MOBR 0 0 1 0.
+
+00:16:52.156 --> 00:16:54.079
+Podría ponerlo brevemente acá como
+ejemplo.
+
+00:16:56.123 --> 00:17:01.893
+0 0 1 0, 0 0 1 1, 0 1 0 0.
+
+00:17:04.177 --> 00:17:07.182
+También los voy a tener que escribir
+porque en la parte 4 lo vamos a precisar.
+
+00:17:15.076 --> 00:17:16.638
+Ah, me comí el 0, 0, 0, 0.
+
+00:17:17.138 --> 00:17:18.339
+Bueno, el último va a quedar
+
+00:17:20.522 --> 00:17:21.343
+como 0, 0, 0, 0.
+
+00:17:21.363 --> 00:17:29.131
+0, 0,
+
+00:17:29.151 --> 00:17:37.079
+1, 1, 0, 1, 1, 1, 0.
+
+00:17:37.099 --> 00:17:41.204
+Algo hice mal.
+
+00:17:41.224 --> 00:17:44.207
+Ah, me comí el 0, 0, 0, 0, 0.
+
+00:17:44.227 --> 00:17:44.307
+Acá.
+
+00:17:45.164 --> 00:17:50.350
+Bueno, nada, es parte del formato de
+instrucción definirle un código de
+
+00:17:50.390 --> 00:17:51.311
+operación a cada instrucción.
+
+00:17:52.413 --> 00:17:57.318
+También hay que definirle un código
+binario a cada registro, pero también
+
+00:17:57.478 --> 00:17:58.460
+vamos a hacerlo simple.
+
+00:17:59.481 --> 00:18:06.669
+Vamos a decir R00 es el registro 0000 y el
+R15 es el registro
+
+00:18:06.689 --> 00:18:08.151
+1111.
+
+00:18:10.730 --> 00:18:13.916
+La parte 4 nos van a pedir que, dadas
+ciertas instrucciones, ensamblemos.
+
+00:18:14.898 --> 00:18:18.345
+Y bueno, ahí vamos a precisar estos
+códigos binarios.
+
+00:18:18.365 --> 00:18:19.387
+Con eso se termina la parte A,
+
+00:18:21.191 --> 00:18:22.213
+que es la más fácil.
+
+00:18:22.874 --> 00:18:26.101
+La parte B dice, implemente en alto nivel
+un programa.
+
+00:18:27.063 --> 00:18:27.864
+Vamos a ver qué hora es.
+
+00:18:27.884 --> 00:18:28.165
+Bien.
+
+00:18:29.157 --> 00:18:32.281
+Implementa en alto nivel un programa que
+sume el contenido de memoria de las
+
+00:18:32.301 --> 00:18:38.909
+direcciones comprendidas en el rango
+0xABCD hasta 0xEEF00
+
+00:18:39.670 --> 00:18:45.777
+y almacena en la dirección 0x00FF el
+triple de dicha suma.
+
+00:18:45.797 --> 00:18:51.424
+Vamos a hacerlo acá.
+
+00:18:51.444 --> 00:18:51.604
+Parte B.
+
+00:18:56.107 --> 00:18:58.730
+El alto nivel, ya saben que es típicamente
+C en este curso.
+
+00:18:59.972 --> 00:19:01.374
+Les pedimos que escriban en C, mejor
+dicho.
+
+00:19:03.597 --> 00:19:06.440
+Y vamos a hacer ese programita.
+
+00:19:07.902 --> 00:19:08.623
+Vamos a hacer void.
+
+00:19:10.386 --> 00:19:12.368
+Suma rango.
+
+00:19:18.416 --> 00:19:23.282
+Que tiene que escribir, perdón, tiene que
+leer los contenidos de 0xABCD hasta
+
+00:19:23.302 --> 00:19:25.405
+0xEF00.
+
+00:19:26.026 --> 00:19:30.593
+sumar todo eso y guardar en la dirección
+0x0d0ff
+
+00:19:33.597 --> 00:19:41.508
+comienzo short inicio 0xapcd
+
+00:19:41.529 --> 00:19:42.590
+¿qué estoy haciendo acá?
+
+00:19:42.610 --> 00:19:43.211
+estoy guardando
+
+00:19:45.434 --> 00:19:49.120
+la dirección de memoria del inicio del
+rango ¿y por qué en un short?
+
+00:19:49.841 --> 00:19:53.586
+porque las direcciones de memoria en esta
+CPU son de 16 bits
+
+00:19:54.713 --> 00:20:02.842
+el short saben que ocupa 16 bits entonces
+voy a mantener este
+
+00:20:02.862 --> 00:20:07.367
+voy a aprovechar el tamaño de la variable
+para ya guardar mi dirección de 16 bits y
+
+00:20:07.487 --> 00:20:10.430
+mantener cierta coherencia en general como
+los registros
+
+00:20:11.992 --> 00:20:17.658
+de la cpu son de 16 bits voy a tratar de
+utilizar variables short
+
+00:20:18.960 --> 00:20:20.361
+para que la compilación tenga más sentido
+
+00:20:22.424 --> 00:20:22.864
+es decir
+
+00:20:23.080 --> 00:20:26.466
+Podría por algún lado poner un char de
+repente porque estoy usando una variable
+
+00:20:26.506 --> 00:20:32.215
+más chica, pero cuando yo compile eso, en
+realidad voy a tener que utilizar una
+
+00:20:32.255 --> 00:20:35.340
+variable short, un registro de 16 bits
+para almacenarlo.
+
+00:20:35.761 --> 00:20:38.465
+Entonces tiene sentido guardar todo en
+shorts.
+
+00:20:42.532 --> 00:20:46.118
+Por otro lado, la instrucción load
+utiliza...
+
+00:20:47.279 --> 00:20:49.422
+direcciones de memoria de 16 bits.
+
+00:20:49.442 --> 00:20:53.326
+Tiene sentido también tener una variable
+para la dirección que yo después la voy a
+
+00:20:53.366 --> 00:20:53.707
+utilizar.
+
+00:20:53.727 --> 00:20:58.012
+Se va a compilar fácilmente al load que
+tenemos en la arquitectura.
+
+00:21:00.054 --> 00:21:00.895
+Bueno, shortFin
+
+00:21:02.317 --> 00:21:03.338
+igual 0x
+
+00:21:05.781 --> 00:21:07.363
+ef00.
+
+00:21:10.467 --> 00:21:11.148
+Luego precisamos
+
+00:21:12.750 --> 00:21:13.911
+una variable para la suma.
+
+00:21:16.760 --> 00:21:18.121
+que es donde vamos a ir guardando el
+resultado.
+
+00:21:19.303 --> 00:21:25.630
+No tiene nada raro.
+
+00:21:25.650 --> 00:21:25.810
+Un short
+
+00:21:27.552 --> 00:21:28.312
+para la dirección.
+
+00:21:28.332 --> 00:21:29.934
+Esto sería el pivot.
+
+00:21:29.974 --> 00:21:34.059
+Voy a dejar estas dos variables de acá
+arriba como las constantes.
+
+00:21:34.899 --> 00:21:37.803
+Podría ir aumentando esta hasta llegar a
+esta fin.
+
+00:21:38.483 --> 00:21:41.907
+Voy a tener otra variable distinta que sea
+mi variable que voy a ir cambiando.
+
+00:21:42.865 --> 00:21:45.929
+Y dejen un pedacito, un poquito de lugar
+acá, porque voy a poner algo después.
+
+00:21:46.590 --> 00:21:47.931
+¿Cómo sería el loop principal?
+
+00:21:48.111 --> 00:21:48.912
+Se puede hacer de muchas formas.
+
+00:21:48.932 --> 00:21:50.434
+Se puede hacer con un force, se puede
+hacer con un while.
+
+00:21:51.756 --> 00:21:54.119
+En este caso, tiene sentido
+
+00:21:56.542 --> 00:22:00.086
+tratar de hacerlo como un do while, porque
+voy a empezar desde esto hasta esto.
+
+00:22:03.931 --> 00:22:07.576
+Van a ver que eso trae problemas, pero es
+parte de lo que quiero mostrar en la parte
+
+00:22:07.596 --> 00:22:07.716
+C.
+
+00:22:09.478 --> 00:22:12.822
+Voy a hacer, bueno, repetir.
+
+00:22:13.544 --> 00:22:20.471
+suma es igual a suma más ¿qué quiero?
+
+00:22:20.491 --> 00:22:24.835
+el contenido de la dirección de memoria
+apuntado por dir básicamente tenemos dos
+
+00:22:24.875 --> 00:22:27.218
+formas de hacer eso uno es poner mem
+
+00:22:28.999 --> 00:22:32.463
+que esto lo permitimos obviamente no
+compila en C porque mem en principio no
+
+00:22:32.503 --> 00:22:37.788
+está definido pero bueno deciros que ahí
+está la memoria global apuntada por esta
+
+00:22:37.828 --> 00:22:38.809
+dirección
+
+00:22:39.278 --> 00:22:41.320
+Eso es válido, lo permitimos.
+
+00:22:41.780 --> 00:22:43.482
+Si no, también pueden decir, ok,
+
+00:22:44.943 --> 00:22:46.044
+lo apuntado por dir.
+
+00:22:48.066 --> 00:22:49.908
+Si dir lo interpretamos como una dirección
+de memoria,
+
+00:22:51.289 --> 00:22:51.749
+es un short.
+
+00:22:52.430 --> 00:22:58.155
+Pero como las direcciones de memoria en
+esta arquitectura son de 16 bits, decimos,
+
+00:22:58.175 --> 00:22:59.477
+ok, lo apuntado por dir,
+
+00:23:00.678 --> 00:23:04.001
+es decir, interpreto este short como una
+dirección de memoria, digo, lo apuntado
+
+00:23:04.081 --> 00:23:04.882
+por esa dirección de memoria,
+
+00:23:06.243 --> 00:23:07.564
+se lo sumo a suma.
+
+00:23:10.497 --> 00:23:11.038
+Y luego,
+
+00:23:12.299 --> 00:23:12.900
+habría que avanzar.
+
+00:23:12.920 --> 00:23:15.965
+Me habría que decir, ok, voy a leer lo
+siguiente de mi dirección de memoria.
+
+00:23:16.045 --> 00:23:16.425
+Y acá,
+
+00:23:18.328 --> 00:23:19.209
+uno de repente tendría
+
+00:23:21.492 --> 00:23:21.933
+la... ¿Cómo es?
+
+00:23:23.054 --> 00:23:25.778
+Justo...
+
+00:23:25.798 --> 00:23:26.980
+La tentación de poner dirimas más.
+
+00:23:27.000 --> 00:23:29.683
+Ok, tengo que sumar todos los continuos de
+memoria, sumo más uno.
+
+00:23:30.504 --> 00:23:31.886
+Pero eso es un problema.
+
+00:23:31.906 --> 00:23:32.207
+¿Por qué?
+
+00:23:36.172 --> 00:23:36.833
+En principio,
+
+00:23:38.756 --> 00:23:39.677
+no dice nada la letra.
+
+00:23:40.923 --> 00:23:47.295
+Pero lo normal es que si yo tengo 0xabcd
+acá, lo que quiero sumar son de a palabras
+
+00:23:47.315 --> 00:23:47.715
+de memoria.
+
+00:23:47.776 --> 00:23:49.859
+De vuelta, no está explicitado en la
+letra.
+
+00:23:51.502 --> 00:23:51.743
+Pero,
+
+00:23:54.287 --> 00:23:57.513
+la letra dice, sume el contenido de
+memoria desde lecciones comprendidas.
+
+00:23:58.255 --> 00:24:02.142
+Podría leer byte por byte e interpretar
+cada uno de estos bytes como un número de
+
+00:24:02.162 --> 00:24:02.863
+8 bits.
+
+00:24:04.767 --> 00:24:05.668
+y sumar esto.
+
+00:24:06.148 --> 00:24:08.771
+Pero lo más razonable es sumar de a dos
+bytes.
+
+00:24:08.791 --> 00:24:09.091
+¿Por qué?
+
+00:24:09.111 --> 00:24:10.413
+Porque es una arquitectura de 16 bits.
+
+00:24:10.913 --> 00:24:14.257
+Entonces, es razonable suponer que vamos a
+trabajar con palabras de memoria.
+
+00:24:14.997 --> 00:24:23.606
+Entonces, tanto la dirección 0xabcd como
+la siguiente, que es la dirección abce,
+
+00:24:23.626 --> 00:24:25.608
+le puse un valor cualquiera, ¿no?
+
+00:24:25.628 --> 00:24:28.611
+Las vamos a leer como un único valor de 16
+bits.
+
+00:24:29.712 --> 00:24:34.437
+Es decir, cuando yo hago un load, el load
+de la dirección 0xabcd
+
+00:24:35.075 --> 00:24:38.638
+me va a traer tanto estos 8 bits como
+estos 8 bits.
+
+00:24:38.658 --> 00:24:41.581
+Nuevamente, acá hay una suposición que no
+la expliqué, pero este es el momento de
+
+00:24:41.601 --> 00:24:46.025
+explicarla, que es que es una arquitectura
+con direccionamiento
+
+00:24:48.027 --> 00:24:53.892
+de bytes.
+
+00:24:53.912 --> 00:24:57.075
+Y esto es muy importante porque podría no
+ser así.
+
+00:24:57.095 --> 00:24:58.376
+¿Qué quiere decir que sea direccionamiento
+de bytes?
+
+00:24:58.396 --> 00:24:59.857
+Quiere decir que para cada dirección de
+memoria,
+
+00:25:01.198 --> 00:25:04.221
+para cada byte de la memoria, se le asigna
+una dirección diferente.
+
+00:25:06.007 --> 00:25:09.370
+Es decir, que si yo quiero tomar 16 bits
+desde mi memoria, voy a comprender las
+
+00:25:09.390 --> 00:25:13.894
+direcciones 0xabcd y las siguientes
+0xabce.
+
+00:25:14.574 --> 00:25:19.478
+Lo que estoy asumiendo es que cuando hago
+suma igual suma más asterisco dir, esto se
+
+00:25:19.498 --> 00:25:23.502
+va a implementar como un load de la
+arquitectura que va a traer 16 bits desde
+
+00:25:23.582 --> 00:25:23.842
+memoria
+
+00:25:25.884 --> 00:25:27.265
+y los va a guardar en un cierto registro.
+
+00:25:27.766 --> 00:25:31.369
+Y entonces va a traer tanto el contenido
+de 0xabcd como
+
+00:25:33.090 --> 00:25:35.372
+el contenido de abce.
+
+00:25:38.812 --> 00:25:42.076
+De vuelta, esto es razonable suponerlo
+porque las arquitecturas RISC típicamente
+
+00:25:42.397 --> 00:25:45.621
+trabajan así, es decir, traen la palabra
+de memoria.
+
+00:25:46.121 --> 00:25:50.467
+Pero además, la instrucción load dice,
+carga el contenido de memoria apuntado por
+
+00:25:50.507 --> 00:25:51.689
+registro 1 en registro 2.
+
+00:25:51.829 --> 00:25:57.376
+Y no aclara nada de si estoy guardando en
+la parte baja del registro 2 o en la parte
+
+00:25:57.436 --> 00:25:57.697
+alta.
+
+00:25:57.717 --> 00:26:00.901
+Entonces, es razonable suponer que lo que
+se está cargando es todo el registro 2.
+
+00:26:01.321 --> 00:26:04.245
+O sea, que se está trayendo 16 bits de
+memoria.
+
+00:26:06.233 --> 00:26:07.635
+Esto es un montón de información.
+
+00:26:07.655 --> 00:26:09.758
+Hay varios conceptos involucrados.
+
+00:26:09.778 --> 00:26:12.863
+¿Cuál sería la alternativa a que no
+hubiera direccionamiento de bytes?
+
+00:26:13.103 --> 00:26:14.225
+Bueno, la alternativa sería
+
+00:26:16.388 --> 00:26:19.793
+que cada una de estas direcciones de
+memoria, en lugar de tener 8 bits,
+
+00:26:20.895 --> 00:26:21.416
+comprendiera 16.
+
+00:26:21.516 --> 00:26:21.956
+Es
+
+00:26:23.238 --> 00:26:23.519
+decir,
+
+00:26:26.283 --> 00:26:27.685
+cualquier cosa acá y...
+
+00:26:29.268 --> 00:26:30.410
+Otro byte.
+
+00:26:30.430 --> 00:26:31.632
+¿Está bien?
+
+00:26:31.652 --> 00:26:33.274
+Esto claramente es una representación.
+
+00:26:33.935 --> 00:26:37.281
+Sergio explicó en el teórico que las
+reuniones no son en realidad verticales.
+
+00:26:37.521 --> 00:26:38.483
+Esto es una representación.
+
+00:26:38.503 --> 00:26:41.227
+¿Pero qué significaría que el
+direccionamiento no fuera byte?
+
+00:26:41.247 --> 00:26:43.451
+Esto significaría que el direccionamiento
+fuera de a palabra.
+
+00:26:47.637 --> 00:26:52.385
+Con lo cual, a cada dirección de memoria
+le corresponde una palabra de memoria.
+
+00:26:52.405 --> 00:26:55.630
+En este caso, una palabra es de 2 bytes
+porque la arquitectura es de 16 bits.
+
+00:26:57.230 --> 00:27:00.814
+Y si ese fuera el caso, ahí sí tendría
+sentido hacer dir más más.
+
+00:27:00.834 --> 00:27:05.160
+Porque yo tomé una parada de memoria y lo
+que voy a querer hacer en la siguiente
+
+00:27:05.180 --> 00:27:08.644
+iteración del loop, todavía no termina el
+loop, pero se entiende que esto es un
+
+00:27:08.664 --> 00:27:17.315
+loop, es fijarme simplemente en la
+siguiente dirección de memoria.
+
+00:27:17.335 --> 00:27:24.344
+Volviendo a la suposición inicial,
+direccionamiento de byte, cada una de
+
+00:27:24.364 --> 00:27:25.465
+estas direcciones de memoria
+
+00:27:26.828 --> 00:27:28.971
+apunta a un byte diferente.
+
+00:27:31.495 --> 00:27:36.021
+Entonces, cuando yo hago suma igual suma
+por asterisco dir, me estoy trayendo tanto
+
+00:27:36.081 --> 00:27:39.767
+el contenido de 0xabcd como el de 0xabce.
+
+00:27:41.429 --> 00:27:44.854
+Y, por tanto, en la siguiente interacción
+del loop,
+
+00:27:46.156 --> 00:27:50.923
+voy a tener que dar la instrucción,
+perdón, el dato contenido a partir de
+
+00:27:51.123 --> 00:27:52.465
+abcf.
+
+00:27:53.474 --> 00:27:57.160
+Y para llegar de este valor, que era mi
+valor inicial, a este debo sumar 2.
+
+00:28:04.151 --> 00:28:05.353
+¿Está bien?
+
+00:28:05.373 --> 00:28:10.541
+Este 2 lo voy a poner una variable, no
+porque sea variable, sino para poder poner
+
+00:28:10.601 --> 00:28:12.524
+un nombre que es bytes
+
+00:28:14.027 --> 00:28:15.529
+por palabra.
+
+00:28:18.514 --> 00:28:19.836
+Podría ser una constante, obviamente.
+
+00:28:22.803 --> 00:28:27.509
+Pero me parece que escribirlo así se
+entiende más.
+
+00:28:27.529 --> 00:28:29.772
+Cuando vean el código, dirán, ¿por qué
+estoy sumando dos?
+
+00:28:29.792 --> 00:28:31.575
+Bueno, porque son los bytes que me ocupa
+cada palabra.
+
+00:28:32.576 --> 00:28:37.903
+Es decir, si yo leí esta dirección de
+memoria y me trajeron estos dos bytes,
+
+00:28:37.923 --> 00:28:41.508
+estoy comprendiendo de vuelta tanto 0xabcd
+como 0xabce.
+
+00:28:42.369 --> 00:28:44.592
+Y lo siguiente que tengo que leer es
+0xabcf.
+
+00:28:46.415 --> 00:28:48.237
+Para poder leer estos dos bytes
+siguientes.
+
+00:28:50.765 --> 00:28:51.466
+Bien, esto es nuevo.
+
+00:28:51.686 --> 00:28:55.050
+Esto es de los conceptos más importantes
+del práctico o del ejercicio.
+
+00:28:57.312 --> 00:29:00.696
+Siempre que están leyendo de memoria,
+vamos a asumir prácticamente para todas
+
+00:29:00.716 --> 00:29:03.899
+las arquitecturas, excepto alguna
+excepción del práctico, que son
+
+00:29:04.159 --> 00:29:04.980
+direccionamiento de byte.
+
+00:29:05.881 --> 00:29:10.907
+Y por tanto, si ustedes están iterando en
+un arreglo, ¿cuánto avanzan en la
+
+00:29:10.947 --> 00:29:11.327
+iteración?
+
+00:29:11.347 --> 00:29:12.929
+Depende de
+
+00:29:14.350 --> 00:29:18.475
+cuál es el ancho del contenido de cada
+elemento del arreglo.
+
+00:29:19.095 --> 00:29:19.776
+En este caso,
+
+00:29:20.718 --> 00:29:24.602
+La memoria la estoy tomando como un
+arreglo donde cada elemento tiene dos
+
+00:29:24.622 --> 00:29:26.024
+bytes.
+
+00:29:26.044 --> 00:29:29.667
+Porque son palabras de memoria.
+
+00:29:29.687 --> 00:29:30.708
+Bueno.
+
+00:29:30.728 --> 00:29:31.529
+Si se entendió eso,
+
+00:29:33.031 --> 00:29:33.531
+espero que sí.
+
+00:29:34.032 --> 00:29:34.833
+Es tan bárbaro.
+
+00:29:34.993 --> 00:29:36.434
+Es de lo más importante de esta clase.
+
+00:29:37.255 --> 00:29:39.297
+Igual sigan mirando, por favor.
+
+00:29:39.317 --> 00:29:39.558
+While
+
+00:29:43.522 --> 00:29:44.203
+la dirección sea
+
+00:29:46.265 --> 00:29:48.447
+menor o igual que el fin.
+
+00:29:54.704 --> 00:29:55.765
+¿No?
+
+00:29:55.785 --> 00:29:57.848
+Yo tengo que dirección es igual a inicio.
+
+00:29:59.090 --> 00:30:01.653
+Empiezo agarrando lo que está en inicio y
+sumo a 2.
+
+00:30:02.875 --> 00:30:11.987
+Si llego al final y llego exactamente al
+final, también lo leo.
+
+00:30:12.007 --> 00:30:13.710
+Voy a verlo menos ahora.
+
+00:30:13.730 --> 00:30:14.290
+¿Por qué dije eso?
+
+00:30:14.310 --> 00:30:14.531
+Porque
+
+00:30:19.617 --> 00:30:20.218
+si... ¿Cómo es?
+
+00:30:20.238 --> 00:30:20.699
+F00.
+
+00:30:21.220 --> 00:30:23.783
+Si F00 es una palabra...
+
+00:30:25.518 --> 00:30:26.599
+de memoria que empieza ahí
+
+00:30:29.003 --> 00:30:32.728
+y leo esa dirección, y si leo esa palabra
+voy a leer también el byte siguiente.
+
+00:30:32.768 --> 00:30:37.334
+Voy a estar leyendo implícitamente este
+0xef01.
+
+00:30:38.135 --> 00:30:42.541
+El ejercicio debería estar pensado para
+que no pase esto, pero no, creo que tenés
+
+00:30:42.581 --> 00:30:43.042
+este problema.
+
+00:30:45.785 --> 00:30:47.327
+De vuelta, no cambia mucho.
+
+00:30:47.367 --> 00:30:50.732
+Simplemente voy a, si llego a 0xef00 no lo
+voy a leer.
+
+00:30:54.948 --> 00:30:58.693
+Capaz que me trae algún problemita después
+para la compilación, pero lo vemos
+
+00:30:58.713 --> 00:31:00.515
+después.
+
+00:31:00.536 --> 00:31:04.821
+Bueno, y finalmente, una vez que tengo
+toda la suma, lo que tengo que hacer es
+
+00:31:05.482 --> 00:31:06.083
+guardarlo
+
+00:31:07.885 --> 00:31:12.932
+en la dirección 0x00ff, el triple de dicha
+suma.
+
+00:31:13.573 --> 00:31:17.819
+O sea que, para no alargar más el
+programa, vamos a poner que lo apuntado
+
+00:31:20.342 --> 00:31:20.703
+por fin.
+
+00:31:21.464 --> 00:31:23.086
+No, perdón.
+
+00:31:23.106 --> 00:31:24.668
+Hay otra variable short, destino.
+
+00:31:28.529 --> 00:31:30.215
+Igual 0x00ff.
+
+00:31:30.396 --> 00:31:30.577
+Y ahora
+
+00:31:32.283 --> 00:31:34.251
+tengo que decir si que lo apuntado por
+destino.
+
+00:31:36.941 --> 00:31:38.708
+Es igual a 3 veces la suma.
+
+00:31:43.126 --> 00:31:48.931
+Acá estoy abreviando un poco en el sentido
+de que no estoy pensando mucho cómo voy a
+
+00:31:48.951 --> 00:31:50.653
+compilar esto, que en realidad es algo que
+conviene hacer.
+
+00:31:51.033 --> 00:31:53.195
+Conviene fijarse siempre en las
+instrucciones que tenemos disponibles y
+
+00:31:53.315 --> 00:31:53.595
+decir,
+
+00:31:55.097 --> 00:31:57.499
+multiplicación en realidad no tengo en la
+arquitectura.
+
+00:31:58.019 --> 00:32:04.105
+Debería probablemente pensar en cómo voy a
+implementar eso y ya hacérmela fácil en el
+
+00:32:04.145 --> 00:32:04.545
+alto nivel.
+
+00:32:04.705 --> 00:32:08.829
+En este caso, como no me da el pizarrón,
+voy a poner asterisco destino igual, 3 por
+
+00:32:08.849 --> 00:32:12.492
+suma, pero van a ver que esta parte de
+acá, este...
+
+00:32:13.282 --> 00:32:14.504
+Requiere varias instrucciones.
+
+00:32:15.085 --> 00:32:17.409
+En realidad todo requiere un montón de
+instrucciones porque el set de
+
+00:32:17.449 --> 00:32:20.334
+instrucciones es muy, muy limitado.
+
+00:32:25.322 --> 00:32:25.723
+Parte C.
+
+00:32:29.789 --> 00:32:30.631
+Parte C dice
+
+00:32:32.995 --> 00:32:34.497
+lo típico que dicen estos ejercicios.
+
+00:32:35.236 --> 00:32:38.621
+Implemente en lenguaje ensamblador el
+programa de la parte B.
+
+00:32:39.362 --> 00:32:43.388
+Tomen esto y escribanlo ahora en este
+centro de instrucciones horrible que les
+
+00:32:43.428 --> 00:32:43.629
+damos.
+
+00:32:46.934 --> 00:32:48.356
+Esto que vamos a hacer ahora es compilar.
+
+00:32:48.997 --> 00:32:53.964
+Como ustedes compilan, si compilan en C,
+si compilan en GCC, hay varios pasos en
+
+00:32:54.024 --> 00:32:59.252
+realidad, pero el paso crucial es traducir
+esto al lenguaje ensamblador.
+
+00:33:00.700 --> 00:33:04.624
+Después hay otros pasos siguientes que
+son, dado el programa en el lenguaje
+
+00:33:04.664 --> 00:33:06.446
+ensamblador, pasarlo a binario.
+
+00:33:06.486 --> 00:33:07.507
+Eso se llama ensamblar.
+
+00:33:08.468 --> 00:33:12.152
+Y luego está el proceso de cargar memoria,
+que también implica alterar levemente el
+
+00:33:12.212 --> 00:33:14.935
+programa para cambiar ciertas referencias,
+
+00:33:16.737 --> 00:33:17.598
+típicamente punteros.
+
+00:33:19.019 --> 00:33:21.241
+Eso lo van a ver mejor en sistemas
+operativos.
+
+00:33:22.423 --> 00:33:25.746
+Pero en este curso vamos a enfocarnos bien
+en compilación y en ensamblado.
+
+00:33:26.080 --> 00:33:29.144
+Esta parte que les dice implementen
+lenguaje ensamblador el programa de la
+
+00:33:29.184 --> 00:33:31.167
+parte B es la compilación.
+
+00:33:31.187 --> 00:33:32.068
+Tomar esto y compilar.
+
+00:33:34.872 --> 00:33:35.793
+En este...
+
+00:33:35.813 --> 00:33:39.318
+No sé por qué en este práctico usamos esa
+nomenclatura de decir implementen lenguaje
+
+00:33:39.338 --> 00:33:42.422
+ensamblador, pero más adelante del curso
+siempre decimos compile
+
+00:33:43.744 --> 00:33:44.605
+el programa anterior en
+
+00:33:46.147 --> 00:33:46.728
+la arquitectura con
+
+00:33:48.110 --> 00:33:48.771
+la que estamos trabajando.
+
+00:33:51.634 --> 00:33:53.597
+Bueno.
+
+00:33:53.617 --> 00:33:54.298
+Y ahora...
+
+00:33:54.768 --> 00:33:58.674
+viene la parte interesante porque lo
+primero que hay que hacer, la primera
+
+00:33:58.714 --> 00:34:05.744
+instrucción es short inicio 0xabcd y lo
+primero que vamos a ver es
+
+00:34:05.804 --> 00:34:08.387
+que del set de instrucciones que tenemos
+disponible
+
+00:34:09.669 --> 00:34:14.055
+no hay nada que permita cargar 16 bits
+directamente en un cierto
+
+00:34:16.238 --> 00:34:16.599
+registro.
+
+00:34:18.542 --> 00:34:24.370
+Tenemos algo que te mueve 8 bits a la
+parte menos significativa de un registro
+
+00:34:25.987 --> 00:34:27.088
+Y ya está.
+
+00:34:27.369 --> 00:34:30.974
+O sea, cargar una constante, un inmediato
+de otra forma no tenemos.
+
+00:34:31.735 --> 00:34:37.482
+Entonces, ¿cómo formo, cómo puedo formar
+una constante de 16 bits con este set de
+
+00:34:37.502 --> 00:34:37.943
+instrucciones?
+
+00:34:40.166 --> 00:34:46.074
+Si lo piensan un poco, probablemente
+lleguen, porque en mi experiencia la
+
+00:34:46.114 --> 00:34:50.560
+mayoría de los estudiantes ven esto
+bastante rápido, que con el shift left,
+
+00:34:51.097 --> 00:34:54.642
+pueden mover lo que está en partes menos
+significativas a la más significativa.
+
+00:34:54.682 --> 00:34:57.846
+Entonces, por ejemplo, si queremos armar,
+voy a empezar de abajo para arriba.
+
+00:34:57.866 --> 00:35:05.136
+Si queremos armar la palabra de 16 bits,
+1, 1, 1, 1, 0, 0, 0, 0, 1, 0,
+
+00:35:05.236 --> 00:35:07.459
+1, 0, 1, 0, 1, 0, 1, 0.
+
+00:35:08.741 --> 00:35:12.946
+Primero haríamos, OK, cargo el 1, 1, 1, 1,
+0, 0, 0, 0.
+
+00:35:16.431 --> 00:35:17.813
+En un cierto registro.
+
+00:35:18.147 --> 00:35:24.693
+Luego haríamos un shift left de esto hacia
+la izquierda de 8 bits, de 8 lugares,
+
+00:35:24.713 --> 00:35:24.853
+perdón.
+
+00:35:24.873 --> 00:35:31.759
+Y llegaríamos a 1, 1, 1, 1, 0, 0, 0, 0, 0,
+0, 0, 0, 0, 0, 0, 0.
+
+00:35:31.819 --> 00:35:33.780
+Esto sería correr esto 8 lugares para la
+izquierda.
+
+00:35:35.882 --> 00:35:37.083
+Y luego le sumaríamos
+
+00:35:39.465 --> 00:35:42.928
+otro registro al cual le hubiéramos
+cargado en la parte baja el 1, 0, 1, 0, 1,
+
+00:35:43.008 --> 00:35:44.790
+0, 1, 0.
+
+00:35:44.850 --> 00:35:47.412
+Voy a cambiar de marcador.
+
+00:35:54.428 --> 00:35:56.971
+Está bien, entonces, ¿esto qué incluye?
+
+00:35:57.051 --> 00:35:58.953
+Un movi acá,
+
+00:36:01.035 --> 00:36:01.695
+un shift left,
+
+00:36:05.279 --> 00:36:05.800
+un add
+
+00:36:08.863 --> 00:36:09.544
+y otro movi.
+
+00:36:11.325 --> 00:36:12.767
+No específicamente en ese orden.
+
+00:36:13.287 --> 00:36:17.992
+Primero tendría que hacer este movi, luego
+el shift left, luego el movi este y luego
+
+00:36:18.052 --> 00:36:19.033
+así sumar los dos registros.
+
+00:36:19.554 --> 00:36:23.558
+Y una vez que sumo estos dos registros,
+llego a mi constante de 16 bits.
+
+00:36:24.753 --> 00:36:29.119
+Este, en este caso, la primera que tengo
+en el programa, que era 0xABCD.
+
+00:36:29.820 --> 00:36:31.462
+La tenemos que armar, ¿no?
+
+00:36:31.482 --> 00:36:33.585
+Hay que hacer esto para cada constante de
+16 bits.
+
+00:36:33.605 --> 00:36:38.833
+O sea, que imagínense lo poco poderoso de
+este set de instrucciones, que se
+
+00:36:38.933 --> 00:36:43.780
+necesitan 5 instrucciones assembler, 5
+renglones, para lograr armar una
+
+00:36:43.840 --> 00:36:48.006
+constante.
+
+00:36:48.026 --> 00:36:48.246
+¿Está bien?
+
+00:36:49.087 --> 00:36:51.451
+Vayamos a esta parte de acá y empecemos a
+implementar.
+
+00:36:52.152 --> 00:36:55.797
+Dijimos que lo primero que hay que hacer
+es cargar la parte alta de lo que yo
+
+00:36:55.857 --> 00:36:56.158
+quiero.
+
+00:37:01.165 --> 00:37:04.811
+MOBI 0xAB en un cierto registro.
+
+00:37:04.891 --> 00:37:10.098
+En este caso voy a poner... Voy a
+aprovechar que ya lo tengo medio prehecho
+
+00:37:10.279 --> 00:37:13.684
+para no equivocarme tanto en los números
+de registros.
+
+00:37:15.987 --> 00:37:16.528
+R15.
+
+00:37:18.432 --> 00:37:19.793
+Acá puedo agarrar uno cualquiera.
+
+00:37:19.933 --> 00:37:21.014
+Esto es un auxiliar.
+
+00:37:23.217 --> 00:37:25.399
+En Assembler con punto y coma pueden poner
+comentarios.
+
+00:37:26.780 --> 00:37:29.943
+Yo lo que voy a hacer es poner comentarios
+luego de las líneas que me parezcan clave.
+
+00:37:29.963 --> 00:37:32.305
+En este caso estoy haciendo un auxiliar.
+
+00:37:32.706 --> 00:37:33.246
+No lo voy a poner.
+
+00:37:33.266 --> 00:37:35.969
+Si no te queda todo escrito de este lado
+es bastante difícil de seguir.
+
+00:37:39.492 --> 00:37:43.596
+Disculpen que también sé que voy a
+precisar un poquito de espacio a la
+
+00:37:43.636 --> 00:37:47.460
+izquierda de estas instrucciones para algo
+que viene después.
+
+00:37:51.625 --> 00:37:54.068
+R15.
+
+00:37:54.088 --> 00:37:57.611
+Luego dijimos, bueno, cargar la parte baja
+a otro registro.
+
+00:37:57.631 --> 00:37:59.754
+0xbc, perdón, cd.
+
+00:38:01.676 --> 00:38:01.836
+A
+
+00:38:03.578 --> 00:38:05.139
+otro registro, también auxiliar en este
+caso.
+
+00:38:06.361 --> 00:38:09.404
+Luego dijimos hacer un shift left de esto,
+de 7 lugares hacia la izquierda.
+
+00:38:10.485 --> 00:38:13.528
+Pero si se fijan en el set de
+instrucciones, el shift left no recibe un
+
+00:38:13.568 --> 00:38:13.909
+inmediato.
+
+00:38:13.929 --> 00:38:18.273
+No puedo decirle, ah, shift left es del
+R15, 7 lugares, así nomás.
+
+00:38:18.774 --> 00:38:20.856
+El 7 lo tengo que cargar también...
+
+00:38:21.713 --> 00:38:28.801
+en otra instrucción en otra instrucción no
+perdón en otro
+
+00:38:28.861 --> 00:38:29.222
+registro
+
+00:38:31.404 --> 00:38:35.749
+lo voy a cargar en este caso en el R13 y
+acá si le voy a poner no todavía
+
+00:38:37.531 --> 00:38:44.639
+no luego shift left ahora sí de el
+registro R15 que contenía esto
+
+00:38:46.682 --> 00:38:47.923
+R13 lugares
+
+00:38:48.663 --> 00:38:49.725
+Siete lugares.
+
+00:38:49.745 --> 00:38:52.809
+Y voy a guardar el resultado en el
+registro 01.
+
+00:38:54.952 --> 00:39:00.500
+Y luego sí, cuando haga el add, o podría
+ser un OR también, entre R01,
+
+00:39:02.603 --> 00:39:03.244
+R14,
+
+00:39:05.047 --> 00:39:09.734
+y guarda el resultado en R01, ahí sí voy a
+decir que R01
+
+00:39:11.096 --> 00:39:12.798
+es inicio.
+
+00:39:14.461 --> 00:39:15.362
+Es la variable inicio.
+
+00:39:15.950 --> 00:39:17.412
+Que acá definí como inicio.
+
+00:39:17.432 --> 00:39:25.323
+Nada más me llevo 5 líneas, 10 bytes,
+cargar un ABCD en una variable.
+
+00:39:25.343 --> 00:39:27.406
+Y ahora, haría solo lo mismo para esta.
+
+00:39:28.708 --> 00:39:33.895
+Pero acá, los buenos docentes dijimos, ok,
+vamos a ahorrar líneas, vamos a dejar
+
+00:39:33.915 --> 00:39:35.217
+estas últimas en 0, 0.
+
+00:39:35.237 --> 00:39:37.760
+Y eso van a ver que reduce un poquitito el
+trabajo.
+
+00:39:39.242 --> 00:39:40.624
+Porque, por ejemplo, vamos a dar movi.
+
+00:39:41.532 --> 00:39:48.578
+r15, perdón, movi de 0xef hacia r15.
+
+00:39:50.020 --> 00:39:53.122
+Estoy reutilizando este, ya no preciso la
+mitad alta para nada.
+
+00:39:53.823 --> 00:39:54.964
+Voy a reutilizar el registro.
+
+00:39:56.605 --> 00:39:58.988
+Y ahora, como el 7 también lo tengo
+cargado,
+
+00:40:01.230 --> 00:40:05.513
+puedo reutilizar eso también y decir, ok,
+corro 7 lugares hacia la izquierda, este
+
+00:40:05.654 --> 00:40:06.254
+r15
+
+00:40:08.496 --> 00:40:10.678
+y lo voy a guardar en el r02.
+
+00:40:13.628 --> 00:40:16.071
+Y voy a decir que R02 es fin.
+
+00:40:18.474 --> 00:40:19.335
+El shift left te deja
+
+00:40:20.777 --> 00:40:22.419
+ceros en la parte menos significativa.
+
+00:40:22.439 --> 00:40:24.561
+O mejor dicho, ingresas ceros por la
+derecha.
+
+00:40:25.503 --> 00:40:29.948
+Y en este caso, como estoy corriendo...
+¿Por qué estoy corriendo de 7 lugares si
+
+00:40:29.988 --> 00:40:30.549
+tengo que hacer 8?
+
+00:40:32.812 --> 00:40:33.733
+Olvídense lo que dije de 7.
+
+00:40:33.773 --> 00:40:34.554
+No sé por qué puse 7.
+
+00:40:34.574 --> 00:40:35.795
+Son 8.
+
+00:40:35.815 --> 00:40:40.441
+Es un byte entero que tengo que correr.
+
+00:40:40.461 --> 00:40:41.222
+Me piró la croqueta.
+
+00:40:43.261 --> 00:40:47.728
+Si corro 8 lugares hacia la izquierda del
+R15, ahora sí estoy dejando 8 ceros en la
+
+00:40:47.768 --> 00:40:51.795
+parte menos significativa y dejo en R2 el
+fin.
+
+00:40:51.815 --> 00:40:55.281
+¿Qué otras constantes necesitamos?
+
+00:40:55.301 --> 00:40:57.324
+Necesitamos el 0xff para destino.
+
+00:40:58.305 --> 00:40:59.828
+O sea que vamos a ponerlo por algún lado
+acá abajo.
+
+00:40:59.888 --> 00:41:05.157
+Vamos a poner... Creo que el R07 me va a
+quedar libre.
+
+00:41:07.681 --> 00:41:09.724
+Vamos a ver el MOBI de 0x...
+
+00:41:10.970 --> 00:41:11.831
+FF
+
+00:41:13.133 --> 00:41:14.255
+al R07.
+
+00:41:14.275 --> 00:41:14.295
+Y
+
+00:41:15.697 --> 00:41:21.605
+acá decimos, ok, R07 es destino.
+
+00:41:21.625 --> 00:41:23.327
+¿Qué más?
+
+00:41:23.347 --> 00:41:24.229
+¿Qué otra constante tenemos?
+
+00:41:24.709 --> 00:41:26.131
+Hay una constante más que todavía no
+apareció.
+
+00:41:26.532 --> 00:41:27.894
+Voy a dejar un lugarcito acá para armarla.
+
+00:41:30.918 --> 00:41:35.284
+Y luego hagamos suma, dil inicio y bytes
+por palabra.
+
+00:41:36.806 --> 00:41:37.467
+Pongamos...
+
+00:41:38.830 --> 00:41:43.395
+Para inicializar la suma, es decir,
+ponerla en cero, podemos hacer movi con
+
+00:41:43.455 --> 00:41:43.675
+cero.
+
+00:41:44.456 --> 00:41:45.577
+Se puede hacer perfectamente eso.
+
+00:41:46.378 --> 00:41:47.339
+Vamos a hacerlo para
+
+00:41:51.043 --> 00:41:53.866
+movi 0x00 al registro
+
+00:41:55.227 --> 00:41:57.930
+R03, que en las notas le puse para suma.
+
+00:42:03.676 --> 00:42:04.197
+Luego...
+
+00:42:06.556 --> 00:42:11.023
+Inicio.
+
+00:42:11.043 --> 00:42:12.005
+Ah, pensé que había otro igual cero.
+
+00:42:12.025 --> 00:42:15.230
+Bueno, no hay otro igual cero, entonces
+voy a aprovechar así lo que quería decir
+
+00:42:15.290 --> 00:42:16.011
+con respecto al cero.
+
+00:42:16.412 --> 00:42:20.418
+Hay otra manera muy típica en la cual
+inicializamos con cero, que es decir, XOR
+
+00:42:20.438 --> 00:42:22.922
+de un registro en sí mismo.
+
+00:42:27.429 --> 00:42:30.975
+Esto, el XOR de algo consigo mismo, da
+siempre cero.
+
+00:42:31.596 --> 00:42:34.200
+Si se fijan, le ponemos valor arbitrario
+a...
+
+00:42:37.403 --> 00:42:41.449
+al registro y si lo hacemos consigo mismo,
+el XOR bit a bit es que si los bits son
+
+00:42:41.509 --> 00:42:42.891
+iguales, el resultado va a cero.
+
+00:42:43.331 --> 00:42:48.218
+Entonces, si estoy haciéndolo consigo
+mismo, siempre va a ser 1 XOR 1 o 0 XOR 0,
+
+00:42:48.678 --> 00:42:49.800
+que en ambos casos va a cero.
+
+00:42:51.442 --> 00:42:54.206
+Eso le van a dar bastante las soluciones
+porque
+
+00:42:56.269 --> 00:42:57.911
+el...
+
+00:42:57.931 --> 00:42:58.512
+No sé, nos gusta hacerlo así.
+
+00:42:58.532 --> 00:43:03.799
+Típicamente es un poquitito más eficiente
+hacer XOR o en algunas arquitecturas el
+
+00:43:04.680 --> 00:43:05.942
+XOR es más...
+
+00:43:06.293 --> 00:43:06.894
+compacto
+
+00:43:08.696 --> 00:43:10.718
+de ensamblar y te ahorras unos bits.
+
+00:43:11.118 --> 00:43:11.839
+No lo tienen que hacer.
+
+00:43:11.859 --> 00:43:12.480
+No es obligatorio.
+
+00:43:12.880 --> 00:43:14.642
+Pero sí entiendan que nosotros lo usamos.
+
+00:43:14.662 --> 00:43:18.426
+A veces cuando hacen XOR, si se hace XOR
+entre un elemento consigo mismo, el
+
+00:43:18.446 --> 00:43:19.487
+resultado va a ser siempre cero.
+
+00:43:20.148 --> 00:43:24.252
+Y es una forma en la cual solemos
+inicializar variables en serio.
+
+00:43:26.254 --> 00:43:28.036
+También lo pueden hacer con movi, como
+expliqué acá arriba.
+
+00:43:32.441 --> 00:43:32.541
+Bien.
+
+00:43:32.561 --> 00:43:33.482
+Luego venía...
+
+00:43:34.205 --> 00:43:37.210
+short dir igual inicio vamos a poner
+moverre
+
+00:43:38.452 --> 00:43:43.900
+porque es el la instrucción para mover de
+registro a registro lo que era inicio
+
+00:43:46.244 --> 00:43:50.471
+y lo vamos a guardar en una variable en un
+registro que le vamos a usar como variable
+
+00:43:51.493 --> 00:43:52.334
+para la variable dir
+
+00:43:53.716 --> 00:43:55.319
+r04 igual dir
+
+00:43:58.384 --> 00:44:01.849
+y luego tenemos que cargar la constante 2
+
+00:44:03.905 --> 00:44:06.309
+Le voy a poner R12
+
+00:44:08.833 --> 00:44:12.859
+al byte point de la instrucción.
+
+00:44:12.879 --> 00:44:13.821
+12 fijo.
+
+00:44:14.883 --> 00:44:16.505
+Está bien, hasta acá tenemos las primeras
+cinco.
+
+00:44:17.206 --> 00:44:17.988
+Son bastante sencillas.
+
+00:44:18.028 --> 00:44:22.094
+Excepto por lo que había que hacer para
+cargar el inicio y el fin.
+
+00:44:22.134 --> 00:44:24.999
+Podríamos un poquito agrupar.
+
+00:44:25.039 --> 00:44:29.406
+Esto es opcional simplemente para entender
+semánticamente lo que estamos haciendo.
+
+00:44:31.681 --> 00:44:35.467
+Es decir, estas 5 instrucciones son un
+bloque lógico para mí para cargar el R01.
+
+00:44:35.507 --> 00:44:38.392
+Estas otras dos cargan el fin.
+
+00:44:38.412 --> 00:44:39.774
+Luego esto carga destino.
+
+00:44:39.794 --> 00:44:46.566
+Y a partir de acá va a empezar la
+compilación
+
+00:44:47.207 --> 00:44:47.848
+del do while.
+
+00:44:52.896 --> 00:44:56.963
+El do while empieza con esta suma.
+
+00:44:57.652 --> 00:45:01.076
+Con lo cual, primero tenemos que, para
+poder sumar, la variante de suma ya la
+
+00:45:01.136 --> 00:45:04.219
+tenemos, pero necesitamos el contenido de
+memoria de la dirección dir.
+
+00:45:04.899 --> 00:45:06.201
+Eso se hace con la instrucción load.
+
+00:45:09.264 --> 00:45:12.968
+Y voy a hacer un pedacito acá abajo y
+después paso para allá.
+
+00:45:12.988 --> 00:45:13.689
+Vamos a hacer load.
+
+00:45:15.350 --> 00:45:17.152
+Acá siempre que estén trabajando
+
+00:45:18.654 --> 00:45:21.697
+con, vayan a la cartilla cuando estén en
+load del server, porque tienen formato
+
+00:45:21.777 --> 00:45:22.798
+diferente.
+
+00:45:23.572 --> 00:45:27.483
+Típicamente, el load carga el contenido de
+memoria apuntado por registro 1 en
+
+00:45:27.523 --> 00:45:27.984
+registro 2.
+
+00:45:28.004 --> 00:45:31.233
+O sea que lo primero que pongo es la
+dirección de memoria y luego el destino.
+
+00:45:32.276 --> 00:45:33.338
+Pero el save es al revés.
+
+00:45:33.359 --> 00:45:34.662
+El save dice,
+
+00:45:34.827 --> 00:45:37.631
+Guarda el registro de uno en el destino.
+
+00:45:37.651 --> 00:45:41.556
+Es decir, lo de la derecha semánticamente
+siempre es el destino, pero se invierte en
+
+00:45:41.596 --> 00:45:46.883
+qué caso ponemos un valor y en qué caso
+ponemos una dirección de memoria.
+
+00:45:48.044 --> 00:45:52.990
+Porque en el load el destino es un
+registro y en el save el destino es una
+
+00:45:53.030 --> 00:45:53.691
+dirección de memoria.
+
+00:45:54.713 --> 00:46:01.762
+A mí me confunde un poco, entonces les
+recomiendo leerlo siempre.
+
+00:46:01.782 --> 00:46:01.982
+Load de...
+
+00:46:03.397 --> 00:46:08.543
+lo que está apuntado por la dirección, el
+registro 04 y lo vamos a traer a un
+
+00:46:08.603 --> 00:46:09.904
+registro auxiliar.
+
+00:46:10.705 --> 00:46:12.307
+Puede ser por ejemplo el registro 05.
+
+00:46:14.829 --> 00:46:19.915
+Y voy a poner por acá que el R05 es lo
+apuntado por dir.
+
+00:46:22.898 --> 00:46:23.719
+Luego le voy a sumar
+
+00:46:26.282 --> 00:46:28.124
+ADD de R04
+
+00:46:29.565 --> 00:46:31.227
+con el R05
+
+00:46:32.641 --> 00:46:38.710
+No, me faltaba... Está bien.
+
+00:46:38.730 --> 00:46:40.333
+Lo quiero cargar en suma, perdón.
+
+00:46:40.353 --> 00:46:41.314
+Suma es el tercer 3.
+
+00:46:42.216 --> 00:46:45.781
+Suma más lo apuntado por dirección, lo
+guardo también en suma.
+
+00:46:50.008 --> 00:46:50.809
+Vamos a venir para acá
+
+00:46:52.471 --> 00:46:53.753
+para terminar de hacer esta parte.
+
+00:46:53.773 --> 00:46:55.296
+Luego, si tengo que incrementar en 2 los
+
+00:46:57.259 --> 00:46:59.562
+bytes por dirección, vamos a hacer add
+
+00:47:00.924 --> 00:47:01.365
+de...
+
+00:47:02.813 --> 00:47:05.097
+A dir, que es el registro 04.
+
+00:47:08.643 --> 00:47:12.550
+Le tengo que sumar el registro 2, que es
+el 12.
+
+00:47:18.580 --> 00:47:21.165
+Y ahora viene la parte difícil.
+
+00:47:21.185 --> 00:47:21.986
+Yo hice esto y esto.
+
+00:47:22.387 --> 00:47:22.848
+Ahora es
+
+00:47:24.831 --> 00:47:26.053
+while dir menor que fin.
+
+00:47:27.923 --> 00:47:29.925
+Si vamos, esto es un salto condicional.
+
+00:47:30.505 --> 00:47:36.551
+Cuando vean un if, un while, un for, un
+doRepeat, van a ver que al final
+
+00:47:36.591 --> 00:47:41.596
+obviamente tienen un salto condicional o
+incondicional en el caso del while.
+
+00:47:42.577 --> 00:47:47.422
+Pero en el caso del doWhile acá saltan
+hacia arriba en un caso y en el otro caso
+
+00:47:47.502 --> 00:47:47.722
+siguen.
+
+00:47:48.743 --> 00:47:52.427
+Así que vamos a tener que tener una forma
+de alterar el flujo del programa y para
+
+00:47:52.467 --> 00:47:54.489
+eso se usan los saltos condicionales.
+
+00:47:54.589 --> 00:47:55.990
+Tienen jamCarry y jamSetup.
+
+00:47:56.577 --> 00:47:59.562
+El JamCarrie dice, hace un salto a la
+dirección apuntada por registro 1 si la
+
+00:47:59.602 --> 00:48:00.383
+bandera C vale 1.
+
+00:48:01.124 --> 00:48:03.808
+Y el JamZ dice que hace el mismo salto si
+la bandera Z vale 1.
+
+00:48:03.828 --> 00:48:10.318
+¿Cómo podemos formar dir menor que fin con
+esas banderas?
+
+00:48:10.980 --> 00:48:14.886
+La idea va a ser siempre hacer una
+operación aritmética lógica que setee de
+
+00:48:14.926 --> 00:48:17.490
+forma inteligente la bandera que permite
+hacer el salto.
+
+00:48:19.052 --> 00:48:20.795
+La más fácil de usar, si esto fuera
+
+00:48:22.257 --> 00:48:24.120
+igual, si esto fuera un igual igual acá,
+
+00:48:25.383 --> 00:48:29.188
+sería mucho más fácil porque es
+simplemente restar fin menos dir y ver que
+
+00:48:29.209 --> 00:48:29.910
+z valga 1.
+
+00:48:31.111 --> 00:48:35.678
+La bandera z sirve mucho para verificar
+igualdades, porque si resta un elemento
+
+00:48:35.758 --> 00:48:40.705
+menos el otro y me da 0, significa que, y
+se prendió la bandera z por consiguiente,
+
+00:48:41.246 --> 00:48:41.787
+significa que
+
+00:48:45.332 --> 00:48:46.193
+los elementos son iguales.
+
+00:48:47.017 --> 00:48:50.322
+Pero ahora hay que hacer eso para, hay que
+buscar otra forma para hacer con el menor.
+
+00:48:50.863 --> 00:48:54.569
+Y acá en realidad no nos afamos de usar un
+truquito, digamos, truquito porque no lo
+
+00:48:54.589 --> 00:48:55.611
+explicamos en el teórico.
+
+00:48:56.813 --> 00:49:00.599
+Pero sí una casualidad es de la resta en
+complemento a 2.
+
+00:49:00.639 --> 00:49:01.420
+Si yo estoy restando
+
+00:49:03.183 --> 00:49:03.504
+algo
+
+00:49:06.428 --> 00:49:11.877
+que es más chico que otro algo, en este
+caso voy a restar 0, 1, 0, menos 1, 0, 0.
+
+00:49:12.802 --> 00:49:13.243
+0-0 da 0, 1-0
+
+00:49:14.805 --> 00:49:22.678
+da 1, 0-1 es no puedo hacerlo y tengo que
+hacer un borrow out.
+
+00:49:22.698 --> 00:49:23.860
+Esto se hicieron en el taller
+
+00:49:27.225 --> 00:49:28.527
+del tema correspondiente.
+
+00:49:28.908 --> 00:49:30.931
+Se ve lo que es el restador y que
+
+00:49:32.674 --> 00:49:34.737
+toda resta tiene el concepto de borrow
+out.
+
+00:49:34.757 --> 00:49:37.822
+Bueno, si yo lo de arriba no lo puedo
+restar, le tengo que pedir prestado a
+
+00:49:37.842 --> 00:49:38.303
+alguien.
+
+00:49:38.941 --> 00:49:41.223
+Pero si no tengo más bits, ¿qué pasa?
+
+00:49:41.303 --> 00:49:43.626
+Simplemente lo anoto como que le tuve que
+pedir prestado.
+
+00:49:43.646 --> 00:49:44.507
+Esto no se puede hacer, lo pido.
+
+00:49:44.967 --> 00:49:48.691
+Y este borrow out normalmente se guarda en
+el carry.
+
+00:49:49.752 --> 00:49:50.353
+Voy a escribir.
+
+00:49:52.776 --> 00:49:56.800
+Un segundo.
+
+00:49:56.820 --> 00:49:58.542
+Es decir, típicamente es en la resta.
+
+00:49:58.942 --> 00:50:02.706
+Y si hay borrow out, este borrow out queda
+guardado en la bandera carry.
+
+00:50:03.887 --> 00:50:04.628
+O sea que...
+
+00:50:05.485 --> 00:50:07.247
+me estoy acercando a lo que se precisa.
+
+00:50:07.708 --> 00:50:14.737
+Si yo estoy restando algo, si esto es a y
+esto es b, si a menor que
+
+00:50:14.838 --> 00:50:15.078
+b,
+
+00:50:16.820 --> 00:50:19.724
+entonces, carry igual 1.
+
+00:50:20.225 --> 00:50:23.329
+Al hacer la resta, ¿no?
+
+00:50:23.409 --> 00:50:24.851
+Esto se parece bastante a lo que
+precisamos acá.
+
+00:50:25.872 --> 00:50:26.213
+O sea,
+
+00:50:27.435 --> 00:50:30.278
+yo, si hago dir menos fin
+
+00:50:32.201 --> 00:50:33.703
+y me da que carry es igual 1,
+
+00:50:34.122 --> 00:50:35.304
+significa que tengo que seguir.
+
+00:50:36.125 --> 00:50:38.148
+Tengo que seguir en el loop.
+
+00:50:38.169 --> 00:50:45.240
+Y si me da el carry es igual cero,
+
+00:50:45.260 --> 00:50:45.360
+sigo.
+
+00:50:45.380 --> 00:50:45.621
+¿Me siguen
+
+00:50:47.764 --> 00:50:47.844
+ahí?
+
+00:50:47.864 --> 00:50:48.285
+Voy de vuelta.
+
+00:50:48.385 --> 00:50:52.371
+Esta parte a mí parece difícil, por lo
+menos.
+
+00:50:52.391 --> 00:50:55.036
+La resta me implica que si yo resto la de
+arriba menos la de abajo y no lo puedo
+
+00:50:55.096 --> 00:50:57.960
+hacer, hay un borrow out que se guarda en
+el carry.
+
+00:50:58.000 --> 00:51:01.446
+Eso me permite deducir que si yo resto A
+menos B,
+
+00:51:01.763 --> 00:51:08.133
+y A efectivamente es menor que B, entonces
+se prende la bandera carry.
+
+00:51:08.153 --> 00:51:10.116
+Esto es exactamente lo que vamos a hacer.
+
+00:51:10.136 --> 00:51:11.578
+Si yo resto dir
+
+00:51:12.960 --> 00:51:13.861
+menos fin y
+
+00:51:15.143 --> 00:51:18.068
+resulta que dir es menor que fin,
+
+00:51:19.370 --> 00:51:21.613
+entonces carry se va a prender.
+
+00:51:22.955 --> 00:51:23.696
+Cuando haga el sub,
+
+00:51:25.078 --> 00:51:28.243
+es decir, la resta en assembler entre dir
+menos fin,
+
+00:51:29.692 --> 00:51:32.696
+Y el resultado me dice que carry es igual
+a 1.
+
+00:51:32.716 --> 00:51:35.099
+Entonces significa que voy a tener que
+saltar hasta acá arriba.
+
+00:51:35.139 --> 00:51:38.703
+Y eso es muy conveniente porque hay una
+función, hay una instrucción que dice,
+
+00:51:39.204 --> 00:51:40.986
+salta si la bandera C vale 1.
+
+00:51:42.008 --> 00:51:44.991
+Y efectivamente, si yo pongo el jump carry
+acá, si imaginen que estoy escribiendo un
+
+00:51:45.032 --> 00:51:50.258
+jump carry, por algún lado del código que
+voy a escribir, si ese carry vale 1, voy a
+
+00:51:50.338 --> 00:51:50.979
+volver hacia acá.
+
+00:51:51.760 --> 00:51:53.442
+Y si el carry vale 0, voy a seguir.
+
+00:51:54.223 --> 00:51:55.665
+Va a ser exactamente lo que queremos.
+
+00:52:01.214 --> 00:52:07.004
+En general, no les ponemos problemas que
+tengan que usar esta bandera carry, porque
+
+00:52:07.084 --> 00:52:10.770
+bueno, acordarse de que el gorro out queda
+en el carry es un poco
+
+00:52:12.032 --> 00:52:12.513
+complejo.
+
+00:52:14.637 --> 00:52:18.123
+En general lo que pasa es que vamos a
+trabajar con arquitecturas que tienen
+
+00:52:18.223 --> 00:52:19.144
+mejores saltos.
+
+00:52:19.164 --> 00:52:24.854
+Saltos que son más entendibles, más
+fáciles de usar y más mnemotécnicos, como
+
+00:52:24.894 --> 00:52:25.956
+en 8086.
+
+00:52:26.830 --> 00:52:30.555
+O en su defecto, en estos programas, a
+veces les pedimos que usen el jump 0.
+
+00:52:31.136 --> 00:52:35.623
+O sea, que usen la bandera Z, que es mucho
+más entendible, en mi opinión.
+
+00:52:37.405 --> 00:52:39.128
+Entonces vamos a volver a lo que estaba
+escribiendo.
+
+00:52:45.497 --> 00:52:47.700
+Tenemos que hacer restar dir menos fin.
+
+00:52:48.861 --> 00:52:53.428
+Sub dir, que es el r0,4.
+
+00:52:55.433 --> 00:52:57.697
+Menos fin, que es R02.
+
+00:52:59.900 --> 00:53:02.103
+Y una pregunta que se hacen es ¿dónde lo
+guardo?
+
+00:53:03.085 --> 00:53:05.809
+La gracia es que no lo puedo guardar en
+ningún lado que me sea muy relevante.
+
+00:53:05.869 --> 00:53:07.251
+Porque yo este resultado lo quiero
+descartar.
+
+00:53:07.271 --> 00:53:08.413
+No me interesa el resultado en realidad.
+
+00:53:08.433 --> 00:53:11.097
+Me interesa que se prenda la bandera
+carry.
+
+00:53:11.178 --> 00:53:15.144
+Lo voy a guardar en el R00 para
+descartarlo.
+
+00:53:16.165 --> 00:53:20.011
+Lo que me interesa de acá es que seteo
+
+00:53:21.554 --> 00:53:22.335
+bandera carry.
+
+00:53:24.644 --> 00:53:27.207
+Sí, de carry.
+
+00:53:27.227 --> 00:53:27.788
+¿Está bien?
+
+00:53:27.808 --> 00:53:29.950
+Y de la forma que expliqué.
+
+00:53:29.970 --> 00:53:30.351
+Luego
+
+00:53:31.552 --> 00:53:32.573
+hago jump carry
+
+00:53:34.435 --> 00:53:35.377
+y acá otro problema.
+
+00:53:37.039 --> 00:53:41.704
+Es decir, si el carry está en 1, tengo que
+saltar acá, al do.
+
+00:53:41.724 --> 00:53:42.725
+Tengo que volver a hacer
+
+00:53:44.307 --> 00:53:44.868
+esta instrucción,
+
+00:53:46.830 --> 00:53:47.751
+que es el inicio del do.
+
+00:53:50.114 --> 00:53:54.499
+Pero ahora, ¿qué valor tengo que poner acá
+para poder saltar hasta acá?
+
+00:53:55.762 --> 00:53:59.928
+Acá, de vuelta, si se ponen a hacer este
+ejercicio, ustedes empiezan a hacer este
+
+00:53:59.948 --> 00:54:02.711
+ejercicio, van a llegar acá y van a decir,
+pa, me faltan un montón de cosas.
+
+00:54:03.172 --> 00:54:04.374
+Porque si primero que nada hay que
+
+00:54:05.776 --> 00:54:06.857
+saber el valor de esta dirección y
+
+00:54:08.099 --> 00:54:10.402
+luego poner ese valor de esa dirección en
+
+00:54:11.704 --> 00:54:12.164
+un registro.
+
+00:54:12.365 --> 00:54:13.626
+Porque el JamCard recibe un registro.
+
+00:54:14.848 --> 00:54:17.612
+Vamos a poner un registro acá, uno que no
+haya usado,
+
+00:54:19.074 --> 00:54:19.454
+el 8.
+
+00:54:23.399 --> 00:54:24.321
+Y por ahora no tiene valor, ¿no?
+
+00:54:24.441 --> 00:54:25.262
+Todavía no lo cargamos.
+
+00:54:25.782 --> 00:54:34.094
+Y vamos a, en este pedacito que dejamos
+acá, cargar el rejito 08.
+
+00:54:34.114 --> 00:54:37.139
+Pero luego, ¿con qué valor cargamos el
+rejito 08?
+
+00:54:38.060 --> 00:54:41.025
+Y acá van a ver que es como medio el huevo
+y la gallina.
+
+00:54:41.746 --> 00:54:47.234
+Porque vamos a decir, ok, C por letra, que
+el programa empieza en la dirección
+
+00:54:47.254 --> 00:54:49.157
+0x000000.
+
+00:54:51.348 --> 00:54:55.172
+Lo cual significa que la siguiente
+dirección es, la siguiente instrucción,
+
+00:54:55.272 --> 00:54:56.674
+perdón, es 0002.
+
+00:54:56.694 --> 00:54:59.016
+¿Por qué 2?
+
+00:54:59.957 --> 00:55:04.242
+De vuelta, lo mismo que he explicado hace
+un rato de que cada instrucción de
+
+00:55:04.322 --> 00:55:07.846
+memoria, perdón, cada dirección de memoria
+se asigna a un byte diferente.
+
+00:55:09.247 --> 00:55:14.152
+Como la instrucción MOBI y todas las demás
+instrucciones tienen 16 bits, ocupan 2
+
+00:55:14.353 --> 00:55:18.898
+bytes de memoria y para alcanzar la
+siguiente instrucción tengo que avanzar 2
+
+00:55:19.218 --> 00:55:21.100
+bytes, no 1.
+
+00:55:21.120 --> 00:55:21.220
+Voy a
+
+00:55:23.258 --> 00:55:25.540
+El MOBI, si se acuerdan, empezaba
+
+00:55:27.582 --> 00:55:27.842
+con
+
+00:55:31.225 --> 00:55:35.909
+un byte que tenía el opcode y luego el
+registro 1.
+
+00:55:37.791 --> 00:55:42.955
+Esto es el MOBI sub 0, que es el primer
+byte.
+
+00:55:44.396 --> 00:55:44.717
+Luego
+
+00:55:46.799 --> 00:55:51.603
+viene el inmediato de 8 bits.
+
+00:55:51.623 --> 00:55:51.983
+MOBI
+
+00:55:53.093 --> 00:55:53.734
+Sub 1.
+
+00:55:54.916 --> 00:56:01.808
+Inmediatamente después va a empezar el
+otro MOBI.
+
+00:56:01.828 --> 00:56:04.452
+La siguiente instrucción que es el MOBI
+0xR14.
+
+00:56:05.594 --> 00:56:12.606
+Pero estas dos son parte de esta
+instrucción de acá arriba y por tanto la
+
+00:56:12.706 --> 00:56:15.591
+siguiente empieza en el 0002.
+
+00:56:15.706 --> 00:56:16.407
+¿Está bien?
+
+00:56:16.427 --> 00:56:20.712
+Acá hay un detalle también que no me voy a
+meter, pero el orden en cual van estos
+
+00:56:20.732 --> 00:56:23.575
+bytes depende de la arquitectura, si es
+little endian o big endian.
+
+00:56:24.376 --> 00:56:27.279
+No lo voy a explicar acá, pero solo voy a
+mencionar que estos bytes podrían estar al
+
+00:56:27.319 --> 00:56:27.579
+revés.
+
+00:56:28.640 --> 00:56:29.561
+Nada más, dentro de la palabra.
+
+00:56:34.407 --> 00:56:39.572
+Entonces dije que la instrucción movi,
+esta empieza en la 0000 porque te dice que
+
+00:56:39.592 --> 00:56:43.376
+el programa se carga, la letra te dice que
+el programa se carga en la 0000.
+
+00:56:44.358 --> 00:56:45.679
+Luego 0002.
+
+00:56:46.823 --> 00:56:48.846
+La siguiente instrucción empieza en 0004.
+
+00:56:48.866 --> 00:56:49.307
+La siguiente
+
+00:56:50.568 --> 00:56:52.691
+instrucción en 0006.
+
+00:56:53.593 --> 00:56:55.976
+La siguiente en 0x0008.
+
+00:56:56.857 --> 00:56:58.640
+La siguiente en 000A.
+
+00:57:00.262 --> 00:57:04.148
+Esto también es muy fácil equivocarse y
+decir, ok, 0010, porque nos olvidamos que
+
+00:57:04.168 --> 00:57:04.949
+estamos trabajando en hexa.
+
+00:57:05.289 --> 00:57:06.972
+Pero si yo pongo 0x, es hexa.
+
+00:57:07.552 --> 00:57:09.475
+O sea que es el siguiente 000C.
+
+00:57:09.495 --> 00:57:13.641
+0x000E.
+
+00:57:15.393 --> 00:57:17.817
+Y acá viene la parte que yo digo que es
+medio huevo y la gallina.
+
+00:57:17.897 --> 00:57:20.421
+Porque yo quiero saber qué valor hay acá.
+
+00:57:20.581 --> 00:57:22.044
+Qué valor hay.
+
+00:57:22.064 --> 00:57:23.266
+Les recuerdo por qué estamos haciendo todo
+esto.
+
+00:57:23.706 --> 00:57:28.414
+Queremos saber qué número va acá para
+poder poner ese número en R08.
+
+00:57:28.915 --> 00:57:31.218
+Pero ese número lo tenemos que poner en
+esta parte.
+
+00:57:31.238 --> 00:57:34.504
+O sea que, dependiendo de cuántas
+instrucciones ponga, es qué valor tengo
+
+00:57:34.544 --> 00:57:35.145
+que poner acá.
+
+00:57:36.046 --> 00:57:40.153
+Y dependiendo de qué valor vaya acá, es
+qué valor ponemos en R08.
+
+00:57:40.173 --> 00:57:40.894
+Tal vez medio...
+
+00:57:41.903 --> 00:57:43.545
+Pero vamos a asumir que son cinco
+instrucciones.
+
+00:57:43.585 --> 00:57:45.907
+Igual que este pedacito acá arriba.
+
+00:57:46.748 --> 00:57:48.110
+Vamos a usar el auxilio.
+
+00:57:48.130 --> 00:57:50.452
+Voy a escribir el esqueleto del código sin
+ponerle valores.
+
+00:57:50.492 --> 00:57:53.475
+Acá iría la parte alta de la dirección que
+tengo que armar.
+
+00:57:55.457 --> 00:57:56.318
+Guardado en R15.
+
+00:57:57.680 --> 00:58:00.463
+Luego la parte baja de la dirección que
+tengo que armar.
+
+00:58:01.103 --> 00:58:02.044
+Guardado en R14.
+
+00:58:04.026 --> 00:58:06.509
+Luego... Ah, miren.
+
+00:58:06.529 --> 00:58:09.953
+Este no lo tengo que guardar porque ya lo
+tengo guardado en R13, por suerte.
+
+00:58:09.973 --> 00:58:11.134
+Van a ser solo cuatro instrucciones.
+
+00:58:12.312 --> 00:58:15.677
+Luego shift left de el valor de 15,
+
+00:58:17.039 --> 00:58:18.001
+tres lugares
+
+00:58:21.306 --> 00:58:21.646
+en R01.
+
+00:58:21.826 --> 00:58:28.156
+No, R01 era por si lo quería en inicio,
+perdón.
+
+00:58:28.196 --> 00:58:32.443
+Esto es en el R08, que es lo que yo quiero
+poner en Jam Carry.
+
+00:58:32.463 --> 00:58:33.204
+Y luego add
+
+00:58:34.426 --> 00:58:34.646
+de
+
+00:58:36.849 --> 00:58:41.256
+el R08, que por ahora tiene solo cargado
+los bits más significativos.
+
+00:58:42.518 --> 00:58:43.419
+Con R14, que es el byte
+
+00:58:44.780 --> 00:58:46.862
+menos significativo, con
+
+00:58:48.104 --> 00:58:48.484
+sí mismo.
+
+00:58:48.504 --> 00:58:52.548
+Es decir, byte alto de la dirección, byte
+bajo de la dirección, destino de la
+
+00:58:52.568 --> 00:58:53.449
+dirección.
+
+00:58:53.469 --> 00:58:57.113
+Y acá, incluso sin haber cargado esto, sí
+puedo saber cuántas instrucciones tengo en
+
+00:58:57.153 --> 00:58:57.513
+el medio.
+
+00:58:58.594 --> 00:59:05.781
+O sea que si esta era 0x000e, esta es
+0x0010, esta es 0x0012,
+
+00:59:06.882 --> 00:59:08.544
+esta es 0x0014,
+
+00:59:09.765 --> 00:59:11.547
+esta es 0x0015,
+
+00:59:13.298 --> 00:59:20.848
+6, 0x0018, esto está genial, 0x001A,
+
+00:59:21.669 --> 00:59:27.256
+casi hago el 20, 0x001C, 0x001E.
+
+00:59:30.841 --> 00:59:33.725
+Y ahí esa es la instrucción que me
+interesa, ese es el valor que me interesa
+
+00:59:33.745 --> 00:59:35.627
+cargar en R08.
+
+00:59:36.181 --> 00:59:40.449
+Podría haber sido más inteligente y decir,
+aseguro los primeros dos bytes van a ser
+
+00:59:40.529 --> 00:59:42.552
+cero, entonces me ahorro esta parte del
+shift left.
+
+00:59:42.733 --> 00:59:43.714
+Podría haber sido más inteligente.
+
+00:59:43.935 --> 00:59:44.396
+No lo fui.
+
+00:59:45.137 --> 00:59:49.525
+Así que acá simplemente voy a poner cero
+en R15.
+
+00:59:50.406 --> 00:59:51.328
+O sea, no.
+
+00:59:51.348 --> 00:59:52.149
+El santo botón no hace nada.
+
+00:59:53.071 --> 00:59:54.994
+Y en R14 vamos a poner el 0x1e.
+
+00:59:55.014 --> 00:59:59.843
+¿Ok?
+
+01:00:02.472 --> 01:00:03.995
+Como dije recién, esto podría haber sido
+más corto.
+
+01:00:04.816 --> 01:00:07.681
+Todo esto podría haber sido un mail.
+
+01:00:07.701 --> 01:00:10.145
+0x001e.
+
+01:00:10.165 --> 01:00:10.626
+Y ahora sí.
+
+01:00:12.248 --> 01:00:15.394
+Como cargué en R08 el 001e,
+
+01:00:16.916 --> 01:00:20.762
+acá, si el carry vale 1, es decir,
+
+01:00:23.327 --> 01:00:27.113
+si dir menor que fin, vamos a poner salto,
+
+01:00:29.236 --> 01:00:32.821
+Seteo la bandera carry C. Vamos a
+escribirlo con rojito.
+
+01:00:34.343 --> 01:00:34.904
+De esta forma.
+
+01:00:39.990 --> 01:00:40.331
+Donde
+
+01:00:42.313 --> 01:00:43.335
+C es igual a
+
+01:00:44.636 --> 01:00:45.458
+dir menor que fin.
+
+01:00:48.602 --> 01:00:50.865
+Es decir, la bandera carry me va a
+capturar esa condición.
+
+01:00:51.546 --> 01:00:54.970
+Si dir es menor que fin, que es lo que yo
+quiero que pase para saltar de vuelta
+
+01:00:54.990 --> 01:00:58.635
+hacia arriba, porque tengo que mantenerme
+en el loop mientras dice menor que fin.
+
+01:01:00.539 --> 01:01:04.765
+Eso va a quedar capturado en carry.
+
+01:01:05.125 --> 01:01:10.172
+Si carry vale 1, esto va a saltar a la
+dirección, al registro de R08, que es este
+
+01:01:10.212 --> 01:01:11.834
+inicio del loop.
+
+01:01:12.095 --> 01:01:16.861
+Si no salto, si carry es igual 0,
+significa que dir es mayor, igual que fin,
+
+01:01:16.881 --> 01:01:18.063
+y por tanto tengo que salir del loop.
+
+01:01:19.945 --> 01:01:21.167
+Y podemos proceder a hacer el final.
+
+01:01:22.669 --> 01:01:24.832
+short destino igual 0x00ff.
+
+01:01:25.813 --> 01:01:26.935
+¿Eso lo guardé en algún lado?
+
+01:01:27.708 --> 01:01:28.669
+Sí, en el R07.
+
+01:01:29.350 --> 01:01:30.672
+Esto ya lo tengo, ya lo hice acá arriba.
+
+01:01:31.593 --> 01:01:35.158
+O sea que, también una aclaración, esto no
+fue una compilación súper, súper, súper
+
+01:01:35.198 --> 01:01:38.342
+estricta, porque yo lo moví un poquito de
+lugar.
+
+01:01:38.362 --> 01:01:40.905
+Estos son cosas que los compiladores
+hacen, vamos a ver, sobre todo al final
+
+01:01:40.925 --> 01:01:44.690
+del curso, para optimizar un poco la
+ejecución a veces.
+
+01:01:45.571 --> 01:01:48.394
+El compilador se puede tomar la libertad
+de mover instrucciones de lugar, siempre y
+
+01:01:48.454 --> 01:01:50.016
+cuando no afecte al resultado del
+programa.
+
+01:01:50.637 --> 01:01:51.218
+En este caso...
+
+01:01:52.514 --> 01:01:57.039
+En este caso no hice para optimizar nada,
+sino porque venía cómodo ya poner todas
+
+01:01:57.059 --> 01:01:57.780
+las direcciones juntas.
+
+01:01:59.582 --> 01:02:00.583
+Así que vamos a hacer el final.
+
+01:02:00.863 --> 01:02:02.845
+Destino igual 3 por suma.
+
+01:02:05.028 --> 01:02:09.092
+Cuando escribí 3 por suma, dije que me
+estaba metiendo en un lío porque esta
+
+01:02:09.152 --> 01:02:11.435
+arquitectura no tiene multiplicación.
+
+01:02:11.875 --> 01:02:12.977
+Y es cierto.
+
+01:02:12.997 --> 01:02:13.337
+Tenemos
+
+01:02:19.864 --> 01:02:20.205
+add y shift left.
+
+01:02:20.225 --> 01:02:20.665
+Valor a igual a por 3.
+
+01:02:20.881 --> 01:02:23.704
+Lo podemos resumir como a igual a más a
+más a.
+
+01:02:25.166 --> 01:02:25.787
+Funciona bien.
+
+01:02:26.508 --> 01:02:29.031
+O a igual a por 2
+
+01:02:30.453 --> 01:02:31.054
+más a.
+
+01:02:32.856 --> 01:02:36.080
+El por 2 es un shift left de un lugar
+
+01:02:38.923 --> 01:02:39.564
+hacia la izquierda.
+
+01:02:40.605 --> 01:02:43.189
+En este caso no vale la pena hacer un
+shift left y luego sumar.
+
+01:02:43.970 --> 01:02:49.917
+Pero si tuvieran que hacer algo como a
+igual, en un mundo paralelo, a igual a por
+
+01:02:49.937 --> 01:02:49.977
+2.
+
+01:02:50.986 --> 01:02:52.268
+33, por ejemplo,
+
+01:02:53.830 --> 01:03:00.901
+quizás sí les conviene decir que esto es a
+por 32 más 1 y que
+
+01:03:00.941 --> 01:03:04.667
+por tanto esto es un shift left de 5
+lugares.
+
+01:03:04.687 --> 01:03:07.612
+¿Por qué?
+
+01:03:07.632 --> 01:03:08.613
+Porque 2 a la 5 es 32
+
+01:03:09.955 --> 01:03:12.599
+y multiplicar por 32 es multiplicar por 2
+a la 5
+
+01:03:14.082 --> 01:03:16.926
+y multiplicar por 2 a la 5 es hacer shift
+left de 5 lugares.
+
+01:03:17.632 --> 01:03:24.648
+En este caso no vale la pena, en este caso
+vale mucho la pena.
+
+01:03:24.668 --> 01:03:29.939
+Hemos puesto algún examen alguna vez donde
+tienen que hacer A por 5, A por 7 y les
+
+01:03:29.979 --> 01:03:34.509
+queda más cómodo hacer esto que estar
+escribiendo sumo, sumo, sumo, sumo, sumo 7
+
+01:03:34.549 --> 01:03:37.075
+veces, sobre todo si aparece varias veces
+en el código.
+
+01:03:43.518 --> 01:03:47.607
+Vamos a hacerlo simplemente con sumas
+porque es mucho más práctico en este caso.
+
+01:03:47.667 --> 01:03:49.692
+Son tres, son dos sumas nada más.
+
+01:03:50.894 --> 01:03:54.262
+Tenemos que calcular tres por suma que lo
+vamos a guardar en
+
+01:03:55.525 --> 01:03:56.266
+un cierto registro.
+
+01:03:56.306 --> 01:03:57.369
+Vamos a poner add.
+
+01:03:58.892 --> 01:03:59.614
+¿Dónde está la suma?
+
+01:03:59.634 --> 01:04:00.836
+En el registro.
+
+01:04:02.280 --> 01:04:02.961
+Cero tres.
+
+01:04:04.004 --> 01:04:07.949
+Sumamos R03 con R03.
+
+01:04:08.590 --> 01:04:12.916
+O sea, hago suma más suma y lo guardo en
+un cierto registro que no haya usado.
+
+01:04:12.976 --> 01:04:14.518
+Creo que el 09 no lo usamos todavía.
+
+01:04:16.220 --> 01:04:16.701
+Y luego
+
+01:04:19.845 --> 01:04:21.568
+R09 lo podés sumar
+
+01:04:23.811 --> 01:04:26.394
+con R03 y guardar nuevamente en el R09.
+
+01:04:26.414 --> 01:04:26.895
+Así que
+
+01:04:28.497 --> 01:04:28.957
+acá tenemos
+
+01:04:30.940 --> 01:04:33.083
+R09.
+
+01:04:33.788 --> 01:04:38.836
+R09 igual 3 por suma.
+
+01:04:41.882 --> 01:04:44.766
+Y ahora solo falta guardar eso en la
+dirección destino.
+
+01:04:45.868 --> 01:04:51.618
+Con la instrucción save que dice save
+guarda el registro 1 en la dirección de
+
+01:04:51.638 --> 01:04:53.882
+memoria apuntada por registro 2.
+
+01:04:53.902 --> 01:04:54.282
+Save
+
+01:04:55.865 --> 01:04:57.788
+el R09 que es lo que queremos guardar.
+
+01:04:58.088 --> 01:05:01.412
+En la dirección de memoria apuntada por el
+registro 2.
+
+01:05:01.612 --> 01:05:02.893
+Y el registro 2 tiene que ser el destino.
+
+01:05:04.035 --> 01:05:04.876
+R07.
+
+01:05:05.156 --> 01:05:05.436
+Bien.
+
+01:05:11.043 --> 01:05:12.644
+Esto es un pedacito de acá.
+
+01:05:12.665 --> 01:05:13.385
+Esto es de acá arriba.
+
+01:05:13.405 --> 01:05:13.425
+Y
+
+01:05:21.014 --> 01:05:21.214
+ahí quedó.
+
+01:05:21.234 --> 01:05:22.155
+¿Esto qué era lo que está acá?
+
+01:05:24.037 --> 01:05:25.459
+Ah, la iniciación de las variables.
+
+01:05:26.240 --> 01:05:26.340
+Bien.
+
+01:05:27.080 --> 01:05:29.163
+Es otro bloque conceptual distinto.
+
+01:05:30.305 --> 01:05:31.526
+Bien.
+
+01:05:31.546 --> 01:05:31.827
+Bueno.
+
+01:05:33.609 --> 01:05:34.090
+Con esto
+
+01:05:35.652 --> 01:05:36.413
+habría terminado.
+
+01:05:37.615 --> 01:05:41.621
+Típicamente las instrucciones, los
+programas que vamos a ver más adelante van
+
+01:05:41.661 --> 01:05:42.763
+a terminar con un read.
+
+01:05:45.146 --> 01:05:48.010
+Para simbolizar que estás saliendo
+
+01:05:49.292 --> 01:05:51.956
+de una cierta función que te invocaron con
+una instrucción call.
+
+01:05:52.437 --> 01:05:53.458
+Me estoy adelantando pila.
+
+01:05:54.400 --> 01:05:58.726
+Para los programas más simples que no
+tienen red, lo que vamos a hacer es asumir
+
+01:05:58.746 --> 01:06:02.051
+que esto vive en un programa donde estás
+ejecutando solo esto en la CPU.
+
+01:06:03.353 --> 01:06:08.039
+Y si yo ejecuto esto en una CPU, lo que va
+a proceder a hacer la CPU después de hacer
+
+01:06:08.079 --> 01:06:09.942
+el save es ejecutar lo que haya siguiente
+en memoria.
+
+01:06:10.523 --> 01:06:11.384
+La CPU no va a parar.
+
+01:06:11.744 --> 01:06:14.148
+Va a decir, OK, después de esto tengo que
+cargar la siguiente instrucción y la
+
+01:06:14.188 --> 01:06:14.949
+siguiente y la siguiente.
+
+01:06:15.610 --> 01:06:17.793
+Pero la siguiente instrucción y la
+siguiente y la siguiente típicamente
+
+01:06:17.873 --> 01:06:19.395
+son...
+
+01:06:21.383 --> 01:06:24.387
+basura, porque no hay nada escrito.
+
+01:06:24.407 --> 01:06:28.192
+Entonces, lo que vamos a hacer es un loop
+infinito de dejar el programa en su lugar.
+
+01:06:29.033 --> 01:06:30.175
+Es decir, voy a hacer un jump
+
+01:06:32.638 --> 01:06:38.425
+hacia una instrucción anterior y no hacer
+nada, quedarme acá.
+
+01:06:38.445 --> 01:06:42.471
+Para poder hacer esto, tengo que usar un
+registro y saltar hacia una dirección que
+
+01:06:42.511 --> 01:06:43.812
+tengo que saber qué dirección es.
+
+01:06:44.073 --> 01:06:49.560
+O sea, esto que empezamos a hacer acá hay
+que seguirlo.
+
+01:06:49.800 --> 01:06:50.361
+0x0020
+
+01:06:51.742 --> 01:07:00.794
+0x0022, 0x0024, 0x0026, 0x0028, 0x002A,
+0x002C,
+
+01:07:00.814 --> 01:07:03.458
+0x002E.
+
+01:07:04.500 --> 01:07:07.684
+Vamos
+
+01:07:10.308 --> 01:07:12.270
+a saltar a esta.
+
+01:07:12.571 --> 01:07:14.273
+Y en esta vamos a hacer un MOBI.
+
+01:07:15.316 --> 01:07:16.437
+de 0x2e
+
+01:07:18.400 --> 01:07:30.474
+al registro 10 y acá vamos a ir jump a lo
+que diga el registro 10 3,
+
+01:07:30.494 --> 01:07:31.435
+0 repito un poquito lo que pasa acá
+
+01:07:33.337 --> 01:07:36.801
+cargo 2e en registro 10 y salto, o sea que
+esto se va a quedar
+
+01:07:38.671 --> 01:07:40.954
+en loop infinito haciendo esto.
+
+01:07:40.974 --> 01:07:41.915
+De vuelta, ¿por qué hicimos esto?
+
+01:07:42.375 --> 01:07:45.860
+Porque si no lo poníamos, la CPU iba a
+seguir ejecutando lo que seguía en
+
+01:07:45.880 --> 01:07:49.844
+memoria, que iba a ser basura, que
+eventualmente puede romper todo, ¿no?
+
+01:07:49.864 --> 01:07:54.149
+Porque eventualmente la basura, o sea, la
+basura quiere decir bits arbitrarios,
+
+01:07:55.791 --> 01:08:00.797
+casualmente pueden tener el valor de save,
+que puede salvar y alterar el contenido de
+
+01:08:00.897 --> 01:08:01.919
+una cierta instrucción.
+
+01:08:03.160 --> 01:08:05.363
+Luego eso puede haber un jump y volver
+hacia ahí.
+
+01:08:05.583 --> 01:08:06.484
+Puede pasar cualquier cosa.
+
+01:08:09.232 --> 01:08:13.497
+También puede quedar por pura suerte en
+loop infinito, pero lo más probable es que
+
+01:08:13.537 --> 01:08:14.439
+no.
+
+01:08:14.459 --> 01:08:17.342
+Deben dejarlo en loop infinito en estos
+programitas.
+
+01:08:20.987 --> 01:08:21.087
+Bien.
+
+01:08:21.107 --> 01:08:21.848
+Bueno, parte 4.
+
+01:08:21.868 --> 01:08:22.989
+La parte 4 es muy sencilla.
+
+01:08:23.009 --> 01:08:27.275
+Esta es la parte gruesa del programa, la
+parte de gruesa del ejercicio, que es
+
+01:08:28.236 --> 01:08:33.703
+agarrar el ejercicio de, bueno, programar
+con palitos y piedras, básicamente.
+
+01:08:33.743 --> 01:08:36.406
+No tenés... Tenés Movies, Shift y Ads.
+
+01:08:37.868 --> 01:08:38.749
+Y nada más...
+
+01:08:39.505 --> 01:08:43.770
+Quizás lo que conviene hacer, si les
+parecen muy largos los ejercicios, si no
+
+01:08:43.850 --> 01:08:47.133
+tienen tiempo de hacer todo, practiquen
+fundamentalmente
+
+01:08:49.076 --> 01:08:49.896
+los saltos condicionales.
+
+01:08:50.537 --> 01:08:56.183
+Esto vale la pena repasarlo porque, sobre
+todo con el tema de la resta, cada vez que
+
+01:08:56.223 --> 01:08:57.104
+lo hagan lo van a tener que pensar.
+
+01:08:58.926 --> 01:09:02.210
+Después, más adelante en el curso, vamos a
+ver 80-86 y ahí van a ver que hay saltos
+
+01:09:02.250 --> 01:09:03.351
+que son mucho más amigables.
+
+01:09:04.693 --> 01:09:06.795
+No va a ser un dolor de cabeza.
+
+01:09:07.349 --> 01:09:09.292
+cada vez que hagan el ejercicio.
+
+01:09:10.173 --> 01:09:13.599
+Pero mientras sea en el práctico 6, que
+las instrucciones son mucho menos
+
+01:09:13.639 --> 01:09:15.542
+poderosas, sí va a ser más difícil.
+
+01:09:19.428 --> 01:09:22.012
+Así que bueno, por lo menos en los otros
+ejercicios traten de hacer la parte de los
+
+01:09:22.032 --> 01:09:22.814
+saltos condicionales.
+
+01:09:23.354 --> 01:09:26.239
+Después el resto de las compilaciones
+pasan a ser automáticas.
+
+01:09:26.299 --> 01:09:26.780
+Si yo tuviera
+
+01:09:27.982 --> 01:09:31.888
+otras constantes que crear, sería repetir
+este bloque.
+
+01:09:32.628 --> 01:09:34.130
+sumas y restas y mover.
+
+01:09:34.630 --> 01:09:35.712
+Sí, también es más sencillo.
+
+01:09:35.792 --> 01:09:39.656
+Pero la parte de generar las banderas para
+hacer los saltos hacia las direcciones
+
+01:09:39.716 --> 01:09:41.338
+correctas, eso es bastante más difícil.
+
+01:09:44.221 --> 01:09:48.166
+Bueno, la parte 4 dice implementa en
+lenguaje de máquina las primeras 7
+
+01:09:48.226 --> 01:09:53.112
+instrucciones del lenguaje, perdón, del
+programa de la parte C. O sea, esto ya no
+
+01:09:53.132 --> 01:09:53.692
+es lo preciso.
+
+01:09:57.837 --> 01:09:58.618
+Solo preciso...
+
+01:10:01.940 --> 01:10:02.581
+El assembler.
+
+01:10:03.662 --> 01:10:07.646
+Les había dicho que pasar del código de
+alto nivel al código de bajo nivel es
+
+01:10:07.726 --> 01:10:08.287
+compilar.
+
+01:10:09.348 --> 01:10:10.830
+Lo que vamos a hacer ahora es ensamblar.
+
+01:10:11.150 --> 01:10:13.773
+Es tomar estas instrucciones que están
+escritas acá y ponerlas en binario.
+
+01:10:15.855 --> 01:10:17.817
+Y para eso tengo que usar el formato de
+instrucción de la parte A.
+
+01:10:18.138 --> 01:10:24.064
+Es decir, tanto el ensamblador como la CPU
+utilizan el formato de instrucción como
+
+01:10:24.104 --> 01:10:24.685
+subcontrato.
+
+01:10:25.325 --> 01:10:28.389
+Dicen, dado lo que está acá, yo pongo el
+binario que dice el formato.
+
+01:10:28.889 --> 01:10:30.411
+Eso es lo que hace el ensamblador.
+
+01:10:30.695 --> 01:10:34.158
+Y la CPU es dado el binario, interpreto y
+ejecuto.
+
+01:10:34.879 --> 01:10:38.422
+Pero las dos se basan en un acuerdo de
+decir, bueno, qué va en cada parte.
+
+01:10:40.344 --> 01:10:40.824
+Pongamos.
+
+01:10:41.965 --> 01:10:42.706
+Instrucción 1.
+
+01:10:46.509 --> 01:10:46.609
+MOBI.
+
+01:10:46.629 --> 01:10:47.870
+Esta es la parte 4, ¿no?
+
+01:10:47.890 --> 01:10:54.076
+O parte D. MOBI.
+
+01:10:54.156 --> 01:10:57.159
+0xab15.
+
+01:10:57.599 --> 01:10:58.660
+Perdón, r15.
+
+01:10:59.939 --> 01:11:05.145
+Y yo acá a esto le he puesto el formato I.
+
+01:11:07.128 --> 01:11:09.811
+No voy a poner cada vez qué formato es,
+pero sí esta vez lo voy a aclarar.
+
+01:11:09.831 --> 01:11:11.974
+Es el formato I que empezaba con un
+opcode.
+
+01:11:11.994 --> 01:11:15.558
+Luego tenía el número del registro, que
+este es el 15, que es el 1111.
+
+01:11:16.700 --> 01:11:23.668
+Y luego el inmediato de 8 bits, que es
+0xA1010 y luego B1011.
+
+01:11:24.340 --> 01:11:26.743
+Ya asumo que voy a pasar de hexadecimal a
+binario.
+
+01:11:26.763 --> 01:11:27.845
+Lo tienen así.
+
+01:11:29.086 --> 01:11:31.630
+Que esto lo saben casi que de memoria ya.
+
+01:11:31.650 --> 01:11:33.792
+Faltaría ver cuál es el opcode del MOBI.
+
+01:11:34.473 --> 01:11:35.374
+Que ahora lo vemos.
+
+01:11:35.535 --> 01:11:36.997
+Por ahora voy a dejar todos los opcodes
+sueltos.
+
+01:11:41.142 --> 01:11:44.006
+MOBI 0XD
+
+01:11:45.508 --> 01:11:48.812
+AR14 Esta es la instrucción 2.
+
+01:11:51.391 --> 01:11:53.996
+También esto van a ver inmediatamente que
+es muy repetitivo.
+
+01:11:54.738 --> 01:11:58.665
+Acá vamos a poner el 14, el registro 2 y
+acá CD.
+
+01:11:59.948 --> 01:12:01.651
+Opa, sí, 1100, 1101.
+
+01:12:02.773 --> 01:12:06.661
+Luego MOBI 0x08 AR13.
+
+01:12:06.801 --> 01:12:07.483
+AR13.
+
+01:12:11.170 --> 01:12:12.673
+AR13.
+
+01:12:17.800 --> 01:12:18.481
+El R13 es uno menos que esto.
+
+01:12:18.501 --> 01:12:19.902
+1, 1, 0, 1.
+
+01:12:19.922 --> 01:12:21.264
+Y el 0x08 es 0, 0, 0, 0.
+
+01:12:21.364 --> 01:12:21.564
+0, no.
+
+01:12:21.584 --> 01:12:24.527
+1, 0, 0, 0.
+
+01:12:24.547 --> 01:12:28.612
+Luego viene shift left, add,
+
+01:12:30.153 --> 01:12:33.697
+movi, shift left.
+
+01:12:33.717 --> 01:12:38.242
+Vamos a hacer shift left de R15, R13, R01.
+
+01:12:43.808 --> 01:12:45.250
+Este formato es el RRR
+
+01:12:46.571 --> 01:12:47.132
+que era
+
+01:12:48.074 --> 01:12:50.236
+Opcode, registro 1, registro 2, registro
+3.
+
+01:12:51.778 --> 01:12:53.240
+Acá va el opcode como en todos lados.
+
+01:12:53.260 --> 01:12:54.120
+Luego R15.
+
+01:12:55.682 --> 01:12:59.526
+Que si se acuerdan, a ver, no lo expliqué,
+no, pero lo expliqué hace mucho rato.
+
+01:13:01.408 --> 01:13:04.371
+La manera de codificar los registros fue
+simplemente tomar el número y ponerlo en
+
+01:13:04.391 --> 01:13:04.732
+binario.
+
+01:13:05.292 --> 01:13:10.138
+El R15 es el 1111, el R14 es el 1110 y el
+R13 es el 1101.
+
+01:13:11.279 --> 01:13:17.085
+Acá tenemos R15 a R13 y lo guardo en el
+0001 que es el registro 1.
+
+01:13:20.508 --> 01:13:20.708
+Luego ADD.
+
+01:13:20.728 --> 01:13:20.808
+R01.
+
+01:13:20.828 --> 01:13:25.213
+R14.
+
+01:13:26.695 --> 01:13:27.416
+R01.
+
+01:13:35.986 --> 01:13:36.967
+Van haciendo agua mis
+
+01:13:38.308 --> 01:13:38.909
+rectángulos.
+
+01:13:38.929 --> 01:13:41.892
+1110, que es el 14.
+
+01:13:41.912 --> 01:13:44.135
+Y esto lo guardo en R01.
+
+01:13:46.918 --> 01:13:47.399
+Voy 5.
+
+01:13:47.539 --> 01:13:48.320
+Vamos que faltan 2.
+
+01:13:48.880 --> 01:13:49.401
+MOBI.
+
+01:13:52.317 --> 01:13:55.341
+de 0xEF
+
+01:13:56.943 --> 01:13:57.964
+hacia el R15.
+
+01:14:03.531 --> 01:14:04.752
+Estoy de vuelta en el formato I.
+
+01:14:05.573 --> 01:14:10.199
+Tengo que recordar que primero pongo el
+registro y luego pongo EF.
+
+01:14:13.082 --> 01:14:14.124
+Y la última es
+
+01:14:15.385 --> 01:14:16.907
+el shift left este que está acá, de
+vuelta.
+
+01:14:20.870 --> 01:14:21.210
+R15, R13, R02.
+
+01:14:21.230 --> 01:14:29.099
+Este
+
+01:14:29.119 --> 01:14:31.782
+ejercicio de ensamblar se lo podemos
+pedir.
+
+01:14:31.942 --> 01:14:32.723
+Típicamente lo pedimos.
+
+01:14:32.763 --> 01:14:35.026
+Capaz que no pedimos siete instrucciones,
+pero sí dos o tres.
+
+01:14:36.267 --> 01:14:36.808
+Dos por tres va.
+
+01:14:38.309 --> 01:14:39.010
+Y tienen que saber
+
+01:14:41.092 --> 01:14:47.299
+tomar el formato de instrucción y traducir
+las instrucciones a binario.
+
+01:14:47.650 --> 01:14:52.617
+Me faltan los opcodes, que son movi, shift
+left, add y esos tres.
+
+01:14:55.060 --> 01:14:56.122
+El movi era el 001,
+
+01:14:57.344 --> 01:15:00.809
+el add es el 5 y el shift left es el 7.
+
+01:15:02.191 --> 01:15:02.912
+Teniendo eso,
+
+01:15:04.694 --> 01:15:05.495
+movi
+
+01:15:09.100 --> 01:15:15.970
+es el 1, 001, 001, add es el 5, 0101 y
+shift left es 0.
+
+01:15:18.818 --> 01:15:19.339
+Bien.
+
+01:15:25.226 --> 01:15:27.068
+¿Cómo ven la parte de acá?
+
+01:15:27.088 --> 01:15:27.529
+Está trivial.
+
+01:15:27.549 --> 01:15:28.950
+Simplemente saber que entienden
+
+01:15:30.492 --> 01:15:32.435
+cómo se pasa de acá hasta acá.
+
+01:15:33.957 --> 01:15:37.060
+Más importante o más interesante para el
+curso, me parece que sepan si este es el
+
+01:15:37.100 --> 01:15:37.961
+proceso de ensamblado.
+
+01:15:38.362 --> 01:15:40.184
+Cuando ustedes compilan en GCC,
+
+01:15:41.786 --> 01:15:43.028
+se les va a devolver ya un binario.
+
+01:15:43.048 --> 01:15:44.409
+O sea, en realidad hace dos procesos.
+
+01:15:44.790 --> 01:15:46.632
+La compilación y el ensamblado.
+
+01:15:48.029 --> 01:15:49.871
+Por curiosidad, si quieren probar a hacer
+
+01:15:51.133 --> 01:15:52.795
+gcc-s,
+
+01:15:54.057 --> 01:15:58.803
+eso va a darles solo la compilación de su
+archivo y les va a devolver algo de esta
+
+01:15:58.863 --> 01:15:59.104
+forma.
+
+01:16:00.425 --> 01:16:03.890
+Es decir, un archivo assembler, pero con
+
+01:16:05.372 --> 01:16:06.013
+otra arquitectura.
+
+01:16:06.253 --> 01:16:13.463
+Típicamente van a dar, no sé, una IA64 y
+les va a dar otros códigos de operación,
+
+01:16:13.523 --> 01:16:14.484
+otros números de registros.
+
+01:16:14.985 --> 01:16:17.648
+Pero bueno, pueden hacer esto y mirar
+porque es interesante.
+
+01:16:20.648 --> 01:16:23.434
+¿Qué más?
+
+01:16:23.454 --> 01:16:24.817
+Ejercicios interesantes del práctico.
+
+01:16:27.101 --> 01:16:28.404
+El 3 es particularmente difícil.
+
+01:16:28.965 --> 01:16:35.679
+Si sienten que saben bien del tema y
+quieren hacer uno solo, el 3 está bueno.
+
+01:16:35.699 --> 01:16:36.822
+Y después son todos parecidos.
+
+01:16:37.864 --> 01:16:41.391
+Creo que el más complicado en términos de
+assembler quizás sea este.
+
+01:16:42.232 --> 01:16:43.874
+No es la lógica, la lógica es muy fácil.
+
+01:16:44.335 --> 01:16:46.498
+Pero sí la parte de eso de, bueno, tengo
+que mantener
+
+01:16:47.720 --> 01:16:51.947
+los valores de las adicciones de memoria
+para poder armar las constantes de los
+
+01:16:52.007 --> 01:16:52.287
+saltos.
+
+01:16:52.327 --> 01:16:55.312
+Eso sí creo que es bastante especial de
+este ejercicio.
+
+01:16:55.792 --> 01:17:00.039
+Los demás tienen dificultad en los
+programas y por consiguiente a veces
+
+01:17:00.099 --> 01:17:00.900
+también en la compilación.
+
+01:17:03.404 --> 01:17:05.607
+Pero bueno, son cinco ejercicios nomás.
+
+01:17:08.658 --> 01:17:13.149
+bueno, spoiler esto lo estoy haciendo
+antes de publicar el práctico de este año
+
+01:17:13.169 --> 01:17:16.858
+quizás este práctico tenga alguno más
+porque la verdad está bastante cortito
+
+01:17:18.622 --> 01:17:21.790
+así que bueno terminamos por acá y muchas
+gracias
+

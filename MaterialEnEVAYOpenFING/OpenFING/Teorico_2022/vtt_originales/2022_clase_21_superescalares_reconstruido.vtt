@@ -1,0 +1,4877 @@
+WEBVTT
+
+00:00:00.590 --> 00:00:03.870
+Bienvenidos a la última clase de arquitectura de computadoras.
+
+00:00:03.870 --> 00:00:06.430
+Yo soy Federico, Federico Rivero.
+
+00:00:06.430 --> 00:00:09.750
+Y vamos a dar el último tema del curso, que es superescalares,
+
+00:00:09.750 --> 00:00:12.790
+que seguramente Sergio de Cola les anunció que es un tema nuevo
+
+00:00:12.790 --> 00:00:13.990
+en el curso.
+
+00:00:13.990 --> 00:00:19.110
+Es un tema que hace muchos años esta materia era estadía en
+
+00:00:19.110 --> 00:00:21.510
+dos, había arquitectura de computadoras una y arquitectura
+
+00:00:21.510 --> 00:00:23.230
+de computadoras dos.
+
+00:00:23.230 --> 00:00:25.190
+Y bueno, superescalares es la parte de la segunda de
+
+00:00:25.190 --> 00:00:27.510
+arquitectura de computadoras dos.
+
+00:00:27.510 --> 00:00:30.790
+Y este año hicimos unos recortes y parece que hay lugar para
+
+00:00:30.790 --> 00:00:33.550
+superescalares, así que lo vamos a empezar a dar.
+
+00:00:33.550 --> 00:00:35.590
+Es una continuación del tema anterior de pipeline,
+
+00:00:35.590 --> 00:00:39.710
+de lo que vieron el martes.
+
+00:00:39.710 --> 00:00:43.310
+Básicamente vamos a seguir construyendo sobre esa técnica,
+
+00:00:43.310 --> 00:00:48.270
+agregando cada vez más técnicas, cada vez más avanzadas,
+
+00:00:48.270 --> 00:00:51.670
+hasta llegar a algo similar quizás a lo que solo se produce
+
+00:00:51.670 --> 00:00:57.830
+hoy en día o nos vamos a acercar lo más que podamos.
+
+00:00:57.830 --> 00:00:59.870
+El inicio del cuento es, voy a presentar un
+
+00:00:59.870 --> 00:01:04.830
+arquitectura nueva, una CPU nueva, se llama MIPS.
+
+00:01:04.830 --> 00:01:07.750
+Y lo primero que vamos a ver es una versión del MIPS que ni
+
+00:01:07.750 --> 00:01:10.030
+siquiera tiene pipeline.
+
+00:01:10.030 --> 00:01:12.630
+Entonces, se parecería bastante a lo que ya vieron en
+
+00:01:12.630 --> 00:01:15.110
+arquitectura con Newman.
+
+00:01:15.110 --> 00:01:18.390
+Imaginemos que el camino de datos empieza de izquierda a derecha.
+
+00:01:18.390 --> 00:01:23.710
+El program counter tiene el valor actual de la instrucción
+
+00:01:23.710 --> 00:01:24.870
+a ejecutar.
+
+00:01:24.870 --> 00:01:27.950
+Lo primero que se va a hacer, se va a ir a la memoria de datos
+
+00:01:27.950 --> 00:01:29.670
+para leer, perdón, la memoria de instrucciones.
+
+00:01:29.670 --> 00:01:31.670
+Para leer la próxima instrucción a ejecutar.
+
+00:01:31.670 --> 00:01:34.670
+Eso se va a guardar en el registro de instrucción,
+
+00:01:34.670 --> 00:01:36.670
+instrucción de registrar.
+
+00:01:36.670 --> 00:01:40.240
+Esto vendría a ser la lógica de fetch,
+
+00:01:40.240 --> 00:01:43.240
+que además tiene un sumador para sumar de a cuatro el program
+
+00:01:43.240 --> 00:01:48.240
+counter en cada ciclo de instrucción.
+
+00:01:48.240 --> 00:01:50.240
+¿Por qué de a cuatro?
+
+00:01:50.240 --> 00:01:52.240
+Porque en este caso las instrucciones de MIPS tienen
+
+00:01:52.240 --> 00:01:53.240
+cuatro bytes.
+
+00:01:53.240 --> 00:01:56.240
+Entonces, leo una instrucción, cuatro bytes más adelante está
+
+00:01:56.240 --> 00:01:58.240
+la siguiente.
+
+00:01:58.240 --> 00:02:00.240
+Con esto tengo la lógica de fetch.
+
+00:02:01.240 --> 00:02:04.240
+Eso sería el nuevo program counter.
+
+00:02:04.240 --> 00:02:07.240
+Luego vendría la lógica de decode, que sería tomar lo que está
+
+00:02:07.240 --> 00:02:10.240
+en la instrucción register, ir al banco de registros para leer
+
+00:02:10.240 --> 00:02:13.240
+con qué registro se va a usar en esta instrucción.
+
+00:02:13.240 --> 00:02:16.550
+La parte de abajo se puede ignorar un poquito.
+
+00:02:16.550 --> 00:02:19.550
+Es una extensión de signo, bueno, para casos donde se operen
+
+00:02:19.550 --> 00:02:20.550
+con 16 bits.
+
+00:02:20.550 --> 00:02:23.550
+No viene mucho al caso.
+
+00:02:23.550 --> 00:02:25.550
+Y del banco de registros se van a leer los registros A y B,
+
+00:02:25.550 --> 00:02:27.550
+que se van a guardar en las latches A y B,
+
+00:02:27.550 --> 00:02:31.550
+que es con los cuales se va a trabajar en esa instrucción.
+
+00:02:31.550 --> 00:02:35.550
+Luego puede haber, si es una operación de ALU,
+
+00:02:35.550 --> 00:02:43.550
+esos registros A y B pasan por el multiplexor y pasan por la ALU.
+
+00:02:43.550 --> 00:02:46.550
+Adicionalmente, en la etapa de ejecución también se ejecuta
+
+00:02:46.550 --> 00:02:48.550
+alguna condición de salto.
+
+00:02:48.550 --> 00:02:51.550
+Por ejemplo, se verifica si el registro A puede ser cero,
+
+00:02:51.550 --> 00:02:55.550
+para así ejecutar alguna instrucción que diga, bueno,
+
+00:02:55.550 --> 00:02:57.550
+si el registro A es cero, saltar, si no, no.
+
+00:02:57.550 --> 00:03:02.180
+Finalmente, en la salida del ALU,
+
+00:03:02.180 --> 00:03:06.180
+se puede o mandar la memoria o saltearse la memoria,
+
+00:03:06.180 --> 00:03:11.180
+porque si la instrucción no implica escribir en memoria.
+
+00:03:11.180 --> 00:03:14.180
+Y en este multiplexor que no se termina de ver,
+
+00:03:14.180 --> 00:03:17.180
+volver así al banco de registros.
+
+00:03:17.180 --> 00:03:19.180
+Básicamente, es un camino de datos que permite hacer una
+
+00:03:19.180 --> 00:03:21.180
+instrucción de ALU, guardar en memoria,
+
+00:03:21.180 --> 00:03:24.180
+leer desde memoria y volver a escribir.
+
+00:03:24.180 --> 00:03:27.180
+No es particularmente importante que se entienda perfecto cómo
+
+00:03:27.180 --> 00:03:29.180
+sería el camino de datos de cada instrucción,
+
+00:03:29.180 --> 00:03:31.180
+pero más o menos una idea de que primero tenemos el fetch,
+
+00:03:31.180 --> 00:03:34.180
+luego el decode, luego el execute,
+
+00:03:34.180 --> 00:03:37.180
+luego el acceso a memoria para escribir resultados o leer,
+
+00:03:37.180 --> 00:03:39.180
+en el caso de un load.
+
+00:03:39.180 --> 00:03:41.180
+Y luego la etapa que se llama write back,
+
+00:03:41.180 --> 00:03:44.180
+que es la de escribir de vuelta al banco de registros.
+
+00:03:44.180 --> 00:03:46.180
+Nuevamente, acá no sé si se ve bien,
+
+00:03:46.180 --> 00:03:49.180
+pero esto es un cablecito.
+
+00:03:49.180 --> 00:03:51.180
+O sea, que en la etapa write back,
+
+00:03:51.180 --> 00:03:53.180
+escribiríamos de vuelta en el banco de registros.
+
+00:03:53.180 --> 00:03:55.180
+Es una CPU sencillita.
+
+00:03:55.180 --> 00:03:58.180
+Espero que le parezca más sencilla que el Mic 1,
+
+00:03:58.180 --> 00:03:59.180
+por lo menos.
+
+00:03:59.180 --> 00:04:01.180
+Y bueno, lo primero que vamos a hacer con esto,
+
+00:04:01.180 --> 00:04:04.180
+es agregarle pipeline.
+
+00:04:04.180 --> 00:04:07.180
+Agregarle pipeline es, simplemente,
+
+00:04:07.180 --> 00:04:10.180
+poner entre las etapas los registros de pipeline,
+
+00:04:10.180 --> 00:04:12.180
+que son básicamente muchos registros,
+
+00:04:12.180 --> 00:04:14.180
+muchos FIFO tipo D.
+
+00:04:14.180 --> 00:04:17.180
+Entonces, al final de cada ciclo,
+
+00:04:17.180 --> 00:04:19.180
+si había una instrucción ejecutando en fetch,
+
+00:04:19.180 --> 00:04:21.180
+todos los resultados de esa instrucción,
+
+00:04:21.180 --> 00:04:23.180
+todas las señales de control generadas hasta el momento,
+
+00:04:23.180 --> 00:04:26.180
+se van a guardar en el registro de pipeline que divide las
+
+00:04:26.180 --> 00:04:29.180
+etapas fetch y decode.
+
+00:04:29.180 --> 00:04:31.180
+Me cuesta horrible esto.
+
+00:04:31.180 --> 00:04:34.180
+Si había una instrucción en decode,
+
+00:04:34.180 --> 00:04:38.180
+a final del ciclo se van todas las señales generadas,
+
+00:04:38.180 --> 00:04:40.180
+incluidos los registros leídos,
+
+00:04:40.180 --> 00:04:42.180
+la extensión del signo,
+
+00:04:42.180 --> 00:04:45.180
+el IP que venía por este cable acá arriba,
+
+00:04:45.180 --> 00:04:49.180
+se guarda en el pipeline que separa la etapa de IDE de la
+
+00:04:49.180 --> 00:04:50.180
+etapa de ejecución.
+
+00:04:50.180 --> 00:04:52.180
+Y así sucesivamente con todas las etapas.
+
+00:04:52.180 --> 00:04:54.180
+Como vieron en la clase pasada,
+
+00:04:54.180 --> 00:04:56.180
+esta técnica lo que permite es, ¿qué?
+
+00:04:56.180 --> 00:05:00.180
+Tener múltiples instrucciones a la vez ejecutando en la CPU.
+
+00:05:00.180 --> 00:05:03.180
+Cada instrucción está haciendo uso de un pedacito diferente de
+
+00:05:03.180 --> 00:05:04.180
+la CPU.
+
+00:05:04.180 --> 00:05:07.180
+Puedo tener una instrucción cargándose desde memoria,
+
+00:05:07.180 --> 00:05:10.180
+a la misma vez que hay una instrucción que está en etapa
+
+00:05:10.180 --> 00:05:12.180
+de decodificación leyendo los registros,
+
+00:05:12.180 --> 00:05:14.180
+a la misma vez que hay otra instrucción que se está
+
+00:05:14.180 --> 00:05:15.180
+ejecutando,
+
+00:05:15.180 --> 00:05:18.180
+a la misma vez que hay otra instrucción que está leyendo
+
+00:05:18.180 --> 00:05:20.180
+desde memoria o guardando desde memoria un resultado.
+
+00:05:20.180 --> 00:05:25.300
+¿Una pregunta está ahí?
+
+00:05:25.300 --> 00:05:27.300
+Esta parte es importante.
+
+00:05:27.300 --> 00:05:30.300
+Lo pueden visualizar eso de que si hay diferentes instrucciones,
+
+00:05:30.300 --> 00:05:31.300
+las señales de control,
+
+00:05:31.300 --> 00:05:33.300
+que estén en cada una de las etapas,
+
+00:05:33.300 --> 00:05:35.300
+pueden diferir totalmente.
+
+00:05:35.300 --> 00:05:39.300
+Puedo tener acá un resultado que sea el resultado de una suma,
+
+00:05:39.300 --> 00:05:44.300
+a su vez que estoy cargando en el ciclo anterior del pipeline,
+
+00:05:44.300 --> 00:05:46.300
+dos registros para hacer otra operación distinta.
+
+00:05:46.300 --> 00:05:47.300
+Sí.
+
+00:05:47.300 --> 00:05:52.890
+Estos rectangulitos que están acá son mucho flip-flop tipo D.
+
+00:05:52.890 --> 00:05:55.890
+Cada señal que ustedes ven que avanza de un ciclo a otro,
+
+00:05:55.890 --> 00:05:57.890
+en realidad está conectado a un flip-flop tipo D.
+
+00:05:57.890 --> 00:06:01.890
+Entonces, no avanza de una etapa a otra hasta que no hay un
+
+00:06:01.890 --> 00:06:02.890
+flanco de ascendente de reloj.
+
+00:06:03.890 --> 00:06:07.890
+En cada flanco ascendente, cada instrucción que está en una de
+
+00:06:07.890 --> 00:06:10.890
+las etapas del pipeline pasa a la siguiente.
+
+00:06:10.890 --> 00:06:12.890
+Todas en bloque, ¿no?
+
+00:06:12.890 --> 00:06:15.740
+¿Hasta ahí dudas?
+
+00:06:15.740 --> 00:06:17.740
+Eso es lo que debería haber quedado claro en la clase pasada.
+
+00:06:17.740 --> 00:06:25.300
+¿Qué sería?
+
+00:06:25.300 --> 00:06:26.300
+No entendí bien.
+
+00:06:26.300 --> 00:06:31.180
+Está buenísima la pregunta.
+
+00:06:31.180 --> 00:06:33.180
+Eso lo voy a explicar más adelante, pero ya viene bárbaro.
+
+00:06:33.180 --> 00:06:34.180
+Sí.
+
+00:06:34.180 --> 00:06:36.180
+En la clase pasada vieron que en algún momento se puede parar el
+
+00:06:36.180 --> 00:06:37.180
+pipeline en cierto momento.
+
+00:06:37.180 --> 00:06:39.180
+Poner una burbuja, si quieren.
+
+00:06:39.180 --> 00:06:41.180
+O sea, hay que decir que por lo menos alguna instrucción se
+
+00:06:41.180 --> 00:06:42.180
+tiene que detener.
+
+00:06:42.180 --> 00:06:45.180
+Y detener significaría en ese flip-flop tipo D que está acá,
+
+00:06:45.180 --> 00:06:47.180
+en realidad no sería un flip-flop tipo D cualquiera,
+
+00:06:47.180 --> 00:06:51.180
+sino que tendría un enable, ¿no?
+
+00:06:51.180 --> 00:06:54.180
+Si tenemos un flip-flop D, Q, saben que puede tener una
+
+00:06:54.180 --> 00:06:56.180
+entrada enable también.
+
+00:06:56.180 --> 00:07:01.180
+Que si está en cero, ese bit anula el flip-flop en el sentido
+
+00:07:01.180 --> 00:07:04.180
+de que no se carga lo que está en D en Q.
+
+00:07:04.180 --> 00:07:07.180
+Si yo pongo cero en los enables, perdón,
+
+00:07:07.180 --> 00:07:10.180
+si yo pongo cero en los enables de todos los registros de
+
+00:07:10.180 --> 00:07:14.180
+pipeline de una cierta etapa, evito que esta instrucción
+
+00:07:14.180 --> 00:07:15.180
+abandone.
+
+00:07:15.180 --> 00:07:17.180
+Y así se puede hacer un avance en el pipeline.
+
+00:07:17.180 --> 00:07:20.180
+Y ahí, con eso se logra lo que Sergio llamó una burbuja en la
+
+00:07:20.180 --> 00:07:22.180
+clase pasada.
+
+00:07:22.180 --> 00:07:27.180
+Claramente yo no puedo pausar solo este registro de pipeline,
+
+00:07:27.180 --> 00:07:31.180
+por ejemplo, el que va de InstructionDecode a Execute.
+
+00:07:31.180 --> 00:07:34.180
+Porque si paro solo este, la instrucción que está en fetch
+
+00:07:34.180 --> 00:07:37.180
+me sobreescribe el decode en el ciclo siguiente.
+
+00:07:37.180 --> 00:07:39.180
+Entonces, si yo paro el pipeline,
+
+00:07:39.180 --> 00:07:43.780
+tengo que parar una cierta etapa y todas las anteriores.
+
+00:07:43.780 --> 00:07:45.780
+¿Ustedes me siguen esa lógica, se entiende?
+
+00:07:45.780 --> 00:07:47.780
+O sea, que si en algún momento, por ejemplo,
+
+00:07:47.780 --> 00:07:49.780
+tiene que parar porque se detectó un hazard,
+
+00:07:49.780 --> 00:07:52.780
+se para una cierta etapa y todas las anteriores y las siguientes
+
+00:07:52.780 --> 00:07:53.780
+pueden avanzar.
+
+00:07:53.780 --> 00:07:55.780
+Entonces, por ejemplo, con eso puedo lograr que,
+
+00:07:55.780 --> 00:07:59.780
+si yo tenía un hazard de datos donde preciso que el resultado
+
+00:07:59.780 --> 00:08:02.780
+de la ALU se escriba en el banco de registros,
+
+00:08:02.780 --> 00:08:04.780
+dejo avanzar esta etapa dos ciclos más.
+
+00:08:04.780 --> 00:08:08.780
+Ahí el resultado se guarda en el banco de registros y a partir
+
+00:08:08.780 --> 00:08:10.780
+de ahí sí puedo dejar avanzar la instrucción que me estaba
+
+00:08:10.780 --> 00:08:12.780
+molestando, que estaba causando el hazard.
+
+00:08:12.780 --> 00:08:13.780
+Sí.
+
+00:08:13.780 --> 00:08:18.010
+¿El read de memoria?
+
+00:08:18.010 --> 00:08:19.010
+Sí.
+
+00:08:19.010 --> 00:08:20.010
+Está perfecta la pregunta.
+
+00:08:20.010 --> 00:08:22.010
+Pero en este caso no hay, ¿qué significa esto?
+
+00:08:22.010 --> 00:08:26.010
+Que en esta CPU no podés leer de memoria y operar con ese
+
+00:08:26.010 --> 00:08:28.010
+dato en la misma instrucción.
+
+00:08:28.010 --> 00:08:31.010
+Tenés que leer de memoria una instrucción y la instrucción
+
+00:08:31.010 --> 00:08:35.010
+siguiente usarla para hacer un cálculo.
+
+00:08:35.010 --> 00:08:38.669
+Está perfecto lo que dice el compañero.
+
+00:08:38.669 --> 00:08:39.669
+¿Alguna pregunta más?
+
+00:08:39.669 --> 00:08:40.669
+¿Hasta acá?
+
+00:08:40.669 --> 00:08:47.500
+Bueno, más repaso.
+
+00:08:47.500 --> 00:08:50.500
+Voy a saltear un poquito el orden de los dispositivos.
+
+00:08:50.500 --> 00:08:53.500
+Vamos a usar bastante, digamos, de tiempo.
+
+00:08:53.500 --> 00:08:54.500
+Cuando veamos varias instrucciones,
+
+00:08:54.500 --> 00:08:57.500
+las vamos a poder dibujar así para expresar cómo van las
+
+00:08:57.500 --> 00:08:58.500
+instrucciones por el pipeline.
+
+00:08:58.500 --> 00:09:01.500
+Tengo instrucción 1, instrucción 2, instrucción 3, instrucción 4.
+
+00:09:01.500 --> 00:09:04.500
+Y voy a ver que en un cierto momento la instrucción 1 está en
+
+00:09:04.500 --> 00:09:08.500
+la etapa fetch, en el siguiente ciclo de reloj esa instrucción
+
+00:09:08.500 --> 00:09:10.500
+pasó a la etapa de code, a la vez que cargué la siguiente
+
+00:09:10.500 --> 00:09:13.500
+instrucción en fetch, pasa un ciclo de reloj y veo la
+
+00:09:13.500 --> 00:09:17.500
+instrucción original en la etapa execute, mientras que la segunda
+
+00:09:17.500 --> 00:09:20.500
+instrucción pasó a decode y la tercera pasó a fetch y así
+
+00:09:20.500 --> 00:09:22.500
+sucesivamente.
+
+00:09:22.500 --> 00:09:25.500
+Este diagramita que está acá es un pipeline ideal.
+
+00:09:25.500 --> 00:09:27.500
+No hay ningún hazard, no hay ningún problema.
+
+00:09:27.500 --> 00:09:31.500
+Todas las instrucciones avanzan perfectamente y con eso se
+
+00:09:31.500 --> 00:09:35.500
+logra que cada ciclo de instrucción se finalice una
+
+00:09:35.500 --> 00:09:36.500
+instrucción.
+
+00:09:36.500 --> 00:09:38.500
+Estoy logrando que en un ciclo de reloj estoy sacando una
+
+00:09:38.500 --> 00:09:40.500
+instrucción del pipeline, o sea, terminando de ejecutar una
+
+00:09:40.500 --> 00:09:41.500
+instrucción en cada ciclo.
+
+00:09:41.500 --> 00:09:45.300
+¿Se entiende eso?
+
+00:09:45.300 --> 00:09:48.440
+Sí.
+
+00:09:48.440 --> 00:09:51.440
+Sí, vamos a ver que puede haber pila de conflictos y un montón
+
+00:09:51.440 --> 00:09:54.440
+de variaciones este diagrama y vamos a ver cómo se ve así.
+
+00:09:54.440 --> 00:09:55.440
+Bueno.
+
+00:09:56.440 --> 00:10:00.000
+Volviendo al caso anterior, una de las técnicas que vieron en la
+
+00:10:00.000 --> 00:10:29.980
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:10:30.000 --> 00:11:05.610
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:11:05.630 --> 00:11:35.610
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:11:35.630 --> 00:12:10.640
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:12:10.640 --> 00:12:12.620
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:12:12.640 --> 00:12:46.560
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:12:46.580 --> 00:12:47.580
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:12:47.580 --> 00:12:48.580
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:12:48.580 --> 00:12:49.580
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:12:49.580 --> 00:12:50.580
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:12:50.580 --> 00:12:53.080
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+00:12:53.080 --> 00:12:59.940
+de repaso, pero con un ejemplo en concreto. ¿Se ve, se entiende eso que dice ahí? ¿Alguna
+
+00:12:59.940 --> 00:13:12.840
+pregunta? Bien, sigo. Lo que viene después es, vamos a complejizar progresivamente el
+
+00:13:12.840 --> 00:13:16.880
+pipeline para introducir cosas cada vez más complejas y bueno, llegar a algo más o menos
+
+00:13:16.880 --> 00:13:21.540
+moderno. A partir de acá las instrucciones, las diapositivas tienen un montón de texto
+
+00:13:21.540 --> 00:13:25.500
+particular porque lo queremos dejar como material de estudio y no tenemos notas para este tema,
+
+00:13:25.500 --> 00:13:31.000
+entonces están carguitas de texto por eso. Un poco voy a leer e ir explicando en la mayoría que
+
+00:13:31.000 --> 00:13:36.660
+pueda. Lo leo. Una simplificación introducida en el pipeline MIPS de cinco etapas es que todas
+
+00:13:36.660 --> 00:13:41.680
+las operaciones tienen la misma duración en la etapa de ejecución. En la práctica esto no ocurre,
+
+00:13:41.740 --> 00:13:45.180
+ya que por ejemplo se diferencian operaciones de ALU enteras, multiplicaciones de divisiones
+
+00:13:45.180 --> 00:13:49.380
+enteras y operaciones de puntos flotantes. ¿Qué quiere decir? En todas las CPUs que vimos hasta
+
+00:13:49.380 --> 00:13:55.340
+ahora tenemos una ALU súper fantástica que te calcula todo lo que quieras en un ciclo.
+
+00:13:55.500 --> 00:14:01.800
+Pero eso no es cierto porque no es lo mismo hacer una suma en binario que un shift en binario que una
+
+00:14:01.800 --> 00:14:07.080
+división en punto flotante o una multiplicación o una suma en punto flotante. Entonces lo primero que
+
+00:14:07.080 --> 00:14:13.700
+vamos a introducir para complejizar el pipeline es, bueno, la posibilidad de que la etapa de
+
+00:14:13.700 --> 00:14:23.280
+ejecución demore diferente según que es lo que se está ejecutando. Vamos a cambiar el pipeline,
+
+00:14:23.480 --> 00:14:28.319
+entonces en vez de haber una sola ALU van a haber cuatro ALUs diferentes, cada una especializada
+
+00:14:28.319 --> 00:14:28.940
+en cosas diferentes.
+
+00:14:29.280 --> 00:14:54.040
+La de arriba va a seguir siendo la de un solo ciclo, que es la ALU entera, que hace ORS, ANTS, EXORS, suma un complemento a 2. Luego un multiplicador que va a demorar 7 ciclos para hacer multiplicaciones tanto en punto flotante como entero. Un sumador de punto flotante y un divisor de punto flotante o entero que va a demorar mucho más y además que no va a estar en pipeline.
+
+00:14:54.520 --> 00:15:00.990
+Y esto vamos a ver que agregar esto donde las instrucciones pueden demorar diferente cantidad
+
+00:15:01.230 --> 00:15:07.950
+de tiempo, que es lo normal, o sea, esto no se hace porque queramos, sino que porque efectivamente hay algunos circuitos que son mucho más largos que otros.
+
+00:15:08.990 --> 00:15:18.010
+Entonces efectivamente hay algunas instrucciones que podrían demorar mucho menos como los ORS y otras que indefectiblemente van a demorar mucho más como las divisiones.
+
+00:15:20.420 --> 00:15:31.880
+Entonces para poder agregar eso hay dos alternativas. Una sería decir, ok, me banco que existan instrucciones de diferente largo y digo, aumento el ciclo de reloj. Pienso, ¿cuál es la más larga de todas estas?
+
+00:15:31.880 --> 00:15:32.500
+La división.
+
+00:15:32.860 --> 00:15:37.460
+¿La división demora 3 microsegundos? Bueno, voy a hacer un ciclo de reloj de 3 microsegundos.
+
+00:15:38.800 --> 00:15:39.900
+¿Y cuál es el problema de eso?
+
+00:15:43.880 --> 00:15:49.800
+Te enlentece todo. Estás obligando a los ORS, que de repente podrían ser muy rápidos, a demorar un montón de tiempo.
+
+00:15:52.380 --> 00:15:53.880
+Eso no es lo que se desea.
+
+00:15:54.700 --> 00:15:58.060
+Entonces la opción es hacer lo que presenté en la imagen.
+
+00:15:58.380 --> 00:16:06.860
+Separar las diferentes etapas, las diferentes instrucciones en etapas y permitir que vayan en pipeline.
+
+00:16:07.819 --> 00:16:12.040
+Y a su vez tener instrucciones que, pipeline más cortos y pipeline más largos.
+
+00:16:14.710 --> 00:16:15.329
+¿Hasta ahí alguna pregunta?
+
+00:16:16.470 --> 00:16:23.589
+Se pueden imaginar que si cargan un ORS, va a ir por la de arriba. Si cargan una multiplicación, va a ir por el pipeline de acá por el medio.
+
+00:16:24.390 --> 00:16:26.990
+Si cargan una división, va a ir por el pipeline de abajo.
+
+00:16:28.390 --> 00:16:28.510
+Sí.
+
+00:16:35.000 --> 00:16:35.300
+¿Ahí va?
+
+00:16:35.880 --> 00:16:38.420
+¿Cuál es el problema de esto? A ver si lo empezaron a ver.
+
+00:16:40.500 --> 00:16:42.420
+¿Qué problema puede aparecer? Es lo que estás comentando vos, pero...
+
+00:16:42.420 --> 00:16:46.360
+Si haces dos divisiones, es un problema, perfecto.
+
+00:16:46.360 --> 00:16:47.360
+Porque esta es una división y...
+
+00:16:48.100 --> 00:16:53.800
+Esto demora, no me acuerdo si ya lo decía en la diapositiva, pero vamos a decir que demora como 20 ciclos.
+
+00:16:55.020 --> 00:16:57.500
+Y sí, hasta dentro de otros 20 ciclos no vas a poder ejecutar una división.
+
+00:16:58.280 --> 00:17:04.160
+¿O qué pasa si viene una multiplicación y a esta altura aparece un ORS?
+
+00:17:05.360 --> 00:17:07.240
+Que venía después en el orden lógico del programa.
+
+00:17:11.180 --> 00:17:14.819
+Pueden llegar a la vez para adelante o incluso una que venía después puede terminar antes.
+
+00:17:18.099 --> 00:17:23.139
+Bueno, más chachara, el pipeline presentado tiene una alba entera de un ciclo, un multiplicador de 7 ciclos.
+
+00:17:23.540 --> 00:17:25.920
+Un ORS de 4 y el divisor de 24, que no tiene pipeline.
+
+00:17:26.540 --> 00:17:28.680
+Y entonces esto tiene problemas, que es lo que estamos mencionando.
+
+00:17:30.580 --> 00:17:35.820
+Como las unidades funcionales tienen diferentes latencias, unidades funcionales se le llama a las diferentes alus.
+
+00:17:37.620 --> 00:17:41.280
+Las instrucciones pueden finalizar en diferente orden al que aparece en el programa.
+
+00:17:41.360 --> 00:17:43.280
+Un ejemplo es esto, donde hay una multiplicación.
+
+00:17:43.680 --> 00:17:47.139
+El punto D significa que es double, o sea que es un punto flotante.
+
+00:17:48.260 --> 00:17:53.500
+Una suma en punto flotante, luego una lectura y una escritura doubles, pero no importa porque van a la memoria.
+
+00:17:53.540 --> 00:18:00.780
+Y claro, el multiplicador, como demora 7 ciclos, termina último de todas las instrucciones.
+
+00:18:01.480 --> 00:18:04.639
+Luego termina la suma que le dice acá, luego termina el load y luego termina el store.
+
+00:18:05.740 --> 00:18:06.560
+¿Qué significa eso?
+
+00:18:06.720 --> 00:18:08.000
+Que las finalizaciones fuera del orden.
+
+00:18:09.920 --> 00:18:10.800
+Y eso trae muchos problemas.
+
+00:18:12.440 --> 00:18:15.280
+Por ejemplo, ¿qué problema se les ocurre que puede traer esto?
+
+00:18:31.020 --> 00:18:31.240
+Claro.
+
+00:18:32.500 --> 00:18:33.040
+Está perfecto.
+
+00:18:33.260 --> 00:18:35.820
+Es el problema que vimos del read after write, pero recargado.
+
+00:18:36.240 --> 00:18:38.360
+Porque puede haber ese problema, pero mucho peor.
+
+00:18:38.880 --> 00:18:39.740
+Incluso si estas dos instrucciones se van a la memoria.
+
+00:18:39.760 --> 00:18:46.980
+Si estas dos instrucciones escribían sobre el mismo registro, el resultado de esta instrucción tendría que ignorarse.
+
+00:18:49.080 --> 00:18:50.600
+Luego vamos a ver el read after write.
+
+00:18:52.420 --> 00:18:54.560
+Bueno, acá hay básicamente lo que ya mencionaron.
+
+00:18:56.540 --> 00:18:58.659
+Problema 1, lo que dijo la compañera.
+
+00:18:58.760 --> 00:19:03.159
+Como los largos de las instrucciones son diferentes, es posible que múltiples instrucciones lleguen a la etapa mem a la misma vez.
+
+00:19:03.800 --> 00:19:07.000
+Eso lo vamos a solucionar, pero a priori sería un hazard estructural.
+
+00:19:09.400 --> 00:19:11.720
+En este ejemplo no pasa, pero se pueden imaginar.
+
+00:19:11.720 --> 00:19:16.800
+Que un par de instrucciones más abajo quizás terminen dos instrucciones a la vez en la etapa mem.
+
+00:19:21.010 --> 00:19:24.970
+Es posible tener hazard write after write, dado que las instrucciones no terminan su ejecución en orden.
+
+00:19:25.070 --> 00:19:27.330
+Esto es lo que estaba comentando, y creo que hay un ejemplo un poquito más adelante.
+
+00:19:30.139 --> 00:19:31.220
+Pero lo voy a repetir.
+
+00:19:31.380 --> 00:19:35.460
+Si esta multiplicación era escribir terminal resultado en el registro R1,
+
+00:19:36.060 --> 00:19:38.940
+y esta suma decía terminal a suma en el registro R1,
+
+00:19:40.000 --> 00:19:42.560
+eso sería algo muy raro de programar.
+
+00:19:42.560 --> 00:19:45.560
+Uno no haría int a...
+
+00:19:47.000 --> 00:19:53.540
+Igual 3 más 5, y luego a igual, no, 3 por 5 mejor dicho.
+
+00:19:54.000 --> 00:19:56.420
+Y luego a igual 3 más 5.
+
+00:19:57.780 --> 00:19:59.659
+No es algo muy lógico de hacer, pero lo podés hacer.
+
+00:20:00.000 --> 00:20:11.980
+Si este fuera el caso y tuvieras una multiplicación seguida por una suma, lo que tendría que quedar en A es 8, no el 15.
+
+00:20:11.980 --> 00:20:22.800
+Y ahí como está escrito, como se está ejecutando, lo último que se va a escribir en el write back, en el registro que representa la variable A, es la multiplicación.
+
+00:20:25.500 --> 00:20:28.380
+¿Lo ven? Eso, hazard, write, hazard, write.
+
+00:20:28.380 --> 00:20:41.900
+Que en lo que presentó Sergio el martes no podía pasar, en el pipeline MIPS original no podía pasar, pero al agregar depresiones multiciclo y obtener la finalización fuera de orden, sí puede pasar.
+
+00:20:44.210 --> 00:20:44.630
+¿Preguntas?
+
+00:20:50.450 --> 00:20:57.470
+El tercer problema es lo que ha dicho el compañero, como el divisor no está en pipeline, pueden ocurrir hazards estructurales, o sea que múltiples divisiones tienen que esperar.
+
+00:20:58.690 --> 00:21:04.470
+Esto, al estar en pipeline, sí puedo mandar una multiplicación en cada periodo, no importa, cada una va en su periodo.
+
+00:21:05.070 --> 00:21:11.010
+En el pipeline, acá entre medio de registros de pipeline, que te permiten que todas avancen juntas.
+
+00:21:11.150 --> 00:21:13.990
+La división vamos a asumir que no está así, para agregar una dificultad adicional nomás.
+
+00:21:15.070 --> 00:21:21.430
+Entonces si hay una división, uno de los 24 ciclos después de otra división, esa división va a tener que esperar.
+
+00:21:27.390 --> 00:21:30.570
+Bueno, vamos a empezar a solucionar algunos de estos problemas.
+
+00:21:31.110 --> 00:21:34.350
+El primer problema era, ¿qué pasa si llegan varias instrucciones a la etapa MEM a la vez?
+
+00:21:35.730 --> 00:21:40.110
+Dado que múltiples instrucciones pueden llegar a la etapa MEM a la misma vez, se debe decidir si a partir de ahí,
+
+00:21:40.190 --> 00:21:43.950
+se multiplicarán las conexiones, permitiendo la finalización de múltiples instrucciones a la misma vez,
+
+00:21:44.370 --> 00:21:51.490
+o si se obligará a finalizar una instrucción por vez, obteniendo un hazard estructural en el caso de que varias instrucciones completen la ejecución a la vez.
+
+00:21:52.630 --> 00:21:55.190
+Muy complicado, así como está escrito, voy a tratar de explicar mejor.
+
+00:21:56.150 --> 00:22:02.950
+Una opción es no tener múltiples caminos, es decir, luego de estas unidades funcionales,
+
+00:22:03.950 --> 00:22:07.670
+chau, todo un OR, obligando, ¿qué significa todo un OR?
+
+00:22:07.670 --> 00:22:07.710
+¿Qué significa todo un OR?
+
+00:22:07.710 --> 00:22:09.670
+Que en cada ciclo...
+
+00:22:10.190 --> 00:22:14.550
+Solo una instrucción válida tiene que pasar de la etapa de ejecución a MEM.
+
+00:22:14.990 --> 00:22:21.450
+Si dos instrucciones llegan a la vez a MEM, este OR me va a dar papas fritas y es un hazard estructural.
+
+00:22:24.360 --> 00:22:25.420
+Entonces, esta es una opción.
+
+00:22:26.040 --> 00:22:28.320
+No permitir que lleguen dos instrucciones a la vez a la etapa MEM.
+
+00:22:28.560 --> 00:22:30.100
+¿Y qué significa esto?
+
+00:22:30.320 --> 00:22:39.740
+Que en la etapa de decodificación hay que darse cuenta de esto y agregar lógica combinatoria que no permite que detenga el pipeline si detecto que va a pasar este problema.
+
+00:22:40.120 --> 00:22:41.740
+Por ejemplo, si largué una instrucción...
+
+00:22:42.240 --> 00:22:53.980
+Una multiplicación que viene por M1, M2, M3, M4, M5 y en el M6 viene una instrucción que haga uso de la ALU entera.
+
+00:22:55.440 --> 00:23:03.200
+En el siguiente ciclo avanza esa instrucción al M7 y la operación de la ALU entera a la ALU entera.
+
+00:23:03.639 --> 00:23:08.600
+Y en el siguiente ciclo las dos van a entrar a cargar a MEM.
+
+00:23:10.360 --> 00:23:11.000
+Desencadenando el hazard.
+
+00:23:12.240 --> 00:23:18.580
+Esto se tiene que detectar en la etapa de decode y detener la ejecución de esa última instrucción.
+
+00:23:19.700 --> 00:23:21.760
+O sea, parar el pipeline para esa última instrucción.
+
+00:23:24.410 --> 00:23:24.630
+¿Lo ven?
+
+00:23:27.280 --> 00:23:30.180
+¿Cómo se hace esa detección con un montón de lógica combinatoria enorme?
+
+00:23:30.460 --> 00:23:32.980
+Porque no es solo ver ese caso, sino todos los posibles casos.
+
+00:23:34.480 --> 00:23:36.760
+Y realmente es un montón de hardware para hacer eso.
+
+00:23:37.320 --> 00:23:39.120
+Y complica bastante la etapa de decodificación.
+
+00:23:40.780 --> 00:23:41.160
+Ejemplo.
+
+00:23:42.360 --> 00:23:44.260
+El ejemplo que estaba diciendo en el aire estaba acá, perdón.
+
+00:23:45.240 --> 00:23:45.440
+¿Qué es?
+
+00:23:45.440 --> 00:23:45.680
+¿Qué es?
+
+00:23:45.680 --> 00:23:46.680
+Una suma en punto flotante.
+
+00:23:47.700 --> 00:23:49.940
+Los registros de punto flotante de MIPS empiezan con F.
+
+00:23:50.040 --> 00:23:51.860
+Los registros enteros de MIPS empiezan con R.
+
+00:23:53.260 --> 00:23:54.400
+Una suma en punto flotante.
+
+00:23:55.440 --> 00:23:56.980
+Luego un XOR.
+
+00:23:57.340 --> 00:23:57.940
+Luego un OR.
+
+00:23:58.060 --> 00:23:58.740
+Y luego un ADD.
+
+00:23:58.920 --> 00:24:00.040
+Que no tiene ninguna dependencia.
+
+00:24:00.100 --> 00:24:00.980
+Usan todos registros diferentes.
+
+00:24:01.620 --> 00:24:02.139
+Pero, ¿qué pasa?
+
+00:24:02.800 --> 00:24:06.320
+Como la suma en punto flotante en la etapa 7 va a pasar por MEM.
+
+00:24:08.060 --> 00:24:14.240
+El último ADD en la etapa de decodificación tiene que detectar que si no frena,
+
+00:24:14.240 --> 00:24:25.180
+van a ver estos dos MEM van a estar la misma vez en la etapa en el ciclo número 7.
+
+00:24:26.280 --> 00:24:30.960
+Entonces, al detectarlo, se detiene el pipeline y se ve cómo está en esa imagen.
+
+00:24:31.780 --> 00:24:35.800
+Decode demora dos ciclos para la instrucción ADD.
+
+00:24:36.620 --> 00:24:39.740
+Y la instrucción que estaba siguiendo el pipeline, que no la dibujé,
+
+00:24:40.120 --> 00:24:42.120
+que estaría en la etapa de fetch a esta altura,
+
+00:24:42.620 --> 00:24:44.080
+también quedaría fetch un ciclo.
+
+00:24:44.080 --> 00:24:44.220
+Y la instrucción que estaba siguiendo el pipeline, que no la dibujé, que estaría en la etapa de fetch a esta altura, también quedaría fetch un ciclo.
+
+00:24:44.240 --> 00:24:49.700
+¿Preguntas?
+
+00:24:54.150 --> 00:24:54.330
+Sí.
+
+00:24:58.860 --> 00:25:02.639
+Si esto no tuviera dos etapas de decodificación acá, como está dibujado,
+
+00:25:03.420 --> 00:25:08.100
+diría fetch, decode, etapa execute, y lo siguiente sería el MEM.
+
+00:25:08.600 --> 00:25:12.700
+Y estaríamos en el hazard donde tengo dos instrucciones a la misma vez en la etapa de MEM.
+
+00:25:13.560 --> 00:25:16.700
+Y por este OR que está ahí, a partir de ahí daría todo mal.
+
+00:25:17.360 --> 00:25:19.440
+Estoy haciendo el OR entre dos instrucciones diferentes.
+
+00:25:20.860 --> 00:25:21.940
+Está simplificado ahí el dibujo.
+
+00:25:22.020 --> 00:25:23.280
+No es que tenga un solo cablecito.
+
+00:25:23.560 --> 00:25:24.480
+Hay muchos.
+
+00:25:24.480 --> 00:25:27.680
+Puedo volver al dibujo del MIPS original.
+
+00:25:28.720 --> 00:25:30.000
+Es una simplificación.
+
+00:25:30.500 --> 00:25:31.460
+Pero sí, va a dar todo mal.
+
+00:25:35.620 --> 00:25:41.120
+Este es un ejemplo de esperar como solución a evitar el hazard estructural de la doble instrucción en la etapa MEM.
+
+00:25:41.580 --> 00:25:44.440
+Otra opción es agregar más caminos de datos.
+
+00:25:45.940 --> 00:25:53.760
+Entonces, puedo decir, OK, solo permito instrucciones enteras que hagan una operación y a la misma vez vayan a memoria.
+
+00:25:53.760 --> 00:25:56.580
+O si quiero una instrucción que solo guarde memoria,
+
+00:25:57.200 --> 00:25:57.820
+esa instrucción va a ir a memoria.
+
+00:25:57.820 --> 00:26:00.980
+O si quiero una instrucción que solo guarde memoria, esa instrucción va a ir por el pipeline de la ALU entera.
+
+00:26:02.440 --> 00:26:04.420
+Y dejo las demás avanzar también.
+
+00:26:05.120 --> 00:26:10.200
+Lo cual me exige que este puerto de, que puedan llegar varias instrucciones a la vez a la etapa writeback.
+
+00:26:11.100 --> 00:26:18.500
+Y eso me exige que el registro, el banco de registros pueda escribir varios resultados a la vez.
+
+00:26:19.460 --> 00:26:20.139
+Eso es lo que dice acá abajo.
+
+00:26:20.240 --> 00:26:24.660
+Requiere múltiples puertos de escritura en el banco de registros, pero evita los hazards estructurales en la etapa MEM.
+
+00:26:27.820 --> 00:26:29.560
+Entonces, esto que vemos acá es un ejemplo.
+
+00:26:30.380 --> 00:26:33.020
+Pero que muestra básicamente las dos soluciones que hay siempre.
+
+00:26:34.000 --> 00:26:37.139
+O ahorrar hardware y obligar instrucciones a esperar.
+
+00:26:38.600 --> 00:26:42.460
+O tirarle más hardware al problema que casi siempre funciona.
+
+00:26:42.940 --> 00:26:46.580
+Vamos a ver pila de soluciones que son, bueno, agrego más hardware y lo soluciono.
+
+00:26:48.200 --> 00:26:48.360
+Sí.
+
+00:26:53.630 --> 00:26:55.930
+Sí, en este caso parece bastante mucho mejor esta solución, sí.
+
+00:26:57.250 --> 00:27:01.830
+Pero bueno, esto se va complejizando porque lo que viene después es, bueno, una más.
+
+00:27:03.230 --> 00:27:04.870
+Ah, bueno, este es cómo queda el pipeline.
+
+00:27:04.930 --> 00:27:10.930
+En este caso, es el mismo ejemplo de la parte anterior, solo que el add no tiene por qué frenar.
+
+00:27:11.770 --> 00:27:14.650
+Pueden pasar las dos instrucciones a la vez por MEM y por writeback.
+
+00:27:15.430 --> 00:27:18.110
+Y esto es una, perdón.
+
+00:27:19.930 --> 00:27:28.330
+Ya el pipeline ya mostraba cierta forma de paralelismo en el sentido de que a la misma vez en la CPU teníamos varias instrucciones a la vez ejecutándose.
+
+00:27:28.810 --> 00:27:33.450
+Pero ahora es más paralelismo todavía porque hay varias instrucciones en la misma etapa a la vez.
+
+00:27:34.770 --> 00:27:34.910
+¿Está bien?
+
+00:27:34.930 --> 00:27:43.330
+Y vamos a ir construyendo cada vez más en este concepto de paralelismo la idea de las CPUs superescalares, que lo vamos a ver a continuación,
+
+00:27:43.790 --> 00:27:49.250
+es tratar de ejecutar todas las instrucciones que podamos a la vez, lo más rápido posible, sorteando todos los problemas que puedan aparecer.
+
+00:27:51.030 --> 00:27:58.450
+Esa idea que empezó con el pipeline lo estamos complejizando acá y vamos a ver que se puede llevar a bastante más.
+
+00:27:59.770 --> 00:27:59.850
+Sí.
+
+00:27:59.850 --> 00:28:08.260
+Sí, lo que pasa es que en este caso la solución que le puse a eso es que solo...
+
+00:28:08.260 --> 00:28:10.980
+No podés hacer una multiplicación y guardar la memoria.
+
+00:28:16.730 --> 00:28:17.730
+Este ADD es de punto flotante.
+
+00:28:19.190 --> 00:28:22.370
+Ese ADD de punto flotante, taparon la pregunta, va por este de acá.
+
+00:28:33.600 --> 00:28:35.300
+Tenés otros problemas como que está que el...
+
+00:28:35.300 --> 00:28:39.639
+Sí, no podés hacer dos multiplicaciones, no podés hacer dos accesos a memoria a la vez, pero...
+
+00:28:39.639 --> 00:28:40.600
+Sí, lo que tú estás diciendo no pasa.
+
+00:28:41.139 --> 00:28:41.679
+Ese problema no.
+
+00:28:45.659 --> 00:28:46.800
+¿Alguna pregunta más de esto hasta acá?
+
+00:28:51.080 --> 00:28:52.060
+Bien, lo siguiente es conceptual.
+
+00:28:52.540 --> 00:28:56.120
+Esto que vimos hasta ahora es complejizar ciertas etapas.
+
+00:28:56.679 --> 00:28:58.420
+Se lleva a un extremo en realidad en la práctica.
+
+00:28:59.020 --> 00:29:00.380
+Porque hay las...
+
+00:29:00.380 --> 00:29:05.620
+Las CPUs CISC actuales tienen instrucciones que son mucho más complejas.
+
+00:29:06.100 --> 00:29:10.100
+Por ejemplo, copia de strings o movimientos memoria a memoria de bloques enteros.
+
+00:29:12.200 --> 00:29:17.780
+Y bueno, adaptar el modelo de pipeline a estas instrucciones exige incluir unidades funcionales de decenas o cientos de ciclos.
+
+00:29:19.020 --> 00:29:19.520
+Y entonces, ¿qué pasa?
+
+00:29:19.600 --> 00:29:23.760
+Eso se hace efectivamente, pero tiene varios problemas.
+
+00:29:24.020 --> 00:29:27.420
+Uno, te aumenta muchísimo la cantidad de conexiones de registrar forwarding.
+
+00:29:28.340 --> 00:29:30.139
+Que eso en realidad no lo mencioné.
+
+00:29:30.380 --> 00:29:34.139
+Pero si nosotros queremos aplicar forwarding acá, no puse ejemplo de forwarding.
+
+00:29:35.100 --> 00:29:46.040
+En el pipeline MIPS te exigía poner el resultado del execute directo hacia la etapa de ejecución siguiente para poder usar inmediatamente lo que calculaste antes.
+
+00:29:46.760 --> 00:29:49.100
+Ahora esas posibilidades son mucho mayores.
+
+00:29:49.659 --> 00:29:54.280
+Porque podés querer tomar datos prácticamente de cualquiera de las unidades funcionales.
+
+00:29:56.610 --> 00:29:59.990
+Y cada etapa del pipeline que se agrega de cada unidad funcional...
+
+00:30:00.000 --> 00:30:01.000
+¿Qué es lo que se agrega?
+
+00:30:01.000 --> 00:30:02.360
+Te aumenta esas conexiones.
+
+00:30:02.360 --> 00:30:09.440
+No es la idea que el que, perdón,
+
+00:30:09.440 --> 00:30:11.980
+olvídense lo que iba a decir.
+
+00:30:11.980 --> 00:30:14.900
+Otro problema es que hay mayor densidad de instrucciones fuera
+
+00:30:14.900 --> 00:30:15.400
+de orden.
+
+00:30:15.400 --> 00:30:17.860
+Si yo tengo una instrucción que es copia de strings que me
+
+00:30:17.860 --> 00:30:21.040
+demora 100 ciclos, bueno, lo que va a pasar es que esa
+
+00:30:21.040 --> 00:30:24.400
+instrucción de 100 ciclos va a estar en el pipeline,
+
+00:30:24.400 --> 00:30:27.340
+va a demorar 100 ciclos en terminar y muchas instrucciones
+
+00:30:27.340 --> 00:30:29.280
+que vienen después van a terminar antes,
+
+00:30:29.280 --> 00:30:33.990
+provocando también más hazard.
+
+00:30:33.990 --> 00:30:37.410
+Una solución para esto, que solo la voy a presentar,
+
+00:30:37.410 --> 00:30:39.990
+no vamos a avanzar mucho más, es,
+
+00:30:39.990 --> 00:30:43.290
+en lugar de pasar esas instrucciones enormes por el
+
+00:30:43.290 --> 00:30:47.070
+pipeline, tratar de implementarla con microinstrucciones,
+
+00:30:47.070 --> 00:30:52.530
+como vieron en mic 1, y pasar por el pipeline esas
+
+00:30:52.530 --> 00:30:56.540
+microinstrucciones.
+
+00:30:56.540 --> 00:30:59.320
+No vamos a ver un ejemplo de esto, simplemente una idea
+
+00:30:59.320 --> 00:31:04.660
+conceptual de qué es lo que se hace si las arquitecturas
+
+00:31:04.660 --> 00:31:06.080
+permiten instrucciones supercomplejas,
+
+00:31:06.080 --> 00:31:09.800
+para el programador, pero se descomponen en instrucciones más
+
+00:31:09.800 --> 00:31:14.720
+simples en etapa de decode y se ejecutan esas instrucciones más
+
+00:31:14.720 --> 00:31:17.900
+simples en el pipeline, justamente para no tener que
+
+00:31:17.900 --> 00:31:23.470
+enfrentar todos estos problemas.
+
+00:31:23.470 --> 00:31:24.790
+Bueno, esto ya lo había mencionado,
+
+00:31:24.790 --> 00:31:26.710
+era uno de los tres problemas que aparecían en las operaciones
+
+00:31:26.710 --> 00:31:27.590
+multiciclo.
+
+00:31:27.590 --> 00:31:30.150
+Vamos a profundizar un poquito más.
+
+00:31:30.150 --> 00:31:32.390
+La finalización fuera de orden introduce la posibilidad de
+
+00:31:32.390 --> 00:31:34.570
+hazard right after right.
+
+00:31:34.570 --> 00:31:37.990
+Acá hay un ejemplo con operaciones de punto flotante,
+
+00:31:37.990 --> 00:31:41.050
+se hace una multiplicación de F0 por F8,
+
+00:31:41.050 --> 00:31:45.510
+registros de punto flotante, y guardan en F2,
+
+00:31:45.510 --> 00:31:48.030
+e inmediatamente después se hace la suma, es este caso acá,
+
+00:31:48.030 --> 00:31:51.230
+de F4 con F6 y se guarda en F2.
+
+00:31:51.230 --> 00:31:57.070
+Debería decir float, pero la multiplicación demora 7 ciclos,
+
+00:31:57.070 --> 00:32:00.370
+la suma demora 4 ciclos, hay un hazard right after right.
+
+00:32:00.370 --> 00:32:05.250
+Termino escribiendo el valor incorrecto en el registro.
+
+00:32:05.250 --> 00:32:09.770
+Y la solución es la primera, siempre la misma, puedo esperar,
+
+00:32:09.970 --> 00:32:11.770
+de hecho es la última que vamos a ver,
+
+00:32:11.770 --> 00:32:13.610
+la única que vamos a ver en esta diapositiva.
+
+00:32:13.610 --> 00:32:14.650
+Esperar.
+
+00:32:14.650 --> 00:32:18.070
+Esto se tiene que detectar en etapa de decodificación y
+
+00:32:18.070 --> 00:32:22.690
+detener el pipeline para la instrucción, para la segunda.
+
+00:32:22.690 --> 00:32:25.490
+¿Cómo se detecta esto en etapa de decodificación?
+
+00:32:25.490 --> 00:32:28.330
+De vuelta, un chorizo de lógica que tiene que decir,
+
+00:32:28.330 --> 00:32:34.770
+bueno, si mi instrucción actual es una multiplicación de punto
+
+00:32:34.770 --> 00:32:35.270
+flotante.
+
+00:32:37.010 --> 00:32:39.510
+Perdón.
+
+00:32:39.510 --> 00:32:39.970
+And.
+
+00:32:39.970 --> 00:32:42.570
+Si la siguiente instrucción es una de punto flotante,
+
+00:32:42.570 --> 00:32:45.870
+and los registros de destino son los mismos,
+
+00:32:45.870 --> 00:32:52.590
+entonces detengo el pipeline, no cargo el pipeline que va de ID
+
+00:32:52.590 --> 00:32:54.470
+a la etapa de ejecución.
+
+00:32:54.470 --> 00:33:01.010
+Dejo esa instrucción trancada unos cuantos ciclos hasta que
+
+00:33:01.010 --> 00:33:07.610
+dejarla avanzar no cause el hazard right after right.
+
+00:33:07.610 --> 00:33:09.170
+Esto que dije acá es un ejemplo, ¿no?
+
+00:33:09.170 --> 00:33:12.210
+Porque te podría pasar esto o te podría pasar que estas
+
+00:33:12.210 --> 00:33:13.370
+instrucciones estuvieran separadas,
+
+00:33:13.370 --> 00:33:17.690
+por otra instrucción en el medio y seguiría el mismo problema.
+
+00:33:17.690 --> 00:33:21.130
+Yo si pongo acá, entre medio de estos dos pongo un XOR de
+
+00:33:21.130 --> 00:33:25.910
+registros enteros que nada que ver, el problema sigue estando.
+
+00:33:25.910 --> 00:33:29.850
+Porque esta instrucción, aunque haya una instrucción separando,
+
+00:33:29.850 --> 00:33:32.210
+va a seguir terminando antes que la multiplicación.
+
+00:33:32.210 --> 00:33:34.970
+O sea que ese chorizo de lógica que estoy diciendo es mucha
+
+00:33:34.970 --> 00:33:35.630
+lógica de verdad.
+
+00:33:35.630 --> 00:33:39.750
+No solo tiene que comparar dos instrucciones que están contiguas,
+
+00:33:39.750 --> 00:33:42.410
+sino instrucciones que están quizás más separadas también.
+
+00:33:43.370 --> 00:33:49.930
+Hay muchas posibles opciones que dan problemas.
+
+00:33:49.930 --> 00:33:52.310
+¿Lo ven eso?
+
+00:33:52.310 --> 00:33:54.770
+No vamos a profundizar más.
+
+00:33:54.770 --> 00:33:58.190
+Simplemente saber que, bueno, resolver esto exige un montón
+
+00:33:58.190 --> 00:33:58.690
+de lógica.
+
+00:33:58.690 --> 00:34:08.620
+Generalmente se usan estructuras de hardware especiales que
+
+00:34:08.620 --> 00:34:09.940
+guarden información computada.
+
+00:34:09.940 --> 00:34:13.280
+O sea, es decir, ir guardando resultados lógicos.
+
+00:34:13.280 --> 00:34:17.000
+Por ejemplo, si esto es una instrucción de punto flotante
+
+00:34:17.000 --> 00:34:17.760
+que guarda en F2.
+
+00:34:17.760 --> 00:34:19.040
+Quizás con eso puedo sacar un bit.
+
+00:34:19.040 --> 00:34:23.179
+Pero si es una instrucción de punto flotante que guarda un
+
+00:34:23.179 --> 00:34:26.970
+bit de información, el ejemplo del aire no funciona.
+
+00:34:26.970 --> 00:34:27.470
+Perdón.
+
+00:34:27.470 --> 00:34:28.710
+Mucha lógica.
+
+00:34:28.710 --> 00:34:30.929
+Otra solución es implementar register renaming,
+
+00:34:30.929 --> 00:34:33.370
+que lo vamos a ver más adelante.
+
+00:34:33.370 --> 00:34:34.370
+Pero lo pude ir adelantando.
+
+00:34:34.370 --> 00:34:37.029
+Básicamente el problema de esto es que estoy usando dos veces el
+
+00:34:37.029 --> 00:34:39.070
+mismo registro.
+
+00:34:39.070 --> 00:34:41.210
+Y en realidad no tendría por qué hacer eso.
+
+00:34:41.210 --> 00:34:44.510
+Porque esto yo guardo en app de caprichoso nomás.
+
+00:34:44.510 --> 00:34:47.070
+Pero lo que estoy guardando en AR no me interesa.
+
+00:34:47.070 --> 00:34:50.110
+O sea, no me interesa el resultado anterior.
+
+00:34:50.110 --> 00:34:50.610
+Si yo.
+
+00:34:50.610 --> 00:34:51.810
+En vez de llamarlo R, no me interesa el resultado anterior.
+
+00:34:51.810 --> 00:34:52.310
+Si yo.
+
+00:34:52.310 --> 00:34:58.600
+En vez de llamarlo A, lo llamar A', que es algo que un
+
+00:34:58.600 --> 00:35:00.520
+compilador inteligente podría hacer,
+
+00:35:00.520 --> 00:35:02.860
+porque se podría dar cuenta de que esta instrucción no sirve
+
+00:35:02.860 --> 00:35:08.920
+para nada, que sería equivalente a cambiarle el registro a esta
+
+00:35:08.920 --> 00:35:11.640
+instrucción, ahí solucionaría el problema.
+
+00:35:11.640 --> 00:35:14.120
+Eso básicamente lo que va a hacer la CPU en la técnica
+
+00:35:14.120 --> 00:35:18.620
+register renaming, que es darse cuenta de cuándo el registro
+
+00:35:18.620 --> 00:35:20.700
+destino es importante y cuándo no.
+
+00:35:20.700 --> 00:35:24.980
+Y si no es importante, cambiarlo.
+
+00:35:24.980 --> 00:35:29.100
+Más adelante lo presento en más detalle.
+
+00:35:29.100 --> 00:35:34.850
+Bueno, interrupciones.
+
+00:35:34.850 --> 00:35:36.610
+Cuando presentamos interrupciones en el curso,
+
+00:35:36.610 --> 00:35:39.310
+la CPU era bastante simple.
+
+00:35:39.310 --> 00:35:42.510
+Solo podía dar una instrucción en curso en una CPU de cinco
+
+00:35:42.510 --> 00:35:46.070
+etapas y al final de la etapa de write verificábamos si había
+
+00:35:46.070 --> 00:35:48.830
+una instrucción, perdón, si había una interrupción,
+
+00:35:48.830 --> 00:35:51.350
+si había interrupciones atendida y luego empezaba todo el ciclo
+
+00:35:51.350 --> 00:35:52.150
+de vuelta.
+
+00:35:52.150 --> 00:35:54.810
+Era un mundo sencillo.
+
+00:35:54.810 --> 00:35:58.750
+Ahora es bastante más complicado porque para empezar al momento
+
+00:35:58.750 --> 00:36:00.990
+de una interrupción puedo dar varias instrucciones en curso.
+
+00:36:00.990 --> 00:36:03.650
+Pero además puede pasar algo muy horrible,
+
+00:36:03.650 --> 00:36:08.529
+que es que instrucciones posteriores en el código ya
+
+00:36:08.529 --> 00:36:10.810
+hayan terminado cuando hay una interrupción.
+
+00:36:10.810 --> 00:36:15.490
+Ejemplo, división seguida por una suma y una resta,
+
+00:36:15.490 --> 00:36:19.270
+que si hacemos el diagrama del pipeline se ve así.
+
+00:36:19.270 --> 00:36:22.610
+División que va por el pipeline de la división, suma y resta,
+
+00:36:22.610 --> 00:36:26.650
+que son double, van por el pipeline de la suma y resta de
+
+00:36:26.650 --> 00:36:28.970
+punto flotante.
+
+00:36:28.970 --> 00:36:31.490
+Y la división hace fetch the code.
+
+00:36:31.490 --> 00:36:31.830
+.
+
+00:36:32.529 --> 00:36:35.950
+Y luego 24 ciclos seguidos de división.
+
+00:36:35.950 --> 00:36:37.990
+Y entre esos 24 ciclos seguidos de división ya otras
+
+00:36:37.990 --> 00:36:41.890
+instrucciones empiezan y terminan, básicamente.
+
+00:36:41.890 --> 00:36:44.650
+Si, por ejemplo, en el ciclo 13 o 12 acá ocurre una
+
+00:36:44.650 --> 00:36:49.140
+interrupción, tengo un problema.
+
+00:36:49.140 --> 00:36:51.600
+No puedo frenar todo como estaba,
+
+00:36:51.600 --> 00:36:55.840
+descartar el pipeline y atender la interrupción.
+
+00:36:55.840 --> 00:36:58.900
+No puedo porque estas instrucciones ya finalizaron.
+
+00:36:58.900 --> 00:37:11.070
+Yo podría, por ejemplo, voy a ir a una institución,
+
+00:37:11.070 --> 00:37:12.950
+un ejemplo un poquito más, bastante antes,
+
+00:37:12.950 --> 00:37:16.490
+para dar un ejemplo que me faltó poner en la diapositiva.
+
+00:37:16.490 --> 00:37:18.790
+Un ejemplo más sencillo, no tenemos el pipeline ideal.
+
+00:37:18.790 --> 00:37:23.210
+Si hay una interrupción al final del ciclo 5, por ejemplo,
+
+00:37:23.210 --> 00:37:26.029
+o al final del ciclo 5, vamos a poner,
+
+00:37:26.029 --> 00:37:28.730
+si yo podría descartar el pipeline, o sea,
+
+00:37:28.730 --> 00:37:32.890
+finalizó, todo lo que no terminó, descartarlo y tomar la
+
+00:37:32.890 --> 00:37:35.529
+interrupción como que la última ejecución,
+
+00:37:35.529 --> 00:37:37.950
+como que la última instrucción ejecutada fuera la instrucción
+
+00:37:37.950 --> 00:37:40.190
+I. Eso funcionaría bien.
+
+00:37:40.190 --> 00:37:44.250
+Pierdo un poquito de eficiencia en el sentido de que pierdo todo
+
+00:37:44.250 --> 00:37:45.370
+lo que cargaste acá en el pipeline,
+
+00:37:45.370 --> 00:37:46.450
+pero el programa funciona bien.
+
+00:37:46.450 --> 00:37:49.590
+Bueno, tuve la interrupción, digo, OK,
+
+00:37:49.590 --> 00:37:52.570
+la última instrucción ejecutada es la instrucción I y a partir
+
+00:37:52.570 --> 00:37:56.500
+de ahí atiendo la interrupción.
+
+00:37:56.500 --> 00:37:59.600
+¿Hasta ahí siguieron eso?
+
+00:37:59.600 --> 00:38:02.660
+Lo mismo si la interrupción, en vez de caer luego del ciclo 5,
+
+00:38:02.660 --> 00:38:04.120
+cayera luego del ciclo 7.
+
+00:38:04.120 --> 00:38:05.900
+Si cae luego del ciclo 7 la interrupción,
+
+00:38:05.900 --> 00:38:11.120
+descarto la instrucción I más 3 e I más 4 y digo, OK,
+
+00:38:11.120 --> 00:38:13.420
+la I más 1 y la I más 2 terminaron, perfecto,
+
+00:38:13.420 --> 00:38:17.540
+a partir de acá atiendo la interrupción.
+
+00:38:17.540 --> 00:38:22.380
+Pero si estoy en el caso este que vimos un poco más adelante,
+
+00:38:22.380 --> 00:38:24.080
+eso directamente no se puede hacer.
+
+00:38:24.080 --> 00:38:27.420
+Yo no puedo tomar una interrupción en el ciclo 12 o
+
+00:38:27.420 --> 00:38:34.279
+13 porque mi hardware tiene impactado los registros para
+
+00:38:34.279 --> 00:38:37.100
+F10 y para F12.
+
+00:38:37.100 --> 00:38:40.820
+Si yo cortar acá la interrupción, la atiendo y vuelvo.
+
+00:38:40.820 --> 00:38:42.380
+¿Cómo vuelvo a ejecutar?
+
+00:38:42.380 --> 00:38:43.940
+¿Cómo resumo la ejecución?
+
+00:38:43.940 --> 00:38:44.960
+Ejecuto div.
+
+00:38:44.960 --> 00:38:47.740
+¿Y luego ejecuto la instrucción que viene después?
+
+00:38:47.740 --> 00:38:51.340
+¿Se ve el problema que ocurre ahí?
+
+00:38:51.340 --> 00:38:54.340
+Básicamente lo que tendría que hacer en este caso sería esperar
+
+00:38:54.340 --> 00:38:58.420
+a que div termine y recién ahí atender la interrupción.
+
+00:38:58.420 --> 00:39:00.800
+Pero si no tomo medidas, este problema podría seguir pasando
+
+00:39:00.800 --> 00:39:06.940
+más adelante.
+
+00:39:06.940 --> 00:39:11.580
+Bueno, la solución que se obtiene en realidad es no
+
+00:39:11.580 --> 00:39:13.020
+permitir finalización fuera de orden.
+
+00:39:13.020 --> 00:39:16.160
+Es decir, OK, voy a dejar que las instrucciones hagan esta
+
+00:39:16.160 --> 00:39:18.440
+locura de ir ejecutando y terminando unas primeras que
+
+00:39:18.440 --> 00:39:19.200
+otras.
+
+00:39:19.200 --> 00:39:21.400
+Pero decir que esto no es una instrucción finalizada.
+
+00:39:21.400 --> 00:39:24.100
+Esto es una instrucción que sí le calculé el resultado,
+
+00:39:24.100 --> 00:39:27.020
+sí impacté el banco de registros, pero no voy a decir que está
+
+00:39:27.020 --> 00:39:27.860
+totalmente finalizada.
+
+00:39:27.860 --> 00:39:30.660
+Voy a, para decir que una instrucción está finalizada,
+
+00:39:30.660 --> 00:39:33.960
+vamos a agregar una etapa adicional que se llama commit.
+
+00:39:33.960 --> 00:39:37.100
+Los que hicieron base de datos, si algunos ya hicieron base de
+
+00:39:37.100 --> 00:39:40.700
+datos, es un concepto similar en el sentido de, bueno,
+
+00:39:40.700 --> 00:39:42.900
+sí tengo todo calculado, pero todavía no voy a decir que
+
+00:39:42.900 --> 00:39:43.520
+está finalizado.
+
+00:39:43.520 --> 00:39:45.000
+Lo puedo desechar.
+
+00:39:45.000 --> 00:39:47.400
+Para poder hacer eso igual tengo que agregar cosas.
+
+00:39:47.400 --> 00:39:53.920
+Esto es lo que estaba diciendo, para poder atender
+
+00:39:53.920 --> 00:39:55.760
+interrupciones sin importar en qué etapa se produzcan,
+
+00:39:55.760 --> 00:39:57.980
+se debe agregar una etapa adicional denominada commit.
+
+00:39:57.980 --> 00:40:00.000
+Al llegar a dicha etapa, una instrucción se considera
+
+00:40:00.000 --> 00:40:31.260
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:40:31.280 --> 00:41:04.590
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:41:04.610 --> 00:41:36.000
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:41:36.020 --> 00:42:06.000
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:42:06.020 --> 00:43:02.840
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:43:02.860 --> 00:43:08.580
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:43:08.580 --> 00:43:14.030
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:43:14.030 --> 00:43:16.030
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:43:16.030 --> 00:43:18.030
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:43:18.030 --> 00:43:20.030
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:43:20.030 --> 00:43:22.030
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:43:22.030 --> 00:43:24.030
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros.
+
+00:43:46.720 --> 00:43:53.040
+un poco mejor. Hay una estructura adicional que se llama ReorderBuffer, lo cual va a permitir
+
+00:43:53.040 --> 00:44:00.680
+básicamente reordenar las instrucciones. Esto que se había desordenado, este div que había empezado
+
+00:44:00.680 --> 00:44:07.160
+y luego estos add y sub que se colaron, digamos, se van a empezar a llegar a la etapa de ReorderBuffer
+
+00:44:07.160 --> 00:44:16.320
+y se van a reordenar. Creo que el cómo está explicado un poquito más adelante. Para asegurar
+
+00:44:16.320 --> 00:44:19.720
+el acceso en orden a la etapa commit se puede utilizar una estructura de datos llamada
+
+00:44:19.720 --> 00:44:23.980
+ReorderBuffer. El ReorderBuffer es el encargado de almacenar instrucciones que finalicen fuera de
+
+00:44:23.980 --> 00:44:28.120
+orden, permitiendo que finalicen sólo cuando existen instrucciones anteriores pendientes,
+
+00:44:28.120 --> 00:44:35.970
+perdón, sólo cuando no existen instrucciones anteriores pendientes. Y el ReorderBuffer se
+
+00:44:35.970 --> 00:44:40.529
+actualiza en dos momentos. Al emitir una instrucción, o sea, cuando una instrucción pasa
+
+00:44:40.529 --> 00:44:48.810
+de decode a ejecución, esa instrucción se agrega al ReorderBuffer con estado pendiente. Al llegar
+
+00:44:48.810 --> 00:44:51.970
+a la etapa writeback se marca como finalizada y al llegar a la etapa commit se agrega a la etapa
+
+00:44:51.970 --> 00:44:55.190
+writeback. Y al final del ciclo, si la última instrucción del ReorderBuffer está finalizada,
+
+00:44:55.190 --> 00:45:01.890
+se realiza el commit. O sea, yo, disculpen que borré una diapositiva que era bastante importante,
+
+00:45:01.890 --> 00:45:12.110
+es mi afán de hacer esto más corto. Si teníamos esa división, luego ese add y luego el sub,
+
+00:45:12.110 --> 00:45:35.210
+voy a copiar un poquito de esto, div, etcétera, luego esta para if, luego decode, luego a1,
+
+00:45:35.210 --> 00:45:37.130
+gracias, y estas ahí.
+
+00:45:37.270 --> 00:45:50.210
+Cuando la instrucción, cuando cada una de esas instrucciones va pasando de la etapa de decodificación
+
+00:45:50.210 --> 00:45:57.190
+a la etapa de ejecución correspondiente, se van agregando en el ReorderBuffer. El ReorderBuffer va
+
+00:45:57.190 --> 00:46:01.410
+a tener básicamente una cola circular que va a decir, ah, la primera instrucción que estoy
+
+00:46:01.410 --> 00:46:13.250
+ejecutando, la número 1, es la división. La número 2 va a ser la suma. La número 3 va a ser la resta.
+
+00:46:13.830 --> 00:46:20.490
+Está en hardware, ¿no? Podría haber un ejercicio macabro del práctico 5, que sea implemente el
+
+00:46:20.490 --> 00:46:26.850
+ReorderBuffer en hardware con un montón de fichero tipo D. Pero vamos a pensarlo como si fuera software,
+
+00:46:26.850 --> 00:46:34.140
+porque es más fácil. Esto sí o sí se va a cargar en orden, porque las etapas, las instrucciones
+
+00:46:34.140 --> 00:46:39.820
+desde decodificación hasta ejecución pasan en orden. Entonces, esto me va quedando en orden sí o sí.
+
+00:46:40.820 --> 00:46:48.460
+Y a su vez vamos a tener algún pito adicional que va a decir, ¿está finalizado? Y esto va a decir,
+
+00:46:48.820 --> 00:46:57.060
+no, no y no. Eventualmente, cuando el add llega al writeback y cuando el sub llega al writeback,
+
+00:46:58.260 --> 00:47:08.230
+esto queda marcado como no, se pasa a marcar como sí. Uno y uno. ¿Y el ReorderBuffer qué hace?
+
+00:47:08.870 --> 00:47:14.850
+Si la última instrucción del ReorderBuffer, la última o la primera, no sé, me mezclé,
+
+00:47:15.190 --> 00:47:19.770
+eso es una cola circular, la última instrucción que no haya comiteado tiene un cero, no hace nada.
+
+00:47:20.610 --> 00:47:30.980
+Si la última instrucción que esté sin comitear tiene un uno, ahí sí impacta los resultados de esta división
+
+00:47:30.980 --> 00:47:39.970
+en el banco de registros de la arquitectura, donde está la diapo acá. Este ReorderBuffer tiene esta estructura
+
+00:47:39.970 --> 00:47:46.730
+de datos que están acá. Y mientras la última instrucción sin comitear tenga un cero, no permite escribir
+
+00:47:46.730 --> 00:47:50.730
+en el banco de registros de la arquitectura. Si esta tiene un uno, ahí sí, permite avanzar el div,
+
+00:47:50.830 --> 00:47:57.550
+permite avanzar el add y permite avanzar el sub. O sea que una vez que esta instrucción sí pasa al banco de registros
+
+00:47:57.650 --> 00:48:05.430
+de la arquitectura, a partir de ahí se considera que está comiteada, que hizo commit, y si hay una interrupción,
+
+00:48:05.990 --> 00:48:15.600
+esta instrucción ya se va a considerar ejecutada. Mientras el div este tenga un cero, si hay una interrupción,
+
+00:48:16.700 --> 00:48:21.700
+se descarta toda la división, la suma y la resta, y al volver de la interrupción, las tengo que ejecutar de vuelta,
+
+00:48:21.800 --> 00:48:27.660
+es lo que preguntaba el compañero. Una vez que esto finalizó efectivamente, las voy tachando de a unas
+
+00:48:27.660 --> 00:48:30.580
+del ReorderBuffer, impactando los resultados en el banco de registros de la arquitectura,
+
+00:48:30.600 --> 00:48:38.660
+considerando las realmente finalizadas y si se toma una interrupción a partir de ahí, se resume la ejecución
+
+00:48:38.660 --> 00:48:47.390
+a partir de lo siguiente que no había sido finalizado realmente. Básicamente, ¿qué hicimos en estas últimas
+
+00:48:47.390 --> 00:48:53.570
+10, 12 diapos? Introdujimos un problema y lo solucionamos. Agregamos finalización fuera de orden.
+
+00:48:54.650 --> 00:49:00.970
+Vimos que en realidad finalizando las observaciones fuera de orden hay demasiados problemas y se introdujo
+
+00:49:00.970 --> 00:49:01.970
+un hardware adicional para...
+
+00:49:02.610 --> 00:49:08.550
+Efectivamente, terminar las cosas realmente en orden. La ejecución se permite que se haga un poco en desorden,
+
+00:49:08.550 --> 00:49:22.550
+pero la finalización total siempre es en orden. Sí. Sí. Es una muy buena pregunta. Sí, otra lógica a tener en cuenta.
+
+00:49:23.970 --> 00:49:36.620
+Supongo que harías esto suficientemente grande para que eso no te pase, pero sí, te puede pasar. Sí. Sí.
+
+00:49:45.100 --> 00:49:48.820
+Ah, está buenísima la pregunta. Porque esto es un cero, acá dos, uno, si acá tuvieras otra división.
+
+00:49:53.430 --> 00:49:59.990
+¿Estas tuvieran uno? Ah, estas aquí.
+
+00:50:00.000 --> 00:50:10.280
+Bueno, en un ciclo de reloj vas a comitear esta, vas a guardar, no sé si esto guardaba en el registro de F4, guardás en el banco de registro de arquitectura el valor de F4 actualizado.
+
+00:50:11.540 --> 00:50:20.850
+El ciclo siguiente no comiteas nada. Ahí ya te dejas de escribir. Hasta que esta no termine, no comiteas esta.
+
+00:50:23.900 --> 00:50:30.280
+De alguna por ciclo de reloj, o bueno, vamos a ir un poquito más adelante y vas a precisar más de una, pero sí, a priori y conceptualmente es lo mismo.
+
+00:50:30.280 --> 00:50:45.920
+Si lo haces de una no pasa nada. Sí, si bien podés tener muchas instrucciones a la vez en ejecución, solo podés, de la etapa de codificación, solo podés sacar una por ciclo.
+
+00:50:47.600 --> 00:50:50.840
+O sea que por ahora no vamos a poder ejecutar más de una instrucción por ciclo.
+
+00:50:54.830 --> 00:51:00.210
+¿Alguna pregunta de esto? Esto es posiblemente lo más complejo que vamos a ver ahora, hoy. Así que, desde acá, todo en bajada.
+
+00:51:03.950 --> 00:51:05.950
+¿Más preguntas? Sí.
+
+00:51:05.950 --> 00:51:09.190
+¿Cuál es la diferencia entre el registro físico y el de la arquitectura?
+
+00:51:10.170 --> 00:51:23.930
+Perfecto. Básicamente, este es el banco de registros descartable. Es decir, se van guardando todos los resultados que desde el momento se usa para hacer forwarding y te permite básicamente adelantar la ejecución.
+
+00:51:24.390 --> 00:51:33.570
+Pero como vimos que la interrupción te causa problemas, hay que agregar estas estructuras adicionales para terminarlas, sí o sí, las instrucciones en orden.
+
+00:51:33.570 --> 00:51:38.990
+Y si hay una interrupción, poder retomar la ejecución a partir de este banco de registros nuevo.
+
+00:51:40.920 --> 00:51:41.240
+Sí.
+
+00:51:41.480 --> 00:51:48.380
+Si hablamos del plano de las interrupciones, en realidad, este banco de registros cumple todos los propósitos de antes.
+
+00:51:49.300 --> 00:51:59.120
+Guarda resultados, se lee de ahí. Esto es cosas extra que se agregan, perdón, por el problema de las interrupciones.
+
+00:52:00.680 --> 00:52:00.840
+Sí.
+
+00:52:04.850 --> 00:52:05.510
+¿Cuándo qué, perdón?
+
+00:52:08.070 --> 00:52:10.190
+Cuando se lee desde los registros, se lee desde el banco de registros físicos.
+
+00:52:13.290 --> 00:52:20.870
+El de la arquitectura, porque esto básicamente tiene resultados más adelantados y te permite acelerar la ejecución, pero no es que estén mal, está bien.
+
+00:52:21.150 --> 00:52:28.250
+El problema es que si hay una interrupción y hay que descartar todo, bueno, retomamos desde este banco de registros que es más seguro.
+
+00:52:29.630 --> 00:52:29.790
+Sí.
+
+00:52:35.490 --> 00:52:35.810
+Sí.
+
+00:52:41.200 --> 00:52:41.860
+Ah, está buenísimo.
+
+00:52:41.940 --> 00:52:45.040
+Sí, si descartás el pipeline por otra razón, sí, tenés que volver a hacerlo.
+
+00:52:45.360 --> 00:52:46.780
+Pero depende de por qué lo descartes.
+
+00:52:46.880 --> 00:52:51.590
+Vamos a ver qué razones se te ocurren para descartar el pipeline.
+
+00:52:51.590 --> 00:53:01.950
+No, vamos a ver que, bueno, te puede pasar que tomes un salto y ahí tengas un problema con las instrucciones que ya terminaron, pero que no las tenés que ejecutar.
+
+00:53:02.350 --> 00:53:05.890
+Eso es de las últimas diapas.
+
+00:53:05.890 --> 00:53:07.930
+A priori vamos a asumir que no tenés que descartar nada.
+
+00:53:07.930 --> 00:53:13.840
+Esto solo en el caso de una interrupción.
+
+00:53:13.840 --> 00:53:16.760
+Sí, son prácticamente copias.
+
+00:53:16.760 --> 00:53:21.100
+Esta va a ser la más actualizada, si querés.
+
+00:53:21.100 --> 00:53:23.160
+Y esta se va actualizando más despacito.
+
+00:53:23.160 --> 00:53:27.240
+El de la arquitectura se va actualizando de forma más lenta.
+
+00:53:27.240 --> 00:53:38.380
+Pero lo que impactase el banco de registros de la arquitectura es definitivo.
+
+00:53:38.380 --> 00:53:44.260
+Dejo unos segundos más porque van surgiendo preguntas.
+
+00:53:44.260 --> 00:53:46.380
+Bueno, avanzo.
+
+00:53:46.380 --> 00:53:47.280
+Déjame ver qué hora es.
+
+00:53:47.280 --> 00:53:47.780
+¿Qué hora es?
+
+00:53:47.780 --> 00:53:48.280
+¿Qué hora es?
+
+00:53:48.280 --> 00:53:49.240
+Ocho.
+
+00:53:49.240 --> 00:53:50.280
+JUAN MANUEL LUCERO ECHO EL ÚLTIMO DÍA
+
+00:53:50.280 --> 00:53:55.400
+JUAN MANUEL LUCERO ECHO EL ÚLTIMO DÍA ¿Hasta las 10 tienen?
+
+00:53:55.400 --> 00:53:57.060
+Bueno, dos conceptos.
+
+00:53:57.060 --> 00:54:01.400
+Paralelismo a nivel de instrucción y paralelismo a nivel de máquina.
+
+00:54:01.400 --> 00:54:05.040
+El paralelismo a nivel de instrucción es un concepto de los programas.
+
+00:54:05.040 --> 00:54:06.380
+Es una propiedad de los programas.
+
+00:54:06.380 --> 00:54:10.100
+Quiere decir, dado dos programas, ¿qué tanto se pueden paralelizar?
+
+00:54:10.100 --> 00:54:15.080
+Y en realidad depende de cuánta dependencia de datos hay entre las diferentes instrucciones.
+
+00:54:15.080 --> 00:54:21.260
+Por ejemplo, estas dos instrucciones que están acá son totalmente paralelizables porque hacen dos operaciones que no dependen
+
+00:54:21.260 --> 00:54:22.279
+de nada entre sí.
+
+00:54:22.279 --> 00:54:29.620
+Se podrían ejecutar totalmente a la misma vez en dos computadoras diferentes, en dos núcleos diferentes de ejecución.
+
+00:54:29.620 --> 00:54:39.380
+No vimos en esta materia arquitecturas multinúcleo, pero seguramente estén familiarizados con el concepto.
+
+00:54:39.380 --> 00:54:42.840
+Sin embargo, las de abajo sí tienen dependencia.
+
+00:54:42.840 --> 00:54:46.400
+Hacemos A igual B más C y D igual A más F.
+
+00:54:46.400 --> 00:54:53.779
+Por mejor pipeline que tenga, no voy a poder ejecutar la de abajo sin pasar primero por la de arriba porque la cuenta B más C,
+
+00:54:53.779 --> 00:54:57.500
+hay que hacerla antes de hacer A más F.
+
+00:54:57.500 --> 00:55:03.000
+El código de arriba tiene mayor paralelismo a nivel de instrucción que el código de abajo.
+
+00:55:03.000 --> 00:55:04.820
+¿Concepto bien?
+
+00:55:04.820 --> 00:55:09.440
+Bueno, el paralelismo a nivel de máquina es una propiedad de las computadoras.
+
+00:55:09.440 --> 00:55:15.260
+Indica qué tanto código puede ejecutar de forma paralela en una computadora.
+
+00:55:15.260 --> 00:55:23.760
+La CPU que vieron primero con Sergio de Cola, que era de cinco etapas, fetch, decode, read, execute, write.
+
+00:55:23.779 --> 00:55:27.080
+No tenía ningún tipo de paralelismo a nivel de máquina.
+
+00:55:27.080 --> 00:55:34.020
+Ejecutaba una instrucción, cinco ciclos, después iba a ejecutar la siguiente, después la siguiente y así sucesivamente.
+
+00:55:34.020 --> 00:55:41.500
+Cuando introdujimos la técnica de pipeline, agregamos un poquito de paralelismo a nivel de máquina porque tenemos dos instrucciones
+
+00:55:41.500 --> 00:55:45.740
+o varias instrucciones que se ejecutan por lo menos en la misma CPU al mismo tiempo.
+
+00:55:45.740 --> 00:55:50.940
+No están exactamente en la misma etapa, pero están en la misma CPU.
+
+00:55:50.940 --> 00:55:52.620
+Se paralizó un poco más.
+
+00:55:52.620 --> 00:55:58.500
+Con lo que agregamos de las operaciones multiciclo, vimos que podemos llegar a tener dos instrucciones en la misma etapa de la CPU.
+
+00:55:58.500 --> 00:56:02.620
+Es un poquito más paralelo, pero vamos a tratar de mejorarlo un poquito más todavía.
+
+00:56:02.620 --> 00:56:09.860
+Vamos a tratar de ejecutar instrucciones de forma más paralela, ejecutando varias instrucciones a la vez.
+
+00:56:09.860 --> 00:56:19.560
+Cuando un programa con paralelismo a nivel de instrucción se ejecuta en una CPU con paralelismo a nivel de máquina, se logra acelerar la ejecución.
+
+00:56:19.560 --> 00:56:25.510
+Hasta el momento se han estudiado procesadores que como máximo pueden ejecutar una instrucción por ciclo.
+
+00:56:25.630 --> 00:56:27.630
+Eso es IPC igual 1.
+
+00:56:27.630 --> 00:56:35.630
+Y vamos a definir superescalares, el tema de esta clase, como procesadores que pueden lograr instrucciones por ciclo mayores que 1.
+
+00:56:35.630 --> 00:56:38.630
+O sea que en total pueden lograr ejecutar más de una instrucción por ciclo.
+
+00:56:38.630 --> 00:56:43.060
+Ufa.
+
+00:56:43.060 --> 00:56:45.060
+No vienen la parte de superescalares nunca.
+
+00:56:45.060 --> 00:56:47.060
+Bueno.
+
+00:56:47.060 --> 00:56:51.060
+Para explotar el paralelismo a nivel de instrucción hay técnicas estáticas.
+
+00:56:51.060 --> 00:56:53.060
+O sea, podemos usar el compilador.
+
+00:56:53.060 --> 00:56:57.060
+Que sería que el compilador detecte el paralelismo en tiempo de compilación.
+
+00:56:57.060 --> 00:56:58.060
+O sea, podemos usar el compilador. Que sería que el compilador detecte el paralelismo en tiempo de compilación.
+
+00:56:58.060 --> 00:57:04.060
+Y reordene o modifique el código de forma que se ejecute mejor en la computadora que estamos ejecutando.
+
+00:57:04.060 --> 00:57:09.060
+Si se acuerdan de la clase anterior, había una técnica que era salto retardado.
+
+00:57:09.060 --> 00:57:15.060
+Que era, dado un salto, dejar una instrucción que se podía ejecutar o no.
+
+00:57:15.060 --> 00:57:19.060
+Y si el compilador era suficientemente inteligente para poner una instrucción útil ahí, bien.
+
+00:57:19.060 --> 00:57:22.730
+Y si no, queda un NOP.
+
+00:57:22.730 --> 00:57:23.730
+¿Lo llegaron a ver?
+
+00:57:23.730 --> 00:57:24.730
+OK.
+
+00:57:24.730 --> 00:57:28.730
+Eso es una técnica de compilador para mejorar el paralelismo en la computadora.
+
+00:57:28.730 --> 00:57:31.730
+Y es algo que hace el compilador para mejorar.
+
+00:57:31.730 --> 00:57:35.100
+Vamos a ver otro ejemplo más adelante.
+
+00:57:35.100 --> 00:57:37.100
+Lo voy a ver ahora, mejor dicho.
+
+00:57:37.100 --> 00:57:42.100
+Otro ejemplo de cómo reordenar instrucciones se puede lograr mejor paralelismo.
+
+00:57:42.100 --> 00:57:44.100
+Imaginemos este código de pipeline MIPS.
+
+00:57:44.100 --> 00:57:51.860
+Perdón que puse pesos acá. Esto sería R3, R5. Son registros comunes y corrientes.
+
+00:57:51.860 --> 00:57:56.860
+En la instrucción 1 carga el registro 5, le suma 4000, igual resultado en el registro 3.
+
+00:57:56.860 --> 00:58:00.860
+Luego hace un XOR con el R3 y el R2 y lo guarda en R4.
+
+00:58:00.860 --> 00:58:05.860
+Y luego una resta, no importa, con R5 y R6 y lo guarda en R1.
+
+00:58:05.860 --> 00:58:13.860
+Si se fijan, acá hay una dependencia de datos donde el resultado de la primera instrucción se usa en la segunda.
+
+00:58:13.860 --> 00:58:17.860
+Y la tercera no tiene nada que ver. La tercera es totalmente paralelizable.
+
+00:58:17.860 --> 00:58:25.110
+Si ejecutamos esto en un pipeline sin forwarding, nos queda así el código.
+
+00:58:25.110 --> 00:58:29.220
+Nos queda así.
+
+00:58:29.220 --> 00:58:33.220
+La primera instrucción ejecuta como por un tubo.
+
+00:58:33.220 --> 00:58:35.220
+Porque no tiene ninguna dependencia.
+
+00:58:35.220 --> 00:58:37.220
+Pero la segunda tiene que frenar.
+
+00:58:37.220 --> 00:58:50.800
+Porque no puede tomar el resultado del R3 hasta la etapa 5 que se ejecuta, que se guarda en el banco de registros.
+
+00:58:50.800 --> 00:58:55.800
+Esto puede ser como volver un poco para atrás porque es un pipeline súper simple, pero es para mostrar el punto.
+
+00:58:55.800 --> 00:58:56.800
+Sí.
+
+00:58:56.800 --> 00:59:05.770
+No entendí.
+
+00:59:05.770 --> 00:59:07.770
+¿Por qué hay dos acá?
+
+00:59:07.770 --> 00:59:19.779
+Eso es lo que dice el compañero.
+
+00:59:19.779 --> 00:59:20.779
+Perfecto.
+
+00:59:20.779 --> 00:59:21.779
+Muy bien, gracias.
+
+00:59:21.779 --> 00:59:22.779
+Sí, yo estaba como perdido.
+
+00:59:22.779 --> 00:59:25.779
+Sí, esta tiene que detenerse sí o sí.
+
+00:59:25.779 --> 00:59:32.480
+Porque tiene que tomar el valor del banco de registros recién en esta etapa.
+
+00:59:32.480 --> 00:59:35.480
+Y la siguiente también tiene que detenerse, por lo que dice el compañero.
+
+00:59:35.480 --> 00:59:40.140
+Si esta pasa de code, en realidad sobrescribís los valores del anterior.
+
+00:59:40.140 --> 00:59:44.140
+Igual este ejemplito que es como volver para atrás porque no tiene copy ni nada.
+
+00:59:44.140 --> 00:59:50.140
+Es para mostrar simplemente que el compilador se podría dar cuenta de que esto es muy lento.
+
+00:59:50.140 --> 00:59:54.140
+Conociendo la CPU en la que está ejecutando, dice, ah, doy vuelta a las instrucciones.
+
+00:59:54.140 --> 00:59:58.140
+No pasa nada porque esta instrucción no tenía ninguna dependencia de datos con esta.
+
+00:59:58.140 --> 01:00:00.140
+Lo puedo hacer sin cambiar nada.
+
+01:00:00.000 --> 01:00:33.020
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:00:33.040 --> 01:01:12.170
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:01:12.190 --> 01:01:46.110
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:01:46.130 --> 01:02:25.230
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:02:25.250 --> 01:02:57.120
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:02:57.140 --> 01:03:28.430
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:03:28.450 --> 01:04:04.030
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:04:04.050 --> 01:04:44.330
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:04:44.350 --> 01:05:17.210
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:05:17.230 --> 01:05:19.230
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:05:19.230 --> 01:05:21.230
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:05:21.230 --> 01:05:23.230
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:05:23.230 --> 01:05:25.230
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:05:25.230 --> 01:05:27.230
+Procesadores superescalares, pipeline, ROB, Tomasulo, planificación dinámica, renombrado de registros, predicción de saltos.
+
+01:05:27.230 --> 01:05:29.730
+que precisan la memoria vayan por el pipeline de abajo.
+
+01:05:29.730 --> 01:05:33.340
+Que de vuelta, es medio lo mismo que antes.
+
+01:05:33.340 --> 01:05:39.340
+O sea, es lógica que controle problemas que pueden aparecer.
+
+01:05:39.340 --> 01:05:42.340
+Antes tenía que no podía permitir instrucciones
+
+01:05:42.340 --> 01:05:44.340
+seguidas si compartían datos.
+
+01:05:44.340 --> 01:05:47.340
+No puedo permitir instrucciones seguidas si van a colisionar en
+
+01:05:47.340 --> 01:05:48.340
+la etapa de memoria.
+
+01:05:48.340 --> 01:05:51.340
+En este caso, en este pipeline en particular,
+
+01:05:51.340 --> 01:05:54.340
+no puedo permitir que las instrucciones que vayan por el
+
+01:05:54.340 --> 01:05:58.340
+pipeline de abajo sean instrucciones que sean la
+
+01:05:58.340 --> 01:06:00.340
+memoria porque no hay.
+
+01:06:00.340 --> 01:06:02.340
+Y es un solo ejemplo, ¿no?
+
+01:06:02.340 --> 01:06:07.340
+Pero todos los superescalares van a tener diferentes
+
+01:06:07.340 --> 01:06:10.340
+desviaciones para cada uno de los caminos de datos.
+
+01:06:10.340 --> 01:06:16.990
+Bueno, y obviamente al menos dos unidades funcionales,
+
+01:06:16.990 --> 01:06:19.990
+dos ALUs o dos multiplicadores o dos divisiones.
+
+01:06:19.990 --> 01:06:23.990
+Típicamente los superescalares van a tener más hardware.
+
+01:06:23.990 --> 01:06:25.990
+Por ejemplo, no voy a tener solo dos ALUs,
+
+01:06:25.990 --> 01:06:28.990
+sino voy a tener dos ALUs de punto flotante,
+
+01:06:28.990 --> 01:06:29.990
+dos ALUs enteras.
+
+01:06:29.990 --> 01:06:31.990
+Y capaz que no se usa tanto.
+
+01:06:31.990 --> 01:06:33.990
+Porque una información no está toda de la vez.
+
+01:06:33.990 --> 01:06:39.580
+Pero tengo que tener la posibilidad de ejecutar lo más
+
+01:06:39.580 --> 01:06:44.490
+que pueda.
+
+01:06:44.490 --> 01:06:45.490
+¿Hasta acá alguna pregunta?
+
+01:06:45.490 --> 01:06:47.490
+Bueno, ahora vamos a hacer lo mismo que antes de, bueno,
+
+01:06:47.490 --> 01:06:49.490
+agregamos todo esto fantástico.
+
+01:06:49.490 --> 01:06:58.720
+Vamos a ver qué problemas causa.
+
+01:06:58.720 --> 01:06:59.720
+Sí.
+
+01:06:59.720 --> 01:07:00.720
+Claro.
+
+01:07:00.720 --> 01:07:01.720
+Sí.
+
+01:07:01.720 --> 01:07:03.720
+O sea, si antes tenías problemas de read after write,
+
+01:07:03.720 --> 01:07:06.720
+de hazards, de datos, acá hay peor.
+
+01:07:06.720 --> 01:07:09.720
+Quizá estoy cargando intusiones que dependen entre ellas.
+
+01:07:09.720 --> 01:07:13.720
+O sea que eso también habrá que detectarlo.
+
+01:07:13.720 --> 01:07:15.720
+Y no permitir un ejecución ideal.
+
+01:07:15.720 --> 01:07:19.040
+Vamos a asumir que todo es ideal y ver qué pasa en el caso
+
+01:07:19.040 --> 01:07:22.820
+ideal.
+
+01:07:22.820 --> 01:07:25.920
+Bueno, para la etapa de fetch dentro del recurso de Hazard,
+
+01:07:25.920 --> 01:07:29.720
+dentro del recurso de hardware, se tiene que permitir,
+
+01:07:29.720 --> 01:07:32.240
+se tiene que requerir un bus más ancho entre la CPU y el
+
+01:07:32.240 --> 01:07:33.900
+callej de instrucciones nivel 1.
+
+01:07:33.900 --> 01:07:35.279
+Obvio, ¿no?
+
+01:07:35.279 --> 01:07:38.660
+Si antes cargaba una instrucción por ciclo y ahora cargo dos,
+
+01:07:38.660 --> 01:07:43.180
+necesito un bus más ancho.
+
+01:07:43.180 --> 01:07:46.720
+Problemas que aparecen, bueno, ¿qué pasa si se realiza fetch
+
+01:07:46.720 --> 01:07:49.920
+desde múltiples bloques de callej al mismo tiempo?
+
+01:07:49.920 --> 01:07:55.910
+Esto básicamente en general no se permite, ¿no?
+
+01:07:55.910 --> 01:08:01.740
+Pequeña repaso de callej.
+
+01:08:01.740 --> 01:08:06.360
+Si yo tengo una línea y estoy leyendo y el IP,
+
+01:08:06.360 --> 01:08:11.040
+el Instruction Pointer, me apunta a un cierto byte de una línea
+
+01:08:11.040 --> 01:08:15.880
+y yo cargo la instrucción que está ahí y luego cargo la
+
+01:08:15.880 --> 01:08:19.180
+instrucción que está ahí después.
+
+01:08:19.180 --> 01:08:21.500
+Bien, en este caso puedo leer estas dos de la callej,
+
+01:08:21.500 --> 01:08:24.000
+sin problema.
+
+01:08:24.000 --> 01:08:27.279
+¿Qué pasa si en esta lógica que tengo ahora quiero leer una
+
+01:08:27.279 --> 01:08:27.880
+instrucción?
+
+01:08:27.880 --> 01:08:28.120
+No.
+
+01:08:28.120 --> 01:08:35.890
+Que está en la última posición de una línea y la siguiente
+
+01:08:35.890 --> 01:08:42.440
+instrucción que quiero leer está en la primer posición de otra
+
+01:08:42.440 --> 01:08:43.740
+línea de callej.
+
+01:08:43.740 --> 01:08:48.899
+O sea, estoy tratando de leer dos líneas a la vez de callej.
+
+01:08:48.899 --> 01:08:51.100
+No vamos a hablar del tema de cómo se soluciona,
+
+01:08:51.100 --> 01:08:56.260
+simplemente mencionar que es un problema que puede pasar.
+
+01:08:56.260 --> 01:08:57.880
+¿Qué pasa si hay dependencia de control?
+
+01:08:57.880 --> 01:09:02.220
+¿Qué pasa si yo estoy ejecutando a la vez?
+
+01:09:02.220 --> 01:09:05.140
+Digo, ah, alegremente voy a ejecutar dos instrucciones a la
+
+01:09:05.140 --> 01:09:10.200
+vez, pero la instrucción 1 es un salto incondicional hacia,
+
+01:09:10.200 --> 01:09:17.370
+abajo, donde abajo es una etiqueta, por acá abajo.
+
+01:09:17.370 --> 01:09:19.050
+Y la segunda instrucción de cargo es un add,
+
+01:09:19.050 --> 01:09:26.620
+que no tiene nada que ver y no me importa.
+
+01:09:26.620 --> 01:09:28.520
+Decido ejecutar estas dos instrucciones a la vez en el
+
+01:09:28.520 --> 01:09:33.270
+superescalar, que estoy mencionando acá que estos son
+
+01:09:33.270 --> 01:09:35.149
+problemas que también hay que tener en cuenta.
+
+01:09:35.149 --> 01:09:36.930
+Al leer dos instrucciones a la vez,
+
+01:09:36.930 --> 01:09:39.109
+me pueden pasar problemas como estos.
+
+01:09:39.109 --> 01:09:44.090
+Como tratar de leer de líneas diferentes de callej,
+
+01:09:44.090 --> 01:09:47.350
+como tratar de ejecutar instrucciones que no tienen
+
+01:09:47.350 --> 01:09:47.809
+sentido.
+
+01:09:47.809 --> 01:09:48.529
+Porque.
+
+01:09:48.529 --> 01:09:50.149
+No voy a tener que ejecutar estas dos a la vez.
+
+01:09:50.149 --> 01:09:56.120
+Esta segunda no la voy a tener que ejecutar, ya lo sé.
+
+01:09:56.120 --> 01:09:58.580
+Efectivamente, aparecen más problemas.
+
+01:10:03.760 --> 01:10:12.480
+Para resolver el problema, el primero, este de leer las diferentes líneas de caché,
+
+01:10:13.100 --> 01:10:16.280
+típicamente se realiza el fetch de tamaños fijos del caché de instrucciones.
+
+01:10:17.280 --> 01:10:20.040
+Es decir, voy leyendo de dos en dos, por ejemplo.
+
+01:10:21.200 --> 01:10:23.740
+Y luego en la etapa fetch, tomar las instrucciones que precisa puede.
+
+01:10:26.080 --> 01:10:27.800
+Por ejemplo, ¿qué significa eso?
+
+01:10:27.860 --> 01:10:32.400
+Puedo leer de a cuatro instrucciones y tomar solo las dos que precise.
+
+01:10:32.400 --> 01:10:38.800
+O, sí, o eso.
+
+01:10:40.000 --> 01:10:42.400
+Ocasionalmente con algunas restricciones, como cargar de a bloques,
+
+01:10:42.560 --> 01:10:45.060
+o solo ciertos segmentos de bloques alineados a medio bloque, etc.
+
+01:10:45.280 --> 01:10:50.800
+Por ejemplo, si la línea de caché es de 16 bytes, vamos a sumir que esto tiene 16 bytes,
+
+01:10:52.880 --> 01:10:54.360
+cada instrucción tiene 4 bytes.
+
+01:10:55.680 --> 01:10:59.140
+O sea que me permite guardar cuatro instrucciones por línea.
+
+01:11:06.570 --> 01:11:11.590
+Algo que se podría hacer sería decir, OK, no permitirme empezar a cargar instrucciones desde la última,
+
+01:11:11.590 --> 01:11:12.910
+sino siempre cargar.
+
+01:11:13.250 --> 01:11:14.550
+De dos en dos.
+
+01:11:15.590 --> 01:11:16.670
+Y con eso simplifico el problema.
+
+01:11:19.620 --> 01:11:22.960
+De vuelta, mencionar por arribita qué problemas pueden aparecer,
+
+01:11:23.880 --> 01:11:26.540
+sin ir al detalle de cómo se solucionan.
+
+01:11:34.760 --> 01:11:35.580
+¿Quiere hacer alguna pregunta de esto?
+
+01:11:36.260 --> 01:11:39.240
+Lo quería dejar intencionalmente como algo liviano,
+
+01:11:39.380 --> 01:11:43.800
+pero puedo profundizar si alguien tiene una pregunta en particular.
+
+01:11:46.400 --> 01:11:46.520
+Sí.
+
+01:11:58.060 --> 01:11:58.820
+Está perfecta la pregunta.
+
+01:11:59.320 --> 01:12:02.100
+Eso, no sé si lo vamos a llegar a ver en algún momento.
+
+01:12:02.100 --> 01:12:08.700
+Pero básicamente, si bien ejecutas todo a la vez,
+
+01:12:08.700 --> 01:12:13.980
+si bien tenés todo en paralelo en la mayor parte de la CPU,
+
+01:12:13.980 --> 01:12:19.460
+al finalizar, al pasar la etapa commit, sí pasas de a una.
+
+01:12:19.460 --> 01:12:26.320
+Entonces, si pasás de a una, una actualiza las flags y la siguiente actualiza las flags.
+
+01:12:26.320 --> 01:12:31.570
+Pero sí, las flags son un problemita, un problema grande.
+
+01:12:31.570 --> 01:12:34.770
+De hecho, no profundizo mucho en las flags porque hay que entrar súper en detalle.
+
+01:12:34.770 --> 01:12:38.880
+¿Cómo?
+
+01:12:38.880 --> 01:12:41.320
+¿Está bien la pregunta?
+
+01:12:41.320 --> 01:12:42.320
+Sí.
+
+01:12:42.320 --> 01:12:47.320
+Van a tomar el valor de la última instrucción que impactó.
+
+01:12:47.320 --> 01:13:03.010
+O sea, si yo tengo, claro, en las últimas diapos hablamos un poco de saltos condicionales,
+
+01:13:03.010 --> 01:13:10.010
+pero sí, así que tengo que poner un ejemplo con MIPS.
+
+01:13:10.010 --> 01:13:16.010
+Vamos a dejar esa pregunta en el stack y ahora 8 o 10 diapos más adelante se habla sobre
+
+01:13:16.010 --> 01:13:18.010
+lo que se llama ejecución especulativa, que es eso.
+
+01:13:18.010 --> 01:13:23.010
+Ejecutar instrucciones que vienen después de un salto y que no sabés si se van a ejecutar.
+
+01:13:23.010 --> 01:13:35.560
+No.
+
+01:13:35.560 --> 01:13:36.560
+Sí.
+
+01:13:36.560 --> 01:13:37.560
+Sí.
+
+01:13:37.560 --> 01:13:38.560
+Sí.
+
+01:13:38.560 --> 01:13:50.570
+Sí.
+
+01:13:50.570 --> 01:13:58.320
+Sí.
+
+01:13:58.320 --> 01:13:59.320
+Correcto.
+
+01:13:59.320 --> 01:14:00.320
+Correcto.
+
+01:14:00.320 --> 01:14:04.320
+Eso lo que pasa es que estamos, claro, ya me di cuenta cuál es el problema.
+
+01:14:04.320 --> 01:14:09.320
+Estamos considerando, estamos considerando una arquitectura, una arquitectura, la que
+
+01:14:09.320 --> 01:14:13.320
+dice usted, donde sí, los saltos se pueden tomar en base a flags.
+
+01:14:13.320 --> 01:14:20.020
+En el caso de esta arquitectura en particular, para simplificar eso, tienen un solo salto
+
+01:14:20.020 --> 01:14:22.020
+que es fijarse si un cierto registro vale cero.
+
+01:14:22.020 --> 01:14:24.560
+Pero sí.
+
+01:14:24.560 --> 01:14:28.560
+Si lo querés llevar a un caso genérico, que obviamente la CPU de hoy en día tiene
+
+01:14:28.560 --> 01:14:32.560
+casos genéricos y que es ahora la que tuve x86, sí.
+
+01:14:32.560 --> 01:14:37.560
+Seguramente haya que hacer forwarding de la flag para no tener que esperar a aguantarte
+
+01:14:37.560 --> 01:14:39.560
+todo este rato antes de hacer el jump.
+
+01:14:39.560 --> 01:14:45.560
+Si tuvieras que hacer, no sé, si tuvieras un jump como x86, jump en e.
+
+01:14:45.560 --> 01:14:47.560
+Bueno, justo el x86 ya te da la condición acá.
+
+01:14:47.560 --> 01:14:57.300
+Si esto existiera, si esto existiera como en x86, donde querés comparar dos registros
+
+01:14:57.300 --> 01:15:03.300
+y ver si son distintos, para acelerar esto tenés que hacer forwarding.
+
+01:15:03.300 --> 01:15:12.400
+Si la arquitectura no tuviera este tipo de salto, sino que tuviera lo que dijiste vos,
+
+01:15:12.400 --> 01:15:20.400
+un jump zeta, jump cero, sí, ahí tendrías que esperar a que el de arriba termine o hacer
+
+01:15:20.400 --> 01:15:21.400
+forwarding a esta flag.
+
+01:15:21.400 --> 01:15:34.090
+Si lo pensamos, si conceptualmente esto es una dependencia de datos.
+
+01:15:34.090 --> 01:15:35.090
+Hasta ahora lo habíamos visto solo como registro, ¿no?
+
+01:15:35.090 --> 01:15:36.090
+De decir, bueno, tengo una.
+
+01:15:36.090 --> 01:15:41.090
+Un resultado que después lo uso como input de otra instrucción.
+
+01:15:41.090 --> 01:15:46.090
+Pero un salto condicional que revisa las flags también es una dependencia de datos.
+
+01:15:46.090 --> 01:15:47.090
+Depende de la instrucción anterior.
+
+01:15:47.090 --> 01:15:53.090
+O sea que sí o sí estamos en el caso de que o hay que esperar o hay que hacer forwarding
+
+01:15:53.090 --> 01:15:55.090
+para acelerar la ejecución.
+
+01:15:55.090 --> 01:16:01.340
+¿Más preguntas?
+
+01:16:01.340 --> 01:16:07.320
+¿Dónde iba?
+
+01:16:07.320 --> 01:16:13.320
+Bueno, ¿cómo se ven los diagramas de pipeline en una CPU super escalar?
+
+01:16:13.320 --> 01:16:14.320
+Vamos a ver.
+
+01:16:14.320 --> 01:16:16.320
+Normalmente losbound, la control de unavit, ¿no?
+
+01:16:16.320 --> 01:16:17.320
+¿La balanza mayor?
+
+01:16:17.320 --> 01:16:22.320
+La ventaja, la 2 v 2,bon throwing at 2.
+
+01:16:22.320 --> 01:16:23.320
+¿Estás300?
+
+01:16:23.320 --> 01:16:24.680
+Harento todo llegando a 35.
+
+01:16:24.680 --> 01:16:26.320
+Bueno, ¿a dónde está 300 en comparación?
+
+01:16:26.320 --> 01:16:27.320
+b No.
+
+01:16:27.320 --> 01:16:28.320
+A 30.
+
+01:16:28.320 --> 01:16:29.320
+Básicamente, este es el, como volvimos un poco atrás en el sentido de que hay solo
+
+01:16:29.320 --> 01:16:30.320
+5 etapas.
+
+01:16:30.320 --> 01:16:31.320
+Y, asumiendo que la ejecución siempre es de 1.
+
+01:16:31.320 --> 01:16:34.320
+Pero se levanta la restricción de que no haya 2 etapas en la misma, 2 instrucciones en la
+
+01:16:34.320 --> 01:16:35.320
+misma etapa.
+
+01:16:35.320 --> 01:16:38.320
+En la etapa de fetch podes tener 2 instrucciones, en la etapa de code poder tener 2 instrucciones.
+
+01:16:38.320 --> 01:16:39.320
+Y así sucesivamente.
+
+01:16:39.320 --> 01:16:40.860
+son perfectamente paralelizables,
+
+01:16:40.940 --> 01:16:42.960
+es decir, que no hay ninguna dependencia de datos entre
+
+01:16:42.960 --> 01:16:49.760
+ellas, ni saltos condicionales, se logra una eficiencia máxima
+
+01:16:49.760 --> 01:16:52.880
+donde si el superescalar tiene ancho 2,
+
+01:16:53.380 --> 01:16:57.000
+logro despachar y ejecutar dos instrucciones por ciclo.
+
+01:16:58.220 --> 01:16:59.240
+Ese es mi máximo teórico.
+
+01:17:00.320 --> 01:17:03.700
+Si el CPU superescalar tiene ancho 2,
+
+01:17:04.120 --> 01:17:06.560
+lo máximo que puedo lograr es, en cada ciclo,
+
+01:17:06.700 --> 01:17:07.460
+terminar dos instrucciones.
+
+01:17:07.460 --> 01:17:10.760
+Normalmente no va a pasar eso, porque vamos a tener saltos
+
+01:17:10.760 --> 01:17:15.840
+condicionales, dependencias de datos, interrupciones, etcétera.
+
+01:17:19.120 --> 01:17:19.520
+¿Preguntas?
+
+01:17:25.010 --> 01:17:29.190
+Bueno, esto es más para leer para adelante,
+
+01:17:29.270 --> 01:17:29.870
+no dice nada nuevo.
+
+01:17:29.970 --> 01:17:31.750
+Simplemente que para implementar forwarding en esto,
+
+01:17:32.190 --> 01:17:34.550
+es lo mismo que antes, solo que mayor cantidad de conexiones.
+
+01:17:35.450 --> 01:17:38.150
+Si antes había que hacer forwarding entre la etapa de
+
+01:17:38.150 --> 01:17:42.370
+mem y la etapa de ALU y la etapa de writeback y la etapa de ALU,
+
+01:17:42.370 --> 01:17:43.910
+ahora eso crece.
+
+01:17:43.910 --> 01:17:44.410
+¿Por qué?
+
+01:17:44.410 --> 01:17:47.010
+Porque hay más pipelines en cuestión.
+
+01:17:47.010 --> 01:17:53.210
+Yo puedo querer tomar, puede haber una dependencia de datos
+
+01:17:53.210 --> 01:17:55.870
+desde el pipeline de arriba hasta el pipeline de abajo.
+
+01:17:55.870 --> 01:17:59.330
+O sea, R1 puede estar siendo utilizado acá.
+
+01:17:59.330 --> 01:18:02.810
+Y puedo prestar un forwarding desde el pipeline de arriba
+
+01:18:02.810 --> 01:18:04.810
+hacia el pipeline de abajo.
+
+01:18:04.810 --> 01:18:06.850
+Me refiero de arriba y de abajo porque digo que las
+
+01:18:06.850 --> 01:18:13.230
+instrucciones impares van por el camino de datos este de acá
+
+01:18:13.230 --> 01:18:14.490
+arriba.
+
+01:18:14.490 --> 01:18:16.030
+Y las instrucciones pares estarían yendo,
+
+01:18:16.030 --> 01:18:22.090
+por ejemplo, por abajo.
+
+01:18:22.090 --> 01:18:25.090
+En este ejemplo que puse acá, si miran los numeritos,
+
+01:18:25.090 --> 01:18:27.630
+son todos registros diferentes, entonces es ideal.
+
+01:18:27.630 --> 01:18:29.550
+No hay ninguna dependencia de datos.
+
+01:18:29.550 --> 01:18:31.150
+Pero podría haber una dependencia de datos entre
+
+01:18:31.150 --> 01:18:33.010
+cualquier par de instrucciones.
+
+01:18:33.010 --> 01:18:36.570
+La instrucción 3 podría requerir usar R1,
+
+01:18:36.570 --> 01:18:40.570
+lo cual implicaría un forwarding entre el pipeline de arriba y el
+
+01:18:40.570 --> 01:18:43.230
+mismo en una etapa posterior.
+
+01:18:43.230 --> 01:18:47.270
+O este pipeline o este registro R1 se podría usar en esta
+
+01:18:47.270 --> 01:18:50.410
+instrucción de acá abajo, lo cual implicaría un forwarding
+
+01:18:50.410 --> 01:18:53.170
+entre el pipeline de arriba y el pipeline de abajo,
+
+01:18:53.170 --> 01:19:00.160
+etcétera, etcétera.
+
+01:19:00.160 --> 01:19:04.760
+Implica más lógica, pero sí lo vas a, ¿eh?
+
+01:19:04.760 --> 01:19:09.140
+¿Qué cosa?
+
+01:19:09.140 --> 01:19:11.280
+Siempre tener todas las conexiones.
+
+01:19:11.280 --> 01:19:13.920
+Si vos estudias forwarding entre todas las conexiones posibles,
+
+01:19:13.920 --> 01:19:19.840
+vas a lograr ejecutar más rápido las instrucciones.
+
+01:19:19.840 --> 01:19:22.920
+Si no, cuando aparezca una dependencia de datos que no
+
+01:19:22.920 --> 01:19:25.820
+está conectada por forwarding, la siguiente instrucción va a
+
+01:19:25.820 --> 01:19:27.900
+tener que esperar.
+
+01:19:27.900 --> 01:19:29.080
+En general, lo que se hace.
+
+01:19:29.080 --> 01:19:29.580
+¿Qué es?
+
+01:19:29.580 --> 01:19:35.020
+Es ejecutar programas verdaderos, lo que se llama benchmarks,
+
+01:19:35.020 --> 01:19:37.980
+sobre estas CPUs, ver cuáles son las conexiones de forwarding que
+
+01:19:37.980 --> 01:19:42.700
+más se usan o que más se requerirían e implementar esas.
+
+01:19:42.700 --> 01:19:47.840
+Eso es lo que dice por acá.
+
+01:19:47.840 --> 01:19:50.900
+La solución para cuando la cantidad de etapas aumenta
+
+01:19:50.900 --> 01:19:53.940
+muchísimo y la cantidad de instrucciones en el pipeline a
+
+01:19:53.940 --> 01:19:56.940
+la vez aumenta muchísimo, es no implementar todas las
+
+01:19:56.940 --> 01:19:58.300
+instrucciones de forwarding a la vez.
+
+01:19:58.300 --> 01:20:00.059
+Incluir solo las conexiones más probables.
+
+01:20:03.920 --> 01:20:07.420
+Agregar etapa dedicada a estructuras de datos especiales.
+
+01:20:07.420 --> 01:20:08.520
+Esta es muy vago.
+
+01:20:08.520 --> 01:20:11.980
+Simplemente quiere decir agregar hardware adicional para permitir
+
+01:20:11.980 --> 01:20:15.340
+hacer mejores cálculos.
+
+01:20:15.340 --> 01:20:18.920
+Opción 3, cambiar la lógica a distribuida.
+
+01:20:18.920 --> 01:20:20.380
+Eso es lo último que vamos a ver,
+
+01:20:20.380 --> 01:20:24.640
+que es el algoritmo de Tomasulo, que es otra disposición del
+
+01:20:24.640 --> 01:20:27.760
+hardware para facilitar un poco entender qué está pasando
+
+01:20:27.760 --> 01:20:32.520
+nomás.
+
+01:20:32.520 --> 01:20:34.740
+Bueno, de vuelta, esto también es para estudiar más que para decir
+
+01:20:34.740 --> 01:20:35.980
+algo muy importante.
+
+01:20:35.980 --> 01:20:37.560
+A medida que el hardware de control aumenta,
+
+01:20:37.560 --> 01:20:40.220
+no es extraño dedicar una etapa completa para la generación de
+
+01:20:40.220 --> 01:20:44.060
+señales, porque hay tanta lógica combinatoria que, bueno, decís,
+
+01:20:44.060 --> 01:20:47.320
+OK, una etapa completa a generar las señales de control.
+
+01:20:47.320 --> 01:20:53.500
+Típicamente se llama issue stage o etapa de despacho.
+
+01:20:53.500 --> 01:20:55.620
+En esta etapa se realiza generalmente la actualización
+
+01:20:55.620 --> 01:21:00.550
+de las estructuras de datos para control del pipeline.
+
+01:21:00.550 --> 01:21:05.530
+Bueno, una recapitula, una recapitula, recapitu,
+
+01:21:05.530 --> 01:21:08.070
+no sé cómo se dice.
+
+01:21:08.070 --> 01:21:09.110
+Eso, resumen.
+
+01:21:09.110 --> 01:21:13.690
+Más allá del hardware estudiado, generalmente se puede dividir
+
+01:21:13.690 --> 01:21:15.990
+la ejecución en cuatro etapas diferentes.
+
+01:21:15.990 --> 01:21:18.350
+Fetch, que es cargar desde memoria,
+
+01:21:18.350 --> 01:21:21.810
+incluye la lectura de instrucciones desde memoria y la decodificación.
+
+01:21:21.810 --> 01:21:23.990
+Y esto siempre se realiza en orden.
+
+01:21:23.990 --> 01:21:26.570
+Porque vos lees desde memoria en orden, no puede ser otra cosa.
+
+01:21:26.570 --> 01:21:30.090
+No tiene sentido decir, voy a leer desde memoria fuera de orden.
+
+01:21:30.090 --> 01:21:34.770
+Eso me garantizaría que el programa haga cualquier cosa.
+
+01:21:34.770 --> 01:21:39.110
+Luego, la etapa de despacho, que sería, bueno,
+
+01:21:39.110 --> 01:21:43.330
+de x que es la resta de lakan, y luego laessen,
+
+01:21:43.330 --> 01:21:46.830
+pero la etapa de despacho quizás no sea la que más le hay a este programa.
+
+01:21:46.830 --> 01:21:49.110
+Pero la etapa de despacho, que es la que más le hay a este programa.
+
+01:21:49.110 --> 01:22:03.290
+Es muy simple, es decir, ver la
+
+01:22:03.290 --> 01:22:04.990
+realidad dentro de un sistema de control.
+
+01:22:04.990 --> 01:22:06.750
+Así que, enviarle esto, enviarle esto a la instrucción,
+
+01:22:06.750 --> 01:22:08.150
+para que comience a ejecutar.
+
+01:22:08.150 --> 01:22:09.070
+Básicamente, en lo que vimos hasta ahora, sería pasar de code a ejecución.
+
+01:22:09.110 --> 01:22:11.750
+Naturalmente, escribí en el banco de registro físico.
+
+01:22:12.750 --> 01:22:18.330
+Vimos que puede realizarse fuera de orden y aparece naturalmente conteniendo unidades funcionales de diferente largo.
+
+01:22:19.970 --> 01:22:21.370
+Y por último, la etapa commit.
+
+01:22:22.770 --> 01:22:29.230
+Esta etapa implica la realización de acciones definitivas en el hardware, como escrituras en memoria y la escritura de resultados en el banco de registro de la arquitectura.
+
+01:22:30.030 --> 01:22:34.830
+Esto tiene que realizarse sí o sí en orden por razones que ya vimos, en particular las interrupciones.
+
+01:22:37.820 --> 01:22:40.480
+Esta recapitulación, otra vez, este resumen se hace porque...
+
+01:22:41.220 --> 01:22:43.520
+Lo voy a practicar en casa.
+
+01:22:44.980 --> 01:22:53.340
+Porque después, teóricamente, se habla de CPUs que tienen fetch en orden, dispatch en orden, ejecución fuera de orden y commit en orden.
+
+01:22:53.680 --> 01:23:00.280
+O CPUs que tienen fetch en orden, dispatch fuera de orden, ejecución fuera de orden y commit en orden.
+
+01:23:00.880 --> 01:23:07.120
+Es decir, permite hablar más en alto nivel de cómo funciona una CPU sin tener que ir al detalle de cómo es el hardware.
+
+01:23:09.670 --> 01:23:13.010
+Cosas que de repente, si siguieran haciendo cursos de arquitectura, serían más comunes.
+
+01:23:13.110 --> 01:23:16.850
+En el caso de la mayoría de ustedes, esto va a ser el último curso que van a ver.
+
+01:23:17.550 --> 01:23:20.470
+Así que quédense con este resumen.
+
+01:23:22.900 --> 01:23:24.740
+Lo último que vamos a ver ahora...
+
+01:23:25.400 --> 01:23:27.460
+Voy a mirar cuánto tiempo me queda.
+
+01:23:29.000 --> 01:23:45.510
+La última parte de la clase es mirar, bueno, si teóricamente el despacho de instrucciones, o sea, pasarlas de la etapa de decodificación a la ejecución, si esto se puede hacer fuera de orden, vamos a ver cómo hacerlo.
+
+01:23:46.650 --> 01:23:47.610
+¿Por qué hacerlo fuera de orden?
+
+01:23:48.490 --> 01:23:52.290
+Porque en teoría, me va a mejorar el paralelismo y me va a permitir ejecutar más instrucciones.
+
+01:23:54.330 --> 01:23:56.070
+Para hacerlo, vamos a ver un código motivador.
+
+01:23:56.970 --> 01:24:09.330
+El código motivador es una multiplicación, inmediatamente una suma que requiere el resultado de la multiplicación inicial, finalizado por otra multiplicación, porque sí, porque es larga.
+
+01:24:12.700 --> 01:24:21.320
+Si no hay forwarding, o si el forwarding es en una etapa muy posterior del pipeline de multiplicación,
+
+01:24:22.460 --> 01:24:23.600
+esto se ve más o menos así.
+
+01:24:24.800 --> 01:24:31.580
+La multiplicación 1 avanza por el pipeline, la segunda tiene que esperar sí o sí, porque depende del resultado de la multiplicación para ejecutar.
+
+01:24:36.710 --> 01:24:38.950
+Si ven acá, en realidad, esto muestra que hay forwarding.
+
+01:24:39.630 --> 01:24:50.370
+Inmediatamente después de que se termina de ejecutar M7, que terminaría de calcular la multiplicación, ya se permite avanzar la siguiente instrucción a la ejecución de la suma.
+
+01:24:52.390 --> 01:24:58.290
+Pero aún con forwarding, como la multiplicación demora mucho, la instrucción 2 tiene que esperar mucho.
+
+01:24:58.310 --> 01:25:01.130
+¿Y qué está pasando acá?
+
+01:25:01.630 --> 01:25:11.350
+La tercera instrucción no depende de ninguna de las anteriores, pero como tengo lógica de despacho en orden, o sea, de pasar de la etapa de decodificación a ejecución en orden,
+
+01:25:12.210 --> 01:25:15.930
+esta tercera, que no tiene nada que ver y es totalmente inocente, sí o sí tiene que esperar.
+
+01:25:19.860 --> 01:25:25.480
+Este D porque tipé mal, porque escribí mal, totalmente incorrecto.
+
+01:25:29.200 --> 01:25:30.080
+¿Se entiende ese D de la mitad?
+
+01:25:30.080 --> 01:25:33.520
+Y apareció también la C.
+
+01:25:33.780 --> 01:25:35.000
+Ahí metida la C de commit.
+
+01:25:36.080 --> 01:25:43.740
+Ciclo 12 comitió la multiplicación, ciclo 13 comitió la suma y ciclo 20 comitió la multiplicación.
+
+01:25:44.800 --> 01:25:48.760
+Y también si vieron, no hay superescalar acá.
+
+01:25:49.440 --> 01:25:50.880
+Esto es una sola instrucción por ciclo.
+
+01:25:51.260 --> 01:25:52.120
+Para simplificar.
+
+01:25:52.220 --> 01:25:52.300
+Sí.
+
+01:25:58.320 --> 01:25:59.160
+Dije dos cosas.
+
+01:25:59.160 --> 01:26:08.880
+Dije que la suma, como depende de R2, y por más que hay forwarding, por más que al finalizar M7, o sea, el resultado de la multiplicación se conoce acá.
+
+01:26:08.900 --> 01:26:15.500
+Antes que esto no puedo ejecutar nunca la suma por lógica general.
+
+01:26:16.880 --> 01:26:21.560
+Si no hubiera forwarding, tendría que esperar recién al writeback para poder empezar la ejecución de la suma.
+
+01:26:22.240 --> 01:26:28.200
+Como hay forwarding, permite ejecutar la suma inmediatamente después de que tengo el cálculo de la multiplicación.
+
+01:26:29.080 --> 01:26:34.640
+Aún habiendo forwarding, como la multiplicación demoró 7 ciclos, la suma tuvo que esperar todos estos ciclos.
+
+01:26:35.320 --> 01:26:38.880
+Y la multiplicación de abajo, que no tenía nada que ver, porque viene después de la multiplicación,
+
+01:26:38.880 --> 01:26:40.760
+después en el orden lógico del programa, también tiene que esperar.
+
+01:26:42.460 --> 01:26:47.860
+Lo que vamos a ver ahora es que, teóricamente al menos, esta instrucción podría estar ejecutando antes.
+
+01:26:50.710 --> 01:26:53.750
+Unas 10 días atrás vimos que el compilador se podría dar cuenta de esto y darlo vuelta.
+
+01:26:55.010 --> 01:26:58.330
+Pero si el compilador no se da cuenta, vamos a hacer que el hardware se dé cuenta.
+
+01:26:58.950 --> 01:26:59.430
+Y lo haga solo.
+
+01:27:03.400 --> 01:27:06.940
+Para lograr la emisión fuera de orden, se agrega una estructura de datos llamada ventana de instrucciones.
+
+01:27:09.100 --> 01:27:12.180
+O cola de instrucciones, o cola de despacho.
+
+01:27:12.920 --> 01:27:13.920
+Instrucción Q, issue Q.
+
+01:27:15.000 --> 01:27:19.420
+Donde entran las instrucciones decodificadas en orden y son retiradas fuera de orden,
+
+01:27:19.560 --> 01:27:22.340
+a medida que las mismas pueden ser ejecutadas sin provocar hazards.
+
+01:27:23.340 --> 01:27:30.700
+Para la lectura de la ventana de instrucciones, agregaremos una nueva etapa denominada etapa de despacho, o issue stage, o I.
+
+01:27:31.160 --> 01:27:36.660
+¿Dónde está el dibujito?
+
+01:27:37.280 --> 01:27:37.880
+¿Borré el dibujito?
+
+01:27:40.160 --> 01:27:41.980
+Perdón, había un dibujito y lo borré.
+
+01:27:43.280 --> 01:27:45.500
+Bueno, voy a hacer el dibujito.
+
+01:27:48.530 --> 01:27:49.090
+Básicamente,
+
+01:27:49.090 --> 01:28:19.420
+si tenemos la decodificación y luego la etapa de I del banco de registros que aparecen en la etapa de decodificación,
+
+01:28:19.420 --> 01:28:23.300
+se leen los registros, y en la etapa de issue vamos a tener un cuadradito,
+
+01:28:23.300 --> 01:28:27.100
+no vamos a ahondar más, lo vamos a dejar como un cuadradito, que se llama ventana de instrucciones.
+
+01:28:33.920 --> 01:28:39.160
+Y acá vamos a ir guardando sí o sí todas las instrucciones, también de forma similar al reorder buffer, como una cola.
+
+01:28:41.280 --> 01:28:43.440
+Tanto instrucciones que se pueden ejecutar como que no.
+
+01:28:45.580 --> 01:28:46.100
+¿Qué quiere decir?
+
+01:28:46.840 --> 01:28:52.800
+Que las tres instrucciones, el MUL, el AD y el MUL, van a quedar guardadas en esta ventana de instrucciones, una tras de la otra,
+
+01:28:54.460 --> 01:28:59.059
+independientemente de si dependen una de la otra.
+
+01:29:00.059 --> 01:29:04.860
+Lo que sí no van a hacer es pasar hasta la etapa de ejecución, hasta que no veamos que efectivamente se pueden ejecutar.
+
+01:29:11.370 --> 01:29:15.270
+¿Cuándo una instrucción puede salir de la ventana de instrucciones y pasar a la etapa de ejecución?
+
+01:29:16.350 --> 01:29:21.050
+Cuando todos los registros necesarios están disponibles, es decir, que no están siendo utilizados por esta instrucción,
+
+01:29:22.030 --> 01:29:26.490
+y sabemos que mandar la instrucción por el pipeline no va a provocar hazard estructurales.
+
+01:29:33.440 --> 01:29:35.180
+O sea, ¿cómo ejecuta el código motivador ahora?
+
+01:29:35.180 --> 01:29:40.059
+La multiplicación inicial, este es el mismo caso anterior, ¿no?
+
+01:29:40.059 --> 01:29:44.480
+La multiplicación inicial hace fetch the code, entra en la ventana de instrucciones,
+
+01:29:44.980 --> 01:29:49.700
+inmediatamente, como no tiene ninguna dependencia de datos, avanza hacia la etapa de multiplicación y sigue por el pipeline.
+
+01:29:51.380 --> 01:29:56.380
+La suma hace fetch the code y entra en la ventana de instrucciones.
+
+01:29:57.220 --> 01:29:57.559
+Y ahí se queda guardada.
+
+01:29:57.580 --> 01:30:00.580
+Y ahí se queda, todo esto podría decir, y...
+
+01:30:00.000 --> 01:30:25.140
+Y la multiplicación hace fetch the code, entra en la ventana de instrucciones y en el ciclo siguiente, la lógica de la ventana de instrucciones detecta que como esta instrucción no tiene ninguna dependencia de datos con ninguna anterior y la unidad funcional que va a usar la de la multiplicación está en pipeline y no provoca ningún hazard estructural, puede avanzar por el pipeline sin problemas.
+
+01:30:25.140 --> 01:30:34.330
+De vuelta, todo eso que dije y, y, y es lógica combinatoria que se agrega a la ventana de instrucciones.
+
+01:30:36.230 --> 01:30:48.910
+Si leen el libro que está mencionado en el teórico, entra bastante en detalle en cómo es esa lógica, varias páginas. Si leen el libro y se lo quieren saltear, tienen mi bendición.
+
+01:30:51.380 --> 01:30:57.820
+Porque es entender que se puede calcular, es lógica calculable, digamos. Con muchas ganas y muchos carnos.
+
+01:30:59.780 --> 01:31:14.690
+Lo terminan haciendo. ¿Se entiende ahí lo que está pasando? Esto es pasar de la etapa de codificación a ejecución fuera de órdenes, emisión fuera de órdenes, que es conceptualmente lo otro que se podría hacer fuera de órdenes.
+
+01:31:19.120 --> 01:31:25.700
+Y si se fijan en el final, si prestamos atención a lo que pasa al final de todo, el commit sigue siendo en orden.
+
+01:31:28.700 --> 01:31:39.080
+La suma, bueno, la suma esta queda trancada en la ventana de instrucciones hasta que se detecta que a partir de acá se puede ejecutar.
+
+01:31:42.520 --> 01:31:47.640
+Justo por cómo elegí esto, las C de commit quedan encajaditas.
+
+01:31:48.160 --> 01:31:53.540
+Podrían estar más separadas si una instrucción tuviera que quedar trancada en el reorder buffer.
+
+01:31:54.180 --> 01:32:01.630
+La veríamos más veces trancada en el WB, en el writeback, en detalle.
+
+01:32:06.190 --> 01:32:07.150
+Ah, perfecto. Muy buen ejemplo.
+
+01:32:07.150 --> 01:32:17.450
+Claro, si esto fuera una suma que nada que ver, haría un ciclo de ejecución y quedaría trancada en el write, en mi memoria.
+
+01:32:17.830 --> 01:32:21.190
+Writeback, writeback, writeback. O sea que significa que estaría trancada en el reorder buffer.
+
+01:32:26.800 --> 01:32:31.020
+Lo voy a escribir. Seguro ya se lo imaginan, pero igual lo voy a escribir.
+
+01:32:31.960 --> 01:32:39.940
+Si fuera multiplicación, R2, R3, ahí no me va a entrar.
+
+01:32:39.940 --> 01:33:02.840
+Y luego otra suma así que nada que ver, que se carga en R1, los usados de R9 y R10.
+
+01:33:04.660 --> 01:33:18.130
+Claro, ahí sí, esta sería fetch, decode, issue, M1.
+
+01:33:18.550 --> 01:33:21.570
+M2, M3, M4.
+
+01:33:23.570 --> 01:33:29.490
+La segunda haría fetch, decode y quedaría trancada en issue porque está en la ventana de instrucciones.
+
+01:33:29.490 --> 01:33:32.610
+Y la tercera iría como por un tubo.
+
+01:33:32.770 --> 01:33:37.810
+Fetch, decode, issue, inmediatamente etapa de execute, etapa de memoria.
+
+01:33:39.070 --> 01:33:43.310
+Y luego quedaría en writeback porque acá entró en el reorder buffer.
+
+01:33:53.970 --> 01:33:57.870
+Y se queda acá, M6, M7.
+
+01:33:59.330 --> 01:34:02.570
+Mem, writeback, commit.
+
+01:34:12.170 --> 01:34:13.050
+Casi perfecto.
+
+01:34:14.270 --> 01:34:16.050
+Y puse dos commits a la vez, o sea que todo me...
+
+01:34:16.050 --> 01:34:25.600
+Eso me lo tomás, ¿no?
+
+01:34:28.000 --> 01:34:28.440
+Claro.
+
+01:34:28.860 --> 01:34:36.540
+Y capaz que este ejemplo completo muestra las dos estructuras de datos importantes para trabajar fuera de orden,
+
+01:34:36.660 --> 01:34:39.660
+que es la ventana de instrucciones que permite trancar instrucciones en issue
+
+01:34:39.660 --> 01:34:47.720
+hasta que los registros que utiliza están disponibles y la unidad funcional está disponible.
+
+01:34:48.700 --> 01:34:49.040
+Y no causa...
+
+01:34:49.680 --> 01:34:58.340
+Y el reorder buffer, que es lo que permite reordenar para no tener problemas con las instrucciones, con las interrupciones.
+
+01:35:01.070 --> 01:35:05.570
+Esto que está acá, este ejemplo, que demoró tanto tiempo, perdón, en llegar,
+
+01:35:06.270 --> 01:35:11.050
+es explotación de paralelismo a nivel de instrucción en forma dinámica.
+
+01:35:11.730 --> 01:35:17.970
+Lo que habíamos visto que el compilador podía lograr por sí mismo dando vuelta las instrucciones,
+
+01:35:18.310 --> 01:35:20.670
+en este caso lo está detectando y explotando.
+
+01:35:20.670 --> 01:35:22.050
+El hardware a la vez.
+
+01:35:22.730 --> 01:35:30.350
+Si volvemos 15 diapos y vemos el ejemplo donde el compilador cambia el orden de estas instrucciones,
+
+01:35:31.090 --> 01:35:32.230
+vemos algo bastante parecido a esto.
+
+01:35:36.400 --> 01:35:38.160
+El del hardware es mucho más poderoso.
+
+01:35:38.780 --> 01:35:45.540
+O sea, la solución por hardware es mucho más poderosa porque los ejemplos no son tan sencillos como los que ven acá, típicamente.
+
+01:35:45.960 --> 01:35:50.440
+Pero cada vez es el compilador.
+
+01:35:52.840 --> 01:35:53.480
+Está bien, sí.
+
+01:35:53.480 --> 01:35:54.440
+Sí, es cierto.
+
+01:35:54.660 --> 01:36:01.210
+Pero el compilador, por ejemplo, no te va calculando los resultados.
+
+01:36:01.330 --> 01:36:04.390
+No te va calculando las variables e infiriendo cosas respecto de eso.
+
+01:36:04.390 --> 01:36:05.390
+Y el CPU, sí.
+
+01:36:07.090 --> 01:36:09.730
+Bueno.
+
+01:36:09.730 --> 01:36:17.940
+¿Preguntas hasta acá de esto?
+
+01:36:17.940 --> 01:36:19.940
+Falta poquito, creo, ya.
+
+01:36:19.940 --> 01:36:20.440
+Bueno.
+
+01:36:21.440 --> 01:36:25.440
+De Koele habló de los hazard read after write, de los write after write y de los write after read.
+
+01:36:25.440 --> 01:36:29.440
+Y los write after read eran como, eso no pasa en el hardware, solo en hardware super avanzados.
+
+01:36:29.440 --> 01:36:34.440
+Bueno, llegamos al hardware super avanzado y acá pueden pasar hazards write after read.
+
+01:36:34.440 --> 01:36:39.440
+La misión fuera de orden abre, en este pipeline en concreto, la posibilidad de hazards write after read.
+
+01:36:39.680 --> 01:36:46.540
+Por ejemplo, si mi código motivador es este, es muy parecido al que había escrito acá.
+
+01:36:46.540 --> 01:37:00.540
+La multiplicación de R3 por R4 igual a NR2, luego una suma que utiliza ese resultado anterior y luego una suma que termina escribiendo en un registro que se usaba antes.
+
+01:37:00.540 --> 01:37:06.100
+Si metemos esto en el pipeline, queda así.
+
+01:37:06.100 --> 01:37:09.540
+No puedo con este puntero.
+
+01:37:09.540 --> 01:37:13.540
+La instrucción 3 avanza sin problemas.
+
+01:37:13.540 --> 01:37:14.300
+¿Por qué?
+
+01:37:14.300 --> 01:37:16.300
+Porque no depende de nada.
+
+01:37:16.300 --> 01:37:21.300
+Ahí no puse todos los write back como puse acá, pero es efectivamente esto lo que hay, ¿no?
+
+01:37:21.300 --> 01:37:27.870
+Los espacios en blanco son I, I, I, I y muchas W.
+
+01:37:27.870 --> 01:37:28.870
+Pero, ¿qué pasa?
+
+01:37:28.870 --> 01:37:30.870
+¿El valor de R3 resulta incorrecto?
+
+01:37:30.870 --> 01:37:35.870
+Pues se utiliza un valor de R4 calculado posteriormente en el código.
+
+01:37:35.870 --> 01:37:44.870
+La instrucción 3 escribe en el registro 4 el resultado de su instrucción en el ciclo 8 en el banco de registro físico.
+
+01:37:44.870 --> 01:38:00.870
+Y luego, en la etapa 11, en la etapa 10, no, miento, perdón, en la etapa 3, acá, se leyó el valor de R4 desde el banco de registros.
+
+01:38:00.870 --> 01:38:04.870
+Y en la ventana de instrucciones quedó cargado este valor de R4 que era incorrecto.
+
+01:38:04.870 --> 01:38:10.740
+Está mal lo que dije, ¿no?
+
+01:38:10.740 --> 01:38:12.740
+Está bien lo primero que había dicho.
+
+01:38:12.740 --> 01:38:17.740
+Cuando salgo de la ventana de instrucciones, leo el valor de R4, que es el incorrecto porque es el que sobreescribí en write back.
+
+01:38:17.740 --> 01:38:18.740
+OK.
+
+01:38:18.740 --> 01:38:19.740
+Ahí sí.
+
+01:38:19.740 --> 01:38:23.460
+Disculpen.
+
+01:38:23.460 --> 01:38:25.460
+¿El valor de R3 resulta incorrecto?
+
+01:38:25.460 --> 01:38:32.920
+Pues se utiliza un valor de R4 calculado posteriormente en el código.
+
+01:38:32.920 --> 01:38:33.920
+No.
+
+01:38:33.920 --> 01:38:39.920
+Read after write se llamaba a cuando escribías algo y lo leías en la instrucción después y lo solicitabas con forwarding.
+
+01:38:39.920 --> 01:38:42.920
+Este se llama write after read.
+
+01:38:42.920 --> 01:38:48.920
+Más allá de lo que está pasando, se le llama así porque el write ocurre después en el código.
+
+01:38:48.920 --> 01:38:54.300
+No es muy intuitivo.
+
+01:38:54.300 --> 01:39:00.730
+Yo recuerdo que si se llamara al revés, habría argumentos para llamarlos al revés.
+
+01:39:00.730 --> 01:39:01.730
+Bueno, soluciones.
+
+01:39:01.730 --> 01:39:03.730
+Opción uno, esperar.
+
+01:39:03.730 --> 01:39:20.100
+Es decir, no permitir la ejecución del tercer add hasta que no se termina la, hasta que vemos que no modifica la lectura del segundo de su instrucción.
+
+01:39:20.100 --> 01:39:23.100
+O, acá dice lo mismo de siempre.
+
+01:39:23.100 --> 01:39:25.100
+Esto requiere lógica de control.
+
+01:39:25.100 --> 01:39:26.100
+O hacer register renaming.
+
+01:39:26.100 --> 01:39:28.100
+¿Qué es register renaming?
+
+01:39:28.100 --> 01:39:30.100
+Lo que venía comentando un poco más adelante.
+
+01:39:30.100 --> 01:39:34.100
+El problema de esto es porque estoy reutilizando el registro.
+
+01:39:34.100 --> 01:39:39.100
+Yo tenía este código que hacía la multiplicación, la suma y después la suma y guardaba en R4.
+
+01:39:39.100 --> 01:39:40.100
+¿Por qué guardaba en R4?
+
+01:39:40.100 --> 01:39:46.100
+Porque seguramente el compilador, el programador dijo, ah, este R4 a partir de acá ya no lo preciso más.
+
+01:39:46.100 --> 01:39:48.100
+Lo voy a reutilizar.
+
+01:39:48.100 --> 01:39:51.100
+Que es algo que seguramente en 886 hacemos todo el tiempo.
+
+01:39:51.100 --> 01:39:53.100
+Como tenemos pocos registros, los reutilizamos.
+
+01:39:53.100 --> 01:39:59.100
+Somos hasta acá como operando de origen y a partir de acá como operando destino.
+
+01:40:01.260 --> 01:40:03.100
+Sin saber que eso puede causar un problema.
+
+01:40:03.440 --> 01:40:08.560
+Ahora, ponemos ese código en este pipeline fuera de orden y causa problemas.
+
+01:40:09.700 --> 01:40:12.940
+Pero yo podría perfectamente haber cambiado el número de registro y evitado el problema.
+
+01:40:13.860 --> 01:40:15.200
+Y eso es lo que va a tratar de hacer el hardware.
+
+01:40:15.540 --> 01:40:20.600
+Decir, OK, esto me está causando problemas porque reutilicé el registro, voy a cambiarlo por otro.
+
+01:40:21.620 --> 01:40:28.660
+Y a partir de acá, todo lo que decía R4, o sea, para que funcione bien, si yo cambio esto y lo guardo en R4, en R11,
+
+01:40:28.660 --> 01:40:33.700
+a partir de acá en el código, todo lo que usara el R4 tiene que usar el R11 a partir de ahí.
+
+01:40:35.830 --> 01:40:39.850
+Si yo hago este cambiazito, saca el problema.
+
+01:40:42.710 --> 01:40:45.490
+¿Se entiende por qué la parte conceptual es por qué se puede hacer esto?
+
+01:40:48.370 --> 01:40:52.710
+Si yo a partir de acá, me refiero a esta línea de código y la siguiente línea de código que haya,
+
+01:40:53.170 --> 01:40:56.150
+todo lo que diga R4 lo cambio por R11, es lo mismo.
+
+01:40:56.930 --> 01:40:57.810
+Es como que elegí otra variable.
+
+01:41:00.320 --> 01:41:00.420
+¿Sí?
+
+01:41:04.430 --> 01:41:06.370
+Bueno, vamos a ver cómo lo hace dinámicamente el hardware.
+
+01:41:09.520 --> 01:41:10.740
+¿Lo puede hacer el compilador?
+
+01:41:10.740 --> 01:41:14.820
+Si tuviera ganas, diría, OK, esto capaz que me causa problemas porque conoce el hardware,
+
+01:41:14.940 --> 01:41:17.200
+se puede ejecutar fuera de orden, te pongo un R11.
+
+01:41:20.120 --> 01:41:23.120
+Alternativamente, la técnica de resiste renaming consiste en generar el mismo efecto,
+
+01:41:23.300 --> 01:41:24.640
+pero dinámicamente a través del hardware.
+
+01:41:25.760 --> 01:41:32.060
+Al entrar en la ventana de instrucciones, se mapea el registro de destino a uno de los registros del banco de registro físico cualquiera.
+
+01:41:32.900 --> 01:41:37.940
+Todas las instrucciones ahora, en vez de asignarse al registro que está escrito,
+
+01:41:37.940 --> 01:41:42.380
+esto es medio viaje, se asignan a un registro cualquiera de los que esté libre.
+
+01:41:42.400 --> 01:41:43.400
+Físico.
+
+01:41:43.400 --> 01:41:49.260
+¿Qué va a tener que hacer después del hardware?
+
+01:41:49.260 --> 01:41:50.260
+Llevar un mapeo.
+
+01:41:50.260 --> 01:41:58.260
+Ah, el R4 del código lo asigné a este de acá y a partir de entonces, cuando voy a leer, en realidad quiero leer de donde está escrito, realmente.
+
+01:41:58.260 --> 01:42:00.260
+Eso es lo que termina siendo el hardware.
+
+01:42:00.260 --> 01:42:06.550
+¿Me perdí una parte?
+
+01:42:06.550 --> 01:42:07.550
+No.
+
+01:42:08.550 --> 01:42:13.550
+Dado que el renombrado se realiza en hardware, los registros del banco de registros físico no son visibles para el programador.
+
+01:42:14.550 --> 01:42:19.550
+Para lograr buena performance, el banco de registros físico debe ser mucho más grande o mucho más grande que el de la arquitectura.
+
+01:42:20.050 --> 01:42:27.560
+O sea, si yo tengo muchos más registros, esto no me causa problemas.
+
+01:42:27.560 --> 01:42:31.560
+Tengo estas instrucciones, cuando pongo el Moodle, digo, OK, R2, lo meto.
+
+01:42:31.560 --> 01:42:39.510
+Si R2 estaba libre, o sea, no siendo utilizado por ninguna otra instrucción anterior, lo dejo así.
+
+01:42:39.510 --> 01:42:40.510
+Es decir, yo voy ejecutando esto, ¿no?
+
+01:42:40.510 --> 01:42:44.510
+Digo, R2, R3 y R4 ahora están siendo utilizados por la multiplicación.
+
+01:42:44.510 --> 01:42:49.510
+A partir de acá, los registros origen no los puedo modificar.
+
+01:42:49.510 --> 01:42:51.510
+Pero el destino, R3,
+
+01:42:51.510 --> 01:42:55.510
+lo voy a cambiar, lo voy a asignar por otro libre.
+
+01:42:55.510 --> 01:42:58.510
+Lo voy a asignar a R8, por ejemplo.
+
+01:42:58.510 --> 01:43:04.480
+Instrucción siguiente en la ventana de instrucciones.
+
+01:43:04.480 --> 01:43:12.480
+Como R6 y R7 no se habían utilizado y son registros origen, se toman de estos números.
+
+01:43:12.480 --> 01:43:14.480
+Y el R4 se cambia por R11.
+
+01:43:14.480 --> 01:43:18.480
+Deciduosamente, todos los registros destino se van cambiando por registros libres.
+
+01:43:19.480 --> 01:43:27.650
+Y si posteriormente se utilizan, son tomados del nuevo registro al cual están modificados.
+
+01:43:28.650 --> 01:43:32.650
+Esto requiere estructuras de hardware adicionales.
+
+01:43:32.650 --> 01:43:34.650
+Que no me acuerdo si las menciono.
+
+01:43:34.650 --> 01:43:37.650
+Sí, perfecto.
+
+01:43:37.650 --> 01:43:39.650
+No voy a dibujar nada porque está mencionado.
+
+01:43:39.650 --> 01:43:47.250
+Se requiere una estructura de hardware que te permite decir el mapeo de qué registro físico contiene el valor de cada registro de arquitectura.
+
+01:43:47.250 --> 01:43:49.250
+Eso se llama tabla de renombrado.
+
+01:43:49.250 --> 01:43:55.250
+Y adicionalmente, se mantiene un arreglo de bits para indicar cuáles registros físicos están libres para realizar el renombrado.
+
+01:43:55.250 --> 01:43:58.250
+Es básicamente una tablita que va a decir,
+
+01:43:58.250 --> 01:43:59.250
+A, mi registro de arquitectura.
+
+01:43:59.250 --> 01:44:03.250
+A, mi registro 1 de la arquitectura.
+
+01:44:03.250 --> 01:44:06.250
+Mi registro 2 de la arquitectura.
+
+01:44:06.250 --> 01:44:08.250
+Mi registro 3 de la arquitectura.
+
+01:44:08.250 --> 01:44:10.250
+Acá esto es.
+
+01:44:10.250 --> 01:44:16.170
+Registros de la arquitectura.
+
+01:44:16.170 --> 01:44:23.340
+Están mapeados a cierto registro físico.
+
+01:44:23.340 --> 01:44:31.740
+Que le puedo poner ph por physical.
+
+01:44:31.740 --> 01:44:33.740
+4, por ejemplo.
+
+01:44:33.740 --> 01:44:34.740
+Le pongo otro nombre.
+
+01:44:34.740 --> 01:44:36.740
+Papel higiénico podría ser también.
+
+01:44:36.740 --> 01:44:37.740
+PH7.
+
+01:44:37.740 --> 01:44:38.740
+Y luego un bit.
+
+01:44:39.740 --> 01:44:41.740
+Un bit más que sea si está siendo utilizado o no.
+
+01:44:41.740 --> 01:44:47.310
+Utilizado o mapeado.
+
+01:44:47.310 --> 01:44:59.180
+Algo que no está mapeado significa que no hay ninguna instrucción que esté siendo ejecutada ahora que vaya a escribir en R3.
+
+01:44:59.180 --> 01:45:05.180
+Si tengo esto acá es, estoy ejecutando dos instrucciones que van a escribir en R1 y en R2.
+
+01:45:05.180 --> 01:45:10.180
+Y mientras tanto, ese resultado lo voy a estar guardando en el registro físico PH4 y PH7.
+
+01:45:10.180 --> 01:45:17.810
+A partir de ahí, si tengo este estado en mi tabla de renombrado.
+
+01:45:17.810 --> 01:45:24.730
+Esto es la tabla de renombrado.
+
+01:45:24.730 --> 01:45:33.730
+Si tengo este estado y paso a ejecutar una instrucción que sea un add de R3 hacia R1 y R2.
+
+01:45:33.730 --> 01:45:34.730
+Dije cualquier cosa.
+
+01:45:34.730 --> 01:45:40.010
+Que lean de R1 y R2 y carguen el resultado en R3.
+
+01:45:40.010 --> 01:45:46.010
+Al entrar esta instrucción en la ventana de instrucciones, va a decir, el hardware va a consultar la tabla de renombrado.
+
+01:45:46.010 --> 01:45:51.010
+Va a decir, pero R1 y R2 no están en el registro físico.
+
+01:45:51.010 --> 01:45:53.010
+En el registro de la arquitectura R1 y R2.
+
+01:45:53.010 --> 01:45:55.010
+Están en el registro físico PH4 y PH7.
+
+01:45:55.010 --> 01:45:59.010
+Y de ahí se toman los operandos orígenes para la suma.
+
+01:45:59.010 --> 01:46:06.010
+A su vez, al ingresar en la ventana de instrucciones, se le va a asignar a R3 otro registro físico,
+
+01:46:06.010 --> 01:46:12.510
+API higiénico 11, como el registro de destino.
+
+01:46:12.510 --> 01:46:18.510
+Y a priori parece algo muy caprichoso de hacerlo siempre.
+
+01:46:18.510 --> 01:46:21.510
+Pero se hace siempre porque se puede hacer.
+
+01:46:21.510 --> 01:46:27.510
+Y me evita todo tipo de hazards, tanto right after read como right after write.
+
+01:46:27.510 --> 01:46:37.720
+Todas las instrucciones en curso, todas las instrucciones en vuelo, es decir, que estén en el hardware, en el pipeline, van a estar escribiendo a registros físicos distintos.
+
+01:46:37.720 --> 01:46:47.240
+Y eso elimina completamente tanto los hazards right after read como los right after write.
+
+01:46:47.240 --> 01:46:49.240
+Capaz que esto es lo más complicado de la clase.
+
+01:46:49.240 --> 01:46:50.240
+¿Preguntas?
+
+01:46:50.240 --> 01:46:52.240
+¿Está acá esto?
+
+01:46:52.240 --> 01:46:55.160
+Dale.
+
+01:46:55.160 --> 01:47:02.500
+Sí.
+
+01:47:02.500 --> 01:47:11.240
+Sí.
+
+01:47:11.240 --> 01:47:12.240
+El registro físico.
+
+01:47:12.240 --> 01:47:18.140
+Sí.
+
+01:47:18.140 --> 01:47:19.140
+¿Y cuando va a leer cuál?
+
+01:47:19.140 --> 01:47:20.140
+¿Este?
+
+01:47:20.140 --> 01:47:26.380
+¿Era?
+
+01:47:26.380 --> 01:47:31.700
+Sí.
+
+01:47:31.700 --> 01:47:35.740
+También del físico.
+
+01:47:35.740 --> 01:47:43.180
+A partir de acá.
+
+01:47:43.180 --> 01:47:46.180
+A partir de acá va a mapear el R4 al R11.
+
+01:47:46.180 --> 01:47:53.980
+Es decir, no es que no se mapee.
+
+01:47:53.980 --> 01:48:03.980
+O sea, si este código luego tuviera instrucción que leyera el R4 más adelante, cuando vos haces este renombrado, a partir de acá queda qué?
+
+01:48:03.980 --> 01:48:06.980
+En el registro 4 se va a mapear el registro 11, físico.
+
+01:48:06.980 --> 01:48:09.980
+Y las instrucciones sucesivas que lea el R11, va a mapear el R11.
+
+01:48:09.980 --> 01:48:13.980
+Y las instrucciones sucesivas que lean ese registro 4, van a tener que leer del registro físico 11.
+
+01:48:13.980 --> 01:48:16.490
+Ah.
+
+01:48:16.490 --> 01:48:21.620
+O sea, de manera de.
+
+01:48:21.620 --> 01:48:22.620
+Sí.
+
+01:48:22.620 --> 01:48:23.620
+Eso está buenísima la pregunta.
+
+01:48:23.620 --> 01:48:25.620
+Y en realidad exige detalle.
+
+01:48:25.620 --> 01:48:31.620
+Pero el renombrado, el estatus del renombrado se carga en la ventana de instrucciones.
+
+01:48:31.620 --> 01:48:33.620
+Cuando esta instrucción entra en la ventana de instrucciones.
+
+01:48:33.620 --> 01:48:37.620
+Ah, claro.
+
+01:48:37.620 --> 01:48:47.620
+Dice, esto es, la instrucción original es R3, R4, R2, pero yo tengo que leer del registro físico todavía R4 y R2.
+
+01:48:47.620 --> 01:48:51.620
+La instrucción posterior, que leería desde R4, va a tener algo diferente.
+
+01:48:51.620 --> 01:48:59.030
+Dice, instrucción original y, sin embargo, tengo que leer del registro físico tal y igual.
+
+01:48:59.030 --> 01:49:00.030
+Buenísima la pregunta.
+
+01:49:00.030 --> 01:49:04.390
+¿Más preguntas?
+
+01:49:04.390 --> 01:49:07.860
+Sí.
+
+01:49:07.860 --> 01:49:11.700
+¿Qué haces y qué?
+
+01:49:11.700 --> 01:49:18.790
+Sí, vas a anular todo esto.
+
+01:49:18.790 --> 01:49:19.790
+Sí.
+
+01:49:19.790 --> 01:49:29.790
+Porque una interrupción te exige vaciar el pipeline, desechar el estado del banco de registro físico, desechar esto.
+
+01:49:29.790 --> 01:49:31.790
+Y te quedás solo con lo que tiene el banco de registro de la arquitectura.
+
+01:49:31.790 --> 01:49:34.790
+Si entro más en detalle, que no me acuerdo si se entra después.
+
+01:49:34.790 --> 01:49:41.020
+Bueno, esto es algo de lo que estamos hablando ahora.
+
+01:49:41.020 --> 01:49:45.020
+Al ingresar una instrucción a la ventana de instrucciones, se realiza el renombrado del registro de destino.
+
+01:49:45.020 --> 01:49:49.020
+Se elige un registro físico de la lista de registros físicos libres y se actualiza la tabla de renombrado.
+
+01:49:49.020 --> 01:49:56.020
+Adicionalmente, se utiliza la tabla de renombrado para verificar cuáles registros físicos contienen los operandos origen de la instrucción.
+
+01:49:56.020 --> 01:50:00.020
+Eso al ingresar una instrucción, se realiza el renombrado del registro de destino.
+
+01:50:00.000 --> 01:50:01.560
+La ventana de instrucciones.
+
+01:50:01.560 --> 01:50:06.180
+De vuelta, esto es mucho detalle para que lo entiendan.
+
+01:50:06.180 --> 01:50:08.520
+Luego, cuando una instrucción pasa a la etapa commit,
+
+01:50:08.520 --> 01:50:13.490
+es que se deshace el renombrado este.
+
+01:50:13.490 --> 01:50:15.770
+Porque, efectivamente, se puede volver al registro de la
+
+01:50:15.770 --> 01:50:19.690
+arquitectura.
+
+01:50:19.690 --> 01:50:20.930
+¿Preguntas?
+
+01:50:20.930 --> 01:50:21.430
+Sí.
+
+01:50:21.430 --> 01:50:24.250
+Si vos tenés instrucciones largas y cada vez que tenés
+
+01:50:24.250 --> 01:50:26.950
+una interrupción tirás todo, ¿cómo sabes que nunca te pasa
+
+01:50:26.950 --> 01:50:29.850
+que hay una interrupción que siempre viene y te tira toda la
+
+01:50:29.850 --> 01:50:31.930
+basura y no podés seguir adelante con tu programa?
+
+01:50:31.930 --> 01:50:31.970
+JUAN MANUEL LUCERO OLIVIER DE LUCERO.
+
+01:50:31.970 --> 01:50:33.350
+JUAN MANUEL LUCERO. Si hubiera una interrupción demasiado
+
+01:50:33.350 --> 01:50:35.390
+rápida, sería un problema en esta CPV o en cualquiera.
+
+01:50:35.390 --> 01:50:36.670
+Sí.
+
+01:50:36.670 --> 01:50:39.670
+Vos podrías tener una interrupción en cada ciclo.
+
+01:50:39.670 --> 01:50:41.130
+Podría pasar.
+
+01:50:41.130 --> 01:50:44.350
+Y eso te rompería la CPV en cualquier caso.
+
+01:50:44.350 --> 01:50:46.690
+Sí.
+
+01:50:46.690 --> 01:50:51.190
+Si programás un timer y le pones que te interrumpa cada dos
+
+01:50:51.190 --> 01:50:53.830
+instrucciones, no funciona nada.
+
+01:50:53.830 --> 01:50:55.830
+Estás todo el tiempo ejecutando interrupción, interrupción,
+
+01:50:55.830 --> 01:50:59.490
+interrupción.
+
+01:50:59.490 --> 01:51:04.210
+Claramente, en un pipeline demasiado largo,
+
+01:51:04.210 --> 01:51:06.410
+en una diapos me lo salté, pero decía que, por ejemplo,
+
+01:51:06.410 --> 01:51:07.610
+que el pipeline de.
+
+01:51:07.610 --> 01:51:12.210
+El Pentium 4 ya tenía como 40 etapas.
+
+01:51:12.210 --> 01:51:14.970
+Está escrito en alguna diapos.
+
+01:51:14.970 --> 01:51:16.630
+Los actuales son más largos todavía.
+
+01:51:16.630 --> 01:51:20.050
+O sea que sí, cada interrupción es un costo grande y cada vez
+
+01:51:20.050 --> 01:51:25.400
+que se tiene que desechar el pipeline es un costo grande.
+
+01:51:25.400 --> 01:51:34.330
+Sí.
+
+01:51:34.330 --> 01:51:40.220
+Claro, si no están mapeados, se lee desde el banco de registros.
+
+01:51:40.220 --> 01:51:41.880
+O sea, yo les puse el nombre diferente, ¿no?
+
+01:51:41.880 --> 01:51:48.720
+Pero si acá dijera cero y no estuviera mapeado nada y yo
+
+01:51:48.720 --> 01:51:50.080
+tengo una instrucción que lee desde R3.
+
+01:51:50.080 --> 01:51:50.580
+JUAN MANUEL LUCERO OLIVIER DE LUCERO.
+
+01:51:50.580 --> 01:51:50.620
+JUAN MANUEL LUCERO OLIVIER DE LUCERO.
+
+01:51:50.620 --> 01:51:51.120
+JUAN MANUEL LUCERO OLIVIER DE LUCERO.
+
+01:51:51.120 --> 01:51:52.940
+Vamos a hacer esto mejor.
+
+01:51:52.940 --> 01:51:58.090
+Empezar a ejecutar una instrucción que lees de dos
+
+01:51:58.090 --> 01:52:02.940
+registros que no tienen nada que ver.
+
+01:52:02.940 --> 01:52:06.260
+Yo creo que hoy salió un poco explicando porque les puse
+
+01:52:06.260 --> 01:52:10.180
+nombres diferentes, PH7 y R7, pero en realidad es el mismo.
+
+01:52:10.180 --> 01:52:13.480
+Si yo trato de ejecutar eso y vengo a la tabla y veo que el
+
+01:52:13.480 --> 01:52:18.340
+R6 y el R7 no están mapeados a nada,
+
+01:52:18.340 --> 01:52:25.580
+simplemente leo desde PH6 y PH7, desde el original.
+
+01:52:25.580 --> 01:52:27.480
+Quizás.
+
+01:52:27.480 --> 01:52:29.280
+De vuelta, el lío lo estoy haciendo yo por llamarlos
+
+01:52:29.280 --> 01:52:29.780
+diferentes.
+
+01:52:29.780 --> 01:52:41.250
+Pero el banco de registro físico debería tener uno por cada
+
+01:52:41.250 --> 01:52:47.730
+registro de la arquitectura, o sea, un R1, un R2, un R31.
+
+01:52:47.730 --> 01:52:51.710
+Y luego, sí, adicionales para hacer el mapeo.
+
+01:52:51.710 --> 01:52:54.130
+O por lo menos deberías llamarlo así para poder,
+
+01:52:54.130 --> 01:52:55.970
+en caso de que no esté mapeado, tomar de algún lado el
+
+01:52:55.970 --> 01:52:58.290
+original.
+
+01:52:58.290 --> 01:53:00.950
+Sí, perdón que se me quedó mal explicado.
+
+01:53:00.950 --> 01:53:18.680
+De vuelta, esto es un tema de nombres, nada más.
+
+01:53:18.680 --> 01:53:22.560
+Si quisieras una ejecución perfecta, sí.
+
+01:53:22.560 --> 01:53:24.320
+Hay que calcular, sí.
+
+01:53:24.320 --> 01:53:26.780
+En la tabla de renombrado te va a permitir, si esto tiene,
+
+01:53:26.780 --> 01:53:30.840
+perdón, sí, si esta tabla de renombrado tiene 40 registros,
+
+01:53:30.840 --> 01:53:34.320
+te permite como máximo tener 40 instrucciones en el pipeline
+
+01:53:34.320 --> 01:53:37.090
+ejecutando a la vez.
+
+01:53:37.090 --> 01:53:39.310
+Por lo menos que tengan destino.
+
+01:53:39.310 --> 01:53:39.970
+Último tema.
+
+01:53:39.970 --> 01:53:41.110
+Quedan dos cosas de appos.
+
+01:53:41.110 --> 01:53:42.670
+Vamos a ver la ejecución especulativa y el algoritmo de
+
+01:53:42.670 --> 01:53:45.990
+Tomás Zulio lo dejo para que lo vean.
+
+01:53:45.990 --> 01:53:48.670
+No tiene mayor ciencia.
+
+01:53:48.670 --> 01:53:49.430
+Esto sí es importante.
+
+01:53:51.340 --> 01:53:53.580
+La emisión fuera de orden plantea nuevos problemas para
+
+01:53:53.580 --> 01:53:55.420
+la ejecución de instrucciones.
+
+01:53:55.420 --> 01:53:58.900
+Porque en el caso de los saltos condicionales,
+
+01:53:58.900 --> 01:54:04.260
+esto quiere decir branch equals z quiere decir saltar si estos
+
+01:54:04.260 --> 01:54:05.620
+dos valores son iguales.
+
+01:54:05.620 --> 01:54:07.420
+No, miento, miento.
+
+01:54:07.420 --> 01:54:11.840
+Saltar si este registro es igual a cero.
+
+01:54:11.840 --> 01:54:14.180
+Lo que está escrito en el comentario.
+
+01:54:14.180 --> 01:54:17.540
+Perdón que no me di cuenta.
+
+01:54:17.540 --> 01:54:20.340
+O sea, es un salto condicional que depende de la instrucción
+
+01:54:20.340 --> 01:54:23.160
+anterior.
+
+01:54:23.160 --> 01:54:26.280
+Y luego cuatro instrucciones que nada que ver y luego el destino.
+
+01:54:26.280 --> 01:54:32.000
+El punto de esto es que cuando metemos esto en el pipeline,
+
+01:54:32.000 --> 01:54:34.160
+la multiplicación demora.
+
+01:54:34.160 --> 01:54:39.120
+El salto se demora en saber si hay que tomarlo o no,
+
+01:54:39.120 --> 01:54:42.120
+porque depende del resultado anterior.
+
+01:54:42.120 --> 01:54:44.920
+Entonces, acá entra lo que vieron en la clase pasada,
+
+01:54:44.920 --> 01:54:47.060
+que era predicción de saltos.
+
+01:54:47.060 --> 01:54:51.240
+De alguna forma, decidir si tomo instrucciones inmediatamente
+
+01:54:51.240 --> 01:54:51.740
+después.
+
+01:54:51.740 --> 01:54:53.000
+En el orden lógico del programa.
+
+01:54:53.000 --> 01:54:56.640
+O asumiendo que el salto se toma y empezar a tomar desde
+
+01:54:56.640 --> 01:54:57.780
+destino.
+
+01:54:57.780 --> 01:55:00.260
+En este caso, aparentemente, se predijo que el salto no se iba
+
+01:55:00.260 --> 01:55:03.980
+a tomar y se siguieron tomando instrucciones inmediatamente
+
+01:55:03.980 --> 01:55:07.460
+posteriores en el orden lógico del programa.
+
+01:55:07.460 --> 01:55:09.540
+¿Qué pasa?
+
+01:55:09.540 --> 01:55:12.040
+Si no se toman precauciones, las instrucciones posteriores al
+
+01:55:12.040 --> 01:55:14.000
+salto que no debían ser ejecutadas,
+
+01:55:14.000 --> 01:55:19.030
+podrían impactar sus resultados en la etapa write back.
+
+01:55:19.030 --> 01:55:21.690
+Y acá, básicamente, lo que quiero decir es que esto ya
+
+01:55:21.690 --> 01:55:24.130
+está solucionado, entre comillas, por el, por la etapa,
+
+01:55:24.130 --> 01:55:27.310
+commit.
+
+01:55:27.310 --> 01:55:28.750
+Bueno, esto es lo que dice la etapa 4.
+
+01:55:28.750 --> 01:55:32.130
+La etapa 3 dice, cuando un salto condicional entra en la ventana
+
+01:55:32.130 --> 01:55:34.610
+de instrucciones, las siguientes instrucciones son marcadas como
+
+01:55:34.610 --> 01:55:35.850
+especulativas.
+
+01:55:35.850 --> 01:55:37.850
+Pues, hasta que el resultado del salto no es calculado,
+
+01:55:37.850 --> 01:55:40.790
+es posible que las mismas no deban ser ejecutadas.
+
+01:55:40.790 --> 01:55:42.310
+Al conocerse el resultado del salto,
+
+01:55:42.310 --> 01:55:48.610
+se eliminan las instrucciones especulativas y se pone en cero
+
+01:55:48.610 --> 01:55:51.350
+el vínculo especulativo de las correctas.
+
+01:55:51.350 --> 01:55:53.550
+Es decir, esto que está en el pipeline,
+
+01:55:53.550 --> 01:55:55.830
+tanto en la ventana de instrucciones como en el reorder
+
+01:55:55.830 --> 01:55:56.070
+buffer.
+
+01:55:56.070 --> 01:55:57.730
+cuando lleguen alrededor del buffer,
+
+01:55:57.730 --> 01:56:01.650
+van a tener un bit de especulativas.
+
+01:56:01.650 --> 01:56:05.690
+Cuando se resuma, cuando se decida el resultado del salto,
+
+01:56:05.690 --> 01:56:08.550
+si se ve que se cargaron instrucciones especulativas que
+
+01:56:08.550 --> 01:56:11.990
+no deberían ser cargadas, se anulan.
+
+01:56:11.990 --> 01:56:14.130
+Y cuando pasan a la etapa commit,
+
+01:56:14.130 --> 01:56:18.080
+no impactan los resultados.
+
+01:56:18.080 --> 01:56:20.160
+Esta es básicamente otra de las funciones de la etapa commit,
+
+01:56:20.160 --> 01:56:22.200
+es evitar que las instrucciones especulativas impacten el
+
+01:56:22.200 --> 01:56:25.180
+resultado.
+
+01:56:25.180 --> 01:56:28.980
+Lo que antes en algún momento de la clase me hubiera causado
+
+01:56:28.980 --> 01:56:32.440
+problemas, porque lo escribí en writeback,
+
+01:56:32.440 --> 01:56:35.000
+como tengo la etapa commit, simplemente estas instrucciones
+
+01:56:35.000 --> 01:56:36.660
+nunca se comiten.
+
+01:56:36.660 --> 01:56:40.300
+El reorder buffer las guarda, las marca como especulativas.
+
+01:56:40.300 --> 01:56:45.020
+Cuando se decide el resultado del salto,
+
+01:56:45.020 --> 01:56:46.960
+todas las instrucciones posteriores en el reorder
+
+01:56:46.960 --> 01:56:50.700
+buffer que están como especulativas y que están en el
+
+01:56:50.700 --> 01:56:54.260
+lado incorrecto del salto, se anulan.
+
+01:56:54.260 --> 01:56:58.930
+Es decir, por ejemplo, se pueden sobreescribir con un no,
+
+01:56:58.930 --> 01:57:05.410
+o simplemente no pasarlas a commit.
+
+01:57:05.410 --> 01:57:06.210
+Y lo que venía después.
+
+01:57:06.210 --> 01:57:12.550
+Si se permite ejecutar correctamente.
+
+01:57:12.550 --> 01:57:15.350
+Bueno, última diapositiva.
+
+01:57:15.350 --> 01:57:17.530
+Si bien una instrucción puede modificar el banco de registros
+
+01:57:17.530 --> 01:57:20.090
+físico en la etapa writeback, siendo especulativa,
+
+01:57:20.090 --> 01:57:22.250
+no podrá impactar el banco de registros de la arquitectura,
+
+01:57:22.250 --> 01:57:25.170
+pues se esperará en el reorder buffer hasta que se conozca si
+
+01:57:25.170 --> 01:57:26.570
+el salto se toma o no.
+
+01:57:26.570 --> 01:57:29.870
+Pues este es anterior en el orden lógico del programa.
+
+01:57:29.870 --> 01:57:31.210
+Cuando la instrucción es desechada,
+
+01:57:31.210 --> 01:57:32.990
+los valores incorrectamente escritos en el banco de
+
+01:57:32.990 --> 01:57:35.490
+registros físico, deben ser reemplazados desde el banco de
+
+01:57:35.490 --> 01:57:36.750
+registros de la arquitectura.
+
+01:57:36.750 --> 01:57:40.050
+O sea que esto era otra utilidad de tener, efectivamente,
+
+01:57:40.050 --> 01:57:44.190
+duplicado el banco de registros.
+
+01:57:44.190 --> 01:57:49.090
+Estas instrucciones de acá, especulativas e incorrectas,
+
+01:57:49.090 --> 01:57:55.610
+se ejecutaron y se escribieron en el banco de registros físico.
+
+01:57:55.610 --> 01:57:57.450
+Pero escribieron resultados incorrectos.
+
+01:57:57.450 --> 01:58:00.690
+Escribieron en R2 algo que no iba, en R3 algo que no iba,
+
+01:58:00.690 --> 01:58:02.610
+y así sucesivamente.
+
+01:58:02.610 --> 01:58:07.070
+Cuando se desecha, no solo se desechan del reorder buffer y
+
+01:58:07.070 --> 01:58:09.250
+del mapeo de la tabla renombrado, sino que, bueno,
+
+01:58:09.250 --> 01:58:09.750
+se desechan.
+
+01:58:09.750 --> 01:58:13.470
+Porque los valores de R2, R3, R5 y R8,
+
+01:58:13.470 --> 01:58:16.770
+se recargan desde el banco de registros de la arquitectura que
+
+01:58:16.770 --> 01:58:21.240
+tenía los valores comitados y correctos.
+
+01:58:21.240 --> 01:58:28.750
+¿Te gusta eso?
+
+01:58:28.750 --> 01:58:34.510
+Si leen los objetivos de aprendizaje del curso de
+
+01:58:34.510 --> 01:58:37.470
+arquitectura de computadoras, es decir,
+
+01:58:37.470 --> 01:58:41.110
+¿qué les podemos preguntar en el parcial y en el examen sobre
+
+01:58:41.110 --> 01:58:42.970
+esto?
+
+01:58:42.970 --> 01:58:44.770
+Hay cuatro cosas.
+
+01:58:44.770 --> 01:58:46.830
+Definición de superescalares.
+
+01:58:46.830 --> 01:58:51.330
+Se menciona la ventana de instrucciones y el reorder
+
+01:58:51.330 --> 01:58:52.170
+buffer.
+
+01:58:52.170 --> 01:58:53.730
+Se menciona la etapa de commits.
+
+01:58:53.730 --> 01:58:58.650
+Se menciona los conceptos de paralelismo a nivel de máquina
+
+01:58:58.650 --> 01:59:02.050
+y paralelismo a nivel de instrucción.
+
+01:59:02.050 --> 01:59:04.770
+O sea que esta clase tiene muchísima información que está,
+
+01:59:04.770 --> 01:59:07.890
+es adicional para que ustedes entiendan.
+
+01:59:07.890 --> 01:59:10.710
+De todo esto, lo más importante y lo que les vamos a preguntar
+
+01:59:10.710 --> 01:59:19.400
+probablemente es definiciones de superescalares, conceptos de,
+
+01:59:19.400 --> 01:59:19.900
+¿cuál es el?
+
+01:59:19.900 --> 01:59:22.720
+Paralelismo a nivel de máquina, paralelismo a nivel de instrucción
+
+01:59:22.720 --> 01:59:26.080
+y las estructuras de hardware, ventana de instrucciones y
+
+01:59:26.080 --> 01:59:30.070
+reorder buffer.
+
+01:59:30.070 --> 01:59:31.870
+Si se fijan, es casi todo lo que vimos.
+
+01:59:31.870 --> 01:59:38.330
+Pero quería aclarar que no les vamos a poner, por ejemplo,
+
+01:59:38.330 --> 01:59:42.890
+un ejercicio donde les demos un pedazo de código y les digamos,
+
+01:59:42.890 --> 01:59:48.290
+bueno, díganme cómo ejecuta esto en el pipeline en cuestión.
+
+01:59:48.290 --> 01:59:51.990
+Pretendemos un nivel de entendimiento conceptual.
+
+01:59:51.990 --> 01:59:56.680
+¿Alguien no ha dicho todo esto?
+
+01:59:56.680 --> 02:00:00.000
+¿Preguntas sobre la parte de ejecución especulativa?
+
+02:00:00.980 --> 02:00:29.590
+Es muy similar porque, claro, vos todo lo que cargas a partir de acá, no es que cargas un, podías hacerlo, una de las técnicas que vieron en la clase pasada, dice múltiples flujos, es decir, ir manteniendo instrucciones a la vez entre lo que un salto no tomado y el salto tomado y ejecutarse en paralelo.
+
+02:00:29.590 --> 02:00:32.930
+Hacer eso es re complicado con esto que vimos ahora.
+
+02:00:33.390 --> 02:00:38.670
+O sea, que lo normal sería predecir que el salto no se toma y cargar todas instrucciones como asumiendo que no se toma.
+
+02:00:39.850 --> 02:00:43.990
+Si a partir de ahí deducís que tenías que tomar el salto, simplemente rompes todo y listo.
+
+02:00:44.330 --> 02:00:45.270
+Es como que te das una interrupción.
+
+02:00:46.750 --> 02:00:51.190
+Lo que quise decir es que, bueno, sí, hay variaciones que te pueden complicar más la vida, pero lo normal es que sea así.
+
+02:00:55.360 --> 02:00:55.800
+¿Más preguntas?
+
+02:00:59.060 --> 02:01:00.520
+Bueno, no voy a explicar el algoritmo de Tomasulo.
+
+02:01:00.520 --> 02:01:04.920
+Tomasulo es otro hardware donde simplemente hay unas diapos que contesta.
+
+02:01:05.220 --> 02:01:10.220
+Te explican que es la misma idea, pero con lógica un poco distribuida.
+
+02:01:11.540 --> 02:01:21.840
+No hay una lógica centralizada en etapa de codificación que resuelva todo, sino que se van calculando y resolviendo los problemas a medida que se avanza en el pipeline.
+
+02:01:22.400 --> 02:01:23.960
+Son cuatro diapos y está explicado muy por arriba.
+
+02:01:24.600 --> 02:01:26.520
+Leanlo y listo.
+
+02:01:28.860 --> 02:01:30.000
+Los dejo ir si no tienen más preguntas.
+

@@ -1,0 +1,6779 @@
+WEBVTT
+
+00:00:01.870 --> 00:00:05.295
+Bueno, hoy vamos a arrancar con los temas
+del curso.
+
+00:00:07.659 --> 00:00:09.281
+Hoy nos tocan dos temas que en realidad
+
+00:00:11.084 --> 00:00:14.809
+podríamos decir son herramientas que
+ustedes van a utilizar.
+
+00:00:15.811 --> 00:00:20.258
+Digamos, no es algo específico que se
+va...
+
+00:00:20.398 --> 00:00:24.965
+El primer tema en particular es algo que
+lo van a tener que usar todo el curso y
+
+00:00:26.547 --> 00:00:30.493
+es algo a lo cual tenemos que
+familiarizarnos y acostumbrarnos.
+
+00:00:30.845 --> 00:00:31.466
+Porque
+
+00:00:32.807 --> 00:00:36.710
+si no, va a ser muy difícil que ustedes
+puedan hacer nada, básicamente.
+
+00:00:37.371 --> 00:00:43.115
+El segundo tema que vamos a tocar también
+el día de hoy nos prepara a un tema de los
+
+00:00:43.175 --> 00:00:46.919
+más importantes que hay en el curso que va
+a ser tratado la semana que viene.
+
+00:00:47.019 --> 00:00:50.822
+Las dos clases la semana que viene vamos a
+hablar de representación interna de datos,
+
+00:00:51.502 --> 00:00:58.308
+que es uno de los temas álgidos que tiene
+esta asignatura por una razón bastante
+
+00:00:59.269 --> 00:01:00.430
+paradójica.
+
+00:01:00.798 --> 00:01:01.699
+Parece muy fácil,
+
+00:01:03.021 --> 00:01:03.342
+pero
+
+00:01:05.044 --> 00:01:09.451
+aprenderlo, es decir, internalizar y
+entender de qué estoy hablando cuando
+
+00:01:09.491 --> 00:01:13.177
+hablo de representación interna de datos,
+no es sencillo.
+
+00:01:14.058 --> 00:01:20.588
+Y hay problemas que cometen profesionales,
+inclusive profesionales con trayectoria,
+
+00:01:21.409 --> 00:01:25.135
+por no haber, de alguna forma, presentado
+
+00:01:25.604 --> 00:01:31.258
+captado el concepto de qué significa
+representar cosas en las computadoras.
+
+00:01:33.022 --> 00:01:37.653
+Entonces, vamos a arrancar primero con esa
+herramienta que básicamente vamos a hablar
+
+00:01:37.754 --> 00:01:37.874
+de
+
+00:01:39.257 --> 00:01:40.440
+sistemas de numeración.
+
+00:01:56.114 --> 00:02:02.121
+Los sistemas de numeración es algo que
+ustedes ya han estudiado, ¿no?
+
+00:02:02.141 --> 00:02:05.545
+Posiblemente lo más cercano en el tiempo
+haya sido en el liceo, donde
+
+00:02:07.107 --> 00:02:09.310
+seguramente vieron el tema sistemas de
+numeración.
+
+00:02:09.330 --> 00:02:14.035
+¿Y por qué tenemos que traerlo acá en
+arquitectura de computadoras?
+
+00:02:14.055 --> 00:02:16.098
+Bueno, porque en realidad tenemos un
+problema.
+
+00:02:17.559 --> 00:02:23.647
+El sistema de numeración, por excelencia
+que sabemos manejar los humanos, que es el
+
+00:02:23.687 --> 00:02:24.788
+sistema decimal,
+
+00:02:26.033 --> 00:02:31.180
+no es el sistema que sabe usar en forma
+nativa las computadoras, con lo cual
+
+00:02:31.280 --> 00:02:37.730
+necesitamos de alguna manera aprender el
+sistema de numeración en
+
+00:02:38.431 --> 00:02:42.597
+que trabajan las computadoras para poder
+interactuar con ellas apropiadamente.
+
+00:02:46.322 --> 00:02:47.103
+A ver, en la historia
+
+00:02:48.385 --> 00:02:52.410
+de la humanidad, ustedes pueden ver en las
+notas, han existido distintos tipos de
+
+00:02:52.471 --> 00:02:53.492
+sistemas de numeración,
+
+00:02:54.552 --> 00:02:59.116
+de los cuales finalmente la humanidad
+decantó por el sistema decimal.
+
+00:03:00.918 --> 00:03:06.162
+¿Alguien sabe por qué el sistema decimal
+es el sistema en el cual todos estamos
+
+00:03:06.202 --> 00:03:07.023
+acostumbrados a trabajar?
+
+00:03:09.005 --> 00:03:09.325
+Exacto.
+
+00:03:10.346 --> 00:03:11.947
+Porque tenemos 10 dedos.
+
+00:03:13.669 --> 00:03:16.872
+Y entonces a alguien se le ocurrió en un
+momento que se podía usar eso
+
+00:03:18.893 --> 00:03:24.238
+como base de un sistema de numeración que,
+en esencia,
+
+00:03:24.303 --> 00:03:30.192
+Es un sistema de numeración lo que se
+llama posicional, de base y posicional.
+
+00:03:30.212 --> 00:03:31.153
+¿Por qué?
+
+00:03:31.393 --> 00:03:36.120
+Porque lo que hago es representar,
+expresar, sería la palabra más apropiada,
+
+00:03:36.140 --> 00:03:40.647
+expresar los números como una colección
+ordenada de
+
+00:03:41.929 --> 00:03:48.218
+símbolos que se llaman dígitos, en este
+caso dígitos decimales que son del 0 al 9.
+
+00:03:48.434 --> 00:03:54.103
+y que en función de la posición que ocupa
+cada uno de los dígitos va a tener un
+
+00:03:54.163 --> 00:03:57.949
+cierto peso en la conformación del número
+que expresa.
+
+00:03:58.971 --> 00:04:04.560
+Porque en el fondo, los sistemas
+posicionales de base, el número n que yo
+
+00:04:04.620 --> 00:04:08.066
+quiero representar termina siendo algo así
+como
+
+00:04:09.408 --> 00:04:12.874
+el enésimo dígito por b a la
+
+00:04:14.196 --> 00:04:14.256
+n-1
+
+00:04:14.658 --> 00:04:22.072
+más y así hasta el dígito 1 por b a la 1
+más el
+
+00:04:22.152 --> 00:04:26.600
+dígito 0 por b a la 0, siendo b la base.
+
+00:04:29.305 --> 00:04:35.016
+Cuando la base es 10, estamos hablando del
+sistema decimal.
+
+00:04:35.577 --> 00:04:38.522
+Cuando yo escribo 123,
+
+00:04:39.211 --> 00:04:44.683
+En realidad estoy expresando un número que
+se conforma por 1
+
+00:04:45.886 --> 00:04:52.861
+por 10 a la 2, más 1 por 10 a la 1, más 2,
+
+00:04:53.603 --> 00:04:53.743
+perdón.
+
+00:04:54.280 --> 00:04:59.445
+Más 2 por 10 a la 1, más 3 por 10 a la 0.
+
+00:04:59.465 --> 00:05:00.246
+¿No?
+
+00:05:00.266 --> 00:05:02.588
+10 a la 0 es 1.
+
+00:05:02.608 --> 00:05:04.450
+10 a la 1 es 10.
+
+00:05:04.470 --> 00:05:06.151
+10 a la 2 es 100.
+
+00:05:06.692 --> 00:05:09.394
+Entonces esto es 100 más 20 más 3.
+
+00:05:09.414 --> 00:05:09.875
+123.
+
+00:05:09.895 --> 00:05:12.497
+¿OK?
+
+00:05:12.517 --> 00:05:17.522
+Esa es la base de nuestro sistema decimal.
+
+00:05:17.542 --> 00:05:18.423
+¿Cuál es el problema?
+
+00:05:18.443 --> 00:05:23.528
+¿Por qué las computadoras no usan el
+sistema decimal y nos dejamos embromar?
+
+00:05:24.757 --> 00:05:29.664
+Bueno, de hecho, si ustedes se acuerdan,
+en la clase anterior que vimos la historia
+
+00:05:29.724 --> 00:05:35.392
+de las computadoras, una de las primeras
+grandes calculadoras electrónicas, la
+
+00:05:35.453 --> 00:05:38.557
+ENIAC, ¿se acuerdan que dijimos que era
+decimal?
+
+00:05:39.759 --> 00:05:42.603
+O sea, trabajaba efectivamente en base 10.
+
+00:05:43.925 --> 00:05:49.353
+Sin embargo, las computadoras que le
+sucedieron pasaron a ser binarias.
+
+00:05:51.196 --> 00:05:53.599
+Pasan a trabajar en base 2.
+
+00:05:54.608 --> 00:05:56.130
+En base 2, si ustedes se fijan,
+
+00:05:57.552 --> 00:06:01.878
+la cantidad de dígitos, la cantidad de
+símbolos que yo necesito para expresar los
+
+00:06:01.959 --> 00:06:03.240
+números, coincide con qué.
+
+00:06:11.633 --> 00:06:14.577
+Con... O sea, la cantidad de dígitos
+distintos, la cantidad de símbolos
+
+00:06:14.637 --> 00:06:17.261
+distintos que necesito para expresar un
+número, una base.
+
+00:06:17.281 --> 00:06:20.305
+¿Perdón?
+
+00:06:20.325 --> 00:06:22.388
+No, pero en general...
+
+00:06:22.520 --> 00:06:26.966
+En una cierta base, para expresar un
+número en una cierta base, ¿qué cantidad
+
+00:06:27.006 --> 00:06:31.492
+de dígitos preciso de símbolos distintos?
+
+00:06:31.512 --> 00:06:34.856
+No.
+
+00:06:34.876 --> 00:06:39.282
+Sí, pero en general, para representar
+cualquier número, la colección de dígitos,
+
+00:06:39.302 --> 00:06:39.783
+¿cuántos son?
+
+00:06:42.747 --> 00:06:43.307
+¿Qué es la base?
+
+00:06:43.328 --> 00:06:43.828
+Exactamente.
+
+00:06:44.149 --> 00:06:46.452
+En base 10 tenemos 10 símbolos, del 0 al
+9.
+
+00:06:46.832 --> 00:06:48.074
+En base 2, ¿cuántos tenemos?
+
+00:06:49.215 --> 00:06:49.936
+Dos.
+
+00:06:49.956 --> 00:06:51.278
+El 0 y el 1.
+
+00:06:53.131 --> 00:06:59.059
+Bien, ¿a alguien se le ocurre, a alguien
+tiene alguna idea por qué, digamos, el
+
+00:06:59.119 --> 00:07:03.445
+desarrollo tecnológico de las computadoras
+fueron hacia computadoras que trabajaran
+
+00:07:03.505 --> 00:07:03.845
+en base 2?
+
+00:07:03.925 --> 00:07:04.025
+O
+
+00:07:05.527 --> 00:07:06.869
+llamadas computadoras binarias.
+
+00:07:10.434 --> 00:07:12.997
+Sí, viene por ahí.
+
+00:07:13.017 --> 00:07:14.099
+Por la electrónica en sí.
+
+00:07:14.119 --> 00:07:14.519
+¿Por qué?
+
+00:07:16.322 --> 00:07:16.842
+Exacto.
+
+00:07:17.203 --> 00:07:18.845
+Porque genera menos errores.
+
+00:07:18.985 --> 00:07:19.746
+¿Cuál es el tema?
+
+00:07:20.401 --> 00:07:27.715
+Las computadoras para trabajar terminan de
+alguna manera traduciendo estos
+
+00:07:28.356 --> 00:07:34.868
+símbolos, estos números o lo que sea, los
+terminan traduciendo a alguna magnitud
+
+00:07:34.908 --> 00:07:36.992
+física con la cual voy a trabajar.
+
+00:07:38.137 --> 00:07:43.292
+Las computadoras, digamos, ahora si bien
+hay computadoras de otro tipo, las
+
+00:07:43.352 --> 00:07:49.008
+computadoras históricamente han trabajado
+con magnitudes eléctricas, corrientes o
+
+00:07:49.790 --> 00:07:50.332
+voltajes.
+
+00:07:51.876 --> 00:07:53.260
+¿Cuál es el problema con eso?
+
+00:07:53.746 --> 00:08:00.272
+que cuando yo digo, ok, el dígito 0
+corresponde a tal corriente, el dígito 1 a
+
+00:08:00.412 --> 00:08:03.855
+tal corriente, el dígito 2 a tal
+corriente, el dígito 3, o sea, si tengo,
+
+00:08:03.895 --> 00:08:11.122
+por ejemplo, 10 símbolos que representar
+en magnitudes físicas, tendré 10 niveles
+
+00:08:11.462 --> 00:08:14.685
+distintos de la magnitud física, por
+ejemplo, la corriente,
+
+00:08:15.966 --> 00:08:19.369
+requeridos para poder representar esos
+dígitos.
+
+00:08:20.730 --> 00:08:23.753
+El problema que en el mundo físico,
+
+00:08:25.083 --> 00:08:27.645
+Las cosas no son perfectas, ¿no?
+
+00:08:27.665 --> 00:08:35.052
+Y tenemos problemas de ruidos, problemas
+de, digamos, degradaciones por
+
+00:08:35.072 --> 00:08:39.817
+pasar la información, pasar las señales
+eléctricas, las magnitudes eléctricas de
+
+00:08:39.857 --> 00:08:42.139
+un lugar a otro de las computadoras.
+
+00:08:42.159 --> 00:08:43.861
+Y entonces,
+
+00:08:45.582 --> 00:08:51.107
+las computadoras decimales son más
+difíciles de construir para que sean
+
+00:08:51.388 --> 00:08:53.790
+precisas, para que sean confiables.
+
+00:08:54.968 --> 00:08:59.555
+En cambio, en las computadoras binarias,
+como bien dijo el compañero, solamente
+
+00:08:59.635 --> 00:09:01.178
+existen dos situaciones.
+
+00:09:01.979 --> 00:09:04.403
+Es abierto, cerrado.
+
+00:09:04.783 --> 00:09:06.245
+Prendido, apagado.
+
+00:09:06.286 --> 00:09:13.577
+Es mucho más simple diferenciar esos dos
+estados de la magnitud física
+
+00:09:13.697 --> 00:09:15.680
+que elijo para construir la computadora y,
+
+00:09:17.162 --> 00:09:22.731
+por lo tanto, me permite construir
+máquinas mucho más confiables.
+
+00:09:23.116 --> 00:09:28.305
+De ahí que desde fines de la década del,
+básicamente la década del 50,
+
+00:09:29.847 --> 00:09:36.859
+las computadoras tendieron a ser binarias
+y hoy por hoy todas las computadoras son
+
+00:09:36.939 --> 00:09:37.400
+binarias.
+
+00:09:38.622 --> 00:09:46.155
+Porque de esa manera es más sencillo
+construir computadoras confiables,
+
+00:09:46.776 --> 00:09:46.976
+¿no?
+
+00:09:46.996 --> 00:09:49.360
+Que no fallen, ¿ok?
+
+00:09:50.200 --> 00:09:52.943
+Un concepto que es importante, lo vamos a
+repetir.
+
+00:09:58.409 --> 00:09:59.290
+El software,
+
+00:10:01.012 --> 00:10:05.237
+los programas, las aplicaciones, todo lo
+que ustedes van a aprender durante la
+
+00:10:05.297 --> 00:10:11.283
+carrera, a diseñar, a construir, a
+gestionar, termina ejecutándose, termina
+
+00:10:13.065 --> 00:10:14.807
+teniendo una expresión.
+
+00:10:15.378 --> 00:10:20.225
+en hardware, en máquinas, que son las que
+van a ejecutar esos programas.
+
+00:10:21.507 --> 00:10:23.790
+Las máquinas están construidas en el mundo
+físico.
+
+00:10:26.113 --> 00:10:30.619
+El software, digamos, podrá ser desde el
+punto de vista lógico perfecto y
+
+00:10:31.981 --> 00:10:37.749
+dar resultados consistentes siempre a
+nivel lógico, si está bien programado, si
+
+00:10:37.769 --> 00:10:39.091
+está bien diseñado y programado.
+
+00:10:39.892 --> 00:10:44.659
+Pero puede fallar, porque en el hardware
+nos enfrentamos con el mundo físico.
+
+00:10:44.757 --> 00:10:45.678
+El mundo físico no
+
+00:10:49.062 --> 00:10:52.325
+es confiable, no es 100% confiable.
+
+00:10:53.226 --> 00:11:00.274
+Y por lo tanto, un consejo, nunca diseñen
+un sistema asumiendo que nada
+
+00:11:00.555 --> 00:11:01.295
+va a fallar.
+
+00:11:02.717 --> 00:11:07.442
+Es la puerta al fracaso.
+
+00:11:07.462 --> 00:11:12.688
+Bien, entonces, de ahí viene el concepto
+de por qué son binarias las computadoras.
+
+00:11:13.968 --> 00:11:16.150
+Y bueno, una vez que son binarias tenemos
+un problema.
+
+00:11:16.230 --> 00:11:19.913
+Nosotros hablamos en base 10, las
+computadoras hablan en base 2.
+
+00:11:20.013 --> 00:11:24.737
+Entonces, obviamente nos vamos a tener que
+acostumbrar a movernos entre esas dos
+
+00:11:24.777 --> 00:11:25.138
+bases.
+
+00:11:25.938 --> 00:11:26.058
+¿No?
+
+00:11:26.659 --> 00:11:27.279
+Por ejemplo,
+
+00:11:30.182 --> 00:11:35.226
+en base 2, 1, 0, 1.
+
+00:11:35.246 --> 00:11:36.227
+¿Qué número es?
+
+00:11:37.668 --> 00:11:43.333
+Es 5, porque es 1 por 2 a la 2 más...
+
+00:11:43.550 --> 00:11:48.776
+0 por 2 a la 1 más 1 por 2 a la 0.
+
+00:11:49.397 --> 00:11:53.662
+Y esto, que es en base 2,
+
+00:11:55.104 --> 00:11:58.568
+es igual a 5 en base 10.
+
+00:11:59.970 --> 00:12:00.570
+En realidad,
+
+00:12:02.092 --> 00:12:08.680
+cuando nosotros anotamos así, este número
+asumimos siempre que está en base 10,
+
+00:12:09.341 --> 00:12:10.502
+por convención.
+
+00:12:10.853 --> 00:12:15.620
+Y en realidad, cuando decimos que en 5
+base 10, directamente ponemos 5.
+
+00:12:15.720 --> 00:12:21.047
+Si no aclaramos en qué base está
+expresado, asumimos siempre que es la base
+
+00:12:21.067 --> 00:12:21.328
+10.
+
+00:12:22.129 --> 00:12:23.751
+Es la base natural para nosotros.
+
+00:12:24.632 --> 00:12:24.812
+¿Ok?
+
+00:12:26.675 --> 00:12:28.277
+Pero fíjense en que la idea es la misma.
+
+00:12:30.040 --> 00:12:34.586
+Punto importante.
+
+00:12:34.606 --> 00:12:37.570
+Para acostumbrarnos a esto, vamos a tener
+que
+
+00:12:38.191 --> 00:12:40.880
+practicar cómo pasar de una base a otra.
+
+00:12:42.224 --> 00:12:48.485
+Cómo hacer un número que tengo expresado
+en base 10 para pasar a base 2 y para de
+
+00:12:48.525 --> 00:12:51.053
+base 2 pasarlo a base 10.
+
+00:12:54.509 --> 00:12:58.614
+Nosotros acá vamos a hacer los ejemplos
+con números enteros.
+
+00:12:58.674 --> 00:13:03.039
+Después en el práctico ustedes van a tener
+posibilidad de extender eso.
+
+00:13:03.079 --> 00:13:05.061
+Están las notas también si quieren leerla.
+
+00:13:05.782 --> 00:13:07.424
+Extenderlo a números fraccionales.
+
+00:13:07.965 --> 00:13:09.266
+Números con punto, digamos.
+
+00:13:09.426 --> 00:13:11.329
+Con punto decimal o con punto binario.
+
+00:13:12.150 --> 00:13:14.432
+Pero la idea es la misma.
+
+00:13:14.472 --> 00:13:15.473
+Lo más sencillo
+
+00:13:16.675 --> 00:13:17.536
+es pasar
+
+00:13:18.837 --> 00:13:22.862
+un número expresado en una base distinta
+de 10 a la base 10.
+
+00:13:23.618 --> 00:13:25.220
+Ese es el ejemplo más sencillo.
+
+00:13:25.821 --> 00:13:26.983
+Es el algoritmo más sencillo.
+
+00:13:27.003 --> 00:13:27.884
+¿Cómo lo harían ustedes?
+
+00:13:30.688 --> 00:13:33.573
+¿Cómo pasarían ustedes un número expresado
+en base 2 a base 10?
+
+00:13:34.694 --> 00:13:37.859
+Que sería el caso de una base distinta de
+10 a base 10.
+
+00:13:44.589 --> 00:13:45.530
+Es hacer lo que hicimos recién.
+
+00:13:46.231 --> 00:13:46.712
+¿No?
+
+00:13:46.732 --> 00:13:49.356
+O sea, es expresar esto que se llama el...
+
+00:13:50.078 --> 00:13:53.635
+el polinomio característico del número, o
+sea, la expresión característica del
+
+00:13:53.695 --> 00:13:55.383
+número, y evaluar eso.
+
+00:13:55.423 --> 00:13:58.317
+Entonces, si el número que tengo es, por
+ejemplo...
+
+00:13:58.516 --> 00:14:01.580
+1, 1, 1, 0, 1.
+
+00:14:02.281 --> 00:14:08.529
+Y entonces haré, bueno, esto es 1 por 2 a
+la 0, 1, 2, 3, 4, a la 4.
+
+00:14:08.730 --> 00:14:16.340
+Más 1 por 2 a la 3, más 1 por 2 a la 2,
+más 0
+
+00:14:16.520 --> 00:14:20.024
+por 2 a la 1, más 1 por 2 a la 0.
+
+00:14:21.867 --> 00:14:22.428
+Entonces,
+
+00:14:24.791 --> 00:14:27.274
+para que esto sea ágil, para que esto
+sea...
+
+00:14:27.963 --> 00:14:32.288
+más o menos fácil de hacer, lo que uno
+tiene que memorizar, ¿qué son?
+
+00:14:32.308 --> 00:14:33.369
+Las potencias de 2.
+
+00:14:35.051 --> 00:14:40.198
+Y normalmente tenemos que memorizar,
+razonablemente, hasta la potencia de 2 a
+
+00:14:40.218 --> 00:14:45.464
+la 8, que es típicamente 8 bits, que es un
+byte, que es lo que normalmente tenemos
+
+00:14:47.386 --> 00:14:49.208
+que convertir.
+
+00:14:49.228 --> 00:14:49.889
+Y repasemos.
+
+00:14:50.590 --> 00:14:51.171
+2 a la 0.
+
+00:14:53.974 --> 00:14:54.835
+1.
+
+00:14:54.855 --> 00:14:55.776
+2 a la 1.
+
+00:14:56.296 --> 00:14:56.877
+2.
+
+00:14:56.897 --> 00:14:58.379
+2 a la 2, 4.
+
+00:14:58.399 --> 00:15:00.142
+2 a la 3, 8.
+
+00:15:00.403 --> 00:15:01.064
+2 a la 4, 16.
+
+00:15:01.084 --> 00:15:03.107
+2 a la 5, 32.
+
+00:15:03.127 --> 00:15:04.429
+2 a la 6, 64.
+
+00:15:04.449 --> 00:15:07.494
+2 a la 7, 128.
+
+00:15:07.514 --> 00:15:10.459
+2 a la 8, 256.
+
+00:15:10.479 --> 00:15:13.244
+2 a la 16.
+
+00:15:16.589 --> 00:15:18.372
+Me salté algunos.
+
+00:15:18.392 --> 00:15:18.993
+2 a la 10,
+
+00:15:20.676 --> 00:15:21.898
+1024.
+
+00:15:22.722 --> 00:15:24.564
+Y ahí más o menos uno ubica.
+
+00:15:24.584 --> 00:15:26.446
+2 a la 14, entonces, ¿qué sería?
+
+00:15:30.770 --> 00:15:31.811
+Multiplicado por 16.
+
+00:15:32.652 --> 00:15:36.916
+Son 16 por 1.024, que es, si no me
+equivoco, si no me fallo la memoria,
+
+00:15:36.936 --> 00:15:38.537
+16.536.
+
+00:15:38.557 --> 00:15:38.577
+2
+
+00:15:40.739 --> 00:15:42.982
+a la 15 es 32.768.
+
+00:15:43.382 --> 00:15:45.925
+Y 2 a la 16 es
+
+00:15:47.246 --> 00:15:50.569
+eso por 2, que da 65.000.
+
+00:15:51.190 --> 00:15:52.252
+Le dije mal, es de 16.
+
+00:15:52.272 --> 00:15:54.636
+16, no, ¿qué es 16?
+
+00:15:55.177 --> 00:15:57.401
+7, 8, no, 16, 3, 84.
+
+00:15:57.421 --> 00:16:01.007
+32, 7, 6, 8 y 65, 536.
+
+00:16:01.027 --> 00:16:01.588
+Esto será 16.
+
+00:16:01.608 --> 00:16:02.750
+¿Ok?
+
+00:16:05.615 --> 00:16:09.382
+Entonces, lo único que tenemos que hacer
+
+00:16:11.285 --> 00:16:16.354
+es memorizar esas potencias, ya con
+memorizarlas hasta...
+
+00:16:17.228 --> 00:16:23.095
+Hasta la de 8, ya con eso, o sea, de 2 a
+la 0 a 2 a la 7, ya con eso se maneja bien
+
+00:16:23.175 --> 00:16:25.958
+porque también uno tiene 16 bits.
+
+00:16:25.978 --> 00:16:30.383
+Puede hacer de que en realidad se paga la
+parte alta, ¿no?
+
+00:16:30.784 --> 00:16:32.726
+Y la parte alta tiene 8 bits.
+
+00:16:33.206 --> 00:16:37.671
+Lo convierto memorizando las potencias
+hasta la potencia de 7.
+
+00:16:38.432 --> 00:16:42.757
+Lo multiplico por 256 y le sumo la parte
+de abajo y me da, ¿no?
+
+00:16:43.438 --> 00:16:45.160
+La multiplicación la haré a mano.
+
+00:16:45.612 --> 00:16:49.976
+si estoy en el examen que no puedo usar
+calculadora o la haré con calculadora si
+
+00:16:50.056 --> 00:16:53.199
+estoy en mi casa.
+
+00:16:53.219 --> 00:16:56.082
+Bien, entonces.
+
+00:16:56.102 --> 00:16:57.103
+Esta es la parte sencilla.
+
+00:16:57.883 --> 00:16:59.645
+Esto es el más fácil, ¿no?
+
+00:16:59.705 --> 00:17:04.830
+Porque en definitiva es arrancar a
+expresar potencias de 2 y hacer la cuenta
+
+00:17:05.150 --> 00:17:05.831
+en base 10.
+
+00:17:05.851 --> 00:17:12.717
+¿Cómo haríamos para pasar de base a 10 a
+base 2?
+
+00:17:13.618 --> 00:17:15.079
+O sea, el proceso inverso de este.
+
+00:17:18.383 --> 00:17:20.285
+Exacto.
+
+00:17:20.305 --> 00:17:21.746
+Si nosotros observamos, en
+
+00:17:23.088 --> 00:17:23.568
+realidad,
+
+00:17:24.769 --> 00:17:27.672
+que lo que queremos conseguir es esto.
+
+00:17:29.854 --> 00:17:36.061
+O sea, si nosotros nos digan este número,
+que este número es 16, más 8 es 24, más 4
+
+00:17:36.301 --> 00:17:37.883
+es 28, 29.
+
+00:17:38.063 --> 00:17:39.344
+Este número es 29.
+
+00:17:41.246 --> 00:17:45.370
+Si nos dijeran convertirme 29 a base 2,
+
+00:17:48.421 --> 00:17:50.403
+Lo que yo puedo hacer es
+
+00:17:51.865 --> 00:17:53.808
+plantear que el número 29
+
+00:17:55.069 --> 00:17:55.470
+en base 2
+
+00:17:57.772 --> 00:17:59.334
+va a dar algo por el estilo.
+
+00:18:00.135 --> 00:18:01.917
+Va a dar algo que va a ser
+
+00:18:03.219 --> 00:18:09.387
+de 4, 2 a la 4, más de 3, 2 a la 3,
+
+00:18:10.708 --> 00:18:13.011
+más de 2, 2 a la 2, más...
+
+00:18:13.683 --> 00:18:19.970
+De 1, 2 a la 1, más de 0, 2 a la 0.
+
+00:18:19.990 --> 00:18:20.071
+Y
+
+00:18:22.373 --> 00:18:27.239
+el problema consiste en conseguir los
+valores de 0, de 1, de 2, de 3 y de 4.
+
+00:18:29.021 --> 00:18:30.102
+Ahora, si observamos
+
+00:18:33.246 --> 00:18:38.172
+que esto se puede expresar como 2 por...
+
+00:18:38.843 --> 00:18:45.755
+De 4, 2 a la 3, más de 3, 2, acá 2 a la 2,
+
+00:18:46.235 --> 00:18:53.087
+más de 2, 2 a la 1, más de 1, 2 a la 0,
+más
+
+00:18:55.531 --> 00:18:56.052
+de 0.
+
+00:18:58.456 --> 00:19:03.484
+Como bien señaló el compañero aquí, ¿cómo
+encuentro de 0?
+
+00:19:05.708 --> 00:19:10.214
+D0 es el resto de la división entera entre
+2.
+
+00:19:10.234 --> 00:19:13.819
+¿Se acuerdan que una división entera es
+
+00:19:15.721 --> 00:19:18.785
+el cociente por el divisor más el resto?
+
+00:19:20.627 --> 00:19:26.295
+Acá el divisor es 2, el cociente va a ser
+este y el resto va a ser D0.
+
+00:19:27.496 --> 00:19:28.498
+Ahora, ese mismo truco
+
+00:19:29.799 --> 00:19:32.223
+lo puedo aplicar acá.
+
+00:19:32.243 --> 00:19:34.045
+Divido de vuelta entre 2.
+
+00:19:34.919 --> 00:19:35.700
+¿Y qué me va a dar?
+
+00:19:36.420 --> 00:19:41.025
+El resto de esa división entre 2 me va a
+dar de 1.
+
+00:19:42.987 --> 00:19:45.269
+Y así continúo hasta qué momento.
+
+00:19:47.751 --> 00:19:48.913
+Continúo hasta que me dé 0.
+
+00:19:51.335 --> 00:19:56.660
+Cuando el cociente me da 0, cuando ya no
+tengo más, el último dígito es de 4.
+
+00:19:58.322 --> 00:20:02.266
+Y entonces, lo que tengo que hacer es,
+claro, hago todas las divisiones una tras
+
+00:20:02.346 --> 00:20:02.766
+otra.
+
+00:20:03.758 --> 00:20:06.101
+Y después tengo que armar el número al
+revés.
+
+00:20:06.421 --> 00:20:11.268
+Porque el primer dígito que obtuve en la
+primera división, el primer resto, es el
+
+00:20:11.388 --> 00:20:12.249
+menos significativo
+
+00:20:16.294 --> 00:20:16.514
+del número.
+
+00:20:16.534 --> 00:20:21.661
+Entonces, estos son los dos algoritmos
+esenciales
+
+00:20:23.183 --> 00:20:27.589
+para movernos entre la base 10 y la base
+2.
+
+00:20:29.511 --> 00:20:30.913
+Hoy ya se publicó, sí.
+
+00:20:32.935 --> 00:20:35.379
+No, no, que hoy ya se publicó el práctico
+cero.
+
+00:20:35.579 --> 00:20:39.405
+El práctico cero es un práctico para que
+ustedes ejerciten la conversión entre
+
+00:20:39.466 --> 00:20:45.235
+bases y que se muevan, con lo cual los
+invito a trabajar en ese práctico y
+
+00:20:45.315 --> 00:20:46.457
+asistir la semana que viene.
+
+00:20:48.099 --> 00:20:56.052
+Esto es, a ver, es como si uno fuera a
+clase de análisis y, digamos,
+
+00:20:56.072 --> 00:20:59.197
+tiene que saber sumar, restar,
+multiplicar, dividir, ¿no?
+
+00:20:59.398 --> 00:21:00.259
+Porque si no...
+
+00:21:00.779 --> 00:21:02.361
+Si no tiene la herramienta básica, no
+puede.
+
+00:21:02.381 --> 00:21:02.761
+Bueno, acá.
+
+00:21:03.682 --> 00:21:04.343
+Esto es básico.
+
+00:21:05.284 --> 00:21:11.210
+Si ustedes no dominan la conversión entre
+bases, van a encontrar dificultades serias
+
+00:21:11.230 --> 00:21:12.832
+en el desarrollo del curso.
+
+00:21:13.032 --> 00:21:18.338
+Por eso los invito a practicar, a
+ejercitarse y a que esto se convierta en
+
+00:21:18.378 --> 00:21:19.259
+algo natural.
+
+00:21:20.040 --> 00:21:24.544
+Al final del día, esto uno aprende y es
+muy fácil hacerlo.
+
+00:21:24.865 --> 00:21:25.065
+Sí.
+
+00:21:39.473 --> 00:21:45.101
+Sí.
+
+00:21:45.121 --> 00:21:46.443
+Está bien.
+
+00:21:46.463 --> 00:21:50.268
+Lo haces diciendo, OK, me acuerdo cuáles
+son las potencias de 2 y
+
+00:21:51.730 --> 00:21:52.571
+digo, y voy restándole.
+
+00:21:53.292 --> 00:21:55.815
+Me quedo, OK, esto dividido 16 da.
+
+00:21:57.177 --> 00:21:58.479
+Entonces hago
+
+00:22:01.683 --> 00:22:01.744
+un.
+
+00:22:01.764 --> 00:22:02.465
+Sí, le restás 16.
+
+00:22:02.485 --> 00:22:03.806
+Está bien.
+
+00:22:03.826 --> 00:22:03.886
+Sí.
+
+00:22:03.907 --> 00:22:04.507
+Está bien.
+
+00:22:04.527 --> 00:22:05.389
+Y lo vas haciendo.
+
+00:22:05.409 --> 00:22:06.370
+O sea, tenés un 1 ahí.
+
+00:22:07.011 --> 00:22:08.653
+Ya obtuviste el primer número.
+
+00:22:09.292 --> 00:22:11.515
+que es 1 por 2 por 16, ¿no?
+
+00:22:12.116 --> 00:22:14.139
+Te queda 13 y ahí es ahí para abajo.
+
+00:22:14.380 --> 00:22:15.521
+Sí, sí.
+
+00:22:15.541 --> 00:22:19.047
+Se puede hacer así también.
+
+00:22:19.067 --> 00:22:19.387
+No hay problema.
+
+00:22:19.407 --> 00:22:19.487
+¿Ok?
+
+00:22:19.507 --> 00:22:27.740
+Sí.
+
+00:22:27.760 --> 00:22:28.040
+Sí.
+
+00:22:29.643 --> 00:22:35.612
+Vamos a analizar eso porque eso nos va a
+permitir trabajar con representaciones,
+
+00:22:35.652 --> 00:22:37.054
+que es el tema de la semana que viene.
+
+00:22:37.743 --> 00:22:42.969
+Lo que vos, en ese caso, ese es el mismo
+algoritmo, después vamos a verlo, es el
+
+00:22:42.989 --> 00:22:49.535
+mismo algoritmo que aprendiste en la
+escuela.
+
+00:22:49.555 --> 00:22:53.219
+Pero acá, esto, digamos, lo que tiene que
+ver con el sistema de animación es cómo
+
+00:22:53.319 --> 00:22:57.003
+convertir de bases, porque naturalmente
+vos en algún momento vas a tener un número
+
+00:22:57.023 --> 00:23:01.288
+en decimal y llevarlo a la máquina, o vas
+a tener un número que te devuelve la
+
+00:23:01.348 --> 00:23:06.113
+máquina y vas a querer conocer ese número,
+qué significa en algo más entendible, ¿no?
+
+00:23:06.548 --> 00:23:08.651
+Si nosotros de chiquitos aprendiéramos en
+base 2,
+
+00:23:11.176 --> 00:23:12.798
+manejaríamos la base 2 de forma nativa.
+
+00:23:12.938 --> 00:23:14.321
+Pero no, aprendimos la base 10.
+
+00:23:14.541 --> 00:23:17.927
+Entonces, tenemos que acostumbrarnos a
+ejercitarnos.
+
+00:23:20.551 --> 00:23:20.972
+Ahora bien,
+
+00:23:23.155 --> 00:23:24.497
+esto de la base 2 está muy linda.
+
+00:23:26.000 --> 00:23:29.305
+Las computadoras trabajan en eso, son más
+confiables, está todo fantástico.
+
+00:23:30.066 --> 00:23:31.729
+Pero tiene un pequeño inconveniente.
+
+00:23:34.460 --> 00:23:36.262
+¿Cuál es ese inconveniente?
+
+00:23:36.282 --> 00:23:41.709
+Bueno, que cada vez que quiero expresar un
+número necesito una chorrera de bits, los
+
+00:23:41.930 --> 00:23:44.813
+binary digits, los dígitos binarios, el 0
+y el 1.
+
+00:23:46.095 --> 00:23:48.118
+Fíjense en que 29 es 1, 1, 0, 1.
+
+00:23:48.138 --> 00:23:54.846
+256 es 1, 0, 0, 0, 0, 0, 0, 0.
+
+00:23:55.087 --> 00:24:02.456
+Enseguida los números son enormes,
+
+00:24:02.476 --> 00:24:03.758
+una cantidad de...
+
+00:24:04.987 --> 00:24:07.509
+unos y ceros, que se vuelve,
+
+00:24:09.311 --> 00:24:14.395
+digamos, como se dice, engorroso de
+escribir, de manejar.
+
+00:24:14.435 --> 00:24:18.138
+Entonces, hay dos bases y en particular
+una de ellas,
+
+00:24:19.559 --> 00:24:23.223
+antes se usaba bastante la base 8, pero
+ahora se usa básicamente la base 16,
+
+00:24:25.244 --> 00:24:30.389
+que viene en nuestro auxilio porque tiene
+una propiedad muy interesante, que es muy
+
+00:24:30.569 --> 00:24:34.352
+fácil pasar de base 2 a base 16.
+
+00:24:35.024 --> 00:24:42.272
+La base 16, ¿cuántos, o también llamada
+hexadecimal, cuántos símbolos
+
+00:24:42.392 --> 00:24:47.177
+precisa para, cuántos dígitos precisa para
+expresar sus números?
+
+00:24:48.719 --> 00:24:50.201
+16.
+
+00:24:50.221 --> 00:24:57.268
+Y los 16 que utiliza son el 0, el 1, el 2,
+el 3, el
+
+00:24:57.288 --> 00:25:01.453
+4, el 5, el 6, el 7,
+
+00:25:04.471 --> 00:25:06.173
+el 8, el 9,
+
+00:25:07.754 --> 00:25:14.821
+el A, B, C, D, E y F. Cuando
+
+00:25:14.861 --> 00:25:17.644
+se me acaban los dígitos decimales,
+
+00:25:19.265 --> 00:25:20.206
+ahí comparte
+
+00:25:21.628 --> 00:25:27.153
+los símbolos con el sistema decimal, lo
+que hace es agregar seis letras.
+
+00:25:27.193 --> 00:25:34.360
+A, B, C, D, E, F. ¿Y cuál es la propiedad
+interesante?
+
+00:25:35.302 --> 00:25:42.076
+Como 16 es potencia de 2, ¿cómo hago para
+pasar de
+
+00:25:42.317 --> 00:25:49.592
+un número escrito en base 2, expresado en
+base 2, a un número expresado en base 16?
+
+00:25:51.175 --> 00:25:52.197
+¿Qué harían ustedes?
+
+00:25:55.703 --> 00:26:00.570
+Agrupo de a cuatro dígitos a partir del
+menos significativo hacia la izquierda y
+
+00:26:01.251 --> 00:26:03.054
+voy traduciendo de a cuatro dígitos.
+
+00:26:03.074 --> 00:26:03.635
+¿Por qué?
+
+00:26:04.216 --> 00:26:10.806
+Y bueno, porque justamente, fíjense, el 2
+a la 4, esto es 16.
+
+00:26:11.527 --> 00:26:14.431
+Con lo cual, esto que está acá es
+
+00:26:15.933 --> 00:26:18.016
+lo que sea por 16 a la 0.
+
+00:26:18.036 --> 00:26:20.780
+¿No?
+
+00:26:20.800 --> 00:26:21.822
+¿Y cuántos dígitos son?
+
+00:26:22.263 --> 00:26:24.546
+Son 1, 2, 3, 4 dígitos.
+
+00:26:26.416 --> 00:26:29.860
+Para que esa conversión sea ágil, ¿qué
+tengo que memorizar?
+
+00:26:30.741 --> 00:26:37.689
+Tengo que memorizar los cuatro dígitos,
+los cuatro bits en base 2,
+
+00:26:38.290 --> 00:26:41.053
+correspondiente a cada uno de los dígitos
+hexadecimales.
+
+00:26:41.074 --> 00:26:44.898
+Y esa codificación, o esa relación, es
+así.
+
+00:26:44.918 --> 00:26:48.102
+Cero es, obviamente, cuatro ceros.
+
+00:26:48.122 --> 00:26:54.830
+Esto es cuatro, tres ceros y un uno.
+
+00:26:54.850 --> 00:26:55.290
+Cero, cero, uno, cero.
+
+00:26:55.311 --> 00:26:55.731
+Cero, cero, uno, uno.
+
+00:26:56.791 --> 00:27:04.018
+0100, 0101, 0110, 0111, 1000, 1001, 1010,
+1011,
+
+00:27:04.038 --> 00:27:24.199
+1100, 1101,
+
+00:27:24.652 --> 00:27:26.435
+1110 y 1111.
+
+00:27:31.884 --> 00:27:37.894
+Esa tablita es la otra tablita que ustedes
+se tienen que aprender de memoria.
+
+00:27:41.099 --> 00:27:44.264
+Tampoco es tan difícil, ¿no?
+
+00:27:44.284 --> 00:27:47.249
+Porque los primeros se pueden hasta sacar.
+
+00:27:49.212 --> 00:27:51.756
+Pero si ustedes aprenden de memoria esa
+tablita,
+
+00:27:53.643 --> 00:27:58.990
+muy fácilmente pasan de base 2 a base 16,
+con lo cual
+
+00:28:00.652 --> 00:28:02.074
+ahorramos mucho en escritura.
+
+00:28:03.937 --> 00:28:10.746
+Nosotros normalmente, cuando vamos a
+expresar números binarios, no usamos la
+
+00:28:11.426 --> 00:28:14.430
+base 2, sino que directamente los
+expresamos en base 16,
+
+00:28:15.912 --> 00:28:22.541
+porque es una forma equivalente y muy
+fácil de pasar de uno a otro que escribo
+
+00:28:22.621 --> 00:28:23.262
+mucho menos.
+
+00:28:25.283 --> 00:28:27.767
+Bien, entonces los números
+
+00:28:29.429 --> 00:28:29.890
+en base 16,
+
+00:28:31.953 --> 00:28:36.439
+por ejemplo, se escriben 1A2E
+
+00:28:39.223 --> 00:28:40.385
+en base 16.
+
+00:28:42.468 --> 00:28:44.030
+Pero también hay otras notaciones.
+
+00:28:45.753 --> 00:28:49.198
+Hay notaciones que se usaban en...
+
+00:28:49.415 --> 00:28:53.040
+lenguajes de programación bastante
+antiguos, ensambladores de la primera
+
+00:28:53.200 --> 00:28:58.828
+época, que era así, que era, empezaban con
+un dígito, en caso que fueran letras, por
+
+00:28:58.868 --> 00:28:59.750
+ejemplo, 0FA5,
+
+00:29:03.515 --> 00:29:05.998
+y terminaba en una H,
+
+00:29:07.621 --> 00:29:13.549
+una H minúscula para decir que esto es
+hexadecimal, y más modernamente se adoptó
+
+00:29:13.569 --> 00:29:13.609
+la
+
+00:29:15.131 --> 00:29:17.835
+anotación que usa el lenguaje C,
+
+00:29:17.900 --> 00:29:24.991
+para expresar constantes hexadecimales que
+es 0x y acá va el número
+
+00:29:25.011 --> 00:29:30.320
+1, 2, a, pongámosle.
+
+00:29:30.340 --> 00:29:30.881
+Entonces,
+
+00:29:33.084 --> 00:29:36.970
+normalmente cuando yo trabajo a nivel
+teórico me
+
+00:29:38.373 --> 00:29:42.439
+manejo acá y a nivel de programación
+
+00:29:42.723 --> 00:29:48.333
+A nivel de escribir programas me manejo
+típicamente con esta anotación, la de C.
+
+00:29:49.494 --> 00:29:53.141
+Sin importar mucho en qué lenguaje
+realmente estoy trabajando, por lo menos
+
+00:29:53.161 --> 00:30:00.994
+en este curso vamos a considerar la
+anotación 0x algo para representar los
+
+00:30:01.054 --> 00:30:02.016
+números hexadecimales.
+
+00:30:03.318 --> 00:30:08.106
+Si no hay ninguna indicación, el número
+está representado en decimales.
+
+00:30:09.031 --> 00:30:13.456
+Si lo escribo normal, 29, como está ahí,
+eso es decimal por principio.
+
+00:30:19.284 --> 00:30:21.406
+Les decía, en una época se usó mucho el
+octal.
+
+00:30:21.747 --> 00:30:23.008
+El octal es la base 8,
+
+00:30:24.490 --> 00:30:25.872
+que también tiene la misma propiedad.
+
+00:30:25.972 --> 00:30:29.817
+Se pasa fácil, solamente que en este caso,
+¿de a cuántos bits se agrupa?
+
+00:30:30.818 --> 00:30:31.178
+De a 3.
+
+00:30:32.480 --> 00:30:38.127
+El octal ha caído en desuso hace mucho
+tiempo y por eso es que no importa mucho.
+
+00:30:39.068 --> 00:30:42.992
+trabajemos con EXA como forma
+
+00:30:44.254 --> 00:30:47.477
+sintética de expresar números,
+
+00:30:48.759 --> 00:30:52.283
+digamos, que la máquina entiende, entre
+comillas.
+
+00:30:52.983 --> 00:30:58.710
+O sea, que son compatibles con el sistema
+binario que está inherente en la
+
+00:30:58.790 --> 00:31:00.051
+construcción de la computadora.
+
+00:31:00.071 --> 00:31:02.694
+¿De acuerdo?
+
+00:31:04.236 --> 00:31:07.460
+Sí.
+
+00:31:07.480 --> 00:31:07.860
+Sí, cómo no.
+
+00:31:09.460 --> 00:31:10.862
+Bien, podemos hacerlo por acá.
+
+00:31:11.242 --> 00:31:12.524
+Vamos a borrar por acá.
+
+00:31:22.795 --> 00:31:24.798
+Vamos a convertir, por ejemplo, 0x1
+
+00:31:26.159 --> 00:31:33.227
+a 3.
+
+00:31:33.848 --> 00:31:36.792
+Vamos a convertirlo a binario.
+
+00:31:36.812 --> 00:31:37.172
+¿OK?
+
+00:31:38.063 --> 00:31:41.306
+Entonces, 1 a 3
+
+00:31:43.188 --> 00:31:50.415
+en binario va a ser, convierto de la
+derecha hacia la izquierda,
+
+00:31:50.515 --> 00:31:53.277
+del dígito menos significativo al más
+significativo.
+
+00:31:54.358 --> 00:31:58.943
+Pongo el 3, el 3 es 0, 0, 1, 1.
+
+00:32:00.324 --> 00:32:04.408
+Pongo la A, la A que es el dígito A, es 0.
+
+00:32:06.127 --> 00:32:06.848
+1, 0, 1, 0.
+
+00:32:06.868 --> 00:32:09.933
+1, 0, 1, 0.
+
+00:32:10.974 --> 00:32:11.755
+Y pongo el 1.
+
+00:32:12.677 --> 00:32:18.325
+Cuando voy a poner el 1, en realidad no
+tengo por qué poner los ceros a la
+
+00:32:18.385 --> 00:32:18.906
+izquierda.
+
+00:32:18.946 --> 00:32:22.892
+Igual que en decimal, los ceros a la
+izquierda no son significativos.
+
+00:32:22.952 --> 00:32:24.454
+O sea, no sirven para nada.
+
+00:32:25.516 --> 00:32:27.278
+Con lo cual pongo solamente el 1.
+
+00:32:27.839 --> 00:32:29.662
+Y esto se nota así.
+
+00:32:30.143 --> 00:32:34.830
+Típicamente se pone una B para indicar que
+es un binario.
+
+00:32:34.850 --> 00:32:35.070
+Sí.
+
+00:32:40.417 --> 00:32:42.019
+Haciéndolo
+
+00:32:43.220 --> 00:32:50.027
+al revés,
+
+00:32:50.308 --> 00:32:57.555
+vamos a traducir, por ejemplo, el 1 1 0 1,
+0 1
+
+00:32:57.575 --> 00:33:07.386
+1 1,
+
+00:33:07.788 --> 00:33:10.471
+1, 1, 1, 0.
+
+00:33:10.491 --> 00:33:13.074
+Vamos a traducir este.
+
+00:33:13.094 --> 00:33:16.357
+Ahí sí tengo que ir de acá, ¿no?
+
+00:33:16.377 --> 00:33:22.184
+Entonces acá tomo 4, 4, 4.
+
+00:33:25.227 --> 00:33:26.869
+Esto es 1, 1, 1, 0.
+
+00:33:26.889 --> 00:33:28.811
+¿Qué dígito hexadecimal es?
+
+00:33:29.792 --> 00:33:32.175
+Es la E.
+
+00:33:32.195 --> 00:33:36.259
+Este 0, 1, 1, 1 es el 7.
+
+00:33:36.830 --> 00:33:38.332
+y este es el 1, 1, 0, 1,
+
+00:33:41.515 --> 00:33:42.897
+el AD.
+
+00:33:46.280 --> 00:33:48.042
+Entonces esto es el D7E.
+
+00:33:50.605 --> 00:33:58.854
+Si acá hubiera sido, por ejemplo, el 101,
+0, 1, 1, 1, 1, 1, 1,
+
+00:33:59.115 --> 00:33:59.715
+0.
+
+00:34:00.676 --> 00:34:03.900
+Acá me falta 1 para completar 4, pero
+está.
+
+00:34:04.201 --> 00:34:09.689
+Siempre estamos asumiendo que podemos
+rellenar con cero para completar los
+
+00:34:09.809 --> 00:34:17.601
+cuatro dígitos binarios que conforman el
+dígito hexadecimal.
+
+00:34:17.621 --> 00:34:20.406
+¿Se entendió?
+
+00:34:20.426 --> 00:34:20.526
+Bien.
+
+00:34:20.546 --> 00:34:21.267
+¿Alguna otra pregunta?
+
+00:34:28.838 --> 00:34:28.918
+¿No?
+
+00:34:28.938 --> 00:34:31.963
+Bueno, entonces, visto el tema este de...
+
+00:34:33.715 --> 00:34:39.023
+Sistema de numeración, que repito, hagan
+los ejercicios, es muy importante que
+
+00:34:39.063 --> 00:34:45.493
+practiquen, que conviertan, que pasen a
+una base, pasen a otra, porque esto es
+
+00:34:46.515 --> 00:34:50.381
+cotidiano, digamos, tienen que
+naturalizarlo.
+
+00:34:54.447 --> 00:34:59.335
+Ah, sí, perdón, es 0x, para que quede bien
+notado, bien anotado.
+
+00:35:00.547 --> 00:35:03.791
+Bueno, el siguiente tema que dijimos vamos
+a encarar es
+
+00:35:05.053 --> 00:35:06.655
+el llamado códigos
+
+00:35:09.839 --> 00:35:22.414
+y errores.
+
+00:35:22.454 --> 00:35:23.295
+Lo primero que tenemos que
+
+00:35:24.597 --> 00:35:27.060
+comentar es por qué
+
+00:35:28.289 --> 00:35:30.412
+Precisamos saber de códigos o
+
+00:35:32.295 --> 00:35:36.601
+de, podemos llamar sistemas de códigos o
+sistemas de codificación.
+
+00:35:36.621 --> 00:35:40.247
+¿Por qué nos va a importar codificar
+cosas?
+
+00:35:42.089 --> 00:35:49.100
+Bueno, porque en realidad yo voy a
+pretender que las computadoras trabajen
+
+00:35:49.320 --> 00:35:51.944
+con distintos tipos de objetos.
+
+00:35:53.486 --> 00:35:56.811
+Si ustedes se ponen a pensar, hoy, ¿para
+qué usamos las computadoras?
+
+00:35:58.343 --> 00:36:02.469
+Sí, las usamos para hacer cuentas, pero
+también las usamos para
+
+00:36:03.952 --> 00:36:07.717
+escuchar música, para ver videos, para
+
+00:36:09.059 --> 00:36:09.761
+procesar
+
+00:36:11.243 --> 00:36:16.371
+imágenes y convertirlas, para sintetizar
+imágenes, para
+
+00:36:18.153 --> 00:36:20.537
+calcular...
+
+00:36:20.905 --> 00:36:23.248
+fusiones estadísticas y para
+
+00:36:25.471 --> 00:36:32.320
+llevar la contabilidad de una empresa,
+para multitud de cosas.
+
+00:36:32.340 --> 00:36:38.188
+Y entonces, no sólo de números vive el
+hombre y por lo tanto no sólo de números
+
+00:36:38.949 --> 00:36:40.210
+va a tratar la computadora.
+
+00:36:41.171 --> 00:36:42.373
+Yo voy a necesitar
+
+00:36:43.771 --> 00:36:49.760
+representar esos elementos de información,
+esos objetos que yo voy a quedar
+
+00:36:49.820 --> 00:36:52.163
+manipular, que yo voy a quedar procesar.
+
+00:36:53.465 --> 00:36:56.790
+Tenemos que representarlos en las
+computadoras.
+
+00:36:57.832 --> 00:37:00.376
+Ese es el tema que nos va a ocupar la
+semana que viene.
+
+00:37:00.496 --> 00:37:03.520
+Como decía hoy, tema muy importante.
+
+00:37:04.882 --> 00:37:11.432
+Pero la representación a través de
+sistemas de codificación
+
+00:37:12.796 --> 00:37:16.102
+requiere que conozcamos un poco de lo que
+estamos hablando, es decir,
+
+00:37:17.324 --> 00:37:20.149
+¿qué significa representar usando códigos?
+
+00:37:21.411 --> 00:37:25.859
+Y bueno, las computadoras, dijimos,
+solamente conocen de ceros y unos,
+
+00:37:25.919 --> 00:37:30.808
+solamente saben hablar abierto, cerrado,
+on, off.
+
+00:37:31.930 --> 00:37:34.194
+Por lo tanto, cualquier cosa
+
+00:37:35.436 --> 00:37:36.458
+que yo quiera representar,
+
+00:37:37.045 --> 00:37:43.653
+procesar, que yo quiera manipular en la
+computadora, de alguna forma va a tener
+
+00:37:43.693 --> 00:37:50.863
+que tener asociado algo que esté
+representado como
+
+00:37:50.903 --> 00:37:55.649
+una colección de ceros y unos que van a
+representar distintos tipos de cosas.
+
+00:37:57.211 --> 00:37:59.053
+Entonces,
+
+00:38:02.864 --> 00:38:07.851
+De la infinidad de sistemas de
+codificación, de la infinidad de códigos,
+
+00:38:09.213 --> 00:38:11.095
+acá hay un tema con el lenguaje que
+
+00:38:13.218 --> 00:38:17.945
+voy a intentar ser preciso, pero bueno, en
+realidad en el lenguaje cotidiano nos
+
+00:38:17.965 --> 00:38:18.946
+vamos a tender a confundir,
+
+00:38:20.208 --> 00:38:24.074
+porque un código significa dos cosas al
+mismo tiempo.
+
+00:38:25.095 --> 00:38:29.501
+Significa un código en particular, es
+decir, una colección ordenada de los
+
+00:38:29.581 --> 00:38:30.863
+símbolos que yo considere,
+
+00:38:31.720 --> 00:38:38.051
+para representar a ese objeto y a su vez
+representa un sistema de codificación de
+
+00:38:38.091 --> 00:38:38.673
+esos objetos.
+
+00:38:39.354 --> 00:38:41.277
+La palabra código se me habrá un poco
+confusa.
+
+00:38:42.359 --> 00:38:46.346
+Vamos a tratar de reservar la palabra
+código para el elemento específico y el
+
+00:38:46.386 --> 00:38:50.374
+sistema de codificación para el algoritmo,
+para el procedimiento que va a permitir
+
+00:38:50.394 --> 00:38:50.935
+convertir
+
+00:38:52.517 --> 00:38:55.062
+o asociar a cada objeto un código.
+
+00:38:57.472 --> 00:39:01.977
+Entonces, en particular de los múltiples
+sistemas de codificación que yo pudiera
+
+00:39:02.037 --> 00:39:07.003
+imaginarme, nos van a interesar solamente
+aquellos que sean aplicables a las
+
+00:39:07.144 --> 00:39:07.784
+computadoras.
+
+00:39:07.804 --> 00:39:11.809
+¿Y cuáles piensan ustedes que son
+aplicables a las computadoras?
+
+00:39:11.829 --> 00:39:13.611
+¿Aquellos que usen qué?
+
+00:39:15.554 --> 00:39:21.881
+Aquellos que usen dígitos binarios, ceros
+y unos, para representar esas cosas, para
+
+00:39:22.081 --> 00:39:24.304
+codificar los objetos.
+
+00:39:25.005 --> 00:39:26.166
+¿No?
+
+00:39:26.186 --> 00:39:26.787
+Entonces,
+
+00:39:27.998 --> 00:39:32.523
+Nos va a preocupar en la primer parte
+ahora de este tema,
+
+00:39:34.165 --> 00:39:37.809
+trabajar con sistemas de codificación
+binarios.
+
+00:39:38.770 --> 00:39:42.594
+Y vamos a ensayar, vamos a armar un
+sistema de codificación elemental, algo
+
+00:39:43.255 --> 00:39:44.717
+para empezar a practicar.
+
+00:39:46.479 --> 00:39:52.285
+Y supongamos que... Supongamos que...
+
+00:39:54.205 --> 00:39:59.250
+La frutería de la esquina de la casa de
+ustedes los llama, saben que ustedes están
+
+00:39:59.270 --> 00:40:05.876
+estudiando computación y les piden armemos
+un sistema para llevar el stock de frutas.
+
+00:40:06.937 --> 00:40:12.703
+Para simplificar vamos a suponer que
+nuestro frutero de confianza maneja, por
+
+00:40:12.763 --> 00:40:14.885
+ejemplo, naranja,
+
+00:40:17.907 --> 00:40:20.150
+maneja frutilla,
+
+00:40:22.412 --> 00:40:23.773
+maneja el limón,
+
+00:40:25.154 --> 00:40:26.395
+Maneja la uva.
+
+00:40:27.837 --> 00:40:29.258
+Maneja el durazno.
+
+00:40:31.120 --> 00:40:33.022
+Maneja sandías.
+
+00:40:37.167 --> 00:40:38.388
+Maneja
+
+00:40:39.650 --> 00:40:40.430
+el kiwi.
+
+00:40:42.393 --> 00:40:48.779
+Y maneja mandarinas.
+
+00:40:48.799 --> 00:40:52.123
+No es demasiado surtido el frutero del
+barrio, pero bueno, va.
+
+00:40:53.082 --> 00:40:56.446
+Y entonces, bueno, yo tengo que diseñar
+
+00:40:58.047 --> 00:41:02.452
+un sistema que va a mantener el stock de
+estas frutas que vende
+
+00:41:03.733 --> 00:41:04.875
+mi frutero de confianza.
+
+00:41:06.096 --> 00:41:10.641
+Bueno, pero la computadora en realidad no
+sabe qué es una mandarina, no sabe qué es
+
+00:41:10.661 --> 00:41:12.823
+un durazno, no sabe qué es un sandino, no
+tiene ni idea.
+
+00:41:13.484 --> 00:41:14.505
+¿Qué sabe la computadora?
+
+00:41:15.986 --> 00:41:16.967
+Ceros y unos.
+
+00:41:17.388 --> 00:41:18.449
+Abierto, cerrado.
+
+00:41:18.749 --> 00:41:19.410
+On, off.
+
+00:41:22.478 --> 00:41:28.347
+Entonces tengo que lograr representar
+estos objetos que yo quiero manipular,
+
+00:41:28.387 --> 00:41:33.195
+quiero llevar su stock, los tengo que
+representar mediante C2 y 1.
+
+00:41:33.215 --> 00:41:37.862
+¿Cómo se les ocurriría a ustedes
+representarlos?
+
+00:41:37.882 --> 00:41:42.249
+¿Qué harían?
+
+00:41:42.269 --> 00:41:43.731
+Por carácter o por palabra.
+
+00:41:46.836 --> 00:41:47.317
+Cuatro bits.
+
+00:41:47.337 --> 00:41:47.878
+¿Por qué cuatro?
+
+00:41:56.633 --> 00:42:01.179
+¿Y cuándo los tengo?
+
+00:42:01.199 --> 00:42:01.780
+Todavía no hablamos.
+
+00:42:02.221 --> 00:42:10.052
+O sea, dije que íbamos a hablar de esto,
+no de esto.
+
+00:42:10.072 --> 00:42:11.254
+Y bueno, una cosa que,
+
+00:42:13.517 --> 00:42:17.062
+siguiendo rosamente el compañero, dijo,
+bueno, tengo ocho objetos.
+
+00:42:18.584 --> 00:42:20.587
+Entonces, ¿necesito qué?
+
+00:42:20.607 --> 00:42:24.312
+Necesito tener ocho códigos binarios
+distintos para
+
+00:42:24.764 --> 00:42:29.850
+para poder representar con cada código
+binario uno de los objetos.
+
+00:42:30.892 --> 00:42:31.993
+Eso es lo mínimo que preciso.
+
+00:42:34.736 --> 00:42:38.321
+¿Cómo genero 8 códigos binarios distintos?
+
+00:42:38.341 --> 00:42:39.362
+¿Qué es un código binario?
+
+00:42:39.382 --> 00:42:40.543
+Porque capaz que falta aclararlo.
+
+00:42:41.184 --> 00:42:42.966
+Es una colección ordenada de 0s y 1s.
+
+00:42:43.908 --> 00:42:46.671
+Se parece mucho a un número, pero es un
+código.
+
+00:42:49.174 --> 00:42:51.497
+Colección ordenada también de 0s y 1s.
+
+00:42:53.941 --> 00:42:55.523
+Del 0 al 7 al binario.
+
+00:42:55.543 --> 00:43:01.773
+Muy bien.
+
+00:43:01.793 --> 00:43:07.501
+Bueno, supongamos que por ahora tenemos un
+solo frutero, una sola empresa, una sola
+
+00:43:07.761 --> 00:43:08.482
+filial, digamos.
+
+00:43:08.503 --> 00:43:12.949
+Tenemos la esquina, el hombre por ahora
+empezó su negocio hace poquito, no tiene
+
+00:43:12.989 --> 00:43:14.491
+demasiadas sucursales, no tiene nada.
+
+00:43:16.194 --> 00:43:17.856
+Así, 0, 0, 1.
+
+00:43:17.876 --> 00:43:20.500
+0, 1, 0.
+
+00:43:21.281 --> 00:43:23.745
+La naranja, la frutilla, el limón.
+
+00:43:24.130 --> 00:43:26.772
+La uva es el 0, 1, 1.
+
+00:43:26.792 --> 00:43:32.438
+El durazno es el 0, 0.
+
+00:43:32.458 --> 00:43:34.540
+El 1, 0, 0.
+
+00:43:34.560 --> 00:43:36.501
+La sandía es el 1, 0, 1.
+
+00:43:37.362 --> 00:43:39.564
+El kiwi es el 1, 1, 0.
+
+00:43:39.624 --> 00:43:45.089
+Y finalmente la mandarina es 1, 1, 0.
+
+00:43:45.149 --> 00:43:51.375
+Entonces yo logro representar mediante
+ceros y unos a través de ese sistema de
+
+00:43:51.455 --> 00:43:53.277
+codificación que lo hice a través de una
+tabla.
+
+00:43:53.932 --> 00:43:57.036
+Por ahora no hay ningún algoritmo, ningún
+procedimiento.
+
+00:43:57.076 --> 00:44:01.301
+Escribe una tabla y como dice el
+compañero, si otro quiere usar el mismo
+
+00:44:01.321 --> 00:44:06.508
+sistema de codificación, tiene que entrar
+en la tabla y decir, a ver, el 011, ¿qué
+
+00:44:06.608 --> 00:44:06.928
+es?
+
+00:44:06.948 --> 00:44:07.189
+UBA.
+
+00:44:07.289 --> 00:44:07.789
+Perfecto.
+
+00:44:07.809 --> 00:44:14.638
+Si yo encuentro un 011 en mi computadora,
+eso, en la base de datos, entre comillas,
+
+00:44:15.159 --> 00:44:16.841
+de mi computadora, eso es una UBA.
+
+00:44:17.281 --> 00:44:19.924
+O son kilos de UBA.
+
+00:44:19.945 --> 00:44:21.947
+Después no importa en qué pesamos las
+cantidades.
+
+00:44:24.273 --> 00:44:29.600
+Bien, este es el sistema de codificación,
+marcha bárbaro.
+
+00:44:33.646 --> 00:44:40.375
+Pero supongamos que ahora nuestro frutero
+le va muy bien, nuestro sistema de stock
+
+00:44:40.415 --> 00:44:46.002
+le permite gestionar apropiadamente las
+compras, mejora sus costos, mejora sus
+
+00:44:46.122 --> 00:44:47.665
+precios, cada vez vende más,
+
+00:44:48.986 --> 00:44:53.993
+empieza a irse para arriba y decide abrir
+sucursales.
+
+00:44:54.125 --> 00:44:59.178
+empieza a abrir sucursales en otros
+barrios de Montevideo o el interior del
+
+00:44:59.258 --> 00:45:06.135
+país, piensen así, y entonces empieza a
+desparramar computadoras que mantienen
+
+00:45:08.120 --> 00:45:09.383
+todos estos stocks
+
+00:45:10.055 --> 00:45:14.701
+Claro, y para optimizar las compras en el
+mercado y para
+
+00:45:16.584 --> 00:45:23.352
+mejorar sus costos, maneja stocks
+unificados y entonces mueve mercaderías de
+
+00:45:23.412 --> 00:45:27.498
+una sucursal a otra para poder optimizar
+
+00:45:28.900 --> 00:45:29.440
+su stock.
+
+00:45:30.241 --> 00:45:35.408
+Y entonces los sistemas informáticos, este
+que yo le hice, ustedes en realidad le
+
+00:45:35.488 --> 00:45:38.492
+construyeron, tienen que estar
+interconectados.
+
+00:45:39.198 --> 00:45:43.125
+tienen que estar vinculados a través de
+líneas de comunicación.
+
+00:45:45.729 --> 00:45:47.653
+Entonces, cuando él transfiere
+
+00:45:50.197 --> 00:45:56.328
+naranjas de la casa matriz a la sucursal
+1, hay una transacción que viaja a través
+
+00:45:56.348 --> 00:45:59.113
+de las líneas de comunicación y que...
+
+00:45:59.600 --> 00:46:04.326
+Este, va el código 000 y va la cantidad.
+
+00:46:05.027 --> 00:46:07.790
+Bueno, no nos preocupa la cantidad que
+está expresada, no importa.
+
+00:46:07.810 --> 00:46:10.714
+Va el código 000 y la cantidad que le
+mueve.
+
+00:46:10.734 --> 00:46:13.397
+¿No?
+
+00:46:13.417 --> 00:46:17.783
+¿Qué es el RT hace un rato respecto del
+mundo físico?
+
+00:46:20.386 --> 00:46:21.708
+El mundo físico es traicionero.
+
+00:46:23.109 --> 00:46:23.830
+No es confiable.
+
+00:46:24.311 --> 00:46:24.671
+Falla.
+
+00:46:25.933 --> 00:46:28.476
+Entonces, un día me llama y me dice...
+
+00:46:29.198 --> 00:46:30.439
+No me cierra el stock.
+
+00:46:30.599 --> 00:46:30.820
+Hago
+
+00:46:32.161 --> 00:46:34.624
+el balance de inventario, me da cualquier
+cosa.
+
+00:46:34.644 --> 00:46:34.684
+Yo
+
+00:46:36.365 --> 00:46:43.553
+mandé 50 kilos de naranja a la sucursal y
+me llegó
+
+00:46:44.233 --> 00:46:46.436
+que ahí tengo 50 kilos de frutillas que no
+sé dónde están.
+
+00:46:47.417 --> 00:46:48.898
+Me fijó en el stock de la sucursal 1.
+
+00:46:51.301 --> 00:46:52.221
+Vení a arreglarme esto.
+
+00:46:54.003 --> 00:46:54.784
+El reclamo de
+
+00:46:56.286 --> 00:46:57.687
+el frutero de la esquina.
+
+00:46:58.679 --> 00:46:59.160
+¿Qué pasó?
+
+00:47:01.262 --> 00:47:03.604
+Nos ponen a revisar y nosotros, desde el
+punto de vista del programa, está
+
+00:47:03.644 --> 00:47:04.045
+perfecto.
+
+00:47:04.085 --> 00:47:11.353
+El programa bajó de acá 50 kilos de
+naranja y de otro lado subió 50
+
+00:47:11.473 --> 00:47:12.154
+kilos de frutilla.
+
+00:47:12.474 --> 00:47:12.794
+¿Por qué?
+
+00:47:14.737 --> 00:47:16.979
+¿Qué pasó?
+
+00:47:16.999 --> 00:47:20.002
+Lo que pasó es que en la comunicación hubo
+un error.
+
+00:47:22.165 --> 00:47:22.245
+¿No?
+
+00:47:22.265 --> 00:47:22.425
+¿No?
+
+00:47:24.633 --> 00:47:30.181
+Y en la comunicación, de otro lado, llegó
+que el registro contable, en vez de ser
+
+00:47:31.303 --> 00:47:38.132
+incrementar en 50 el stock de 000 naranja,
+le llegó incrementar en 50 el stock de
+
+00:47:38.152 --> 00:47:40.376
+001, que son frutillas.
+
+00:47:41.718 --> 00:47:47.586
+Y el programa de otro lado dijo, perfecto,
+aumento el stock de frutillas en 50 kilos.
+
+00:47:49.726 --> 00:47:55.615
+Salvo que pinte de rojo las naranjas, va a
+estar muy difícil convencer a la gente que
+
+00:47:55.675 --> 00:47:56.356
+son frutillas.
+
+00:47:56.436 --> 00:47:57.458
+Entonces ahí tengo un problema.
+
+00:47:58.420 --> 00:48:00.783
+Y el problema ocurrió porque hubo un
+error.
+
+00:48:02.947 --> 00:48:06.713
+Hubo un error en este caso en una
+transmisión, en una comunicación.
+
+00:48:09.196 --> 00:48:13.523
+Claro, ustedes me dicen, bueno, estamos en
+el mundo del FTTH, la fibra óptica, todo
+
+00:48:13.603 --> 00:48:16.548
+eso, esto nunca falla.
+
+00:48:16.568 --> 00:48:17.269
+Mentira.
+
+00:48:18.042 --> 00:48:19.163
+Falla.
+
+00:48:19.183 --> 00:48:20.585
+Hasta la fibra óptica puede fallar.
+
+00:48:22.308 --> 00:48:23.089
+Pero lo que es peor,
+
+00:48:26.633 --> 00:48:31.059
+puede pasar en la propia computadora de la
+sucursal o en la propia cita central.
+
+00:48:31.660 --> 00:48:38.669
+Graba en el disco el stock y dice, ah,
+bueno, me llegó justo, me llegaron 100
+
+00:48:38.769 --> 00:48:39.670
+kilos de gas, ¿no?
+
+00:48:39.950 --> 00:48:46.519
+Y grabo y cuando voy a mirar lo que quedó,
+hago un balance de stock, me dice, sí,
+
+00:48:46.539 --> 00:48:46.699
+tenés...
+
+00:48:47.152 --> 00:48:49.134
+100 kilos de sandía.
+
+00:48:49.655 --> 00:48:50.656
+¿Y dónde están las sandías?
+
+00:48:51.958 --> 00:48:54.701
+Y me falta el gas.
+
+00:48:54.721 --> 00:48:56.043
+¿Por qué?
+
+00:48:56.063 --> 00:49:03.912
+Porque los discos y las memorias también
+fallan.
+
+00:49:03.932 --> 00:49:05.815
+Si las dejo así nomás a la suerte,
+
+00:49:08.838 --> 00:49:10.841
+fallan.
+
+00:49:10.861 --> 00:49:14.205
+Y una falla del mundo físico me está
+provocando
+
+00:49:14.995 --> 00:49:18.239
+un trastorno a nivel de la lógica de mi
+programa.
+
+00:49:19.481 --> 00:49:21.403
+Quedo con datos inconsistentes.
+
+00:49:23.045 --> 00:49:26.289
+Entonces, el problema de estos sistemas de
+codificación, tal
+
+00:49:27.791 --> 00:49:28.952
+cual está planteado así,
+
+00:49:30.514 --> 00:49:30.915
+es que
+
+00:49:32.136 --> 00:49:32.897
+es muy óptimo
+
+00:49:35.721 --> 00:49:37.463
+porque uso la mínima cantidad de
+
+00:49:38.764 --> 00:49:43.450
+dígitos binarios, de bits, para poder
+representar las cosas.
+
+00:49:44.662 --> 00:49:47.745
+pero no tolera la existencia de errores.
+
+00:49:48.886 --> 00:49:53.151
+No es capaz ni siquiera de darse cuenta
+que hubo un error.
+
+00:49:54.052 --> 00:49:54.632
+Y eso es grave.
+
+00:49:56.234 --> 00:49:58.436
+Porque está comprometida la integridad de
+la información.
+
+00:50:00.799 --> 00:50:01.339
+Entonces,
+
+00:50:04.282 --> 00:50:05.223
+me planteé el problema,
+
+00:50:06.825 --> 00:50:08.687
+el frutero, yo miro este y digo,
+
+00:50:10.649 --> 00:50:13.091
+encontré la solución.
+
+00:50:13.111 --> 00:50:13.892
+Vamos a hacer esto.
+
+00:50:14.665 --> 00:50:42.711
+Vamos a codificar así.
+
+00:50:42.731 --> 00:50:44.453
+Es decir, paso
+
+00:50:45.412 --> 00:50:51.960
+de este sistema que tenía 3 bits por cada
+código binario a este sistema que tiene 4.
+
+00:50:58.068 --> 00:50:58.889
+¿Hice bien las cosas?
+
+00:51:01.052 --> 00:51:07.080
+Sí, ¿por qué?
+
+00:51:07.100 --> 00:51:12.006
+Bueno, no digas el nombre del asesino de
+película tan rápido porque...
+
+00:51:12.026 --> 00:51:12.887
+No hagas spoilers.
+
+00:51:14.622 --> 00:51:15.343
+Fue correcto.
+
+00:51:15.363 --> 00:51:17.947
+Lo que hice fue un código, hice un código
+de 4 bits.
+
+00:51:19.650 --> 00:51:22.313
+Claro, yo estoy haciendo una trampita
+porque yo sé cómo construir.
+
+00:51:23.095 --> 00:51:28.182
+Pero lo que podríamos verificar es que si
+yo estoy en la misma hipótesis de error
+
+00:51:28.202 --> 00:51:28.262
+que
+
+00:51:29.905 --> 00:51:32.949
+analicé recién, que es hay un bit que
+puede cambiar.
+
+00:51:32.969 --> 00:51:40.380
+Si ahora cambia un bit de este código, un
+solo bit, no hay ningún
+
+00:51:40.501 --> 00:51:43.465
+código que sea un bit diferente.
+
+00:51:44.407 --> 00:51:45.449
+cambiado de este.
+
+00:51:46.351 --> 00:51:51.523
+Tampoco hay ningún código que sea un bit
+cambiado de este, ni de este, ni de este,
+
+00:51:51.543 --> 00:51:55.552
+ni de este, ni de este, ni de este, ni de
+este.
+
+00:51:55.572 --> 00:51:56.735
+O sea, construí
+
+00:51:58.559 --> 00:52:00.082
+un sistema de codificación que
+
+00:52:02.748 --> 00:52:03.630
+admite
+
+00:52:05.348 --> 00:52:09.293
+que se le cambie un bit sin caer en un
+código válido.
+
+00:52:09.933 --> 00:52:14.699
+O sea, si hay un error de un bit en uno de
+los códigos que se manipula, que se
+
+00:52:14.799 --> 00:52:17.282
+transmite o que se almacena y se recupera,
+
+00:52:18.603 --> 00:52:21.227
+el sistema por lo menos da un código
+inválido.
+
+00:52:21.727 --> 00:52:29.616
+Me puedo dar cuenta que hubo un error.
+
+00:52:29.636 --> 00:52:32.740
+Entonces, se dice que este sistema
+
+00:52:32.973 --> 00:52:37.898
+Es un sistema que tiene capacidad de
+detección de errores.
+
+00:52:39.359 --> 00:52:44.024
+Ahora dentro de un rato vamos a llegar a
+la conclusión que llegó el compañero, que
+
+00:52:44.044 --> 00:52:45.225
+vamos a ver un poquito más adelante.
+
+00:52:46.426 --> 00:52:49.108
+Pero antes de eso vamos a pensar en
+términos más generales.
+
+00:52:50.930 --> 00:52:53.873
+También hoy el compañero ya quería partir
+de entrada en esto.
+
+00:52:53.893 --> 00:52:53.913
+O
+
+00:52:55.935 --> 00:53:00.779
+sea, ya veo muchos spoilers en este
+auditorio, así que vamos a tener que tener
+
+00:53:00.860 --> 00:53:01.360
+cuidado.
+
+00:53:05.288 --> 00:53:06.429
+En términos genéricos,
+
+00:53:09.251 --> 00:53:10.633
+¿qué tuve que hacer
+
+00:53:12.094 --> 00:53:17.439
+para lograr un sistema que por lo menos
+pudiera detectar errores?
+
+00:53:17.539 --> 00:53:20.381
+O sea, que pudiera enfrentarse el problema
+de los errores.
+
+00:53:20.401 --> 00:53:21.702
+¿Qué hice?
+
+00:53:21.722 --> 00:53:27.808
+¿Qué terminé haciendo?
+
+00:53:27.828 --> 00:53:27.928
+¿Qué?
+
+00:53:27.948 --> 00:53:28.849
+Añadí un bit más.
+
+00:53:28.869 --> 00:53:33.553
+¿Eso qué significa en términos del sistema
+de codificación?
+
+00:53:33.793 --> 00:53:34.013
+Sí.
+
+00:53:36.727 --> 00:53:41.111
+Sí, pero ese es el resultado.
+
+00:53:41.131 --> 00:53:42.512
+Es menos óptimo, ¿en qué sentido?
+
+00:53:47.536 --> 00:53:49.238
+Exacto.
+
+00:53:49.258 --> 00:53:51.079
+Estoy agregando redundancia.
+
+00:53:52.300 --> 00:53:58.926
+O sea, estoy usando un sistema de
+codificación que potencialmente es capaz
+
+00:53:58.986 --> 00:54:03.049
+de codificar más objetos de los que
+realmente tengo.
+
+00:54:03.069 --> 00:54:06.092
+Con 4 bits, ¿cuántos objetos podría
+representar?
+
+00:54:07.085 --> 00:54:07.646
+16.
+
+00:54:08.026 --> 00:54:10.250
+Y solamente hay 8 válidos.
+
+00:54:12.553 --> 00:54:15.637
+Esa capacidad, esa redundancia,
+
+00:54:16.839 --> 00:54:22.768
+ese no ser óptimo en el uso de la cantidad
+de bits para representar los objetos que
+
+00:54:22.888 --> 00:54:28.936
+tengo, es lo que me genera la posibilidad
+de construir un sistema de codificación
+
+00:54:28.956 --> 00:54:32.682
+que sea capaz de enfrentarse al problema
+de los errores.
+
+00:54:34.164 --> 00:54:34.965
+Ahora, lo importante.
+
+00:54:36.700 --> 00:54:39.283
+No alcanza con poner más bits.
+
+00:54:39.584 --> 00:54:44.931
+Porque si yo hubiera hecho esto, por
+ejemplo, si hubiera hecho este, lo hubiera
+
+00:54:44.971 --> 00:54:51.199
+hecho así, y este hubiera hecho 0, 0, 1,
+0, ¿qué pasaba?
+
+00:54:51.219 --> 00:54:53.943
+Nada más no importa cómo ponga.
+
+00:54:53.963 --> 00:55:05.338
+Tengo 4 bits, le agregué un bit, pero de
+nuevo, si acá cambia a este, llego
+
+00:55:05.358 --> 00:55:05.498
+a este.
+
+00:55:05.518 --> 00:55:05.578
+Sí.
+
+00:55:05.598 --> 00:55:06.319
+Bueno, muy buena pregunta.
+
+00:55:08.122 --> 00:55:15.033
+El mundo físico es perverso, pero no tan
+perverso.
+
+00:55:20.081 --> 00:55:21.163
+Es un tema de probabilidades.
+
+00:55:22.165 --> 00:55:29.076
+Normalmente todos los sistemas que manejan
+errores asumen cierto
+
+00:55:29.296 --> 00:55:34.264
+escenario donde se aplica esa técnica para
+manejar el error.
+
+00:55:34.953 --> 00:55:40.480
+Y ese escenario implica la probabilidad
+que ocurran más de un error.
+
+00:55:42.823 --> 00:55:46.688
+Claramente, este sistema solamente tolera
+el error de un bit.
+
+00:55:48.510 --> 00:55:54.337
+Y es aplicable en aquellos contextos, en
+aquellas situaciones donde la probabilidad
+
+00:55:54.377 --> 00:56:02.327
+de que ocurra un error de dos bits es tan
+baja que no tiene sentido económico.
+
+00:56:02.459 --> 00:56:04.921
+diseñar un sistema que sea capaz de
+manejarlo.
+
+00:56:07.184 --> 00:56:08.125
+Siempre hay un balance.
+
+00:56:08.705 --> 00:56:09.366
+En definitiva,
+
+00:56:10.787 --> 00:56:12.189
+hay una decisión de ingeniería.
+
+00:56:13.550 --> 00:56:18.836
+Las decisiones de ingeniería siempre
+tienen que tener en cuenta el componente
+
+00:56:19.216 --> 00:56:21.618
+beneficio y el componente costo.
+
+00:56:23.200 --> 00:56:27.644
+Yo podría hacer un sistema, primero, es
+imposible hacer un sistema absolutamente
+
+00:56:27.985 --> 00:56:28.465
+infalible.
+
+00:56:28.746 --> 00:56:29.226
+No se puede.
+
+00:56:30.202 --> 00:56:36.030
+Porque si vos asumís que todo puede
+fallar, puede fallar todos los bits.
+
+00:56:36.050 --> 00:56:39.374
+Entonces, no puede pasar nada con eso.
+
+00:56:40.555 --> 00:56:45.482
+Entonces, lo que se termina haciendo es
+tomando algunas decisiones de diseño en
+
+00:56:46.383 --> 00:56:49.788
+función de cuál es el escenario,
+llamémosle,
+
+00:56:51.189 --> 00:56:51.790
+de catástrofe.
+
+00:56:51.810 --> 00:56:53.613
+¿Qué puede pasar mal?
+
+00:56:54.333 --> 00:56:56.156
+Y me adapto a ese escenario que es
+
+00:56:57.417 --> 00:57:00.141
+el más probable dentro de los poco
+probables, digamos.
+
+00:57:02.146 --> 00:57:07.293
+O sea, a ver, convengamos que, por
+supuesto, la tecnología de comunicación,
+
+00:57:07.334 --> 00:57:11.540
+la tecnología de almacenamiento, la
+electrónica, ha mejorado muchísimo en los
+
+00:57:11.600 --> 00:57:13.883
+últimos decenios.
+
+00:57:13.923 --> 00:57:18.410
+Y, por lo tanto, los sistemas hoy son
+sumamente confiables.
+
+00:57:19.191 --> 00:57:20.593
+Igual pueden fallar, como dije.
+
+00:57:20.613 --> 00:57:24.238
+Pero, claro, la probabilidad de que
+ocurran eventos muy poco probables en
+
+00:57:24.458 --> 00:57:25.460
+forma simultánea
+
+00:57:27.683 --> 00:57:28.785
+es, a su vez, mucho más baja.
+
+00:57:28.925 --> 00:57:31.849
+Entonces, llega un momento que decimos,
+hasta acá llegué.
+
+00:57:32.875 --> 00:57:38.263
+Si falla esto y saltará alguna otra cosa,
+tendré que reprocesar, no sé, se da cuenta
+
+00:57:38.303 --> 00:57:41.107
+alguien o no, seguiremos viviendo
+tranquilamente.
+
+00:57:48.216 --> 00:57:48.317
+Bien.
+
+00:57:48.337 --> 00:57:54.585
+Vamos a ver un concepto que es un concepto
+teórico que de alguna forma nos va a
+
+00:57:57.129 --> 00:58:00.013
+dar una pauta de cómo se construyen estos
+sistemas.
+
+00:58:01.006 --> 00:58:02.909
+que es el concepto de distancia.
+
+00:58:07.657 --> 00:58:10.341
+Y distancia hay dos, entre códigos y
+
+00:58:16.831 --> 00:58:18.694
+del sistema de codificación.
+
+00:58:28.951 --> 00:58:31.134
+¿Cómo se define la distancia entre
+códigos?
+
+00:58:31.715 --> 00:58:32.956
+La distancia entre códigos es
+
+00:58:34.378 --> 00:58:37.982
+la cantidad de bits que tengo que
+modificar a
+
+00:58:39.364 --> 00:58:50.138
+un código específico para llegar a otro
+código válido del sistema.
+
+00:58:50.158 --> 00:58:55.885
+Entonces, por ejemplo, ¿cuál es la
+distancia entre la codificación original
+
+00:58:55.945 --> 00:58:58.148
+de naranja y la codificación de frutilla?
+
+00:58:59.410 --> 00:59:00.412
+La distancia es 1.
+
+00:59:00.432 --> 00:59:04.318
+¿Cuál es la distancia entre la
+codificación de naranja y la codificación
+
+00:59:04.378 --> 00:59:06.422
+de kiwi?
+
+00:59:06.442 --> 00:59:06.682
+2.
+
+00:59:07.724 --> 00:59:11.370
+Porque en definitiva es la cantidad de
+bits que tengo que modificar para pasar de
+
+00:59:11.430 --> 00:59:14.095
+un código a otro.
+
+00:59:17.753 --> 00:59:21.879
+naturalmente se espera que un sistema de
+codificación, digamos, entre los códigos
+
+00:59:21.899 --> 00:59:23.220
+binarios, por lo menos haya distancia 1,
+¿no?
+
+00:59:23.280 --> 00:59:27.306
+O sea, que entre los códigos lo mínimo que
+pueda haber distancia 1, yo estoy al horno
+
+00:59:27.326 --> 00:59:27.606
+mal.
+
+00:59:28.507 --> 00:59:32.052
+Si de entrada repetí códigos, ya no tengo
+arreglo.
+
+00:59:34.856 --> 00:59:38.621
+¿Qué se llama distancia del sistema de
+codificación?
+
+00:59:39.863 --> 00:59:42.146
+La distancia del sistema de codificación
+es
+
+00:59:43.447 --> 00:59:47.693
+la menor distancia que existe entre
+cualquier pareja binaria.
+
+00:59:48.061 --> 00:59:51.864
+de códigos del sistema, generados por el
+sistema.
+
+00:59:53.926 --> 00:59:57.710
+O sea, de todas las distancias posibles
+que haya entre parejas de códigos de mi
+
+00:59:57.730 --> 01:00:01.253
+sistema de codificación, elijo la menor.
+
+01:00:01.833 --> 01:00:03.695
+Y eso es la distancia del sistema.
+
+01:00:03.715 --> 01:00:09.900
+¿Cuál es la distancia del sistema de
+codificación original que haya planteado?
+
+01:00:11.262 --> 01:00:11.442
+Uno.
+
+01:00:12.603 --> 01:00:15.886
+¿Cuál es la distancia del sistema de
+codificación alternativo que plantee?
+
+01:00:17.067 --> 01:00:17.427
+Dos.
+
+01:00:18.790 --> 01:00:21.734
+Perfecto.
+
+01:00:21.755 --> 01:00:24.499
+Entonces, primera conclusión.
+
+01:00:26.842 --> 01:00:33.352
+Los sistemas de codificación de distancia
+1 no son capaces de manejar errores.
+
+01:00:34.754 --> 01:00:36.958
+Necesito por lo menos un sistema de
+distancia 2
+
+01:00:38.720 --> 01:00:45.911
+para poder enfrentarme al problema de los
+errores.
+
+01:00:45.931 --> 01:00:47.734
+Y vamos a ver algo más conceptual.
+
+01:00:49.638 --> 01:00:50.659
+Supongamos esto.
+
+01:00:51.280 --> 01:00:53.802
+Supongamos que tenemos el código A
+
+01:00:55.103 --> 01:00:56.264
+y el código B
+
+01:00:58.647 --> 01:01:01.489
+en un sistema de codificación de n bits.
+
+01:01:01.630 --> 01:01:03.972
+Tengo tiras de n bits que yo elegí
+
+01:01:05.954 --> 01:01:08.736
+y con ahí tengo el sistema de codificación
+S.
+
+01:01:10.798 --> 01:01:12.720
+Yo puedo imaginarme
+
+01:01:14.902 --> 01:01:17.805
+que en una esfera
+
+01:01:18.595 --> 01:01:20.738
+o llamémosle una especie de hiperesfera
+
+01:01:22.060 --> 01:01:22.801
+de radio
+
+01:01:24.523 --> 01:01:29.350
+E están ubicados
+
+01:01:34.818 --> 01:01:41.747
+todos los códigos binarios que se obtienen
+modificando hasta E bits del
+
+01:01:41.848 --> 01:01:44.712
+código A.
+
+01:01:44.732 --> 01:01:45.733
+De la misma manera
+
+01:01:46.473 --> 01:01:56.845
+Puedo imaginar que una esfera, una
+hiperesfera de radio E,
+
+01:01:56.865 --> 01:02:02.571
+contiene todos los códigos binarios que se
+derivan del código B,
+
+01:02:04.053 --> 01:02:06.736
+modificando hasta E bits.
+
+01:02:06.756 --> 01:02:09.679
+Entonces,
+
+01:02:20.763 --> 01:02:23.546
+¿Cuál es la condición entre
+
+01:02:27.031 --> 01:02:30.375
+la distancia D que hay entre A y B?
+
+01:02:31.196 --> 01:02:38.025
+Suponiendo que la pareja A y B es una
+pareja de códigos binarios cuya distancia
+
+01:02:38.065 --> 01:02:41.629
+es igual a la distancia del sistema de
+codificación.
+
+01:02:41.649 --> 01:02:45.554
+O sea, D es la distancia del sistema de
+codificación.
+
+01:02:46.295 --> 01:02:49.639
+Y por lo tanto A y B están distanciados D
+bits.
+
+01:02:50.986 --> 01:02:54.131
+¿Cuál es la condición que se debe cumplir
+en este diagrama
+
+01:02:55.393 --> 01:02:57.636
+para que yo sea capaz de detectar errores?
+
+01:03:01.022 --> 01:03:01.683
+Exactamente.
+
+01:03:01.743 --> 01:03:02.083
+¿Por qué?
+
+01:03:04.066 --> 01:03:06.771
+Si E es menor que D, estricto,
+
+01:03:08.694 --> 01:03:09.996
+detecto errores.
+
+01:03:14.282 --> 01:03:14.583
+¿Por qué?
+
+01:03:14.603 --> 01:03:14.783
+¿Por qué?
+
+01:03:24.989 --> 01:03:31.700
+O dicho de otra manera, esta condición
+equivale a decir que B no puede pertenecer
+
+01:03:32.020 --> 01:03:34.083
+a la hiperefera alrededor de A.
+
+01:03:36.968 --> 01:03:43.979
+Porque eso quiere decir que esto de acá a
+acá, que es E, es menor que esto
+
+01:03:44.019 --> 01:03:44.841
+de acá a acá.
+
+01:03:46.363 --> 01:03:52.012
+Si B pudiera estar dentro de la fea de A,
+no tengo forma de diferenciar B, que es
+
+01:03:52.052 --> 01:03:52.633
+válido,
+
+01:03:53.002 --> 01:03:59.968
+de uno de los inválidos que se derivan de
+A cambiando hasta E bits.
+
+01:04:01.430 --> 01:04:08.616
+Entonces, obviamente, si yo admito un bit
+de error, necesito por lo menos
+
+01:04:10.017 --> 01:04:12.680
+distancia 2 para poder detectar errores.
+
+01:04:13.020 --> 01:04:13.720
+Primera conclusión.
+
+01:04:15.362 --> 01:04:17.604
+Pero esto me permite ir un paso más.
+
+01:04:18.965 --> 01:04:22.148
+Ahora quiero corregir errores.
+
+01:04:26.887 --> 01:04:27.948
+¿Qué tiene que suceder?
+
+01:04:32.374 --> 01:04:32.634
+D.
+
+01:04:33.876 --> 01:04:35.498
+¿Cómo tiene que ser?
+
+01:04:35.518 --> 01:04:36.840
+¿Qué relación se tiene que cumplir?
+
+01:04:38.922 --> 01:04:40.364
+Que no se toquen las esferas.
+
+01:04:40.384 --> 01:04:41.265
+¿Y eso significa?
+
+01:04:43.408 --> 01:04:48.534
+Mayor que 2E.
+
+01:04:48.554 --> 01:04:51.358
+Si las esferas no tienen ningún punto en
+común...
+
+01:04:52.942 --> 01:05:00.173
+No solamente B no puede estar en la esfera
+de A, obviamente, sino que además
+
+01:05:02.837 --> 01:05:08.466
+todas las esferas van a ser disjuntas, con
+lo cual todos los códigos que estén dentro
+
+01:05:08.486 --> 01:05:13.694
+de una esfera, yo voy a saber de cuál
+código válido derivan.
+
+01:05:16.819 --> 01:05:20.485
+Si se tocaran en un punto o en más de uno,
+no puedo.
+
+01:05:21.595 --> 01:05:26.520
+porque justo esos que serían los puntos de
+toque, por más que fueran tangenciales, en
+
+01:05:26.541 --> 01:05:27.381
+el punto tangente,
+
+01:05:28.723 --> 01:05:31.866
+puede ser de A, puede ser de B, no puedo
+saber de qué es.
+
+01:05:33.809 --> 01:05:38.073
+Y si yo sé de cuál derivan, puedo
+corregirlo.
+
+01:05:38.093 --> 01:05:43.860
+O sea, recibo un código que está mal, yo
+sé que está mal, porque no es uno válido,
+
+01:05:44.200 --> 01:05:45.341
+pero como sé
+
+01:05:46.843 --> 01:05:51.248
+a qué esfera pertenece, puedo saber de
+cuál derivó.
+
+01:05:51.970 --> 01:05:59.882
+de cuál código original se generó por
+errores ese código inválido.
+
+01:06:00.002 --> 01:06:00.884
+Esta es la condición
+
+01:06:03.928 --> 01:06:05.831
+que un sistema de codificación tiene que
+tener
+
+01:06:07.253 --> 01:06:17.810
+para corregir errores y esto es para
+simplemente detectar.
+
+01:06:17.830 --> 01:06:18.130
+Bien.
+
+01:06:21.333 --> 01:06:22.074
+¿Preguntas hasta aquí?
+
+01:06:23.956 --> 01:06:24.076
+Sí.
+
+01:06:26.259 --> 01:06:27.100
+¿Para no detectarlo?
+
+01:06:27.701 --> 01:06:31.285
+¿Cómo es para no detectarlo?
+
+01:06:31.305 --> 01:06:31.905
+Distancia 1.
+
+01:06:32.306 --> 01:06:37.272
+Si mi sistema de calificación tiene
+distancia 1, no puedo detectarlo.
+
+01:06:37.292 --> 01:06:37.592
+Porque
+
+01:06:39.174 --> 01:06:39.655
+si esto es 1,
+
+01:06:42.138 --> 01:06:44.060
+solo admito que no haya errores.
+
+01:06:45.281 --> 01:06:46.783
+E tiene que ser 0.
+
+01:06:47.590 --> 01:06:49.816
+Pero viste que la naturaleza es así.
+
+01:06:50.457 --> 01:06:52.262
+Se resiste a cumplir mis órdenes.
+
+01:06:53.044 --> 01:06:53.886
+Va a hacer lo que ella quiere.
+
+01:06:58.798 --> 01:06:59.540
+¿Alguna otra pregunta?
+
+01:07:02.908 --> 01:07:03.089
+Sí.
+
+01:07:03.109 --> 01:07:03.169
+Sí.
+
+01:07:09.258 --> 01:07:10.941
+Por supuesto, sí, sí, sí.
+
+01:07:11.622 --> 01:07:13.045
+Es tu hipótesis de trabajo.
+
+01:07:13.446 --> 01:07:18.375
+Es decir, ¿cuántos errores vos considerás
+que podrían suceder en el escenario en el
+
+01:07:18.415 --> 01:07:20.579
+cual te estás manejando?
+
+01:07:21.120 --> 01:07:24.927
+Entonces, en la hipótesis que solamente
+cambia un bit, con distancia 2
+
+01:07:26.269 --> 01:07:30.377
+podés detectar, con distancia 3 podés
+corregir.
+
+01:07:30.397 --> 01:07:33.122
+¿Perdón?
+
+01:07:37.203 --> 01:07:38.605
+¿Hay B iguales?
+
+01:07:39.065 --> 01:07:39.826
+No, no te entendí.
+
+01:07:44.471 --> 01:07:45.272
+Yo quiero dos cosas.
+
+01:07:45.613 --> 01:07:47.955
+Para el primer punto quiero saber que hay
+error.
+
+01:07:49.197 --> 01:07:54.723
+Entonces, como A es un código válido, B es
+el otro código válido que estoy
+
+01:07:54.783 --> 01:07:55.504
+considerando, ¿no?
+
+01:07:56.365 --> 01:07:59.128
+Cuya distancia coincide con la distancia
+del sistema.
+
+01:07:59.168 --> 01:08:03.193
+Me alcanza que B no pertenezca a la esfera
+de A.
+
+01:08:03.933 --> 01:08:08.981
+para, digamos, estar seguro que si yo
+tengo cualquier cosa que anda por acá en
+
+01:08:09.001 --> 01:08:09.562
+la vuelta,
+
+01:08:11.124 --> 01:08:14.449
+no voy a confundir códigos inválidos con
+códigos válidos.
+
+01:08:16.092 --> 01:08:18.696
+Ahora, si quiero corregir, no me alcanza
+con eso.
+
+01:08:19.537 --> 01:08:24.605
+No me alcanza con saber que un código
+inválido nunca coincide con uno válido.
+
+01:08:25.987 --> 01:08:29.793
+Un código que deriva de otro con errores
+no va a coincidir con uno.
+
+01:08:29.813 --> 01:08:30.715
+Tengo que lograr
+
+01:08:31.956 --> 01:08:32.978
+que no haya...
+
+01:08:33.312 --> 01:08:40.181
+códigos inválidos derivados del A y
+códigos inválidos derivados del B que sean
+
+01:08:40.261 --> 01:08:41.502
+comunes, que sean el mismo.
+
+01:08:42.784 --> 01:08:45.287
+Por eso decía el compañero, las AFAs no se
+pueden tocar.
+
+01:08:46.529 --> 01:08:50.133
+Y ahí tengo capacidad de detectar el error
+y corregirlo.
+
+01:08:51.395 --> 01:08:51.535
+Sí.
+
+01:08:54.419 --> 01:08:57.683
+E es la cantidad de bits que acepto
+
+01:08:58.338 --> 01:09:05.026
+puedan ser modificados por error, por
+errores del código original válido.
+
+01:09:05.046 --> 01:09:06.709
+Entonces, en esta esfera
+
+01:09:08.471 --> 01:09:13.817
+voy a aceptar, voy a colocar todos los,
+imaginariamente, todos los códigos que
+
+01:09:15.179 --> 01:09:25.392
+derivan del A cambiando hasta Ebit.
+
+01:09:29.641 --> 01:09:32.405
+No, D es el sistema de distancia del
+sistema de codificación.
+
+01:09:34.467 --> 01:09:37.371
+D. D es la distancia que hay entre A y B.
+
+01:09:38.492 --> 01:09:42.517
+A y B son dos códigos válidos del sistema
+de codificación.
+
+01:09:43.419 --> 01:09:49.526
+Es más, son dos códigos cuya distancia
+coincide en este análisis con la distancia
+
+01:09:49.606 --> 01:09:50.107
+del sistema.
+
+01:09:51.088 --> 01:09:52.170
+O sea que este D
+
+01:09:53.772 --> 01:09:53.872
+es...
+
+01:09:53.892 --> 01:09:58.658
+Estos A y B son los que cumplen que tienen
+la menor distancia entre ellos y son dos
+
+01:09:58.698 --> 01:09:59.479
+códigos válidos.
+
+01:10:00.488 --> 01:10:06.216
+Por lo tanto, representan la distancia del
+sistema de codificación.
+
+01:10:06.236 --> 01:10:09.541
+Sí.
+
+01:10:09.561 --> 01:10:10.181
+Todo inválido.
+
+01:10:11.363 --> 01:10:15.148
+Si tenés uno que puede ser válido, no
+podés detectarlo.
+
+01:10:15.168 --> 01:10:21.217
+Porque, digamos, ¿cómo sabés que es válido
+o que deriva de uno a través de errores?
+
+01:10:21.758 --> 01:10:26.144
+No podés.
+
+01:10:26.164 --> 01:10:27.405
+¿Quedó claro?
+
+01:10:27.425 --> 01:10:27.766
+¿Sí?
+
+01:10:27.786 --> 01:10:27.846
+Sí.
+
+01:10:28.096 --> 01:10:29.597
+Pregunten todo lo que sea necesario.
+
+01:10:29.978 --> 01:10:32.600
+Estas dudas son importantes, hay que
+sacárselas.
+
+01:10:35.623 --> 01:10:35.824
+Bien.
+
+01:10:38.907 --> 01:10:42.230
+Sistemas de codificación que manejen
+errores,
+
+01:10:43.752 --> 01:10:45.673
+podríamos decir que hay de dos tipos.
+
+01:10:48.957 --> 01:10:53.361
+Están los que nativamente se diseñan
+
+01:10:55.687 --> 01:10:57.990
+Para ser capaces de manejar errores y
+
+01:10:59.833 --> 01:11:05.941
+aquellos que se construyen a partir de un
+sistema que no es capaz de manejar errores
+
+01:11:05.961 --> 01:11:07.823
+y a través de un algoritmo
+
+01:11:09.025 --> 01:11:13.571
+generamos un nuevo código, un nuevo
+sistema de codificación que sí es capaz de
+
+01:11:13.651 --> 01:11:14.372
+manejar errores.
+
+01:11:15.053 --> 01:11:15.774
+Esas dos categorías.
+
+01:11:16.875 --> 01:11:17.957
+Vamos a comenzar viendo
+
+01:11:19.539 --> 01:11:20.881
+un ejemplo de la primera categoría.
+
+01:11:21.281 --> 01:11:22.723
+Un ejemplo de...
+
+01:11:22.822 --> 01:11:26.966
+códigos que se diseñan ya pensando en los
+errores.
+
+01:11:28.587 --> 01:11:29.067
+El que vamos a
+
+01:11:30.829 --> 01:11:35.973
+ver es el código o sistema de codificación
+2D5.
+
+01:11:36.334 --> 01:11:43.780
+El
+
+01:11:43.800 --> 01:11:51.267
+2D5 es un sistema de codificación de
+dígitos decimales.
+
+01:11:51.287 --> 01:11:51.367
+¿Ok?
+
+01:11:51.387 --> 01:11:52.828
+O sea, codifica
+
+01:11:54.395 --> 01:12:03.949
+Desde
+
+01:12:03.969 --> 01:12:04.170
+el 0 al 9.
+
+01:12:04.190 --> 01:12:08.516
+¿Cuántos bits precisarían ustedes para
+codificar los dígitos decimales?
+
+01:12:09.498 --> 01:12:11.140
+Si no considera el tema de errores.
+
+01:12:11.160 --> 01:12:12.943
+4.
+
+01:12:14.225 --> 01:12:19.613
+Bueno, el 2 de 5, el 5 representa la
+cantidad de bits del sistema de
+
+01:12:19.653 --> 01:12:20.154
+codificación.
+
+01:12:20.675 --> 01:12:21.516
+O sea, 5 bits.
+
+01:12:22.222 --> 01:12:25.567
+Con lo cual, tengo ¿cuántos posibles
+códigos?
+
+01:12:25.587 --> 01:12:29.314
+32, de los cuales voy a usar solamente 10.
+
+01:12:30.415 --> 01:12:34.161
+Tengo redundancia suficiente como para
+poder
+
+01:12:35.524 --> 01:12:40.993
+generar, de alguna manera, sistemas de
+codificación apropiados.
+
+01:12:42.836 --> 01:12:43.757
+Y el 2...
+
+01:12:44.648 --> 01:12:50.356
+del nombre 2D5, quiere decir que todos los
+códigos binarios que voy a usar en mi
+
+01:12:50.397 --> 01:12:56.225
+sistema de codificación tienen dos bits en
+uno.
+
+01:12:56.245 --> 01:12:59.390
+Entonces esto es el 00011.
+
+01:12:59.670 --> 01:13:00.812
+El otro,
+
+01:13:02.354 --> 01:13:03.636
+acá vamos a hacer un ejemplo más.
+
+01:13:06.260 --> 01:13:07.983
+El uno es el 00110
+
+01:13:09.885 --> 01:13:11.027
+hasta que llego acá
+
+01:13:12.931 --> 01:13:14.614
+En el medio hay varios variantes.
+
+01:13:14.654 --> 01:13:18.159
+Después se fijan en una tablita que está
+en las notas.
+
+01:13:18.940 --> 01:13:21.484
+Y llegamos a este.
+
+01:13:21.504 --> 01:13:24.148
+O sea, tiene que haber dos unos y
+solamente dos unos.
+
+01:13:24.288 --> 01:13:26.271
+Pueden estar en cualquier lado, ¿no?
+
+01:13:26.291 --> 01:13:27.413
+O sea, no solamente tienen que estar
+juntos.
+
+01:13:27.473 --> 01:13:27.934
+Pueden estar
+
+01:13:29.817 --> 01:13:31.439
+capaz que inclusive está mal esto
+
+01:13:33.062 --> 01:13:34.083
+y este es así.
+
+01:13:35.766 --> 01:13:36.828
+Y el siguiente es
+
+01:13:38.330 --> 01:13:39.271
+así, ¿no?
+
+01:13:39.291 --> 01:13:39.732
+O sea...
+
+01:13:42.968 --> 01:13:43.689
+Entonces,
+
+01:13:46.232 --> 01:13:47.053
+es fácil ver
+
+01:13:48.915 --> 01:13:51.117
+que un sistema construido así
+
+01:13:54.160 --> 01:14:00.828
+cumple con que para pasar de un código
+válido a otro código válido, ¿cuántos bits
+
+01:14:00.968 --> 01:14:02.269
+por lo menos tengo que cambiar?
+
+01:14:10.058 --> 01:14:10.138
+Dos.
+
+01:14:10.158 --> 01:14:11.760
+Por ejemplo, para pasar
+
+01:14:12.432 --> 01:14:18.397
+De este a este tengo que cambiar este y
+tengo que cambiar este.
+
+01:14:18.417 --> 01:14:21.961
+Es decir, hay algunos que van a necesitar
+cambiar más.
+
+01:14:23.222 --> 01:14:25.584
+Pero el que tiene menos cambio tiene 2.
+
+01:14:27.686 --> 01:14:32.790
+Como justamente el que tiene menos cambios
+define la distancia del sistema de
+
+01:14:32.810 --> 01:14:40.017
+codificación, ¿cuál es la distancia del
+sistema de codificación 2 de 5?
+
+01:14:40.037 --> 01:14:40.077
+2.
+
+01:14:40.259 --> 01:14:43.244
+Por lo tanto, ¿es capaz de qué a nivel de
+errores?
+
+01:14:47.951 --> 01:14:48.011
+No.
+
+01:14:48.032 --> 01:14:49.754
+A ver.
+
+01:14:49.774 --> 01:14:52.379
+Para corregir tiene que ser mayor y
+estricto que 2.
+
+01:14:52.799 --> 01:14:53.440
+No es el caso.
+
+01:14:54.181 --> 01:14:55.784
+Pero 2 sí es mayor que 1.
+
+01:14:56.665 --> 01:14:59.750
+Con lo cual es capaz de detectar errores
+de hasta un bit.
+
+01:15:05.219 --> 01:15:05.339
+¿Bien?
+
+01:15:05.359 --> 01:15:07.583
+El código 2 es de 5 errores.
+
+01:15:08.069 --> 01:15:10.291
+En realidad en la práctica no se usa.
+
+01:15:11.412 --> 01:15:13.954
+Se usa lo que se llama el entrelazado
+
+01:15:18.098 --> 01:15:18.839
+2D5.
+
+01:15:29.468 --> 01:15:30.389
+Que lo que hace es
+
+01:15:32.511 --> 01:15:36.515
+usar en un caso el código directo y en
+otro caso el código negado.
+
+01:15:36.775 --> 01:15:38.076
+O sea, cambiando los ceros por uno.
+
+01:15:38.798 --> 01:15:43.964
+Para el mismo dígito, es decir, un dígito
+lo codifica directo y el siguiente
+
+01:15:44.025 --> 01:15:49.752
+denegado y así es para mejorar la
+aplicabilidad de este código en el lugar
+
+01:15:49.772 --> 01:15:53.336
+donde se usa más habitualmente, que es en
+los códigos de barra.
+
+01:15:54.418 --> 01:15:57.001
+Vieron ustedes los códigos de barra que se
+usan en los productos o
+
+01:15:58.583 --> 01:16:01.627
+en las facturas, por ejemplo, cuando uno
+recibe la factura, la imprime y la va a
+
+01:16:01.647 --> 01:16:04.010
+pagar en la agencia de cobranzas.
+
+01:16:05.411 --> 01:16:06.713
+Tiene un código de barras.
+
+01:16:07.351 --> 01:16:12.135
+En particular, por ejemplo, porque me
+acuerdo, la factura de UTE usa
+
+01:16:12.175 --> 01:16:13.797
+entrelazados de 5.
+
+01:16:15.479 --> 01:16:19.662
+También los códigos de los productos, la
+mayoría de ellos, usan también
+
+01:16:19.723 --> 01:16:20.763
+entrelazados de 5.
+
+01:16:22.325 --> 01:16:27.089
+Y básicamente codifican las barritas que
+uno ve.
+
+01:16:27.890 --> 01:16:31.053
+Las barritas gruesas son un 1, las
+barritas finas son un 0.
+
+01:16:32.134 --> 01:16:34.236
+Y se van a ver el patrón como que cambia.
+
+01:16:35.093 --> 01:16:40.416
+De tal manera, hacen ese truco del
+entrelazado para que el lector sincronice
+
+01:16:40.456 --> 01:16:40.918
+mejor.
+
+01:16:42.738 --> 01:16:45.922
+para que, especialmente los lectores
+originales eran a mano.
+
+01:16:46.083 --> 01:16:48.346
+Yo pasaba el lector por encima del código
+barra.
+
+01:16:48.927 --> 01:16:51.190
+Ahora tenemos los lectores láser que hacen
+el barrido.
+
+01:16:51.911 --> 01:16:57.238
+Pero bueno, para que fuera más eficiente y
+aceptara cambios de velocidad cuando yo lo
+
+01:16:57.298 --> 01:17:01.884
+pasaba a mano, inventaron esto de
+entrelazado para que fuera más sincrónico
+
+01:17:03.747 --> 01:17:05.570
+el pasaje del lector.
+
+01:17:07.072 --> 01:17:11.698
+Entonces, este sistema de codificación que
+nativamente...
+
+01:17:13.147 --> 01:17:14.508
+fue diseñado para
+
+01:17:15.930 --> 01:17:18.973
+detectar errores de hasta un bit.
+
+01:17:19.714 --> 01:17:21.836
+El resto de los sistemas que vamos a ver a
+continuación
+
+01:17:23.138 --> 01:17:30.546
+son sistemas que consisten en agregarle
+bits adicionales
+
+01:17:30.566 --> 01:17:37.073
+a sistemas existentes para lograr el
+efecto de aumentar la distancia del
+
+01:17:37.113 --> 01:17:38.034
+sistema de codificación.
+
+01:17:38.895 --> 01:17:41.938
+O sea, partimos de un sistema de
+codificación
+
+01:17:42.172 --> 01:17:45.516
+de distancia 1 y mediante el agregado de
+
+01:17:47.659 --> 01:17:47.940
+bits
+
+01:17:49.882 --> 01:17:50.523
+voy a lograr
+
+01:17:51.725 --> 01:17:52.866
+construir sistemas de
+
+01:17:56.171 --> 01:17:58.514
+codificación que sean capaces de manejar
+errores.
+
+01:17:58.554 --> 01:18:00.176
+Por ejemplo, de detectar errores.
+
+01:18:01.418 --> 01:18:04.402
+O después vamos a ver también que sean
+capaces de corregir errores.
+
+01:18:05.823 --> 01:18:07.446
+¿Ok?
+
+01:18:07.466 --> 01:18:09.689
+Entonces, el primer...
+
+01:18:09.709 --> 01:18:11.571
+El primer...
+
+01:18:12.817 --> 01:18:13.878
+El
+
+01:18:15.601 --> 01:18:17.323
+primer sistema de codificación que
+
+01:18:20.047 --> 01:18:21.429
+vamos a usar.
+
+01:18:21.509 --> 01:18:24.854
+Vamos a dejar eso para que sea una
+constancia.
+
+01:18:38.633 --> 01:18:39.955
+Ese sistema de paridad.
+
+01:18:47.056 --> 01:18:48.537
+El sistema de paridad
+
+01:18:50.459 --> 01:18:59.367
+le agrega un bit a un sistema que tenga n
+bits, le agrega un bit adicional y
+
+01:18:59.488 --> 01:19:00.829
+calcula ese bit
+
+01:19:02.450 --> 01:19:03.832
+de dos formas posibles.
+
+01:19:04.732 --> 01:19:07.035
+Hay una técnica de paridad par
+
+01:19:09.016 --> 01:19:11.479
+y una técnica de paridad impar.
+
+01:19:13.440 --> 01:19:15.122
+La paridad par
+
+01:19:16.773 --> 01:19:18.595
+lo que hace es lograr
+
+01:19:20.518 --> 01:19:27.526
+que el número de unos en el código
+resultante sea par.
+
+01:19:27.546 --> 01:19:32.872
+Y la paridad impar lo que hace es lograr
+que el número de unos en el código
+
+01:19:32.913 --> 01:19:35.916
+resultante sea impar.
+
+01:19:37.338 --> 01:19:38.159
+Y para eso el
+
+01:19:39.661 --> 01:19:44.046
+bit que agrega, el bit P, se calcula
+
+01:19:45.629 --> 01:19:46.690
+De la siguiente manera.
+
+01:19:46.710 --> 01:19:49.633
+Suponiendo que A es el código original.
+
+01:19:49.653 --> 01:19:49.693
+Es
+
+01:19:50.954 --> 01:19:52.356
+AN-1.
+
+01:19:55.339 --> 01:19:55.859
+Operación.
+
+01:19:55.899 --> 01:19:57.381
+Vamos a explicar qué operación es.
+
+01:19:58.382 --> 01:19:59.603
+AN-2.
+
+01:19:59.683 --> 01:20:00.844
+Operación.
+
+01:20:00.864 --> 01:20:00.924
+Así
+
+01:20:02.125 --> 01:20:04.508
+hasta tener el A1.
+
+01:20:05.829 --> 01:20:06.590
+Y A0.
+
+01:20:10.534 --> 01:20:10.954
+Este
+
+01:20:12.235 --> 01:20:12.936
+símbolo.
+
+01:20:15.937 --> 01:20:19.442
+Es un símbolo que representa la operación
+de
+
+01:20:21.826 --> 01:20:24.449
+bits llamada XOR.
+
+01:20:24.469 --> 01:20:29.136
+La vamos a ver después cuando veamos
+algebra de Boole y veamos todo el tema
+
+01:20:29.236 --> 01:20:29.837
+vinculado a
+
+01:20:31.339 --> 01:20:32.581
+las operaciones binarias.
+
+01:20:34.584 --> 01:20:41.134
+El XOR, en definitiva, es la suma binaria
+módulo 2, para decirlo así rápidamente.
+
+01:20:44.098 --> 01:20:45.420
+La tabla de verdad
+
+01:20:46.126 --> 01:20:52.794
+O sea, la operación, si yo tengo A, B, A,
+XOR, B, es así.
+
+01:20:53.996 --> 01:20:59.142
+Tengo 0, 0, 0, 1, 1, 0, 1, 1.
+
+01:20:59.783 --> 01:21:03.448
+Esto da 0, esto da 1, esto da 1, esto da
+0.
+
+01:21:06.952 --> 01:21:09.555
+Es como el módulo de la suma.
+
+01:21:10.136 --> 01:21:15.002
+Sumo y en el caso 1 más 1 me da 0 y me
+llevaría a 1.
+
+01:21:15.252 --> 01:21:22.722
+Pero es lo que queda del dígito de abajo,
+digamos, del menos significativo de la SU.
+
+01:21:22.742 --> 01:21:26.127
+Entonces, si se fijan, ¿qué pasa?
+
+01:21:27.509 --> 01:21:33.797
+Si el número de bits en 1 ya es par, ¿qué
+sucede con esto?
+
+01:21:35.259 --> 01:21:35.880
+¿Cuánto da P?
+
+01:21:37.963 --> 01:21:38.364
+Da cero.
+
+01:21:39.705 --> 01:21:43.791
+Porque va a suceder que...
+
+01:21:44.058 --> 01:21:47.301
+Por ejemplo, 1 XOR 1 da cero.
+
+01:21:48.382 --> 01:21:54.729
+Y si yo puedo agrupar de a pares los bits,
+los agrupo, me dan todo cero, después 0
+
+01:21:55.209 --> 01:21:56.991
+XOR 0 0 0, todo cero.
+
+01:21:57.872 --> 01:21:59.013
+Que es la regla de arriba.
+
+01:22:00.955 --> 01:22:01.415
+Entonces,
+
+01:22:03.618 --> 01:22:08.563
+si el número de bits en uno es par, P me
+da cero, con lo cual el código que genero,
+
+01:22:08.583 --> 01:22:11.626
+¿qué cantidad de bits en uno tiene?
+
+01:22:12.627 --> 01:22:12.867
+Par.
+
+01:22:14.095 --> 01:22:17.180
+Porque el que agregué es cero.
+
+01:22:17.200 --> 01:22:19.263
+Mantiene el número par de bits en uno.
+
+01:22:20.425 --> 01:22:22.968
+En cambio, el impar es lo mismo.
+
+01:22:35.948 --> 01:22:38.232
+Negado.
+
+01:22:38.252 --> 01:22:41.757
+La operación negación, o not negado,
+
+01:22:42.783 --> 01:22:46.508
+Lo que hace es cambiar ceros por unos y
+unos por ceros.
+
+01:22:48.972 --> 01:22:51.676
+También la vamos a ver más en detalle en
+la escala de Boole.
+
+01:22:51.696 --> 01:22:53.980
+Pero es una operación que aplica a un
+único bit.
+
+01:22:54.600 --> 01:22:57.284
+En este caso está aplicado al resultado de
+todos los accesores.
+
+01:22:58.767 --> 01:22:59.908
+Y lo niega.
+
+01:22:59.928 --> 01:23:05.837
+Negarlo significa que si es cero pasa a
+ser uno y si es uno pasa a ser cero.
+
+01:23:07.235 --> 01:23:13.821
+Entonces, ahora, si el número de unos del
+código original era par,
+
+01:23:16.224 --> 01:23:20.368
+lo que está debajo de la barra que
+representa el NOT me va a dar 0 y
+
+01:23:21.869 --> 01:23:24.752
+negado me va a dar 1.
+
+01:23:25.753 --> 01:23:33.100
+Con lo cual, si yo agrego este P al final,
+el código termina siendo AN-1,
+
+01:23:33.360 --> 01:23:36.263
+AN-2, A1, A2.
+
+01:23:36.749 --> 01:23:45.062
+a cero p. El código que genero, ¿cómo
+
+01:23:45.082 --> 01:23:48.467
+va a ser en ese código la cantidad de bits
+en uno?
+
+01:23:50.010 --> 01:23:50.511
+Impar.
+
+01:23:51.412 --> 01:23:58.443
+Porque si tiene par le agregué uno y si
+tiene impar me da cero el
+
+01:23:58.523 --> 01:24:00.105
+p. Entonces no agregué ninguno.
+
+01:24:00.927 --> 01:24:01.788
+Lo dejo en impar.
+
+01:24:04.012 --> 01:24:04.292
+Bien.
+
+01:24:07.259 --> 01:24:08.821
+Justo el compañero que expulió
+
+01:24:11.203 --> 01:24:13.526
+mi sistema de codificación no está ahora.
+
+01:24:14.787 --> 01:24:18.551
+Pero ¿qué es lo que hice yo cuando armé el
+sistema de codificación de la frutería?
+
+01:24:19.592 --> 01:24:21.734
+El que es tolerante a la falla, al error.
+
+01:24:29.622 --> 01:24:33.126
+Implementé la paridad par.
+
+01:24:33.987 --> 01:24:37.030
+O sea, usé el algoritmo este de la paridad
+par.
+
+01:24:38.022 --> 01:24:43.251
+para generar a partir de un sistema de
+codificación que no tenía tolerancia a
+
+01:24:43.331 --> 01:24:47.598
+fallas, o sea, tenía distancia 1, generé
+un sistema
+
+01:24:49.501 --> 01:24:56.312
+de distancia 2 que por lo tanto es capaz
+de detectar errores de un bit.
+
+01:24:56.372 --> 01:24:59.497
+Notemos algo importante.
+
+01:24:59.517 --> 01:25:04.165
+Agregar bits adicionales, es decir,
+agregar redundancia,
+
+01:25:05.039 --> 01:25:07.802
+no me garantiza que yo construya
+
+01:25:09.004 --> 01:25:12.668
+un sistema de codificación que sea capaz
+de manejar errores.
+
+01:25:14.970 --> 01:25:15.831
+Es lo que expliqué hoy.
+
+01:25:15.932 --> 01:25:20.677
+Si me había equivocado y había hecho otra
+cosa, agrego bits, pero si el algoritmo no
+
+01:25:20.717 --> 01:25:25.222
+es apropiado para pasar de un sistema de
+codificación a otro, no funciona.
+
+01:25:26.284 --> 01:25:26.804
+No detecta.
+
+01:25:30.428 --> 01:25:33.612
+El sistema de paridad es un algoritmo que
+justamente
+
+01:25:34.537 --> 01:25:38.564
+tiene la propiedad de que agrega el bit
+adecuado
+
+01:25:39.886 --> 01:25:46.997
+para generar esa propiedad, para cambiarle
+y subirle la distancia de 1 a 2 al sistema
+
+01:25:47.077 --> 01:25:49.301
+de codificación.
+
+01:25:49.321 --> 01:25:50.483
+¿De acuerdo?
+
+01:25:50.503 --> 01:25:51.104
+¿Sí?
+
+01:25:51.124 --> 01:25:51.545
+¿Preguntas?
+
+01:25:54.570 --> 01:25:54.790
+Bien.
+
+01:26:09.923 --> 01:26:10.804
+Vamos a ver ahora
+
+01:26:27.727 --> 01:26:30.290
+otro sistema de codificación.
+
+01:26:30.330 --> 01:26:30.370
+En
+
+01:26:32.734 --> 01:26:37.260
+las notas ustedes pueden leer, hay otro
+más que está desarrollado en las notas.
+
+01:26:37.320 --> 01:26:38.361
+Aquí vamos a
+
+01:26:39.151 --> 01:26:44.119
+a concentrarnos en este que viene a
+continuación y dejamos para que ustedes
+
+01:26:44.219 --> 01:26:45.421
+lean paridad vertical
+
+01:26:47.484 --> 01:26:48.365
+en las notas.
+
+01:26:49.788 --> 01:26:53.894
+Vamos a referirnos a un sistema que es
+capaz de
+
+01:26:55.957 --> 01:27:01.746
+convertir a un sistema de distancia 1 en
+un sistema de distancia 3.
+
+01:27:03.729 --> 01:27:06.053
+Y para eso, entonces,
+
+01:27:06.590 --> 01:27:17.985
+Voy a hacer, primero mencionar que se
+llama código de Hamming.
+
+01:27:18.005 --> 01:27:19.587
+Y primero hacer un razonamiento
+
+01:27:24.133 --> 01:27:25.034
+que me permita
+
+01:27:26.757 --> 01:27:32.344
+determinar cuántos bits de redundancia
+adicionales debería tener yo
+
+01:27:34.315 --> 01:27:39.841
+Para estar en condiciones de construir un
+sistema de distancia 3.
+
+01:27:41.223 --> 01:27:43.305
+A partir de un sistema de distancia 1.
+
+01:27:44.626 --> 01:27:45.207
+Entonces,
+
+01:27:46.789 --> 01:27:50.693
+supongamos que yo estoy representando un
+cierto objeto.
+
+01:27:50.713 --> 01:27:58.462
+Donde tengo... Vamos a hacerlo con n. n de
+menos
+
+01:27:58.482 --> 01:27:59.563
+1 a...
+
+01:27:59.830 --> 01:28:02.874
+N-2, A1, A0.
+
+01:28:03.635 --> 01:28:04.617
+O sea, tengo N
+
+01:28:06.780 --> 01:28:07.881
+bits de código.
+
+01:28:11.166 --> 01:28:14.130
+Este sistema de N bits de código es un
+sistema de distancia 1.
+
+01:28:14.430 --> 01:28:16.954
+Es mi sistema de codificación de partida.
+
+01:28:16.994 --> 01:28:17.014
+Y
+
+01:28:18.356 --> 01:28:19.157
+le voy a agregar...
+
+01:28:28.650 --> 01:28:29.331
+R bits...
+
+01:28:30.188 --> 01:28:30.929
+de paridad o
+
+01:28:32.351 --> 01:28:33.433
+bits adicionales,
+
+01:28:35.236 --> 01:28:38.721
+pretendiendo construir un
+
+01:28:42.387 --> 01:28:46.073
+sistema de codificación de distancia 3 en
+particular.
+
+01:28:46.413 --> 01:28:52.663
+O sea, que sea capaz de detectar y
+corregir errores de un bit.
+
+01:28:52.683 --> 01:28:53.464
+Ese es el objetivo.
+
+01:28:53.724 --> 01:28:54.866
+Y en particular es el que tiene
+
+01:28:56.128 --> 01:28:57.951
+Hamming como objetivo, es
+
+01:28:58.353 --> 01:28:59.774
+Corregir errores de un bit.
+
+01:29:00.155 --> 01:29:06.521
+Por lo cual, puede decir, bueno, si yo
+tengo n bits en mi código binario
+
+01:29:06.581 --> 01:29:10.005
+original, ¿cuántos bits necesito
+agregarle?
+
+01:29:11.066 --> 01:29:15.610
+Para que sea posible, como dijimos hoy, el
+agregar bits
+
+01:29:17.492 --> 01:29:20.655
+es una condición necesaria, pero que puede
+llegar a no ser suficiente.
+
+01:29:20.695 --> 01:29:21.876
+O sea, puede no llegar
+
+01:29:23.458 --> 01:29:26.861
+a lograr construir un sistema de
+codificación porque el algoritmo tiene que
+
+01:29:26.881 --> 01:29:27.482
+ser apropiado.
+
+01:29:28.205 --> 01:29:31.890
+Pero lo básico es saber, bueno, tengo n
+bits.
+
+01:29:31.910 --> 01:29:33.332
+¿Cuántos preciso agregar?
+
+01:29:35.275 --> 01:29:42.264
+Una forma de razonar esto es, bien, si yo
+quiero corregir bits
+
+01:29:43.406 --> 01:29:48.012
+que están cambiados, ¿qué necesito hacer?
+
+01:29:49.815 --> 01:29:53.840
+¿Qué necesito identificar del código
+binario?
+
+01:29:55.042 --> 01:29:55.883
+El bit que cambió.
+
+01:29:56.656 --> 01:30:01.304
+Si yo logro apuntarle y decirle, fuiste
+vos el que cambió,
+
+01:30:03.969 --> 01:30:05.291
+corregirlo es muy fácil.
+
+01:30:05.993 --> 01:30:06.353
+¿Qué hago?
+
+01:30:07.596 --> 01:30:09.218
+Si está en cero, lo paso a uno.
+
+01:30:09.439 --> 01:30:10.922
+Si está en uno, lo paso a cero.
+
+01:30:10.942 --> 01:30:14.007
+Porque el sistema binario tiene esa gran
+propiedad.
+
+01:30:14.628 --> 01:30:17.091
+solamente pueden ser 0 o 1.
+
+01:30:17.171 --> 01:30:22.897
+Con lo cual, si yo sé que está mal y dice
+que es 0, entonces el 1 es el correcto.
+
+01:30:23.558 --> 01:30:28.023
+Y si yo sé que está mal y dice 1, tengo
+que pasar a 0 y lo convierto en correcto.
+
+01:30:28.043 --> 01:30:28.403
+¿Bien?
+
+01:30:28.564 --> 01:30:32.348
+Entonces tengo que identificar.
+
+01:30:32.368 --> 01:30:35.131
+¿Y cómo haría ese?
+
+01:30:35.151 --> 01:30:41.178
+Bueno, tendría que identificar en qué
+posición está, de esta tira, en qué
+
+01:30:41.298 --> 01:30:44.061
+posición está el bit errado.
+
+01:30:46.353 --> 01:30:48.056
+¿Y para eso con qué cuento?
+
+01:30:49.538 --> 01:30:52.622
+Y cuento con los R bits que agregué.
+
+01:30:54.165 --> 01:30:55.306
+Yo agregué R bits.
+
+01:30:56.167 --> 01:31:00.794
+Entonces digo, y si uso los R bits para
+
+01:31:02.056 --> 01:31:02.677
+generar
+
+01:31:04.219 --> 01:31:05.862
+la posición del bit errado
+
+01:31:08.165 --> 01:31:12.632
+y logro construir un algoritmo que
+implemente eso, identifico el bit errado,
+
+01:31:12.672 --> 01:31:13.874
+ya está.
+
+01:31:15.356 --> 01:31:16.157
+Entonces,
+
+01:31:17.032 --> 01:31:24.279
+Si yo digo eso, ¿cuántas posiciones
+posibles puedo identificar con r bits?
+
+01:31:29.324 --> 01:31:30.065
+2 a la r.
+
+01:31:32.147 --> 01:31:38.453
+2 a la r, si yo sigo este razonamiento y
+digo, con los r bits que agregué, o que
+
+01:31:38.493 --> 01:31:39.534
+estoy agregando en realidad,
+
+01:31:41.176 --> 01:31:44.119
+voy a identificar el bit que está mal.
+
+01:31:45.635 --> 01:31:46.516
+¿Cómo lo identifico?
+
+01:31:46.757 --> 01:31:48.779
+Diciendo en qué posición está.
+
+01:31:51.082 --> 01:31:51.984
+Supongamos que,
+
+01:31:53.726 --> 01:31:58.132
+ahora vamos a ver, ahora quiero que
+piensen en otra cosa.
+
+01:31:58.452 --> 01:31:59.554
+Voy a saber dónde está.
+
+01:32:00.775 --> 01:32:02.197
+Lo voy a quedar señalado con el dedo.
+
+01:32:03.339 --> 01:32:05.482
+Para lo cual voy a tener que numerar las
+posiciones y
+
+01:32:08.546 --> 01:32:15.355
+con los pbits que agregué, generar el
+número de la posición que está grabado.
+
+01:32:16.094 --> 01:32:16.274
+Sí.
+
+01:32:16.294 --> 01:32:22.404
+Bueno, bien.
+
+01:32:22.424 --> 01:32:24.989
+Ahí.
+
+01:32:25.009 --> 01:32:25.910
+Dos a la R es,
+
+01:32:27.693 --> 01:32:31.159
+yo voy a usar estos R bits que agregué
+
+01:32:32.882 --> 01:32:35.806
+para usarlos para señalar al culpable.
+
+01:32:38.030 --> 01:32:40.254
+No, claro, yo no puedo usar estos porque
+este es el código original.
+
+01:32:40.594 --> 01:32:42.678
+Yo este código original no puedo tocarlo.
+
+01:32:42.698 --> 01:32:42.878
+¿No?
+
+01:32:43.448 --> 01:32:47.512
+Entonces, yo voy a agregar estos bits y
+voy a, de alguna forma, crear un mecanismo
+
+01:32:47.532 --> 01:32:51.395
+que me permita que esto apunte al que está
+mal.
+
+01:32:52.416 --> 01:32:57.581
+Entonces, 2 a la r son la cantidad de
+posiciones que yo puedo identificar que
+
+01:32:57.601 --> 01:32:58.062
+están mal.
+
+01:32:59.523 --> 01:33:04.928
+Entonces, esa cantidad de posiciones
+tendría que ser mayor o igual que las
+
+01:33:04.988 --> 01:33:05.489
+posiciones.
+
+01:33:07.290 --> 01:33:08.812
+¿Cuántas posiciones tengo?
+
+01:33:10.894 --> 01:33:11.194
+N.
+
+01:33:16.372 --> 01:33:19.375
+Más R. Claro.
+
+01:33:19.395 --> 01:33:23.358
+Porque ¿quién te dice que el bit que se
+falla es el código original?
+
+01:33:23.599 --> 01:33:25.661
+También puede errar los bits que agregué.
+
+01:33:27.222 --> 01:33:29.624
+O sea, tengo que ser capaz de identificar
+cualquier bit errado.
+
+01:33:30.005 --> 01:33:33.528
+Que incluyen los N bits originales y los R
+bits que agregué.
+
+01:33:35.790 --> 01:33:37.952
+¿Y me alcanza que sea mayor o igual que N
+más R?
+
+01:33:37.972 --> 01:33:41.415
+¿Por qué más 1?
+
+01:33:43.978 --> 01:33:44.338
+El error.
+
+01:33:45.479 --> 01:33:45.619
+No.
+
+01:33:47.810 --> 01:33:49.252
+Exacto.
+
+01:33:49.272 --> 01:33:50.913
+No seamos tan pesimistas.
+
+01:33:52.295 --> 01:33:54.397
+Las cosas dijimos que fallan, pero no
+fallan siempre.
+
+01:33:55.598 --> 01:34:01.405
+Con lo cual, tengo que reservar un código
+para decir que está todo bien.
+
+01:34:03.867 --> 01:34:06.810
+Tengo n más r posiciones posibles que
+están mal.
+
+01:34:08.132 --> 01:34:11.996
+Y un código más para decir, no, miran, no
+pasó nada, está todo bien.
+
+01:34:13.057 --> 01:34:14.779
+El código es el original.
+
+01:34:16.885 --> 01:34:18.828
+Entonces, si yo cumplo esta regla,
+
+01:34:22.072 --> 01:34:26.618
+tengo la condición necesaria en cantidad
+de bits para construir un algoritmo
+
+01:34:28.681 --> 01:34:30.564
+que sea capaz de corregir errores.
+
+01:34:32.146 --> 01:34:37.013
+Lo cual no me asegura de que cualquier
+algoritmo va a cumplir ese objetivo.
+
+01:34:38.395 --> 01:34:39.156
+El señor Hamming
+
+01:34:41.079 --> 01:34:43.602
+se le ocurrió un algoritmo que sí cumple
+ese objetivo.
+
+01:34:45.286 --> 01:35:01.430
+Y entonces vamos a ver en qué consiste.
+
+01:35:01.450 --> 01:35:09.281
+Primero vamos a decir que vamos a partir
+de...
+
+01:35:09.301 --> 01:35:10.423
+Vamos a usar la nomenclatura
+
+01:35:12.306 --> 01:35:15.090
+que está en las notas, que es esta.
+
+01:35:18.243 --> 01:35:20.867
+no parto del 0 en las notas, partimos del
+1.
+
+01:35:22.891 --> 01:35:27.999
+Vamos a partir de un código de 4 bits, un
+código a distancia 1 de 4
+
+01:35:29.441 --> 01:35:29.982
+bits.
+
+01:35:30.002 --> 01:35:30.042
+16
+
+01:35:31.384 --> 01:35:34.710
+códigos, 16 objetos válidos representados.
+
+01:35:36.433 --> 01:35:43.845
+Y voy a construir un código de distancia
+3, o sea, capaz de corregir
+
+01:35:43.865 --> 01:35:45.347
+errores de hasta 1 bit.
+
+01:35:48.044 --> 01:35:55.513
+De acuerdo a esa expresión, ¿cuántos bits
+adicionales tengo que agregarle
+
+01:35:55.834 --> 01:35:59.178
+al sistema este?
+
+01:35:59.198 --> 01:35:59.478
+3.
+
+01:35:59.498 --> 01:36:01.781
+¿Por qué?
+
+01:36:01.801 --> 01:36:04.584
+Bueno, n vale 4.
+
+01:36:07.668 --> 01:36:08.990
+Si r fuera 2, 4 mayor
+
+01:36:10.191 --> 01:36:14.056
+o igual que 4 más 2, ya no me da.
+
+01:36:14.076 --> 01:36:17.460
+Si r es 3, 2 a la 3 me da 8.
+
+01:36:18.419 --> 01:36:22.503
+Y 8 comparado con 4 más 3 más 1 es mayor o
+igual.
+
+01:36:23.704 --> 01:36:29.088
+Entonces, efectivamente, 3 es la cantidad
+mínima de bits adicionales que tengo que
+
+01:36:29.128 --> 01:36:35.694
+agregarle a mi código original para
+conseguir un sistema de codificación con
+
+01:36:35.734 --> 01:36:36.274
+distancia 3.
+
+01:36:41.719 --> 01:36:41.819
+Bien.
+
+01:36:41.839 --> 01:36:44.682
+Yo voy a hacer un truquito que ahora
+después les explico para que ustedes
+
+01:36:44.702 --> 01:36:45.783
+después aprendan también a hacerlo.
+
+01:36:46.723 --> 01:36:47.464
+Pero déjenme
+
+01:36:49.807 --> 01:36:52.491
+Bueno, el señor Hamming vino y
+
+01:36:53.993 --> 01:36:54.494
+nos dijo,
+
+01:36:55.896 --> 01:36:59.942
+los bits adicionales de paridad se
+calculan así.
+
+01:37:02.266 --> 01:37:04.509
+Aquí apareció de vuelta la operación XOR.
+
+01:37:05.631 --> 01:37:09.577
+Es A4, XOR, A2, XOR, A1, ese es P1.
+
+01:37:09.837 --> 01:37:12.942
+P2 es A4, XOR, A3, XOR, A1.
+
+01:37:13.743 --> 01:37:17.248
+P3 es A4, XOR, A3 y XOR, A2.
+
+01:37:18.612 --> 01:37:28.262
+El señor Javín es un tipo muy cra y dijo
+esta es la verdad revelada y así.
+
+01:37:28.282 --> 01:37:28.402
+Bien.
+
+01:37:28.422 --> 01:37:34.609
+Ok, entonces agarro el código original
+formado por los cuatro bits A, hago esos
+
+01:37:34.689 --> 01:37:35.170
+cálculos y
+
+01:37:37.172 --> 01:37:39.074
+mando eso o guardo eso.
+
+01:37:39.935 --> 01:37:44.940
+Guardo o convierto esto en un código de
+siete bits de esta manera.
+
+01:37:46.388 --> 01:37:49.732
+¿Cómo sé si hay errores y cómo sé corregir
+el error?
+
+01:37:51.053 --> 01:37:57.140
+Bueno, cuando yo leo el código o recibo
+del otro lado de la línea de comunicación
+
+01:37:57.180 --> 01:37:57.881
+el código,
+
+01:37:59.523 --> 01:38:02.747
+calculo S sub 2, S sub 1 y S sub 0.
+
+01:38:03.247 --> 01:38:04.629
+Los S, los bits
+
+01:38:05.950 --> 01:38:09.154
+S. Y los calculo con esas expresiones.
+
+01:38:11.176 --> 01:38:13.459
+Fíjense en que la expresión
+
+01:38:14.215 --> 01:38:20.326
+de S2 coincide con el cálculo de P3, ¿no?
+
+01:38:20.346 --> 01:38:24.734
+A4, A3, A2, o sea que en realidad podría
+haber hecho esto un poquito distinto, pero
+
+01:38:24.754 --> 01:38:26.998
+este es este, ¿no?
+
+01:38:27.018 --> 01:38:32.387
+Este es este y este es este, al cual le
+hago el XOR del bit P3,
+
+01:38:33.870 --> 01:38:34.351
+que es este.
+
+01:38:35.393 --> 01:38:38.839
+O sea, el S2 es este XOR todo esto.
+
+01:38:40.422 --> 01:38:44.626
+El S1 es este XOR todo esto.
+
+01:38:46.107 --> 01:38:55.596
+Y el S0 es P1 XOR la expresión de P1.
+
+01:38:55.616 --> 01:38:56.337
+Primera pregunta.
+
+01:38:58.219 --> 01:39:05.426
+Si está todo bien, ¿cuánto deberían dar
+las expresiones S2, S1 y S0?
+
+01:39:05.646 --> 01:39:07.948
+Cero.
+
+01:39:10.173 --> 01:39:12.075
+¿Ok?
+
+01:39:12.095 --> 01:39:12.556
+Perfecto.
+
+01:39:13.918 --> 01:39:16.681
+Supongamos ahora que el que falla es A1.
+
+01:39:17.001 --> 01:39:18.824
+A1 falla, cambia.
+
+01:39:20.546 --> 01:39:21.687
+¿No?
+
+01:39:21.707 --> 01:39:25.512
+¿Cuánto da ese sub 2, ese sub 1, ese sub
+0?
+
+01:39:25.532 --> 01:39:31.179
+¿Da 0?
+
+01:39:31.199 --> 01:39:34.803
+1.
+
+01:39:34.823 --> 01:39:37.006
+O sea, da 0, 1, 1.
+
+01:39:37.026 --> 01:39:38.948
+¿No?
+
+01:39:39.788 --> 01:39:43.392
+0, 1, 1, leído como un número binario.
+
+01:39:43.412 --> 01:39:45.415
+¿Qué número es?
+
+01:39:47.337 --> 01:39:48.578
+No.
+
+01:39:48.598 --> 01:39:48.839
+3.
+
+01:39:48.859 --> 01:39:50.941
+0, 1, 1.
+
+01:39:52.162 --> 01:39:55.807
+Claro, porque es el más significativo, es
+el S sub 2, S sub 1, S sub 0.
+
+01:39:55.827 --> 01:39:57.909
+0, 1, 1.
+
+01:39:57.929 --> 01:40:00.252
+3.
+
+01:40:00.272 --> 01:40:02.534
+¿Qué bit está en la posición 3?
+
+01:40:06.219 --> 01:40:06.639
+A sub 1.
+
+01:40:08.682 --> 01:40:09.002
+Bingo.
+
+01:40:11.412 --> 01:40:15.217
+Vamos a suponer que el que cambia es el a
+sub 4.
+
+01:40:17.460 --> 01:40:18.842
+Se corrompe a sub 4.
+
+01:40:20.505 --> 01:40:21.746
+¿Cuánto da ese sub 2?
+
+01:40:21.766 --> 01:40:23.128
+1.
+
+01:40:23.148 --> 01:40:24.310
+¿Cuánto da ese sub 1?
+
+01:40:24.330 --> 01:40:25.091
+1.
+
+01:40:25.111 --> 01:40:26.173
+¿Cuánto da ese sub 0?
+
+01:40:26.193 --> 01:40:27.514
+1.
+
+01:40:27.534 --> 01:40:30.418
+1, 1, 1, ¿qué número es?
+
+01:40:31.900 --> 01:40:32.181
+7.
+
+01:40:32.201 --> 01:40:33.943
+¿Qué bit está en la posición 7?
+
+01:40:35.065 --> 01:40:36.186
+A4.
+
+01:40:36.206 --> 01:40:36.627
+Bingo.
+
+01:40:38.362 --> 01:40:42.166
+Claro, ustedes van a decir, está, Jamin,
+está todo bien, pero ¿y si falla alguno de
+
+01:40:42.186 --> 01:40:42.447
+los P?
+
+01:40:45.690 --> 01:40:46.311
+Bueno, vamos a probar.
+
+01:40:46.531 --> 01:40:48.654
+¿Qué pasa si falla P sub 3?
+
+01:40:50.956 --> 01:40:53.759
+Ese sub 2 da 1.
+
+01:40:54.580 --> 01:40:55.942
+Este da 0.
+
+01:40:56.282 --> 01:40:57.303
+Este da 0.
+
+01:40:57.323 --> 01:40:58.805
+1, 0, 0.
+
+01:41:00.206 --> 01:41:01.928
+¿Cuál está en la posición 4?
+
+01:41:02.569 --> 01:41:04.251
+1, 0, 0.
+
+01:41:06.774 --> 01:41:06.934
+P sub 3.
+
+01:41:10.795 --> 01:41:13.959
+Bien.
+
+01:41:13.979 --> 01:41:16.001
+El señor Hamid hizo el mismo truquito que
+hice yo.
+
+01:41:17.543 --> 01:41:22.589
+Obviamente no vamos a pretender que
+ustedes aprendan de memoria estas fórmulas
+
+01:41:22.669 --> 01:41:24.031
+que son horripilantes.
+
+01:41:24.051 --> 01:41:26.975
+¿No?
+
+01:41:26.995 --> 01:41:27.796
+¿Pero qué pasa?
+
+01:41:27.936 --> 01:41:28.957
+Es muy fácil
+
+01:41:30.279 --> 01:41:31.620
+acordarse de cómo se construye.
+
+01:41:33.102 --> 01:41:36.967
+Y lo que tiene de bueno acordarse de cómo
+se construye es que se puede generalizar a
+
+01:41:37.027 --> 01:41:38.068
+cualquier número de bits.
+
+01:41:38.875 --> 01:41:40.877
+Una vez que uno sabe el truco, ¿cuál es?
+
+01:41:42.698 --> 01:41:44.940
+Se puede generalizar.
+
+01:41:44.960 --> 01:41:46.061
+¿Cuál fue el truco que usé?
+
+01:41:46.081 --> 01:41:48.063
+¿Yo empecé haciendo qué?
+
+01:41:49.184 --> 01:41:50.045
+Empecé haciendo esto.
+
+01:41:52.227 --> 01:41:54.489
+¿No?
+
+01:41:54.509 --> 01:41:55.209
+¿Y cómo lo hice?
+
+01:42:00.014 --> 01:42:04.518
+Poniendo, primero, numeré las posiciones
+desde el 1 en adelante.
+
+01:42:04.678 --> 01:42:05.318
+No usé el 0.
+
+01:42:05.338 --> 01:42:07.380
+¿OK?
+
+01:42:08.018 --> 01:42:08.458
+¿Por qué?
+
+01:42:08.799 --> 01:42:12.063
+Porque la posición cero, entre comillas,
+es está todo bien.
+
+01:42:13.404 --> 01:42:15.667
+Quité ese código para dejarlo como que
+está todo bien.
+
+01:42:17.349 --> 01:42:22.875
+Y el otro truco que hice es puse los bits
+adicionales en posiciones potencia de 2.
+
+01:42:22.895 --> 01:42:24.857
+2 a la 0, 1.
+
+01:42:24.877 --> 01:42:26.559
+2 a la 1, 2.
+
+01:42:27.180 --> 01:42:28.421
+2 a la 2, 4.
+
+01:42:28.441 --> 01:42:30.583
+¿Y después qué hice?
+
+01:42:32.946 --> 01:42:33.807
+Armé...
+
+01:42:34.748 --> 01:42:39.713
+Tres filas a la cual a una le llamé S2, a
+la otra S1 y a esta S0.
+
+01:42:39.733 --> 01:42:42.636
+¿Y qué hice?
+
+01:42:42.656 --> 01:42:48.763
+Escribí la progresión binaria 0 0 1, 0 1
+
+01:42:49.744 --> 01:42:57.312
+0, 0 1 1, 1 0 0, 1 0 1, 1 1
+
+01:42:57.653 --> 01:43:02.798
+0, 1 1 1.
+
+01:43:03.925 --> 01:43:08.192
+Donde hay X, piensen que hay un 1.
+
+01:43:08.212 --> 01:43:13.660
+Y el número que forman, leído de S2 hacia
+S0, ¿cuál es?
+
+01:43:15.082 --> 01:43:15.543
+La posición.
+
+01:43:19.669 --> 01:43:20.090
+¿Se entiende?
+
+01:43:20.110 --> 01:43:21.933
+¿Y después qué hice?
+
+01:43:23.756 --> 01:43:28.423
+Después me fijé en la fila y dije, P3 ¿qué
+es?
+
+01:43:28.443 --> 01:43:29.685
+Y es el exor de todo lo demás.
+
+01:43:29.705 --> 01:43:29.865
+¿Qué es?
+
+01:43:32.140 --> 01:43:33.742
+¿Y ese su 2 qué es?
+
+01:43:33.762 --> 01:43:34.584
+Es el exor de todo.
+
+01:43:41.313 --> 01:43:48.504
+Si yo ahora les pidiera, construyan un
+código de Hamming para un sistema de 6
+
+01:43:48.524 --> 01:43:48.604
+bits
+
+01:43:51.027 --> 01:43:56.836
+de a su 6, a su 5, a su 4, a su 3, a su 2
+y a su 1.
+
+01:43:57.617 --> 01:43:58.418
+¿Qué harían ustedes?
+
+01:44:02.768 --> 01:44:04.950
+allá del R primero.
+
+01:44:04.970 --> 01:44:08.614
+El R es 4.
+
+01:44:08.634 --> 01:44:13.079
+Y después lo que hago es agregarle una
+fila a esto para incorporarle S sub 3 y
+
+01:44:13.159 --> 01:44:14.601
+agrandar la cantidad de posiciones.
+
+01:44:15.982 --> 01:44:17.924
+Y sigo armando la tabla binaria.
+
+01:44:23.470 --> 01:44:28.095
+Claro, tengo que en la posición 8 tengo
+que poner el P nuevo, el P que se agrega,
+
+01:44:28.115 --> 01:44:29.637
+el P sub 4.
+
+01:44:30.427 --> 01:44:35.456
+Y tengo que agregar una fila más, que la
+fila es de sub 3, que va a tener un 1 a
+
+01:44:35.516 --> 01:44:36.097
+partir de ahí.
+
+01:44:37.359 --> 01:44:38.661
+Una X a partir de ahí.
+
+01:44:38.822 --> 01:44:40.565
+Y después arranco de vuelta.
+
+01:44:40.585 --> 01:44:45.233
+0, 0, 1, 0, 1, 0, bla, bla, bla.
+
+01:44:45.253 --> 01:44:48.859
+Construyo de vuelta el binario de la
+posición con X.
+
+01:44:49.540 --> 01:44:55.550
+Y después hago el XOR de la fila.
+
+01:44:55.570 --> 01:44:55.651
+¿Ok?
+
+01:44:55.671 --> 01:44:55.911
+Sí.
+
+01:45:01.240 --> 01:45:03.723
+Claro.
+
+01:45:03.743 --> 01:45:09.549
+El truco de poner el p sub i en la
+posición potencia de 2 es para que el p
+
+01:45:09.789 --> 01:45:11.451
+aparezca solamente en una ecuación.
+
+01:45:12.893 --> 01:45:13.433
+En una fila.
+
+01:45:13.453 --> 01:45:17.798
+O sea, de esta manera los p aparecen
+solamente en una de estas filas.
+
+01:45:19.740 --> 01:45:23.284
+Y eso me dice, ok, el p lo calculo como el
+resto de la fila.
+
+01:45:23.565 --> 01:45:24.546
+El exor del resto.
+
+01:45:25.206 --> 01:45:26.328
+De lo que haya en uno en el resto.
+
+01:45:27.629 --> 01:45:29.391
+Y eso me asegura que los p...
+
+01:45:30.637 --> 01:45:32.600
+me van a marcar la posición errada.
+
+01:45:33.641 --> 01:45:35.124
+En realidad más que los P, digamos.
+
+01:45:35.845 --> 01:45:38.268
+Cuando yo haga el XOR completo incluyendo
+el P,
+
+01:45:39.470 --> 01:45:40.732
+eso va a generar la posición.
+
+01:45:42.294 --> 01:45:43.436
+Si yo no hiciera eso,
+
+01:45:44.698 --> 01:45:45.338
+se complica.
+
+01:45:46.080 --> 01:45:51.207
+No digo que no se pueda, pero se complica
+el algoritmo para lograr el objetivo, que
+
+01:45:51.247 --> 01:45:53.430
+es un sistema de codificación de distancia
+3.
+
+01:45:54.872 --> 01:46:00.120
+¿Se entendió esto?
+
+01:46:01.096 --> 01:46:10.650
+El
+
+01:46:10.931 --> 01:46:14.396
+XOR es una operación binaria que se va
+agrupando a la paréntesis.
+
+01:46:14.796 --> 01:46:19.163
+O sea, en realidad, haces el XOR entre
+este y este, el resultado, el acceso al
+
+01:46:19.223 --> 01:46:29.818
+XOR con este, al resultado, el acceso al
+XOR con este y así.
+
+01:46:29.838 --> 01:46:29.979
+Perdón.
+
+01:46:29.999 --> 01:46:30.059
+No.
+
+01:46:30.079 --> 01:46:30.259
+No.
+
+01:46:30.678 --> 01:46:32.480
+1, 1, 1 en la posición 7.
+
+01:46:34.622 --> 01:46:37.585
+A sub 4 en realidad participa de esta
+ecuación.
+
+01:46:37.645 --> 01:46:40.748
+Las ecuaciones se arman leyendo así, la
+fila.
+
+01:46:40.768 --> 01:46:42.410
+¿No?
+
+01:46:42.430 --> 01:46:46.074
+P sub 3 es A4
+
+01:46:47.735 --> 01:46:49.577
+más A3 más A2.
+
+01:46:51.099 --> 01:46:58.066
+Y S sub 2, que es el correspondiente a la
+fila, es A4, A3, XOR A2, XOR
+
+01:46:58.727 --> 01:47:00.128
+P sub 3, que es el que está ahí.
+
+01:47:03.010 --> 01:47:08.357
+Sí.
+
+01:47:08.377 --> 01:47:08.437
+Sí.
+
+01:47:08.457 --> 01:47:09.478
+Siempre potencia de 2.
+
+01:47:13.644 --> 01:47:14.084
+La posición 8.
+
+01:47:18.250 --> 01:47:18.310
+Sí.
+
+01:47:18.330 --> 01:47:25.839
+Sí.
+
+01:47:25.859 --> 01:47:29.524
+Esta tabla va a ser de la cantidad de
+columnas base n más r. Sí.
+
+01:47:39.545 --> 01:47:39.966
+Bien.
+
+01:47:41.027 --> 01:47:41.648
+Esto es
+
+01:47:43.230 --> 01:47:50.060
+una construcción que te permite que los S
+generen la posición del bit errado.
+
+01:47:51.902 --> 01:47:53.604
+Porque viste que el XOR tiene esa
+propiedad.
+
+01:47:53.805 --> 01:47:55.607
+El XOR es, si está todo bien, te da cero.
+
+01:47:56.088 --> 01:47:57.209
+Porque todo coincide.
+
+01:47:57.249 --> 01:47:58.371
+Porque si yo hago el XOR
+
+01:47:59.793 --> 01:48:01.956
+de algo consigo mismo, ¿cuánto da?
+
+01:48:03.278 --> 01:48:04.219
+¿No?
+
+01:48:04.239 --> 01:48:04.860
+Algo.
+
+01:48:05.532 --> 01:48:09.577
+XOR sí mismo, 0 XOR 0 da 0 y 1 XOR 1 da 0.
+
+01:48:10.618 --> 01:48:14.884
+Entonces, si el P coincide con su
+expresión, el S da 0.
+
+01:48:16.285 --> 01:48:19.049
+O sea, si el P llega bien,
+
+01:48:21.231 --> 01:48:24.475
+el correspondiente a esta expresión, que
+es el S sub 0, va a dar 0.
+
+01:48:25.316 --> 01:48:29.602
+Si este P llega bien, va a dar 0 y si este
+P llega bien, va a dar 0.
+
+01:48:29.622 --> 01:48:33.987
+Y si hay algún bit que está mal, por la
+forma que lo construí,
+
+01:48:34.692 --> 01:48:37.115
+va a quedar apuntando al que está mal.
+
+01:48:46.164 --> 01:48:46.645
+No sé si... ¿Entendiste?
+
+01:48:46.685 --> 01:48:48.687
+Se construye por la fila.
+
+01:48:49.468 --> 01:48:55.394
+Escribo esta matriz, que la relleno con
+números binarios que indican la posición,
+
+01:48:55.434 --> 01:48:58.398
+marcando la X, y después la leo por fila.
+
+01:48:59.679 --> 01:49:02.182
+Y separo el P, ¿no?
+
+01:49:02.202 --> 01:49:03.383
+Es el exorleto del resto.
+
+01:49:04.358 --> 01:49:10.745
+Y el S es el exor de todo.
+
+01:49:10.765 --> 01:49:10.845
+¿Ok?
+
+01:49:10.865 --> 01:49:11.846
+Bien.
+
+01:49:11.866 --> 01:49:12.286
+¿Preguntas?
+
+01:49:12.987 --> 01:49:14.348
+¿Se entendió?
+
+01:49:14.368 --> 01:49:15.650
+¿Sí?
+
+01:49:15.670 --> 01:49:16.430
+Bueno.
+
+01:49:16.450 --> 01:49:28.483
+Vamos a ver ahora...
+
+01:49:28.503 --> 01:49:28.563
+Sí.
+
+01:49:28.583 --> 01:49:28.683
+Dale.
+
+01:49:28.703 --> 01:49:29.984
+Vamos a ver.
+
+01:49:30.004 --> 01:49:30.545
+Por ejemplo.
+
+01:49:32.847 --> 01:49:33.808
+Supongamos...
+
+01:49:34.801 --> 01:49:39.808
+Que el código es el 1, 0, 1, 1.
+
+01:49:39.948 --> 01:49:40.269
+¿No?
+
+01:49:42.131 --> 01:49:42.632
+Y voy a agregar...
+
+01:49:42.652 --> 01:49:43.914
+Este es el código...
+
+01:49:43.934 --> 01:49:44.555
+Los A, ¿no?
+
+01:49:46.338 --> 01:49:48.020
+Voy a agregar los R.
+
+01:49:50.644 --> 01:49:51.465
+Bien.
+
+01:49:51.485 --> 01:49:52.286
+¿Cuánto da
+
+01:49:53.728 --> 01:49:55.691
+el... Vamos a suponer que esto es
+
+01:49:57.393 --> 01:50:04.183
+A4, A3, A2, A1, P3, P2, P1.
+
+01:50:04.923 --> 01:50:05.684
+¿No?
+
+01:50:05.704 --> 01:50:06.806
+Calculemos P3.
+
+01:50:08.248 --> 01:50:15.558
+P3 es A4 que es 1, XOR A3 que es 0 me da
+1, XOR A2 que es 1 me da 0.
+
+01:50:15.578 --> 01:50:18.822
+¿No?
+
+01:50:18.843 --> 01:50:25.912
+P2 es A4 que es 1, XOR A3 que es 0, o sea
+me da 1, XOR
+
+01:50:25.932 --> 01:50:27.555
+A1 que es 1 me da 0.
+
+01:50:30.919 --> 01:50:34.204
+Y P1 es A4 que es 1,
+
+01:50:34.302 --> 01:50:36.364
+XOR a 2, que es 1, me da 0.
+
+01:50:37.305 --> 01:50:39.547
+XOR a 1, que es 1, me da 1.
+
+01:50:41.149 --> 01:50:41.349
+¿OK?
+
+01:50:41.369 --> 01:50:45.453
+Ese es el código binario con los tres bits
+adicionales.
+
+01:50:47.516 --> 01:50:50.358
+Ojo, yo los puse así para el algoritmo.
+
+01:50:50.999 --> 01:50:52.120
+Después los mando como quiero.
+
+01:50:52.140 --> 01:50:54.042
+O sea, no tengo que mandarlos en este
+orden.
+
+01:50:55.203 --> 01:50:58.707
+Los puedo mandar los 4A juntos y los PETO
+juntos.
+
+01:51:03.310 --> 01:51:05.874
+Claro, yo tengo que tener un criterio para
+hacer las cosas.
+
+01:51:07.096 --> 01:51:09.960
+Pero si mantengo el criterio y digo que
+está ordenado así, está ordenado así.
+
+01:51:10.721 --> 01:51:13.265
+Este ordenamiento especial que hice es
+para la cuenta.
+
+01:51:13.305 --> 01:51:16.089
+Es para sacar fácilmente el algoritmo.
+
+01:51:17.751 --> 01:51:18.592
+Bien.
+
+01:51:18.612 --> 01:51:19.734
+¿Quién fue el que pidió el ejemplo?
+
+01:51:25.022 --> 01:51:25.983
+Ah, bien.
+
+01:51:26.203 --> 01:51:26.584
+Que esté mal.
+
+01:51:28.403 --> 01:51:29.524
+A2, perfecto.
+
+01:51:29.544 --> 01:51:34.830
+Entonces vamos a recibir, mandamos esto o
+escribimos en el disco esto, cuando lo
+
+01:51:34.891 --> 01:51:39.256
+recibimos o lo leemos da 1001001.
+
+01:51:42.860 --> 01:51:46.604
+Bien, calculemos ahora S2.
+
+01:51:47.585 --> 01:51:53.432
+S2 es A4, que es 1.
+
+01:51:54.037 --> 01:51:56.479
+XOR a 3 que es 0 da 1.
+
+01:51:57.340 --> 01:52:00.223
+XOR a 2 que es 0 da 1.
+
+01:52:00.703 --> 01:52:01.684
+XOR p sub 3
+
+01:52:03.085 --> 01:52:04.587
+que es 0 da
+
+01:52:05.888 --> 01:52:06.088
+1.
+
+01:52:06.469 --> 01:52:08.290
+O sea que S sub 2 da 1.
+
+01:52:10.632 --> 01:52:11.974
+¿Ya sabemos qué?
+
+01:52:12.314 --> 01:52:12.834
+¿Qué sabemos ya?
+
+01:52:13.835 --> 01:52:14.316
+Que hay error.
+
+01:52:14.776 --> 01:52:15.857
+¿No?
+
+01:52:15.877 --> 01:52:16.698
+Porque si no tendría que haber
+
+01:52:18.239 --> 01:52:18.340
+0.
+
+01:52:18.360 --> 01:52:19.280
+Todavía no sé dónde.
+
+01:52:19.841 --> 01:52:20.061
+Vamos a
+
+01:52:21.763 --> 01:52:21.923
+S sub 1.
+
+01:52:21.943 --> 01:52:22.103
+S sub 1.
+
+01:52:22.522 --> 01:52:29.531
+Es igual a sub 4 que es 1, xor a sub 3 que
+es 0, me queda 1, xor a
+
+01:52:29.611 --> 01:52:34.056
+sub 1 que es 1, me queda 0, xor p sub 2
+que es 0, me queda 0.
+
+01:52:36.840 --> 01:52:38.642
+Y después tengo S sub 0,
+
+01:52:40.865 --> 01:52:47.553
+es a sub 4 que es 1, xor a sub 2 que es 0,
+o sea me da 1,
+
+01:52:47.894 --> 01:52:49.896
+xor a sub 1 que es 1, me da 0.
+
+01:52:50.180 --> 01:52:53.526
+0 y XOR P1, que es 1, me da
+
+01:52:57.953 --> 01:52:58.093
+0.
+
+01:52:58.974 --> 01:53:00.136
+1, perdón.
+
+01:53:00.156 --> 01:53:01.018
+A 4, 1.
+
+01:53:01.038 --> 01:53:04.143
+XOR 0 da 1.
+
+01:53:05.065 --> 01:53:07.348
+XOR 1 da 0.
+
+01:53:08.069 --> 01:53:09.091
+XOR 1 da 1.
+
+01:53:09.211 --> 01:53:09.632
+Perfecto.
+
+01:53:10.453 --> 01:53:10.894
+1, 0, 1.
+
+01:53:10.914 --> 01:53:11.255
+A 2.
+
+01:53:14.139 --> 01:53:14.500
+A 2.
+
+01:53:20.572 --> 01:53:25.199
+No, a ver, porque lo que yo sé es que la
+posición corresponde a esta posición, a
+
+01:53:25.279 --> 01:53:25.820
+las ecuaciones.
+
+01:53:35.374 --> 01:53:35.614
+Sí, por eso.
+
+01:53:35.634 --> 01:53:36.115
+Está, pero te digo 1, 0.
+
+01:53:36.135 --> 01:53:36.756
+Imaginemos que cambiaste P. Sí.
+
+01:53:36.776 --> 01:53:37.758
+Si le llega a este punto, va a mirar la
+posición.
+
+01:53:37.778 --> 01:53:38.739
+O sea, el diseño lógico lo hace como el
+diseño.
+
+01:53:38.759 --> 01:53:39.079
+Está, está bien.
+
+01:53:39.100 --> 01:53:41.663
+A ver, pero yo lo que digo es que esta es
+la forma de construirlo.
+
+01:53:42.264 --> 01:53:47.131
+Después yo puedo mandarlos como quiera,
+siempre y cuando me acuerde que yo tengo
+
+01:53:47.212 --> 01:53:48.874
+que referirme a estas posiciones.
+
+01:53:49.681 --> 01:53:54.225
+No a estas.
+
+01:53:54.245 --> 01:53:54.305
+Sí.
+
+01:53:54.325 --> 01:53:58.429
+La posición de error en este ordenamiento.
+
+01:53:58.449 --> 01:53:59.170
+Bueno.
+
+01:53:59.190 --> 01:54:03.074
+Pero pasa que no siempre es tan fácil.
+
+01:54:03.094 --> 01:54:05.776
+Porque vos, es más sencillo hacer un
+cálculo.
+
+01:54:05.816 --> 01:54:10.200
+Mandar primero los bits del código y hacer
+el cálculo y agregar los bits adicionales
+
+01:54:10.260 --> 01:54:10.541
+después.
+
+01:54:11.562 --> 01:54:12.262
+Se estila eso.
+
+01:54:12.342 --> 01:54:13.323
+Pero también se puede construir así.
+
+01:54:13.383 --> 01:54:13.764
+No hay problema.
+
+01:54:13.784 --> 01:54:17.407
+¿Se entendió?
+
+01:54:18.128 --> 01:54:18.388
+¿Sí?
+
+01:54:19.550 --> 01:54:25.677
+Bueno, este sistema de codificación que es
+capaz de corregir errores de
+
+01:54:28.380 --> 01:54:30.242
+hasta un bit está bueno
+
+01:54:31.443 --> 01:54:38.271
+en contextos, en situaciones en las cuales
+la hipótesis de que fallen dos bits
+
+01:54:38.511 --> 01:54:39.052
+a la vez
+
+01:54:40.313 --> 01:54:42.796
+sea una hipótesis muy remota.
+
+01:54:45.019 --> 01:54:48.763
+Entonces, si mi hipótesis es a lo sumo
+falla un bit,
+
+01:54:49.267 --> 01:54:52.071
+El código de Hamming es un muy buen código
+
+01:54:53.753 --> 01:54:54.133
+para
+
+01:54:55.896 --> 01:54:56.797
+corregir errores.
+
+01:54:56.817 --> 01:55:03.085
+¿Qué situaciones tenemos donde se aplica
+esto?
+
+01:55:03.946 --> 01:55:06.530
+Por ejemplo, los bancos de memoria de las
+computadoras.
+
+01:55:07.731 --> 01:55:09.874
+Los bancos de memoria de la computadora
+
+01:55:11.896 --> 01:55:15.699
+Hoy capaz que la forma en que lo
+construyen, esta hipótesis no es tan
+
+01:55:15.880 --> 01:55:19.142
+cierta, pero vamos a comentarla como se
+hacían antes.
+
+01:55:20.163 --> 01:55:24.027
+Cada bit de una palabra de la memoria, es
+decir,
+
+01:55:25.368 --> 01:55:28.491
+la cantidad de bits en que se organiza la
+memoria de la computadora,
+
+01:55:30.452 --> 01:55:34.016
+está en un circuito, en un chip distinto.
+
+01:55:35.657 --> 01:55:40.561
+La probabilidad de que falle un chip
+electrónico anda en el orden de 10 a la
+
+01:55:40.601 --> 01:55:41.262
+menos 12.
+
+01:55:42.018 --> 01:55:47.226
+O sea, la probabilidad de que vos leas un
+circuito, una memoria, y no obtengas lo
+
+01:55:47.266 --> 01:55:48.168
+que escribiste en ella,
+
+01:55:49.450 --> 01:55:51.113
+es una probabilidad de 10 a la menos 12.
+
+01:55:52.114 --> 01:55:53.577
+O sea, es muy baja.
+
+01:55:55.319 --> 01:56:02.331
+Dado que, si pensamos que en ese caso, los
+bits, uno que está al lado de
+
+01:56:02.411 --> 01:56:06.878
+otro, están almacenados en chips de
+electrónica distintos,
+
+01:56:08.208 --> 01:56:12.414
+¿Cuál sería la probabilidad de que fallen
+dos chips al mismo tiempo?
+
+01:56:15.118 --> 01:56:16.440
+10 a la menos 24.
+
+01:56:18.323 --> 01:56:21.868
+Porque son sucesos independientes y cada
+uno si dice menos 12, dice 24.
+
+01:56:21.888 --> 01:56:23.590
+Si dice más 24, está.
+
+01:56:25.073 --> 01:56:27.596
+Uno tiene una desgracia muy grande para
+que te pase eso.
+
+01:56:28.257 --> 01:56:33.465
+Entonces, se considera que no es posible
+que fallen dos bits de memoria al mismo
+
+01:56:33.485 --> 01:56:33.625
+tiempo.
+
+01:56:35.410 --> 01:56:38.033
+La hipótesis de diseño es esa, no puede,
+no sucede.
+
+01:56:38.754 --> 01:56:46.042
+Y si sucede, bueno, está ok, me cayó el
+meteorito, listo, voy a hacer.
+
+01:56:46.142 --> 01:56:48.405
+Por eso es que estos sistemas se usan en
+las
+
+01:56:49.607 --> 01:56:55.774
+memorias que se llaman ECC, por Error
+Correcting Code.
+
+01:56:55.794 --> 01:56:58.737
+Las memorias ECC antes eran prohibitivas
+para
+
+01:57:00.039 --> 01:57:01.821
+las computadoras porque eran muy costosas.
+
+01:57:02.682 --> 01:57:04.624
+Hoy por hoy cualquier PC más o menos
+
+01:57:05.127 --> 01:57:09.411
+de medio pelo tiene memoria con error
+correcting code.
+
+01:57:09.431 --> 01:57:12.454
+O sea que son capaces de corregir hasta un
+bit errado.
+
+01:57:14.796 --> 01:57:17.059
+Bien, pero ¿qué pasa?
+
+01:57:17.079 --> 01:57:17.879
+Esto está muy bueno
+
+01:57:20.422 --> 01:57:21.563
+cuando se trata de memorias.
+
+01:57:25.387 --> 01:57:25.707
+Pero
+
+01:57:27.729 --> 01:57:33.334
+hay otro tipo de dispositivos que
+físicamente funcionan distinto.
+
+01:57:33.354 --> 01:57:34.155
+Por ejemplo,
+
+01:57:36.143 --> 01:57:39.027
+Los discos rígidos
+
+01:57:40.269 --> 01:57:44.074
+hoy están siendo reemplazados por discos
+de estado sólido, o sea, discos con
+
+01:57:44.215 --> 01:57:44.856
+electrónica,
+
+01:57:46.137 --> 01:57:48.781
+que tendrían capacidad para trabajar de
+esta manera.
+
+01:57:49.202 --> 01:57:54.169
+Pero los discos de mayor capacidad siguen
+siendo básicamente electromecánicos, o
+
+01:57:54.189 --> 01:57:56.873
+sea, electromagnéticos, por decirlo mejor.
+
+01:57:57.934 --> 01:58:02.261
+O los discos ópticos, como pueden ser los
+DVDs o los Blu-ray.
+
+01:58:04.364 --> 01:58:06.066
+Esos, los bits...
+
+01:58:07.767 --> 01:58:09.409
+se graban en forma
+
+01:58:10.671 --> 01:58:13.535
+serial, o sea, no se escriben todos al
+mismo tiempo como se escribe una memoria,
+
+01:58:13.555 --> 01:58:16.419
+sino que se escriben uno atrás de otro.
+
+01:58:17.561 --> 01:58:17.721
+Si
+
+01:58:19.664 --> 01:58:25.412
+uno mirara un disco, digamos, en un surco
+del disco, por decirlo así, en uno de los
+
+01:58:25.432 --> 01:58:28.877
+cilindros del disco, se guardan todos los
+bits uno atrás de otro.
+
+01:58:30.179 --> 01:58:34.726
+¿Qué pasa si se daña, si yo agarro un DVD
+y le hago una rayita?
+
+01:58:36.168 --> 01:58:37.690
+Con la uña lo rasco un poco.
+
+01:58:39.020 --> 01:58:45.768
+Y bueno, en realidad, seguramente ese
+rayón que yo le hago va a afectar varios
+
+01:58:45.869 --> 01:58:47.551
+bits al mismo tiempo.
+
+01:58:47.711 --> 01:58:51.956
+O sea, por la forma que está construido y
+por la forma que se lee y que se escribe,
+
+01:58:51.996 --> 01:58:57.163
+si yo daño la superficie, va a ser muy
+poco probable que yo le invoque solamente
+
+01:58:57.203 --> 01:58:57.623
+un bit.
+
+01:58:59.065 --> 01:59:00.847
+Le voy a invocar a más de uno.
+
+01:59:02.389 --> 01:59:08.757
+Entonces, en ese caso, la hipótesis de
+trabajo es exactamente la contraria.
+
+01:59:10.188 --> 01:59:11.209
+Los errores de
+
+01:59:13.913 --> 01:59:18.219
+que un bit falle y el al lado falle no son
+sucesos independientes.
+
+01:59:18.980 --> 01:59:20.602
+Son sucesos totalmente dependientes.
+
+01:59:21.843 --> 01:59:24.086
+O sea, si falla uno, es muy probable que
+falle el otro.
+
+01:59:25.228 --> 01:59:31.496
+Entonces, ahí cambia y lo que se considera
+es cuántos bits pueden errar
+
+01:59:32.598 --> 01:59:33.258
+en ráfaga.
+
+01:59:33.278 --> 01:59:38.766
+O sea, cuántos uno atrás de otro, hasta
+qué número acepto que razonablemente
+
+01:59:38.946 --> 01:59:39.807
+pueden fallar.
+
+01:59:41.137 --> 01:59:46.262
+Y para eso se diseñan otro tipo de
+sistemas que no son de estos, que son
+
+01:59:46.322 --> 01:59:48.504
+capaces básicamente de detectar errores.
+
+01:59:50.146 --> 01:59:51.347
+Y vamos a mencionar dos.
+
+01:59:53.189 --> 02:00:04.039
+El llamado checksum.
+
+02:00:04.059 --> 02:00:07.202
+El algoritmo de checksum consiste en
+
+02:00:09.084 --> 02:00:10.485
+tomar lo que está
+
+02:00:11.242 --> 02:00:12.804
+un bloque de bits,
+
+02:00:14.026 --> 02:00:17.511
+agruparlo de alguna forma en palabras de
+cierto tamaño,
+
+02:00:18.873 --> 02:00:26.104
+típicamente de a bytes, 8 bits, de a 16
+bits, de a 32, de a 64, tomarlos
+
+02:00:26.164 --> 02:00:26.464
+así
+
+02:00:27.766 --> 02:00:33.775
+y considerar que esos códigos binarios,
+tomados por ejemplo de a 32 bits,
+
+02:00:35.097 --> 02:00:35.638
+son números
+
+02:00:37.460 --> 02:00:38.582
+y lo que hago es la suma.
+
+02:00:40.503 --> 02:00:42.325
+Sumo todos los
+
+02:00:44.027 --> 02:00:48.273
+conjuntos de 32 bits contiguos que hay en
+mi bloque de información.
+
+02:00:48.293 --> 02:00:49.915
+O sea, yo tengo un bloque.
+
+02:00:52.017 --> 02:00:59.006
+Tengo 1, 0, 1, 1, así.
+
+02:00:59.026 --> 02:00:59.366
+1, 0, 1, 1, 1, 1.
+
+02:00:59.386 --> 02:01:01.128
+Entonces los tomo de a 32.
+
+02:01:01.149 --> 02:01:07.236
+¿Ya?
+
+02:01:08.650 --> 02:01:12.255
+relleno con ceros si me falta, o sea, me
+queda un conjunto
+
+02:01:14.318 --> 02:01:15.099
+completo de
+
+02:01:17.262 --> 02:01:17.923
+códigos de 32,
+
+02:01:19.486 --> 02:01:23.712
+asumo que son números, escrito en base 2,
+y agarro, los sumo todos.
+
+02:01:25.454 --> 02:01:26.616
+Y agrego al final
+
+02:01:27.878 --> 02:01:28.559
+de este bloque,
+
+02:01:30.341 --> 02:01:31.924
+le agrego la suma.
+
+02:01:34.567 --> 02:01:37.071
+Módulo 32 bits, o sea, 32.
+
+02:01:37.355 --> 02:01:38.617
+Sigue siendo 32.
+
+02:01:38.797 --> 02:01:38.917
+O
+
+02:01:41.020 --> 02:01:46.427
+sea, me quedo con el resto de la división
+entre 2 a 32 del resultado de la suma de
+
+02:01:46.667 --> 02:01:51.113
+todos los códigos de 32 bits.
+
+02:01:53.957 --> 02:01:54.758
+¿Qué pasa si
+
+02:01:56.300 --> 02:02:00.685
+por acá en el medio me fallan todos estos
+bits y me cambian?
+
+02:02:00.705 --> 02:02:01.627
+10 bits cambian.
+
+02:02:04.050 --> 02:02:07.294
+Cuando yo lea y calcule el checksum,
+
+02:02:08.590 --> 02:02:09.151
+¿Qué me va a hacer?
+
+02:02:09.671 --> 02:02:10.612
+Me va a dar un resultado distinto.
+
+02:02:12.434 --> 02:02:15.517
+Porque uno de los operandos o dos
+operandos de esa cuenta
+
+02:02:17.059 --> 02:02:17.560
+me cambiaron.
+
+02:02:19.482 --> 02:02:24.107
+Entonces la suma va a ser distinta, la
+comparo contra la suma y
+
+02:02:25.929 --> 02:02:29.613
+detecto, o sea, contra el último valor y
+detecto eso.
+
+02:02:31.475 --> 02:02:36.780
+Muchas veces lo que se hace es no guardar
+la suma, sino guardar el negativo de la
+
+02:02:36.861 --> 02:02:37.281
+suma.
+
+02:02:38.560 --> 02:02:40.022
+O sea, vamos a ver cómo se calcula eso.
+
+02:02:40.102 --> 02:02:41.765
+Pero, ¿para qué?
+
+02:02:41.785 --> 02:02:44.349
+Para que si yo sumo todo y me da cero,
+
+02:02:45.771 --> 02:02:46.191
+está bien.
+
+02:02:47.613 --> 02:02:47.733
+¿No?
+
+02:02:48.595 --> 02:02:53.021
+Pero si cambio algo, la suma va a ser
+distinta de cero.
+
+02:02:53.041 --> 02:02:53.182
+Sí.
+
+02:02:58.209 --> 02:02:59.951
+Claro, cuando yo sumo, no sé,
+
+02:03:02.155 --> 02:03:06.441
+una montaña de números de 32 bits, el
+resultado puede ser mayor o
+
+02:03:06.742 --> 02:03:08.704
+O sea, se puede ir de 32 bits.
+
+02:03:08.724 --> 02:03:11.967
+Yo me quedo con los 32 bits menos
+significativos.
+
+02:03:17.173 --> 02:03:18.294
+Esta es una de las técnicas
+
+02:03:20.016 --> 02:03:21.978
+que no es muy buena.
+
+02:03:22.719 --> 02:03:23.219
+Porque
+
+02:03:24.681 --> 02:03:28.545
+hay algunas combinaciones, especialmente
+si yo admito que se pueden
+
+02:03:29.886 --> 02:03:33.230
+modificar bits de dos palabras contiguas.
+
+02:03:33.250 --> 02:03:36.293
+Y bueno, hay combinaciones en las cuales
+esa suma se compensa.
+
+02:03:36.779 --> 02:03:37.680
+Me sigue dando cero y
+
+02:03:39.663 --> 02:03:40.283
+en realidad hubo error.
+
+02:03:41.885 --> 02:03:45.189
+Para eso hay otro mecanismo que es un poco
+más robusto.
+
+02:04:04.933 --> 02:04:04.994
+Sí.
+
+02:04:05.014 --> 02:04:05.174
+Binaria.
+
+02:04:05.194 --> 02:04:05.414
+Sí, sí, sí.
+
+02:04:05.434 --> 02:04:05.694
+Sube binaria.
+
+02:04:05.714 --> 02:04:06.195
+En base 2.
+
+02:04:07.593 --> 02:04:11.299
+Yo agarro eso, lo consigo en números,
+digamos, de 32 bits binarios y
+
+02:04:12.902 --> 02:04:15.466
+lo sumo en binario.
+
+02:04:17.389 --> 02:04:23.299
+Bien, el otro sistema se llama CRC por
+códigos o
+
+02:04:24.561 --> 02:04:33.015
+código de redundancia
+
+02:04:33.035 --> 02:04:33.195
+cíclica.
+
+02:04:37.782 --> 02:04:39.785
+Este capaz que alguna vez ustedes lo
+vieron.
+
+02:04:41.788 --> 02:04:45.954
+Y si lo vieron, no fue buena noticia,
+seguramente.
+
+02:04:47.156 --> 02:04:49.840
+Si ustedes tienen una computadora que
+tiene un disco duro,
+
+02:04:51.141 --> 02:04:56.810
+electromagnético, les puede haber pasado
+que en algún momento el sistema operativo
+
+02:04:56.850 --> 02:05:01.096
+le dice, después de intentar leer un
+archivo y después de rato largo, le
+
+02:05:01.136 --> 02:05:04.160
+aparece un cartelito que dice error SRC.
+
+02:05:04.180 --> 02:05:05.983
+¿Reintento o no?
+
+02:05:06.503 --> 02:05:09.827
+Y bueno, uno dice reintenta y zafa.
+
+02:05:09.927 --> 02:05:12.730
+Y lo lee y sigue trabajando.
+
+02:05:12.750 --> 02:05:19.198
+Si a veces le parece el cartelito error de
+redundancia, error de CRC, les sugiero, va
+
+02:05:19.218 --> 02:05:22.763
+a capear rápidamente toda la información
+porque ese disco está a punto de quedarla.
+
+02:05:24.404 --> 02:05:26.167
+Porque esto se usa mucho en los discos.
+
+02:05:27.008 --> 02:05:31.072
+¿Y en qué consiste el código de
+redundancia cíclica?
+
+02:05:32.294 --> 02:05:34.857
+No tenemos mucho tiempo para explayarnos,
+pero...
+
+02:05:37.013 --> 02:05:40.417
+Ustedes se acuerdan, seguramente en el
+liceo,
+
+02:05:41.799 --> 02:05:45.823
+particularmente en los últimos años, en
+quinto, en sexto, estudiaban polinomios.
+
+02:05:47.505 --> 02:05:51.530
+Para arriba y para abajo, y dividieron, y
+hacían divisiones de polinomios, y hacían
+
+02:05:51.550 --> 02:05:53.392
+toda clase de cosas con los polinomios.
+
+02:05:54.173 --> 02:05:58.539
+Y seguramente ustedes se preguntaron,
+¿para qué demonios estoy estudiando esto?
+
+02:05:58.559 --> 02:06:06.047
+¿Cuándo voy a aplicar todo esto de
+polinomios que me tengo que tragar en
+
+02:06:06.087 --> 02:06:06.548
+mi vida?
+
+02:06:07.827 --> 02:06:08.649
+Le llegó el momento.
+
+02:06:11.534 --> 02:06:15.963
+Arquitectura de computadores le da la
+oportunidad de decir, bueno, para algo
+
+02:06:16.003 --> 02:06:17.907
+estudié polinomios.
+
+02:06:19.410 --> 02:06:24.219
+Porque los códigos de redundancia cíclica
+se basan en la aritmética de polinomios.
+
+02:06:26.564 --> 02:06:29.650
+Y entonces, básicamente...
+
+02:06:31.975 --> 02:06:42.888
+El código de redundancia cíclica consiste
+en, si uno tiene esto, el 1, 1, 1, 1, 0,
+
+02:06:42.908 --> 02:06:43.309
+0, 1, 0, 1, 1, 0, 0.
+
+02:06:43.329 --> 02:06:44.470
+Dice, ok,
+
+02:06:45.852 --> 02:06:48.775
+consideremos que todos los bits de mi
+mensaje,
+
+02:06:50.597 --> 02:06:53.141
+o sea, puse todos los códigos que tenía
+que transmitir o que tenía que guardar en
+
+02:06:53.181 --> 02:06:54.743
+el disco, todos uno tras otro.
+
+02:06:56.204 --> 02:07:00.970
+Consideremos que esos bits son los
+coeficientes de un polinomio.
+
+02:07:03.025 --> 02:07:03.325
+¿Ok?
+
+02:07:04.046 --> 02:07:04.647
+Degrado M
+
+02:07:10.815 --> 02:07:10.916
+bits.
+
+02:07:10.936 --> 02:07:11.016
+¿No?
+
+02:07:11.036 --> 02:07:14.560
+Tengo M bits.
+
+02:07:14.580 --> 02:07:19.567
+Y yo voy a agregarle acá R bits.
+
+02:07:22.151 --> 02:07:22.391
+Más.
+
+02:07:22.411 --> 02:07:24.113
+¿No?
+
+02:07:26.016 --> 02:07:26.997
+Y entonces, ¿cómo voy a hacer?
+
+02:07:27.177 --> 02:07:28.299
+Voy a decir, ok,
+
+02:07:30.041 --> 02:07:31.463
+vamos a considerar
+
+02:07:33.181 --> 02:07:33.822
+que esto
+
+02:07:40.930 --> 02:07:42.412
+es MDX.
+
+02:07:47.878 --> 02:07:57.228
+MDX es, en definitiva, el mensaje que
+quiero transmitir.
+
+02:07:57.249 --> 02:08:02.074
+Y voy a considerar un polinomio que se
+llama polinomio generador, GDX,
+
+02:08:03.269 --> 02:08:05.031
+que va a tener un grado R,
+
+02:08:06.633 --> 02:08:10.939
+la cantidad de bits que voy a adicionar
+para transmitir.
+
+02:08:12.702 --> 02:08:13.823
+Y voy a considerar
+
+02:08:15.065 --> 02:08:16.026
+que MDX
+
+02:08:18.549 --> 02:08:19.571
+es básicamente GDX
+
+02:08:22.394 --> 02:08:23.536
+por QDX
+
+02:08:25.038 --> 02:08:26.560
+más RDX.
+
+02:08:27.299 --> 02:08:30.703
+Esta aritmética de polinomios ustedes la
+tienen clarísima porque he estudiado una
+
+02:08:30.763 --> 02:08:33.506
+montaña de polinomios.
+
+02:08:33.526 --> 02:08:34.788
+Hago división de polinomios.
+
+02:08:34.948 --> 02:08:35.448
+Divido
+
+02:08:36.690 --> 02:08:39.293
+el mensaje, lo divido entre
+
+02:08:41.095 --> 02:08:43.417
+G, que es el generador.
+
+02:08:44.599 --> 02:08:48.964
+Me da un cociente Q y me da un resto R.
+
+02:08:52.167 --> 02:08:52.768
+Entonces,
+
+02:08:55.732 --> 02:08:57.053
+yo lo que transmito
+
+02:08:58.231 --> 02:08:59.192
+En definitiva,
+
+02:09:01.135 --> 02:09:08.404
+es T de X, lo transmito como 2
+
+02:09:08.424 --> 02:09:09.065
+a la R,
+
+02:09:10.387 --> 02:09:19.139
+M de X más R de
+
+02:09:19.159 --> 02:09:25.807
+X. Transmito eso.
+
+02:09:25.827 --> 02:09:27.850
+Si se fijan, ¿esto a qué equivale?
+
+02:09:30.496 --> 02:09:35.961
+Esto equivale a poner acá R de X.
+
+02:09:35.981 --> 02:09:40.486
+Poner los bits que me da, o sea, los
+coeficientes de ese polinomio R de X.
+
+02:09:40.506 --> 02:09:50.535
+¿OK?
+
+02:09:50.555 --> 02:09:53.899
+Bien.
+
+02:09:53.919 --> 02:09:57.422
+¿Qué propiedad interesante tiene T de X?
+
+02:09:59.364 --> 02:10:00.385
+Construido de esa manera.
+
+02:10:11.941 --> 02:10:13.844
+En particular, si yo hago
+
+02:10:15.946 --> 02:10:16.868
+T de X
+
+02:10:18.590 --> 02:10:19.812
+menos R de X,
+
+02:10:21.474 --> 02:10:22.095
+¿qué debe ser?
+
+02:10:25.439 --> 02:10:32.228
+Tiene que ser divisible por G. ¿No?
+
+02:10:32.248 --> 02:10:32.789
+Entonces,
+
+02:10:35.112 --> 02:10:41.020
+de esta manera, yo puedo controlar que lo
+que llegó, que es T de X...
+
+02:10:42.434 --> 02:10:44.818
+contenga el mensaje correcto.
+
+02:10:45.879 --> 02:10:52.569
+Si yo verifico que es divisible T de X
+menos R de X, es divisible
+
+02:10:53.791 --> 02:10:59.359
+por G de X, que es un polinomio conocido,
+que es parte del sistema CRC, logro
+
+02:11:01.482 --> 02:11:07.952
+estar tranquilo de que lo que es capaz de
+detectar este sistema no fue detectado.
+
+02:11:09.434 --> 02:11:13.399
+Estos sistemas detectan hasta R más un
+bit.
+
+02:11:15.102 --> 02:11:15.803
+Uno, perdón.
+
+02:11:15.823 --> 02:11:21.550
+Si se elige apropiadamente el polivinomio
+G, el problema generador, detectan hasta R
+
+02:11:21.570 --> 02:11:24.334
+más un bit en ráfaga.
+
+02:11:24.354 --> 02:11:26.497
+Importante, en ráfaga.
+
+02:11:26.877 --> 02:11:28.379
+Uno al lado de otro.
+
+02:11:29.461 --> 02:11:35.709
+Si el error es acá, acá, acá y acá,
+marché.
+
+02:11:35.729 --> 02:11:37.872
+No puedo detectarlo.
+
+02:11:39.303 --> 02:11:40.124
+Pero justamente
+
+02:11:41.826 --> 02:11:46.192
+cuando pasa eso que ya estoy entrando en
+la destrucción del disco,
+
+02:11:47.794 --> 02:11:49.857
+está por desaparecer.
+
+02:11:50.498 --> 02:11:53.822
+Pero si no lo que sucede es que los
+errores son contiguos, son todos en
+
+02:11:53.882 --> 02:11:55.144
+ráfaga, uno al lado de otro.
+
+02:11:56.866 --> 02:11:59.389
+Con el polinomio adecuado yo logro
+detectar.
+
+02:12:01.292 --> 02:12:05.918
+Y ustedes dirán, ¿y esto cómo lo hago?
+
+02:12:06.185 --> 02:12:08.589
+O sea, porque si yo tengo que hacer esto
+cada vez que voy a grabar algo en un
+
+02:12:08.629 --> 02:12:10.872
+disco, me quiero matar.
+
+02:12:10.932 --> 02:12:13.977
+Tengo que hacer el cálculo del polinomio,
+dividir el polinomio.
+
+02:12:15.459 --> 02:12:18.684
+Bueno, quédense tranquilos.
+
+02:12:18.704 --> 02:12:22.770
+Esto que parece tan horrible planteado en
+términos abstractos,
+
+02:12:24.312 --> 02:12:26.014
+hecho en
+
+02:12:27.457 --> 02:12:29.980
+bits, es muy sencillo.
+
+02:12:31.663 --> 02:12:33.846
+Se hace con un circuito realimentado.
+
+02:12:34.248 --> 02:12:36.351
+que básicamente hace XORs.
+
+02:12:38.214 --> 02:12:39.015
+Y se va moviendo.
+
+02:12:39.756 --> 02:12:43.842
+Se mueve, hace XOR, se mueve, hace XOR, se
+mueve, hace XOR y se va generando.
+
+02:12:45.304 --> 02:12:50.953
+Cuando quedo los últimos 16 o 32, en
+función de cuál sea la cantidad de bits
+
+02:12:50.973 --> 02:12:54.999
+del polinomio generado que estoy usando,
+lo último que queda es el CRC.
+
+02:12:56.561 --> 02:13:01.909
+O sea, hago pasar los bits que quiero
+transmitir uno tras otro por un
+
+02:13:02.277 --> 02:13:06.081
+unos bloques lógicos y eso me calcula solo
+
+02:13:07.342 --> 02:13:10.546
+los últimos 16 o 32 bits que tengo que
+mandar.
+
+02:13:11.247 --> 02:13:14.991
+Entonces, cuando termino de mandar el
+mensaje, mando lo que me quedó de ese
+
+02:13:15.011 --> 02:13:16.392
+algoritmo y ya está.
+
+02:13:17.213 --> 02:13:20.156
+O sea, no tengo que hacer nada, lo hace el
+hardware.
+
+02:13:20.176 --> 02:13:24.521
+Lo que tiene de gracia esto es que parece
+muy entreverado, parece una cosa media
+
+02:13:25.622 --> 02:13:29.466
+elaborada, pero en hardware se hace muy
+fácil.
+
+02:13:32.348 --> 02:13:33.510
+Bien, ¿preguntas?
+
+02:13:34.171 --> 02:13:41.542
+Sí.
+
+02:13:41.562 --> 02:13:43.405
+R de X.
+
+02:13:43.425 --> 02:13:45.449
+Porque si fíjate que T de X, ¿qué es?
+
+02:13:45.469 --> 02:13:46.550
+Es M de X
+
+02:13:48.453 --> 02:13:56.205
+multiplicado por 2 a la R, o sea, dejo R
+ceros acá
+
+02:13:56.225 --> 02:13:57.808
+y le sumo R de X.
+
+02:13:58.629 --> 02:13:59.591
+¿Dónde va R de X?
+
+02:13:59.711 --> 02:14:00.432
+En la parte baja.
+
+02:14:01.525 --> 02:14:06.194
+Entonces, SMDX y a continuación RDX.
+
+02:14:06.214 --> 02:14:10.643
+¿Sí?
+
+02:14:10.663 --> 02:14:10.824
+¿Perdón?
+
+02:14:10.844 --> 02:14:14.712
+La elección de R, bueno.
+
+02:14:14.732 --> 02:14:18.139
+A ver.
+
+02:14:18.159 --> 02:14:21.846
+Para mejorar la cantidad de bits que podés
+corregir,
+
+02:14:22.062 --> 02:14:28.288
+Hay estudios estadísticos que te permiten
+con una confiabilidad del 99,9% corregir
+
+02:14:28.348 --> 02:14:29.229
+hasta R más 1.
+
+02:14:29.909 --> 02:14:33.873
+Para eso el R, el G no puede ser
+cualquiera.
+
+02:14:33.893 --> 02:14:35.755
+Los R se definen,
+
+02:14:39.138 --> 02:14:40.319
+a ver, normalmente son potencia de 2
+
+02:14:41.580 --> 02:14:43.922
+y lo más usado son 16, 32 y 64.
+
+02:14:43.962 --> 02:14:50.128
+Y tiene mucho que ver con el tamaño mínimo
+de movimiento de bits que haces.
+
+02:14:50.783 --> 02:14:58.190
+Típicamente las computadoras originales
+que eran de 8 bits manejaban CRC de 16.
+
+02:14:58.210 --> 02:15:01.433
+Las computadoras de 16 bits manejaban CRC
+de 16.
+
+02:15:01.973 --> 02:15:03.294
+Las de 32, CRC de 32.
+
+02:15:03.314 --> 02:15:06.037
+Las de 64 usan CRC de 64.
+
+02:15:07.398 --> 02:15:10.261
+Tiene que ver más bien con el diseño
+arquitectónico global de la computadora.
+
+02:15:10.281 --> 02:15:13.063
+¿Preguntas?
+
+02:15:17.747 --> 02:15:18.388
+Bueno, buen fin de semana.
+
+02:15:18.448 --> 02:15:19.349
+Nos vemos el lunes.
+
+02:15:19.369 --> 02:15:19.609
+Gracias.
+

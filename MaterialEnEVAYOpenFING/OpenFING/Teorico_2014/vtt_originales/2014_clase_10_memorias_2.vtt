@@ -1,0 +1,5755 @@
+WEBVTT
+
+00:00:19.117 --> 00:00:21.159
+La vez pasada comenzamos el estudio de
+
+00:00:22.781 --> 00:00:23.943
+los circuitos secuenciales,
+
+00:00:27.908 --> 00:00:34.656
+que eran aquellos que a diferencia de los
+circuitos combinatorios, ¿qué cumplían?
+
+00:00:34.676 --> 00:00:40.062
+¿Cuál es la característica de los
+circuitos secuenciales?
+
+00:00:52.175 --> 00:00:54.217
+Bien, sí, sí, está bien.
+
+00:00:55.238 --> 00:00:57.240
+O sea, para decirlo
+
+00:00:58.982 --> 00:01:05.989
+de forma más completa, el valor actual de
+su salida depende, al igual que en
+
+00:01:06.029 --> 00:01:10.774
+los combinatorios de valor actual de su
+entrada, pero a diferencia de ellos,
+
+00:01:11.555 --> 00:01:18.362
+también del tiempo o de lo que había
+existido antes
+
+00:01:18.682 --> 00:01:21.405
+a la entrada, la historia de las entradas.
+
+00:01:22.887 --> 00:01:23.788
+Y dijimos que
+
+00:01:25.510 --> 00:01:29.654
+de esos circuitos secuenciales que tienen
+capacidad de recordar, capacidad de
+
+00:01:30.716 --> 00:01:35.200
+memoria de lo que pasó antes, íbamos a
+comenzar el estudio con los circuitos
+
+00:01:35.300 --> 00:01:37.423
+secuenciales más simples, que son los
+flip-flops.
+
+00:01:38.484 --> 00:01:42.488
+Y así vimos distintos tipos de flip-flops
+la vez pasada.
+
+00:01:43.089 --> 00:01:48.675
+¿Cuál es el flip-flop más sencillo con el
+que comenzamos el estudio?
+
+00:01:51.457 --> 00:01:53.200
+El RS, exactamente.
+
+00:01:53.360 --> 00:01:54.882
+Y el flip-flop RS
+
+00:01:58.607 --> 00:02:03.374
+básicamente tiene dos entradas, como su
+nombre lo insinúa, la entrada R y la
+
+00:02:03.434 --> 00:02:04.195
+entrada S.
+
+00:02:06.138 --> 00:02:06.298
+Y
+
+00:02:08.141 --> 00:02:12.367
+una tabla de verdad que básicamente, ¿qué
+dice?
+
+00:02:12.387 --> 00:02:19.277
+Que si la entrada R está en 1 y la entrada
+S está en 0, el flip-flop, la salida Q en
+
+00:02:19.357 --> 00:02:21.160
+que está y la salida Q barra en que está.
+
+00:02:25.207 --> 00:02:27.690
+R igual 1, S igual 0.
+
+00:02:27.710 --> 00:02:28.732
+¿Cuánto vale Q?
+
+00:02:30.234 --> 00:02:32.476
+0 y Q barra 1.
+
+00:02:33.458 --> 00:02:40.707
+Si al revés, R está en 0 y S vale 1, la
+salida es 1,
+
+00:02:40.767 --> 00:02:40.988
+0.
+
+00:02:41.628 --> 00:02:45.173
+Y si ambas entradas están en 0, la salida
+es...
+
+00:02:48.730 --> 00:02:51.174
+Es igual que el valor de la salida antes.
+
+00:02:51.474 --> 00:02:56.301
+O sea, antes que lleguemos a esa situación
+de ambas entradas en 0.
+
+00:02:57.303 --> 00:03:05.074
+Y si ambas entradas son 1, las salidas
+son...
+
+00:03:05.094 --> 00:03:07.618
+Bueno, en realidad las salidas sí tienen
+un valor.
+
+00:03:07.778 --> 00:03:13.547
+Lo que sucede es que dijimos que las
+entradas 1, 1 son entradas que en ese
+
+00:03:13.627 --> 00:03:16.011
+circuito de flip-flop RS no son admitidas.
+
+00:03:16.031 --> 00:03:16.932
+¿Por qué?
+
+00:03:17.317 --> 00:03:19.360
+¿Por qué no admitíamos entradas 1, 1?
+
+00:03:21.463 --> 00:03:21.863
+Exacto.
+
+00:03:22.144 --> 00:03:27.551
+Porque si luego cambian las entradas, en
+particular cambian ambas a 0, queda
+
+00:03:27.751 --> 00:03:29.614
+indeterminado el valor
+
+00:03:31.236 --> 00:03:33.880
+que va a tener la salida Q y la salida QR.
+
+00:03:35.041 --> 00:03:39.427
+Por eso es que los flip-flops RS tienen
+prohibido, por decirlo así,
+
+00:03:40.849 --> 00:03:42.652
+la combinación de entradas 1, 1.
+
+00:03:43.954 --> 00:03:44.995
+Perfecto.
+
+00:03:45.717 --> 00:03:49.303
+Después dijimos, bueno, un flip-flop que
+tiene prohibida esa combinación de
+
+00:03:49.363 --> 00:03:56.454
+entradas en un ambiente donde las entradas
+cambian porque son una función booleana de
+
+00:03:56.554 --> 00:03:58.918
+otras entradas y de otras variables, es
+
+00:04:00.781 --> 00:04:01.422
+complicado.
+
+00:04:01.482 --> 00:04:08.453
+Entonces, ¿qué dijimos que se hacía para
+poder trabajar un poco en forma más segura
+
+00:04:08.673 --> 00:04:11.117
+con los flip-flops RS?
+
+00:04:15.451 --> 00:04:18.856
+Le poníamos un sincronismo en principio,
+un reloj.
+
+00:04:19.718 --> 00:04:22.923
+Y ese sincronismo se podía hacer de dos
+maneras, dijimos.
+
+00:04:23.504 --> 00:04:24.045
+¿Cuáles eran?
+
+00:04:26.428 --> 00:04:27.810
+Por nivel y por flanco.
+
+00:04:28.131 --> 00:04:31.156
+Cuando es el reloj o el sincronismo por
+nivel, ¿qué quiere decir?
+
+00:04:33.519 --> 00:04:39.309
+El FIFLOP tiene una entrada de reloj o
+entrada de habilitación llamada G. ¿Y cómo
+
+00:04:39.369 --> 00:04:40.210
+se comporta?
+
+00:04:45.472 --> 00:04:45.993
+Exacto.
+
+00:04:46.554 --> 00:04:48.576
+El flip-flop responde a la tabla de verdad
+
+00:04:49.938 --> 00:04:52.202
+cuando la entrada G de habitación está en
+1.
+
+00:04:52.642 --> 00:04:57.008
+Si la entrada G de habitación está en 0,
+es como que su dos entradas R y S
+
+00:04:57.028 --> 00:04:57.629
+estuvieran en 0.
+
+00:04:57.649 --> 00:04:59.932
+O sea, recuerda lo último.
+
+00:04:59.953 --> 00:05:01.575
+Bien.
+
+00:05:01.595 --> 00:05:05.961
+Y si es por flanco, la entrada de reloj
+por flanco, ¿qué hace?
+
+00:05:10.497 --> 00:05:11.218
+Exactamente.
+
+00:05:11.298 --> 00:05:16.745
+Las entradas son consideradas, son
+muestreadas, solamente en la transición de
+
+00:05:16.765 --> 00:05:18.787
+0 a 1 de la entrada de reloj.
+
+00:05:18.807 --> 00:05:24.835
+No importa cuánto va en las entradas el
+resto del tiempo, solamente interesa el
+
+00:05:24.895 --> 00:05:30.722
+valor de esas entradas el momento en que
+la entrada de reloj transiciona entre 0 y
+
+00:05:30.742 --> 00:05:31.042
+1.
+
+00:05:31.062 --> 00:05:33.265
+¿Bien?
+
+00:05:33.650 --> 00:05:37.554
+Bueno, entonces vimos el flip-flop RS
+sincrónico en su modalidad nivel y en su
+
+00:05:37.614 --> 00:05:39.616
+modalidad flanco.
+
+00:05:40.237 --> 00:05:42.960
+Y después vimos un par de flip-flops más.
+
+00:05:42.980 --> 00:05:43.660
+¿Cuáles eran?
+
+00:05:48.005 --> 00:05:51.809
+El D y el T. El D, ¿qué comportamiento
+tenía?
+
+00:05:55.693 --> 00:05:58.076
+Básicamente guarda un bit de información.
+
+00:05:58.276 --> 00:06:02.340
+Recuerda el valor de entrada al momento
+del reloj.
+
+00:06:04.447 --> 00:06:12.455
+¿Y cómo se construía a partir del RS?
+
+00:06:12.475 --> 00:06:17.360
+La entrada D de ese flip-flop tipo D.
+¿Cómo se conecta a un flip-flop RS para
+
+00:06:17.440 --> 00:06:20.102
+que ese flip-flop RS funcione como un D?
+
+00:06:23.766 --> 00:06:24.987
+Sí, con D y su complemento.
+
+00:06:25.087 --> 00:06:31.213
+D donde va y el complemento donde va.
+
+00:06:31.396 --> 00:06:37.283
+D negado es en R y D directo es en S, para
+que funcione como set y como reset.
+
+00:06:38.885 --> 00:06:43.730
+En función de que D valga 1, si D vale 1,
+R está en 0 y S está en 1, que quiere
+
+00:06:43.750 --> 00:06:44.571
+decir que pone un 1.
+
+00:06:45.072 --> 00:06:50.358
+Y si D está en 0, negado da 1, R está en
+1, S está en 0, con lo cual pone un 0.
+
+00:06:51.499 --> 00:06:52.080
+Perfecto.
+
+00:06:52.420 --> 00:06:54.703
+¿Y el flip-flop tipo T qué hacía?
+
+00:07:07.508 --> 00:07:09.030
+¿Qué hacía el flip-flop tipo T?
+
+00:07:18.923 --> 00:07:19.184
+Bien, exacto.
+
+00:07:19.204 --> 00:07:25.031
+Era un flip-flop medio raro, porque lo que
+hacía la entrada del flip-flop ese era
+
+00:07:25.893 --> 00:07:34.404
+controlar si la salida cambia o no en cada
+flanco de reloj.
+
+00:07:34.424 --> 00:07:35.946
+O sea que, en realidad...
+
+00:07:37.343 --> 00:07:42.447
+A diferencia del RS o a diferencia del D,
+donde la entrada tenía una acción directa
+
+00:07:42.467 --> 00:07:47.032
+sobre la salida, en el caso del T, la
+entrada lo que hace es modificar el
+
+00:07:47.172 --> 00:07:48.773
+comportamiento respecto al reloj.
+
+00:07:51.415 --> 00:07:55.799
+Y lo que hace es determinar si la salida
+permanece constante, incambiada, o si la
+
+00:07:55.839 --> 00:07:56.440
+salida cambia.
+
+00:07:57.180 --> 00:07:58.401
+Cambia de 0 a 1 y de 1 a 0.
+
+00:07:58.642 --> 00:08:04.687
+Cada vez que hay un reloj, un flanco de
+reloj, cambia.
+
+00:08:04.707 --> 00:08:05.848
+Entonces es medio...
+
+00:08:06.807 --> 00:08:11.393
+Es distinto, digamos, respecto a lo que
+estábamos viendo en los dos flip-flops
+
+00:08:11.413 --> 00:08:11.733
+anteriores.
+
+00:08:11.793 --> 00:08:16.580
+Tanto el RS como el DEC que tiene un
+comportamiento donde, de alguna forma, su
+
+00:08:16.680 --> 00:08:19.003
+tabla de verdad responde
+
+00:08:21.185 --> 00:08:23.609
+directamente a la entrada.
+
+00:08:23.629 --> 00:08:30.577
+O sea, no solamente recuerda, sino que
+también puede ser colocado un valor en
+
+00:08:30.638 --> 00:08:31.819
+función de la entrada.
+
+00:08:32.474 --> 00:08:35.437
+Aquí siempre es en función de lo que había
+antes.
+
+00:08:35.858 --> 00:08:36.638
+No hay forma
+
+00:08:38.000 --> 00:08:41.223
+de colocar un valor dado en el flip-flop
+T, en principio.
+
+00:08:41.303 --> 00:08:45.668
+Vamos a ver que hay formas, pero en
+principio, por la entrada clásica,
+
+00:08:45.748 --> 00:08:51.133
+digamos, la entrada sincrónica, no es
+posible poner un valor dado en un
+
+00:08:51.174 --> 00:08:56.299
+flip-flop tipo T. Si es posible en el
+flip-flop RS, sí es posible en el
+
+00:08:56.319 --> 00:08:59.342
+flip-flop tipo D. No es posible en el
+flip-flop tipo T.
+
+00:09:00.436 --> 00:09:05.943
+Bien, para completar el estudio de los
+flip-flops, hoy vamos a ver el flip-flop
+
+00:09:07.125 --> 00:09:07.646
+JK.
+
+00:09:09.568 --> 00:09:10.690
+El flip-flop JK
+
+00:09:13.393 --> 00:09:20.403
+se construye en base a dos flip-flops RS
+sincrónicos por
+
+00:09:20.423 --> 00:09:20.863
+nivel
+
+00:09:23.847 --> 00:09:26.511
+y se hace de la siguiente manera.
+
+00:10:55.692 --> 00:10:59.197
+Es decir, el free flop JK es lo que está
+punteado.
+
+00:10:59.217 --> 00:11:04.384
+Yo lo que tengo son tres entradas, una
+entrada J, una entrada K y una entrada de
+
+00:11:04.465 --> 00:11:04.745
+clock.
+
+00:11:05.787 --> 00:11:07.609
+Y tiene una salida Q, una salida Q barra.
+
+00:11:08.831 --> 00:11:16.081
+Internamente el circuito está armado con
+dos free flop RS
+
+00:11:17.804 --> 00:11:19.947
+sincrónicos por nivel con entrada G.
+
+00:11:21.529 --> 00:11:23.232
+Esto es R, esto
+
+00:11:25.255 --> 00:11:25.615
+es S. Y
+
+00:11:26.236 --> 00:11:30.440
+Conectados tal que las salidas del primer
+flip flop van a las entradas del
+
+00:11:30.520 --> 00:11:31.041
+siguiente.
+
+00:11:31.061 --> 00:11:34.064
+El Q del primero va al R del segundo.
+
+00:11:34.584 --> 00:11:38.488
+El Q barra del primero va al S del
+segundo.
+
+00:11:39.189 --> 00:11:39.909
+Y a su vez,
+
+00:11:41.891 --> 00:11:43.493
+las entradas del primero
+
+00:11:45.495 --> 00:11:48.818
+son el AND entre el J y el Q barra.
+
+00:11:49.399 --> 00:11:53.863
+Y la entrada S es el AND entre el K y el
+Q.
+
+00:11:55.261 --> 00:12:04.797
+La
+
+00:12:04.857 --> 00:12:11.848
+entrada de reloj de clock va directo a la
+entrada G del primer flip-flop y va
+
+00:12:12.028 --> 00:12:15.514
+negada a la entrada G del segundo
+flip-flop.
+
+00:12:34.495 --> 00:12:37.439
+Bien.
+
+00:12:37.459 --> 00:12:39.402
+Comencemos a analizar cómo funciona este
+circuito.
+
+00:12:39.422 --> 00:12:43.507
+O sea, qué es lo que hace para intentar
+deducir cuál es la tabla de verdad de
+
+00:12:43.587 --> 00:12:43.788
+esto.
+
+00:12:43.808 --> 00:12:44.689
+O sea, cómo es
+
+00:12:45.991 --> 00:12:53.281
+que este flip-flop reacciona a las
+entradas J y K. Siempre considerando
+
+00:12:53.381 --> 00:12:56.505
+que también hay un reloj, que es un
+sistema sincrónico.
+
+00:12:57.426 --> 00:13:00.030
+La primera observación es...
+
+00:13:03.723 --> 00:13:09.692
+Dado que las entradas de habilitación
+están negadas una de otra,
+
+00:13:12.076 --> 00:13:19.046
+lo que va a suceder es que si la entrada
+clock general del free-flop JK está en 1,
+
+00:13:20.809 --> 00:13:24.655
+va a estar habilitado el primer free-flop,
+el free-flop número 1,
+
+00:13:26.578 --> 00:13:31.666
+y va a estar deshabilitado el free-flop
+número 2, porque su entrada va a ser 0 en
+
+00:13:31.986 --> 00:13:32.667
+la entrada G.
+
+00:13:34.688 --> 00:13:36.651
+En cambio, cuando el clock esté en cero,
+
+00:13:38.073 --> 00:13:39.034
+lo que va a suceder
+
+00:13:40.436 --> 00:13:41.858
+es al revés.
+
+00:13:44.963 --> 00:13:48.488
+El flip-flop 1 va a estar inhibido y
+
+00:13:49.749 --> 00:13:51.893
+el flip-flop 2 va a estar activado.
+
+00:13:51.953 --> 00:13:56.900
+Es decir, va a estar tratando su entrada
+de habilitación en 1, con lo cual va a
+
+00:13:57.000 --> 00:14:00.645
+responder al valor de las entradas.
+
+00:14:11.695 --> 00:14:12.376
+Pregunta.
+
+00:14:15.721 --> 00:14:17.724
+Las entradas R y S
+
+00:14:19.386 --> 00:14:20.508
+del free flop 1,
+
+00:14:21.710 --> 00:14:24.834
+¿pueden cambiar mientras clock esté en 1?
+
+00:14:31.244 --> 00:14:32.085
+Repito la pregunta.
+
+00:14:32.165 --> 00:14:39.376
+Las entradas R y S del free flop número 1,
+el que está a la izquierda del dibujo,
+
+00:14:39.396 --> 00:14:40.858
+¿pueden cambiar...?
+
+00:14:41.598 --> 00:14:43.481
+¿Mientras clock está en 1?
+
+00:14:43.501 --> 00:14:47.729
+¿Mientras la entrada G de ese flip-flop
+está en 1?
+
+00:14:51.476 --> 00:14:51.656
+Bien.
+
+00:14:51.976 --> 00:14:52.858
+Tenemos dos posiciones.
+
+00:14:53.078 --> 00:14:53.559
+No y sí.
+
+00:14:53.639 --> 00:14:56.024
+Por suerte la respuesta era binaria, así
+que tenemos solamente dos.
+
+00:14:56.605 --> 00:14:58.768
+¿Quién dijo no?
+
+00:14:58.788 --> 00:14:59.009
+¿Por ahí?
+
+00:14:59.730 --> 00:15:00.231
+¿Por qué no?
+
+00:15:11.298 --> 00:15:13.881
+Yo me refiero a las salidas del primero.
+
+00:15:15.623 --> 00:15:20.830
+Mi pregunta es, si yo me pongo a mirar, si
+yo tuviera capacidad de observar la
+
+00:15:21.050 --> 00:15:22.832
+entrada R y la entrada S esta,
+
+00:15:25.435 --> 00:15:29.180
+mientras G está en 1, ¿cambian o pueden
+cambiar?
+
+00:15:29.200 --> 00:15:34.326
+¿Crees que no?
+
+00:15:34.346 --> 00:15:34.847
+Bien.
+
+00:15:34.867 --> 00:15:35.948
+La razón no está muy clara.
+
+00:15:35.968 --> 00:15:37.390
+¿Quién dijo sí?
+
+00:15:37.410 --> 00:15:38.031
+¿Por qué sí?
+
+00:15:40.576 --> 00:15:41.977
+Bien, perfecto.
+
+00:15:41.997 --> 00:15:45.581
+Como J y K pueden cambiar, ¿no?
+
+00:15:46.622 --> 00:15:51.827
+Y es de esperar que si todo se comporta
+más o menos decentemente, Q es negado y Q
+
+00:15:51.847 --> 00:15:54.810
+barra, alguno de los ANDs va a estar en 1.
+
+00:15:55.431 --> 00:16:00.076
+Va a tener, digamos, un 1 en una de las
+primeras entradas y la otra va a copiar la
+
+00:16:00.136 --> 00:16:02.258
+salida, la salida va a copiar la otra
+entrada.
+
+00:16:02.318 --> 00:16:08.284
+Con lo cual, eventualmente, las entradas R
+y S del fisiológico número 1 cambian o
+
+00:16:08.364 --> 00:16:09.385
+pueden cambiar
+
+00:16:09.803 --> 00:16:14.128
+en función que cambien j y k. ¿No?
+
+00:16:15.811 --> 00:16:16.952
+Bien, pregunto.
+
+00:16:18.374 --> 00:16:25.263
+¿Las entradas R y S del fisiológico número
+2 pueden cambiar mientras clock está en 0,
+
+00:16:25.323 --> 00:16:29.528
+que quiere decir que la entrada G del
+fisiológico número 2 está en 1?
+
+00:16:29.548 --> 00:16:32.672
+¿O pueden llegar a cambiar?
+
+00:16:40.533 --> 00:16:42.635
+Exacto.
+
+00:16:42.655 --> 00:16:48.561
+Al contrario del flip flop número 1, cuyas
+entradas podrían llegar a cambiar mientras
+
+00:16:48.581 --> 00:16:49.942
+su entrada G está en 1,
+
+00:16:52.104 --> 00:16:57.789
+mientras la entrada G del segundo flip
+flop está en 1, las entradas R y S no
+
+00:16:57.969 --> 00:16:58.390
+cambian.
+
+00:16:58.410 --> 00:17:02.113
+¿Por qué no cambian?
+
+00:17:02.954 --> 00:17:07.178
+Porque las entradas R y S del flip flop
+número 2 son las salidas Q y Q barra del
+
+00:17:07.198 --> 00:17:08.059
+flip flop número 1.
+
+00:17:08.697 --> 00:17:15.486
+Y cuando G está en 1 aquí, en el flip-flop
+número 2, ¿G en qué está en el 1?
+
+00:17:16.388 --> 00:17:16.768
+En 0.
+
+00:17:17.189 --> 00:17:20.413
+Por lo tanto, si G está en 0 en el
+flip-flop número 1, ¿qué está haciendo Q y
+
+00:17:20.473 --> 00:17:21.114
+Q barra?
+
+00:17:22.917 --> 00:17:26.802
+Están recordando el valor inmediatamente
+anterior al
+
+00:17:28.204 --> 00:17:29.706
+momento en que G fue a 0.
+
+00:17:31.408 --> 00:17:33.651
+¿Se acuerdan cuando vimos el otro día la
+habitación G?
+
+00:17:34.573 --> 00:17:36.375
+Lo que hacía en realidad era, bueno...
+
+00:17:37.452 --> 00:17:42.179
+Al momento que yo cambio G, hasta ese
+momento el FIFLO responde a las entradas.
+
+00:17:42.219 --> 00:17:43.821
+A partir de ese momento recuerda.
+
+00:17:44.662 --> 00:18:00.626
+Recuerda la última transición de 1 a 0 de
+las entradas R y S. R o S.
+
+00:18:00.646 --> 00:18:00.726
+¿Ok?
+
+00:18:00.746 --> 00:18:01.587
+Entonces...
+
+00:18:05.228 --> 00:18:10.694
+En realidad, las entradas J y K pueden
+cambiar todo lo que quieran,
+
+00:18:12.196 --> 00:18:12.797
+mientras clock
+
+00:18:14.859 --> 00:18:16.041
+está en cero,
+
+00:18:17.623 --> 00:18:22.969
+que este señor no cambia, permanece
+constante.
+
+00:18:24.471 --> 00:18:24.891
+¿De acuerdo?
+
+00:18:25.592 --> 00:18:26.313
+Esa es la primera
+
+00:18:27.915 --> 00:18:28.616
+observación.
+
+00:18:30.858 --> 00:18:32.400
+La segunda observación...
+
+00:18:34.000 --> 00:18:40.891
+es que en el instante en que el clock
+cambia de 1 a 0,
+
+00:18:43.876 --> 00:18:46.080
+ahí ocurren dos cosas básicamente.
+
+00:18:47.743 --> 00:18:49.385
+El flip-flop número 1
+
+00:18:51.970 --> 00:18:57.559
+establece el valor de sus salidas, porque
+como hasta ese momento tiene su G en 1,
+
+00:18:58.160 --> 00:19:00.143
+está reaccionando a las entradas.
+
+00:19:03.211 --> 00:19:09.477
+Y en ese momento, inmediatamente
+posterior, cuando ya la G del segundo está
+
+00:19:09.517 --> 00:19:11.499
+en 1 y la del primero está en 0,
+
+00:19:13.160 --> 00:19:18.846
+el valor del flip-flop número 2 queda
+determinado por esas salidas Q y Q barra
+
+00:19:18.886 --> 00:19:21.068
+del 1 que están determinadas en ese
+instante.
+
+00:19:21.648 --> 00:19:22.149
+¿Por qué?
+
+00:19:22.169 --> 00:19:26.233
+Porque ya después no puede cambiar el
+flip-flop número 1, con lo cual las
+
+00:19:26.313 --> 00:19:28.715
+salidas del flip-flop número 1 que
+importan
+
+00:19:29.916 --> 00:19:30.957
+son las mismas.
+
+00:19:31.831 --> 00:19:33.373
+al momento en que ocurre el
+
+00:19:34.916 --> 00:19:36.338
+cambio de 1 a 0
+
+00:19:37.620 --> 00:19:43.529
+en la entrada de reloj, que en el resto
+del ciclo en el que el reloj está en 0.
+
+00:19:44.750 --> 00:19:47.314
+Porque cualquier cambio que hay después no
+se ve reflejado.
+
+00:19:48.035 --> 00:19:50.559
+Por más que cambien las entradas, las
+salidas quedan permanentes.
+
+00:19:50.579 --> 00:19:51.821
+¿Por qué?
+
+00:19:51.841 --> 00:19:56.929
+Porque el primer free-flop está inhibido,
+está con su g igual 0.
+
+00:19:59.032 --> 00:19:59.813
+Entonces...
+
+00:20:02.138 --> 00:20:06.664
+Si bien este circuito está construido
+
+00:20:07.906 --> 00:20:08.907
+con dos flip-flops
+
+00:20:11.030 --> 00:20:17.058
+sincrónicos por nivel, o sea que tiene
+entrada habilitación, ¿cómo es su
+
+00:20:17.138 --> 00:20:17.879
+comportamiento?
+
+00:20:17.899 --> 00:20:23.807
+¿Qué es lo que importó en este caso las
+entradas J y K?
+
+00:20:23.827 --> 00:20:24.989
+¿En qué momento importan?
+
+00:20:25.009 --> 00:20:26.991
+¿Cuándo fijan la salida?
+
+00:20:27.732 --> 00:20:29.715
+La salida total, la salida final.
+
+00:20:32.463 --> 00:20:34.545
+en el flanco descendente del reloj.
+
+00:20:36.147 --> 00:20:41.113
+Cuando pasa de 1 a 0, en ese momento,
+quedan determinadas las salidas del primer
+
+00:20:41.153 --> 00:20:43.335
+flip-flop y quedan inhibidas de seguir
+cambiando.
+
+00:20:43.355 --> 00:20:48.401
+Y en ese mismo momento, esas entradas,
+esas salidas determinan las entradas del
+
+00:20:48.461 --> 00:20:52.125
+segundo flip-flop que queda habilitado y,
+por lo tanto, determinan las salidas.
+
+00:20:53.767 --> 00:20:55.509
+La primera observación, esto funciona
+
+00:20:56.910 --> 00:21:01.035
+por flanco a pesar de estar construido con
+flip-flop por nivel.
+
+00:21:02.500 --> 00:21:04.544
+¿Se entendió esto?
+
+00:21:04.564 --> 00:21:04.744
+¿Sí?
+
+00:21:05.265 --> 00:21:06.688
+Bien.
+
+00:21:06.708 --> 00:21:07.990
+Otra opción adicional.
+
+00:21:20.233 --> 00:21:24.441
+Este flip-flop, el segundo flip-flop,
+
+00:21:32.183 --> 00:21:36.147
+¿Qué valores posibles tiene en su entrada
+R y S?
+
+00:21:42.153 --> 00:21:43.454
+0 y 1 y 1 y 0.
+
+00:21:44.255 --> 00:21:46.177
+Bien.
+
+00:21:46.197 --> 00:21:49.720
+Esa respuesta es correcta, efectivamente.
+
+00:21:52.062 --> 00:21:58.128
+Pero, sin embargo, deberíamos verificar
+algo antes para asegurarla 100%.
+
+00:21:58.148 --> 00:21:58.168
+A
+
+00:22:00.811 --> 00:22:00.891
+ver.
+
+00:22:02.407 --> 00:22:07.915
+¿En qué caso podría no llegar a ser 1, 0 o
+0, 1?
+
+00:22:15.526 --> 00:22:18.230
+Ahora, las entradas R y S del segundo,
+¿son qué?
+
+00:22:18.490 --> 00:22:21.014
+Son las salidas Q y Q barra del primero.
+
+00:22:22.556 --> 00:22:28.144
+Q y Q barra de un free flop RS, vimos que
+siempre son una complemento de otra.
+
+00:22:28.833 --> 00:22:33.178
+Cuando recuerda o cuando se resetea o
+cuando se setea.
+
+00:22:33.198 --> 00:22:36.302
+¿Cuál es el único caso en que no se
+cumplía esa regla?
+
+00:22:38.525 --> 00:22:42.029
+Cuando las dos entradas R y S eran 1, 1.
+
+00:22:44.031 --> 00:22:44.532
+Ahora bien,
+
+00:22:48.036 --> 00:22:49.438
+si nosotros suponemos
+
+00:22:56.506 --> 00:22:56.967
+que...
+
+00:22:58.145 --> 00:23:02.771
+Q y Q barra son siempre uno negado del
+otro, uno complemento del otro.
+
+00:23:02.791 --> 00:23:09.280
+¿Es posible que las entradas R y S del
+primer free flop sean 1-1?
+
+00:23:09.440 --> 00:23:09.600
+No,
+
+00:23:11.523 --> 00:23:14.627
+¿por qué?
+
+00:23:14.647 --> 00:23:17.351
+Porque hay un AND por lo menos que va a
+tener su salida en 0.
+
+00:23:18.092 --> 00:23:21.136
+No sabemos cuál, va a depender si Q está
+en 0 o si Q está en 1.
+
+00:23:21.777 --> 00:23:24.000
+Pero uno de los dos AND va a estar en 0.
+
+00:23:24.020 --> 00:23:27.004
+Con lo cual la posibilidad de 1-1 no se
+da.
+
+00:23:28.773 --> 00:23:31.857
+no es posible que R y S
+
+00:23:33.359 --> 00:23:36.462
+sean 1 simultáneamente, por lo cual
+
+00:23:37.844 --> 00:23:42.530
+no es posible que Q y Q barra sean 0
+simultáneamente,
+
+00:23:44.112 --> 00:23:49.658
+con lo cual Q y Q barra serían
+
+00:23:51.180 --> 00:23:52.342
+siempre negados.
+
+00:23:52.362 --> 00:23:56.907
+E incluso si los dos fueran 0
+simultáneamente,
+
+00:23:57.983 --> 00:24:02.008
+no afecta el hecho que Q se ha negado de
+cubarra, porque las entradas R y S serían
+
+00:24:02.028 --> 00:24:03.170
+C hasta ahí en recordación.
+
+00:24:04.792 --> 00:24:08.977
+O sea que en ningún caso posible este
+circuito
+
+00:24:12.001 --> 00:24:18.469
+tiene la entrada R y la entrada S del
+segundo flip-flop en algo distinto, en que
+
+00:24:18.749 --> 00:24:23.215
+R sea el complemento de S. Con lo cual,
+las entradas válidas...
+
+00:24:23.735 --> 00:24:30.501
+Para el segundo flip flop son R igual 1, S
+igual 0 o R igual 0, S igual
+
+00:24:30.741 --> 00:24:30.942
+1.
+
+00:24:31.822 --> 00:24:32.603
+Son las únicas.
+
+00:24:34.225 --> 00:24:36.987
+¿Estamos de acuerdo hasta ahí?
+
+00:24:37.007 --> 00:24:40.591
+O sea, estamos de acuerdo que lo que
+importa es el valor de J y K en la
+
+00:24:40.671 --> 00:24:42.592
+transición de 1 a 0 del reloj.
+
+00:24:43.653 --> 00:24:47.277
+Eso determina las salidas definitivas, la
+salida del flip flop número 2.
+
+00:24:48.798 --> 00:24:51.801
+Segundo, estamos de acuerdo que
+
+00:24:53.030 --> 00:24:59.376
+El Q y el Q barra del flip flop número 1
+siempre son negados, con lo cual las
+
+00:24:59.456 --> 00:25:02.700
+únicas entradas posibles del flip flop
+número 2 son 1, 0, 0, 1.
+
+00:25:02.720 --> 00:25:13.350
+¿OK?
+
+00:25:13.370 --> 00:25:17.895
+Bueno, con todo esto en la cabeza, vamos a
+tratar de ir mirando
+
+00:25:19.696 --> 00:25:21.298
+si podemos ir construyendo
+
+00:25:22.679 --> 00:25:23.827
+La tabla de verdad de
+
+00:25:27.371 --> 00:25:28.015
+este fi-flop.
+
+00:26:08.917 --> 00:26:10.920
+Yo quiero construir esta tabla.
+
+00:26:10.940 --> 00:26:17.009
+Sin embargo, ¿qué me convendría hacer dado
+cómo funciona este circuito?
+
+00:26:17.029 --> 00:26:21.576
+¿Qué tabla me convendría hacer en
+realidad, primero, antes de deducir esta?
+
+00:26:24.941 --> 00:26:25.041
+¿Qué?
+
+00:26:25.061 --> 00:26:28.646
+No, el reloj siempre debe considerar que
+Qn es antes del flanco del reloj, hacia
+
+00:26:28.687 --> 00:26:30.690
+abajo, y Qn más 1 es el siguiente.
+
+00:26:32.372 --> 00:26:33.133
+No, después del flanco.
+
+00:26:34.796 --> 00:26:35.717
+Pero si se fijan...
+
+00:26:37.334 --> 00:26:42.459
+Yo para saber la entrada R y S de este,
+¿qué tengo acá?
+
+00:26:42.479 --> 00:26:45.062
+Tengo un AND entre quién y quién.
+
+00:26:48.345 --> 00:26:50.567
+Entre J y Q barra.
+
+00:26:51.248 --> 00:26:53.590
+Y acá tengo un AND entre K y Q.
+
+00:26:54.971 --> 00:27:01.037
+Entonces, capaz que es más fácil, si yo en
+la idea primero intento armar la tabla
+
+00:27:01.298 --> 00:27:03.780
+JNKNQN,
+
+00:27:05.617 --> 00:27:08.247
+Y ahí sí digo cuánto vale qn más 1.
+
+00:27:09.551 --> 00:27:10.916
+Y entonces acá
+
+00:27:13.144 --> 00:27:13.486
+hago
+
+00:27:15.674 --> 00:27:17.179
+estudio de las posibilidades.
+
+00:27:33.207 --> 00:27:35.791
+¿Se entiende por qué propongo este
+análisis?
+
+00:27:36.472 --> 00:27:42.040
+Porque como tengo ANTS ahí, tengo que
+considerar también, o sea, me conviene por
+
+00:27:42.121 --> 00:27:45.245
+facilidad considerar qué pasaba con ANTS,
+con el QN antes.
+
+00:28:00.649 --> 00:28:00.749
+Bien.
+
+00:28:00.769 --> 00:28:01.510
+Vamos a ver.
+
+00:28:02.924 --> 00:28:05.567
+Si J y K son ambos 0.
+
+00:28:16.057 --> 00:28:18.059
+Vamos a hacerlo más fácil, a ver.
+
+00:28:18.079 --> 00:28:20.141
+Vamos a empezar con
+
+00:28:22.543 --> 00:28:23.484
+el 1 que tenga entrada 1.
+
+00:28:23.864 --> 00:28:27.007
+Vamos a empezar con el J igual 0, K igual
+1.
+
+00:28:28.149 --> 00:28:29.590
+Si J es 0...
+
+00:28:31.392 --> 00:28:32.733
+y K es 1,
+
+00:28:38.318 --> 00:28:42.021
+vamos a empezar con el caso en el QNSA1,
+por simplicidad.
+
+00:28:42.682 --> 00:28:43.443
+En ese caso,
+
+00:28:44.744 --> 00:28:52.090
+estoy analizando primero este, la K. Vamos
+a empezar de los más simples
+
+00:28:52.110 --> 00:28:53.431
+a ir a los un poco más complejos.
+
+00:28:55.253 --> 00:28:55.913
+Si K es,
+
+00:28:57.115 --> 00:29:01.078
+si J es 0, ¿cuánto vale el R del primer
+free flop?
+
+00:29:01.818 --> 00:29:08.988
+Si K es 1 y Q vale 1, ¿cuánto vale el S
+
+00:29:09.068 --> 00:29:09.949
+del primer flip-flop?
+
+00:29:10.851 --> 00:29:11.031
+1.
+
+00:29:12.373 --> 00:29:14.716
+Entonces, este primer flip-flop va a tener
+
+00:29:16.779 --> 00:29:20.144
+R igual 0, S igual 1.
+
+00:29:21.566 --> 00:29:26.032
+Cuando venga el flanco descendente, ¿qué
+va a pasar en esta salida Q?
+
+00:29:27.714 --> 00:29:30.238
+Va a ser un set, se va a poner un 1.
+
+00:29:31.265 --> 00:29:34.811
+que va a estar en el R acá.
+
+00:29:34.831 --> 00:29:39.539
+Y acá el Q barra va a tener un 0, con lo
+cual va a tener el flip-flop primero 2, el
+
+00:29:39.659 --> 00:29:40.641
+R en 1.
+
+00:29:41.262 --> 00:29:45.770
+Por lo tanto, la salida Q del segundo
+flip-flop y por tanto la salida Q del JK.
+
+00:29:45.790 --> 00:29:47.713
+¿Qué valor va a tener?
+
+00:29:47.733 --> 00:29:55.667
+0.
+
+00:29:55.687 --> 00:29:55.787
+Bien.
+
+00:29:57.809 --> 00:30:00.755
+El otro caso que es
+
+00:30:02.057 --> 00:30:15.423
+más o menos sencillo de ver es este.
+
+00:30:15.443 --> 00:30:15.743
+J1,
+
+00:30:17.747 --> 00:30:20.813
+K igual 0, Qn igual 0.
+
+00:30:28.285 --> 00:30:33.370
+Si K es 0, S vale 0 del primer flip-flop.
+
+00:30:34.471 --> 00:30:41.598
+Si J es 1 y como QN es 0, QN negado vale
+1.
+
+00:30:41.618 --> 00:30:44.101
+1 da 1.
+
+00:30:45.442 --> 00:30:49.546
+Esto tiene un R igual 1, S igual 0.
+
+00:30:50.267 --> 00:30:53.230
+Este flip-flop, ¿qué hace en el momento de
+la transición?
+
+00:30:54.357 --> 00:30:57.425
+Hace un reset, pasa a cero, uno.
+
+00:30:58.287 --> 00:31:01.495
+Cero, uno, en el if-flop número dos, ¿qué
+es lo que hace?
+
+00:31:03.660 --> 00:31:04.562
+Hace un set.
+
+00:31:04.823 --> 00:31:08.793
+Por lo tanto, la salida es q sub n más
+uno, ¿vale?
+
+00:31:08.813 --> 00:31:09.915
+Uno.
+
+00:31:09.935 --> 00:31:10.577
+Perfecto.
+
+00:31:22.977 --> 00:31:25.500
+Esos dos casos son bastante claros.
+
+00:31:27.403 --> 00:31:28.264
+Ahora vamos a ver
+
+00:31:30.387 --> 00:31:31.188
+el primero.
+
+00:31:33.071 --> 00:31:37.978
+Vamos a ver el J igual 0, K igual 0.
+
+00:31:37.998 --> 00:31:41.242
+Y vamos a analizar dos casos, el 0 y el 1.
+
+00:31:42.764 --> 00:31:50.094
+Si las dos entradas J y K de este
+fisiopestal en 0, ¿qué
+
+00:31:50.134 --> 00:31:51.516
+es lo que hace...
+
+00:31:52.002 --> 00:31:57.528
+Este FIFLOP.
+
+00:31:57.548 --> 00:31:59.390
+Este FIFLOP recuerda lo anterior.
+
+00:31:59.410 --> 00:32:01.812
+¿No?
+
+00:32:01.833 --> 00:32:08.980
+O sea, este FIFLOP, si J y K son ambos
+ceros, acá tengo cero en S, tengo cero en
+
+00:32:09.000 --> 00:32:15.507
+R, con lo cual Q y Q barra no cambian,
+quedan igual que estaban antes.
+
+00:32:19.972 --> 00:32:21.013
+Y si...
+
+00:32:21.112 --> 00:32:25.358
+Q y Q barra quedan igual que estaban antes
+del flip flop número 1.
+
+00:32:25.378 --> 00:32:29.764
+¿Qué pasa con las entradas R y S del flip
+flop número 2?
+
+00:32:31.247 --> 00:32:33.570
+Son las mismas que había antes.
+
+00:32:34.571 --> 00:32:38.817
+O sea, si estaba en 1, 0, siguen en 1, 0.
+
+00:32:38.938 --> 00:32:41.021
+Y si estaban en 0, 1, siguen en 0, 1.
+
+00:32:41.041 --> 00:32:42.342
+Porque el flip flop número 1
+
+00:32:43.764 --> 00:32:45.587
+no cambió.
+
+00:32:45.627 --> 00:32:47.590
+Por lo tanto, ¿qué pasa con el flip flop
+número 2?
+
+00:32:47.610 --> 00:32:48.351
+¿Qué pasa con el flip flop número 2?
+
+00:32:52.415 --> 00:32:53.016
+Queda igual.
+
+00:32:54.878 --> 00:32:59.843
+Porque en realidad, si bien estoy haciendo
+un set o un reset, no estoy en memoria, no
+
+00:32:59.863 --> 00:33:05.550
+estoy en conservar lo anterior, el número
+2, las entradas no son 0, 0, son 1, 0 o 0,
+
+00:33:05.650 --> 00:33:05.810
+1.
+
+00:33:07.051 --> 00:33:12.818
+Pero sin embargo, esas entradas 0, 1 o 1,
+0 son exactamente las mismas que había
+
+00:33:12.838 --> 00:33:13.158
+antes,
+
+00:33:14.560 --> 00:33:16.802
+que había en instante n.
+
+00:33:18.318 --> 00:33:22.342
+Entonces, si son las mismas que había al
+principio de esta gente n y por lo tanto
+
+00:33:22.382 --> 00:33:28.048
+setearon a q en 0 o a q en 1 y su q barra
+respectivo,
+
+00:33:29.390 --> 00:33:31.512
+y nada cambia, nada cambia.
+
+00:33:31.812 --> 00:33:38.039
+Entonces, ¿cuánto vale q sub n más 1 si
+antes q sub n era 0?
+
+00:33:38.059 --> 00:33:38.600
+Vale 0.
+
+00:33:39.701 --> 00:33:41.563
+Y si q sub n era 1, vale
+
+00:33:43.125 --> 00:33:48.070
+1.
+
+00:33:48.090 --> 00:33:48.190
+Bien.
+
+00:33:50.380 --> 00:33:51.821
+¿Estamos de acuerdo con eso?
+
+00:33:51.841 --> 00:33:52.982
+¿Sí?
+
+00:33:53.002 --> 00:33:57.967
+Vamos a ver el caso J igual 0, K igual 1,
+QN igual 0.
+
+00:34:03.993 --> 00:34:06.215
+Si J vale 0,
+
+00:34:09.198 --> 00:34:10.519
+R vale 0.
+
+00:34:12.821 --> 00:34:15.404
+Y K vale 1, pero Q vale
+
+00:34:16.685 --> 00:34:16.965
+0.
+
+00:34:17.065 --> 00:34:18.987
+Por lo tanto, ¿cuánto vale S?
+
+00:34:19.675 --> 00:34:20.597
+0.
+
+00:34:20.617 --> 00:34:23.321
+Este free flop está en modo recordación.
+
+00:34:24.804 --> 00:34:29.692
+Por el resalimiento análogo al que hicimos
+recién, el free flop número 1 no cambia.
+
+00:34:30.754 --> 00:34:32.857
+Y por tanto, ¿qué pasa con el free flop
+número 2?
+
+00:34:34.620 --> 00:34:35.642
+Tampoco cambia.
+
+00:34:36.864 --> 00:34:41.532
+Si Q sub n valía 0, Q sub n más 1 vale 0.
+
+00:34:43.655 --> 00:34:50.485
+Bien, vamos a hacer el caso ahora J igual
+1, K igual 0, QN igual
+
+00:34:50.706 --> 00:34:50.966
+1.
+
+00:34:52.549 --> 00:34:56.294
+J, perdón, K vale 0, con lo cual S vale 0.
+
+00:34:56.314 --> 00:34:58.918
+¿De acuerdo?
+
+00:34:58.938 --> 00:35:03.606
+J vale 1, pero Q barra, ¿cuánto vale?
+
+00:35:05.028 --> 00:35:07.932
+Como Q vale 1, Q barra vale 0.
+
+00:35:07.952 --> 00:35:07.992
+1
+
+00:35:10.116 --> 00:35:11.738
+and 0 da 0.
+
+00:35:12.224 --> 00:35:16.973
+Con lo cual R del primer flip-flop vale 0,
+S del primer flip-flop vale 0.
+
+00:35:16.993 --> 00:35:19.217
+¿Qué pasa con el primer flip-flop?
+
+00:35:20.198 --> 00:35:21.080
+Está recordando.
+
+00:35:22.603 --> 00:35:24.005
+Sus salidas no cambian.
+
+00:35:24.767 --> 00:35:27.612
+Si las salidas del primer flip-flop no
+cambian, ¿qué sucede con las salidas del
+
+00:35:27.732 --> 00:35:29.415
+segundo flip-flop?
+
+00:35:29.435 --> 00:35:30.377
+Tampoco cambian.
+
+00:35:30.397 --> 00:35:34.244
+¿En cuánto queda Q sub n más 1?
+
+00:35:34.264 --> 00:35:36.207
+En 1, porque Q sub n vale 1.
+
+00:35:39.764 --> 00:35:41.086
+Bueno, y ahora vamos a
+
+00:35:42.748 --> 00:35:43.789
+los dos últimos casos.
+
+00:35:45.731 --> 00:35:50.497
+En estos últimos casos valen 1 ambas
+entradas del flip-flop JK.
+
+00:35:51.018 --> 00:35:53.241
+J es 1, K es 1.
+
+00:35:55.484 --> 00:35:57.646
+Primer caso, Q sub n igual 0.
+
+00:35:59.949 --> 00:36:02.312
+Entonces, Q sub n es 0...
+
+00:36:04.756 --> 00:36:10.584
+0 and 1 da 0, quiere decir que el S da 0.
+
+00:36:15.330 --> 00:36:15.510
+Y
+
+00:36:18.795 --> 00:36:23.341
+el Q barra vale 1, con lo cual
+
+00:36:28.007 --> 00:36:30.190
+J, esto da 1.
+
+00:36:31.098 --> 00:36:38.330
+Tenemos un reset en 1 y un set en 0 en el
+primer free flop.
+
+00:36:38.350 --> 00:36:44.320
+La entrada r, el primer free flop, es j
+igual 1 and q barra, que da 1, porque es 0
+
+00:36:44.340 --> 00:36:45.042
+en el primer caso.
+
+00:36:46.184 --> 00:36:52.915
+Mientras que s es el and entre 1, que es
+k, y q, que es 0, con lo cual da 0.
+
+00:36:52.995 --> 00:36:55.840
+Entonces es r igual 1, s igual 0.
+
+00:36:57.794 --> 00:37:01.619
+¿Qué hace ese flip-flop número 1 en el
+momento en que el clock va hacia abajo?
+
+00:37:03.661 --> 00:37:04.742
+¿Cómo quedan sus salidas?
+
+00:37:04.762 --> 00:37:07.586
+0, 1.
+
+00:37:07.726 --> 00:37:08.266
+¿Por qué?
+
+00:37:08.346 --> 00:37:09.768
+Porque hace un reset.
+
+00:37:10.729 --> 00:37:15.475
+R está en 1, S está en 0, hace un reset,
+queda 0, 1.
+
+00:37:15.495 --> 00:37:22.483
+¿Qué hace el flip-flop número 2 en el
+momento en que el reloj va
+
+00:37:22.543 --> 00:37:25.827
+hacia 0 y sus entradas pasan a ser 0?
+
+00:37:26.313 --> 00:37:28.775
+Dije, 0, 1.
+
+00:37:30.016 --> 00:37:30.817
+Hace un set.
+
+00:37:31.338 --> 00:37:33.540
+Por lo tanto, q sub n más 1, ¿cuánto es?
+
+00:37:48.814 --> 00:37:48.854
+1.
+
+00:37:48.874 --> 00:37:51.356
+Y finalmente, ¿se entendió esto?
+
+00:37:51.376 --> 00:37:52.077
+¿Sí?
+
+00:37:53.458 --> 00:37:55.780
+Cuando las tres entradas son 1, ¿qué
+sucede?
+
+00:37:57.970 --> 00:38:03.655
+J igual 1, el AND con Q barra que es 0 me
+da 0.
+
+00:38:04.396 --> 00:38:08.900
+Tengo un 0 en la R del primer flip-flop.
+
+00:38:08.920 --> 00:38:09.901
+K vale 1 y
+
+00:38:11.723 --> 00:38:12.724
+Q vale 1 también.
+
+00:38:12.744 --> 00:38:14.706
+1 AND 1 me da 1.
+
+00:38:14.866 --> 00:38:16.447
+Tengo un 1 en el set.
+
+00:38:18.369 --> 00:38:21.712
+¿Qué hace el primer flip-flop en el flanco
+descendente del reloj?
+
+00:38:23.654 --> 00:38:26.577
+Si tiene entrada R igual 0 y S igual 1.
+
+00:38:28.261 --> 00:38:30.765
+Hace un set.
+
+00:38:30.785 --> 00:38:37.495
+Si el primer flip-flop hace un set, ¿cómo
+quedan las entradas del segundo flip-flop?
+
+00:38:37.515 --> 00:38:41.261
+Queda R igual 0, S igual 1.
+
+00:38:42.884 --> 00:38:45.347
+Por lo tanto, ¿qué es lo que hace el
+segundo flip-flop?
+
+00:38:52.719 --> 00:38:52.879
+¿Perdón?
+
+00:38:52.899 --> 00:38:53.440
+Dije al revés.
+
+00:38:54.862 --> 00:38:56.665
+Sí, puede ser que dije al revés, está
+bien, sí, sí, sí.
+
+00:38:57.809 --> 00:39:00.533
+K igual 1 con Q.
+
+00:39:00.674 --> 00:39:01.775
+Queda el set 1.
+
+00:39:02.737 --> 00:39:04.319
+Entonces queda 1, 0.
+
+00:39:04.460 --> 00:39:09.327
+Queda el R igual 1 y el S igual 0 en el
+segundo flip-flop.
+
+00:39:09.347 --> 00:39:11.911
+Por lo tanto hace un reset.
+
+00:39:13.153 --> 00:39:14.716
+¿Cuánto vale Q sobre N más 1?
+
+00:39:14.736 --> 00:39:15.998
+0.
+
+00:39:18.742 --> 00:39:19.243
+Perfecto.
+
+00:39:34.782 --> 00:39:35.283
+Bueno,
+
+00:39:41.878 --> 00:39:44.304
+podríamos intentar hallar la ecuación del
+flip-flop.
+
+00:39:44.324 --> 00:39:47.591
+¿Se acuerdan que habíamos visto la
+ecuación del flip-flop tipo D, el
+
+00:39:47.631 --> 00:39:48.373
+flip-flop tipo T?
+
+00:39:48.393 --> 00:39:50.698
+¿Cómo harían la ecuación de este
+flip-flop?
+
+00:40:05.832 --> 00:40:28.873
+¿Cómo se les ocurre hacer la ecuación del
+flip-flop?
+
+00:40:28.893 --> 00:40:29.093
+¿Sacar no?
+
+00:40:29.113 --> 00:40:29.253
+Exacto.
+
+00:40:29.273 --> 00:40:29.614
+Vamos a sacar no.
+
+00:40:29.634 --> 00:40:31.596
+Entonces vale 1 en 0, 0, 1.
+
+00:40:32.897 --> 00:40:35.299
+Vale 1 en 1, 0, 0.
+
+00:40:36.393 --> 00:40:42.520
+Vale 1 en 1, 0, 1 y vale 1 en 1, 1, 0.
+
+00:40:49.088 --> 00:40:53.092
+Entonces vamos a minimizar así y así.
+
+00:40:54.714 --> 00:40:56.917
+Entonces Qn más 1
+
+00:40:58.198 --> 00:40:58.959
+es igual
+
+00:41:00.220 --> 00:41:01.402
+a este que es
+
+00:41:02.904 --> 00:41:05.927
+JnQn barra.
+
+00:41:07.291 --> 00:41:09.174
+más este que es
+
+00:41:12.959 --> 00:41:13.460
+K barra
+
+00:41:14.982 --> 00:41:15.142
+QN.
+
+00:41:23.274 --> 00:41:25.637
+Esa es la ecuación del flip-flop.
+
+00:41:36.805 --> 00:41:38.827
+tipo JK.
+
+00:41:41.330 --> 00:41:45.535
+Notemos, porque es un error muy común,
+
+00:41:49.700 --> 00:41:53.063
+QN más 1 es JQN barra,
+
+00:41:55.626 --> 00:41:58.430
+que es muy parecido a esta AN de arriba,
+
+00:42:00.432 --> 00:42:00.752
+OR
+
+00:42:02.354 --> 00:42:05.057
+Q barra, K barra Q barra,
+
+00:42:06.067 --> 00:42:10.912
+que no es el AND acá abajo.
+
+00:42:10.932 --> 00:42:13.114
+El AND acá abajo es KQ.
+
+00:42:15.016 --> 00:42:16.537
+Tengan cuidado porque
+
+00:42:18.079 --> 00:42:22.383
+muchas veces o se acuerdan de la ecuación
+del free flop e intentan dibujarlo como si
+
+00:42:22.463 --> 00:42:27.488
+fuera la ecuación, o al revés, se acuerdan
+del dibujo e intentan encontrar la
+
+00:42:27.528 --> 00:42:31.112
+ecuación y se olvidan de la barra que hay
+en la K.
+
+00:42:33.775 --> 00:42:38.760
+Y ahora entonces que tenemos la ecuación,
+queda más fácil ver esta tabla de verdad
+
+00:42:38.861 --> 00:42:39.421
+reducida.
+
+00:42:41.944 --> 00:42:46.149
+Si J es 0 y K es 0, ¿cuál es el valor de
+Qn más 1?
+
+00:42:47.931 --> 00:42:48.792
+Es Qn.
+
+00:42:51.254 --> 00:42:53.457
+Si J igual 0, K igual 1.
+
+00:42:53.477 --> 00:42:59.243
+0.
+
+00:43:02.092 --> 00:43:07.579
+Si J igual 1 y K igual 0, ¿por qué 1?
+
+00:43:07.599 --> 00:43:14.548
+¿Qué?
+
+00:43:14.568 --> 00:43:19.054
+No, digamos.
+
+00:43:19.074 --> 00:43:20.155
+Si J es 1
+
+00:43:21.517 --> 00:43:24.881
+y K es 0, esto te queda QN barra más QN.
+
+00:43:25.021 --> 00:43:28.786
+QN barra más QN que es igual.
+
+00:43:28.806 --> 00:43:30.208
+A más A barra es 1 siempre.
+
+00:43:31.640 --> 00:43:33.382
+Y si ambos son 1, ¿qué da?
+
+00:43:35.685 --> 00:43:37.107
+Da QN negado.
+
+00:43:42.713 --> 00:43:49.501
+Notemos que a pesar de que el JK está
+construido con flip-flop RS, que tiene la
+
+00:43:49.561 --> 00:43:55.048
+entrada 1-1 prohibida, la combinación 1-1
+prohibida, el flip-flop JK no tiene
+
+00:43:55.088 --> 00:43:57.411
+ninguna combinación de entradas prohibida.
+
+00:43:58.112 --> 00:44:00.094
+Todas son válidas y hacen algo.
+
+00:44:00.698 --> 00:44:01.861
+Incluso la 1-1.
+
+00:44:02.021 --> 00:44:03.826
+La 1-1 lo que provoca es que
+
+00:44:05.110 --> 00:44:06.413
+la salida cambie.
+
+00:44:07.777 --> 00:44:11.687
+Cambie, digamos, con mute de 0 a 1 y de 1
+a 0.
+
+00:44:30.972 --> 00:44:32.435
+Esta característica,
+
+00:44:35.020 --> 00:44:35.601
+o mejor dicho,
+
+00:44:40.770 --> 00:44:42.974
+la tabla de verdad que tiene el FreeFlop
+JK,
+
+00:44:45.880 --> 00:44:49.687
+me permite utilizar el FreeFlop JK
+
+00:44:50.909 --> 00:44:52.432
+como FreeFlop universal.
+
+00:44:52.452 --> 00:44:53.554
+¿Qué quiere decir?
+
+00:44:53.787 --> 00:45:00.276
+que yo puedo construir cualquier otro
+FIFLOPS, o sea, un RS, un D o un T,
+
+00:45:00.937 --> 00:45:02.239
+a partir del JK.
+
+00:45:03.641 --> 00:45:06.365
+Veámoslo.
+
+00:45:06.385 --> 00:45:22.048
+Si yo tengo un JK, ¿cómo
+
+00:45:22.188 --> 00:45:23.710
+armo un RS?
+
+00:45:38.422 --> 00:45:43.827
+¿Cómo construyo un RS sincrónico, por
+flanco, a partir de un JK?
+
+00:45:44.527 --> 00:45:46.729
+Fíjense que los JK siempre son sincrónicos
+por flanco.
+
+00:45:46.809 --> 00:45:49.211
+No hay forma de construir un JK que no sea
+de esa manera.
+
+00:45:53.395 --> 00:45:54.556
+¿Cómo construyo un RS?
+
+00:45:54.576 --> 00:46:04.985
+¿Qué?
+
+00:46:05.005 --> 00:46:05.325
+Ya está.
+
+00:46:05.345 --> 00:46:07.247
+Sí, me falta poner el nombre de las patas.
+
+00:46:08.071 --> 00:46:08.492
+¿Qué hago?
+
+00:46:10.634 --> 00:46:11.635
+Lado de vuelta, ¿no?
+
+00:46:11.655 --> 00:46:13.037
+El jota se comporta como qué?
+
+00:46:13.998 --> 00:46:16.101
+El jota es un reset, ¿no?
+
+00:46:16.121 --> 00:46:17.783
+No, perdón, es un set.
+
+00:46:17.803 --> 00:46:19.305
+Esta es el set y esta es el reset.
+
+00:46:23.149 --> 00:46:29.597
+Entonces, esto es q, esto es q barra,
+esto, y claro que tenemos el clock, ¿no?
+
+00:46:29.617 --> 00:46:30.518
+Esto es un rs.
+
+00:46:37.147 --> 00:46:37.968
+Fíjate la verdad.
+
+00:46:40.951 --> 00:46:44.574
+Para ponerlo a 1, para hacer un set, tengo
+que poner j en 1.
+
+00:46:50.980 --> 00:46:55.925
+Y la ventaja que tiene sobre el RS es que
+admite 1, 1.
+
+00:46:56.666 --> 00:46:58.307
+No tiene problemas en que 1 sea 1, 1.
+
+00:47:00.369 --> 00:47:02.572
+O sea, es determinista en el caso que sea
+1, 1.
+
+00:47:05.114 --> 00:47:06.175
+Bien, ¿cómo hacemos un D?
+
+00:47:39.854 --> 00:47:42.577
+D a J y
+
+00:47:46.501 --> 00:47:47.162
+la negación de
+
+00:47:48.984 --> 00:47:58.975
+D acá.
+
+00:47:58.995 --> 00:48:03.640
+¿Se acuerdan que en el D, cuando lo
+construimos a partir de un RS,
+
+00:48:03.721 --> 00:48:08.526
+conectábamos el D a la S y el negado de D
+al R?
+
+00:48:08.586 --> 00:48:09.507
+Bueno, acá hacemos lo mismo.
+
+00:48:09.959 --> 00:48:15.149
+Dado que el S es el J, el D va directo al
+J y negado al K.
+
+00:48:18.014 --> 00:48:20.078
+¿Y cómo hacemos un flip-flop tipo T?
+
+00:48:22.642 --> 00:48:27.411
+Esto es el RS, esto es el D, nos falta el
+T.
+
+00:48:51.387 --> 00:49:17.442
+La entrada
+
+00:49:17.662 --> 00:49:21.107
+T la pongo directamente al J y al K.
+
+00:49:27.179 --> 00:49:31.546
+Entonces, cuando J igual K igual 0,
+
+00:49:34.490 --> 00:49:39.178
+recuerda, y cuando J igual K igual 1,
+conmuta.
+
+00:49:40.800 --> 00:49:44.005
+Eso es lo que hacía el filósofo tipo T de
+acuerdo a la ecuación que vimos la
+
+00:49:45.748 --> 00:49:46.449
+clase pasada.
+
+00:49:46.469 --> 00:49:49.253
+¿Sí?
+
+00:49:49.273 --> 00:49:52.358
+¿Se entendió?
+
+00:49:52.378 --> 00:49:53.119
+Preguntas.
+
+00:51:12.665 --> 00:51:13.226
+¿Preguntas?
+
+00:51:18.311 --> 00:51:20.973
+Bien.
+
+00:51:20.993 --> 00:51:23.536
+Este es el comportamiento sincrónico de
+
+00:51:25.037 --> 00:51:25.778
+los flip-flops.
+
+00:51:29.262 --> 00:51:30.723
+Ahora bien, los flip-flops
+
+00:51:32.325 --> 00:51:33.145
+en la práctica
+
+00:51:34.687 --> 00:51:35.628
+también tienen
+
+00:51:36.969 --> 00:51:39.752
+entradas adicionales de lo que se llama...
+
+00:51:41.470 --> 00:51:42.832
+set y clear.
+
+00:51:53.367 --> 00:51:55.250
+Las entradas set y clear,
+
+00:51:57.593 --> 00:51:59.496
+vamos a verlo para un free flop tipo JK.
+
+00:52:20.958 --> 00:52:23.863
+Son entradas las que se llaman
+asincrónicas.
+
+00:52:27.008 --> 00:52:34.179
+Esto es, la entrada set y la entrada clear
+reaccionan al valor actual
+
+00:52:35.000 --> 00:52:40.228
+de la entrada respectiva y no importa en
+qué esté el clock.
+
+00:52:42.031 --> 00:52:44.155
+Entonces, son entradas asincrónicas.
+
+00:52:45.677 --> 00:52:48.822
+La entrada son normalmente, además,
+
+00:52:49.578 --> 00:52:54.242
+Tienen lógica negada, que quiere decir que
+para ser activas tienen que estar en 0.
+
+00:52:55.263 --> 00:52:57.785
+Para que hagan su efecto, tienen que estar
+en 0.
+
+00:52:59.527 --> 00:53:01.028
+Y lo que hace la entrada set
+
+00:53:02.550 --> 00:53:07.894
+es colocar el free flop en 1, 0, o sea, en
+q igual 1 y q barra en 0.
+
+00:53:08.655 --> 00:53:13.780
+Y la entrada clear también se llama a
+veces preset.
+
+00:53:13.800 --> 00:53:14.761
+Esta se llama a veces
+
+00:53:17.023 --> 00:53:17.543
+prompt.
+
+00:53:18.198 --> 00:53:19.801
+A veces llaman, esta se llama reset
+
+00:53:21.584 --> 00:53:28.597
+y esta se llama preset.
+
+00:53:28.617 --> 00:53:32.625
+La entrada clear lo que hace es poner Q en
+0 y Q barra en 1.
+
+00:53:34.228 --> 00:53:40.961
+Nuevamente, en forma asincrónica sin
+importar el valor de J y K y sin importar
+
+00:53:40.981 --> 00:53:41.742
+el clock.
+
+00:53:44.354 --> 00:53:51.284
+Mientras una de esas dos entradas esté en
+cero, la salida va a responder a
+
+00:53:53.147 --> 00:53:55.590
+lo determinado por estas entradas
+asincrónicas.
+
+00:53:56.311 --> 00:54:02.119
+Solamente cuando ambas entradas estén
+inactivas, quiere decir en uno ambas, el
+
+00:54:02.159 --> 00:54:04.483
+free flop se va a comportar como la tabla
+de verdad que vimos.
+
+00:54:06.766 --> 00:54:11.132
+Esto que dibujamos para un JK es válido
+también para un free flop tipo D o un free
+
+00:54:11.152 --> 00:54:12.454
+flop tipo T.
+
+00:54:14.375 --> 00:54:15.737
+O sea, tienen entradas de
+
+00:54:19.623 --> 00:54:22.607
+clear y de set asincrónico.
+
+00:54:24.149 --> 00:54:25.391
+¿Para qué se usa esto?
+
+00:54:30.218 --> 00:54:30.939
+Exactamente.
+
+00:54:31.961 --> 00:54:34.404
+Se usa para fijar el valor inicial del
+FIFLO.
+
+00:54:36.447 --> 00:54:40.213
+Nosotros vamos a ver que cuando vamos a
+usar los FIFLO en circuitos,
+
+00:54:41.341 --> 00:54:47.388
+Muchas veces nos va a interesar que el
+circuito comience en un valor conocido de
+
+00:54:47.509 --> 00:54:47.729
+sus
+
+00:54:49.431 --> 00:54:54.037
+variables booleanas, en este caso de la
+salida de FIFLOPS.
+
+00:54:54.057 --> 00:54:56.320
+O sea, no me sirve que arranque en
+cualquier lugar.
+
+00:54:57.281 --> 00:54:59.664
+Tiene que arrancar en un valor conocido.
+
+00:55:00.805 --> 00:55:05.431
+Todo en cero, todos en unos, combinación
+de ceros y unos, lo que sea.
+
+00:55:05.451 --> 00:55:08.074
+Típicamente se arranca todo en cero, pero
+puede variar.
+
+00:55:09.539 --> 00:55:16.506
+La forma, cuando yo conecto un flip-flop,
+en realidad no estoy muy seguro de en
+
+00:55:16.586 --> 00:55:21.170
+qué valor puede llegar a arrancar, va a
+depender de la electrónica interna del
+
+00:55:21.290 --> 00:55:22.311
+flip-flop de acuerdo a lo que vimos.
+
+00:55:23.413 --> 00:55:28.798
+Entonces lo que hago es, mediante una
+señal que se genera típicamente con la
+
+00:55:28.878 --> 00:55:29.899
+fuente de alimentación, es
+
+00:55:31.601 --> 00:55:34.583
+una señal de reset general del circuito,
+lo
+
+00:55:35.985 --> 00:55:39.208
+que hago es conectar esa señal de reset
+
+00:55:39.728 --> 00:55:41.972
+negada, por decirlo así, a
+
+00:55:43.234 --> 00:55:49.685
+todas las entradas set o clear que
+correspondan y de esa manera me aseguro un
+
+00:55:49.705 --> 00:55:52.470
+valor inicial apropiado para todos los
+flip-flops.
+
+00:55:54.293 --> 00:55:56.036
+Por eso es que se usa en forma
+asincrónica.
+
+00:55:56.096 --> 00:56:01.185
+No importa el reloj, pongo todo a cero,
+todo a uno combinado como quiera y luego
+
+00:56:01.345 --> 00:56:04.150
+la señal reset desaparece porque dura un
+cierto tiempo.
+
+00:56:05.142 --> 00:56:09.817
+O sea, dura hasta que se estabilice la
+fuente, típicamente, hasta que llegue al
+
+00:56:09.877 --> 00:56:14.311
+valor correcto de tensión, de diferencia
+de potencial, y a partir de ahí dejo que
+
+00:56:14.351 --> 00:56:17.060
+el circuito funcione.
+
+00:56:17.080 --> 00:56:17.160
+¿Ok?
+
+00:56:49.422 --> 00:56:51.384
+Los flip-flops a veces
+
+00:56:52.706 --> 00:56:56.270
+tienen otra entrada adicional, los
+flip-flops sincrónicos por flanco,
+
+00:56:58.232 --> 00:57:01.216
+que es la llamada entrada de Clock Enable.
+
+00:57:01.236 --> 00:57:05.621
+¿Qué problema hay?
+
+00:57:05.641 --> 00:57:13.090
+¿O qué problema pretende resolver,
+pretende simplificar la existencia
+
+00:57:13.130 --> 00:57:13.931
+de esta entrada?
+
+00:57:13.951 --> 00:57:19.277
+¿Se acuerdan, por ejemplo, cuando dijimos
+flip-flops tipo D?
+
+00:57:29.197 --> 00:57:33.943
+Dijimos que el flip-flop tipo D lo que
+hacía era almacenar, recordar el valor de
+
+00:57:33.983 --> 00:57:34.704
+la entrada D
+
+00:57:36.406 --> 00:57:38.229
+que había ocurrido en el último flanco
+
+00:57:39.691 --> 00:57:42.334
+del reloj, del clock, de la entrada clock.
+
+00:57:43.476 --> 00:57:44.437
+Si yo quiero usar
+
+00:57:46.099 --> 00:57:47.761
+el flip-flop tipo D como un
+
+00:57:49.163 --> 00:57:54.790
+dispositivo de almacenamiento de un bit,
+como bien dije ustedes al principio de la
+
+00:57:54.871 --> 00:57:55.271
+clase,
+
+00:57:56.513 --> 00:57:58.275
+recordando lo que habíamos dicho la vez
+pasada,
+
+00:58:00.398 --> 00:58:05.846
+Yo tengo que poder determinar en qué
+momento le aplico el reloj y en qué
+
+00:58:05.886 --> 00:58:06.827
+momento no se lo aplico.
+
+00:58:08.329 --> 00:58:14.959
+Si yo dejo que ese reloj sea el reloj del
+sistema, el reloj del sistema es una onda
+
+00:58:15.059 --> 00:58:18.163
+cuadrada, o sea, es algo que está
+cambiando constantemente entre 0 y 1.
+
+00:58:19.345 --> 00:58:21.848
+O sea que en cada ciclo del reloj va a
+ocurrir un cambio.
+
+00:58:22.830 --> 00:58:26.114
+No siempre ese cambio va a ser el que yo
+quiero, porque yo capaz que tengo que
+
+00:58:26.194 --> 00:58:30.220
+guardarme un valor durante muchos ciclos
+del reloj del sistema.
+
+00:58:30.942 --> 00:58:35.866
+El reloj principal, el que marca el
+comportamiento global de la computadora,
+
+00:58:35.906 --> 00:58:37.267
+del sistema electrónico.
+
+00:58:38.849 --> 00:58:41.231
+Entonces, ¿qué podría hacer?
+
+00:58:44.533 --> 00:58:46.075
+Bueno, lo que podría hacer es
+
+00:58:47.516 --> 00:58:51.059
+agarrar y ponerle un AND acá.
+
+00:58:51.079 --> 00:58:57.324
+Aquí pongo el clock del sistema y
+
+00:58:59.406 --> 00:59:00.747
+acá pongo una
+
+00:59:01.132 --> 00:59:04.677
+Función H, que es la habilitación de ese
+flip-flop.
+
+00:59:05.858 --> 00:59:12.907
+Entonces, con una cierta lógica, yo pongo,
+yo determino cuándo
+
+00:59:12.987 --> 00:59:18.694
+que tengo que dejar pasar el reloj, que en
+definitiva lo que va a hacer es determinar
+
+00:59:18.734 --> 00:59:22.940
+en qué momento yo voy a guardar el valor
+de D en el flip-flop.
+
+00:59:24.462 --> 00:59:24.762
+¿Por qué?
+
+00:59:24.782 --> 00:59:30.109
+Porque solamente cuando H esté en 1, yo
+voy a permitir que haya un flanco de reloj
+
+00:59:30.529 --> 00:59:30.970
+en el
+
+00:59:31.473 --> 00:59:34.279
+en la entrada del fiflop, la entrada del
+reloj del fiflop, y por lo tanto va a ser
+
+00:59:34.319 --> 00:59:39.350
+en ese momento en que yo guarde el valor
+de D.
+
+00:59:43.358 --> 00:59:44.621
+Bien.
+
+00:59:44.641 --> 00:59:45.764
+Eso es lo que quiero hacer.
+
+00:59:48.209 --> 00:59:48.991
+Ese es el objetivo.
+
+00:59:49.051 --> 00:59:50.173
+El objetivo es...
+
+00:59:51.284 --> 00:59:56.851
+decidir mediante una expresión booleana,
+mediante determinada función booleana que
+
+00:59:56.911 --> 01:00:02.818
+dependerá de otros factores, en qué
+momento ese flip-flop va a reaccionar al
+
+01:00:03.179 --> 01:00:04.020
+clock del sistema.
+
+01:00:06.683 --> 01:00:07.144
+Ahora bien,
+
+01:00:08.405 --> 01:00:17.016
+esta solución tiene un inconveniente.
+
+01:00:17.036 --> 01:00:17.096
+Sí.
+
+01:00:17.116 --> 01:00:18.738
+El problema es, primero,
+
+01:00:20.040 --> 01:00:21.021
+la función H...
+
+01:00:22.165 --> 01:00:27.010
+como cualquier otra función booleana, va a
+estar expresada o realizada a través de un
+
+01:00:27.070 --> 01:00:29.732
+circuito booleano, un circuito lógico.
+
+01:00:30.713 --> 01:00:35.738
+Por lo tanto, potencialmente, hasta que h
+llegue al valor que yo quiero, que es la
+
+01:00:35.758 --> 01:00:39.922
+expresión booleana de las variables en
+juego, va a estar cambiando entre 0 y 1.
+
+01:00:39.942 --> 01:00:45.127
+¿Se acuerdan del tema de la propagación
+que estudiamos, de que los distintos
+
+01:00:45.247 --> 01:00:48.670
+caminos que pueden recorrer las entradas
+para impactar la salida?
+
+01:00:49.130 --> 01:00:50.772
+Me puede determinar que
+
+01:00:51.342 --> 01:00:55.008
+las salidas fluctúen hasta que se
+estabilicen en el valor correcto.
+
+01:00:56.210 --> 01:01:02.340
+Entonces el H, hasta que llega a valer 0 o
+valer 1, cuando yo quiero que valga 0 o
+
+01:01:02.400 --> 01:01:06.646
+que valga 1, en el intermedio puede tomar
+valores distintos.
+
+01:01:08.609 --> 01:01:11.714
+El tema es que si eso ocurre mientras el
+
+01:01:12.996 --> 01:01:15.240
+clock del sistema está en valor 1,
+
+01:01:16.925 --> 01:01:21.670
+Las transiciones de 0 a 1 que haya en el
+H, ¿qué van a generar?
+
+01:01:25.354 --> 01:01:27.236
+Van a generar que la salida del AND,
+
+01:01:28.457 --> 01:01:32.141
+el clock está en 1, el H está en 0, la
+salida del AND está en 0.
+
+01:01:33.042 --> 01:01:35.945
+Pero cuando el H pase al 1, aunque sea
+transitoriamente,
+
+01:01:37.367 --> 01:01:38.608
+la salida del AND va a pasar a 1.
+
+01:01:38.628 --> 01:01:41.551
+¿Eso qué es?
+
+01:01:41.571 --> 01:01:45.936
+Eso es un flanco en el reloj del
+flip-flop.
+
+01:01:47.468 --> 01:01:50.132
+¿Y qué pasa si hay un flanco en el reloj
+del flip-flop?
+
+01:01:52.555 --> 01:01:57.422
+El flip-flop va a copiar la entrada D en
+la salida Q.
+
+01:01:58.384 --> 01:02:01.689
+Y no necesariamente esa transición de H
+era la que yo quería.
+
+01:02:02.810 --> 01:02:06.996
+Es más, yo la transición de H que me
+debería importar es cuando el clock del
+
+01:02:07.076 --> 01:02:10.962
+sistema vale...
+
+01:02:11.313 --> 01:02:15.720
+El valor de h que me importa debería ser
+únicamente el que ocurre en la transición
+
+01:02:15.740 --> 01:02:20.127
+entre 0 y 1 del clock del sistema, porque
+eso es un clock.
+
+01:02:20.147 --> 01:02:20.608
+¿Se entiende?
+
+01:02:22.271 --> 01:02:23.693
+Entonces, si yo hago esto,
+
+01:02:25.736 --> 01:02:31.586
+introduzco flancos espurios, o
+potencialmente introduzco flancos no
+
+01:02:32.347 --> 01:02:35.572
+deseados espurios, en la entrada del
+free-flop.
+
+01:02:35.693 --> 01:02:37.135
+Con lo cual, ¿qué va a suceder?
+
+01:02:38.482 --> 01:02:42.489
+va a suceder que voy a estar cargando en
+el flip-flop valores que yo no quiero.
+
+01:02:44.212 --> 01:02:45.474
+Valores que no son los deseados.
+
+01:02:47.618 --> 01:02:49.200
+Entonces, esto
+
+01:02:51.004 --> 01:02:55.972
+no se puede hacer.
+
+01:02:55.992 --> 01:02:57.655
+Por lo menos, no se puede hacer así.
+
+01:03:18.307 --> 01:03:20.129
+Hay una manera segura de hacer esto,
+
+01:03:25.216 --> 01:03:28.120
+que se las dejo para que la analicen y la
+piensen.
+
+01:03:28.881 --> 01:03:30.503
+Hay una forma de hacer esto segura.
+
+01:03:31.404 --> 01:03:38.533
+O sea, tener una entrada H de habilitación
+que diga cuándo yo quiero copiar el valor
+
+01:03:38.673 --> 01:03:43.099
+D de la entrada y que no tenga el problema
+de los espurios.
+
+01:03:45.003 --> 01:03:50.029
+se puede hacer con puertas externas al
+free-flop y hay un circuito que lo
+
+01:03:50.129 --> 01:03:50.550
+resuelve.
+
+01:03:51.030 --> 01:03:51.631
+Piénsenlo.
+
+01:03:52.492 --> 01:03:53.814
+Si no quieren pensar, están las notas.
+
+01:03:54.915 --> 01:03:55.937
+Pero piénsenlo.
+
+01:03:55.977 --> 01:03:58.880
+Así se ejercita un poco la imaginación.
+
+01:04:00.723 --> 01:04:04.347
+Lo que sucede es que los fabricantes de
+free-flop lo que hacen es poner ese
+
+01:04:04.367 --> 01:04:06.510
+circuito adentro del free-flop.
+
+01:04:06.530 --> 01:04:09.654
+Y entonces me entregan free-flops que
+tienen en realidad
+
+01:04:11.035 --> 01:04:12.377
+una entrada adicional
+
+01:04:22.043 --> 01:04:28.149
+que le llama G o Clock Enable o como
+ustedes quieran denominarlo, que lo que
+
+01:04:28.209 --> 01:04:33.194
+básicamente hace esta, esta es la entrada
+H, es la que habilita
+
+01:04:35.737 --> 01:04:37.578
+al Free Flop a reaccionar
+
+01:04:39.200 --> 01:04:40.461
+al flanco del reloj.
+
+01:04:41.963 --> 01:04:46.347
+Si CE está en 0, el Free Flop no hace nada
+más que recordar.
+
+01:04:48.509 --> 01:04:51.392
+Si la entrada CE está en 1,
+
+01:04:51.912 --> 01:04:57.797
+el flip-flop reacciona al flanco del reloj
+copiando la entrada D que haya en el
+
+01:04:57.837 --> 01:04:59.819
+momento del flanco del reloj a su salida
+Q.
+
+01:05:02.081 --> 01:05:08.827
+Entonces la idea es levantar CE solamente
+en el flanco del reloj que me interese
+
+01:05:08.847 --> 01:05:12.650
+guardar el bit y dejarlo en cero, la
+entrada CE.
+
+01:05:12.710 --> 01:05:15.333
+O sea, es igual que lo que habíamos dicho
+de esta
+
+01:05:17.054 --> 01:05:20.097
+variable de habilitación H. ¿OK?
+
+01:05:21.713 --> 01:05:22.443
+¿Se entendió?
+
+01:06:00.560 --> 01:06:17.197
+¿Preguntas
+
+01:06:17.217 --> 01:06:17.498
+de flip-flops?
+
+01:06:17.518 --> 01:06:23.143
+Bueno, si no hay preguntas, vamos a pasar
+a estudiar otro circuito secuencial un
+
+01:06:23.724 --> 01:06:24.925
+poco más complejo.
+
+01:06:24.965 --> 01:06:28.909
+De hecho, este circuito secuencial se
+construye con flip-flops, con muchos
+
+01:06:28.949 --> 01:06:29.470
+flip-flops.
+
+01:06:31.458 --> 01:06:35.863
+Pero, digamos, sigue siendo un circuito
+secuencial bastante particular.
+
+01:06:35.883 --> 01:06:37.825
+¿A qué me estoy refiriendo?
+
+01:06:37.845 --> 01:06:40.628
+Me estoy refiriendo a los contadores.
+
+01:06:48.157 --> 01:06:49.658
+Los circuitos contadores
+
+01:06:55.465 --> 01:06:56.706
+son circuitos
+
+01:06:58.846 --> 01:07:04.074
+que básicamente lo que hacen es contar en
+alguna base, en algún sistema de
+
+01:07:04.134 --> 01:07:06.297
+numeración, en algún formato,
+
+01:07:09.221 --> 01:07:11.565
+siempre con números expresados en binario,
+
+01:07:14.128 --> 01:07:19.977
+pero con cierto rango, digamos, contar
+qué, contar transiciones en la entrada de
+
+01:07:20.057 --> 01:07:20.397
+reloj,
+
+01:07:21.679 --> 01:07:27.087
+o contar transiciones en una entrada, una
+sola entrada que típicamente es la entrada
+
+01:07:27.147 --> 01:07:27.688
+de reloj,
+
+01:07:29.153 --> 01:07:32.177
+Y lo que hacen en los contadores es contar
+cuántas veces cambia.
+
+01:07:35.382 --> 01:07:39.628
+O sea, contar transiciones de 0 a 1 en el
+reloj.
+
+01:07:39.648 --> 01:07:48.500
+Bien.
+
+01:07:48.520 --> 01:07:49.381
+Vamos a ver primero
+
+01:07:51.144 --> 01:07:52.225
+el siguiente circuito.
+
+01:09:31.075 --> 01:09:33.417
+O sea, considero tres free-flops tipo T.
+
+01:09:37.281 --> 01:09:41.686
+Al primero le conecto en su entrada de
+prompt.
+
+01:09:41.706 --> 01:09:46.351
+Los tres free-flops tipo T tienen su
+entrada T a el valor de la fuente.
+
+01:09:46.391 --> 01:09:48.453
+Quiere decir que esa lógica es 1.
+
+01:09:48.633 --> 01:09:50.655
+Su entrada lógica T es 1.
+
+01:09:52.697 --> 01:09:56.321
+La entrada de reloj del primer free-flop,
+el 0,
+
+01:09:57.823 --> 01:09:59.985
+va directamente a la entrada de reloj
+general.
+
+01:10:01.501 --> 01:10:02.722
+la entrada de reloj del sistema.
+
+01:10:05.806 --> 01:10:09.089
+La entrada de reloj del segundo flip-flop,
+flip-flop número uno,
+
+01:10:11.051 --> 01:10:16.497
+se conecta a la salida Q del primero, del
+flip-flop cero.
+
+01:10:16.517 --> 01:10:16.937
+Y así,
+
+01:10:18.159 --> 01:10:19.941
+lo mismo con el flip-flop número tres,
+
+01:10:21.923 --> 01:10:23.324
+el tercer flip-flop, que es el número dos,
+
+01:10:24.545 --> 01:10:29.831
+cuya entrada de reloj se conecta a la
+salida Q del medio, del flip-flop número
+
+01:10:30.652 --> 01:10:30.732
+uno.
+
+01:10:33.614 --> 01:10:35.019
+Entonces tenemos ese
+
+01:10:36.323 --> 01:10:37.748
+circuito.
+
+01:10:37.768 --> 01:10:41.160
+Vamos a hacer un diagrama en el tiempo
+para ver cómo se comporta.
+
+01:11:59.002 --> 01:12:03.507
+Vamos a suponer que todos estos flip-flops
+son con clock ascendente, con flanco
+
+01:12:03.527 --> 01:12:04.148
+ascendente.
+
+01:12:06.550 --> 01:12:10.174
+De hecho, la mayoría de flip-flops tienen
+ese clock así, o sea, se construyen con el
+
+01:12:10.835 --> 01:12:12.817
+flanco ascendente del reloj.
+
+01:12:12.837 --> 01:12:18.123
+Sincrónicos por flanco ascendente.
+
+01:12:18.143 --> 01:12:20.446
+Bien.
+
+01:12:20.466 --> 01:12:21.567
+Vamos a suponer...
+
+01:12:47.112 --> 01:12:49.375
+Vamos a suponer que todas las salidas
+están en cero
+
+01:12:54.042 --> 01:12:56.746
+al momento que comenzamos nuestro
+análisis.
+
+01:12:56.766 --> 01:12:56.786
+O
+
+01:12:58.288 --> 01:13:01.753
+sea, la salida del primer, segundo y
+tercer flip flop están en cero.
+
+01:13:05.138 --> 01:13:07.721
+Y viene el primer flanco de reloj.
+
+01:13:07.741 --> 01:13:13.069
+¿Qué sucede?
+
+01:13:16.829 --> 01:13:18.331
+¿Qué sucede con el primer flip-flop?
+
+01:13:18.351 --> 01:13:25.238
+El flip-flop número 0, cuya entrada T está
+en 1 y su
+
+01:13:25.519 --> 01:13:28.902
+entrada del reloj cambia de 0 a 1, tiene
+un flanco.
+
+01:13:28.922 --> 01:13:31.405
+¿Qué hace la salida, que estaba en 0?
+
+01:13:31.425 --> 01:13:34.208
+¿Sigue en 0 o pasa a 1?
+
+01:13:35.950 --> 01:13:37.452
+Pasa a 1, ¿por qué?
+
+01:13:37.472 --> 01:13:41.436
+Porque el flip-flop tipo T, cuya entrada
+está en 1, ¿qué es lo que hace?
+
+01:13:43.002 --> 01:13:47.487
+Conmuta entre 0 y 1 y 1 es 0 en función
+del flanco de reloj.
+
+01:13:47.507 --> 01:13:53.094
+En cada flanco pasa al opuesto, pasa al
+complemento de lo que tenía antes.
+
+01:13:53.794 --> 01:13:57.298
+Si estaba en 0 pasa a 1, si estaba en 1
+pasa a 0.
+
+01:13:57.318 --> 01:13:59.581
+Como estaba en 0 pasa a 1.
+
+01:14:05.528 --> 01:14:11.575
+Y por lo menos hasta el siguiente flanco
+de reloj no va a cambiar porque esto es
+
+01:14:11.655 --> 01:14:12.756
+sincrónico por flanco.
+
+01:14:14.440 --> 01:14:21.567
+Ahora bien, Q0, ¿a dónde
+
+01:14:21.587 --> 01:14:22.528
+está conectado?
+
+01:14:29.094 --> 01:14:34.980
+Está conectado al segundo flip-flop, a la
+entrada de reloj del flip-flop número 1.
+
+01:14:38.963 --> 01:14:43.688
+Y a los efectos de la entrada de reloj del
+flip-flop número 1, ¿qué está sucediendo?
+
+01:14:45.997 --> 01:14:50.602
+Hay un flanco entre 0 y 1 en la entrada de
+reloj del segundo flip-flop.
+
+01:14:51.603 --> 01:14:53.465
+Entonces, ¿qué va a suceder con Q1?
+
+01:14:56.308 --> 01:14:57.870
+Q1 estaba en 0, dijimos.
+
+01:14:57.930 --> 01:14:59.251
+Asumimos que estaba en 0.
+
+01:14:59.972 --> 01:15:04.777
+Como tiene una transición entre 0 y 1 en
+su entrada de reloj, ¿qué es lo que hace?
+
+01:15:07.520 --> 01:15:09.182
+Su entrada T también está en 1.
+
+01:15:09.322 --> 01:15:12.325
+Por lo tanto, el comportamiento del
+flip-flop tipo T, ¿cuál es?
+
+01:15:18.481 --> 01:15:22.888
+Es fácil, por suerte el binario lo bueno
+que tiene es que hay solamente dos
+
+01:15:22.968 --> 01:15:23.389
+chances.
+
+01:15:24.210 --> 01:15:25.753
+O queda en cero o pasa a uno.
+
+01:15:26.975 --> 01:15:27.736
+¿Qué opinan ustedes?
+
+01:15:31.222 --> 01:15:31.442
+Pasa a uno.
+
+01:15:31.462 --> 01:15:32.864
+Muy bien.
+
+01:15:32.884 --> 01:15:34.767
+Pasa a uno.
+
+01:15:34.787 --> 01:15:39.836
+Y va a quedar en uno por lo menos hasta el
+siguiente ciclo al ojo.
+
+01:15:39.856 --> 01:15:45.124
+Acá tengo un flanco y acá resulta que
+también tengo una transición entre cero y
+
+01:15:45.224 --> 01:15:45.585
+uno.
+
+01:15:45.987 --> 01:15:53.178
+en la salida Q sub 1, que casualmente está
+conectada a qué?
+
+01:15:53.198 --> 01:15:58.005
+Está conectada a la entrada de reloj del
+último flip-flop, el flip-flop 2,
+
+01:15:59.607 --> 01:16:01.731
+que también tiene su entrada T en 1.
+
+01:16:02.692 --> 01:16:07.920
+Con lo cual, como tiene su entrada T en 1,
+¿qué va a ser su salida Q sub 2?
+
+01:16:08.381 --> 01:16:13.328
+Que estaba en 0 cuando vea un flanco de
+reloj en su entrada de clock.
+
+01:16:15.130 --> 01:16:18.815
+va a pasar a 1, con lo cual también Q2
+
+01:16:20.878 --> 01:16:26.164
+pasa a 1.
+
+01:16:26.184 --> 01:16:26.285
+Bien.
+
+01:16:26.305 --> 01:16:30.791
+Vamos a ver el siguiente flanco de reloj,
+de reloj general.
+
+01:16:32.333 --> 01:16:34.055
+En el siguiente flanco de reloj
+
+01:16:36.678 --> 01:16:42.045
+va a haber nuevamente un flanco ascendente
+de 0 a 1 en la entrada del primer
+
+01:16:42.065 --> 01:16:42.606
+flip-flop.
+
+01:16:43.177 --> 01:16:45.441
+Friop tipo T con la entrada T en 1.
+
+01:16:45.461 --> 01:16:47.203
+¿Qué va a ser la salida Q sub 0?
+
+01:16:51.009 --> 01:16:51.610
+Va a cambiar.
+
+01:16:51.911 --> 01:16:54.174
+Está en 1, va a pasar a 0.
+
+01:16:56.558 --> 01:16:59.703
+Y luego va a seguir en 0 hasta por lo
+menos
+
+01:17:01.406 --> 01:17:03.850
+el siguiente flanco ascendente de surlo.
+
+01:17:07.295 --> 01:17:07.596
+Bien.
+
+01:17:07.616 --> 01:17:07.716
+Bien.
+
+01:17:09.130 --> 01:17:16.361
+El segundo flip flop, el del medio, el de
+salida Q1, ¿cambia?
+
+01:17:16.381 --> 01:17:19.566
+¿Por qué?
+
+01:17:19.586 --> 01:17:20.247
+No hay flanco.
+
+01:17:21.009 --> 01:17:25.315
+O en realidad, hay un flanco descendente
+del reloj, pero flancos descendentes no
+
+01:17:25.355 --> 01:17:25.756
+activan.
+
+01:17:25.936 --> 01:17:28.801
+Activan, en este caso dijimos, los
+ascendentes.
+
+01:17:30.363 --> 01:17:36.032
+Entonces, Q1 sigue valiendo 1, por lo
+menos 1.
+
+01:17:36.603 --> 01:17:38.766
+Hasta el siguiente flanco del reloj.
+
+01:17:38.786 --> 01:17:39.787
+¿Qué pasa con Q2?
+
+01:17:42.390 --> 01:17:45.694
+En Q2 ni siquiera hay un flanco de nada.
+
+01:17:47.416 --> 01:17:49.939
+Por lo tanto, si no hay flanco en la
+entrada del
+
+01:17:51.821 --> 01:17:53.203
+último flip-flop, ¿qué sucede?
+
+01:17:53.964 --> 01:17:54.905
+Su salida no cambia.
+
+01:17:56.567 --> 01:17:58.709
+Entonces Q2 sigue
+
+01:18:00.752 --> 01:18:01.112
+en 1.
+
+01:18:02.794 --> 01:18:05.057
+Vamos a ver qué pasa en el tercer flanco.
+
+01:18:07.147 --> 01:18:10.050
+flanco ascendente del reloj general, de la
+entrada principal.
+
+01:18:11.652 --> 01:18:15.296
+Hay un flanco ascendente en la entrada de
+reloj del primer free-flop.
+
+01:18:15.356 --> 01:18:17.879
+¿Qué hace el primer free-flop?
+
+01:18:17.899 --> 01:18:18.479
+Conmuta.
+
+01:18:19.020 --> 01:18:21.583
+Ahora estaba en cero, con lo cual, ¿qué
+hace?
+
+01:18:22.484 --> 01:18:23.164
+Conmuta
+
+01:18:25.327 --> 01:18:25.827
+a uno.
+
+01:18:26.968 --> 01:18:31.794
+Y permanece en uno por lo menos hasta el
+siguiente flanco de reloj, de su entrada
+
+01:18:32.034 --> 01:18:33.816
+de reloj.
+
+01:18:33.836 --> 01:18:34.837
+Ahora bien, ¿qué pasó?
+
+01:18:35.157 --> 01:18:35.938
+Ahora...
+
+01:18:37.302 --> 01:18:44.249
+Hay una transición de 0 a 1 en la salida
+Q0, que a su vez es la
+
+01:18:44.309 --> 01:18:46.912
+entrada de reloj del segundo flip-flop, el
+del medio.
+
+01:18:47.673 --> 01:18:52.177
+Por tanto, ¿qué va a pasar con la salida
+del segundo flip-flop?
+
+01:18:52.197 --> 01:18:53.659
+Pasa a 0 con muta.
+
+01:18:54.920 --> 01:19:00.706
+Dado que está en 1, pasa a 0 y va a seguir
+en 0 por lo menos hasta el siguiente
+
+01:19:01.126 --> 01:19:02.227
+flanco de reloj principal.
+
+01:19:04.490 --> 01:19:04.930
+Bien.
+
+01:19:06.395 --> 01:19:12.604
+Ahora sí se generó un flanco en la salida
+Q1, que es la entrada de reloj del último
+
+01:19:12.704 --> 01:19:13.045
+flip-flop.
+
+01:19:13.065 --> 01:19:15.288
+Pero ese flanco, ¿cómo es?
+
+01:19:15.308 --> 01:19:16.029
+Descendente.
+
+01:19:16.550 --> 01:19:20.496
+El flip-flop 2, el último, ¿actúa?
+
+01:19:20.516 --> 01:19:21.637
+No, no actúa.
+
+01:19:21.697 --> 01:19:25.804
+Entonces, como no actúa, no cambia nada y
+sigue valiendo
+
+01:19:27.346 --> 01:19:27.586
+1.
+
+01:19:28.708 --> 01:19:31.592
+Vamos al cuarto flanco de reloj principal.
+
+01:19:33.074 --> 01:19:36.597
+Bueno, ya creo que más o menos ya
+descubrieron cómo es la lógica esta.
+
+01:19:38.039 --> 01:19:39.560
+El primer free flop, ¿qué hace?
+
+01:19:40.021 --> 01:19:40.801
+Estaba en 1,
+
+01:19:42.343 --> 01:19:43.064
+pasa a 0.
+
+01:19:45.346 --> 01:19:47.187
+El free flop del medio, el Q1,
+
+01:19:48.629 --> 01:19:51.852
+ve un flanco, pero ese flanco es
+descendente.
+
+01:19:51.952 --> 01:19:54.955
+Como el flanco es descendente, no cambia.
+
+01:19:56.076 --> 01:20:00.840
+El free flop de arriba ni siquiera ve un
+flanco, con lo cual no hay flanco, no hay
+
+01:20:00.961 --> 01:20:01.461
+cambio.
+
+01:20:03.348 --> 01:20:07.174
+Llegamos así al quinto flanco ascendente
+del reloj principal.
+
+01:20:07.194 --> 01:20:08.456
+¿Hasta acá me siguen?
+
+01:20:09.077 --> 01:20:09.237
+¿Sí?
+
+01:20:10.439 --> 01:20:11.080
+En el quinto.
+
+01:20:11.541 --> 01:20:12.583
+¿Qué hace el primer free-flop?
+
+01:20:12.603 --> 01:20:15.587
+El free-flop Q0 pasa de 0 a 1.
+
+01:20:17.230 --> 01:20:22.959
+Como pasa de 0 a 1, se genera un flanco
+ascendente en la salida Q0, que a su vez
+
+01:20:22.979 --> 01:20:25.563
+es un flanco ascendente en la entrada del
+reloj del medio.
+
+01:20:26.044 --> 01:20:27.887
+Con lo cual, ¿qué hace Q1?
+
+01:20:28.272 --> 01:20:32.216
+Q1 cambia con muta de 0 a 1.
+
+01:20:32.717 --> 01:20:39.944
+Como Q1 cambia de 0 a 1, se genera un
+flanco ascendente en Q1 que es igual
+
+01:20:40.585 --> 01:20:42.427
+a la entrada de reloj del último
+flip-flop.
+
+01:20:42.727 --> 01:20:46.791
+El último flip-flop ve un flanco
+ascendente en su entrada de reloj que hace
+
+01:20:47.051 --> 01:20:49.154
+ese último flip-flop.
+
+01:20:49.174 --> 01:20:51.416
+Pasa a 0 porque estaba en 1, tiene que
+cambiar.
+
+01:20:51.456 --> 01:20:55.360
+Sigue en 0, por lo menos hasta el sexto.
+
+01:20:56.352 --> 01:20:58.114
+flanco ascendente del reloj principal.
+
+01:20:58.754 --> 01:20:59.855
+¿Qué va a suceder ahí?
+
+01:20:59.875 --> 01:21:05.000
+Bueno, el flip-flop 0 pasa a 0 y sigue en
+0 hasta el siguiente.
+
+01:21:06.241 --> 01:21:12.127
+El flip-flop 1 ve un flanco, pues ese
+flanco es descendente, por lo tanto no
+
+01:21:12.147 --> 01:21:12.708
+cambia.
+
+01:21:12.728 --> 01:21:13.468
+Y el
+
+01:21:14.769 --> 01:21:17.072
+flip-flop 2 tampoco cambia porque ni
+siquiera ve flanco.
+
+01:21:18.393 --> 01:21:20.135
+Cuando llegamos al séptimo
+
+01:21:21.656 --> 01:21:22.697
+flanco del reloj,
+
+01:21:23.909 --> 01:21:26.432
+Sucede que tenemos una nueva transición a
+1,
+
+01:21:27.974 --> 01:21:30.076
+que va a durar hasta por lo menos el
+próximo flanco.
+
+01:21:30.957 --> 01:21:35.302
+Esa transición es vista como una
+transición ascendente, un flanco
+
+01:21:35.342 --> 01:21:39.427
+ascendente por la entrada del reloj del
+midi o el Q1.
+
+01:21:39.527 --> 01:21:41.009
+¿Qué es lo que hace?
+
+01:21:42.110 --> 01:21:44.633
+Baja 0, sigue en 0.
+
+01:21:45.674 --> 01:21:50.760
+El de arriba ve un flanco, pero ese flanco
+es descendente, con lo cual no cambia.
+
+01:21:52.107 --> 01:21:56.532
+Y así llegamos al octavo flanco ascendente
+del reloj principal.
+
+01:21:57.513 --> 01:22:00.116
+El free flop cero vuelve a cambiar a cero,
+
+01:22:02.098 --> 01:22:03.480
+por lo menos hasta el siguiente.
+
+01:22:06.924 --> 01:22:13.972
+Esto es un flanco descendente a los
+efectos del free flop número uno, el que
+
+01:22:14.012 --> 01:22:18.537
+está en el medio, con lo cual en el medio
+no cambia, sigue en cero.
+
+01:22:18.972 --> 01:22:22.984
+y ni siquiera hay flanco en el de arriba,
+el de arriba sigue en cero.
+
+01:22:23.987 --> 01:22:25.552
+Y así llegamos al noveno.
+
+01:22:26.434 --> 01:22:31.750
+Cuando viene el noveno, resulta que hay un
+flanco ascendente
+
+01:22:35.408 --> 01:22:41.897
+en el reloj del Q0, que hace cambiar su
+salida de 0 a 1, lo que en definitiva es
+
+01:22:41.957 --> 01:22:46.524
+un flanco ascendente a los efectos de la
+entrada de reloj del segundo, del
+
+01:22:46.564 --> 01:22:52.292
+flip-flop número 1, que está en el medio,
+lo que provoca un cambio que es visto por
+
+01:22:52.332 --> 01:22:59.803
+la entrada del reloj del último flip-flop
+como un flanco ascendente, con lo cual
+
+01:22:59.823 --> 01:23:04.009
+tenemos esta situación.
+
+01:23:04.029 --> 01:23:04.470
+Bien.
+
+01:23:06.121 --> 01:23:07.362
+¿Tengo que seguir razonando?
+
+01:23:07.382 --> 01:23:09.325
+¿Por qué no?
+
+01:23:11.367 --> 01:23:13.369
+Porque se repite.
+
+01:23:13.389 --> 01:23:15.452
+Ya llegué al mismo caso de partida.
+
+01:23:15.492 --> 01:23:21.098
+Partí las tres salidas en 0 y pasé a las
+tres salidas en 1.
+
+01:23:22.079 --> 01:23:24.122
+Obviamente, todo esto es cíclico.
+
+01:23:24.222 --> 01:23:28.527
+Con lo cual, si sigo haciendo
+razonamiento, voy a llegar a las mismas
+
+01:23:28.587 --> 01:23:28.967
+salidas.
+
+01:23:31.090 --> 01:23:31.470
+Bueno.
+
+01:23:42.301 --> 01:23:47.308
+Veamos, acá tengo 1 1 1,
+
+01:23:48.971 --> 01:23:55.360
+acá tengo 1 1 0, acá tengo 1 0 1,
+
+01:23:56.923 --> 01:23:58.906
+acá tengo 1 0 0,
+
+01:24:00.608 --> 01:24:04.454
+acá tengo 0 1 1,
+
+01:24:05.816 --> 01:24:06.537
+acá tengo...
+
+01:24:07.512 --> 01:24:10.577
+Acá tengo 0, 1, 0.
+
+01:24:10.837 --> 01:24:15.324
+Acá tengo 0, 0, 1.
+
+01:24:15.464 --> 01:24:19.009
+Y acá tengo 0, 0, 0.
+
+01:24:19.910 --> 01:24:20.952
+Y así cíclicamente.
+
+01:24:24.878 --> 01:24:27.141
+¿Qué es ese circuito que construí?
+
+01:24:37.837 --> 01:24:38.538
+Una pista.
+
+01:24:40.880 --> 01:24:43.443
+Lo enumeré, las salidas Q2, Q1 y Q0.
+
+01:24:43.483 --> 01:24:46.025
+¿Habrá sido arbitrario?
+
+01:24:46.045 --> 01:25:02.182
+¿Habría sido porque se me antojó?
+
+01:25:02.202 --> 01:25:02.442
+¿Qué?
+
+01:25:02.462 --> 01:25:02.562
+¿Qué?
+
+01:25:07.688 --> 01:25:13.078
+Bien, cuenta los flancos ascendentes del
+reloj principal y lo representa en
+
+01:25:13.158 --> 01:25:13.619
+binario.
+
+01:25:13.920 --> 01:25:15.042
+Sí, estoy de acuerdo.
+
+01:25:16.905 --> 01:25:18.648
+No.
+
+01:25:18.668 --> 01:25:20.392
+En reverse.
+
+01:25:20.412 --> 01:25:21.093
+Bueno, complementa uno, está bien.
+
+01:25:21.113 --> 01:25:21.754
+En descendente.
+
+01:25:22.075 --> 01:25:28.146
+Es un contador descendente en binario de
+flancos de reloj de entrada.
+
+01:25:29.148 --> 01:25:30.270
+Porque fíjense en...
+
+01:25:30.740 --> 01:25:32.262
+¿Esto qué es?
+
+01:25:32.282 --> 01:25:35.125
+Si lo leo como que este es el más
+significativo, este es el menos
+
+01:25:35.165 --> 01:25:38.930
+significativo, como el índice lo indica,
+esto es
+
+01:25:41.413 --> 01:25:41.693
+1, 1, 1.
+
+01:25:41.733 --> 01:25:42.534
+¿Qué es 1, 1, 1?
+
+01:25:44.397 --> 01:25:44.717
+7.
+
+01:25:46.299 --> 01:25:47.640
+1, 1, 0.
+
+01:25:47.661 --> 01:25:49.323
+¿Qué es 1, 1, 0?
+
+01:25:50.684 --> 01:25:50.985
+6.
+
+01:25:52.006 --> 01:25:53.047
+1, 0, 1.
+
+01:25:53.067 --> 01:25:54.489
+¿Qué es 1, 0, 1?
+
+01:25:54.509 --> 01:25:57.152
+5.
+
+01:25:57.875 --> 01:26:05.089
+1, 0, 0, 4, 0, 1, 1, 3, 0, 1, 0,
+
+01:26:05.109 --> 01:26:12.483
+2, 0, 0, 1, 1, 0, 0, 0, 0 y luego vuelvo a
+hacer el 7, 6, 5,
+
+01:26:12.644 --> 01:26:16.491
+4, 3, 2, 1, 0 y así sucesivamente.
+
+01:27:24.224 --> 01:27:33.452
+¿Se entendió?
+
+01:27:33.473 --> 01:27:33.553
+¿Sí?
+
+01:27:33.573 --> 01:27:38.737
+Bien, el tema es que usando flip-flop tipo
+T, lo único que puedo lograr son contrabes
+
+01:27:38.777 --> 01:27:39.318
+binarios.
+
+01:27:40.039 --> 01:27:42.941
+Pues, ¿qué hace básicamente el flip-flop
+tipo T?
+
+01:27:44.903 --> 01:27:48.646
+Conectado, concentrado en uno, ¿qué es lo
+que hace?
+
+01:27:50.008 --> 01:27:52.510
+Hace que en salida cambie...
+
+01:27:53.603 --> 01:27:56.346
+a la mitad de la velocidad que cambia la
+entrada de reloj.
+
+01:27:56.366 --> 01:27:57.867
+¿No?
+
+01:27:59.208 --> 01:28:01.631
+Fíjense en que por cada dos
+
+01:28:03.072 --> 01:28:07.176
+cambios en la entrada de reloj, hay un
+cambio en la salida Q.
+
+01:28:10.099 --> 01:28:17.126
+Si ustedes se fijan, esta onda cuadrada es
+el doble de rápida que esta onda
+
+01:28:17.206 --> 01:28:17.606
+cuadrada.
+
+01:28:20.950 --> 01:28:23.492
+El periodo, ¿saben lo que es el periodo?
+
+01:28:24.502 --> 01:28:30.930
+El periodo es el tiempo que hay entre dos
+transiciones del reloj, entre dos fases
+
+01:28:31.030 --> 01:28:33.253
+iguales de la onda cuadrada.
+
+01:28:33.273 --> 01:28:38.579
+¿Cómo es el periodo de la salida Q
+respecto al periodo del clock?
+
+01:28:42.324 --> 01:28:42.764
+El doble.
+
+01:28:43.425 --> 01:28:44.827
+Eso significa que la frecuencia es
+
+01:28:46.569 --> 01:28:46.949
+la mitad.
+
+01:28:46.969 --> 01:28:51.274
+¿No se acuerdan que la frecuencia es el
+inverso del periodo?
+
+01:28:51.294 --> 01:28:53.397
+Perfecto.
+
+01:28:53.417 --> 01:28:54.238
+Entonces...
+
+01:28:55.214 --> 01:28:59.079
+Si uno se fija en una tabla de números
+binarios, ¿qué observa?
+
+01:29:00.300 --> 01:29:05.046
+Observa que si la primera columna, digamos
+la columna más a la derecha, la del bit
+
+01:29:05.186 --> 01:29:12.375
+menos significativo, cambia 0, 1, 0, 1, 0,
+1, ¿qué sucede con la columna
+
+01:29:12.415 --> 01:29:13.677
+del bit siguiente?
+
+01:29:15.739 --> 01:29:18.283
+Cambia cada dos de los otros.
+
+01:29:19.985 --> 01:29:24.310
+O sea que la frecuencia de cambio es la
+mitad...
+
+01:29:25.319 --> 01:29:26.801
+de la primera columna.
+
+01:29:27.562 --> 01:29:33.650
+Y a su vez, la tercera columna, la más
+significativa, cambia la mitad de veces
+
+01:29:33.670 --> 01:29:36.574
+que cambia la del medio, que cambia la
+mitad de veces que cambia la primera.
+
+01:29:37.475 --> 01:29:43.583
+O sea que en cada columna de un número
+binario contando, en forma incremental o
+
+01:29:44.023 --> 01:29:48.489
+decrementando, hay una relación 2 a 1
+entre las velocidades de cambio.
+
+01:29:49.791 --> 01:29:52.474
+Justo lo que hace un flip-flop tipo T.
+
+01:29:54.378 --> 01:30:00.208
+Con lo cual, FIFLOPS tipo T es una forma
+más fácil de construir contadores binarios
+
+01:30:00.349 --> 01:30:00.669
+puros.
+
+01:30:00.689 --> 01:30:04.476
+¿Por qué digo binarios puros?
+
+01:30:04.536 --> 01:30:06.139
+Porque siempre cuentan en binario y
+
+01:30:07.361 --> 01:30:08.383
+siempre cuentan
+
+01:30:10.386 --> 01:30:13.051
+cuál es el módulo de un contador de este
+tipo.
+
+01:30:17.218 --> 01:30:19.322
+Dos a la cantidad de FIFLOPS, exactamente.
+
+01:30:19.893 --> 01:30:24.899
+Siempre cuentan en binario y cuentan una
+potencia de dos
+
+01:30:27.281 --> 01:30:31.766
+cosas o potencia de dos flancos de reloj
+de entrada.
+
+01:30:34.609 --> 01:30:39.315
+Ahora bien, a mí me gustaría
+potencialmente
+
+01:30:45.442 --> 01:30:48.465
+hacer otro tipo de contadores.
+
+01:30:49.272 --> 01:30:51.898
+que contaban de otra forma, que contaban
+de otra manera.
+
+01:30:54.723 --> 01:30:57.489
+Entonces, vamos a ver cómo hacemos
+contadores de
+
+01:30:59.333 --> 01:31:01.758
+otro tipo con otro tipo de Free Flop.
+
+01:31:03.061 --> 01:31:06.288
+Vamos a ver una técnica de diseño de
+contadores genéricos que
+
+01:31:07.971 --> 01:31:09.795
+se van a construir con Free Flop tipo D.
+
+01:31:24.001 --> 01:31:25.864
+Y, por ejemplo, vamos a
+
+01:31:28.828 --> 01:31:29.389
+elegir
+
+01:31:33.695 --> 01:31:35.238
+que esta salida
+
+01:31:40.866 --> 01:31:45.032
+sea, por ejemplo, la que corresponde a lo
+que se llama el código
+
+01:31:46.574 --> 01:31:50.840
+GREY.
+
+01:31:50.861 --> 01:31:51.882
+El código GREY
+
+01:31:53.617 --> 01:31:55.200
+Es una manera de contar,
+
+01:31:57.784 --> 01:32:01.390
+o es una manera de armar una secuencia de
+números binarios que
+
+01:32:03.293 --> 01:32:04.495
+tiene una particularidad.
+
+01:32:04.836 --> 01:32:08.963
+También va a ser en principio potencia de
+2, por la forma que vamos a construirlo.
+
+01:32:09.143 --> 01:32:09.344
+Pero
+
+01:32:11.928 --> 01:32:14.292
+luego vamos a ver otro ejemplo donde
+podemos hacerlo más genérico.
+
+01:32:20.144 --> 01:32:22.588
+¿Cómo se arma un código de Gray?
+
+01:32:22.868 --> 01:32:25.712
+Un código de Gray se arma así, mediante el
+siguiente algoritmo.
+
+01:32:26.734 --> 01:32:28.756
+Primero se pone 0, 1.
+
+01:32:37.449 --> 01:32:39.632
+Luego, se hace el espejo de esto y
+
+01:32:41.214 --> 01:32:45.541
+se pone 1, 0.
+
+01:32:45.561 --> 01:32:49.206
+Y se le agrega un 1 acá, asumiendo que
+acá...
+
+01:32:50.485 --> 01:32:55.491
+hay ceros.
+
+01:32:55.511 --> 01:32:56.592
+¿De acuerdo?
+
+01:32:56.612 --> 01:33:00.296
+O sea, si quieren vamos a ir por etapas,
+así ven cómo se va construyendo.
+
+01:33:01.297 --> 01:33:02.138
+Entonces tengo esto.
+
+01:33:03.720 --> 01:33:11.188
+De esto paso a 0, 0, 0, 1, 1, 1, 1,
+
+01:33:11.208 --> 01:33:12.630
+0.
+
+01:33:14.312 --> 01:33:20.138
+Y ahora le hago de vuelta el espejo y me
+queda...
+
+01:33:21.805 --> 01:33:28.782
+1, 0, 1, 1, 0, 1, 0, 0.
+
+01:33:32.291 --> 01:33:34.436
+Y entonces le agrego un 0
+
+01:33:36.081 --> 01:33:36.682
+adelante,
+
+01:33:38.086 --> 01:33:39.088
+al principio.
+
+01:34:04.060 --> 01:34:09.528
+Y entonces, a partir del código gray de un
+bit solo, que es 01,
+
+01:34:10.750 --> 01:34:11.151
+armé
+
+01:34:12.933 --> 01:34:19.724
+un código gray primero de dos bits, que es
+00, 01, 11, 10.
+
+01:34:19.744 --> 01:34:23.890
+Y a partir del código de dos bits, armé el
+de tres bits, que es aquel.
+
+01:34:25.192 --> 01:34:26.273
+Siempre haciendo el mismo truco.
+
+01:34:27.615 --> 01:34:32.042
+La cantidad de bits anterior, le hago el
+espejo, le agrego 0 y 1 adelante.
+
+01:34:34.165 --> 01:34:35.758
+¿Qué propiedad tiene
+
+01:34:37.229 --> 01:34:38.640
+esta forma de contar?
+
+01:35:32.165 --> 01:35:38.274
+que entre dos consecutivos, cualquiera
+sean, solo cambia un bit.
+
+01:35:38.294 --> 01:35:38.434
+¿No?
+
+01:35:39.055 --> 01:35:44.083
+Se fijan, de aquí a aquí cambia un bit, de
+aquí a aquí cambia un bit, de aquí a aquí
+
+01:35:44.303 --> 01:35:47.408
+cambia un bit, de aquí a aquí cambia un
+bit, de aquí a aquí cambia un bit, de aquí
+
+01:35:47.428 --> 01:35:54.098
+a aquí cambia un bit, de aquí a aquí
+cambia un bit.
+
+01:35:54.118 --> 01:35:58.664
+Por la forma que la construí, logré el
+efecto de que entre dos números
+
+01:35:58.744 --> 01:36:00.467
+consecutivos de este código,
+
+01:36:01.021 --> 01:36:05.566
+de este sistema de numeración, por decirlo
+así, de codificación, cambia solamente un
+
+01:36:05.626 --> 01:36:05.906
+bit.
+
+01:36:07.969 --> 01:36:09.851
+Entonces, vamos a proponernos construir
+
+01:36:11.453 --> 01:36:12.314
+un contador de
+
+01:36:15.397 --> 01:36:21.364
+tres bits que cuente en código gray de
+tres bits.
+
+01:36:21.384 --> 01:36:23.246
+O sea, que la cuenta siga esto,
+
+01:36:24.487 --> 01:36:25.408
+siga esta secuencia.
+
+01:36:29.557 --> 01:36:31.159
+¿Puedo hacerlo con Freeslop tipo T?
+
+01:36:34.244 --> 01:36:40.554
+Si bien es binario y si bien es de un
+número potencia de dos estados, potencia
+
+01:36:40.574 --> 01:36:41.275
+de dos cuentas, el
+
+01:36:42.677 --> 01:36:46.523
+problema que tiene es que no se cumple la
+otra regla, que es la regla de las
+
+01:36:46.583 --> 01:36:49.487
+frecuencias de cambio, de la velocidad de
+cambio.
+
+01:36:50.869 --> 01:36:52.151
+Porque no vale,
+
+01:36:54.215 --> 01:36:55.176
+si uno mira acá,
+
+01:36:56.405 --> 01:37:00.851
+Bueno, sí, está por ahí, se parece, pero
+no, está más complicada de armarla.
+
+01:37:01.552 --> 01:37:04.236
+No es un número binario enganchado así en
+forma directa.
+
+01:37:07.400 --> 01:37:09.303
+Bueno, entonces vamos a hacerlo con
+flip-flop tipo D.
+
+01:37:11.566 --> 01:37:14.710
+Aprovechando la propiedad, aprovechando la
+propiedad de que el flip-flop tipo D,
+
+01:37:17.834 --> 01:37:22.501
+para lograr una cierta salida en el
+instante n más 1, ¿qué tengo que hacer?
+
+01:37:24.624 --> 01:37:26.226
+Tengo que poner en la entrada...
+
+01:37:26.594 --> 01:37:30.039
+En instante n, lo que quiero que haya es
+instante n más 1.
+
+01:37:34.404 --> 01:37:35.206
+Entonces,
+
+01:37:36.467 --> 01:37:37.909
+yo puedo hacer esta tabla.
+
+01:37:37.929 --> 01:37:44.298
+Es decir, q2, q1 en n, en n, q0 en n.
+
+01:37:45.199 --> 01:37:52.609
+¿Y qué quiero que haya en q2 en n más 1,
+q1 en n más 1, q0
+
+01:37:52.829 --> 01:37:53.590
+en n más 1?
+
+01:37:53.650 --> 01:37:55.032
+Y acá decir...
+
+01:37:55.180 --> 01:38:02.590
+0 0 0 0 0 1, 0 1 0 0 1 1, 1 0 0,
+
+01:38:02.610 --> 01:38:05.233
+1 0 1, 1
+
+01:38:06.735 --> 01:38:12.102
+1 0, 1 1 1.
+
+01:38:13.503 --> 01:38:14.144
+Entonces,
+
+01:38:15.686 --> 01:38:17.128
+¿cómo diseño mi contador?
+
+01:38:17.348 --> 01:38:17.909
+Diciendo,
+
+01:38:19.351 --> 01:38:24.057
+la cuenta que siga 0 0 0 es la que yo
+quiero que sea.
+
+01:38:24.644 --> 01:38:27.066
+¿Cuál es la próxima cuenta de 000?
+
+01:38:28.587 --> 01:38:30.950
+De acuerdo a este código gray,
+
+01:38:32.851 --> 01:38:38.176
+¿cuál debería ser la salida de los
+flip-flops del contador de definitiva en
+
+01:38:38.816 --> 01:38:42.640
+el próximo ciclo de reloj?
+
+01:38:42.660 --> 01:38:45.342
+Si las salidas actualmente valen 000.
+
+01:38:45.362 --> 01:38:45.622
+001.
+
+01:38:52.969 --> 01:38:53.149
+Perfecto.
+
+01:38:54.158 --> 01:38:55.399
+0, 0, 1.
+
+01:38:56.861 --> 01:39:05.150
+Ahora bien, si las salidas ahora son 0, 0,
+1, ¿cuál
+
+01:39:05.210 --> 01:39:11.396
+deberían ser las salidas en instante n más
+1 para que sigan la cuenta del código
+
+01:39:11.456 --> 01:39:11.777
+gray?
+
+01:39:13.879 --> 01:39:16.201
+Tendrían que ser 0, 1, 1.
+
+01:39:16.221 --> 01:39:16.422
+0,
+
+01:39:17.903 --> 01:39:18.304
+1,
+
+01:39:21.066 --> 01:39:21.107
+1.
+
+01:39:21.127 --> 01:39:21.567
+Bien.
+
+01:39:22.306 --> 01:39:29.417
+Si las salidas ahora en instante n fueran
+0, 1, 0, ¿cuál deberían ser las salidas
+
+01:39:29.517 --> 01:39:30.539
+en instante n más 1?
+
+01:39:33.884 --> 01:39:41.075
+Si son 0, 1, 0, estamos en este caso, yo
+quiero que a continuación salga
+
+01:39:41.095 --> 01:39:41.496
+1, 1, 0.
+
+01:39:41.516 --> 01:39:45.462
+1, 1, 0.
+
+01:39:50.437 --> 01:39:56.386
+Si las salidas ahora, instante n, son 0,
+1, 1, ¿qué quiero que valgan en instante n
+
+01:39:56.426 --> 01:39:56.866
+más 1?
+
+01:39:58.889 --> 01:40:02.335
+Quiero que sean 0, 1, 0.
+
+01:40:02.555 --> 01:40:05.900
+0, 1, 0.
+
+01:40:08.043 --> 01:40:14.312
+Si las salidas ahora, instante n, son 1,
+0, 0, ¿cuánto quiero que valgan en n más
+
+01:40:14.332 --> 01:40:14.553
+1?
+
+01:40:16.435 --> 01:40:19.600
+Quiero que valgan, el siguiente de 1, 0, 0
+es...
+
+01:40:20.457 --> 01:40:21.959
+Cíclico 0, 0, 0.
+
+01:40:26.726 --> 01:40:32.034
+Si ahora son 1, 0, 1, las siguientes son
+1, 0, 0.
+
+01:40:35.559 --> 01:40:41.828
+Si actualmente son 1, 1, 0, quiero que las
+siguientes sean 1, 1, 1.
+
+01:40:43.270 --> 01:40:47.376
+Y si son ahora 1, 1, 1, quiero que sean 1,
+0, 1.
+
+01:40:57.447 --> 01:41:02.955
+¿Estamos de acuerdo de que esta es la
+tabla de verdad temporal del contador de
+
+01:41:03.936 --> 01:41:04.577
+código grey?
+
+01:41:06.159 --> 01:41:07.821
+¿Qué es la tabla de verdad temporal?
+
+01:41:07.981 --> 01:41:12.548
+La que me vincula la salida actual con la
+salida siguiente.
+
+01:41:18.176 --> 01:41:19.377
+Bueno, ¿y qué haríamos ahora?
+
+01:41:26.908 --> 01:41:27.268
+Carnot.
+
+01:41:27.974 --> 01:41:29.416
+Proponen Carnot.
+
+01:41:29.436 --> 01:41:32.802
+¿Puedo hacer Carnot?
+
+01:41:32.822 --> 01:41:37.851
+No, ¿por qué?
+
+01:41:37.871 --> 01:41:38.953
+Exacto.
+
+01:41:38.973 --> 01:41:42.779
+Esto si bien es una tabla de verdad, como
+dije, es una tabla de verdad temporal.
+
+01:41:44.963 --> 01:41:46.024
+Estos valores acá
+
+01:41:47.587 --> 01:41:50.913
+son en un instante de tiempo distintos que
+estos valores acá.
+
+01:41:50.933 --> 01:41:51.113
+¿Por qué?
+
+01:41:52.105 --> 01:41:55.749
+Las funciones que yo puedo implementar por
+Carnot, simplificar por Carnot,
+
+01:41:55.789 --> 01:41:58.713
+implementar en forma jerárquica, son
+funciones en el mismo instante de tiempo,
+
+01:41:58.753 --> 01:42:00.255
+son circuitos combinatorios.
+
+01:42:00.275 --> 01:42:04.800
+¿Se acuerdan que los circuitos
+combinatorios están evaluados en el mismo
+
+01:42:04.880 --> 01:42:05.601
+instante de tiempo?
+
+01:42:07.843 --> 01:42:10.967
+Bien, ¿qué hago entonces?
+
+01:42:10.987 --> 01:42:13.871
+Nos vamos.
+
+01:42:13.891 --> 01:42:14.371
+Huimos.
+
+01:42:14.391 --> 01:42:21.600
+¿Por qué se les ocurre que dije de usar
+fisiotipo
+
+01:42:21.640 --> 01:42:21.960
+D?
+
+01:42:24.742 --> 01:42:26.304
+¿Y cuál es la ecuación del fisióptipo D?
+
+01:42:31.010 --> 01:42:31.831
+Exacto.
+
+01:42:31.851 --> 01:42:37.778
+¿Se acuerdan que la ecuación del
+fisióptipo D es Qn más 1 es igual a Dn?
+
+01:42:38.639 --> 01:42:45.147
+Es una ecuación temporal que me dice que
+la salida de instante n más 1 es igual al
+
+01:42:45.207 --> 01:42:49.753
+valor de la entrada ahora, en n. Por lo
+tanto...
+
+01:42:50.290 --> 01:42:55.836
+Si yo quiero que en n más 1 estas sean las
+salidas, ¿qué tendría que hacer?
+
+01:42:58.259 --> 01:43:05.187
+Que sean las entradas en el instante n.
+Con lo cual, esto debería ser d sub 2n,
+
+01:43:05.847 --> 01:43:07.790
+esto debería ser d sub 1n, esto
+
+01:43:09.512 --> 01:43:09.652
+debería
+
+01:43:15.618 --> 01:43:15.799
+ser 1d.
+
+01:43:15.859 --> 01:43:18.762
+Esto debería ser d sub 0n.
+
+01:43:20.851 --> 01:43:26.677
+Entonces, transformé una tabla de verdad
+temporal en una tabla de verdad,
+
+01:43:28.499 --> 01:43:29.240
+donde tengo
+
+01:43:31.142 --> 01:43:31.763
+las d
+
+01:43:33.645 --> 01:43:37.489
+que necesito poner para que el circuito se
+comporte como yo quiero.
+
+01:43:38.350 --> 01:43:45.058
+Y esas d, d sub 2, d sub 1, d sub 0, están
+calculadas en el mismo instante de tiempo
+
+01:43:45.078 --> 01:43:49.002
+n que las entradas, comillas,
+
+01:43:49.454 --> 01:43:54.380
+de este circuito combinatorio que yo voy a
+hacer para calcular las d. O sea, voy a
+
+01:43:54.481 --> 01:43:59.087
+tomar las salidas q de flip-flops, le voy
+a aplicar una función booleana a cada una
+
+01:43:59.127 --> 01:44:01.009
+de ellas y voy a obtener las d.
+
+01:44:04.434 --> 01:44:06.296
+¿Se entendió?
+
+01:44:06.316 --> 01:44:08.379
+¿Sí?
+
+01:44:08.399 --> 01:44:12.584
+No.
+
+01:44:12.604 --> 01:44:12.684
+Sí.
+
+01:44:12.704 --> 01:44:13.045
+Exacto.
+
+01:44:13.686 --> 01:44:15.028
+Pero a ver si podemos entender este paso.
+
+01:44:15.088 --> 01:44:16.930
+Si no tenemos este paso, no vamos a ningún
+lado.
+
+01:44:19.711 --> 01:44:20.332
+Yo tenía
+
+01:44:21.754 --> 01:44:26.121
+los Q actuales y los Q que quería tener en
+el siguiente ciclo de reloj.
+
+01:44:29.286 --> 01:44:32.891
+Tenía entonces una tabla de verdad
+temporal que me decía los valores nuevos
+
+01:44:32.931 --> 01:44:35.996
+de las salidas Q en función de los valores
+actuales de las salidas Q.
+
+01:44:38.600 --> 01:44:43.768
+Pero eso no sirve para nada porque yo
+eventualmente lo que necesito son
+
+01:44:43.968 --> 01:44:47.153
+funciones booleanas para terminar eso y
+las funciones booleanas se calculan
+
+01:44:47.622 --> 01:44:51.005
+mediante circuitos combinatorios que son
+en el mismo instante de tiempo.
+
+01:44:52.026 --> 01:44:56.211
+Con lo cual, hicimos aparecer la ecuación
+del free-flop.
+
+01:44:56.731 --> 01:45:02.837
+La ecuación del free-flop tipo D dice que
+qn más 1 es igual a dn, dn.
+
+01:45:03.718 --> 01:45:06.461
+O sea, que la salida en el instante
+siguiente es igual a la entrada en el
+
+01:45:06.501 --> 01:45:07.062
+instante actual.
+
+01:45:08.323 --> 01:45:11.546
+Con lo cual, dije que estas salidas q
+
+01:45:13.328 --> 01:45:16.431
+en n más 1 deben ser iguales
+
+01:45:16.681 --> 01:45:19.784
+a las entradas D en el instante N. ¿Para
+qué?
+
+01:45:19.804 --> 01:45:21.646
+Para que efectivamente ocurra eso.
+
+01:45:22.367 --> 01:45:26.551
+Si yo coloco D sub 2 en 0,
+
+01:45:27.872 --> 01:45:31.296
+acá, voy a obtener Q sub 2 N más 1 en 0.
+
+01:45:32.237 --> 01:45:33.538
+Porque el fisiótipo D hace eso.
+
+01:45:34.399 --> 01:45:36.341
+Guarda en el flip-flop el valor de la
+entrada.
+
+01:45:37.182 --> 01:45:37.302
+¿No?
+
+01:45:37.722 --> 01:45:42.007
+Sencillo.
+
+01:45:42.027 --> 01:45:42.467
+¿Se entendió?
+
+01:45:43.348 --> 01:45:45.490
+Entonces pasamos de...
+
+01:45:46.432 --> 01:45:53.062
+una tabla de verdad temporal, que tenía el
+tiempo metido en el medio, a una tabla de
+
+01:45:53.102 --> 01:45:57.649
+verdad donde vinculo estas variables con
+estas variables.
+
+01:45:58.390 --> 01:46:03.217
+Estos que son, a los efectos de Fischloch,
+son entradas.
+
+01:46:04.899 --> 01:46:09.386
+Pero a los efectos de mis ecuaciones
+booleanas son salidas.
+
+01:46:09.406 --> 01:46:12.831
+¿Se entiende la diferencia?
+
+01:46:13.672 --> 01:46:16.236
+Las entradas de mis funciones booleanas,
+¿qué van a ser?
+
+01:46:17.161 --> 01:46:20.025
+van a ser los valores actuales de la
+salida de freeflops.
+
+01:46:22.208 --> 01:46:26.595
+Yo con los valores actuales de la salida
+de freeflops voy a hacer una función
+
+01:46:26.695 --> 01:46:32.784
+booleana que me dé el valor actual de cada
+entrada de freeflops para lograr que los
+
+01:46:32.804 --> 01:46:35.308
+freeflops evolucionen como yo quiero.
+
+01:46:37.371 --> 01:46:38.212
+¿Cómo hago esto?
+
+01:46:39.855 --> 01:46:43.540
+Encuentro expresiones algebraicas usando
+la técnica de Carnot.
+
+01:46:56.024 --> 01:46:57.085
+Todo esto es en N, ¿no?
+
+01:47:10.537 --> 01:47:13.180
+Bien.
+
+01:47:13.200 --> 01:47:14.301
+Vamos a hallar Q2.
+
+01:47:17.704 --> 01:47:17.844
+Perdón.
+
+01:47:17.864 --> 01:47:18.505
+Vamos a hallar D2
+
+01:47:19.926 --> 01:47:23.449
+en N. D2 tiene 1 en 0, 1, 0.
+
+01:47:23.750 --> 01:47:25.152
+0, 1, 0.
+
+01:47:25.172 --> 01:47:26.975
+Tiene un 1 en 1, 0, 1.
+
+01:47:27.395 --> 01:47:28.657
+1, 0, 1.
+
+01:47:29.238 --> 01:47:30.119
+En 1, 1, 0.
+
+01:47:30.139 --> 01:47:31.441
+1, 1, 0.
+
+01:47:32.002 --> 01:47:32.803
+Y en 1, 1, 1.
+
+01:47:33.344 --> 01:47:34.185
+1, 1, 1.
+
+01:47:34.206 --> 01:47:35.908
+¿OK?
+
+01:47:36.249 --> 01:47:38.472
+Tiene esto y esto.
+
+01:47:39.393 --> 01:47:41.356
+Por lo tanto, E sub 2 es igual
+
+01:47:42.638 --> 01:47:42.938
+a
+
+01:47:46.143 --> 01:47:48.206
+Q sub 1, L por
+
+01:47:49.889 --> 01:47:52.052
+Q sub 0 negado más...
+
+01:47:53.315 --> 01:47:56.740
+Q2n, Q0n.
+
+01:48:00.585 --> 01:48:03.510
+Vamos a encontrar ahora el siguiente.
+
+01:48:20.093 --> 01:48:20.434
+Bien.
+
+01:48:20.454 --> 01:48:20.554
+Bien.
+
+01:48:25.478 --> 01:48:28.301
+Esto quiero construir ahora d sub 1n.
+
+01:48:28.902 --> 01:48:33.748
+d sub 1n tiene 1 en 0, 0, 1.
+
+01:48:33.768 --> 01:48:36.511
+En 0, 1, 0.
+
+01:48:36.531 --> 01:48:37.232
+En 0, 1, 1.
+
+01:48:37.252 --> 01:48:40.516
+0, 1, 1.
+
+01:48:42.619 --> 01:48:43.480
+Y en 1, 1, 0.
+
+01:48:43.500 --> 01:48:46.143
+1, 1, 0.
+
+01:48:48.305 --> 01:48:49.807
+Vamos a hacer así y así.
+
+01:48:51.329 --> 01:48:53.832
+d sub 1n es igual...
+
+01:48:54.487 --> 01:49:02.674
+a Q2n techo por Q0n
+
+01:49:03.395 --> 01:49:03.735
+más,
+
+01:49:05.757 --> 01:49:13.324
+en realidad, Q1n por Q0n
+
+01:49:13.784 --> 01:49:14.164
+techo.
+
+01:49:15.385 --> 01:49:17.047
+Y finalmente vamos a encontrar
+
+01:49:18.688 --> 01:49:22.772
+la expresión de D0,
+
+01:49:36.640 --> 01:49:38.864
+Precio 0 tiene 1 en 0, 0, 0.
+
+01:49:39.004 --> 01:49:40.447
+Tiene 1 en 0, 0, 1.
+
+01:49:41.188 --> 01:49:45.495
+Tiene 1 en 1, 1, 0.
+
+01:49:47.559 --> 01:49:49.622
+1, 1, 0.
+
+01:49:49.642 --> 01:49:51.566
+Y tiene 1 en 1, 1, 1.
+
+01:49:53.649 --> 01:49:55.813
+Mientras así y así.
+
+01:49:59.118 --> 01:50:02.325
+T sub 0 N es igual a
+
+01:50:03.929 --> 01:50:08.098
+Q sub 2 N techo, Q sub 1 N techo, más
+
+01:50:10.543 --> 01:50:13.971
+Q sub 2 N, Q sub 1 N.
+
+01:50:56.155 --> 01:50:56.716
+¿Se entendió?
+
+01:50:58.198 --> 01:50:59.299
+Bueno, ¿qué queda a continuación?
+
+01:50:59.379 --> 01:51:01.863
+Dibujar el circuito, descolocar los tres
+flip-flops,
+
+01:51:03.645 --> 01:51:07.250
+colocar las funciones, las AND y las
+SOURCE en la entrada, cada una de las
+
+01:51:07.310 --> 01:51:08.612
+entradas de ahí y conectar.
+
+01:51:09.333 --> 01:51:10.114
+No tiene misterio.
+
+01:51:10.134 --> 01:51:13.239
+¿No?
+
+01:51:13.259 --> 01:51:16.523
+La ventaja que tiene es que tanto Q como Q
+barra están disponibles a la salida de
+
+01:51:16.543 --> 01:51:16.884
+flip-flop.
+
+01:51:16.904 --> 01:51:18.566
+Tenemos los dos, entonces no hay que usar
+NOT.
+
+01:51:18.586 --> 01:51:24.434
+¿Qué?
+
+01:51:24.454 --> 01:51:24.635
+¿Por qué?
+
+01:51:24.655 --> 01:51:25.015
+¿Por qué?
+
+01:51:26.497 --> 01:51:27.558
+Porque no depende de 0.
+
+01:51:27.578 --> 01:51:34.525
+¿Cómo siempre 0?
+
+01:51:36.226 --> 01:51:40.410
+Tampoco, ¿no?
+
+01:51:40.430 --> 01:51:41.751
+Da 1 acá y 1 acá, ¿no?
+
+01:51:41.772 --> 01:51:43.553
+O sea, si no le re, esto es
+
+01:51:44.914 --> 01:51:52.642
+Q0 no va, va Q2, Q1, Q2, Q1, y acá va Q2 y
+Q1 negados.
+
+01:51:52.662 --> 01:51:52.842
+¿No?
+
+01:52:01.613 --> 01:52:02.454
+Es como un XOR, ¿no?
+
+01:52:02.754 --> 01:52:06.918
+Algo parecido a un XOR.
+
+01:52:06.938 --> 01:52:07.039
+Bien.
+
+01:52:07.059 --> 01:52:09.561
+El dibujo lo hacen ustedes, no tienen
+problema.
+
+01:52:11.143 --> 01:52:13.025
+En general, si quisiéramos hacer
+
+01:52:14.246 --> 01:52:15.027
+un contador
+
+01:52:16.408 --> 01:52:22.074
+genérico, que cuente cualquier cosa, o
+sea, que cuente, por ejemplo, 0, 3, 4, 2,
+
+01:52:22.094 --> 01:52:25.918
+7, 6, 1.
+
+01:52:29.962 --> 01:52:31.063
+Cuente así salteado.
+
+01:52:31.432 --> 01:52:32.333
+¿Cómo lo diseñarían?
+
+01:52:38.361 --> 01:52:41.345
+Se hace esto.
+
+01:52:41.365 --> 01:52:42.506
+Se establece para cada
+
+01:52:44.188 --> 01:52:49.335
+una de las combinaciones de salidas, cuál
+es la salida siguiente que quiero tener.
+
+01:52:50.376 --> 01:52:52.459
+Organizado como tabla de verdad temporal.
+
+01:52:53.500 --> 01:52:57.405
+Usando la ecuación del free flop, logro
+hacerlo con la tabla de verdad temporal.
+
+01:52:59.123 --> 01:53:04.029
+digamos, no temporal, sino que en el mismo
+instante de tiempo, aplico Carnot y
+
+01:53:04.069 --> 01:53:08.694
+encuentro las expresiones mínimas en dos
+niveles para las funciones de entrada.
+
+01:53:08.714 --> 01:53:23.011
+¿De acuerdo?
+
+01:53:23.031 --> 01:53:23.111
+¿Sí?
+
+01:53:23.131 --> 01:53:23.232
+Bien.
+
+01:53:23.252 --> 01:53:24.133
+¿Qué pasaría
+
+01:53:26.816 --> 01:53:28.658
+si quisiera hacer un contador
+
+01:53:30.376 --> 01:53:33.239
+que contara 0, 1, 2, 3, 4.
+
+01:53:33.259 --> 01:53:34.521
+0, 1, 2, 3, 4.
+
+01:53:34.541 --> 01:53:36.242
+0, 1, 2, 3, 4.
+
+01:53:36.262 --> 01:53:41.268
+¿Cómo harían un contador que cuente 0, 1,
+2, 3, 4?
+
+01:53:50.078 --> 01:53:52.320
+Primera pregunta, ¿cuántos flip-flops
+precisan
+
+01:53:54.943 --> 01:53:56.805
+para contar 0, 1, 2, 3, 4?
+
+01:54:02.202 --> 01:54:05.727
+Primera pregunta, antes de esa.
+
+01:54:05.747 --> 01:54:07.009
+¿Lo pueden hacer con frijol tipo T?
+
+01:54:07.029 --> 01:54:10.814
+¿Un contador 0, 1, 2, 3, 4, 0, 1, 2, 3, 4?
+
+01:54:10.874 --> 01:54:11.495
+No, ¿por qué?
+
+01:54:13.097 --> 01:54:20.046
+Perfecto, no se puede sacar frijol tipo
+
+01:54:20.126 --> 01:54:21.588
+T por la razón que dijo el compañero.
+
+01:54:22.490 --> 01:54:26.255
+El frijol tipo T solamente cuenta en
+potencia de dos cosas, o sea, flanco de
+
+01:54:26.295 --> 01:54:28.318
+reloj.
+
+01:54:28.338 --> 01:54:31.242
+Pero sí lo puedo sacar frijol tipo D.
+¿Cómo lo hago?
+
+01:54:31.262 --> 01:54:31.602
+¿Cómo lo hago?
+
+01:54:33.252 --> 01:54:34.914
+¿Con cuántos flip-flops tipo D lo puedo
+hacer?
+
+01:54:42.405 --> 01:54:44.528
+Es fácil.
+
+01:54:44.548 --> 01:54:45.369
+¿Me alcanza con dos?
+
+01:54:46.571 --> 01:54:47.412
+No.
+
+01:54:47.432 --> 01:54:48.734
+¿Tres?
+
+01:54:48.754 --> 01:54:51.278
+Sí, porque con tres cuento ocho.
+
+01:54:52.359 --> 01:54:55.504
+Y si yo tengo que contar cinco cosas,
+contar ocho es más.
+
+01:54:56.425 --> 01:54:57.927
+¿Qué hago con lo que me sobra?
+
+01:55:03.526 --> 01:55:10.056
+Los que me sobran los puedo aprovechar
+para optimizar los Carnot usando lo que
+
+01:55:10.577 --> 01:55:15.484
+supongo que en el práctico ya vieron que
+son los Donquer, que son los X que yo
+
+01:55:15.564 --> 01:55:20.512
+puedo poner en los Carnot porque en
+realidad, como nunca voy a pasar por el
+
+01:55:20.572 --> 01:55:28.324
+estado o por la salida 1-1-0, perdón, la
+salida 1-0-1 que es la 5, la 1-1-0
+
+01:55:28.424 --> 01:55:30.647
+que es la 6 y la 1-1 que es la 7,
+
+01:55:31.775 --> 01:55:33.778
+¿A qué valor tengo que ir
+
+01:55:34.979 --> 01:55:38.604
+cuando tenga esas entradas en mi lógica
+booleana?
+
+01:55:39.064 --> 01:55:42.168
+No me importa, porque nunca voy a pasar
+por ahí.
+
+01:55:44.852 --> 01:55:49.398
+Entonces, como no voy a pasar por ahí, si
+la salida, en ese caso, de la función D,
+
+01:55:50.179 --> 01:55:53.744
+la de sub 2, la de sub 1, la de sub 0, da
+0, da 1, es exactamente lo mismo, con lo
+
+01:55:53.804 --> 01:55:54.945
+cual coloco una X.
+
+01:55:55.606 --> 01:55:56.707
+Vieron en el práctico las X, ¿no?
+
+01:55:56.727 --> 01:55:57.208
+Las von Kerr.
+
+01:55:58.117 --> 01:55:59.559
+No, bien.
+
+01:55:59.579 --> 01:56:04.664
+Lo van a tener que ver en un momento,
+entonces.
+
+01:56:04.684 --> 01:56:05.585
+Después lo ven en el práctico.
+
+01:56:05.886 --> 01:56:06.386
+No se preocupen.
+
+01:56:09.049 --> 01:56:11.051
+Recuérdense, entonces, don't care
+
+01:56:12.513 --> 01:56:19.221
+como técnica de optimización adicional
+para el circuito, para
+
+01:56:20.202 --> 01:56:22.064
+Carnot, que facilita
+
+01:56:24.286 --> 01:56:25.608
+o simplifica más, en realidad.
+
+01:56:25.768 --> 01:56:26.689
+Simplemente hace eso.
+
+01:56:30.314 --> 01:56:31.423
+Pregunta de contadores.
+
+01:56:34.325 --> 01:56:34.688
+Bien.
+
+01:56:59.744 --> 01:57:14.181
+Vamos
+
+01:57:14.201 --> 01:57:19.027
+entonces a ver, o vamos a hacer una
+especie de pequeño paréntesis, vamos a ver
+
+01:57:19.327 --> 01:57:22.651
+otro circuito secuencial particular o
+interesante.
+
+01:57:23.853 --> 01:57:25.735
+Y la clase que viene...
+
+01:57:26.643 --> 01:57:30.349
+va a venir Gustavo, yo no voy a estar, y
+van a comenzar a ver circuitos
+
+01:57:30.369 --> 01:57:33.714
+secuenciales en forma genérica, como
+diseñar un circuito secuencial genérico.
+
+01:57:35.096 --> 01:57:37.340
+Pero los circuitos que quiero ver ahora
+
+01:57:38.802 --> 01:57:39.844
+son, en definitiva,
+
+01:57:41.847 --> 01:57:49.880
+las memorias RAM.
+
+01:57:49.900 --> 01:57:51.202
+RAM significa
+
+01:57:53.586 --> 01:57:54.287
+Random
+
+01:57:56.140 --> 01:57:56.901
+Access
+
+01:58:06.335 --> 01:58:06.475
+Memory.
+
+01:58:06.495 --> 01:58:11.142
+Otra de esas siglas bien elegidas por la
+electrónica y la informática.
+
+01:58:11.162 --> 01:58:16.450
+¿Qué mejor llamarle a una memoria
+
+01:58:18.613 --> 01:58:21.878
+como memoria de acceso aleatorio o
+randómico?
+
+01:58:23.647 --> 01:58:24.288
+Está bueno, ¿no?
+
+01:58:24.308 --> 01:58:27.875
+O sea, es una memoria que yo accedo y
+caigo en algún lado.
+
+01:58:28.736 --> 01:58:30.900
+En forma aleatoria me traerá algo.
+
+01:58:32.323 --> 01:58:32.824
+Bien útil.
+
+01:58:33.044 --> 01:58:35.228
+Una memoria aleatoria es de las cosas más
+útiles que conozco.
+
+01:58:36.911 --> 01:58:38.915
+Para procesos aleatorios, obviamente, ¿no?
+
+01:58:39.195 --> 01:58:45.146
+Para el resto, cualquier proceso
+determinístico, una memoria aleatoria es
+
+01:58:45.186 --> 01:58:47.190
+totalmente incompatible.
+
+01:58:49.162 --> 01:58:50.884
+¿Por qué se llaman así?
+
+01:58:51.225 --> 01:58:54.769
+¿Por qué se llaman Random Access Memory?
+
+01:58:54.789 --> 01:59:00.097
+Bueno, primero por esa famosa, esa
+obsesiva
+
+01:59:01.578 --> 01:59:04.182
+búsqueda de las tres letras que tiene esta
+industria.
+
+01:59:06.265 --> 01:59:10.811
+Lo otro es porque las otras se llamaban
+ROM y quedaba bueno que más o menos
+
+01:59:11.532 --> 01:59:14.055
+tuviera más o menos las mismas letras.
+
+01:59:14.609 --> 01:59:18.996
+Y entonces alguien dijo, bueno, la R, ¿de
+qué puede ser la R, R, R?
+
+01:59:19.016 --> 01:59:22.482
+Ah, Access, está bárbaro.
+
+01:59:22.502 --> 01:59:26.388
+MD Memory, la R, ponle Random.
+
+01:59:26.408 --> 01:59:27.971
+¿Y Random por qué?
+
+01:59:27.991 --> 01:59:30.615
+Porque en realidad querían diferenciarlo
+
+01:59:31.877 --> 01:59:35.964
+de los primeros tipos de memoria que se
+construyeron en las computadoras en la
+
+01:59:36.024 --> 01:59:39.790
+década del 50, 40 y 50,
+
+01:59:40.833 --> 01:59:44.939
+que las primeras memorias eran lo que se
+llaman memorias secuenciales.
+
+01:59:44.959 --> 01:59:46.041
+¿Cómo se construían?
+
+01:59:47.023 --> 01:59:48.385
+Básicamente se reconstruían,
+
+01:59:49.587 --> 01:59:54.775
+por ejemplo, con un resorte largo, un
+resorte que se lo hacía recorrer muchos
+
+01:59:54.835 --> 01:59:58.801
+lugares, otros eran en cubetas conteniendo
+mercurio, y
+
+02:00:00.824 --> 02:00:01.906
+por principios sónicos.
+
+02:00:02.406 --> 02:00:06.132
+O sea, por ejemplo, se colocaba una
+especie de parlante
+
+02:00:06.230 --> 02:00:11.096
+en uno de los extremos del resorte y se
+ponía un micrófono en otro extremo del
+
+02:00:11.176 --> 02:00:11.537
+resorte.
+
+02:00:13.499 --> 02:00:20.789
+En un resorte, la propagación del sonido
+es más lenta que en
+
+02:00:20.809 --> 02:00:20.969
+el aire.
+
+02:00:20.989 --> 02:00:25.054
+La vibración se va propagando de acuerdo a
+características del resorte.
+
+02:00:26.216 --> 02:00:28.339
+Y entonces lo que se hacía era básicamente
+ir
+
+02:00:30.141 --> 02:00:34.887
+codificando los CO2-1 como movimientos del
+resorte.
+
+02:00:35.407 --> 02:00:39.732
+Ese movimiento se propagaba por el
+resorte, que era muy largo, llegaba al
+
+02:00:39.792 --> 02:00:43.537
+micrófono, se recuperaba y se volvía a
+inyectar.
+
+02:00:44.898 --> 02:00:48.002
+Y entonces los bits como que estaban
+circulando por el resorte.
+
+02:00:49.203 --> 02:00:54.970
+Estaba bueno eso, con el inconveniente que
+para leer el bit número 399 tenía que
+
+02:00:55.010 --> 02:00:59.916
+dejar pasar los primeros 398 para poder
+leerlo, porque había que recibirlo en el
+
+02:00:59.976 --> 02:01:04.722
+micrófono y antes de volverlo a meter, lo
+leía o lo escribía, o lo cambiaba.
+
+02:01:07.013 --> 02:01:09.877
+El acceso de esas memorias era secuencial.
+
+02:01:10.338 --> 02:01:17.148
+Cuando inventaron memorias que podían
+acceder directamente al bit que yo quería,
+
+02:01:17.168 --> 02:01:22.096
+o el conjunto de bits que yo quería, sin
+tener que recorrer secuencialmente el
+
+02:01:22.196 --> 02:01:22.556
+resto,
+
+02:01:25.120 --> 02:01:26.462
+a esas las llamaron RAM.
+
+02:01:28.385 --> 02:01:34.775
+En realidad, tendrían que haberse llamado
+DAM, por Direct Access Memory, memoria de
+
+02:01:34.855 --> 02:01:36.177
+acceso directo,
+
+02:01:36.629 --> 02:01:39.232
+en contraposición a acceso secuencial.
+
+02:01:40.814 --> 02:01:46.140
+Pero por aquello de que queda más lindo la
+R, le pusieron RAM.
+
+02:01:46.160 --> 02:01:48.042
+Pero las RAM no tienen nada aleatorio.
+
+02:01:48.863 --> 02:01:51.546
+Son memorias determinísticas, totalmente.
+
+02:01:54.289 --> 02:01:58.494
+Bien, ¿cómo construirían ustedes una
+memoria RAM?
+
+02:02:00.917 --> 02:02:03.400
+En similitud con las memorias ROM.
+
+02:02:03.420 --> 02:02:05.522
+¿Las memorias ROM qué son?
+
+02:02:05.755 --> 02:02:12.104
+son un array de bits, un array de 2 a la m
+
+02:02:12.846 --> 02:02:18.254
+palabras de n bits, cuyo contenido es
+fijo, son ceros o unos.
+
+02:02:20.217 --> 02:02:22.119
+Bueno, si las RAMs son la versión
+
+02:02:23.942 --> 02:02:30.893
+escribible, por decirlo así, o memoria a
+memoria de las ROM, serán un array
+
+02:02:30.953 --> 02:02:34.718
+de 2 a la m palabras de n bits.
+
+02:02:34.738 --> 02:02:35.239
+¿Verdad?
+
+02:02:35.607 --> 02:02:36.849
+O sea, se ve una caja negra
+
+02:02:40.816 --> 02:02:41.397
+que tiene
+
+02:02:47.307 --> 02:02:48.709
+los n bits de salida y
+
+02:02:50.913 --> 02:02:51.374
+tiene
+
+02:02:53.157 --> 02:02:54.660
+los m bits de entrada.
+
+02:02:55.221 --> 02:02:57.244
+Dos a la m palabras de n bits.
+
+02:03:03.788 --> 02:03:08.135
+Por supuesto, ustedes ya saben que además
+de esto van a tener, igual que las ROM, el
+
+02:03:08.195 --> 02:03:11.741
+chip select, van a tener el output enable
+
+02:03:12.983 --> 02:03:21.857
+y ahora van a tener otra cosa estas
+memorias que enseguida vamos a ver.
+
+02:03:21.877 --> 02:03:28.648
+Si son memorias, memorias, ¿cómo puedo
+construirlas?
+
+02:03:28.668 --> 02:03:29.610
+¿En base a qué?
+
+02:03:35.682 --> 02:03:37.204
+a flip-flops.
+
+02:03:37.224 --> 02:03:38.065
+Por ejemplo, ¿cuáles?
+
+02:03:40.347 --> 02:03:45.674
+Y dijimos el otro día que el flip-flop
+tipo D era el que almacenaba un bit.
+
+02:03:45.754 --> 02:03:48.978
+Con lo cual, con un array
+
+02:03:50.720 --> 02:03:55.285
+de arrays, por decirlo así, de flip-flops
+tipo D, o sea, con una matriz de
+
+02:03:55.345 --> 02:03:59.170
+flip-flops tipo D, yo puedo construir una
+memoria tipo RAM.
+
+02:03:59.430 --> 02:04:03.114
+O sea, un array de palabras que se pueden
+escribir y se pueden leer.
+
+02:04:04.616 --> 02:04:05.537
+Entonces,
+
+02:04:10.073 --> 02:04:13.721
+Para construir realmente una memoria,
+
+02:04:15.144 --> 02:04:16.447
+tengo dos chances.
+
+02:04:20.316 --> 02:04:21.298
+O coloco...
+
+02:04:49.460 --> 02:04:54.046
+o coloco N entradas y N salidas
+
+02:04:55.548 --> 02:04:56.209
+para poder
+
+02:04:57.671 --> 02:05:02.858
+escribir los valores en las entradas que
+quiero guardar en los flip-flops y leerlos
+
+02:05:02.898 --> 02:05:09.667
+desde las salidas, D. O si quiero
+ahorrarme
+
+02:05:10.268 --> 02:05:14.774
+patitas en el circuito integrado, que eso
+históricamente siempre fue un problema, y
+
+02:05:16.156 --> 02:05:17.678
+quiero usar solamente...
+
+02:05:19.480 --> 02:05:24.946
+Entradas bidireccionales, o sea que pueden
+ser entrada o salida.
+
+02:05:24.966 --> 02:05:29.711
+¿Qué tengo que agregarle a esta memoria?
+
+02:05:33.655 --> 02:05:35.638
+Tengo que agregarle una entrada adicional
+
+02:05:39.842 --> 02:05:45.268
+que le diga si la operación que quiero
+hacer es leer o escribir.
+
+02:05:46.227 --> 02:05:50.772
+La entrada típicamente se llama W barra R
+negado o R barra,
+
+02:05:52.234 --> 02:05:53.856
+que es read, write negado.
+
+02:05:54.857 --> 02:05:57.700
+Si esa entrada está en 1, quiero escribir.
+
+02:05:57.720 --> 02:06:03.747
+Si esa entrada está en 0, quiero leer.
+
+02:06:03.767 --> 02:06:06.951
+¿Se entiende?
+
+02:06:06.971 --> 02:06:07.611
+Entonces,
+
+02:06:10.775 --> 02:06:12.397
+la manera más directa
+
+02:06:14.139 --> 02:06:15.981
+de construir estas memorias
+
+02:06:17.598 --> 02:06:19.901
+es a través de, como dijimos, flip-flops.
+
+02:06:22.504 --> 02:06:24.046
+Una matriz de flip-flops.
+
+02:06:26.029 --> 02:06:27.711
+A partir de las direcciones,
+
+02:06:29.934 --> 02:06:32.037
+muy parecido a lo que hicimos en el
+circuito, ¿se acuerdan?
+
+02:06:32.057 --> 02:06:35.341
+Pusimos un decodificador
+
+02:06:43.051 --> 02:06:44.753
+con todas las entradas A,
+
+02:06:47.652 --> 02:06:48.574
+Esto elegía
+
+02:06:54.004 --> 02:06:55.046
+una cierta fila.
+
+02:06:56.348 --> 02:06:58.372
+En este caso va a ser una fila de fiflops.
+
+02:06:59.153 --> 02:07:06.426
+Va a ser un conjunto de n fiflops, los
+correspondientes a la palabra 2,
+
+02:07:06.727 --> 02:07:08.390
+perdón, a la iésima palabra.
+
+02:07:10.013 --> 02:07:11.095
+Acá va a ser la...
+
+02:07:12.256 --> 02:07:19.345
+Acá va a estar la 2 a la m-1, acá va a
+estar la 0 y acá va a estar la i.
+
+02:07:21.628 --> 02:07:25.633
+Bueno, en uno de los bits de acá, ¿qué voy
+a hacer con esto?
+
+02:07:27.375 --> 02:07:29.298
+Voy a colocarle un flip-flop.
+
+02:07:31.180 --> 02:07:32.502
+Esta entrada va a estar
+
+02:07:33.824 --> 02:07:37.268
+en el clock enable del flip-flop, con lo
+cual...
+
+02:07:38.834 --> 02:07:43.702
+Estas memorias también van a requerir de
+un clock.
+
+02:07:45.926 --> 02:07:47.409
+Porque si la construyo con flip-flops,
+
+02:07:48.912 --> 02:07:54.181
+van a precisar un clock que le diga en qué
+momento tienen que considerar la entrada
+
+02:07:54.261 --> 02:07:54.882
+para escribir.
+
+02:07:56.665 --> 02:07:58.969
+Esto va a estar el clock general del
+flip-flop.
+
+02:08:19.672 --> 02:08:22.817
+Bien, y si tuviera una sola
+entrada-salida, o sea, tuviera un bit de
+
+02:08:22.857 --> 02:08:28.204
+entrada-salida que determina, en función
+del rewrite, determina
+
+02:08:33.472 --> 02:08:34.914
+si escribo o si leo.
+
+02:08:34.934 --> 02:08:41.824
+¿Cómo harían ustedes la conexión de la
+entrada D del flip-flop y la salida
+
+02:08:41.944 --> 02:08:47.873
+Q del flip-flop a esa patita D en el caso
+que fuera direccional?
+
+02:08:48.528 --> 02:08:52.193
+Si es, como en este caso, tiene entradas
+independientes,
+
+02:08:53.615 --> 02:08:55.017
+bueno, conecto la entrada D,
+
+02:08:57.100 --> 02:09:02.728
+va a las E y la salida Q va con un or, con
+un inmenso
+
+02:09:10.499 --> 02:09:15.987
+or, que pasa además por un AND, porque
+tendría que elegir la salida D.
+
+02:09:18.278 --> 02:09:19.299
+Acá tendría un AND.
+
+02:09:22.884 --> 02:09:23.585
+También con
+
+02:09:24.866 --> 02:09:28.251
+el selector para poder elegir el Q que
+corresponde.
+
+02:09:31.595 --> 02:09:34.539
+Y eso iría a un OR igual que la ROM y
+tendría la salida.
+
+02:09:35.940 --> 02:09:41.848
+Entonces, si es con entradas y salidas
+independientes, es relativamente fácil
+
+02:09:42.088 --> 02:09:42.649
+hacer esto.
+
+02:09:44.013 --> 02:09:48.324
+Ahora, si tenemos entradas y salidas
+comunes en el mismo lugar.
+
+02:09:52.033 --> 02:09:53.276
+O sea, si acá tenemos
+
+02:09:55.221 --> 02:09:59.592
+esto, va al de sub jota.
+
+02:10:14.185 --> 02:10:17.901
+¿Cómo podemos conectar esto para que quede
+bien?
+
+02:11:10.970 --> 02:11:12.191
+A nivel de entrada,
+
+02:11:13.553 --> 02:11:16.816
+podríamos hacerlo más elaborado, pero algo
+directo.
+
+02:11:17.817 --> 02:11:19.839
+La entrada del free flop, ¿a dónde tiene
+que ir conectado?
+
+02:11:29.829 --> 02:11:33.192
+Y la entrada del free flop no molesta
+porque en realidad siempre es entrada, con
+
+02:11:33.252 --> 02:11:33.713
+lo cual
+
+02:11:34.914 --> 02:11:38.057
+yo puedo conectar la entrada del free flop
+directo
+
+02:11:39.742 --> 02:11:42.526
+a la entrada-salida D. Porque en realidad,
+
+02:11:46.272 --> 02:11:52.782
+cuando esté funcionando como entrada, va a
+poner un valor en D. Y cuando esté
+
+02:11:52.842 --> 02:11:55.186
+funcionando como salida,
+
+02:11:58.731 --> 02:12:02.256
+también.
+
+02:12:02.277 --> 02:12:05.141
+Después vamos a ver que puede generarme un
+problemita y tengo que hacer algo para
+
+02:12:05.201 --> 02:12:05.702
+evitarlo.
+
+02:12:06.703 --> 02:12:07.825
+Pero en principio podría ponerlo directo.
+
+02:12:13.778 --> 02:12:14.699
+¿Y qué hago con
+
+02:12:18.903 --> 02:12:31.155
+la salida?
+
+02:12:31.175 --> 02:12:32.556
+En realidad, esta salida
+
+02:12:36.380 --> 02:12:37.381
+tendría que pasar
+
+02:12:38.822 --> 02:12:41.285
+por el oro ese que dijimos de todas las
+salidas y
+
+02:12:42.746 --> 02:12:43.667
+iría también
+
+02:12:45.065 --> 02:12:56.086
+a
+
+02:12:56.106 --> 02:12:57.589
+este d. Si lo conectara así,
+
+02:13:00.855 --> 02:13:01.977
+¿qué problema tendría?
+
+02:13:17.853 --> 02:13:20.956
+¿A alguien se le ocurre qué problema
+tendría si yo conecto esto así?
+
+02:13:35.953 --> 02:13:37.155
+El problema lo tendría
+
+02:13:38.716 --> 02:13:41.500
+cuando estoy en el modo lectura y
+
+02:13:42.721 --> 02:13:45.124
+viniera un flanco de reloj en el tráiler
+de clock.
+
+02:13:46.085 --> 02:13:47.286
+Estoy leyendo
+
+02:13:47.941 --> 02:14:06.259
+Eventualmente...
+
+02:14:07.660 --> 02:14:07.880
+Perdón, no.
+
+02:14:07.900 --> 02:14:12.985
+No es cuando estoy... Cuando estoy...
+Cuando estoy escribiendo.
+
+02:14:13.005 --> 02:14:15.147
+¿Qué pasaría cuando estoy escribiendo?
+
+02:14:26.618 --> 02:14:32.284
+Cuando estoy escribiendo en la memoria, el
+d sub j se comporta como entrada o como
+
+02:14:32.324 --> 02:14:32.764
+salida?
+
+02:14:34.666 --> 02:14:35.387
+Como entrada.
+
+02:14:37.529 --> 02:14:40.332
+Está conectado a la entrada del flip-flop,
+hasta ahí no hay problema.
+
+02:14:46.699 --> 02:14:47.620
+Pero, ¿qué pasa?
+
+02:14:49.582 --> 02:14:50.963
+Está la salida del OR.
+
+02:14:51.764 --> 02:14:54.567
+Con lo cual, tengo un problema.
+
+02:14:55.627 --> 02:15:00.254
+Porque a la salida del OR, esto es nivel
+lógico,
+
+02:15:01.556 --> 02:15:07.425
+es una salida que la conecto a algo que
+también está en un nivel lógico que está
+
+02:15:07.465 --> 02:15:09.127
+intentando colocar un valor.
+
+02:15:09.167 --> 02:15:14.095
+Esto es una entrada y esto es una salida
+que chocan en un punto.
+
+02:15:15.076 --> 02:15:18.682
+Como es una entrada del circuito, quiere
+decir que algo de afuera del circuito de
+
+02:15:18.702 --> 02:15:22.107
+la RAM estaría intentando poner un valor
+lógico
+
+02:15:22.660 --> 02:15:23.441
+En ese lugar.
+
+02:15:23.982 --> 02:15:26.385
+Si yo a su vez tengo esa OR,
+
+02:15:27.807 --> 02:15:33.255
+por más que no esté seleccionado esto, y
+por más lo que le importa, esto va a ser 0
+
+02:15:33.275 --> 02:15:34.097
+o 1 lógico.
+
+02:15:34.197 --> 02:15:36.841
+Con lo cual, ahí tengo un problema.
+
+02:15:36.861 --> 02:15:48.698
+¿Cómo resuelvo el problema?
+
+02:15:48.718 --> 02:15:48.818
+¿Qué?
+
+02:15:48.838 --> 02:15:48.938
+¿Qué?
+
+02:15:51.415 --> 02:15:52.456
+Uso el DVR.
+
+02:15:52.476 --> 02:15:53.998
+¿Y cómo uso el DVR?
+
+02:15:55.019 --> 02:15:55.660
+Estoy de acuerdo.
+
+02:15:55.740 --> 02:15:57.883
+Uso el DVR justamente para eso está.
+
+02:15:59.024 --> 02:16:01.988
+Hasta ahora no habíamos usado el DVR, o
+sea que obviamente para algo sirve.
+
+02:16:02.849 --> 02:16:04.090
+¿Para qué sirve el DVR?
+
+02:16:13.622 --> 02:16:15.103
+¿Qué problema tengo que evitar?
+
+02:16:15.364 --> 02:16:18.047
+El problema que tengo que evitar es
+cuándo.
+
+02:16:19.242 --> 02:16:21.745
+estoy en modo escritura,
+
+02:16:23.606 --> 02:16:24.948
+la salida de ese OR
+
+02:16:26.149 --> 02:16:28.211
+no puede estar en el estado lógico.
+
+02:16:29.753 --> 02:16:33.396
+Entonces, ¿en qué estado tendría que
+estar?
+
+02:16:33.416 --> 02:16:36.940
+¿Tendríamos que usar qué?
+
+02:16:38.421 --> 02:16:39.362
+El tercer estado.
+
+02:16:39.502 --> 02:16:41.905
+Tendríamos que usar un tree state.
+
+02:16:43.046 --> 02:16:47.190
+Entonces, en realidad, lo que yo hago es
+algo así como...
+
+02:16:48.200 --> 02:16:49.201
+Tengo el free-flop.
+
+02:16:55.730 --> 02:16:56.591
+Tengo el selector.
+
+02:16:56.931 --> 02:16:58.513
+Tengo la entrada D.
+
+02:17:00.436 --> 02:17:02.238
+Aquí lo hago pasar por el OR.
+
+02:17:02.258 --> 02:17:04.081
+O sea, ese OR está en algún lado.
+
+02:17:06.504 --> 02:17:09.608
+Haciendo el OR de todas las salidas
+correspondientes al mismo bit.
+
+02:17:16.297 --> 02:17:18.139
+Y aquí lo hago pasar...
+
+02:17:20.245 --> 02:17:23.610
+por lo que se llama un buffer tree state,
+que es
+
+02:17:25.813 --> 02:17:30.920
+una función identidad que tiene
+implementado la lógica tercer estado.
+
+02:17:32.603 --> 02:17:35.847
+Es lo mismo que pensar que la salida de
+esta OR tiene tercer estado.
+
+02:17:37.490 --> 02:17:38.611
+Normalmente se dibuja así.
+
+02:17:41.195 --> 02:17:42.096
+Esto es el D
+
+02:17:43.338 --> 02:17:43.879
+sub j,
+
+02:17:45.321 --> 02:17:46.182
+que lo conecto
+
+02:17:48.626 --> 02:17:49.527
+a la entrada D.
+
+02:17:50.080 --> 02:17:58.912
+¿Y qué pongo acá?
+
+02:17:58.932 --> 02:18:00.194
+Acá lo que pongo es
+
+02:18:05.041 --> 02:18:11.110
+una lógica que sea el AND entre el opus de
+Nebel, que sí tiene la RAM también,
+
+02:18:12.632 --> 02:18:13.573
+con el...
+
+02:18:17.620 --> 02:18:24.928
+Necesito que cuando estoy escribiendo,
+esto esté en qué estado.
+
+02:18:24.948 --> 02:18:26.770
+Esto es habilitado, ¿no?
+
+02:18:26.790 --> 02:18:30.033
+O sea, cuando estoy escribiendo, o sea, en
+el write,
+
+02:18:32.015 --> 02:18:36.860
+tengo que lograr que esta salida esté en
+tercer estado.
+
+02:18:37.041 --> 02:18:39.443
+Quiere decir que esto tiene que estar en
+qué, en 0 o en 1.
+
+02:18:42.006 --> 02:18:44.909
+Esta entrada, que es la habilitación de
+salida, tiene que estar en 0.
+
+02:18:46.591 --> 02:18:46.851
+¿No?
+
+02:18:47.303 --> 02:18:51.768
+Cuando open enable está en 0, OK, logro el
+0, conseguí el efecto.
+
+02:18:52.969 --> 02:18:57.013
+Y ahora necesito que esté en 0 también
+cuando estoy en write.
+
+02:18:58.154 --> 02:18:59.916
+Quiere decir que tengo que usar
+
+02:19:01.597 --> 02:19:02.759
+el negado de
+
+02:19:08.785 --> 02:19:09.125
+read, write read.
+
+02:19:09.145 --> 02:19:14.931
+Entonces, manejando la salida de la lógica
+esa, esa OR,
+
+02:19:15.873 --> 02:19:19.317
+pasándola por un buffer de tercer estado,
+que
+
+02:19:21.239 --> 02:19:26.446
+esté controlado por el output enable
+general y esté controlado
+
+02:19:27.667 --> 02:19:31.272
+por la señal de rewrite, logra evitar
+
+02:19:32.773 --> 02:19:34.976
+que haya un cortocircuito.
+
+02:19:35.417 --> 02:19:39.582
+Porque cuando esté en modo escritura,
+quiere decir que quiero escribir en el
+
+02:19:39.642 --> 02:19:44.968
+feedflop, la salida del feedflop va a
+estar desconectada de...
+
+02:19:45.134 --> 02:19:47.717
+la entrada D. Y cuando
+
+02:19:49.259 --> 02:19:50.560
+esté en el modo read,
+
+02:19:51.942 --> 02:19:59.330
+voy a conectar la salida del FIFLOC a
+través de la OR a la salida D,
+
+02:19:59.350 --> 02:20:01.733
+siempre y cuando, por supuesto, tenga OPU
+de nivel habilitado.
+
+02:20:01.853 --> 02:20:04.996
+Si no, también me voy a dejar la salida
+flotando.
+
+02:20:05.016 --> 02:20:05.477
+¿Preguntas?
+
+02:20:07.159 --> 02:20:08.300
+Bueno, siguen ustedes el viernes.
+
+02:20:08.320 --> 02:20:10.062
+Nosotros nos vemos el lunes que viene.
+

@@ -1,0 +1,6428 @@
+WEBVTT
+
+00:00:02.292 --> 00:00:06.477
+Buenas noches.
+
+00:00:06.497 --> 00:00:07.898
+Bueno, hoy vamos a
+
+00:00:10.561 --> 00:00:11.162
+navegar,
+
+00:00:12.583 --> 00:00:14.586
+bucear en las profundidades del hardware.
+
+00:00:15.186 --> 00:00:19.371
+Posiblemente sea la vez que más de cerca
+el hardware en su carrera.
+
+00:00:21.193 --> 00:00:21.713
+Llegó el día.
+
+00:00:24.737 --> 00:00:28.941
+Vamos a hacerlo suave igual para que no se
+asusten y salgan corriendo y se dediquen a
+
+00:00:29.001 --> 00:00:29.482
+otra cosa.
+
+00:00:31.284 --> 00:00:32.265
+Pero hoy vamos a ver
+
+00:00:32.903 --> 00:00:35.145
+un tema que tiene que ver con
+
+00:00:36.447 --> 00:00:41.272
+continuar avanzando con esa construcción
+para llegar a lo que es una computadora.
+
+00:00:43.054 --> 00:00:45.957
+Ya revisamos algunas herramientas que
+vamos a precisar.
+
+00:00:45.977 --> 00:00:50.342
+Estuvimos hablando de los códigos
+binarios, estuvimos hablando de cómo se
+
+00:00:50.422 --> 00:00:53.525
+representan los datos y la información en
+las computadoras.
+
+00:00:53.585 --> 00:00:54.967
+Dimos
+
+00:00:56.188 --> 00:01:02.034
+un repaso a una herramienta abstracta,
+lógica, como es la de Google, que nos va a
+
+00:01:02.054 --> 00:01:02.775
+ayudar
+
+00:01:02.941 --> 00:01:08.569
+a trabajar y justamente a estar alejados
+del hardware, o por lo menos a tener una
+
+00:01:08.629 --> 00:01:10.151
+visión abstracta del hardware.
+
+00:01:11.213 --> 00:01:17.742
+Pero hoy vamos a revisar, vamos a conocer
+un poco cómo es que, en definitiva,
+
+00:01:18.984 --> 00:01:25.173
+esa equivalencia entre el modelo
+aritmético del álgebra de Boole y el
+
+00:01:25.293 --> 00:01:28.898
+modelo circuital que vimos la vez pasada,
+nos va a permitir
+
+00:01:29.485 --> 00:01:36.658
+En definitiva, asegurar la existencia de
+la posibilidad de construir físicamente,
+
+00:01:36.718 --> 00:01:43.230
+de construir en hardware, máquinas que
+sean capaces de hacer lo mismo que
+
+00:01:43.250 --> 00:01:48.178
+nosotros vamos a estudiar, pero desde un
+punto de vista lógico, desde un punto de
+
+00:01:48.239 --> 00:01:51.865
+vista más formal, sin tener que agarrar
+
+00:01:52.537 --> 00:01:57.281
+el soldador y el estaño y empezar a soldar
+cables y hacer que las cosas funcionen.
+
+00:01:57.782 --> 00:02:03.147
+Igual eso es muy divertido, es aviso, por
+lo menos a lo que nos gusta hacerlo.
+
+00:02:03.167 --> 00:02:08.972
+Pero bueno, yo sé que ustedes vienen de
+otro palo y que posiblemente les interese
+
+00:02:09.072 --> 00:02:09.232
+más
+
+00:02:12.175 --> 00:02:16.038
+diseñar y desarrollar software que estar
+soldando cables.
+
+00:02:17.900 --> 00:02:21.143
+Me estoy refiriendo en definitiva al tema
+
+00:02:22.912 --> 00:02:23.713
+circuitos
+
+00:02:31.441 --> 00:02:32.743
+combinatorios este es el primero
+
+00:02:35.686 --> 00:02:38.449
+de dos temas vinculados a circuitos que
+vamos a ver
+
+00:02:40.951 --> 00:02:44.115
+qué significa que sean combinatorios lo
+vamos a ver en un rato
+
+00:02:45.877 --> 00:02:48.900
+por ahora concentremos en el tema de que
+son circuitos y
+
+00:02:50.281 --> 00:02:51.703
+como son circuitos
+
+00:02:52.493 --> 00:02:59.501
+Vamos a dedicarle unos minutos a tratar de
+entender brevemente cómo es que voy
+
+00:02:59.521 --> 00:03:01.864
+a utilizar elementos
+
+00:03:03.066 --> 00:03:10.855
+del electromagnetismo, elementos de la
+electrónica, para poder construir,
+
+00:03:10.875 --> 00:03:17.043
+en definitiva, el modelo circuital que
+vimos en el álgebra de Boole, que a partir
+
+00:03:17.063 --> 00:03:19.125
+de allí ya sabemos que podemos construir
+
+00:03:20.472 --> 00:03:21.914
+funciones booleanas.
+
+00:03:21.934 --> 00:03:27.323
+Podemos construir expresiones booleanas de
+esas funciones que pueden ser luego
+
+00:03:27.423 --> 00:03:28.986
+finalmente implementadas en hardware.
+
+00:03:29.967 --> 00:03:32.632
+Y vamos a continuar entonces avanzando
+hasta entender
+
+00:03:33.854 --> 00:03:34.555
+de qué viene
+
+00:03:35.777 --> 00:03:37.139
+una computadora en definitiva.
+
+00:03:38.381 --> 00:03:41.486
+Entonces.
+
+00:03:41.506 --> 00:03:45.893
+Se acuerdan que en la primera clase,
+cuando contamos un poco de la historia de
+
+00:03:45.953 --> 00:03:47.155
+las computadoras,
+
+00:03:48.181 --> 00:03:52.986
+dijimos que la primera aproximación a las
+computadoras que
+
+00:03:54.287 --> 00:04:00.394
+de alguna forma usaban la electricidad
+fueron las computadoras electromagnéticas
+
+00:04:00.434 --> 00:04:02.656
+o basadas, digamos, en relés.
+
+00:04:05.459 --> 00:04:08.362
+Esas computadoras, por ejemplo, se
+acuerdan que la primera que
+
+00:04:10.124 --> 00:04:11.005
+mencionamos fue la
+
+00:04:14.048 --> 00:04:17.732
+Mark I, usaba una tecnología que en ese
+momento estaba disponible
+
+00:04:17.948 --> 00:04:22.716
+o se había desarrollado en realidad para
+otra industria, la industria de la
+
+00:04:22.796 --> 00:04:23.397
+telefonía.
+
+00:04:23.437 --> 00:04:27.144
+Las primeras centrales telefónicas
+automáticas que
+
+00:04:29.668 --> 00:04:34.777
+prescindían de las operadoras que antes,
+las primeras centrales telefónicas eran
+
+00:04:35.097 --> 00:04:37.341
+una persona, un operador,
+
+00:04:37.928 --> 00:04:44.876
+que con clavijas enchufaban los circuitos
+para conectar la casa de fulano con la
+
+00:04:45.116 --> 00:04:48.339
+casa de mengano y así establecer la
+comunicación telefónica.
+
+00:04:48.419 --> 00:04:49.380
+Bueno, eso evolucionó
+
+00:04:52.624 --> 00:04:59.632
+allá por la década del 20 y del 30 a
+través de los dispositivos tipo relé.
+
+00:04:59.892 --> 00:05:03.736
+¿Y los relés qué son, básicamente?
+
+00:05:03.756 --> 00:05:04.577
+Son un aparatito
+
+00:05:05.266 --> 00:05:07.950
+que tienen básicamente una bobina y
+
+00:05:13.839 --> 00:05:15.261
+unas láminas metálicas,
+
+00:05:19.788 --> 00:05:23.414
+que son estas de acá, estas son las
+láminas metálicas, digamos,
+
+00:05:24.816 --> 00:05:26.759
+que son capaces de cerrar o abrir
+
+00:05:28.401 --> 00:05:28.962
+un circuito.
+
+00:05:30.443 --> 00:05:31.585
+¿Y cómo logro eso?
+
+00:05:31.605 --> 00:05:36.672
+Bueno, logro por aquí, tengo que hacer
+circular una corriente eléctrica.
+
+00:05:36.692 --> 00:05:36.712
+Y
+
+00:05:39.056 --> 00:05:44.744
+posiblemente ustedes, si se sacan las
+telarañas de lo que vieron de
+
+00:05:44.764 --> 00:05:51.414
+electromagnetismo en el liceo, se
+acordarán que la bobina, al circular una
+
+00:05:51.514 --> 00:05:56.842
+corriente por una espira, se generaba un
+campo magnético que atrae los elementos,
+
+00:05:56.923 --> 00:05:59.286
+por ejemplo, ferrosos, los metales.
+
+00:06:00.768 --> 00:06:01.990
+Entonces esto funciona así.
+
+00:06:02.530 --> 00:06:05.194
+Cuando circula esa corriente, atrae
+
+00:06:06.496 --> 00:06:08.839
+esa bobina, hace que se atraigan
+
+00:06:10.561 --> 00:06:15.167
+las láminas metálicas y se cierra el
+circuito este y entonces por acá
+
+00:06:16.689 --> 00:06:17.530
+puede circular
+
+00:06:19.853 --> 00:06:22.236
+una corriente I mayúscula.
+
+00:06:26.201 --> 00:06:26.282
+¿Ok?
+
+00:06:26.302 --> 00:06:28.885
+Así como está este circuito,
+
+00:06:29.573 --> 00:06:31.816
+implementa una especie de función
+identidad.
+
+00:06:31.876 --> 00:06:38.304
+Si yo digo que la presencia de corriente,
+le asigno un 1, y la ausencia de
+
+00:06:38.384 --> 00:06:41.088
+corriente, corriente 0, le asigno 0,
+
+00:06:42.670 --> 00:06:44.973
+cuando i minúscula es 1,
+
+00:06:46.295 --> 00:06:47.837
+i mayúscula es 1.
+
+00:06:48.397 --> 00:06:52.222
+Y cuando i minúscula es 0, i mayúscula es
+0.
+
+00:06:52.242 --> 00:06:54.265
+Este dibujo que está acá se llama
+
+00:06:55.627 --> 00:06:59.091
+un relé NA, que es normalmente...
+
+00:07:02.260 --> 00:07:09.191
+abierto pero también existen
+
+00:07:09.712 --> 00:07:22.412
+otros
+
+00:07:30.627 --> 00:07:44.527
+que son los normalmente cerrados NC
+
+00:07:44.547 --> 00:07:51.297
+los normalmente cerrados lo que sucede es
+que mientras no hay corriente la lámina
+
+00:07:51.317 --> 00:07:57.947
+está tocando están tocando y entonces
+circula corriente en el otro lado y cuando
+
+00:07:58.468 --> 00:07:58.508
+yo
+
+00:07:59.382 --> 00:08:03.067
+Activo la bobina, atrae la lámina y la
+despega
+
+00:08:04.810 --> 00:08:07.233
+de la otra y entonces se corta el circuito
+
+00:08:08.555 --> 00:08:10.458
+secundario, el de la derecha.
+
+00:08:14.283 --> 00:08:19.450
+Normalmente cerrado o normalmente abierto
+significa cuál es la situación de la llave
+
+00:08:19.490 --> 00:08:21.072
+si no hay corriente.
+
+00:08:21.894 --> 00:08:23.896
+Normalmente abierto es la llave no hay
+corriente, está abierto.
+
+00:08:24.197 --> 00:08:27.361
+Normalmente cerrado, la llave no hay
+corriente, está cerrado.
+
+00:08:28.383 --> 00:08:28.663
+¿Ok?
+
+00:08:30.432 --> 00:08:36.099
+Bien.
+
+00:08:36.119 --> 00:08:41.045
+Este relé normalmente cerrado, ¿qué
+función lógica implementa si asumimos de
+
+00:08:41.105 --> 00:08:45.650
+vuelta que una corriente distinta de cero
+es uno y una corriente cero es cero?
+
+00:08:48.453 --> 00:08:49.054
+Es un NOT.
+
+00:08:49.455 --> 00:08:50.155
+Exactamente.
+
+00:08:51.056 --> 00:08:54.120
+Implementa el NOT.
+
+00:08:54.140 --> 00:08:55.782
+Y vamos a ver este circuito que es.
+
+00:09:00.807 --> 00:09:01.708
+Tengo y sub a.
+
+00:09:29.255 --> 00:09:30.797
+Y tengo y sub e.
+
+00:09:34.760 --> 00:09:39.305
+Y lo que yo voy a considerar es este
+circuito, el que entra por acá en realidad
+
+00:09:39.345 --> 00:09:40.806
+y sale por acá.
+
+00:09:42.668 --> 00:09:44.309
+Si quieren para que quede más claro,
+
+00:09:45.831 --> 00:09:47.913
+hago más cortita esta para que
+
+00:09:49.655 --> 00:09:54.800
+quede claro que esto está unido
+internamente.
+
+00:09:54.820 --> 00:09:55.420
+¿Qué hace eso?
+
+00:09:58.644 --> 00:10:00.025
+Desde el punto de vista lógico.
+
+00:10:02.097 --> 00:10:08.024
+Nuevamente, si I es igual a 1 si es
+distinto de 0 la corriente, I igual 0,
+
+00:10:08.545 --> 00:10:10.607
+cualquiera de ellas, si la corriente es 0.
+
+00:10:13.351 --> 00:10:14.092
+Es un AND.
+
+00:10:14.112 --> 00:10:15.774
+Efectivamente, esto es un AND.
+
+00:10:15.934 --> 00:10:18.297
+El AND entre I sub A e I sub B.
+
+00:10:19.438 --> 00:10:24.184
+Como puedo implementar el AND y puedo
+implementar el NOT,
+
+00:10:26.086 --> 00:10:26.687
+¿qué sucede?
+
+00:10:28.827 --> 00:10:29.928
+Puedo implementar todo.
+
+00:10:30.209 --> 00:10:31.350
+Porque, ¿se acuerdan?
+
+00:10:31.390 --> 00:10:37.599
+El conjunto AND y NOT era un conjunto
+lógicamente completo.
+
+00:10:38.120 --> 00:10:40.863
+Con lo cual puedo implementar cualquier
+función booleana, cualquier expresión
+
+00:10:40.943 --> 00:10:41.965
+booleana que va a
+
+00:10:43.246 --> 00:10:45.189
+permitir construir cualquier función
+booleana.
+
+00:10:45.970 --> 00:10:46.431
+Perfecto.
+
+00:10:47.953 --> 00:10:51.317
+Estas primeras máquinas electromecánicas
+
+00:10:53.941 --> 00:10:57.045
+tenían diversos problemas, ¿no?
+
+00:10:57.802 --> 00:11:01.166
+además de las polillas y los bugs y todas
+esas cosas que tienen la Mark I,
+
+00:11:02.427 --> 00:11:05.351
+el problema es que estos dispositivos son
+sumamente lentos.
+
+00:11:07.693 --> 00:11:11.918
+Comparado con los otros dispositivos que
+vamos a estudiar más adelante.
+
+00:11:11.938 --> 00:11:14.761
+¿Por qué son lentos?
+
+00:11:14.781 --> 00:11:21.830
+Bueno, hay un principio que es general,
+que es... Aquí necesitamos
+
+00:11:21.870 --> 00:11:23.151
+mover...
+
+00:11:24.818 --> 00:11:27.742
+Una pieza mecánica, una pieza, digamos,
+física.
+
+00:11:27.922 --> 00:11:30.586
+Estoy moviendo una lámina.
+
+00:11:30.606 --> 00:11:33.671
+Por más livianita que sea esa lámina,
+
+00:11:35.694 --> 00:11:36.595
+tiene cierta masa.
+
+00:11:37.696 --> 00:11:42.644
+Y ustedes saben que para cambiar el estado
+de movimiento de una masa, de un objeto
+
+00:11:42.704 --> 00:11:44.346
+que tiene masa, ¿qué se precisa?
+
+00:11:45.254 --> 00:11:46.375
+Se pide una fuerza
+
+00:11:47.717 --> 00:11:54.666
+y hay que vencer la inercia que tiene ese
+sólido a estar en el lugar que está.
+
+00:11:56.348 --> 00:12:00.873
+Y todo eso no es instantáneo, todo eso
+lleva su tiempo y en función además de
+
+00:12:00.993 --> 00:12:04.277
+cuánto es la masa, cuánto es la fuerza que
+puedo hacer y todo lo demás,
+
+00:12:05.499 --> 00:12:07.061
+me va a llevar un cierto tiempo.
+
+00:12:08.262 --> 00:12:12.848
+Entonces en general lo que sucede en las
+implementaciones físicas
+
+00:12:13.520 --> 00:12:17.084
+Cuando está involucrado el movimiento de
+masas,
+
+00:12:18.545 --> 00:12:24.372
+las cosas son más lentas que cuando
+estamos necesitando mover electrones, que
+
+00:12:24.452 --> 00:12:25.593
+son más fáciles de mover.
+
+00:12:26.994 --> 00:12:31.739
+La corriente eléctrica es más fácil que
+fluya que hacer mover piezas eléctricas.
+
+00:12:31.820 --> 00:12:37.045
+Con lo cual, todo lo que es mecánico o
+electromecánico va a ser más lento, por
+
+00:12:37.085 --> 00:12:41.670
+definición, por esencia, de lo que es
+electrónico puro.
+
+00:12:42.865 --> 00:12:45.028
+Por eso es que estas máquinas eran muy
+lentas.
+
+00:12:45.969 --> 00:12:51.597
+O capaz que eran fantásticas comparadas
+con una máquina completamente mecánica,
+
+00:12:51.698 --> 00:12:52.939
+que es lo que existía hasta ese momento.
+
+00:12:52.959 --> 00:12:56.364
+Que eran las calculadoras esas, ¿no?
+
+00:12:56.384 --> 00:12:59.989
+Basadas en mecanismos nada más, en
+engranajes.
+
+00:13:01.011 --> 00:13:05.677
+Pero comparado con lo que vino después, el
+resultado es ser sumamente lentas.
+
+00:13:06.939 --> 00:13:07.981
+¿Y qué es lo que vino después?
+
+00:13:08.281 --> 00:13:09.683
+Bueno, lo que vino después son...
+
+00:13:12.835 --> 00:13:16.078
+Los primeros dispositivos sí totalmente
+electrónicos,
+
+00:13:18.761 --> 00:13:22.485
+lo que mencionábamos también en la
+presentación, las llamadas válvulas
+
+00:13:22.525 --> 00:13:25.428
+electrónicas.
+
+00:13:32.256 --> 00:13:37.241
+Las válvulas electrónicas nacieron con
+
+00:13:40.184 --> 00:13:42.066
+la aparición de la radio,
+
+00:13:42.890 --> 00:13:44.091
+y luego la televisión y
+
+00:13:45.593 --> 00:13:48.176
+se desarrollaron digamos en esa época y
+
+00:13:49.658 --> 00:13:51.020
+tenían básicamente
+
+00:13:52.922 --> 00:13:58.830
+la función de controlar el pasaje de una
+corriente pero por medio electrónico
+
+00:14:00.772 --> 00:14:05.498
+en las notas por ahí hay un dibujito y las
+fotos de cómo eran básicamente
+
+00:14:05.918 --> 00:14:08.982
+conceptualmente es
+
+00:14:10.193 --> 00:14:12.896
+se calentaba a través de un filamento,
+
+00:14:14.578 --> 00:14:17.822
+se calentaba una sustancia que emitía
+electrones
+
+00:14:19.464 --> 00:14:26.151
+y esos electrones se atraían por una
+diferencia de potencial eléctrico a una
+
+00:14:26.752 --> 00:14:32.679
+placa que se llamaba ánodo y ahí se colaba
+la corriente y en el medio ponían otra
+
+00:14:32.759 --> 00:14:34.581
+placa llamada rejilla
+
+00:14:35.236 --> 00:14:40.641
+que en función de qué voltaje le ponía la
+rejilla, el flujo de electrones podía
+
+00:14:40.982 --> 00:14:41.963
+controlarlo.
+
+00:14:42.523 --> 00:14:49.550
+Entonces tenía una especie de cable que
+podía, digamos, abrirlo o cerrarlo,
+
+00:14:49.570 --> 00:15:00.501
+o podía regularle la cantidad de
+electrones que circulaban por ellos.
+
+00:15:00.521 --> 00:15:01.142
+Si quieren, le llamo al cátodo.
+
+00:15:04.227 --> 00:15:05.449
+la llamada rejilla
+
+00:15:11.117 --> 00:15:11.337
+y el ánodo.
+
+00:15:11.357 --> 00:15:15.904
+Esto era positivo respecto a esto y
+entonces los electrones
+
+00:15:18.427 --> 00:15:22.493
+que andaban por acá en la vuelta viajaban
+hacia allá pero aquí
+
+00:15:24.035 --> 00:15:29.323
+si yo acá le ponía otro campo eléctrico a
+través de una diferencia de potencial
+
+00:15:30.064 --> 00:15:34.150
+podía rechazar que los electrones pasaran
+
+00:15:34.838 --> 00:15:40.607
+o no todos, pero podían ser algunos,
+entonces esto funcionaba como un regulador
+
+00:15:40.667 --> 00:15:41.328
+de corriente
+
+00:15:42.790 --> 00:15:47.317
+que para el caso de la radio y la
+televisión se usaba en lo que se llama el
+
+00:15:47.377 --> 00:15:53.166
+modo lineal, donde lo que importa es que
+el flujo de electrones, es decir, la
+
+00:15:53.266 --> 00:16:00.337
+corriente que circula, sea proporcional al
+potencial eléctrico
+
+00:16:00.397 --> 00:16:01.639
+que se pone en la rejilla.
+
+00:16:02.463 --> 00:16:06.066
+En nuestro mundo, el que nos interesa a
+nosotros, ¿qué es lo que nos importa?
+
+00:16:07.388 --> 00:16:08.809
+Nos importa que pase o no pase.
+
+00:16:09.950 --> 00:16:10.811
+No tiene que ser lineal.
+
+00:16:11.412 --> 00:16:12.813
+La ventaja del mundo binario.
+
+00:16:13.994 --> 00:16:15.035
+Cerrado, abierto.
+
+00:16:15.536 --> 00:16:16.296
+On, off.
+
+00:16:16.657 --> 00:16:17.758
+Uno, cero.
+
+00:16:17.778 --> 00:16:18.058
+Listo.
+
+00:16:20.100 --> 00:16:22.262
+Entonces, el uso que se hacía de esto,
+
+00:16:23.783 --> 00:16:29.929
+si bien usaba la misma tecnología que para
+los mundos analógicos de la radio y la
+
+00:16:29.949 --> 00:16:30.630
+televisión,
+
+00:16:30.948 --> 00:16:32.671
+lo usaba en lo que llamaba
+
+00:16:33.952 --> 00:16:35.875
+corte o saturación.
+
+00:16:36.076 --> 00:16:41.123
+O sea, o corta, no pasa nada, o pasa lo
+máximo posible.
+
+00:16:42.105 --> 00:16:45.730
+Y así funciona en la lágrima.
+
+00:16:45.750 --> 00:16:48.334
+¿Cuál era el problema intrínseco?
+
+00:16:48.574 --> 00:16:50.517
+Los problemas, porque tenía más de uno.
+
+00:16:51.619 --> 00:16:57.748
+El primer problema que tenía esto, que
+compartía más o menos con el de los relés,
+
+00:16:58.471 --> 00:17:01.815
+es que cada válvula es un aparato bastante
+grande.
+
+00:17:01.875 --> 00:17:06.781
+De hecho, las más chicas pueden ser la
+mitad de este Dreypen.
+
+00:17:07.542 --> 00:17:08.162
+Las más chicas.
+
+00:17:08.463 --> 00:17:10.385
+Las más grandes eran más grandes,
+inclusive.
+
+00:17:10.565 --> 00:17:12.087
+Históricamente eran todavía más grandes.
+
+00:17:12.788 --> 00:17:13.168
+Eso es
+
+00:17:14.710 --> 00:17:16.712
+una válvula, una llavecita.
+
+00:17:18.655 --> 00:17:20.857
+Porque esto va a ser una llave.
+
+00:17:20.877 --> 00:17:22.019
+O sea, es implementar esto
+
+00:17:23.981 --> 00:17:24.602
+de otra forma.
+
+00:17:25.923 --> 00:17:28.326
+Sigo teniendo una corriente...
+
+00:17:28.627 --> 00:17:29.828
+que la controlo con otra.
+
+00:17:30.128 --> 00:17:32.810
+En realidad, técnicamente es con una
+tensión, pero no importa.
+
+00:17:33.371 --> 00:17:34.312
+Conceptualmente es lo mismo.
+
+00:17:34.832 --> 00:17:36.273
+Dejo pasar o no una corriente.
+
+00:17:37.795 --> 00:17:38.916
+El otro problema que tenía
+
+00:17:40.297 --> 00:17:43.219
+es que para lograr esto necesito calentar
+
+00:17:45.761 --> 00:17:47.303
+esos que dan un calor impresionante.
+
+00:17:47.323 --> 00:17:47.343
+O
+
+00:17:48.824 --> 00:17:54.008
+sea, ¿se acuerdan que elegimos la ENIAC,
+que fue una de las primeras computadoras
+
+00:17:54.088 --> 00:17:55.149
+construidas con válvulas?
+
+00:17:56.570 --> 00:17:58.532
+Consumía 170 kilowatts.
+
+00:17:59.575 --> 00:18:01.718
+Y la mayor parte era porque disipaba en
+calor.
+
+00:18:03.140 --> 00:18:08.507
+Necesitabas más que un sistema de
+reflejación para disipar 170 kilowatts de
+
+00:18:08.587 --> 00:18:14.595
+potencia generada en calor.
+
+00:18:14.615 --> 00:18:18.500
+O sea, para que ustedes tengan una idea,
+una estufa de cuarzo de esas que pueden
+
+00:18:18.540 --> 00:18:23.246
+tener en la casa de ustedes son de 1200, o
+sea, 1.2 kilowatts.
+
+00:18:23.426 --> 00:18:28.553
+Esto consumía 100 veces más, mínimo, 150
+veces más potencia.
+
+00:18:29.174 --> 00:18:32.399
+que una estufa de cuarzo, la computadora
+de ENIAC.
+
+00:18:32.419 --> 00:18:39.128
+Imaginen ustedes que el laptop de ustedes
+disipara igual que 150 estufas.
+
+00:18:40.129 --> 00:18:43.674
+Estaría medio complicado para agarrarla
+con las manos.
+
+00:18:47.580 --> 00:18:54.570
+Entonces, lo que sucedió es que allá por
+fines de la década del 50,
+
+00:18:57.514 --> 00:18:58.455
+se creó...
+
+00:18:59.228 --> 00:19:00.530
+o nació en realidad,
+
+00:19:01.932 --> 00:19:04.316
+la industria del semiconductor
+
+00:19:08.462 --> 00:19:11.327
+que da lugar a los transistores.
+
+00:19:15.934 --> 00:19:16.936
+También se le llamó
+
+00:19:21.322 --> 00:19:23.025
+la industria del estado sólido.
+
+00:19:26.465 --> 00:19:29.349
+La razón por la que se llama estado sólido
+es bastante,
+
+00:19:30.851 --> 00:19:31.872
+digamos, es histórica.
+
+00:19:31.932 --> 00:19:35.117
+Uno si lo mira no entiende por qué se
+llama estado sólido.
+
+00:19:36.759 --> 00:19:38.661
+Pero básicamente era porque
+
+00:19:40.244 --> 00:19:44.990
+estas rejillas, en realidad todas estas
+laminitas que emitían los electrones y los
+
+00:19:45.050 --> 00:19:49.917
+controlaban, estaban como agarradas,
+sostenidas apenas,
+
+00:19:51.158 --> 00:19:55.324
+dentro de una válvula que tenía el vacío
+para poder calentarlas y todo lo demás.
+
+00:19:55.827 --> 00:19:57.289
+Y entonces, si
+
+00:19:59.232 --> 00:20:05.181
+la corriente variaba muy rápidamente,
+empezaban a vibrar y hacían ruido, hacían
+
+00:20:05.242 --> 00:20:05.782
+un sonido.
+
+00:20:06.584 --> 00:20:08.547
+Porque cualquier cosa que vibra hace un
+sonido.
+
+00:20:09.949 --> 00:20:15.457
+Entonces, se decía que esta tecnología
+tenía algo así como piezas móviles.
+
+00:20:16.479 --> 00:20:20.044
+En cambio, la tecnología de
+semiconductores y transistores, no había
+
+00:20:20.104 --> 00:20:21.126
+nada que se moviera.
+
+00:20:21.916 --> 00:20:25.801
+Entonces le dijeron, está, esto es sólido,
+esto es estado sólido puro.
+
+00:20:25.821 --> 00:20:29.747
+¿Qué son los semiconductores?
+
+00:20:29.767 --> 00:20:30.828
+Bueno, los semiconductores son
+
+00:20:37.377 --> 00:20:39.199
+un material muy especial,
+
+00:20:40.421 --> 00:20:43.946
+o no tanto, pero que por lo menos hay un
+par de ellos,
+
+00:20:45.267 --> 00:20:47.991
+que adecuadamente
+
+00:20:49.773 --> 00:20:50.995
+manipulados
+
+00:20:52.156 --> 00:21:00.109
+con una técnica que se llama dopado,
+
+00:21:00.129 --> 00:21:06.699
+y no piensan que los drogan para aumentar
+el rendimiento, no se refiere a eso, que
+
+00:21:06.780 --> 00:21:13.530
+consiste en generar impurezas en el
+material con otro material.
+
+00:21:13.671 --> 00:21:13.991
+Se le
+
+00:21:15.574 --> 00:21:17.016
+genera una especie de...
+
+00:21:18.211 --> 00:21:25.098
+de vapor de otro material para modificar
+las características físicas del material
+
+00:21:25.138 --> 00:21:25.618
+original.
+
+00:21:26.959 --> 00:21:28.020
+El material original
+
+00:21:30.302 --> 00:21:36.929
+es silicio o sílice.
+
+00:21:36.949 --> 00:21:41.413
+Para decirlo en términos así prácticos es
+básicamente arena de la playa, para
+
+00:21:41.453 --> 00:21:42.474
+decirlo así rápidamente.
+
+00:21:42.674 --> 00:21:45.737
+En realidad técnicamente no es tan así.
+
+00:21:47.067 --> 00:21:51.392
+pero sí es un material que está presente
+en los granitos, está presente en las
+
+00:21:51.432 --> 00:21:56.879
+arenas y que abunda en la naturaleza.
+
+00:21:56.959 --> 00:21:59.042
+De hecho, es de la misma familia que el
+carbono,
+
+00:22:00.544 --> 00:22:04.909
+que es el material posiblemente más
+abundante en la naturaleza.
+
+00:22:09.715 --> 00:22:12.799
+Y a través de esa técnica de generación de
+impurezas, se
+
+00:22:14.320 --> 00:22:16.483
+generan dos tipos de silicio.
+
+00:22:17.375 --> 00:22:20.698
+llamado tipo P y el tipo N.
+
+00:22:23.921 --> 00:22:28.866
+La propiedad interesante que alguien
+descubrió es que si yo coloco
+
+00:22:31.989 --> 00:22:35.452
+un pedacito de material P de silicio y
+
+00:22:36.714 --> 00:22:38.395
+un pedacito de material N,
+
+00:22:40.657 --> 00:22:46.403
+la corriente eléctrica solamente puede
+circular en un sentido.
+
+00:22:47.446 --> 00:22:54.474
+en esa juntura, en esa unión entre el
+material P y material N, solamente puede
+
+00:22:54.534 --> 00:22:57.016
+viajar del N al P, la corriente eléctrica.
+
+00:22:57.357 --> 00:23:03.003
+No puede haber corriente eléctrica del P
+al N. En realidad, esto que estoy diciendo
+
+00:23:03.043 --> 00:23:05.886
+tiene algunas salvedades técnicas, pero no
+importa.
+
+00:23:06.066 --> 00:23:07.167
+Conceptualmente es eso.
+
+00:23:08.929 --> 00:23:09.690
+Y entonces,
+
+00:23:11.612 --> 00:23:15.276
+esto lo primero que permite construir es
+lo que se llama un diodo.
+
+00:23:15.728 --> 00:23:20.454
+Un diodo es un dispositivo que deja pasar
+la corriente solamente en un sentido.
+
+00:23:23.157 --> 00:23:30.727
+Y luego se construye, si se ponen tres de
+estas obleas, por ejemplo así,
+
+00:23:30.747 --> 00:23:31.988
+PNP o
+
+00:23:37.335 --> 00:23:39.998
+NPN, se construye lo que se llama un
+transistor.
+
+00:23:42.408 --> 00:23:50.140
+con
+
+00:23:50.160 --> 00:23:51.742
+tres conexiones, lo que se llama la base,
+lo que se llama el emisor y lo que se
+
+00:23:51.762 --> 00:23:52.123
+llama el colector.
+
+00:23:52.143 --> 00:23:54.106
+Y ese transistor, esa
+
+00:23:55.348 --> 00:24:01.777
+unión de pedacitos de silicio contaminado,
+por decirlo de alguna manera,
+
+00:24:03.239 --> 00:24:08.247
+tiene la propiedad de ser una llave
+electrónica controlada.
+
+00:24:10.083 --> 00:24:13.668
+El símbolo del transistor original es
+éste.
+
+00:24:18.514 --> 00:24:21.098
+El colector, el emisor
+
+00:24:22.820 --> 00:24:25.944
+y la base.
+
+00:24:25.964 --> 00:24:27.526
+Y la propiedad es que
+
+00:24:29.469 --> 00:24:30.330
+esta corriente,
+
+00:24:31.591 --> 00:24:37.339
+la corriente I que circula desde el
+colector al emisor, es proporcional
+
+00:24:37.690 --> 00:24:41.795
+a la corriente que circula entre la base y
+el emisor.
+
+00:24:42.897 --> 00:24:45.260
+Este dibujo es de un transistor
+
+00:24:47.823 --> 00:24:49.445
+NPN, es decir, el de la derecha.
+
+00:24:55.032 --> 00:24:58.917
+Con lo cual, si se fijan, estoy de vuelta
+en el mismo caso que acá.
+
+00:24:58.997 --> 00:25:02.922
+O sea, estoy teniendo una llave controlada
+
+00:25:03.695 --> 00:25:07.699
+Una llave electrónica en este caso, una
+llave eléctrica, electrónica, en realidad,
+
+00:25:08.940 --> 00:25:09.881
+controlada.
+
+00:25:09.901 --> 00:25:15.627
+A través de una corriente I minúscula,
+permito la existencia de una corriente I
+
+00:25:15.647 --> 00:25:16.108
+mayúscula.
+
+00:25:20.152 --> 00:25:24.877
+¿Se entendió hasta acá más o menos cómo
+es?
+
+00:25:24.897 --> 00:25:30.803
+Bien, este transistor original, que fue
+los primeros que se construyeron con esta
+
+00:25:30.843 --> 00:25:32.605
+tecnología, con la tecnología...
+
+00:25:33.513 --> 00:25:40.923
+originales, fines de la década del 50 y
+principios de la década del 60,
+
+00:25:43.206 --> 00:25:43.787
+permitió
+
+00:25:45.309 --> 00:25:46.971
+construir ciertas
+
+00:25:48.173 --> 00:25:48.934
+estructuras
+
+00:25:50.696 --> 00:25:54.842
+o ciertas funciones lógicas a través del
+uso de transistores.
+
+00:25:56.084 --> 00:25:56.885
+Los primeros
+
+00:25:58.928 --> 00:26:02.052
+dispositivos se usaron directamente
+
+00:26:02.723 --> 00:26:07.649
+tomando transistores individuales que
+habían ya reducido mucho su tamaño y
+
+00:26:07.689 --> 00:26:14.757
+estamos hablando de que son, pongámosle,
+no sé,
+
+00:26:14.837 --> 00:26:20.504
+tendrán 5 milímetros por 5 milímetros, o
+sea, son como un cubito de 5 milímetros y
+
+00:26:21.345 --> 00:26:22.185
+tienen tres patitas.
+
+00:26:23.227 --> 00:26:25.950
+Las primeras máquinas a transistores
+
+00:26:27.952 --> 00:26:32.117
+usaron esos transistores individuales,
+¿no?
+
+00:26:32.137 --> 00:26:32.157
+Y
+
+00:26:32.677 --> 00:26:34.321
+a través de la llamada
+
+00:26:37.349 --> 00:26:38.552
+lógica RTL
+
+00:26:40.858 --> 00:26:48.117
+combinaron resistencias con
+
+00:26:48.137 --> 00:26:49.200
+transistores
+
+00:27:14.628 --> 00:27:15.810
+para hacer este circuito.
+
+00:27:20.639 --> 00:27:27.471
+Este circuito lo que hace
+
+00:27:28.272 --> 00:27:28.553
+es
+
+00:27:30.416 --> 00:27:34.082
+trabajar con diferencias de potencial, con
+voltajes,
+
+00:27:35.425 --> 00:27:38.931
+para hacer aparecer las corrientes que
+maneja el transistor.
+
+00:27:42.353 --> 00:27:48.200
+y entonces esencialmente no vamos a entrar
+mucho en detalle cuando yo aquí coloco
+
+00:27:49.782 --> 00:27:51.084
+un voltaje alto
+
+00:27:52.686 --> 00:27:56.471
+como el de la fuente de alimentación por
+ejemplo 5 volts
+
+00:27:57.672 --> 00:28:03.660
+lo que sucede es que aparece una corriente
+aquí que genera una corriente acá y cuando
+
+00:28:03.780 --> 00:28:09.688
+genera una corriente acá este voltaje en
+la salida entre el colector y
+
+00:28:11.370 --> 00:28:11.550
+el emisor
+
+00:28:12.340 --> 00:28:15.004
+del transistor se aproxima a cero
+
+00:28:16.866 --> 00:28:21.552
+o sea cuando el transistor conduce
+corriente su voltaje
+
+00:28:23.455 --> 00:28:28.181
+digamos la diferencia potencial que yo leo
+entre el colector y el emisor se aproxima
+
+00:28:28.301 --> 00:28:28.582
+a cero
+
+00:28:29.923 --> 00:28:35.631
+entonces cuando yo coloco aquí
+
+00:28:36.657 --> 00:28:42.064
+lo pongo en Vcc, que es la fuente, que es
+la alimentación de la energía eléctrica
+
+00:28:42.084 --> 00:28:45.148
+que le entrego al circuito, Vout
+
+00:28:46.950 --> 00:28:48.512
+es aproximadamente cero.
+
+00:28:50.154 --> 00:28:56.462
+Y si yo acá coloco cero, o sea, no pongo
+potencial aquí, si no hay potencial aquí,
+
+00:28:56.722 --> 00:29:00.247
+no circula corriente por aquí y por lo
+tanto la salida,
+
+00:29:01.789 --> 00:29:04.352
+al no tener corriente en esta resistencia,
+
+00:29:04.838 --> 00:29:08.983
+Después importa por ley de Ohm, que no se
+acuerdan de nada qué significa, no
+
+00:29:09.043 --> 00:29:12.427
+importa, este punto tiene el mismo
+potencial que el de arriba.
+
+00:29:13.508 --> 00:29:14.729
+Y esto pasa a ser Vcc.
+
+00:29:16.351 --> 00:29:20.195
+Entonces, ¿ese transistor funciona como
+qué?
+
+00:29:20.215 --> 00:29:21.096
+Si yo ahora uso
+
+00:29:22.959 --> 00:29:27.724
+el potencial, o sea, el valor de voltaje
+como Vcc,
+
+00:29:29.695 --> 00:29:36.503
+magnitud física para asociarla al 0 y el 1
+y digo que 0 es 0 y que BCC es 1, la idea
+
+00:29:36.623 --> 00:29:44.191
+que más o menos 0 es 0 y que más o menos
+BCC es 1, ¿eso qué es?
+
+00:29:44.211 --> 00:29:50.158
+Un transistor es un NOT.
+
+00:29:50.178 --> 00:29:50.959
+Después vamos a volver
+
+00:29:52.201 --> 00:29:56.806
+más adelante, enseguida, en un ratito,
+para ver otras funciones lógicas que puedo
+
+00:29:56.826 --> 00:29:57.947
+armar con esto.
+
+00:29:59.952 --> 00:30:03.357
+Pero en realidad, ¿qué pasó?
+
+00:30:04.298 --> 00:30:07.242
+Estos transistores, que efectivamente
+fueron los primeros que se usaban en
+
+00:30:07.282 --> 00:30:10.766
+computadoras, que luego fueron los
+primeros que se metieron adentro de un
+
+00:30:10.826 --> 00:30:11.828
+circuito integrado.
+
+00:30:11.848 --> 00:30:13.891
+¿Qué es un circuito integrado?
+
+00:30:14.932 --> 00:30:19.838
+Un circuito integrado, en definitiva, es,
+en vez de agarrar transistores
+
+00:30:19.899 --> 00:30:24.825
+individuales con sus patitas, metidas en
+una cápsula plástica, cada uno de ellos,
+
+00:30:25.106 --> 00:30:26.247
+con sus tres patitas,
+
+00:30:26.598 --> 00:30:31.002
+y colocar cables entre las patitas de los
+distintos transistores que preciso para
+
+00:30:31.022 --> 00:30:32.944
+armar un circuito entero
+
+00:30:34.285 --> 00:30:38.670
+es meter todo eso adentro de una pastilla
+de silicio y
+
+00:30:40.632 --> 00:30:44.235
+a través de otra contaminación adicional
+de
+
+00:30:46.657 --> 00:30:47.058
+metal
+
+00:30:48.359 --> 00:30:55.406
+hago los cablecitos ya adentro mismo del
+circuito adentro del silicio entonces
+
+00:30:55.466 --> 00:30:56.487
+en el silicio
+
+00:30:56.905 --> 00:31:01.609
+Coloco contaminación para generar los P,
+contaminación para generar los N y a su
+
+00:31:01.710 --> 00:31:04.532
+vez contaminación para generar las líneas
+de conexión.
+
+00:31:04.552 --> 00:31:06.955
+¿Qué ventaja tiene eso?
+
+00:31:06.995 --> 00:31:09.857
+Que lo hago muy chiquito.
+
+00:31:11.038 --> 00:31:15.863
+Pongo, en vez de estar metiendo, pero
+fíjense en que un transistor en realidad,
+
+00:31:15.903 --> 00:31:20.387
+esos tres pedacitos de silicio
+contaminado,
+
+00:31:21.688 --> 00:31:26.473
+tendrán menos de un milímetro en el
+transistor original.
+
+00:31:27.601 --> 00:31:29.103
+capaz que en medio milímetro.
+
+00:31:29.123 --> 00:31:30.866
+El resto es cápsula.
+
+00:31:32.188 --> 00:31:37.315
+Es meter eso en un envase para poder
+meterle unas patitas más o menos rígidas
+
+00:31:37.415 --> 00:31:39.919
+para que cuando yo vaya a soldar no se
+desarme todo.
+
+00:31:41.301 --> 00:31:42.263
+Entonces es puro envase.
+
+00:31:43.765 --> 00:31:47.891
+La idea que tuvieron es, bueno, está,
+saquemos el envase y pongamos todas esas
+
+00:31:48.272 --> 00:31:49.614
+juntitas en una pastilla
+
+00:31:50.895 --> 00:31:52.438
+y así generamos un integrado.
+
+00:31:53.239 --> 00:31:57.405
+¿Cuál es el problema?
+
+00:31:58.988 --> 00:32:01.350
+es que para ser integrado de este tipo,
+
+00:32:02.972 --> 00:32:09.118
+también necesito contaminar, entre
+comillas, con algo que conduzca
+
+00:32:09.138 --> 00:32:13.863
+electricidad pero que genere resistencia,
+que es para generar las resistencias.
+
+00:32:17.246 --> 00:32:20.089
+Cuando hay una resistencia eléctrica, ¿qué
+es lo que hay?
+
+00:32:20.109 --> 00:32:23.573
+¿Alguien se acuerda de eso de física de
+liceo?
+
+00:32:27.597 --> 00:32:28.017
+Calor.
+
+00:32:29.043 --> 00:32:32.707
+Lo que dice el compañero de aquí es,
+cuando yo tengo una resistencia eléctrica
+
+00:32:32.727 --> 00:32:36.070
+y circula corriente por la resistencia
+eléctrica, se genera calor.
+
+00:32:36.090 --> 00:32:40.495
+¿Y cuál es el problema?
+
+00:32:40.855 --> 00:32:45.099
+Cuando yo empiezo a meter muchos de estos
+chiquitos con muchas resistencias
+
+00:32:45.180 --> 00:32:48.923
+chiquitas, por más chiquitas que sean y
+todo demás adentro de una pastilla,
+
+00:32:50.485 --> 00:32:51.606
+me genera mucho calor.
+
+00:32:53.788 --> 00:32:54.890
+¿Cuál es el problema con esto?
+
+00:32:55.690 --> 00:32:58.273
+El problema con esto es que el silicio...
+
+00:32:58.979 --> 00:33:07.575
+Es un material que funde relativamente
+
+00:33:07.876 --> 00:33:09.058
+a baja temperatura.
+
+00:33:09.539 --> 00:33:19.398
+Estamos hablando de que funde...
+
+00:33:19.418 --> 00:33:21.021
+...para elevar la temperatura...
+
+00:33:21.727 --> 00:33:26.653
+hasta esos niveles si no logro disiparla,
+si no logro sacar el calor de ahí para
+
+00:33:26.773 --> 00:33:29.156
+afuera y que se disipe la atmósfera.
+
+00:33:31.959 --> 00:33:39.008
+¿Se acuerdan también de física del liceo,
+de termodinámica, que la temperatura
+
+00:33:39.068 --> 00:33:43.113
+de un sistema depende del calor que fluya
+hacia él?
+
+00:33:43.173 --> 00:33:46.777
+Si yo le inyecto calor a un sistema, la
+temperatura del sistema sube.
+
+00:33:46.817 --> 00:33:51.463
+Si yo le quito calor al sistema, la
+temperatura del sistema decrece.
+
+00:33:51.815 --> 00:33:58.523
+Entonces lo que va a suceder con estos
+integrados basados en esta tecnología
+
+00:33:59.904 --> 00:34:05.831
+es que tenían un límite de la llamada
+capacidad de integración, que es la
+
+00:34:05.911 --> 00:34:10.456
+cantidad de transistores por unidad de
+superficie que puedo poner.
+
+00:34:10.476 --> 00:34:15.041
+Y el límite estaba determinado por el
+calor que puedo disipar.
+
+00:34:16.282 --> 00:34:17.604
+Entonces esto evolucionó
+
+00:34:20.067 --> 00:34:21.248
+y aparecieron
+
+00:34:21.633 --> 00:34:23.155
+Las tecnologías llamadas
+
+00:34:28.942 --> 00:34:36.151
+transistores FET, también conocidos en
+algunos casos por
+
+00:34:36.171 --> 00:34:36.591
+CMOS.
+
+00:34:37.532 --> 00:34:42.959
+Es una tecnología, FET significa Field
+Effect Transistor, transistor efecto de
+
+00:34:42.999 --> 00:34:43.399
+campo.
+
+00:34:43.420 --> 00:34:43.440
+Y
+
+00:34:45.122 --> 00:34:50.408
+CMOS significa Complementary Metal Oxided
+Semiconductor.
+
+00:34:51.147 --> 00:34:55.391
+que es el semiconductor de óxido de metal
+complementario, que son básicamente
+
+00:34:55.431 --> 00:35:02.097
+técnicas de fabricación de la manipulación
+del silicio para lograr
+
+00:35:03.999 --> 00:35:06.501
+construir transistores
+
+00:35:07.742 --> 00:35:15.449
+que fueran más perfectos, que fueran
+transistores que permitieran conducir
+
+00:35:15.469 --> 00:35:15.489
+o
+
+00:35:17.110 --> 00:35:18.792
+dejar de conducir
+
+00:35:19.025 --> 00:35:25.372
+en forma mucho más, llamémosle, eficiente
+y de
+
+00:35:26.493 --> 00:35:28.075
+esa manera me podía ahorrar
+
+00:35:29.476 --> 00:35:32.720
+las resistencias para lograr construir el
+circuito.
+
+00:35:33.541 --> 00:35:38.806
+Y si yo logro hacer eso, claramente estoy
+bajando la generación de calor y como
+
+00:35:38.826 --> 00:35:43.932
+estoy bajando la generación de calor, voy
+a poder construir integrados con más
+
+00:35:44.012 --> 00:35:44.893
+transistores adentro.
+
+00:35:47.596 --> 00:35:48.897
+Estos transistores
+
+00:35:49.990 --> 00:35:51.032
+Se representan
+
+00:35:59.626 --> 00:36:09.501
+también por tres patitas, que es el gate,
+el drain y el source y el drain.
+
+00:36:09.521 --> 00:36:10.403
+Y hay de dos tipos.
+
+00:36:11.004 --> 00:36:14.089
+Hay en los cuales conducen cuando el G
+está en 1
+
+00:36:15.591 --> 00:36:16.673
+y están los que...
+
+00:36:24.280 --> 00:36:25.983
+Conducen cuando el G está en cero.
+
+00:36:33.056 --> 00:36:35.220
+La gran ventaja de estos transistores FET
+
+00:36:37.023 --> 00:36:39.568
+son que son casi una llave perfecta.
+
+00:36:39.588 --> 00:36:42.513
+¿Qué se considera una llave perfecta?
+
+00:36:42.553 --> 00:36:46.761
+Aquella que cuando está abierta no deja
+pasar electrones.
+
+00:36:49.002 --> 00:36:54.146
+Este transistor deja pasar muy poquitos
+electrones cuando está abierto.
+
+00:36:54.467 --> 00:36:59.171
+Cuando la compuerta G le dice no
+conduzcas.
+
+00:36:59.211 --> 00:37:03.635
+Por ejemplo, el que está a la izquierda
+tiene un cero, cero volt.
+
+00:37:03.655 --> 00:37:07.818
+En el G, el transistor no deja pasar casi
+ningún electrón.
+
+00:37:08.098 --> 00:37:10.520
+A algunos se les escapa, como siempre.
+
+00:37:11.361 --> 00:37:14.924
+En el mundo real, las cosas no son
+perfectas.
+
+00:37:15.345 --> 00:37:15.865
+Siempre hay
+
+00:37:17.266 --> 00:37:18.267
+pequeñas...
+
+00:37:19.090 --> 00:37:20.091
+excepciones
+
+00:37:22.253 --> 00:37:27.297
+y a su vez en el directo extremo cuando
+está conduciendo no ofrece casi
+
+00:37:27.357 --> 00:37:33.422
+resistencia o sea la resistencia
+equivalente es prácticamente cero con lo
+
+00:37:33.502 --> 00:37:35.184
+cual genera un muy poquito calor
+
+00:37:47.234 --> 00:37:48.135
+ok entonces
+
+00:37:54.899 --> 00:37:55.580
+Por ejemplo,
+
+00:37:57.022 --> 00:37:57.403
+este
+
+00:37:59.246 --> 00:38:05.055
+transistor FET que tiene la compuerta
+negada, digamos, que funciona al revés.
+
+00:38:06.277 --> 00:38:07.960
+¿Qué función lógica puedo implementar?
+
+00:38:11.586 --> 00:38:13.609
+Puedo implementar un NOT.
+
+00:38:13.629 --> 00:38:15.773
+Pero para hacer eso tengo que hacer un
+truquito.
+
+00:38:15.793 --> 00:38:16.975
+¿Qué es esto?
+
+00:38:19.018 --> 00:38:21.582
+Voy a poner la fuente.
+
+00:38:24.228 --> 00:38:25.109
+Voy a poner
+
+00:38:33.640 --> 00:38:34.602
+dos transistores.
+
+00:38:37.585 --> 00:38:39.187
+De acá es la salida.
+
+00:38:50.883 --> 00:38:52.665
+Y voy a poner uno de cada tipo.
+
+00:38:57.202 --> 00:39:02.369
+Entonces, cuando el voltaje de entrada
+
+00:39:04.091 --> 00:39:05.513
+va hacia la fuente,
+
+00:39:08.037 --> 00:39:09.519
+este transistor de abajo
+
+00:39:10.941 --> 00:39:16.608
+tiene un 1 en su compuerta, por lo tanto
+va a estar conduciendo, y el transistor de
+
+00:39:16.648 --> 00:39:20.854
+arriba va a tener un 0, porque es negado.
+
+00:39:21.335 --> 00:39:26.461
+Este redondito de acá significa que lo voy
+a negar, que es opuesto a lo que estoy
+
+00:39:26.481 --> 00:39:26.922
+haciendo.
+
+00:39:28.032 --> 00:39:32.856
+Como tiene el redondelito, el de arriba,
+cuando esto esté en Vcc, o sea, está en el
+
+00:39:32.936 --> 00:39:36.740
+voltaje de la fuente, el de arriba está
+cortado y el de abajo está conduciendo.
+
+00:39:36.900 --> 00:39:39.622
+Con lo cual, la salida está en qué valor.
+
+00:39:41.424 --> 00:39:43.166
+Como está conduciendo el de abajo,
+
+00:39:45.588 --> 00:39:47.049
+entonces va a estar igual.
+
+00:39:48.651 --> 00:39:53.095
+Esto de aquí es como que fuera un cable,
+como si yo hubiera puesto un cable de acá
+
+00:39:53.195 --> 00:39:53.555
+a acá.
+
+00:39:53.935 --> 00:39:55.697
+Esto es el cero, ¿no?
+
+00:39:55.717 --> 00:39:58.039
+Este simbolito que está acá es el símbolo.
+
+00:39:58.424 --> 00:40:01.788
+del referencial, de la referencia de
+voltaje, cero.
+
+00:40:02.949 --> 00:40:05.612
+Entonces, acá hago VIN,
+
+00:40:07.393 --> 00:40:10.517
+VOUT, cero, VCC.
+
+00:40:10.537 --> 00:40:13.300
+Cuando está en VCC, acabamos de decir que
+está en cero.
+
+00:40:13.420 --> 00:40:17.524
+Y cuando está en cero, acá, esta compuerta
+
+00:40:18.846 --> 00:40:24.271
+no tiene tensión, con lo cual este está
+cortado, no conduce, y el que conduce es
+
+00:40:24.331 --> 00:40:26.794
+el de arriba porque está opuesto.
+
+00:40:27.618 --> 00:40:29.540
+Con lo cual Bout está en BCC.
+
+00:40:31.542 --> 00:40:34.805
+¿Esto qué es?
+
+00:40:34.825 --> 00:40:36.767
+Esto es un NOT, efectivamente.
+
+00:40:53.082 --> 00:40:53.963
+Y si ahora...
+
+00:41:11.577 --> 00:41:13.359
+ahora hago esto por ejemplo
+
+00:41:21.847 --> 00:41:22.487
+ahora puse
+
+00:41:24.229 --> 00:41:26.030
+dos transistores acá abajo
+
+00:41:29.113 --> 00:41:29.574
+que son
+
+00:41:36.260 --> 00:41:39.643
+de los directos y dos transistores acá
+arriba que son de los
+
+00:41:40.703 --> 00:41:42.425
+Negados, los opuestos.
+
+00:41:43.787 --> 00:41:44.768
+Vamos a ver cómo da esto.
+
+00:41:46.130 --> 00:41:47.712
+BA,
+
+00:41:49.314 --> 00:41:53.420
+BB, BA.
+
+00:41:53.440 --> 00:42:00.469
+0, 0, 0, BCC, BCC, 0, BCC,
+
+00:42:00.489 --> 00:42:00.990
+BCC.
+
+00:42:09.593 --> 00:42:11.715
+Vamos a ver, si están los dos en cero.
+
+00:42:11.735 --> 00:42:15.580
+¿No?
+
+00:42:15.600 --> 00:42:19.464
+Este está en cero y este está en cero.
+
+00:42:19.484 --> 00:42:24.210
+Los dos transistores de abajo están...
+
+00:42:24.230 --> 00:42:27.473
+Los dos cortados, no conducen.
+
+00:42:27.494 --> 00:42:31.859
+Y los dos transistores de arriba están
+en...
+
+00:42:31.879 --> 00:42:33.340
+Conducen, están conduciendo.
+
+00:42:34.241 --> 00:42:34.982
+Están activados.
+
+00:42:35.843 --> 00:42:37.525
+Con lo cual, Bout...
+
+00:42:38.500 --> 00:42:41.605
+Es como que tuviera un cable puesto a VCC
+
+00:42:43.067 --> 00:42:47.795
+y entonces está en VCC.
+
+00:42:47.815 --> 00:42:49.037
+Si VA está en cero
+
+00:42:52.342 --> 00:42:53.985
+y BB está en VCC,
+
+00:42:55.447 --> 00:42:56.108
+¿qué sucede?
+
+00:42:57.310 --> 00:43:02.358
+El transistor de acá abajo a la izquierda
+está cortado, pero el transistor que está
+
+00:43:02.598 --> 00:43:05.503
+a la derecha abajo está conduciendo.
+
+00:43:06.850 --> 00:43:08.152
+Como está conduciendo aquí,
+
+00:43:09.635 --> 00:43:15.866
+está este como si tuviera la salida de
+esta Vout, es como que tiene un cable a la
+
+00:43:15.966 --> 00:43:16.908
+tierra, a cero.
+
+00:43:18.510 --> 00:43:24.220
+Y a su vez, como VA está en cero, este de
+acá arriba está cortado, con lo cual
+
+00:43:25.983 --> 00:43:28.929
+lo único que hay es un cable a tierra acá.
+
+00:43:29.189 --> 00:43:30.291
+Entonces está en
+
+00:43:31.693 --> 00:43:32.014
+cero.
+
+00:43:33.293 --> 00:43:37.800
+Por analogía, si está en BCC y en 0, está
+en 0.
+
+00:43:38.541 --> 00:43:44.430
+Y si están ambos en BCC, ambos están
+conduciendo, los de abajo, ambos de arriba
+
+00:43:44.470 --> 00:43:45.491
+están cortados.
+
+00:43:45.511 --> 00:43:47.294
+¿Cuánto está?
+
+00:43:47.314 --> 00:43:47.694
+En 0.
+
+00:43:47.714 --> 00:43:54.104
+¿Qué función es esta?
+
+00:43:54.124 --> 00:43:55.967
+Es el NOT AND.
+
+00:43:55.987 --> 00:43:56.888
+Es una NAND.
+
+00:44:04.512 --> 00:44:06.194
+¿Qué acabamos de demostrar?
+
+00:44:11.902 --> 00:44:12.042
+Exacto.
+
+00:44:12.062 --> 00:44:15.167
+Lo que dijo el compañero es, con esto
+podemos hacer un sistema completo.
+
+00:44:15.187 --> 00:44:15.547
+¿Por qué?
+
+00:44:15.908 --> 00:44:20.434
+Porque, ¿se acuerdan que el NAND, dijimos,
+es un operador lógicamente completo?
+
+00:44:20.474 --> 00:44:22.056
+No precisa otro, con él alcanza.
+
+00:44:23.037 --> 00:44:28.545
+Con lo cual, acabamos de demostrar que con
+transistores FET podemos construir
+
+00:44:30.047 --> 00:44:32.190
+un sistema lógico cualquiera que queramos.
+
+00:44:38.330 --> 00:44:39.892
+A ver.
+
+00:44:40.293 --> 00:44:41.094
+Ah, sí, pará.
+
+00:44:41.114 --> 00:44:44.459
+0, 0, 0, 0, 1.
+
+00:44:44.479 --> 00:44:49.947
+Sí, tenés razón.
+
+00:44:49.967 --> 00:44:50.027
+No.
+
+00:44:50.047 --> 00:44:50.307
+Sí, correcto.
+
+00:44:50.328 --> 00:44:55.916
+Porque el NAND es 0, de ahí a 1, 1, 1 y 0
+al final.
+
+00:44:57.218 --> 00:44:57.879
+Es el NOR.
+
+00:44:57.899 --> 00:44:58.580
+Efectivamente es el NOR.
+
+00:45:00.442 --> 00:45:04.588
+Igual no cambia la conclusión porque el
+NAND y el NOR ambos son lógicamente
+
+00:45:04.688 --> 00:45:05.590
+completos por suerte.
+
+00:45:06.050 --> 00:45:07.813
+Así que la conclusión la mantenemos.
+
+00:45:09.886 --> 00:45:13.952
+¿Ok?
+
+00:45:13.972 --> 00:45:14.072
+Bien.
+
+00:45:14.092 --> 00:45:19.159
+Lo que ha pasado, esto se inventó más o
+menos en la década de 60, en la segunda
+
+00:45:19.239 --> 00:45:20.380
+parte de la década de 60.
+
+00:45:20.400 --> 00:45:20.421
+Y
+
+00:45:22.083 --> 00:45:25.788
+en los principios de 70 es cuando se
+populariza esto y los integrados empiezan
+
+00:45:25.828 --> 00:45:29.713
+a tener cada vez más y más y más
+transistores.
+
+00:45:30.554 --> 00:45:35.281
+Al principio fueron, con aquellas técnicas
+llegábamos a cientos de transistores.
+
+00:45:35.301 --> 00:45:38.205
+Después hubo una mejora de esas técnicas
+llamadas TTL.
+
+00:45:38.607 --> 00:45:45.636
+Con las técnicas TTL llegamos a miles de
+transistores y con las técnicas
+
+00:45:45.857 --> 00:45:50.363
+FET y CMOS y las variantes más modernas
+que básicamente lo que hicieron fue
+
+00:45:50.523 --> 00:45:57.212
+mejorar aún más el comportamiento como
+llave electrónica, es decir, qué tan bueno
+
+00:45:57.612 --> 00:45:58.153
+era eso.
+
+00:46:02.198 --> 00:46:03.400
+Se empezó a poder...
+
+00:46:04.510 --> 00:46:08.535
+construir más y más y más transistores
+dentro de una pastilla.
+
+00:46:11.939 --> 00:46:15.623
+¿O alguien tiene una idea de cuántos
+transistores se ponen en un circuito
+
+00:46:15.663 --> 00:46:16.084
+integrado?
+
+00:46:16.484 --> 00:46:21.550
+Por ejemplo, en un procesador, una CPU,
+Intel i7, por ejemplo.
+
+00:46:22.051 --> 00:46:30.181
+¿Alguien sabe?
+
+00:46:30.201 --> 00:46:32.784
+Eso ya hace unos años.
+
+00:46:32.804 --> 00:46:33.825
+Actualmente,
+
+00:46:35.611 --> 00:46:42.120
+andan entre los 2000 y los 3000 millones
+de transistores en una pastilla
+
+00:46:43.402 --> 00:46:45.385
+de un procesador de los más avanzados de
+Intel.
+
+00:46:46.607 --> 00:46:48.089
+3000 millones de
+
+00:46:49.351 --> 00:46:52.516
+transistores, una cifra realmente muy
+loca.
+
+00:46:54.659 --> 00:46:59.506
+Y hagamos un pequeño paréntesis
+tecnológico ahí para explicar un par de
+
+00:46:59.646 --> 00:47:03.572
+cosas, simplemente para cultura general y
+para que no me rompan las computadoras
+
+00:47:03.632 --> 00:47:04.453
+cuando las compran.
+
+00:47:09.817 --> 00:47:15.265
+Para lograr esto, además de haber
+inventado estos transistores muy efectivos
+
+00:47:15.425 --> 00:47:20.412
+que conducen poco, conducen mucho y cuando
+corta, corta muy bien.
+
+00:47:20.472 --> 00:47:23.196
+O sea, tienen muy poca corriente de fuga,
+lo que se llama.
+
+00:47:24.979 --> 00:47:27.642
+Lo otro que se necesita es hacerlos cada
+vez más chiquitos.
+
+00:47:30.587 --> 00:47:32.009
+Para hacerlos cada vez más chiquitos,
+
+00:47:33.611 --> 00:47:37.016
+hay que entender cómo se fabrica un
+circuito integrado.
+
+00:47:37.396 --> 00:47:39.199
+Un circuito integrado se fabrica
+
+00:47:39.466 --> 00:47:46.435
+en una pieza de silicio que es más o menos
+de este tamaño, es una oblea enorme,
+
+00:47:46.875 --> 00:47:51.181
+redonda, donde de alguna forma se
+
+00:47:52.642 --> 00:47:53.904
+generan muchos chips,
+
+00:47:55.266 --> 00:47:59.671
+decenas, cientos de chips, que luego se
+cortan y se ponen en las cápsulas.
+
+00:48:01.453 --> 00:48:05.338
+Pero para lograr hacer un transistor hay
+que
+
+00:48:06.128 --> 00:48:13.356
+generar ese dopamiento, esa contaminación
+con las distintas sustancias que necesito
+
+00:48:13.756 --> 00:48:19.923
+para generar los sustratos P, los
+sustratos N y para generar las conexiones.
+
+00:48:19.963 --> 00:48:19.983
+Y
+
+00:48:22.946 --> 00:48:23.907
+para hacer eso,
+
+00:48:25.669 --> 00:48:29.954
+lo que se hace básicamente, en términos
+muy simplificados, es
+
+00:48:31.396 --> 00:48:35.460
+hacer pasar un vapor contaminante
+
+00:48:36.200 --> 00:48:37.582
+A través de una rejilla
+
+00:48:38.804 --> 00:48:41.768
+de un metal.
+
+00:48:41.788 --> 00:48:42.629
+¿No?
+
+00:48:42.649 --> 00:48:49.258
+Entonces ponen la plancha de silicio, le
+ponen arriba una especie de rejilla,
+
+00:48:50.179 --> 00:48:55.726
+que está agujereada, o sea una placa
+metálica toda agujereadita, y le tiran un
+
+00:48:55.807 --> 00:48:56.047
+gas.
+
+00:48:56.948 --> 00:48:59.832
+Con eso generan cierta contaminación.
+
+00:49:00.012 --> 00:49:03.878
+Después cambian la rejilla, le tiran otro
+gas y generan la otra contaminación y así
+
+00:49:03.958 --> 00:49:05.600
+siguen.
+
+00:49:05.620 --> 00:49:05.700
+¿No?
+
+00:49:07.267 --> 00:49:12.393
+La clave para poder hacer estos
+transistores más chiquitos es poder hacer
+
+00:49:12.593 --> 00:49:17.439
+esa máscara, esa rejilla de metal, para
+poder hacer la contaminación.
+
+00:49:20.762 --> 00:49:24.667
+Y estamos hablando que para meter 3.000
+millones de transistores en
+
+00:49:26.049 --> 00:49:30.373
+una pastillita que tiene 10 milímetros por
+10 milímetros más o menos,
+
+00:49:31.855 --> 00:49:33.477
+hay que hacer rayitas muy chiquitas, ¿no?
+
+00:49:34.351 --> 00:49:37.494
+Eso se logra con una técnica llamada
+litografía de
+
+00:49:46.502 --> 00:49:46.662
+rayos X.
+
+00:49:46.682 --> 00:49:48.023
+La litografía de rayos X
+
+00:49:50.225 --> 00:49:53.848
+es la que permite hacer esas rayitas lo
+más finas posibles.
+
+00:49:53.868 --> 00:49:59.594
+¿Y qué tan finos se mide a esta altura en
+nanómetros?
+
+00:49:59.614 --> 00:50:03.497
+¿Saben lo que es un nanómetro?
+
+00:50:07.645 --> 00:50:12.711
+Nano es 10 a la menos 9.
+
+00:50:12.731 --> 00:50:15.194
+Estos son 10 a la menos 9 metros.
+
+00:50:16.115 --> 00:50:19.118
+O sea, es un millón de veces más chica que
+un milímetro.
+
+00:50:21.801 --> 00:50:25.005
+Bien chiquito.
+
+00:50:25.025 --> 00:50:29.130
+Lo que ha ido evolucionando la tecnología
+de esto, ha ido evolucionando...
+
+00:50:31.220 --> 00:50:36.145
+Las primeras técnicas que se usaron en los
+primeros 50 integrados tenían del orden de
+
+00:50:36.686 --> 00:50:38.347
+1000 nanómetros, o sea,
+
+00:50:40.790 --> 00:50:42.712
+las rayitas tenían 1000 nanómetros.
+
+00:50:45.295 --> 00:50:50.039
+Hoy una técnica común, o sea, las técnicas
+más habituales de los integrados que están
+
+00:50:50.440 --> 00:50:57.447
+disponibles hoy andan entre 14 a 28
+nanómetros.
+
+00:50:59.131 --> 00:51:01.354
+Y los avanzados están en 10 nanómetros y
+
+00:51:02.576 --> 00:51:05.581
+se va ya a los 5 nanómetros.
+
+00:51:05.601 --> 00:51:13.673
+¿Cuál
+
+00:51:13.693 --> 00:51:14.454
+es el problema que
+
+00:51:15.856 --> 00:51:16.878
+tiene esta situación?
+
+00:51:18.380 --> 00:51:19.061
+Esta situación,
+
+00:51:20.824 --> 00:51:22.827
+este avance, digamos, ha sido...
+
+00:51:24.325 --> 00:51:28.190
+constante a lo largo de la historia, pero
+se está encontrando con algunas
+
+00:51:28.270 --> 00:51:28.911
+restricciones.
+
+00:51:28.931 --> 00:51:32.815
+¿Qué es?
+
+00:51:32.835 --> 00:51:37.261
+¿Alguien sabe cuánto más o menos, cuántos
+átomos entran en un nanómetro?
+
+00:51:37.281 --> 00:51:40.645
+¿Alguna idea?
+
+00:51:43.368 --> 00:51:45.390
+Estamos hablando de átomos, ¿no?
+
+00:51:45.410 --> 00:51:47.373
+La partícula más chiquita que
+
+00:51:50.096 --> 00:51:50.957
+es... 100 más o menos.
+
+00:51:53.468 --> 00:51:55.710
+Pero en realidad son 100.
+
+00:51:57.852 --> 00:52:04.318
+O sea, se están desarrollando técnicas que
+sean capaces de manipular casi a nivel de
+
+00:52:04.378 --> 00:52:04.738
+átomos.
+
+00:52:06.740 --> 00:52:17.550
+Imaginen la complejidad de lo que es esa
+técnica.
+
+00:52:17.590 --> 00:52:19.292
+Esta situación
+
+00:52:21.714 --> 00:52:22.615
+ha generado...
+
+00:52:23.185 --> 00:52:28.410
+lo que yo llamo personalmente una de las
+tantas paradojas del capitalismo.
+
+00:52:30.032 --> 00:52:34.317
+Se supone que el sistema capitalista está
+basado en el concepto de que innovación se
+
+00:52:34.717 --> 00:52:39.682
+ocurre por la competencia, porque hay
+muchos actores compitiendo y entonces
+
+00:52:41.744 --> 00:52:45.829
+el interés de ser mejor para poder ganar
+posiciones de mercado lleva a la
+
+00:52:45.869 --> 00:52:46.289
+innovación.
+
+00:52:47.771 --> 00:52:51.775
+Y por lo tanto la competencia sería la
+base de innovación.
+
+00:52:53.189 --> 00:52:55.933
+En esto no.
+
+00:52:55.953 --> 00:52:57.897
+En esto, para innovar a este nivel, hay
+que concentrar.
+
+00:52:59.639 --> 00:53:04.126
+Y de hecho hay tres fábricas en el mundo
+hoy que son capaces de construir a 10
+
+00:53:04.347 --> 00:53:04.808
+nanómetros.
+
+00:53:05.809 --> 00:53:06.390
+Tres nada más.
+
+00:53:08.393 --> 00:53:12.900
+Hay una creo que en Taiwán, una en Corea y
+la otra no me acuerdo dónde está.
+
+00:53:13.501 --> 00:53:14.543
+La más grande de todas está en Taiwán.
+
+00:53:17.428 --> 00:53:17.728
+Se llama
+
+00:53:19.110 --> 00:53:19.551
+TSMC.
+
+00:53:22.737 --> 00:53:23.378
+Y explica
+
+00:53:24.820 --> 00:53:29.346
+todo este lío geopolítico que hay ahora,
+no sé si han leído por ahí todo el lío de
+
+00:53:29.466 --> 00:53:35.755
+China, el mar de la China, Kosovo, que
+aterrizó la secretaria, perdón, la
+
+00:53:35.835 --> 00:53:40.301
+presidenta de la Cámara del Congreso de
+Estados Unidos, algún lío terrible, los
+
+00:53:40.361 --> 00:53:41.623
+aviones volantes, bueno.
+
+00:53:44.427 --> 00:53:46.810
+Decimos todos que no pase nada con Taiwán,
+
+00:53:48.272 --> 00:53:51.917
+porque si no nos quedamos sin laburo, les
+aviso.
+
+00:53:57.027 --> 00:53:59.270
+¿Tienen idea ustedes cuánto cuesta hoy?
+
+00:53:59.290 --> 00:54:01.833
+¿Por qué ocurre esto?
+
+00:54:02.214 --> 00:54:04.357
+¿Por qué se precisa ese nivel de
+concentración?
+
+00:54:04.377 --> 00:54:08.262
+¿Tienen idea cuánto cuesta armar una
+planta que sea capaz de fabricar
+
+00:54:08.302 --> 00:54:10.124
+transistores de 10 nanómetros?
+
+00:54:10.144 --> 00:54:11.426
+¿Cuánto cuesta?
+
+00:54:14.149 --> 00:54:15.291
+80 mil millones de dólares.
+
+00:54:18.355 --> 00:54:19.496
+Eso le cuesta montar una planta.
+
+00:54:22.340 --> 00:54:26.005
+Si alguno tiene algún cambio chico que le
+sobre, ya saben qué invertir.
+
+00:54:26.795 --> 00:54:31.500
+construyanse una planta de fabricación de
+transistores que les va a ir bárbaro,
+
+00:54:31.520 --> 00:54:35.884
+porque hay solo tres, así que imagínense
+el negocio que tienen de potencial.
+
+00:54:38.146 --> 00:54:42.751
+Bien, este asunto está vinculado también a
+
+00:54:43.992 --> 00:54:48.216
+otro tema que está bueno mencionarlo, es
+la famosa llamada Ley de Moore.
+
+00:54:50.438 --> 00:54:51.239
+El señor Moore
+
+00:54:53.161 --> 00:54:55.283
+es uno de los fundadores de la empresa
+Intel.
+
+00:54:56.258 --> 00:55:02.604
+Y allá por la década del 60, en un momento
+dijo una de esas máximas en una
+
+00:55:02.724 --> 00:55:04.366
+conferencia, se le ocurrió decir
+
+00:55:05.667 --> 00:55:11.112
+que el nivel de integración de los
+circuitos integrados se duplicaba cada dos
+
+00:55:11.192 --> 00:55:11.432
+años
+
+00:55:12.774 --> 00:55:13.755
+o cada 18 meses.
+
+00:55:14.035 --> 00:55:16.837
+Hubo discusiones que decían cada 18 meses,
+cada dos años y demás.
+
+00:55:17.979 --> 00:55:21.322
+Lo cual es muy interesante
+
+00:55:23.083 --> 00:55:24.865
+porque multiplicar por dos...
+
+00:55:26.600 --> 00:55:30.604
+Tiene algo muy interesante, que es 10
+veces multiplico por 2 y estoy
+
+00:55:30.644 --> 00:55:31.465
+multiplicando por 1.000.
+
+00:55:34.569 --> 00:55:39.574
+Entonces, si por ejemplo, para redondear
+la idea y hacerlo más simple, si se
+
+00:55:39.614 --> 00:55:46.562
+duplicara todos los años, en 10 años tengo
+1.000 veces la capacidad que tenía hace 10
+
+00:55:46.602 --> 00:55:51.307
+años.
+
+00:55:51.327 --> 00:55:54.430
+Sí, sí, por eso, simplificé para pasar la
+cuenta, pero serían 20 años.
+
+00:55:55.287 --> 00:55:56.669
+Y en 40 años tengo
+
+00:55:59.934 --> 00:56:04.602
+mil veces eso, con lo cual estoy en un
+millón de veces la capacidad que tenía
+
+00:56:04.702 --> 00:56:05.203
+inicialmente.
+
+00:56:07.887 --> 00:56:12.674
+Esta ley, de alguna manera, rigió la
+industria de la electrónica en los últimos
+
+00:56:12.695 --> 00:56:13.275
+40 años.
+
+00:56:13.295 --> 00:56:17.542
+O sea, desde que el señor Moore se le
+ocurrió decir esto en una conferencia.
+
+00:56:19.645 --> 00:56:23.151
+Porque claramente no es una ley física, es
+una ley económica.
+
+00:56:24.194 --> 00:56:31.161
+Y la industria, una de las principales
+fabricantes era la empresa Intel,
+
+00:56:31.221 --> 00:56:36.687
+que era de este señor, o por lo menos
+formaba parte del directorio,
+
+00:56:38.709 --> 00:56:39.810
+la hizo cumplir.
+
+00:56:39.830 --> 00:56:40.271
+¿Por qué?
+
+00:56:40.291 --> 00:56:43.134
+Porque siempre está bueno saber planificar
+el futuro.
+
+00:56:44.895 --> 00:56:50.842
+Y entonces se puede saber, o era fácil
+predecir para la industria entera, que iba
+
+00:56:50.882 --> 00:56:52.243
+a aparecer dentro de...
+
+00:56:53.084 --> 00:56:55.387
+Dos años, dentro de tres años, dentro de
+cinco años.
+
+00:56:55.407 --> 00:57:01.054
+Y de hecho, los grandes fabricantes
+tienen, por ejemplo, procesadores, tienen
+
+00:57:01.235 --> 00:57:03.277
+dos o tres generaciones ya en diseño.
+
+00:57:04.279 --> 00:57:08.644
+Porque saben la cantidad de transistores
+que van a contar dentro de seis años y
+
+00:57:09.546 --> 00:57:13.170
+saben qué pueden hacer con esos
+transistores y qué pueden diseñar.
+
+00:57:14.092 --> 00:57:17.957
+Y si esperan a tenerlos para diseñar, no
+llegan al tiempo.
+
+00:57:17.977 --> 00:57:19.058
+¿No?
+
+00:57:19.578 --> 00:57:24.024
+Entonces la industria se acomodó con esta
+ley de Moore cumplir con esto a rajatabla.
+
+00:57:27.048 --> 00:57:32.235
+El problema es que cuando apareció esta
+circunstancia acá, de que cada vez se ve
+
+00:57:32.295 --> 00:57:36.801
+más complejo porque nos estamos
+aproximando a manipular átomos, la ley de
+
+00:57:36.881 --> 00:57:43.710
+Moore se dejó de cumplir en los últimos
+años y ya no se duplica cada 18 o 24
+
+00:57:43.790 --> 00:57:46.834
+meses, sino que como que está llegando una
+meseta.
+
+00:57:47.615 --> 00:57:49.197
+Y ahora lo único que...
+
+00:57:49.868 --> 00:57:55.135
+se dice podría salvar a la ley de Moore,
+es que haya un salto tecnológico, que
+
+00:57:55.195 --> 00:57:57.138
+aparezca otra tecnología disruptiva,
+
+00:57:58.339 --> 00:58:01.724
+como ya han habido varios intentos, los
+nanotubos,
+
+00:58:03.586 --> 00:58:09.875
+los dispositivos de tipo nano, ha sido un
+intento, pero como que no cuajó,
+
+00:58:10.595 --> 00:58:14.020
+y ya hay algunas otras técnicas que se
+están estudiando,
+
+00:58:14.557 --> 00:58:19.645
+de usar materiales distintos del silicio
+como base y entonces
+
+00:58:21.007 --> 00:58:26.655
+ya usar otro tipo de técnicas para lograr
+un mayor nivel de integración.
+
+00:58:26.675 --> 00:58:26.695
+Y
+
+00:58:28.378 --> 00:58:32.043
+ni hablar de ya pasar directamente a la
+computación cuántica, que ya estamos
+
+00:58:32.124 --> 00:58:36.030
+cambiando las leyes de la física, o sea,
+ir a otro mundo de las leyes de la física.
+
+00:58:37.131 --> 00:58:40.777
+Y otro comentario que quería hacerles.
+
+00:58:40.797 --> 00:58:42.319
+Ah, lástima que lo borré.
+
+00:58:43.278 --> 00:58:44.720
+Tiene que ver con lo siguiente.
+
+00:58:51.609 --> 00:58:53.531
+¿Qué pasa con estos circuitos?
+
+00:58:56.315 --> 00:59:01.041
+Estos circuitos tienen la gran propiedad,
+la propiedad muy interesante es que cuando
+
+00:59:01.101 --> 00:59:05.486
+están cortados, dijimos transistores, casi
+no conducen en corriente, o sea, no
+
+00:59:05.546 --> 00:59:05.907
+conducen.
+
+00:59:07.849 --> 00:59:11.774
+La compuerta esta casi no conduce en
+corriente, conduce con corrientes muy
+
+00:59:11.814 --> 00:59:12.475
+bajitas.
+
+00:59:13.552 --> 00:59:15.294
+Entonces, cuando está en un estado fijo,
+
+00:59:16.676 --> 00:59:17.337
+no hay corriente.
+
+00:59:19.379 --> 00:59:23.965
+Porque nada, digamos, si bien esto
+conduce, en realidad este transistor
+
+00:59:24.065 --> 00:59:26.428
+conduce, pero no hay nada de consumo de
+ahí.
+
+00:59:26.448 --> 00:59:31.874
+Entonces, las cosas ocurren por un
+equilibrio electrostático casi.
+
+00:59:34.117 --> 00:59:36.039
+Pero, ¿qué pasa en las transiciones?
+
+00:59:37.000 --> 00:59:38.462
+Las transiciones...
+
+00:59:39.269 --> 00:59:45.518
+Cuando yo cambio, por ejemplo, el B sub A
+lo cambio de 0 a 1, nunca lo puedo cambiar
+
+00:59:45.598 --> 00:59:45.878
+así.
+
+00:59:47.360 --> 00:59:52.748
+La otra cosa que tenemos que saber es que
+el mundo real, el mundo físico, no tolera
+
+00:59:52.768 --> 00:59:53.769
+cambios instantáneos.
+
+00:59:55.832 --> 00:59:57.495
+Nada cambia en un instante.
+
+01:00:00.339 --> 01:00:02.041
+El cambio, si uno lo mira con lupa,
+
+01:00:03.543 --> 01:00:03.904
+es así.
+
+01:00:06.768 --> 01:00:08.550
+Y cuando pasa de alto a bajo,
+
+01:00:09.914 --> 01:00:10.375
+Es así.
+
+01:00:11.857 --> 01:00:16.142
+Esto puede ser tan chiquito como quiero,
+esto puede ser un nanosegundo, puede ser
+
+01:00:16.262 --> 01:00:20.588
+un picosegundo, puede ser cualquier cosa
+chiquita, pero nunca cero.
+
+01:00:21.829 --> 01:00:24.313
+El tiempo que demora en subir o bajar.
+
+01:00:26.355 --> 01:00:27.737
+¿Qué pasa en ese tiempo?
+
+01:00:28.678 --> 01:00:29.539
+En ese tiempo,
+
+01:00:31.201 --> 01:00:33.204
+las voltajes van a estar en esta zona,
+
+01:00:34.746 --> 01:00:35.567
+en el medio.
+
+01:00:36.188 --> 01:00:41.373
+Y los voltajes en el medio hacen que estos
+aparatitos queden en el medio.
+
+01:00:43.675 --> 01:00:46.897
+Queden en una situación en que conducen y
+no conducen.
+
+01:00:47.398 --> 01:00:48.979
+Conclusión, conducen un poquito.
+
+01:00:51.902 --> 01:00:58.668
+Ofrecen cierta resistencia al pasaje de la
+corriente, por eso no conducen a full, a
+
+01:00:59.349 --> 01:00:59.989
+toda
+
+01:01:02.551 --> 01:01:04.473
+la posibilidad, sino que conducen un
+poquito.
+
+01:01:04.493 --> 01:01:05.554
+¿Y eso qué genera?
+
+01:01:07.205 --> 01:01:10.129
+Resistencia, corriente, calor.
+
+01:01:12.633 --> 01:01:19.703
+Entonces, estos circuitos hechos con
+transistores FET generan calor al momento
+
+01:01:19.803 --> 01:01:25.412
+de conmutar, al momento que yo cambio de 0
+a 1 las cosas o de 1 a 0.
+
+01:01:29.658 --> 01:01:30.299
+Y lo que es peor,
+
+01:01:32.622 --> 01:01:36.688
+cuanto más rápido yo quiera hacerlos
+cambiar, ¿qué sucede?
+
+01:01:37.782 --> 01:01:40.265
+más veces voy a estar en esta situación.
+
+01:01:42.187 --> 01:01:46.331
+Entonces, la cantidad de calor que yo
+genero en estos circuitos
+
+01:01:47.793 --> 01:01:51.396
+va a depender de qué tan rápido los haga
+cambiar.
+
+01:01:52.938 --> 01:01:55.060
+Ese qué tan rápido los haga cambiar.
+
+01:01:55.561 --> 01:01:58.724
+Después vamos a volver sobre esto más
+adelante, pero conceptualmente ustedes que
+
+01:01:58.744 --> 01:02:01.727
+ya estén más o menos familiarizados con
+los términos que se usan en las
+
+01:02:01.767 --> 01:02:02.328
+computadoras.
+
+01:02:02.348 --> 01:02:05.451
+¿Qué tan rápido cambia?
+
+01:02:05.471 --> 01:02:06.152
+¿De qué depende?
+
+01:02:10.334 --> 01:02:15.580
+la frecuencia de que es el reloj de la
+máquina, que es el parámetro que dice en
+
+01:02:15.660 --> 01:02:22.889
+este CPU es de 2.2 gigahertz, este de 3
+gigahertz, este de no sé qué.
+
+01:02:22.909 --> 01:02:24.071
+Esos gigahertz
+
+01:02:25.532 --> 01:02:29.998
+son la frecuencia a la cual yo hago
+cambiar a los procesadores.
+
+01:02:32.020 --> 01:02:33.422
+Entonces, ¿cuál es la conclusión?
+
+01:02:34.972 --> 01:02:41.400
+La conclusión es que a la vez que yo subo
+la frecuencia, subo el calor, y
+
+01:02:42.622 --> 01:02:45.085
+si subo mucho la frecuencia, ¿qué puedo
+hacer?
+
+01:02:48.149 --> 01:02:49.791
+Puedo derretir el procesador.
+
+01:02:49.811 --> 01:02:52.515
+¿Por qué?
+
+01:02:52.535 --> 01:02:58.563
+Porque si la disipación del calor no es
+suficiente, la temperatura empieza a
+
+01:02:58.643 --> 01:02:59.123
+subir, y
+
+01:03:00.385 --> 01:03:03.409
+si llego al punto de fusión del silicio,
+se funde.
+
+01:03:06.680 --> 01:03:07.701
+Ese es el riesgo de
+
+01:03:09.403 --> 01:03:11.306
+las técnicas llamadas de overclocking.
+
+01:03:13.148 --> 01:03:19.736
+Seguramente alguno de ustedes, si es medio
+aficionado a las computadoras, estará
+
+01:03:19.796 --> 01:03:23.120
+tentado siempre de sacarle un poco más de
+provecho al CPU que compré.
+
+01:03:23.220 --> 01:03:26.004
+Me compro uno de tres y lo hago trabajar a
+cuatro y anda más rápido.
+
+01:03:28.106 --> 01:03:28.587
+Bien.
+
+01:03:31.469 --> 01:03:37.235
+Tanto fue la industria, tanto los
+usuarios, especialmente los usuarios con
+
+01:03:37.255 --> 01:03:42.360
+cierto conocimiento, abusaron de eso, que
+los fabricantes de las computadoras, de
+
+01:03:42.380 --> 01:03:45.442
+las motherboards y demás, hicieron
+técnicas para que se haga de forma segura.
+
+01:03:46.463 --> 01:03:50.187
+Porque la cantidad de procesadores que
+quemó la gente robando el overclocking,
+
+01:03:51.448 --> 01:03:52.129
+no tiene nombre.
+
+01:03:52.149 --> 01:03:54.091
+¿Por qué?
+
+01:03:54.111 --> 01:03:58.455
+Porque hay un truco en todo esto que es,
+los fabricantes...
+
+01:03:59.296 --> 01:04:06.164
+Cuando te diseñan los integrados, los
+prueban y ven cómo quedaron, porque
+
+01:04:06.404 --> 01:04:07.786
+no siempre están todos iguales.
+
+01:04:08.026 --> 01:04:10.990
+Entonces te los califican en función de
+
+01:04:12.572 --> 01:04:13.533
+unos test que le hacen.
+
+01:04:14.914 --> 01:04:17.657
+Pero para tener cuidado, se cuidan.
+
+01:04:18.018 --> 01:04:25.086
+Y entonces un integrado que banca,
+pongámosle 3.8 GHz, te lo marcan como
+
+01:04:25.146 --> 01:04:25.827
+que es de 3 GHz.
+
+01:04:27.410 --> 01:04:31.937
+Y la gente empezó a conocer eso y entonces
+empezó a darle al máximo.
+
+01:04:34.040 --> 01:04:36.163
+Pagás por uno de tres y lo usás a tres con
+ocho.
+
+01:04:36.643 --> 01:04:37.985
+Y no pagás por el tres con ocho.
+
+01:04:38.226 --> 01:04:40.769
+Y si pagabas por el tres con ocho, lo
+podrías usar a cuatro y pico.
+
+01:04:43.453 --> 01:04:44.314
+Pero ¿cuál es el problema?
+
+01:04:45.156 --> 01:04:48.861
+El problema es que si uno se pasa de
+rosca...
+
+01:04:50.984 --> 01:04:55.911
+La temperatura interior, o sea, el diseño
+de disipación de calor que tiene el
+
+01:04:55.971 --> 01:05:01.438
+integrado, no aguanta tanta frecuencia y
+se termina quemando.
+
+01:05:02.699 --> 01:05:03.721
+Entonces, si alguna vez
+
+01:05:05.683 --> 01:05:11.431
+se les quema un CPU, espero no les pase,
+puede haber clocking, acuérdense por qué
+
+01:05:11.511 --> 01:05:12.953
+es.
+
+01:05:12.973 --> 01:05:17.419
+La culpa la tiene el calor que genera la
+transición.
+
+01:05:18.921 --> 01:05:19.742
+Bien, bueno.
+
+01:05:37.711 --> 01:05:38.612
+¿Se entendió?
+
+01:05:38.632 --> 01:05:39.253
+¿Alguna pregunta?
+
+01:05:40.535 --> 01:05:42.117
+Esto es mucha cultura general, aviso.
+
+01:05:43.278 --> 01:05:45.421
+Y ahora nos vamos a olvidar del hardware,
+nos vamos a olvidar del transistor, nos
+
+01:05:45.441 --> 01:05:49.306
+vamos a olvidar de la frecuencia, todo eso
+nos vamos a olvidar.
+
+01:05:49.446 --> 01:05:52.350
+Y vamos a pasarlo de vuelta al mundo
+lógico, que es mucho más confortable.
+
+01:05:53.892 --> 01:05:55.534
+Pero no sé si tienen alguna pregunta,
+alguna duda.
+
+01:05:57.157 --> 01:05:58.518
+No asesoren overclocking, aviso.
+
+01:05:59.600 --> 01:06:01.883
+Yo los uso a la velocidad que me le dicen
+fabricante.
+
+01:06:03.305 --> 01:06:04.326
+Soy muy conservado en eso.
+
+01:06:06.719 --> 01:06:14.270
+Bien, entonces vamos a seguir ahora y
+vamos a presentarles
+
+01:06:14.891 --> 01:06:15.532
+las llamadas
+
+01:06:17.374 --> 01:06:18.676
+compuertas lógicas.
+
+01:06:26.728 --> 01:06:33.638
+Las compuertas lógicas son circuitos
+electrónicos hechos con transistores.
+
+01:06:34.765 --> 01:06:40.293
+que implementan las operaciones booleanas
+básicas AND, OR, NOT, EXOR,
+
+01:06:41.755 --> 01:06:42.677
+NAND, NOR
+
+01:06:46.142 --> 01:06:52.071
+y se usan para quedarnos con el
+comportamiento lógico y olvidarnos del
+
+01:06:52.551 --> 01:06:53.753
+comportamiento electrónico.
+
+01:06:54.560 --> 01:06:58.023
+Vamos a dejar de hablar en general de
+corrientes y de voltaje.
+
+01:06:58.143 --> 01:07:03.108
+Voltaje, bueno, no tanto, pero vamos a
+movernos en un mundo de ceros y unos y en
+
+01:07:03.188 --> 01:07:05.410
+un mundo en el cual no voy a dibujar los
+transistores.
+
+01:07:06.071 --> 01:07:10.035
+No voy a hacer cada vez que tenga que
+hacer una compuerta dibujar lo que acabo
+
+01:07:10.095 --> 01:07:11.456
+de hacer para escribir un NOR.
+
+01:07:12.737 --> 01:07:16.221
+Y entonces vamos a usar unos símbolos que
+van a representar
+
+01:07:17.782 --> 01:07:21.966
+a ese conjunto de transistores que preciso
+para implementar cada función.
+
+01:07:22.887 --> 01:07:23.908
+Y así tenemos.
+
+01:07:25.542 --> 01:07:27.364
+que este es el símbolo clásico de
+
+01:07:30.748 --> 01:07:37.797
+si esto es A y esto B, esto es A and B, si
+anoto
+
+01:07:37.857 --> 01:07:38.858
+como se anota en C,
+
+01:07:43.965 --> 01:07:44.285
+es el ampersand.
+
+01:07:44.305 --> 01:07:46.808
+Este símbolo es para la OR,
+
+01:08:07.004 --> 01:08:08.006
+Este símbolo
+
+01:08:14.537 --> 01:08:27.099
+es para el NOT.
+
+01:08:27.119 --> 01:08:27.961
+Este símbolo
+
+01:08:30.986 --> 01:08:32.168
+es para la identidad.
+
+01:08:36.940 --> 01:08:40.083
+En realidad, desde el punto de vista
+lógico no sirve para nada,
+
+01:08:41.464 --> 01:08:45.888
+pero desde el punto de vista eléctrico
+puede servir porque a veces hay que
+
+01:08:46.008 --> 01:08:52.675
+reconstruir las señales, hay que darle
+mayor, digamos, potencia eléctrica a las
+
+01:08:52.735 --> 01:08:53.155
+señales.
+
+01:08:53.175 --> 01:08:56.919
+Y después también vamos a usarlo para otra
+característica que vamos a ver un poquito
+
+01:08:56.939 --> 01:08:58.480
+más adelante, la clase que viene.
+
+01:09:01.163 --> 01:09:03.825
+Como podrán observar,
+
+01:09:04.480 --> 01:09:09.868
+La diferencia entre la identidad y la
+negación es este circulito en el símbolo.
+
+01:09:09.888 --> 01:09:16.777
+Y de hecho a partir de ahí fabrico este.
+
+01:09:21.164 --> 01:09:22.325
+Que es el NAND.
+
+01:09:26.131 --> 01:09:31.939
+Y fabrico este símbolo.
+
+01:09:34.653 --> 01:09:41.362
+que es el NOR.
+
+01:09:41.382 --> 01:09:45.027
+Y finalmente la otra comporta básica que
+tiene símbolo especial
+
+01:09:52.257 --> 01:09:52.457
+es
+
+01:09:57.043 --> 01:09:57.724
+el EXOR.
+
+01:10:02.463 --> 01:10:05.988
+No me acuerdo del C, creo que es el
+techito, ¿no?
+
+01:10:06.008 --> 01:10:14.340
+La duda no la pongo.
+
+01:10:14.360 --> 01:10:14.440
+¿Ok?
+
+01:10:14.460 --> 01:10:15.001
+Entonces,
+
+01:10:18.886 --> 01:10:25.175
+estas líneas vienen a representar los
+cablecitos de unión para
+
+01:10:26.016 --> 01:10:26.397
+llevar
+
+01:10:28.800 --> 01:10:29.922
+cada una de esas...
+
+01:10:30.577 --> 01:10:35.804
+entradas o salidas a conectarse con otras
+entradas o salidas y poder armar los
+
+01:10:35.844 --> 01:10:38.949
+circuitos que van a representar las
+funciones.
+
+01:10:40.391 --> 01:10:42.694
+Porque si yo conecto, no sé, la salida
+
+01:10:44.216 --> 01:10:51.246
+de esta salida acá, la conecto a su vez a
+una OR con otra variable C, tendré A, NAND
+
+01:10:51.266 --> 01:10:52.267
+B, OR C.
+
+01:10:53.890 --> 01:10:58.596
+Y así voy a ir construyendo los distintos
+tipos de circuitos.
+
+01:10:58.857 --> 01:10:59.858
+Vamos a un ejemplo.
+
+01:11:02.217 --> 01:11:10.773
+Vamos
+
+01:11:10.793 --> 01:11:19.209
+a ver un circuito que ustedes conocen y
+después le ponemos el nombre.
+
+01:11:19.229 --> 01:11:20.952
+Ya estuvimos viendo este.
+
+01:11:39.680 --> 01:11:44.794
+Te da 0, 0, 0, 1, 0, 1, 1, 1.
+
+01:11:44.814 --> 01:11:49.546
+¿Se acuerdan que este es el circuito que
+vimos de ejemplo la vez pasada?
+
+01:11:50.970 --> 01:11:54.820
+Si tuvieran que poner un nombre al
+circuito este, ¿qué nombre le pondrían?
+
+01:12:11.422 --> 01:12:12.243
+¿Ninguno se le ocurre?
+
+01:12:14.346 --> 01:12:14.946
+Mayoría.
+
+01:12:14.966 --> 01:12:22.756
+¿Por qué?
+
+01:12:22.776 --> 01:12:22.916
+Exacto.
+
+01:12:22.936 --> 01:12:26.781
+La salida es uno si hay mayoría de unos
+presente en las entradas.
+
+01:12:27.622 --> 01:12:28.323
+En las tres entradas.
+
+01:12:28.624 --> 01:12:30.826
+Efectivamente se llama mayoría.
+
+01:12:30.846 --> 01:12:31.767
+No es un circuito para votar.
+
+01:12:31.787 --> 01:12:33.910
+¿No?
+
+01:12:33.930 --> 01:12:34.611
+Gana la mayoría.
+
+01:12:39.940 --> 01:12:40.761
+Bien.
+
+01:12:40.781 --> 01:12:42.744
+¿Se acuerdan cómo era este circuito?
+
+01:12:42.764 --> 01:12:45.928
+¿Cómo habíamos llegado a la expresión
+mínima de este circuito?
+
+01:12:47.250 --> 01:12:47.871
+¿Cuánto daba?
+
+01:12:50.855 --> 01:12:50.995
+Exacto.
+
+01:12:51.015 --> 01:12:56.283
+La mayoría era AB más AC más PC.
+
+01:12:58.486 --> 01:13:05.175
+Esto era lo que se resultaba de aplicar el
+diagrama de Carnot a este circuito.
+
+01:13:05.215 --> 01:13:07.759
+Lo vimos en la clase pasada y llegamos a
+esa expresión mínima.
+
+01:13:08.660 --> 01:13:09.441
+Por tanto...
+
+01:13:10.079 --> 01:13:11.541
+Para construir este circuito
+
+01:13:14.605 --> 01:13:15.867
+necesito tres ANDs
+
+01:13:17.609 --> 01:13:19.251
+y necesito una OR
+
+01:13:20.913 --> 01:13:21.834
+de tres entradas
+
+01:13:23.977 --> 01:13:27.242
+que va a recibir las salidas de las tres
+ANDs.
+
+01:13:28.343 --> 01:13:29.785
+Y aquí voy a tener
+
+01:13:31.127 --> 01:13:36.514
+la entrada A, voy a tener la entrada B, A
+y B.
+
+01:13:37.315 --> 01:13:38.196
+Acá voy a tener...
+
+01:13:38.648 --> 01:13:43.756
+La entrada A y la entrada C. Y acá voy a
+tener
+
+01:13:45.619 --> 01:13:48.263
+la entrada B y voy a tener
+
+01:13:50.286 --> 01:13:51.408
+la entrada C.
+
+01:13:53.631 --> 01:13:59.380
+Cuando yo hago este puntito así relleno,
+está diciendo que esto que viene acá, este
+
+01:13:59.480 --> 01:14:06.251
+cable, digamos que une la entrada con la
+entrada de esta AND, también va
+
+01:14:06.531 --> 01:14:07.052
+a esta AND.
+
+01:14:08.163 --> 01:14:12.508
+Es como que yo agarrara y atara el
+cablecito, lo soldara.
+
+01:14:14.270 --> 01:14:18.535
+Entonces, esta es la función mayoría
+representada
+
+01:14:20.197 --> 01:14:21.999
+con las comportas lógicas.
+
+01:14:22.440 --> 01:14:28.287
+Piensen que esto, por lo que vimos recién,
+se puede construir en hardware.
+
+01:14:28.307 --> 01:14:34.474
+Yo puedo construir un circuito de hardware
+que permita votar y definir la mayoría.
+
+01:14:36.462 --> 01:14:40.647
+Y acá, por ejemplo, le pongo una lucesita
+que prende si las tres entradas cumplen la
+
+01:14:40.727 --> 01:14:41.468
+regla de la mayoría.
+
+01:14:43.711 --> 01:14:45.092
+Y lo hago por hardware.
+
+01:14:45.833 --> 01:14:49.738
+Solamente que acá me estoy olvidando,
+estoy abstrayendo de los transistores y
+
+01:14:49.798 --> 01:14:51.560
+todas esas cosas que están adentro.
+
+01:14:52.481 --> 01:14:57.347
+Y estoy usando este símbolo lógico para
+representar un circuito.
+
+01:14:58.088 --> 01:15:00.691
+O sea, esto es una forma de
+
+01:15:02.013 --> 01:15:03.735
+dibujar circuitos electrónicos.
+
+01:15:05.048 --> 01:15:08.293
+con la particularidad que son circuitos
+lógicos, o sea que trabajan solamente
+
+01:15:08.313 --> 01:15:09.034
+entre 0 y 1.
+
+01:15:14.862 --> 01:15:15.924
+Vamos a ver otro ejemplo
+
+01:15:18.107 --> 01:15:19.529
+para aproximarnos a la idea
+
+01:15:20.811 --> 01:15:31.166
+que quiero transmitirles, que
+
+01:15:31.187 --> 01:15:33.570
+es cómo construyo este tipo de circuitos.
+
+01:15:34.495 --> 01:15:37.458
+Y capaz que ahora primero tenemos que
+
+01:15:39.680 --> 01:15:42.502
+explicar por qué se llaman circuitos
+combinatorios.
+
+01:15:44.144 --> 01:15:48.508
+Se llaman circuitos combinatorios porque
+la salida del circuito
+
+01:15:49.769 --> 01:15:54.794
+depende de la combinación de sus entradas
+y nada más que de la combinación de sus
+
+01:15:54.854 --> 01:15:55.234
+entradas.
+
+01:15:57.436 --> 01:16:02.621
+Esto que este nada más que acabo de decir
+que parece de pedo gruyo en esta
+
+01:16:02.781 --> 01:16:03.422
+situación,
+
+01:16:03.723 --> 01:16:07.808
+van a ver que después, digamos, hay otros
+circuitos, otro tipo de circuitos que no
+
+01:16:07.908 --> 01:16:08.709
+cumplen con esa propiedad.
+
+01:16:09.990 --> 01:16:13.815
+Por eso recalco, los circuitos
+combinatorios son aquellos en los cuales
+
+01:16:13.935 --> 01:16:17.559
+la salida depende solamente del valor
+actual, de la combinación de valores
+
+01:16:17.599 --> 01:16:18.561
+actuales de sus entradas.
+
+01:16:18.581 --> 01:16:18.601
+Y
+
+01:16:21.064 --> 01:16:22.906
+eso es un circuito combinatorio.
+
+01:16:22.926 --> 01:16:25.108
+El circuito mayoría es un circuito
+combinatorio.
+
+01:16:25.128 --> 01:16:28.633
+¿Y cómo hacemos para
+
+01:16:30.575 --> 01:16:31.536
+diseñar
+
+01:16:32.630 --> 01:16:36.716
+¿Cómo podemos construir circuitos
+combinatorios?
+
+01:16:40.362 --> 01:16:41.804
+Piensen cómo construimos
+
+01:16:43.006 --> 01:16:44.008
+el circuito mayoría.
+
+01:16:44.048 --> 01:16:46.612
+Acabamos de hacer el circuito.
+
+01:16:46.632 --> 01:16:48.955
+¿Cómo llegamos a él?
+
+01:16:51.499 --> 01:16:53.062
+Una parte la hicimos en la clase pasada.
+
+01:16:54.864 --> 01:16:59.852
+Tomamos la tabla de verdad que quiero
+implementar en el circuito.
+
+01:17:01.503 --> 01:17:02.564
+¿Qué hice con la tabla de verdad?
+
+01:17:04.446 --> 01:17:10.031
+La llevé a una expresión booleana mínima
+usando
+
+01:17:11.433 --> 01:17:13.294
+Carnot.
+
+01:17:13.314 --> 01:17:17.098
+Y una vez que llegué a esa expresión
+booleana mínima, dibujé el circuito
+
+01:17:17.318 --> 01:17:17.899
+resultante.
+
+01:17:21.943 --> 01:17:27.308
+Y otro punto importante antes de pasar
+también al siguiente ejemplo es...
+
+01:17:27.997 --> 01:17:33.443
+Vamos a explicar por qué la clase pasada
+dijimos que los diagramas de Carnot
+
+01:17:33.703 --> 01:17:37.767
+permitían hacer un circuito mínimo en dos
+niveles.
+
+01:17:39.389 --> 01:17:44.735
+Dos niveles significa...
+
+01:17:44.755 --> 01:17:46.376
+Son las compuertas
+
+01:17:47.598 --> 01:17:52.803
+que cualquier entrada debe recorrer para
+llegar a incidir en la salida.
+
+01:17:54.184 --> 01:17:56.687
+Entonces, la entrada A.
+
+01:17:57.460 --> 01:18:04.867
+para impactar en la salida M, pasa por
+este
+
+01:18:04.947 --> 01:18:09.211
+nivel de comportas AND y pasa por este
+nivel de comporta OR.
+
+01:18:10.192 --> 01:18:16.558
+O sea, necesita en cualquier caso pasar
+por dos comportas para afectar a la
+
+01:18:16.618 --> 01:18:16.958
+salida,
+
+01:18:18.200 --> 01:18:21.963
+para tener incidencia en la salida.
+
+01:18:21.983 --> 01:18:23.685
+¿Se entiende?
+
+01:18:23.705 --> 01:18:27.248
+Por eso es que se habla de mínimo en dos
+niveles.
+
+01:18:27.852 --> 01:18:34.078
+En un rato vamos a ver que no siempre el
+circuito mínimo en dos niveles es mínimo,
+
+01:18:34.579 --> 01:18:37.221
+en el sentido de la cantidad de hardware
+que utiliza.
+
+01:18:39.083 --> 01:18:40.164
+Vamos a verlo más adelante.
+
+01:18:40.685 --> 01:18:42.146
+Pero por ahora quédense
+
+01:18:43.448 --> 01:18:45.330
+con estas dos aclaraciones.
+
+01:18:45.350 --> 01:18:46.611
+¿Por qué se llaman combinatorios?
+
+01:18:46.631 --> 01:18:49.534
+Y ¿por qué Carnot minimiza en dos niveles?
+
+01:18:50.014 --> 01:18:51.776
+Es por esta razón.
+
+01:18:51.796 --> 01:18:52.277
+Y ahora sí,
+
+01:18:53.578 --> 01:18:54.279
+lo prometido.
+
+01:18:55.880 --> 01:18:57.522
+Vamos al circuito
+
+01:18:59.206 --> 01:19:00.707
+semisumador
+
+01:19:05.692 --> 01:19:05.892
+de 2 bits.
+
+01:19:05.912 --> 01:19:07.674
+Un circuito semisumador de 2 bits
+
+01:19:09.115 --> 01:19:13.459
+es aquel que implementa la suma binaria
+sin acarreo.
+
+01:19:14.960 --> 01:19:19.624
+O sea, no acepta ni acarreo de entrada ni
+acepta ni me da el acarreo de salida.
+
+01:19:20.405 --> 01:19:23.467
+Me da simplemente el resultado de sumar 2
+bits con 2 bits.
+
+01:19:26.390 --> 01:19:26.470
+¿Ok?
+
+01:19:26.490 --> 01:19:28.572
+Entonces, si yo imaginara el circuito
+
+01:19:28.889 --> 01:19:31.273
+¿Cuántas entradas va a tener ese circuito?
+
+01:19:32.975 --> 01:19:34.177
+Va a tener cuatro entradas.
+
+01:19:35.239 --> 01:19:40.667
+Dos correspondientes al operador A y dos
+correspondientes al operador B.
+
+01:19:40.687 --> 01:19:44.112
+¿Cuántas salidas?
+
+01:19:44.132 --> 01:19:45.054
+Una.
+
+01:19:45.074 --> 01:19:49.661
+La suma.
+
+01:19:49.681 --> 01:19:49.841
+¿Verdad?
+
+01:19:49.861 --> 01:19:50.001
+Perdón.
+
+01:19:50.021 --> 01:19:50.121
+Dos.
+
+01:19:50.141 --> 01:19:52.645
+Una salida con dos bits de salida.
+
+01:19:52.665 --> 01:19:54.568
+O sea, una salida compuesta por dos.
+
+01:19:54.608 --> 01:19:57.833
+Entonces, hagamos la tabla de verdad.
+
+01:19:58.319 --> 01:19:59.000
+Que sería
+
+01:20:01.102 --> 01:20:05.327
+A1, A0, B1, B0
+
+01:20:07.890 --> 01:20:08.491
+y sería
+
+01:20:09.853 --> 01:20:11.394
+S1, S0.
+
+01:20:12.756 --> 01:20:27.313
+Entonces sería 0000, 0001, 0010, 0011,
+0100.
+
+01:20:29.538 --> 01:20:31.442
+0 1 0 1.
+
+01:20:31.462 --> 01:20:33.846
+0 1 1 0.
+
+01:20:34.107 --> 01:20:35.750
+0 1 1 1.
+
+01:20:36.071 --> 01:20:37.113
+No
+
+01:20:38.375 --> 01:20:40.159
+sé si va a entrar todo, pero vamos a
+probar.
+
+01:20:40.179 --> 01:20:40.199
+1
+
+01:20:41.401 --> 01:20:42.824
+0 0 0.
+
+01:20:42.844 --> 01:20:44.367
+1 0 0 1.
+
+01:20:44.387 --> 01:20:46.451
+1 0 1 0.
+
+01:20:46.471 --> 01:20:48.475
+1 0.
+
+01:20:49.282 --> 01:21:00.558
+0,
+
+01:21:00.578 --> 01:21:01.619
+1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0 y 1,
+1, 1, 1.
+
+01:21:01.639 --> 01:21:03.702
+Y entonces, ¿las salidas cómo serán?
+
+01:21:05.244 --> 01:21:09.290
+Bueno, si tengo 0, 0 más 0, 0 es,
+obviamente, 0, 0.
+
+01:21:09.390 --> 01:21:15.178
+0, 0 más 0, 1 es 0, 1.
+
+01:21:15.198 --> 01:21:17.061
+0, 0 más 1, 0 es...
+
+01:21:18.914 --> 01:21:24.760
+0, 0 más 1, 1 es 1, 1.
+
+01:21:24.780 --> 01:21:26.462
+0, 1 más 0, 0 es
+
+01:21:28.203 --> 01:21:28.744
+0, 1.
+
+01:21:29.745 --> 01:21:30.946
+0, 1 más 0, 1.
+
+01:21:30.966 --> 01:21:32.908
+1, 0.
+
+01:21:33.969 --> 01:21:35.410
+0, 1 más 1, 0.
+
+01:21:35.430 --> 01:21:38.433
+1, 1.
+
+01:21:38.453 --> 01:21:39.495
+0, 1 más 1, 1.
+
+01:21:39.515 --> 01:21:43.739
+0, 0.
+
+01:21:43.759 --> 01:21:43.999
+1,
+
+01:21:46.522 --> 01:21:48.043
+0, 0, 0.
+
+01:21:49.778 --> 01:21:50.259
+10
+
+01:21:51.700 --> 01:21:52.421
+más 01, 11.
+
+01:21:52.441 --> 01:21:56.827
+10 más 10, 00.
+
+01:21:57.988 --> 01:22:01.893
+10 más 11, 01.
+
+01:22:01.913 --> 01:22:07.961
+11 más 00, 11.
+
+01:22:07.981 --> 01:22:12.867
+11 más 01,
+
+01:22:20.255 --> 01:22:20.876
+0, 0.
+
+01:22:22.679 --> 01:22:28.788
+1, 0 es.
+
+01:22:28.808 --> 01:22:29.089
+¿No?
+
+01:22:29.189 --> 01:22:29.890
+Y 1, 1 más 1, 0.
+
+01:22:29.910 --> 01:22:35.479
+0, 1.
+
+01:22:35.499 --> 01:22:36.440
+Y 1, 1 más 1, 1.
+
+01:22:36.460 --> 01:22:45.975
+1, 0.
+
+01:22:55.709 --> 01:22:56.150
+Perdón, sí.
+
+01:22:56.550 --> 01:23:00.897
+El tercero de abajo, este de acá.
+
+01:23:00.917 --> 01:23:01.619
+1, 1.
+
+01:23:02.861 --> 01:23:10.192
+Sí,
+
+01:23:10.212 --> 01:23:10.573
+tenés razón, 0, 0.
+
+01:23:10.593 --> 01:23:14.179
+No, a ver, porque esto es 3 más 3, te da
+6, que es 1, 1, 0.
+
+01:23:17.404 --> 01:23:17.464
+Ah.
+
+01:23:25.443 --> 01:23:30.671
+Ahí le pusimos el carry.
+
+01:23:30.691 --> 01:23:31.472
+Vamos a ver el carry.
+
+01:23:32.373 --> 01:23:33.495
+Con el carry lo arreglamos.
+
+01:23:36.860 --> 01:23:46.153
+Cero, cero, cero, cero, cero, cero,
+
+01:23:46.173 --> 01:23:48.877
+cero.
+
+01:23:48.897 --> 01:23:52.362
+Y acá esto es uno.
+
+01:23:53.152 --> 01:23:59.960
+acá es 0, acá es 0, acá es
+
+01:24:01.021 --> 01:24:01.261
+1,
+
+01:24:02.803 --> 01:24:03.644
+acá
+
+01:24:07.028 --> 01:24:08.309
+es 1,
+
+01:24:09.650 --> 01:24:11.352
+acá es 0,
+
+01:24:13.194 --> 01:24:20.863
+acá es 1, acá es 1 y acá es 1.
+
+01:24:27.593 --> 01:24:36.343
+Bien.
+
+01:24:36.363 --> 01:24:41.049
+Corrijo lo que dije al principio, porque
+el semisumado este en realidad no tiene
+
+01:24:41.129 --> 01:24:44.633
+carrie de entrada, pero tiene carrie de
+salida, que es la última columna que
+
+01:24:44.673 --> 01:24:45.033
+pusimos.
+
+01:24:46.575 --> 01:24:48.157
+Entonces, ¿cómo hacemos el circuito?
+
+01:24:48.177 --> 01:24:49.899
+¿Cómo construimos el circuito?
+
+01:24:51.000 --> 01:24:52.322
+Y bueno, vamos a tener que
+
+01:24:54.564 --> 01:24:56.807
+hacer los diagramas de Carnot.
+
+01:24:57.293 --> 01:24:58.254
+correspondientes
+
+01:24:59.916 --> 01:25:00.097
+a
+
+01:25:02.820 --> 01:25:04.503
+las tres funciones que tengo.
+
+01:25:04.763 --> 01:25:10.430
+Tengo que determinar el valor de S1, el
+valor de S0 y el valor de C.
+
+01:25:20.764 --> 01:25:25.090
+Entonces arranquemos con los Carnot.
+
+01:25:29.339 --> 01:25:31.822
+Esto es A1, A0.
+
+01:25:32.163 --> 01:25:34.405
+Esto es B1, B0.
+
+01:25:43.136 --> 01:25:44.859
+Y esto pretende ser S1.
+
+01:25:46.601 --> 01:25:50.345
+S1 tiene unos en 0010, 0011.
+
+01:25:50.365 --> 01:25:56.393
+0010, 0011.
+
+01:25:57.689 --> 01:26:02.395
+Y tiene unos en 0101 y 0110.
+
+01:26:04.739 --> 01:26:04.799
+Y
+
+01:26:08.684 --> 01:26:12.309
+tiene unos en 1000 y 1001.
+
+01:26:12.569 --> 01:26:20.921
+Y tiene unos en...
+
+01:26:21.401 --> 01:26:24.085
+Ahí me quedo medio chanfleado.
+
+01:26:24.672 --> 01:26:26.134
+En 1011 y en 1000.
+
+01:26:26.354 --> 01:26:29.077
+En este, ¿no?
+
+01:26:29.097 --> 01:26:34.504
+Es en este
+
+01:26:35.785 --> 01:26:36.727
+de acá.
+
+01:26:36.867 --> 01:26:37.507
+En 1100.
+
+01:26:39.029 --> 01:26:39.430
+1100.
+
+01:26:39.450 --> 01:26:42.674
+1100.
+
+01:26:43.615 --> 01:26:44.936
+Y tiene en
+
+01:26:49.982 --> 01:26:50.143
+el 1111.
+
+01:26:50.163 --> 01:26:50.443
+1111.
+
+01:26:51.925 --> 01:26:53.007
+Bien.
+
+01:26:53.027 --> 01:27:01.078
+Sí.
+
+01:27:01.098 --> 01:27:01.238
+Es así.
+
+01:27:01.258 --> 01:27:01.459
+Está bien.
+
+01:27:01.479 --> 01:27:03.562
+O debería.
+
+01:27:03.582 --> 01:27:04.803
+Bueno, vamos a minimizar ese 1.
+
+01:27:04.823 --> 01:27:13.396
+¿Cómo aplicamos la regla de Carnot?
+
+01:27:13.416 --> 01:27:15.318
+Los rectángulos más grandes y más
+pequeños.
+
+01:27:15.639 --> 01:27:17.481
+O sea, de más grandes a más pequeños.
+
+01:27:17.501 --> 01:27:18.363
+¿Y qué cantidad?
+
+01:27:19.524 --> 01:27:20.025
+La mínima.
+
+01:27:21.322 --> 01:27:27.610
+¿Cuál es el rectángulo más grande que
+puedo tener para cubrir unos en este
+
+01:27:27.650 --> 01:27:32.396
+dibujo, en este diagrama?
+
+01:27:32.416 --> 01:27:32.496
+¿Sí?
+
+01:27:32.516 --> 01:27:32.876
+De 2.
+
+01:27:33.837 --> 01:27:34.378
+Cubren 2.
+
+01:27:34.839 --> 01:27:38.123
+Sí, rectángulo de 2 por 1, efectivamente.
+
+01:27:38.143 --> 01:27:40.405
+Bien, ¿cuáles son?
+
+01:27:40.425 --> 01:27:49.016
+Y tengo este de acá, tengo este de acá,
+tengo este de acá, tengo este de acá.
+
+01:27:49.036 --> 01:27:49.877
+¿Hay alguno más?
+
+01:27:51.545 --> 01:27:52.967
+No.
+
+01:27:52.987 --> 01:27:57.592
+Y entonces me faltan cubrir unos, con lo
+cual tengo que recurrir a rectángulos de
+
+01:27:57.612 --> 01:27:57.892
+1.
+
+01:27:58.673 --> 01:28:00.335
+Y con esto completo.
+
+01:28:01.877 --> 01:28:03.238
+Entonces, ese 1
+
+01:28:06.662 --> 01:28:07.283
+es igual.
+
+01:28:08.144 --> 01:28:13.070
+El de acá abajo no cambia a 1 barra y
+
+01:28:14.471 --> 01:28:18.356
+no cambia b1 y b0 barra.
+
+01:28:20.118 --> 01:28:21.079
+El...
+
+01:28:22.257 --> 01:28:22.878
+de acá
+
+01:28:24.399 --> 01:28:29.045
+este de acá que está vertical A1 barra A0
+barra y
+
+01:28:31.568 --> 01:28:33.249
+la que no cambia es B1
+
+01:28:36.373 --> 01:28:41.999
+después este que está horizontal viene a
+ser la que no cambia es A1 y
+
+01:28:43.441 --> 01:28:47.626
+B1 barra B0 barra y la que
+
+01:28:49.468 --> 01:28:51.370
+el otro que está vertical
+
+01:28:51.890 --> 01:28:58.057
+no cambia A1, A0 barra y aquí es B1 barra
+
+01:28:59.458 --> 01:29:02.322
+y me faltan los dos que son choritos
+
+01:29:03.643 --> 01:29:06.526
+que es A1 barra, A0,
+
+01:29:07.828 --> 01:29:14.916
+B1 barra, B0 y finalmente el último que
+esté acá abajo es A1,
+
+01:29:15.356 --> 01:29:19.821
+A0, B1, B0.
+
+01:29:22.568 --> 01:29:26.316
+Bueno, para no extendernos demasiado,
+porque es en definitiva la misma idea,
+
+01:29:26.356 --> 01:29:30.104
+hagamos el del carry.
+
+01:29:30.124 --> 01:29:30.605
+Y ustedes,
+
+01:29:32.389 --> 01:29:37.540
+el fin de semana, para no aburrirse, hacen
+el del S0.
+
+01:29:50.547 --> 01:29:54.411
+El carry tiene unos en el 0 1 1 1.
+
+01:29:54.691 --> 01:29:55.972
+Esto
+
+01:30:06.022 --> 01:30:12.568
+tiene que haber sido en el 1 0 1 0.
+
+01:30:14.991 --> 01:30:20.436
+Y después tiene en el 1 0 0 1.
+
+01:30:24.567 --> 01:30:27.451
+1, 0, 1, 1 y en 1, 1, 1, 1.
+
+01:30:32.897 --> 01:30:33.218
+Tiene
+
+01:30:35.621 --> 01:30:40.106
+1, 2, 3, me falta 1, ¿no?
+
+01:30:40.126 --> 01:30:42.249
+1, 1, 1, 0.
+
+01:30:46.674 --> 01:30:52.321
+1, 1, 1, 1, 1, 0.
+
+01:30:52.341 --> 01:30:52.442
+Bien.
+
+01:30:52.462 --> 01:30:53.663
+Entonces, esto es el carnet.
+
+01:30:55.853 --> 01:30:56.514
+Cuadrados.
+
+01:30:56.534 --> 01:31:03.563
+¿Cuál es el rectángulo más grande que
+puedo tener?
+
+01:31:12.133 --> 01:31:12.293
+¿Perdón?
+
+01:31:12.313 --> 01:31:13.955
+¿Cero uno, uno cero no va?
+
+01:31:14.236 --> 01:31:14.456
+¿Este?
+
+01:31:16.298 --> 01:31:18.461
+No, este sí.
+
+01:31:18.481 --> 01:31:23.788
+Uno cero, cero uno.
+
+01:31:23.808 --> 01:31:24.468
+¿Dónde va entonces?
+
+01:31:25.690 --> 01:31:25.810
+A ver.
+
+01:31:26.735 --> 01:31:27.496
+Repasemos.
+
+01:31:27.516 --> 01:31:33.808
+¿Va en el?
+
+01:31:33.969 --> 01:31:41.202
+1, 1, 0,
+
+01:31:41.222 --> 01:31:41.262
+1.
+
+01:31:41.282 --> 01:31:41.503
+1, 1, 0, 1.
+
+01:31:41.523 --> 01:31:41.723
+Está bien.
+
+01:31:41.743 --> 01:31:41.884
+Va acá.
+
+01:31:41.904 --> 01:31:42.084
+Ahí, ¿no?
+
+01:31:42.104 --> 01:31:42.204
+Bien.
+
+01:31:42.224 --> 01:31:45.370
+Entonces, rectángulos para este diagrama.
+
+01:31:47.494 --> 01:31:48.737
+Hay uno de 4, ¿verdad?
+
+01:31:48.877 --> 01:31:50.059
+Que es este que está acá.
+
+01:31:53.144 --> 01:31:57.892
+y después tengo que pasarme ya a dos de
+dos que es este que está acá y este que
+
+01:31:57.912 --> 01:32:04.322
+está acá con lo cual el carry me queda
+este D4 no cambia A1
+
+01:32:05.003 --> 01:32:06.084
+no cambia B1
+
+01:32:08.268 --> 01:32:12.915
+más este que está acá que es A1 B1
+
+01:32:14.718 --> 01:32:15.439
+con
+
+01:32:16.982 --> 01:32:17.482
+B0 y
+
+01:32:19.265 --> 01:32:21.008
+el que está horizontal
+
+01:32:23.215 --> 01:32:25.138
+que es este que está acá, es
+
+01:32:26.339 --> 01:32:26.840
+A0
+
+01:32:28.582 --> 01:32:31.386
+con B1, B0.
+
+01:32:33.108 --> 01:32:36.313
+A1, perdón, está mal esto.
+
+01:32:36.333 --> 01:32:38.616
+Este que está acá es A1, A0.
+
+01:32:38.636 --> 01:32:50.212
+¿Ok?
+
+01:32:50.232 --> 01:32:51.113
+Entonces...
+
+01:32:52.628 --> 01:32:55.771
+Para construir ese 1, ¿qué preciso?
+
+01:32:55.791 --> 01:32:58.434
+¿Qué comporta es preciso?
+
+01:33:01.317 --> 01:33:02.898
+Preciso, comportas AND
+
+01:33:04.280 --> 01:33:05.421
+y una comporta OR.
+
+01:33:06.162 --> 01:33:09.205
+Fíjense que siempre para construir un
+circuito de estos es preciso varias
+
+01:33:09.285 --> 01:33:13.809
+comportas AND de distinta cantidad de
+entradas y una comporta OR
+
+01:33:15.411 --> 01:33:19.395
+que tenga igual cantidad de entradas que
+términos tenga la expresión.
+
+01:33:21.502 --> 01:33:26.547
+Sí, también lo he hecho con puertas NOT o
+uso el truquito de... Vamos ahora a ver el
+
+01:33:26.607 --> 01:33:30.030
+truquito de poner circulitos para negar.
+
+01:33:30.050 --> 01:33:31.451
+¿No?
+
+01:33:31.471 --> 01:33:34.774
+Que se puede usar también.
+
+01:33:34.794 --> 01:33:39.459
+Entonces, si lo hacemos... Vamos a
+
+01:33:47.486 --> 01:33:47.726
+hacer... Sí.
+
+01:33:47.746 --> 01:33:49.568
+Vamos a hacer el...
+
+01:33:53.294 --> 01:33:54.075
+El S1,
+
+01:33:55.317 --> 01:33:56.299
+entonces precisamos 1, 2,
+
+01:33:57.702 --> 01:34:07.358
+3, 4 con puertas AND de 3
+
+01:34:07.378 --> 01:34:09.081
+y 2 con puertas AND de 4
+
+01:34:11.605 --> 01:34:14.931
+y una OR de 6 entradas.
+
+01:34:25.508 --> 01:34:26.449
+y aquí tenemos
+
+01:34:28.451 --> 01:34:32.875
+para representar el anegado lo que voy a
+hacer podría usar el NOT como dijo el
+
+01:34:32.955 --> 01:34:38.721
+compañero ahí es correcto o puedo también
+usar esto que es poner el redondelito en
+
+01:34:39.822 --> 01:34:42.185
+la entrada que eso significa voy a negar
+lo
+
+01:34:43.566 --> 01:34:49.372
+que entra el redondelito siempre es
+negación es el complemento ahí tengo A1
+
+01:34:50.873 --> 01:34:52.495
+tengo que tener B1
+
+01:34:55.681 --> 01:34:59.487
+Vamos a ponerlo en otro lugar, así ya me
+queda más ordenado.
+
+01:35:11.365 --> 01:35:12.146
+Tiene la entrada A0.
+
+01:35:12.346 --> 01:35:12.767
+Acá
+
+01:35:14.670 --> 01:35:18.095
+tengo la B1 y acá tengo la B0.
+
+01:35:18.996 --> 01:35:22.802
+Y entonces ahí preciso llevar la B1.
+
+01:35:26.444 --> 01:35:28.167
+y preciso llevar la B0.
+
+01:35:35.780 --> 01:35:40.087
+Bien, después tengo en la siguiente AND
+tengo A1 negado también.
+
+01:35:47.941 --> 01:35:50.545
+Tengo A0 negado.
+
+01:35:58.372 --> 01:36:00.074
+y tengo B1
+
+01:36:05.661 --> 01:36:07.663
+luego tengo el A1 aquí
+
+01:36:13.551 --> 01:36:14.011
+tengo
+
+01:36:15.593 --> 01:36:16.674
+el B1 negado
+
+01:36:18.917 --> 01:36:20.359
+y tengo el B0 negado
+
+01:36:22.321 --> 01:36:24.564
+el B0 lo saco de aquí y
+
+01:36:26.186 --> 01:36:26.286
+el B1
+
+01:36:27.700 --> 01:36:29.682
+Lo saco de aquí.
+
+01:36:29.722 --> 01:36:33.167
+Y después tengo
+
+01:36:34.668 --> 01:36:36.410
+A1, A0.
+
+01:36:36.751 --> 01:36:37.812
+Acá tengo dos negados.
+
+01:36:37.852 --> 01:36:41.777
+Tengo el A1 que venía por acá.
+
+01:36:44.760 --> 01:36:49.506
+Tengo el A0 que el A0 lo tenía acá.
+
+01:36:53.553 --> 01:36:55.676
+Tengo el B1 negado.
+
+01:36:55.696 --> 01:36:57.898
+B1 detenida por acá.
+
+01:37:02.103 --> 01:37:05.888
+Y ahora tengo el A1 negado.
+
+01:37:05.928 --> 01:37:10.013
+Tengo uno directo, otro negado.
+
+01:37:10.033 --> 01:37:10.053
+Y
+
+01:37:11.275 --> 01:37:12.636
+en la última tengo todo directo.
+
+01:37:12.977 --> 01:37:15.139
+Entonces acá voy en el A1.
+
+01:37:18.183 --> 01:37:22.108
+Voy en el A0 que va directo.
+
+01:37:22.763 --> 01:37:23.705
+La 0 está acá.
+
+01:37:26.450 --> 01:37:30.499
+Después tengo el B1 negado, que el B1 está
+acá.
+
+01:37:32.623 --> 01:37:36.130
+Y después tengo el B0, que el B0 andaba
+por acá.
+
+01:37:38.194 --> 01:37:40.519
+Y finalmente acá están todos directos.
+
+01:37:51.181 --> 01:37:57.451
+me está faltando este de acá que es el B1
+
+01:38:01.938 --> 01:38:03.520
+entonces este es S1
+
+01:38:12.194 --> 01:38:16.260
+fíjense que cuando yo cruzo líneas sin
+marcar el puntito
+
+01:38:16.679 --> 01:38:17.861
+Es que no se están tocando.
+
+01:38:17.921 --> 01:38:19.263
+Son como cables aislados.
+
+01:38:19.303 --> 01:38:20.064
+No se tocan.
+
+01:38:20.184 --> 01:38:26.472
+Cuando quiero que sean lo mismo, tengo que
+ponerle el puntito negro para decir esto
+
+01:38:26.512 --> 01:38:27.153
+es lo mismo.
+
+01:38:27.474 --> 01:38:29.917
+Es una derivación de esta.
+
+01:38:29.937 --> 01:38:35.945
+Si la línea cruza sin puntito, son
+separadas.
+
+01:38:35.965 --> 01:38:41.233
+¿Ok?
+
+01:38:41.253 --> 01:38:41.433
+Puede
+
+01:38:44.858 --> 01:38:44.938
+ser.
+
+01:38:44.958 --> 01:38:45.859
+¿En cuál decís?
+
+01:38:47.071 --> 01:38:49.073
+Ah, tenés razón, tenés razón.
+
+01:38:49.093 --> 01:39:06.113
+Esta línea no va.
+
+01:39:06.133 --> 01:39:08.556
+La que falta es la 1.
+
+01:39:24.837 --> 01:39:31.787
+Bien, y para el C necesito una AND de 2 y
+
+01:39:31.887 --> 01:39:36.173
+dos AND de 3.
+
+01:39:36.193 --> 01:39:37.195
+Y una OR de 3.
+
+01:39:45.546 --> 01:39:46.548
+Y acá arriba va
+
+01:39:48.811 --> 01:39:49.412
+A1
+
+01:39:52.797 --> 01:39:53.798
+y va B1.
+
+01:39:55.432 --> 01:39:56.774
+y después acá va
+
+01:40:03.942 --> 01:40:04.503
+A1
+
+01:40:10.029 --> 01:40:10.970
+con A0
+
+01:40:13.453 --> 01:40:14.775
+y B0
+
+01:40:20.121 --> 01:40:23.565
+la de abajo va A0 que es esta de acá
+
+01:40:25.638 --> 01:40:26.339
+B1,
+
+01:40:27.842 --> 01:40:28.784
+que es esta de acá,
+
+01:40:30.046 --> 01:40:34.133
+y B0, que es esta de acá.
+
+01:40:34.153 --> 01:40:35.215
+Y entonces eso es C.
+
+01:40:37.439 --> 01:40:44.512
+De igual manera, ustedes pueden construir
+el S0, que es el que dejamos
+
+01:40:44.592 --> 01:40:45.013
+sin hacer.
+
+01:41:07.792 --> 01:41:14.960
+Una vez que yo construyo este circuito
+semisumador, puedo usar
+
+01:41:15.000 --> 01:41:20.225
+este circuito como parte, como bloque
+constructivo de otros circuitos.
+
+01:41:20.245 --> 01:41:25.851
+Y cuando hago eso, lo que uso en realidad
+es una caja negra,
+
+01:41:28.334 --> 01:41:33.459
+nombre que viene de los pizarrones viejos,
+que era el negro, esa sería una caja
+
+01:41:33.520 --> 01:41:33.840
+blanca,
+
+01:41:35.622 --> 01:41:36.803
+donde tengo las
+
+01:41:39.736 --> 01:41:46.829
+A1, A0, B1, B0 las cuatro entradas y acá
+tengo
+
+01:41:47.410 --> 01:41:49.374
+S1, S0 y
+
+01:41:50.617 --> 01:41:51.178
+el C
+
+01:41:52.901 --> 01:41:56.327
+y acá dice semisumador o
+
+01:41:59.594 --> 01:42:01.457
+sea tengo que darle un nombre al bloque
+
+01:42:03.547 --> 01:42:08.933
+y ese nombre después lo uso como una caja
+negra, como un bloque y no tengo cada vez
+
+01:42:09.013 --> 01:42:11.155
+que voy a usar esto que reproducir
+
+01:42:12.737 --> 01:42:14.960
+el circuito interno con las compuertas.
+
+01:42:19.164 --> 01:42:19.765
+Entonces
+
+01:42:21.106 --> 01:42:21.907
+es muy útil y
+
+01:42:23.129 --> 01:42:25.491
+es un concepto que permitió
+
+01:42:27.053 --> 01:42:29.976
+una evolución muy importante de la
+electrónica
+
+01:42:30.327 --> 01:42:35.335
+digital, la electrónica digital se llama a
+la rama que construye circuitos lógicos.
+
+01:42:37.458 --> 01:42:41.645
+La posibilidad de esa, la posibilidad de
+armar bloques reutilizables.
+
+01:42:42.767 --> 01:42:46.573
+Yo construyo un bloque de circuito con
+cierta lógica y después lo uso cada vez
+
+01:42:46.593 --> 01:42:49.798
+que lo precise y no tengo por qué estar
+construyéndolo cada vez.
+
+01:42:51.060 --> 01:42:51.761
+Puedo reutilizarlo.
+
+01:42:53.123 --> 01:42:53.724
+Es una gran
+
+01:42:55.447 --> 01:42:58.191
+ventaja que le da modularidad
+
+01:42:59.791 --> 01:43:05.499
+que luego de alguna forma fue copiada por
+la industria de software.
+
+01:43:05.519 --> 01:43:06.241
+Las bibliotecas, en
+
+01:43:07.743 --> 01:43:09.265
+definitiva, vienen a ser eso.
+
+01:43:10.427 --> 01:43:12.089
+Piezas de código reutilizables,
+
+01:43:13.832 --> 01:43:18.379
+que originalmente cuando se hacía el
+software no se hacía así, se hacía como
+
+01:43:19.500 --> 01:43:23.306
+software llamado monolítico, es decir,
+escribía todo del principio.
+
+01:43:24.908 --> 01:43:27.452
+El concepto de movilizar, el concepto
+de...
+
+01:43:28.867 --> 01:43:33.614
+hacer bloques repetitivos e
+intercambiarlos y demás, aparece
+
+01:43:34.835 --> 01:43:35.777
+ya más avanzado la
+
+01:43:37.058 --> 01:43:39.722
+industria de software y lo toma de la
+electrónica.
+
+01:43:40.603 --> 01:43:40.964
+La idea.
+
+01:43:42.105 --> 01:43:43.207
+Que es esto, básicamente.
+
+01:43:45.190 --> 01:43:48.995
+Y entonces hay algunos bloques
+constructivos que nos va a interesar ver
+
+01:43:49.095 --> 01:43:49.896
+en particular.
+
+01:43:50.534 --> 01:43:53.638
+Porque esos bloques constructivos los
+fabricantes de integrados te los bendigan
+
+01:43:53.678 --> 01:43:54.099
+ya hechos.
+
+01:43:54.319 --> 01:43:58.726
+O sea, vos no tenías que armar un
+semisumador cada vez que ibas a armar un
+
+01:43:58.786 --> 01:43:59.527
+semisumador.
+
+01:43:59.707 --> 01:44:01.770
+No tenías que agarrar todos estos
+comportes y unirlos, sino que ya te
+
+01:44:02.170 --> 01:44:04.934
+comprabas un integrado que era un
+semisumador.
+
+01:44:06.256 --> 01:44:08.560
+O comprabas un integrado que era un
+
+01:44:11.504 --> 01:44:12.425
+decodificador.
+
+01:44:18.434 --> 01:44:19.495
+Un decodificador...
+
+01:44:23.491 --> 01:44:24.774
+Es básicamente una
+
+01:44:26.158 --> 01:44:26.839
+caja negra.
+
+01:44:28.403 --> 01:44:32.815
+Vamos a hacer el ejemplo de tres entradas,
+pero que tiene en definitiva N entradas.
+
+01:44:37.346 --> 01:44:38.108
+Y tiene...
+
+01:44:54.271 --> 01:44:56.315
+2 a la n salidas.
+
+01:45:00.764 --> 01:45:03.810
+La tabla de verdad de este circuito
+
+01:45:08.420 --> 01:45:09.141
+es así.
+
+01:45:39.226 --> 01:45:39.907
+Aquí va a
+
+01:45:41.848 --> 01:45:44.151
+ser 0 0 0 0 1.
+
+01:45:44.171 --> 01:45:48.755
+Aquí va a ser 0 0 0 1 0.
+
+01:45:50.496 --> 01:45:57.683
+Y así hasta que este va a ser 0 0 1 0
+
+01:45:59.565 --> 01:46:00.546
+0.
+
+01:46:01.166 --> 01:46:03.889
+Este va a ser 0 1 0
+
+01:46:05.190 --> 01:46:06.111
+0 0.
+
+01:46:06.614 --> 01:46:07.335
+Y este va a ser
+
+01:46:10.439 --> 01:46:18.789
+1, 0, 0, todo 0.
+
+01:46:18.809 --> 01:46:24.316
+O sea, la tabla de verdad lo que me está
+diciendo es que
+
+01:46:26.779 --> 01:46:28.141
+dependiendo de
+
+01:46:29.422 --> 01:46:36.351
+las entradas va a haber una salida en 1 y
+solamente una salida en 1.
+
+01:46:37.158 --> 01:46:38.861
+¿Cuál salida va a estar en 1?
+
+01:46:39.782 --> 01:46:46.812
+Aquella cuyo índice coincida con leer las
+entradas como si fueran un
+
+01:46:46.852 --> 01:46:47.453
+número binario.
+
+01:46:49.436 --> 01:46:51.800
+Fíjense que cuando la entrada es 0,
+
+01:46:53.422 --> 01:46:56.527
+todos ceros, la salida que queda en 1 es
+la S0.
+
+01:46:57.448 --> 01:47:03.537
+Y cuando la entrada es 1, 1, 0, que se lee
+como 6, la salida es la S6.
+
+01:47:19.480 --> 01:47:21.464
+¿Por qué se llama decodificador?
+
+01:47:22.827 --> 01:47:26.554
+Porque de alguna forma decodifica este
+número binario y
+
+01:47:28.217 --> 01:47:38.898
+me dice cuál es.
+
+01:47:38.918 --> 01:47:38.999
+¿OK?
+
+01:47:39.019 --> 01:47:39.700
+¿Preguntas?
+
+01:47:49.062 --> 01:47:51.805
+Después vamos a ver.
+
+01:47:51.825 --> 01:47:52.586
+En particular,
+
+01:47:55.150 --> 01:47:59.996
+lo vamos a ver con más claridad la clase
+que viene, cuando veamos memorias ROM.
+
+01:48:01.458 --> 01:48:07.525
+Pero se usa mucho en decodificar
+direcciones para determinar a qué lugar
+
+01:48:07.645 --> 01:48:08.927
+tengo que ir a buscar algo.
+
+01:48:10.509 --> 01:48:14.054
+Para seleccionar otros chips, otros
+circuitos.
+
+01:48:15.836 --> 01:48:17.618
+Después se llama decodificador.
+
+01:48:20.180 --> 01:48:24.767
+Vamos a ver ahora el llamado circuito
+multiplexor.
+
+01:48:34.603 --> 01:48:38.669
+El circuito multiplexor vamos a ver
+también para el caso particular.
+
+01:48:40.372 --> 01:48:42.475
+Un caso particular y después lo
+generalizamos.
+
+01:49:02.401 --> 01:49:02.882
+Tiene
+
+01:49:04.624 --> 01:49:07.628
+n más 2 a la n entradas
+
+01:49:10.371 --> 01:49:12.895
+y tiene una salida.
+
+01:49:18.862 --> 01:49:19.563
+Dado que
+
+01:49:21.105 --> 01:49:23.709
+el ejemplo que estoy haciendo tiene n
+igual 3,
+
+01:49:24.930 --> 01:49:31.058
+tengo 8 entradas de tipo D y 3 entradas
+separadas.
+
+01:49:31.595 --> 01:49:37.041
+Estas entradas ABC se llaman entradas de
+control y las entradas D se llaman entrada
+
+01:49:37.081 --> 01:49:37.521
+de datos.
+
+01:49:39.803 --> 01:49:46.991
+Por lo tanto, tengo ¿cuántas entradas en
+total?
+
+01:49:47.011 --> 01:49:48.292
+8 más 3.
+
+01:49:48.833 --> 01:49:50.935
+Tengo 11 entradas en total.
+
+01:49:52.076 --> 01:49:57.262
+Si yo quisiera escribir la tabla de verdad
+de este circuito multiplexor, ¿cuántas
+
+01:49:57.302 --> 01:49:59.644
+filas tendría esa tabla de verdad?
+
+01:50:01.598 --> 01:50:02.419
+2 a la 11.
+
+01:50:02.439 --> 01:50:03.681
+¿Y cuánto es 2 a la 11?
+
+01:50:03.701 --> 01:50:07.505
+2048, efectivamente.
+
+01:50:13.693 --> 01:50:14.033
+No voy a hacerlo.
+
+01:50:14.053 --> 01:50:14.313
+O sea, claro.
+
+01:50:14.333 --> 01:50:21.462
+Si ustedes tienen ganas el fin de semana y
+están aburridos, lo hacen, pero yo no.
+
+01:50:21.482 --> 01:50:25.106
+En realidad voy a hacer igual la tabla de
+verdad aprovechando una propiedad que
+
+01:50:25.427 --> 01:50:29.151
+tiene este circuito, que tiene una tabla
+de verdad muy particular que se puede
+
+01:50:29.392 --> 01:50:30.593
+condensar.
+
+01:50:32.260 --> 01:50:37.288
+en una tabla simplificada o reducida, como
+se llama, que es la siguiente.
+
+01:50:48.024 --> 01:50:51.670
+Uso solo las entradas de control para
+determinar la tabla.
+
+01:51:05.858 --> 01:51:15.775
+y la regla
+
+01:51:15.795 --> 01:51:15.936
+es así.
+
+01:51:15.956 --> 01:51:17.278
+¿Cómo se lee esto?
+
+01:51:20.223 --> 01:51:20.884
+Esto se lee
+
+01:51:24.190 --> 01:51:26.895
+que cuando la entrada es ,
+
+01:51:28.698 --> 01:51:30.381
+lo que hay a la salida
+
+01:51:31.390 --> 01:51:37.119
+del circuito multiplexor coincide con el
+valor que hay en su entrada D0.
+
+01:51:39.423 --> 01:51:42.608
+Cuando la ABC vale 101,
+
+01:51:44.131 --> 01:51:51.243
+que eso se lee como un 5, entonces lo que
+hay a la salida Y es el valor que hay
+
+01:51:51.263 --> 01:51:52.224
+en la entrada D5.
+
+01:51:54.929 --> 01:51:58.174
+Y así para las 8 combinaciones de entradas
+de control.
+
+01:52:00.145 --> 01:52:03.710
+Desde el punto de vista, digamos,
+
+01:52:06.193 --> 01:52:12.081
+conceptual, lo que hace este circuito es,
+a través de las tres señales de control,
+
+01:52:12.922 --> 01:52:19.871
+selecciona cuál de las ocho entradas D
+aparece a la salida en ese
+
+01:52:19.931 --> 01:52:20.292
+momento.
+
+01:52:21.674 --> 01:52:28.082
+Cuando coloco algo en ABC, aparece en la
+salida el valor de la entrada asociada a
+
+01:52:28.162 --> 01:52:28.583
+ABC.
+
+01:52:37.304 --> 01:52:39.447
+¿Por qué se llama circuito multiplexor?
+
+01:52:40.288 --> 01:52:41.370
+Bien, esto tiene que ver
+
+01:52:42.932 --> 01:52:48.020
+con las denominadas técnicas de
+multiplexación y en particular las
+
+01:52:48.180 --> 01:52:53.849
+técnicas de multiplexación, por ejemplo,
+son las que permiten
+
+01:52:55.491 --> 01:52:56.012
+enviar
+
+01:52:57.795 --> 01:52:58.656
+información por
+
+01:53:02.402 --> 01:53:04.645
+un canal de comunicación reducido
+
+01:53:07.207 --> 01:53:11.451
+compartiendo en el tiempo ese canal de
+comunicación entre distintas
+
+01:53:11.531 --> 01:53:12.272
+comunicaciones.
+
+01:53:13.253 --> 01:53:17.637
+Entonces, ustedes imaginen por un momento
+que las líneas D son líneas de
+
+01:53:17.717 --> 01:53:18.378
+comunicación
+
+01:53:19.699 --> 01:53:23.162
+y que la Y también es una línea de
+comunicación.
+
+01:53:23.222 --> 01:53:29.328
+Entonces, si yo hago variar ABC entre 0 y
+7 continuamente,
+
+01:53:30.709 --> 01:53:35.914
+voy a estar haciendo que en cada instante
+del tiempo el canal de comunicación Y
+
+01:53:36.434 --> 01:53:41.781
+va a ser igual que uno de los canales de
+comunicación de entrada, que es uno de los
+
+01:53:41.821 --> 01:53:42.022
+D.
+
+01:53:44.225 --> 01:53:47.830
+Si la velocidad de cambio de S, A, B y
+
+01:53:49.151 --> 01:53:54.639
+C es mayor que la velocidad de cambio que
+tienen los canales de comunicación D,
+
+01:53:56.161 --> 01:53:57.042
+yo voy a poder
+
+01:53:58.664 --> 01:54:01.328
+hacer aparecer como que
+
+01:54:01.392 --> 01:54:05.196
+Yo transporto todas las informaciones de
+un extremo a otro.
+
+01:54:06.037 --> 01:54:11.123
+Si del otro lado pongo un circuito
+simétrico a este.
+
+01:54:11.143 --> 01:54:14.788
+¿Cómo les parece a ustedes que se llama el
+circuito simétrico a este?
+
+01:54:16.950 --> 01:54:18.672
+Este se llama multiplexor, el otro se
+llama
+
+01:54:23.037 --> 01:54:24.019
+el demultiplexor.
+
+01:54:24.039 --> 01:54:26.141
+Exactamente.
+
+01:54:26.161 --> 01:54:27.523
+Entonces, lo siguiente que vamos
+
+01:54:30.847 --> 01:54:31.247
+a ver es el circuito
+
+01:54:31.683 --> 01:54:40.782
+de multiplexor.
+
+01:54:40.802 --> 01:54:42.385
+¿Cómo es el circuito de multiplexor?
+
+01:54:43.908 --> 01:54:45.191
+Es el inverso de este,
+
+01:54:46.453 --> 01:54:47.295
+que está al revés.
+
+01:55:00.927 --> 01:55:02.790
+Y la tabla de verdad de esto
+
+01:55:08.019 --> 01:55:09.522
+viene a ser algo así.
+
+01:55:12.988 --> 01:55:18.838
+De vuelta, con A, B y C elijo a qué salida
+
+01:55:20.902 --> 01:55:24.488
+relaciono la entrada D. Entonces...
+
+01:55:25.987 --> 01:55:31.433
+Cuando, por ejemplo, A, B y C valen 0, 0,
+0, en la salida Y0,
+
+01:55:33.035 --> 01:55:33.496
+Y0
+
+01:55:35.638 --> 01:55:41.044
+va a estar el valor de D. Y si vale 1, 1,
+0 va a estar en la salida Y6.
+
+01:55:41.064 --> 01:55:41.765
+¿A
+
+01:55:45.029 --> 01:55:50.315
+qué circuito se parece el decodificador?
+
+01:55:50.335 --> 01:55:51.877
+Al decodificador, ¿no?
+
+01:55:52.738 --> 01:55:54.880
+De hecho, ¿el decodificador qué es?
+
+01:55:59.770 --> 01:56:06.080
+Es un demultiplexor con entrada en 1,
+conectado a la fuente, por decirlo así.
+
+01:56:06.100 --> 01:56:11.087
+O sea, si yo conecto a tierra es un 0, si
+conecto a fuente, a BCC, es un 1.
+
+01:56:13.391 --> 01:56:18.478
+Entonces, el decodificador es uno de estos
+donde,
+
+01:56:19.941 --> 01:56:20.722
+si yo hago esto,
+
+01:56:21.984 --> 01:56:24.748
+la entrada D la pongo en BCC.
+
+01:56:31.630 --> 01:56:32.812
+Esto es un decodificador.
+
+01:56:35.516 --> 01:56:36.597
+Por eso en la práctica
+
+01:56:38.700 --> 01:56:40.923
+los fabricantes no fabrican
+decodificadores.
+
+01:56:42.325 --> 01:56:43.807
+Fabrican demultiplexores.
+
+01:56:45.089 --> 01:56:49.015
+Que yo los convierto en decodificadores
+poniendo la entrada en uno.
+
+01:56:50.637 --> 01:56:51.178
+Más práctico.
+
+01:56:52.259 --> 01:56:55.164
+Con un mismo circuito integrado tengo dos
+funciones distintas.
+
+01:56:57.767 --> 01:56:58.108
+Bien.
+
+01:56:58.128 --> 01:56:58.228
+Bien.
+
+01:57:02.022 --> 01:57:03.043
+¿Cómo harían ustedes
+
+01:57:05.707 --> 01:57:06.568
+el circuito?
+
+01:57:06.588 --> 01:57:10.573
+¿Cómo construirían ustedes un
+demultiplexor?
+
+01:57:17.442 --> 01:57:19.585
+Sí, dije, ah, bueno.
+
+01:57:19.605 --> 01:57:24.351
+Bienvenidos a la fábrica de integrados
+Archichip.
+
+01:57:24.972 --> 01:57:28.857
+Archichip es la fábrica de integrados de
+la Facultad de Ingeniería.
+
+01:57:29.444 --> 01:57:32.448
+del Instituto de Computación Fuente de
+Ingeniería y fabricamos ahora de
+
+01:57:32.468 --> 01:57:32.969
+multiplexores.
+
+01:57:33.690 --> 01:57:35.272
+Y los contratamos a ustedes para
+diseñarlos.
+
+01:57:35.292 --> 01:57:36.934
+¿Cómo lo harían?
+
+01:57:40.960 --> 01:57:44.165
+Y no les vamos a pedir 80 mil millones de
+dólares, está claro, eso no.
+
+01:57:44.185 --> 01:57:45.046
+Tampoco se van a pagar.
+
+01:57:45.446 --> 01:57:50.153
+¿Cómo lo hacen?
+
+01:58:10.602 --> 01:58:11.103
+Perfecto.
+
+01:58:13.567 --> 01:58:15.250
+La explicación del compañero es correcta.
+
+01:58:15.270 --> 01:58:19.959
+El compañero dice, vamos a hacerlo con
+ANDs de cuatro entradas.
+
+01:58:19.979 --> 01:58:23.545
+¿Cuántas ANDs vas a usar de cuatro
+entradas?
+
+01:58:28.033 --> 01:58:29.115
+Dos a la tres, ocho.
+
+01:58:29.656 --> 01:58:29.796
+¿No?
+
+01:58:29.917 --> 01:58:31.499
+Tantas como salidas, en definitiva.
+
+01:58:32.341 --> 01:58:34.585
+Y en cada AND voy a hacer entrar...
+
+01:58:35.881 --> 01:58:42.952
+A, B y C, directo o negado en función de
+cuál sea la salida y además de.
+
+01:58:43.913 --> 01:58:44.814
+¿Por qué es eso?
+
+01:58:44.975 --> 01:58:46.216
+¿Por qué llegaste a esa conclusión?
+
+01:58:47.598 --> 01:58:50.323
+Bueno, capaz que fue por intuición
+simplemente, pero hay una construcción
+
+01:58:50.423 --> 01:58:50.843
+lógica.
+
+01:58:50.883 --> 01:58:56.231
+Yo tengo que hacer, por ejemplo, es la
+tabla de verdad, la tabla de verdad de I7.
+
+01:58:57.093 --> 01:58:59.436
+La tabla de verdad de I7 tiene un solo 1,
+
+01:59:00.698 --> 01:59:02.040
+con lo cual no es minimizable.
+
+01:59:03.472 --> 01:59:08.738
+O sea, mejor dicho, su minimización
+consiste en un único término que coincide
+
+01:59:08.898 --> 01:59:15.265
+con el producto canónico de A, B y C. Y lo
+mismo vale para todas las demás.
+
+01:59:15.305 --> 01:59:20.270
+Entonces, lo que le pone el compañero, en
+definitiva, se puede deducir de aplicar la
+
+01:59:20.330 --> 01:59:23.814
+misma metodología de diseño que estamos
+explicando a la tabla de verdad de esta.
+
+01:59:25.015 --> 01:59:26.957
+Que como es una tabla de verdad muy
+especial,
+
+01:59:29.480 --> 01:59:32.263
+puedo pensarla de esta manera y entonces
+me da...
+
+01:59:33.070 --> 01:59:39.897
+que necesito una AND y solo una AND de 4
+entradas por cada una de estas columnas
+
+01:59:39.937 --> 01:59:47.064
+por cada una de las tablas de verdad que
+conforman el demultiplexor y entonces así
+
+01:59:47.364 --> 01:59:49.046
+el demultiplexor lo hago
+
+01:59:51.708 --> 01:59:52.309
+con ANDs de 4
+
+01:59:53.690 --> 01:59:55.932
+pongo D pongo A
+
+01:59:57.234 --> 02:00:01.558
+pongo B pongo C y esto me da
+
+02:00:03.091 --> 02:00:04.192
+La salida 7,
+
+02:00:06.355 --> 02:00:10.339
+acá pongo D de vuelta, pongo
+
+02:00:12.222 --> 02:00:12.502
+A,
+
+02:00:14.124 --> 02:00:21.512
+B y el negado de C y me da I6 y así hasta
+
+02:00:21.532 --> 02:00:23.234
+la que pongo D y
+
+02:00:24.676 --> 02:00:27.980
+pongo A, B y C
+
+02:00:29.562 --> 02:00:31.444
+negados que es la I0.
+
+02:00:34.141 --> 02:00:35.944
+Ese es el circuito interno
+
+02:00:37.427 --> 02:00:42.456
+de un demultiplexor.
+
+02:00:43.238 --> 02:00:43.939
+¿Cómo sería
+
+02:00:48.989 --> 02:00:53.517
+si quisiera hacer el circuito interno de
+un multiplexor?
+
+02:01:10.321 --> 02:01:30.131
+¿Cómo haría este?
+
+02:01:30.151 --> 02:01:30.672
+Sí.
+
+02:01:30.692 --> 02:01:34.978
+Exacto.
+
+02:01:37.237 --> 02:01:38.379
+Tengo una sola salida.
+
+02:01:38.759 --> 02:01:41.423
+Esa única salida va a estar compuesta de
+
+02:01:44.087 --> 02:01:46.230
+la combinación de estas ocho
+
+02:01:47.692 --> 02:01:48.413
+posibilidades.
+
+02:01:49.615 --> 02:01:52.679
+Que se genera cada una con un AND de
+cuatro entradas.
+
+02:01:52.959 --> 02:01:55.583
+Con lo cual se parece a esto, como bien
+dice el compañero.
+
+02:01:57.306 --> 02:01:58.407
+Y es así.
+
+02:01:58.427 --> 02:01:59.849
+Tengo las ANDs.
+
+02:02:02.393 --> 02:02:03.715
+Que son ocho en total.
+
+02:02:03.735 --> 02:02:05.337
+Y tengo una ORR.
+
+02:02:11.999 --> 02:02:16.604
+que de acá va a salir el Y, la salida, y
+acá pongo
+
+02:02:19.207 --> 02:02:19.927
+D7, A,
+
+02:02:22.890 --> 02:02:26.674
+B, C, acá pongo D6, A,
+
+02:02:30.258 --> 02:02:34.703
+B y la negación del C, y acá pongo D0, y
+
+02:02:36.685 --> 02:02:38.547
+acá tienen que estar todos negados.
+
+02:02:52.145 --> 02:03:17.120
+Este es el DMUX y este es el MUX.
+
+02:03:17.140 --> 02:03:17.460
+Sí.
+
+02:03:24.123 --> 02:03:26.986
+Porque es alternativo, se puede usar.
+
+02:03:27.006 --> 02:03:33.995
+O sea, las dos cosas se pueden usar.
+
+02:03:34.015 --> 02:03:38.160
+O sea, a veces cuando pones muchas líneas
+se te entrevee el dibujo y entonces
+
+02:03:38.200 --> 02:03:41.083
+recurrirse a la técnica de nombrar las
+líneas.
+
+02:03:43.266 --> 02:03:45.969
+Cuando ustedes lo hagan, también lo pueden
+hacer de dos maneras, no hay problema.
+
+02:03:47.231 --> 02:03:48.512
+Lo que siempre decimos es,
+
+02:03:50.134 --> 02:03:52.577
+si usan líneas nominadas,
+
+02:03:54.245 --> 02:03:55.607
+Buena letra en el nombre.
+
+02:03:56.328 --> 02:03:58.511
+Si no, no se entiende lo que es cada
+línea.
+
+02:03:58.531 --> 02:04:04.080
+¿Preguntas?
+
+02:04:04.100 --> 02:04:04.761
+¿Se entendió esto?
+
+02:04:05.943 --> 02:04:06.123
+¿Sí?
+
+02:04:10.830 --> 02:04:12.633
+Bien, ahora vamos a construir otro bloque
+
+02:04:14.195 --> 02:04:14.956
+para estudiar
+
+02:04:17.721 --> 02:04:22.648
+una propiedad que nos va a interesar de
+los circuitos para terminar con esto.
+
+02:04:23.523 --> 02:04:29.390
+Y el bloque constructivo que vamos a ver
+es el sumador completo
+
+02:04:35.417 --> 02:04:35.618
+de un bit.
+
+02:04:35.638 --> 02:04:40.904
+Un sumador completo quiere decir que tiene
+carry in, o sea, carry de entrada, además
+
+02:04:40.964 --> 02:04:41.985
+de carry de salida.
+
+02:04:42.005 --> 02:04:45.990
+Y lo hacemos solamente para un bit.
+
+02:04:46.010 --> 02:04:48.974
+Entonces, la tabla de verdad sería
+
+02:04:51.217 --> 02:04:52.298
+A, B...
+
+02:04:52.818 --> 02:04:53.479
+CIN
+
+02:04:55.341 --> 02:04:59.066
+y la salida sería la suma y el CAU.
+
+02:05:00.568 --> 02:05:06.476
+Sería 000, 001, 010, 011, 100, 101, 110
+
+02:05:20.554 --> 02:05:22.116
+y 111.
+
+02:05:23.513 --> 02:05:24.894
+Vamos a ver.
+
+02:05:24.914 --> 02:05:30.660
+0 más 0 más un carry de entrada de 0 da 0
+y carry out 0.
+
+02:05:30.680 --> 02:05:37.907
+0 más 0 de la IB más un 1 que venía
+trayendo me da salida suma igual
+
+02:05:37.927 --> 02:05:39.989
+1, carry salida 0.
+
+02:05:40.009 --> 02:05:45.414
+0 más 1 más 0 me da 1, carry 0.
+
+02:05:45.435 --> 02:05:49.438
+0 más 1 más 1 que traía me da
+
+02:05:50.960 --> 02:05:53.082
+0 y el carry 0.
+
+02:05:54.378 --> 02:05:54.839
+1.
+
+02:05:57.342 --> 02:06:02.868
+1 más 0 más 0 me da 1 y no tengo carry.
+
+02:06:04.090 --> 02:06:10.417
+1 más 0 más 1 que traía me da 0 y tengo
+carry.
+
+02:06:10.437 --> 02:06:14.322
+1 más 1 más 0 que traía me da
+
+02:06:16.104 --> 02:06:16.484
+0
+
+02:06:17.906 --> 02:06:20.349
+y me da carry en 1.
+
+02:06:21.210 --> 02:06:23.693
+Y 1 más 1 más 1 que traía me da
+
+02:06:24.635 --> 02:06:28.231
+1 y el carry es 1.
+
+02:06:28.251 --> 02:06:28.894
+Perfecto.
+
+02:06:30.681 --> 02:06:34.257
+Ahí tengo las tablas de verdad de este
+circuito.
+
+02:07:07.227 --> 02:07:11.434
+Bien.
+
+02:07:11.454 --> 02:07:16.142
+Bueno, expliquemos Carnot.
+
+02:07:16.162 --> 02:07:18.386
+Arranquemos aquí, vamos a hacer
+
+02:07:21.832 --> 02:07:22.293
+el S.
+
+02:07:27.502 --> 02:07:29.505
+A, B, C, I.
+
+02:07:37.028 --> 02:07:40.392
+Y entonces el S es en 001, 001.
+
+02:07:40.632 --> 02:07:46.919
+En 010, 010.
+
+02:07:47.159 --> 02:07:54.788
+En 100, 100.
+
+02:07:56.169 --> 02:07:58.732
+Y en 111, 111.
+
+02:08:01.075 --> 02:08:06.681
+Esto es S. ¿Cómo minimizamos S?
+
+02:08:10.188 --> 02:08:12.992
+Está embromado.
+
+02:08:13.012 --> 02:08:14.694
+No se puede.
+
+02:08:14.714 --> 02:08:16.397
+Bien, perfecto.
+
+02:08:16.417 --> 02:08:21.164
+Agarramos este, este, este y este.
+
+02:08:21.184 --> 02:08:22.065
+Y entonces me da,
+
+02:08:23.307 --> 02:08:24.028
+este de acá
+
+02:08:25.530 --> 02:08:29.896
+es A barra B barra C in.
+
+02:08:31.138 --> 02:08:33.481
+Este de acá es A barra
+
+02:08:35.004 --> 02:08:37.427
+B C in barra.
+
+02:08:39.618 --> 02:08:43.983
+Este de acá es A, B, CIN.
+
+02:08:44.684 --> 02:08:55.356
+Y este de acá es A, B barra, CIN barra.
+
+02:08:55.376 --> 02:09:05.147
+Vamos a hacer el carry.
+
+02:09:05.167 --> 02:09:05.828
+Carry out, ¿no?
+
+02:09:14.093 --> 02:09:22.022
+Tiene
+
+02:09:22.042 --> 02:09:23.284
+1 en 0, 1, 1.
+
+02:09:23.304 --> 02:09:25.106
+0, 1, 1.
+
+02:09:25.386 --> 02:09:26.908
+Tiene 1 en 1, 0, 1.
+
+02:09:26.928 --> 02:09:27.869
+1, 0, 1.
+
+02:09:28.050 --> 02:09:29.972
+En 1, 1, 0.
+
+02:09:30.172 --> 02:09:32.174
+1, 1, 0.
+
+02:09:32.194 --> 02:09:32.915
+Y 1, 1, 1.
+
+02:09:34.357 --> 02:09:37.260
+Efectivamente es el mismo que el circuito
+mayoría.
+
+02:09:37.741 --> 02:09:40.424
+El mismo diagrama, la misma
+característica.
+
+02:09:41.145 --> 02:09:43.628
+Es mayoría de unos, con lo cual ya
+sabemos...
+
+02:09:44.570 --> 02:10:08.782
+que carry out es AB más ACIN más BCIN.
+
+02:10:08.802 --> 02:10:10.324
+Bien, si sirve a esto
+
+02:10:11.063 --> 02:10:14.366
+Como venimos trabajando, preciso 4 AND
+
+02:10:16.489 --> 02:10:17.590
+de 3 entradas y
+
+02:10:19.492 --> 02:10:26.839
+una OR de 4 entradas.
+
+02:10:26.859 --> 02:10:27.199
+Bien,
+
+02:10:28.921 --> 02:10:29.682
+que
+
+02:10:35.848 --> 02:10:36.649
+sería
+
+02:10:45.623 --> 02:10:46.645
+Acá sería A,
+
+02:10:48.067 --> 02:10:48.809
+sería B
+
+02:10:50.371 --> 02:10:53.296
+y sería CIN.
+
+02:10:53.357 --> 02:11:05.638
+Acá sería...
+
+02:11:05.678 --> 02:11:08.203
+Acá sería ABCIN, o sea los tres
+
+02:11:10.026 --> 02:11:10.787
+directos.
+
+02:11:14.665 --> 02:11:19.551
+Y acá al final sería A, B barra, C in
+barra.
+
+02:11:19.751 --> 02:11:22.674
+O sea que tomo el A directo,
+
+02:11:23.976 --> 02:11:27.960
+el B negado y el C negado.
+
+02:11:30.764 --> 02:11:32.806
+Y el carry sería la misma mayoría.
+
+02:11:32.826 --> 02:11:35.449
+O sea, tres ANDs
+
+02:11:37.051 --> 02:11:38.833
+y una OR de tres.
+
+02:11:49.175 --> 02:11:50.497
+Que están todos directos.
+
+02:11:51.858 --> 02:11:52.479
+Es A,
+
+02:12:00.189 --> 02:12:01.571
+B, A, CIN
+
+02:12:03.493 --> 02:12:12.725
+y el último es B, CIN.
+
+02:12:12.745 --> 02:12:19.013
+Bien, esto es la forma directa y lo logro
+con los dos niveles.
+
+02:12:24.359 --> 02:12:26.062
+de Carnot igual que siempre.
+
+02:12:34.436 --> 02:12:36.841
+Ahora si observamos un poquito esto
+
+02:12:41.929 --> 02:12:44.634
+y manipulamos un poco la expresión de S
+
+02:12:49.182 --> 02:12:49.202
+S
+
+02:12:51.899 --> 02:12:59.249
+Por ahí, si tengo CIN,
+
+02:12:59.269 --> 02:13:05.497
+lo puedo sacar de factor común, o sea,
+aplicar la distributiva, y me queda
+
+02:13:08.260 --> 02:13:10.063
+A barra B barra
+
+02:13:13.167 --> 02:13:13.447
+más
+
+02:13:15.129 --> 02:13:15.730
+AB, ¿no?
+
+02:13:20.789 --> 02:13:22.973
+Y después queda C in barra
+
+02:13:27.602 --> 02:13:28.043
+por,
+
+02:13:29.686 --> 02:13:31.450
+o sí, por paréntesis,
+
+02:13:32.712 --> 02:13:33.494
+A barra B
+
+02:13:37.141 --> 02:13:37.462
+más
+
+02:13:38.904 --> 02:13:39.726
+A B barra.
+
+02:13:53.645 --> 02:13:54.266
+Pregunta.
+
+02:13:54.286 --> 02:14:01.215
+¿Qué es A barra B más A B barra?
+
+02:14:04.219 --> 02:14:05.220
+Es un exhort.
+
+02:14:05.240 --> 02:14:05.861
+Exactamente.
+
+02:14:05.881 --> 02:14:06.602
+¿Exhort de qué?
+
+02:14:07.903 --> 02:14:08.284
+De A y B.
+
+02:14:12.649 --> 02:14:13.350
+Esto de acá
+
+02:14:14.892 --> 02:14:15.153
+es A
+
+02:14:16.394 --> 02:14:18.657
+exhort B.
+
+02:14:22.045 --> 02:14:33.516
+¿Y qué es A barra B barra más AB?
+
+02:14:33.536 --> 02:14:35.117
+Es el notexor, porque si fijan,
+
+02:14:36.338 --> 02:14:42.904
+los dos términos A barra B barra y AB son
+los que le faltan a A barra B, A barra B
+
+02:14:42.924 --> 02:14:43.405
+barra.
+
+02:14:43.745 --> 02:14:46.227
+Son los complementos de esos dos.
+
+02:14:46.247 --> 02:14:51.512
+O sea, en la tablita de la conectiva
+binaria es el opuesto.
+
+02:14:52.235 --> 02:14:54.318
+Con lo cual esto es
+
+02:14:56.381 --> 02:14:58.564
+A XOR B negado.
+
+02:15:00.807 --> 02:15:07.918
+¿Y qué es SEIN AN el XOR negado OR SEIN
+
+02:15:07.938 --> 02:15:09.520
+negado el XOR directo?
+
+02:15:12.424 --> 02:15:14.147
+El XOR de todo.
+
+02:15:15.749 --> 02:15:17.972
+O sea que S es igual...
+
+02:15:18.340 --> 02:15:25.328
+A A XOR P, si quieren usar paréntesis ni
+problema, XOR CIN.
+
+02:15:25.348 --> 02:15:27.550
+¿Esto es razonable?
+
+02:15:27.570 --> 02:15:31.394
+¿Es esperable?
+
+02:15:35.139 --> 02:15:36.820
+Absolutamente, porque el XOR ¿qué es?
+
+02:15:39.383 --> 02:15:40.204
+Es la suma binaria.
+
+02:15:40.224 --> 02:15:41.105
+¿No?
+
+02:15:41.325 --> 02:15:43.468
+Dijimos, el XOR es la suma binaria.
+
+02:15:43.488 --> 02:15:45.430
+¿Y estoy haciendo qué?
+
+02:15:46.211 --> 02:15:47.352
+Un sumador binario.
+
+02:15:48.209 --> 02:15:50.295
+Con lo cual es esperable que son
+equivalentes.
+
+02:15:53.965 --> 02:15:58.859
+Entonces yo podría, en vez de hacer este
+dibujo, este circuito, yo podría hacer
+
+02:15:59.140 --> 02:16:00.042
+este circuito.
+
+02:16:21.993 --> 02:16:31.733
+Hago el XOR de ahí B y le hago el XOR con
+el CI y me da S. ¿Ok?
+
+02:16:57.700 --> 02:17:00.504
+Y si manipulamos un poquito el Cout.
+
+02:17:09.275 --> 02:17:11.498
+A ver.
+
+02:17:11.518 --> 02:17:11.819
+Cout.
+
+02:17:12.399 --> 02:17:15.043
+Yo digo que es igual a AB
+
+02:17:16.565 --> 02:17:16.885
+más
+
+02:17:18.287 --> 02:17:18.868
+CIN
+
+02:17:22.693 --> 02:17:23.074
+por
+
+02:17:25.176 --> 02:17:26.458
+A exorbe.
+
+02:17:32.750 --> 02:17:39.776
+En realidad, si yo lo único que hubiera
+hecho es sacar el CIN de factor común,
+
+02:17:39.816 --> 02:17:44.780
+acá, por ejemplo, me quedaría CIN por A OR
+B.
+
+02:17:46.782 --> 02:17:50.785
+Con lo cual, a priori no estoy haciendo un
+cambio equivalente.
+
+02:17:52.847 --> 02:17:53.608
+Pero, ¿qué pasa?
+
+02:17:53.628 --> 02:17:59.092
+¿En qué caso sería el posible problema por
+el cual no fuera equivalente esa fórmula?
+
+02:17:59.112 --> 02:18:02.335
+¿En qué caso el XOR es distinto del OR?
+
+02:18:03.901 --> 02:18:04.682
+En el 1, 1.
+
+02:18:04.722 --> 02:18:08.627
+Y en el 1, 1, aquella expresión y esta,
+¿cuánto valen?
+
+02:18:12.332 --> 02:18:13.394
+Ya vale 1.
+
+02:18:13.414 --> 02:18:15.196
+Es lo mismo.
+
+02:18:15.216 --> 02:18:21.584
+O sea que esta expresión es efectivamente
+equivalente a esta expresión.
+
+02:18:22.926 --> 02:18:24.048
+Y eso me deja hacer esto.
+
+02:18:25.430 --> 02:18:27.032
+Me deja agarrar esto.
+
+02:18:31.518 --> 02:18:33.300
+Hacerle un antes.
+
+02:18:37.482 --> 02:18:42.188
+Con esto hacer
+
+02:18:46.314 --> 02:18:46.714
+un AND
+
+02:18:48.797 --> 02:18:49.558
+entre A y B
+
+02:19:00.793 --> 02:19:01.074
+y hacer el OR.
+
+02:19:01.094 --> 02:19:01.714
+Entonces
+
+02:19:05.439 --> 02:19:07.422
+se tiende el AND de A y B
+
+02:19:07.874 --> 02:19:13.239
+OR el AND de SEIN con el EXOR de A y B.
+
+02:19:15.521 --> 02:19:17.864
+¿De acuerdo?
+
+02:19:17.884 --> 02:19:24.550
+Este circuito que acabo de dibujar,
+evidentemente, tiene menos comportas que
+
+02:19:24.610 --> 02:19:26.732
+este.
+
+02:19:26.853 --> 02:19:27.593
+Ya a simple vista.
+
+02:19:27.633 --> 02:19:32.218
+Acá tengo 1, 2, 3, 4, 5, 6, 7, 8, 9
+comportas.
+
+02:19:32.258 --> 02:19:34.540
+Acá tengo 1, 2, 3, 4, 5.
+
+02:19:38.198 --> 02:19:43.926
+O sea, que aquí el circuito sea mínimo,
+que es más mínimo, por decirlo así, que
+
+02:19:43.986 --> 02:19:45.968
+este.
+
+02:19:45.988 --> 02:19:51.776
+Pero no habíamos dicho que Carnot
+encontraba el mínimo de un circuito, de
+
+02:19:51.796 --> 02:19:53.238
+una expresión, ¿y cuánto es un circuito?
+
+02:19:54.980 --> 02:19:58.705
+En dos niveles, como bien señala el
+compañero.
+
+02:19:58.803 --> 02:20:03.771
+Hoy aclaramos que eso se cumplía, ya lo
+habíamos dicho la vez pasada, pero hoy lo
+
+02:20:04.252 --> 02:20:08.398
+explicamos cómo era, cómo se identificaba
+en el dibujo, es en dos niveles.
+
+02:20:08.418 --> 02:20:10.762
+¿Cuántos niveles tiene acá el circuito?
+
+02:20:11.904 --> 02:20:12.164
+Tres.
+
+02:20:12.184 --> 02:20:21.759
+¿Por qué?
+
+02:20:21.779 --> 02:20:24.844
+Con la S en principio era el problema
+porque...
+
+02:20:25.651 --> 02:20:32.778
+las entradas impactan en dos niveles pero
+el carry out que yo dibujé fíjense
+
+02:20:32.798 --> 02:20:39.744
+en que la A pasa por este XOR pasa por
+esta AND y pasa por este OR
+
+02:20:40.545 --> 02:20:41.806
+pasa por tres comportes
+
+02:20:43.188 --> 02:20:44.028
+es en tres niveles
+
+02:20:46.170 --> 02:20:48.893
+y cuál es el problema con los tres niveles
+
+02:20:50.595 --> 02:20:51.996
+si yo uso esto
+
+02:20:52.870 --> 02:20:58.218
+Supóngase que yo voy a construir ahora a
+partir de mi sumador completo de 1 bit.
+
+02:20:58.879 --> 02:21:01.924
+Quiero construir un sumador completo de n
+bits.
+
+02:21:02.966 --> 02:21:04.308
+Bien, haría esto.
+
+02:21:04.589 --> 02:21:04.989
+Haría
+
+02:21:06.532 --> 02:21:07.113
+CIN,
+
+02:21:08.455 --> 02:21:09.797
+A, B.
+
+02:21:10.738 --> 02:21:13.503
+Acá pondría A0, B0.
+
+02:21:13.583 --> 02:21:17.088
+Aquí me daría S0.
+
+02:21:17.108 --> 02:21:20.093
+Y me daría un COUT.
+
+02:21:21.271 --> 02:21:24.855
+que lo metería en el siguiente acá pondría
+A1
+
+02:21:26.136 --> 02:21:33.164
+B1 tendría S1 y pondría un Cout que lo
+pondría
+
+02:21:34.125 --> 02:21:37.949
+en el siguiente que me daría el S2 y acá
+pondría
+
+02:21:39.471 --> 02:21:41.613
+A2 y B2 y
+
+02:21:43.154 --> 02:21:43.475
+así
+
+02:21:44.876 --> 02:21:46.718
+hasta llegar al
+
+02:21:48.140 --> 02:21:49.381
+SN
+
+02:21:50.622 --> 02:21:51.143
+con
+
+02:21:52.051 --> 02:21:59.803
+AN y BN.
+
+02:21:59.823 --> 02:21:59.903
+¿Ok?
+
+02:21:59.923 --> 02:22:07.114
+Entonces yo cascadeando, o sea conectando
+en cascada N sumadores
+
+02:22:07.134 --> 02:22:16.088
+de un bit completos puedo construir un
+sumador de N bits.
+
+02:22:16.108 --> 02:22:16.188
+¿Ok?
+
+02:22:16.208 --> 02:22:17.670
+¿Cuántos niveles...
+
+02:22:19.203 --> 02:22:25.993
+¿Tendría aquel sumador si lo construyo
+así, cada uno de los bloquecitos?
+
+02:22:26.013 --> 02:22:29.419
+¿Y cuántos niveles tendría si lo construyo
+así?
+
+02:22:34.647 --> 02:22:36.449
+Tendría o 2n
+
+02:22:38.172 --> 02:22:38.933
+o 3n, ¿no?
+
+02:22:38.953 --> 02:22:39.354
+Bien, y ustedes
+
+02:22:43.119 --> 02:22:44.201
+dirán, y está bien, ¿y qué importa?
+
+02:22:44.221 --> 02:22:44.822
+¿Qué importa?
+
+02:22:46.372 --> 02:22:48.435
+Gasto menos con este, con tres gasto
+menos.
+
+02:22:48.875 --> 02:22:49.156
+Tengo
+
+02:22:50.497 --> 02:22:54.302
+mi jefe de Archichip, va a estar
+contentísimo conmigo porque le estoy
+
+02:22:54.322 --> 02:22:55.063
+agarrando hardware.
+
+02:22:56.585 --> 02:22:59.789
+Pero hay un problemita.
+
+02:22:59.809 --> 02:23:00.871
+Y terminamos con esto.
+
+02:23:01.812 --> 02:23:04.275
+Si me dan dos minutos, liquidamos.
+
+02:23:06.919 --> 02:23:12.646
+¿Qué es este?
+
+02:23:12.666 --> 02:23:14.809
+Supónganse que tengo este circuito
+
+02:23:15.025 --> 02:23:20.512
+Y supónganse que A inicialmente es 1, esto
+es el tiempo, y llega un momento en el
+
+02:23:20.572 --> 02:23:24.397
+tiempo que lo cambio, perdón, inicialmente
+A es 0 y llega un momento en el tiempo que
+
+02:23:24.457 --> 02:23:24.837
+lo cambio a 1.
+
+02:23:24.857 --> 02:23:28.021
+¿Cómo es la salida del circuito?
+
+02:23:29.223 --> 02:23:30.003
+¿S cuánto vale?
+
+02:23:30.023 --> 02:23:38.214
+¿Cuánto
+
+02:23:38.254 --> 02:23:38.714
+vale S?
+
+02:23:41.798 --> 02:23:42.619
+0, ¿cuándo?
+
+02:23:44.033 --> 02:23:44.534
+Siempre.
+
+02:23:44.554 --> 02:23:46.836
+¿Por qué?
+
+02:23:46.856 --> 02:23:50.340
+Porque estoy haciendo el AND entre A y su
+negado.
+
+02:23:52.623 --> 02:23:53.824
+Debería valérselo siempre.
+
+02:23:55.626 --> 02:23:55.886
+Error.
+
+02:23:58.990 --> 02:24:03.074
+¿Se acuerdan que dijimos el mundo real no
+es perfecto?
+
+02:24:03.395 --> 02:24:05.017
+Nada ocurre instantáneamente.
+
+02:24:05.577 --> 02:24:08.961
+Con lo cual, lo que pasa es que
+
+02:24:10.021 --> 02:24:16.730
+Que esta compuerta NOT haga que su salida
+es el negado de su entrada demora cierto
+
+02:24:16.850 --> 02:24:17.191
+tiempo.
+
+02:24:18.533 --> 02:24:20.455
+Y en ese tiempo que se demora,
+
+02:24:21.997 --> 02:24:25.963
+cuando estamos en cero, paso a uno esto.
+
+02:24:27.605 --> 02:24:34.234
+Acá tengo una entrada en uno, esta entrada
+pasa a uno y todavía
+
+02:24:35.136 --> 02:24:37.699
+este NOT no bajó a cero esto.
+
+02:24:38.573 --> 02:24:44.338
+Con lo cual hay un pequeñísimo momento del
+tiempo en el cual esta AND tiene sus dos
+
+02:24:44.398 --> 02:24:45.279
+entradas en uno.
+
+02:24:46.641 --> 02:24:47.501
+Y eso provoca
+
+02:24:48.943 --> 02:24:49.743
+que en este momento
+
+02:24:52.386 --> 02:24:56.590
+hay un muy pequeño uno.
+
+02:24:58.031 --> 02:25:01.054
+Después pasa a cero de vuelta.
+
+02:25:01.074 --> 02:25:02.715
+Y esto que ocurre acá
+
+02:25:04.517 --> 02:25:05.458
+coincide
+
+02:25:05.945 --> 02:25:13.136
+Con lo que demora esta compuerta en
+propagar su entrada
+
+02:25:13.656 --> 02:25:14.237
+a su salida.
+
+02:25:15.579 --> 02:25:21.668
+Lo que demora en afectar la salida al
+valor lógico correspondiente a su nuevo
+
+02:25:21.708 --> 02:25:22.309
+valor de entrada.
+
+02:25:23.491 --> 02:25:28.138
+Eso se llama Tp o tiempo de propagación.
+
+02:25:34.345 --> 02:25:36.868
+El tiempo de propagación de un circuito
+
+02:25:38.770 --> 02:25:39.471
+coincide,
+
+02:25:40.732 --> 02:25:43.736
+suponiendo que todas comportas tienen el
+mismo tiempo de propagación, lo cual no es
+
+02:25:43.776 --> 02:25:45.938
+estrictamente cierto, pero no importa,
+para simplificar el problema.
+
+02:25:46.879 --> 02:25:49.302
+El tiempo de propagación de un circuito,
+¿con qué coincide?
+
+02:25:54.568 --> 02:25:59.934
+Con la cantidad de niveles de comportas
+que tengo que recorrer para llegar a la
+
+02:26:00.014 --> 02:26:00.294
+salida.
+
+02:26:00.515 --> 02:26:01.996
+O sea, la cantidad de niveles del
+circuito.
+
+02:26:02.757 --> 02:26:03.458
+Con lo cual...
+
+02:26:04.214 --> 02:26:11.272
+Un circuito que haga 3N niveles no es lo
+mismo
+
+02:26:12.094 --> 02:26:13.317
+que un circuito que haga 2.
+
+02:26:13.497 --> 02:26:13.878
+¿Por qué?
+
+02:26:15.462 --> 02:26:19.793
+Porque yo para tener el resultado correcto
+de la suma de N bits...
+
+02:26:21.173 --> 02:26:26.600
+Tengo que esperar más en el segundo caso
+porque tengo que esperar que se completen
+
+02:26:26.860 --> 02:26:32.507
+todas las propagaciones para que todas las
+salidas estén afectadas por las entradas y
+
+02:26:32.527 --> 02:26:36.893
+el valor que queda al final en todas las
+salidas sea correcto.
+
+02:26:38.555 --> 02:26:45.264
+Y voy a demorar un 50% más de tiempo
+usando el circuito más simple que usando
+
+02:26:45.304 --> 02:26:46.405
+el circuito más complejo.
+
+02:26:47.617 --> 02:26:54.447
+Y eso afecta la performance del circuito y
+con lo cual es una solución de compromiso.
+
+02:26:55.328 --> 02:27:01.937
+La performance o la velocidad con la que
+puedo hacer las cosas va en contra de la
+
+02:27:02.038 --> 02:27:05.082
+simplificación o la minimización del
+hardware requerido.
+
+02:27:07.245 --> 02:27:08.667
+Nos vemos el lunes.
+
+02:27:08.687 --> 02:27:09.388
+Buen fin de semana.
+

@@ -1,0 +1,6975 @@
+WEBVTT
+
+00:00:17.159 --> 00:00:23.532
+Bueno, el tema que veníamos tratando es el
+tema de interrupciones y
+
+00:00:25.716 --> 00:00:30.405
+hoy lo que vamos a ver básicamente es cómo
+aplicamos los conceptos que estuvimos
+
+00:00:30.465 --> 00:00:34.273
+viendo, tanto a nivel un poco
+
+00:00:34.726 --> 00:00:41.474
+de la introducción al tema con aquel
+cuentito de la vida cotidiana, a un poco
+
+00:00:41.574 --> 00:00:43.837
+la formalización que hicimos en la última
+clase.
+
+00:00:44.398 --> 00:00:48.483
+Bueno, todo eso vamos a tratar de
+aplicarlo en términos prácticos, tratando
+
+00:00:48.503 --> 00:00:51.346
+de resolver algunos problemas que vamos a
+
+00:00:52.848 --> 00:01:00.197
+plantearnos de sistemas que manejan
+interrupciones y cómo haríamos nosotros la
+
+00:01:00.257 --> 00:01:04.142
+implementación del software, la
+implementación de las rutinas
+
+00:01:04.730 --> 00:01:09.037
+que harían que ese sistema funcionara.
+
+00:01:09.057 --> 00:01:11.400
+Entonces vamos a intentar completar un par
+de casos.
+
+00:01:16.388 --> 00:01:17.249
+Vamos a aplicar las
+
+00:01:18.591 --> 00:01:24.320
+técnicas o las estrategias de programación
+que vimos la vez pasada.
+
+00:01:26.022 --> 00:01:27.885
+Recuerdan que dijimos que había...
+
+00:01:28.912 --> 00:01:33.238
+O que podíamos considerar dos clases de
+máquinas y en función de qué clase de
+
+00:01:33.318 --> 00:01:37.444
+máquinas tuviéramos, a su vez teníamos
+distintas estrategias de programación.
+
+00:01:37.465 --> 00:01:42.953
+¿Recuerdan cuáles eran las máquinas o los
+posibles tipos de máquinas que íbamos a
+
+00:01:43.013 --> 00:01:43.433
+considerar?
+
+00:01:46.698 --> 00:01:47.339
+Dedicada y no dedicada.
+
+00:01:47.359 --> 00:01:48.280
+Dedicada y no dedicada.
+
+00:01:48.300 --> 00:01:49.362
+¿Cuál era la diferencia?
+
+00:01:49.382 --> 00:01:55.431
+¿Por qué hablábamos en un caso de máquina
+dedicada y en otro caso de máquina no
+
+00:01:55.511 --> 00:01:56.252
+dedicada?
+
+00:01:59.202 --> 00:02:05.988
+Sí, esa es una característica.
+
+00:02:07.229 --> 00:02:08.911
+Sí, bien.
+
+00:02:08.931 --> 00:02:09.311
+¿Y qué más?
+
+00:02:12.394 --> 00:02:17.558
+Había otra característica que importaba
+respecto justamente a la parte que nos
+
+00:02:17.598 --> 00:02:23.023
+compete, el software.
+
+00:02:23.043 --> 00:02:26.086
+En la máquina dedicada hay un bucle en el
+mail, pero ¿qué más
+
+00:02:27.287 --> 00:02:27.707
+hay?
+
+00:02:29.678 --> 00:02:35.959
+Sí, más que eso era...
+
+00:02:36.766 --> 00:02:42.012
+aquella característica que hacía que todo
+el software que esa máquina se ejecutaba
+
+00:02:42.633 --> 00:02:46.317
+estaba desarrollado por el mismo equipo de
+personas, el mismo equipo de programadores
+
+00:02:46.357 --> 00:02:52.525
+o por equipos coordinados, con lo cual
+había algunas precauciones que nosotros
+
+00:02:52.585 --> 00:02:56.169
+planteábamos en términos genéricos para la
+programación de interrupciones, como ser
+
+00:02:57.110 --> 00:03:01.896
+la preservación del contexto, que para ese
+caso particular podrían llegar a ser
+
+00:03:01.976 --> 00:03:02.757
+obviadas.
+
+00:03:03.614 --> 00:03:07.220
+digo podrían porque no necesariamente hay
+que hacerlo, simplemente es
+
+00:03:08.562 --> 00:03:13.430
+una característica que tienen las máquinas
+dedicadas que nos permiten coordinar
+
+00:03:15.013 --> 00:03:17.016
+las distintas piezas de software y
+
+00:03:19.019 --> 00:03:22.585
+poder hacer que en realidad aquellos
+
+00:03:23.071 --> 00:03:28.196
+elementos que aparecían en forma común a
+los programas que son interrumpidos en las
+
+00:03:28.276 --> 00:03:33.522
+rutinas de interrupción, de atención a las
+interrupciones, esos recursos comunes, en
+
+00:03:34.103 --> 00:03:39.228
+particular y muy especialmente los
+registros de la CPU, puede ser coordinado
+
+00:03:39.268 --> 00:03:45.234
+su uso de manera tal de que no haya
+necesidad de salvar y restaurar su valor
+
+00:03:45.314 --> 00:03:47.897
+antes de retornar de la rutina de
+interrupción porque
+
+00:03:48.265 --> 00:03:55.315
+está como segmentado el uso de esos
+registros, se asigna
+
+00:03:55.416 --> 00:03:58.540
+por parte de los equipos de programación,
+bueno, estos registros los usa el programa
+
+00:03:58.580 --> 00:04:01.224
+principal, estos registros los usa tal
+rutina de introducción, estos registros
+
+00:04:01.244 --> 00:04:06.732
+los usa tal otra rutina de introducción, y
+entonces nadie se solapa, nadie tiene una
+
+00:04:07.413 --> 00:04:13.022
+disputa por el uso de recursos compartidos
+o que puede estar pisándole valores a
+
+00:04:13.102 --> 00:04:13.883
+otro.
+
+00:04:13.903 --> 00:04:14.644
+¿Se entiende?
+
+00:04:15.113 --> 00:04:19.259
+Entonces, eso eran los dos o los dos
+escenarios posibles.
+
+00:04:19.980 --> 00:04:24.467
+Las máquinas no dedicadas, ¿qué otra
+característica habitual tienen?
+
+00:04:25.769 --> 00:04:34.662
+¿Qué poseen?
+
+00:04:34.682 --> 00:04:34.742
+Sí.
+
+00:04:34.762 --> 00:04:34.962
+Sí.
+
+00:04:38.637 --> 00:04:42.423
+A ver, eso es a rajatabla en las máquinas
+no dedicadas.
+
+00:04:43.325 --> 00:04:48.012
+En las máquinas dedicadas, como te digo,
+está más relativizado porque vos podés
+
+00:04:48.092 --> 00:04:49.174
+coordinar los contextos.
+
+00:04:49.915 --> 00:04:53.762
+Y de hecho, podés tener contextos comunes
+que te interesen y que te sirvan.
+
+00:04:56.486 --> 00:05:00.332
+Como hay todos los programas, los haces
+vos, entonces como que tenés más,
+
+00:05:01.695 --> 00:05:03.177
+llamémosle más...
+
+00:05:04.237 --> 00:05:11.783
+control sobre los recursos que estás
+utilizando y por tanto podés llegar a
+
+00:05:12.269 --> 00:05:17.055
+Digamos, no necesitar cada vez que vea
+usar un registro, salvarlo en la rutina de
+
+00:05:17.075 --> 00:05:19.437
+introducción antes de usarlo y después
+recuperar su valor.
+
+00:05:19.457 --> 00:05:20.839
+¿Por qué?
+
+00:05:20.919 --> 00:05:25.825
+Porque el programa principal es consciente
+de que la rutina de introducción le puede
+
+00:05:25.905 --> 00:05:27.206
+tocar ese registro y no lo usa.
+
+00:05:27.907 --> 00:05:31.711
+O si lo usa, justamente lo usan como
+mecanismo de intercambio de información
+
+00:05:31.752 --> 00:05:36.677
+entre las rutinas de introducción y el
+programa principal.
+
+00:05:36.697 --> 00:05:39.561
+Por ejemplo, podría usar un registro para
+eso.
+
+00:05:39.581 --> 00:05:40.842
+Sí, por ejemplo.
+
+00:05:42.965 --> 00:05:44.147
+Bueno, volviendo a la pregunta,
+
+00:05:45.909 --> 00:05:46.410
+¿qué tienen
+
+00:05:47.612 --> 00:05:49.976
+en general las máquinas no dedicadas de
+
+00:05:51.298 --> 00:05:53.601
+distinto respecto a las dedicadas?
+
+00:05:58.508 --> 00:05:58.889
+Exacto.
+
+00:05:59.630 --> 00:06:04.998
+Las máquinas no dedicadas normalmente
+ejecutan un sistema operativo que es el
+
+00:06:05.078 --> 00:06:05.479
+que
+
+00:06:06.269 --> 00:06:11.034
+gobierna los recursos de hardware, en
+particular maneja las interrupciones, en
+
+00:06:11.215 --> 00:06:13.998
+particular maneja la ejecución de los
+programas.
+
+00:06:14.018 --> 00:06:16.440
+Y eso también es una diferencia
+
+00:06:18.382 --> 00:06:20.705
+respecto a las máquinas dedicadas.
+
+00:06:22.227 --> 00:06:24.910
+Y con respecto a las estrategias de
+programación, ¿qué habíamos dicho?
+
+00:06:24.930 --> 00:06:26.251
+¿Qué dijimos el otro día
+
+00:06:27.753 --> 00:06:28.173
+respecto
+
+00:06:29.955 --> 00:06:33.740
+a cuando tengo que desarrollar un sistema,
+tengo que implementar determinada...
+
+00:06:34.681 --> 00:06:35.922
+determinado...
+
+00:06:36.374 --> 00:06:41.704
+El comportamiento de una máquina, digamos
+de un controlador, ponemos un ejemplo, el
+
+00:06:41.724 --> 00:06:45.851
+controlador de un semáforo, de un
+ascensor, el controlador de un lavarropa
+
+00:06:45.871 --> 00:06:46.412
+o, no
+
+00:06:47.815 --> 00:06:51.942
+sé, cualquier otra cosa que a ustedes les
+pueda ocurrir que necesita de una
+
+00:06:52.002 --> 00:06:57.572
+inteligencia y necesita de una computadora
+para ser gobernado.
+
+00:06:59.003 --> 00:07:00.024
+esa lógica,
+
+00:07:01.526 --> 00:07:06.412
+ese comportamiento va a estar en la
+programación de esa computadora.
+
+00:07:06.432 --> 00:07:14.242
+Y dijimos que cuando esa computadora a su
+vez tenía, o ese sistema estaba
+
+00:07:14.782 --> 00:07:19.708
+manejado a través de interrupciones, que
+el hardware que yo tenía que de alguna
+
+00:07:19.768 --> 00:07:26.717
+forma manipular, le realizaba la CPU para
+informar determinados eventos, como que
+
+00:07:26.737 --> 00:07:27.778
+había...
+
+00:07:27.893 --> 00:07:32.363
+distintas estrategias posibles para la
+programación de esas rutinas de
+
+00:07:32.423 --> 00:07:37.635
+introducción y de programa principal que
+podían ser aplicados en distintos casos en
+
+00:07:37.835 --> 00:07:40.601
+función también de que sea máquina
+dedicada o no dedicada.
+
+00:07:40.621 --> 00:07:46.234
+¿Ustedes recuerdan cuál era la
+clasificación que hacíamos en distintas
+
+00:07:46.274 --> 00:07:47.657
+estrategias de programación?
+
+00:07:53.223 --> 00:07:54.465
+No, pero eso era antes.
+
+00:07:54.485 --> 00:07:59.674
+Estrategia de programación respecto a
+dónde va la lógica, dónde pongo la parte
+
+00:07:59.835 --> 00:08:02.960
+que implementa, digamos, el funcionamiento
+del sistema.
+
+00:08:05.505 --> 00:08:13.379
+No.
+
+00:08:13.399 --> 00:08:13.459
+No.
+
+00:08:13.827 --> 00:08:14.448
+Exacto.
+
+00:08:15.970 --> 00:08:19.956
+Las categorías que habíamos definido eran
+básicamente que la lógica estudia todas
+
+00:08:20.036 --> 00:08:23.841
+las rutinas de interrupción y el programa
+principal, el main, no hiciera nada, o
+
+00:08:24.282 --> 00:08:24.963
+hiciera muy poco.
+
+00:08:27.046 --> 00:08:31.152
+Que la lógica estudia todo en el programa
+principal y las rutinas de interrupción no
+
+00:08:31.172 --> 00:08:34.076
+hicieran nada, apenas simplemente cambiar
+
+00:08:35.738 --> 00:08:38.923
+una variable para indicar que hubo una
+interrupción.
+
+00:08:39.798 --> 00:08:45.886
+Y la tercera alternativa era una mezcla,
+combinar ambas estrategias, que era poner
+
+00:08:46.027 --> 00:08:50.933
+parte de la lógica en las rutinas de
+introducción y parte de la lógica en el
+
+00:08:50.973 --> 00:08:53.216
+programa principal.
+
+00:08:53.277 --> 00:09:00.426
+Dijimos que las tres aplicaban a qué tipo
+de máquina.
+
+00:09:00.446 --> 00:09:02.069
+¿La máquina?
+
+00:09:02.089 --> 00:09:03.871
+Dedicada, perfecto.
+
+00:09:03.891 --> 00:09:08.117
+Y a la máquina no dedicada, ¿cuál o cuáles
+aplican?
+
+00:09:15.353 --> 00:09:17.695
+Tienen que estar todas en la rutina de
+introducción.
+
+00:09:17.715 --> 00:09:21.999
+La lógica, la única estrategia posible en
+máquinas no dedicadas es que la lógica
+
+00:09:22.239 --> 00:09:24.842
+esté en las rutinas de introducción.
+
+00:09:24.862 --> 00:09:26.463
+Bien.
+
+00:09:26.483 --> 00:09:30.527
+Entonces, hoy lo que vamos a ver
+básicamente son algunos ejemplos, un par
+
+00:09:30.547 --> 00:09:31.448
+de ejemplos, como dije.
+
+00:09:31.989 --> 00:09:32.809
+Y vamos a aplicar
+
+00:09:34.771 --> 00:09:40.517
+estas estrategias para ver dónde colocamos
+la lógica en cada caso.
+
+00:09:40.537 --> 00:09:43.099
+Vamos a discutirlo y vamos a tratar de
+implementar
+
+00:09:43.653 --> 00:09:47.278
+Dos ejemplos.
+
+00:09:47.298 --> 00:09:47.719
+¿Preguntas?
+
+00:09:48.400 --> 00:09:49.742
+¿Alguna duda de la clase pasada?
+
+00:09:49.762 --> 00:09:53.287
+¿Alguna duda del tema de introducciones,
+la parte más teórica, digamos?
+
+00:09:55.289 --> 00:09:56.391
+¿No?
+
+00:09:56.411 --> 00:09:57.853
+Bien.
+
+00:09:57.873 --> 00:10:00.897
+Entonces, el primer ejemplo que vamos a
+poner, el
+
+00:10:02.119 --> 00:10:07.787
+que llamo yo el ejemplo del
+productor-consumidor.
+
+00:10:15.935 --> 00:10:21.742
+Lo llamo así porque es básicamente el tipo
+de sistema que vamos a implementar.
+
+00:10:23.264 --> 00:10:27.929
+El ejemplo concreto que vamos a hacer es
+imaginarnos que tenemos que construir
+
+00:10:29.170 --> 00:10:31.433
+un multiplexor de comunicaciones.
+
+00:10:33.896 --> 00:10:40.544
+Ese multiplexor de comunicaciones lo que
+va a hacer es recibir dos canales de
+
+00:10:40.664 --> 00:10:41.605
+comunicación
+
+00:10:42.412 --> 00:10:47.418
+o sea, recibir caracteres a través de dos
+canales de comunicación, de dos líneas de
+
+00:10:47.478 --> 00:10:53.366
+comunicación independientes, y mandar todo
+junto, lo que recibe entre ambos, o sea,
+
+00:10:53.386 --> 00:10:55.789
+de ambos, mandarlos por una única línea.
+
+00:10:55.809 --> 00:10:55.829
+O
+
+00:10:57.190 --> 00:11:04.339
+sea que, multiplexo, en el tiempo, el uso
+de esa línea de comunicación es compartida
+
+00:11:04.459 --> 00:11:06.562
+entre dos líneas de comunicación.
+
+00:11:07.283 --> 00:11:09.145
+Entonces, básicamente, mi caja...
+
+00:11:10.357 --> 00:11:13.320
+Va a ser una línea de comunicación
+
+00:11:18.085 --> 00:11:19.166
+que va a estar multiplexada a
+
+00:11:22.049 --> 00:11:22.650
+partir de
+
+00:11:24.892 --> 00:11:29.877
+la línea de comunicaciones 1 y la línea
+
+00:11:31.239 --> 00:11:33.801
+de comunicaciones 2.
+
+00:11:33.821 --> 00:11:34.322
+¿Ok?
+
+00:11:35.669 --> 00:11:42.136
+Ese es el sistema que voy a construir, ese
+es el sistema que me piden que diseñe.
+
+00:11:43.117 --> 00:11:50.145
+Y para eso, ya supongamos que ya vino el
+ingeniero de hardware, el ingeniero
+
+00:11:50.165 --> 00:11:50.866
+electrónico, y
+
+00:11:53.209 --> 00:11:54.990
+diseñó un hardware.
+
+00:11:55.011 --> 00:11:57.513
+Y nosotros tenemos que hacer la parte de
+programación, o sea, nosotros tenemos que
+
+00:11:57.533 --> 00:12:04.461
+hacer las rutinas, todo el software que
+necesitemos para que esto funcione.
+
+00:12:05.707 --> 00:12:11.597
+El ingeniero de electrónica, el que diseñó
+el hardware, nos dice, bueno, vamos a usar
+
+00:12:11.637 --> 00:12:14.742
+una CPU dedicada, con memoria,
+
+00:12:16.164 --> 00:12:20.051
+o sea, vamos a tener una máquina del tipo
+dedicada, o sea, vamos a tener que hacer
+
+00:12:20.191 --> 00:12:23.617
+todos los programas nosotros, no va a
+haber ningún otro equipo de programación
+
+00:12:23.797 --> 00:12:27.202
+trabajando en el tema, no va a haber
+sistema operativo, no va a haber nada de
+
+00:12:27.222 --> 00:12:27.563
+eso.
+
+00:12:29.737 --> 00:12:34.302
+No nos vamos a preocupar por ahora en el
+dimensionado de todo eso, suponemos que
+
+00:12:34.762 --> 00:12:35.803
+está bien dimensionado y
+
+00:12:37.105 --> 00:12:43.111
+contamos con un hardware de entrada-salida
+que nos permite de alguna forma recibir
+
+00:12:43.211 --> 00:12:48.396
+los caracteres, recibir los bytes que
+vienen por las líneas de comunicación de
+
+00:12:48.436 --> 00:12:53.661
+entrada y a su vez un hardware que me
+permite mandar, hacer de interfaz de
+
+00:12:53.741 --> 00:12:57.585
+comunicación hacia la línea multiplexada.
+
+00:12:58.346 --> 00:12:59.187
+Entonces vamos a tener
+
+00:12:59.538 --> 00:13:01.241
+Distintos controles de entrada y salida.
+
+00:13:09.193 --> 00:13:09.894
+Vamos a tener
+
+00:13:12.078 --> 00:13:14.581
+los de comunicación de entrada.
+
+00:13:19.950 --> 00:13:21.552
+Vamos a precisar dos, ¿verdad?
+
+00:13:23.355 --> 00:13:25.258
+Y el de comunicación de salida.
+
+00:13:32.275 --> 00:13:34.958
+Por ahora no nos preocupa demasiado qué
+son.
+
+00:13:34.998 --> 00:13:35.599
+Esto podría ser
+
+00:13:37.901 --> 00:13:44.929
+interfaces de comunicación serial, por
+fila óptica o por cable
+
+00:13:45.029 --> 00:13:45.589
+coaxil.
+
+00:13:46.290 --> 00:13:47.391
+En realidad no nos importa mucho.
+
+00:13:47.992 --> 00:13:51.115
+Vamos a hacer un modelo de abstracción, un
+nivel de abstracción superior.
+
+00:13:51.796 --> 00:13:52.437
+Sabemos que
+
+00:13:53.878 --> 00:13:58.683
+esos dispositivos de interfaz, esos
+controladores de comunicaciones, lo que
+
+00:13:58.723 --> 00:13:59.464
+hacen es
+
+00:14:00.322 --> 00:14:05.202
+los que reciben la comunicación de entrada
+reciben bytes
+
+00:14:06.177 --> 00:14:09.841
+y los de salida envían bytes por la línea.
+
+00:14:09.861 --> 00:14:14.486
+O sea, uno recibe lo que venga por la
+línea, como sea físicamente esa línea, sea
+
+00:14:14.586 --> 00:14:20.832
+una fibra óptica, un cable coaxil, un
+cable partrensado, lo que sea, y lo
+
+00:14:20.913 --> 00:14:27.860
+convierte a bits que me dicen, me entregan
+8 bits por cada vez, y a su
+
+00:14:27.920 --> 00:14:28.100
+vez
+
+00:14:30.262 --> 00:14:31.864
+el controlador de comunicación de salida
+
+00:14:32.317 --> 00:14:37.884
+Yo le entrego un byte y el sistema lo
+transmite por el medio físico que
+
+00:14:37.904 --> 00:14:38.945
+corresponda.
+
+00:14:38.986 --> 00:14:44.292
+Esa parte está resuelta por el ingenio de
+Harvard.
+
+00:14:44.312 --> 00:14:44.412
+Bien.
+
+00:14:44.432 --> 00:14:48.838
+¿Qué voy a necesitar saber de estos
+controladores de entrada a salida?
+
+00:14:57.089 --> 00:14:57.770
+¿Qué información?
+
+00:14:57.790 --> 00:15:01.294
+Si ustedes dijeran, bueno, tienen que
+hacer los programas para esto.
+
+00:15:02.405 --> 00:15:04.348
+¿Qué información le van a pedir al
+
+00:15:05.791 --> 00:15:09.296
+ingenio de hardware?
+
+00:15:09.316 --> 00:15:10.057
+Los registros.
+
+00:15:10.518 --> 00:15:12.782
+¿Por qué precisamos los registros?
+
+00:15:22.918 --> 00:15:25.763
+Polar, razón obvia de que nuestro
+modelo...
+
+00:15:26.553 --> 00:15:30.078
+En nuestro modelo la comunicación con la
+entrada-salida siempre es a través de
+
+00:15:30.138 --> 00:15:30.539
+registros.
+
+00:15:30.679 --> 00:15:35.226
+Dijimos, la forma en que tiene la CPU y
+por tanto los programas que corren en ella
+
+00:15:35.346 --> 00:15:38.430
+de comunicarse con la entrada-salida es a
+través de registros.
+
+00:15:39.712 --> 00:15:44.599
+Entonces vamos a necesitar conocer los
+registros de estos
+
+00:15:46.362 --> 00:15:47.363
+dispositivos.
+
+00:15:48.490 --> 00:15:55.526
+Para simplificar, vamos a solamente
+considerar registro de estado y registro
+
+00:15:55.866 --> 00:15:58.512
+de datos, o sea, no vamos a considerar el
+registro de control.
+
+00:15:58.552 --> 00:16:04.064
+Esto es una simplificación del problema,
+porque en la práctica, si esto fuera a ser
+
+00:16:04.125 --> 00:16:07.512
+un controlador de comunicaciones real,
+
+00:16:07.492 --> 00:16:13.080
+tendría uno o más registros de control que
+me permitirían configurar velocidad de
+
+00:16:13.140 --> 00:16:18.127
+transmisión, características de
+transmisión, la cantidad de parámetros que
+
+00:16:18.988 --> 00:16:21.993
+cualquier controlador de comunicaciones
+requiere para funcionar.
+
+00:16:22.834 --> 00:16:27.681
+Eso lo vamos a obviar en mi sistema, eso
+lo sacamos de esta aproximación,
+
+00:16:28.101 --> 00:16:29.644
+simplemente para simplificar el programa.
+
+00:16:31.126 --> 00:16:36.233
+Entonces, los controles de entrada van a
+tener básicamente
+
+00:16:37.833 --> 00:16:39.895
+un registro estado 1
+
+00:16:41.256 --> 00:16:41.637
+o 2
+
+00:16:43.478 --> 00:16:49.064
+y van a tener un registro datos 1 y 2.
+
+00:16:50.505 --> 00:16:53.388
+El registro estado 1, ahí estoy dando como
+etiqueta
+
+00:16:54.629 --> 00:16:58.933
+lo que sería la dirección de
+entrada-salida correspondiente al registro
+
+00:16:58.973 --> 00:16:59.394
+de estado.
+
+00:17:00.695 --> 00:17:05.620
+Estado 1 es la etiqueta con la dirección
+del registro de estado del controlador que
+
+00:17:05.680 --> 00:17:06.861
+atiende la línea 1.
+
+00:17:07.398 --> 00:17:14.448
+Y estado 2 es la etiqueta que referencia
+la dirección del controlador que
+
+00:17:14.508 --> 00:17:16.431
+atiende a la línea 2.
+
+00:17:17.353 --> 00:17:19.175
+Lo mismo con el registro de datos.
+
+00:17:21.118 --> 00:17:27.988
+Del registro de estado solamente me va a
+interesar el bit más significativo.
+
+00:17:38.718 --> 00:17:45.589
+que lo que indica es pedido de
+introducción.
+
+00:17:45.609 --> 00:17:50.997
+O sea que el bit más significativo del
+registro de estado, de cada uno de los
+
+00:17:51.077 --> 00:17:52.440
+registros de estado,
+
+00:17:54.583 --> 00:17:54.823
+de
+
+00:17:56.206 --> 00:18:00.392
+los controladores de entrada, de
+comunicación de entrada, va a indicar en
+
+00:18:00.432 --> 00:18:03.116
+ese bit más significativo si hubo un
+pedido de introducción.
+
+00:18:04.639 --> 00:18:05.400
+¿Cuándo?
+
+00:18:05.583 --> 00:18:11.951
+es que el controlador de comunicaciones de
+entrada pide interrupción es cuando recibe
+
+00:18:11.971 --> 00:18:16.136
+un character, recibe un byte.
+
+00:18:16.156 --> 00:18:16.977
+O sea, cuando recibe
+
+00:18:18.219 --> 00:18:21.303
+un character, entonces
+
+00:18:23.345 --> 00:18:26.750
+genera un pedido de interrupción y a su
+vez
+
+00:18:28.291 --> 00:18:31.135
+coloca en uno, o sea, copia
+
+00:18:31.520 --> 00:18:34.243
+el valor de la salida del pedido de
+interrupción en el
+
+00:18:35.745 --> 00:18:41.472
+bit más significativo del registro de
+estado.
+
+00:18:41.492 --> 00:18:47.059
+Cuando hace ese pedido de interrupción,
+cuando prende el bit más significativo del
+
+00:18:47.099 --> 00:18:51.565
+registro de estado, a su vez, en el
+registro de datos correspondiente, va a
+
+00:18:51.665 --> 00:18:53.988
+dejar el carácter que recibió por la
+línea.
+
+00:19:00.156 --> 00:19:01.257
+Una cosa que
+
+00:19:02.165 --> 00:19:03.367
+vamos a suponer es
+
+00:19:05.049 --> 00:19:07.052
+que la detección de
+
+00:19:09.976 --> 00:19:15.183
+las interrupciones siempre es por nivel y
+
+00:19:16.925 --> 00:19:24.075
+que los dos controladores de entrada
+interrumpen en la misma línea
+
+00:19:24.155 --> 00:19:24.916
+de interrupción
+
+00:19:26.138 --> 00:19:31.665
+y esa línea de interrupción llama a la
+rutina INT
+
+00:19:32.287 --> 00:19:38.312
+Esto también,
+
+00:19:39.834 --> 00:19:43.617
+se los digo ahora para que se vayan
+acostumbrando, es algo típico que hacemos
+
+00:19:43.637 --> 00:19:46.079
+en los problemas que les planteamos a
+ustedes.
+
+00:19:47.240 --> 00:19:52.345
+O sea, nos abstraemos de todo el tema del
+identificador de interrupción, del vector
+
+00:19:52.385 --> 00:19:56.448
+de interrupciones, todas esas cosas que
+explicamos, debe ocurrir.
+
+00:19:58.110 --> 00:20:00.572
+Cuando trabajamos en lenguaje de alto
+nivel,
+
+00:20:01.075 --> 00:20:01.896
+lo obviamos y
+
+00:20:03.117 --> 00:20:09.925
+les decimos, ok, cuando este controlador
+interrumpe, provoca la invocación
+
+00:20:10.625 --> 00:20:13.048
+de tal rutina de interrupción.
+
+00:20:13.068 --> 00:20:15.931
+O sea, int entrada es una rutina de
+interrupción.
+
+00:20:17.593 --> 00:20:19.215
+Que por supuesto tienen que escribirle a
+ustedes, ¿no?
+
+00:20:19.255 --> 00:20:25.281
+O sea, no es que esté dada, sino que lo
+que saben ustedes es que es la que va a
+
+00:20:25.321 --> 00:20:27.724
+ser invocada cuando ocurra la
+interrupción.
+
+00:20:30.353 --> 00:20:32.796
+Entonces, los dos pedidos de interrupción
+
+00:20:34.198 --> 00:20:41.127
+del controlador 1 y el controlador 2 están
+en orcableado a la
+
+00:20:41.208 --> 00:20:44.852
+misma entrada de pedido de detección de
+pedidos de interrupción que trabaja por
+
+00:20:44.892 --> 00:20:45.313
+nivel y
+
+00:20:46.655 --> 00:20:48.497
+en cualquiera de los dos que interrumpa,
+
+00:20:50.059 --> 00:20:55.447
+cuando esa entrada de pedido de
+interrupción está en 1, entonces es
+
+00:20:55.507 --> 00:20:58.791
+invocada la rutina de interrupción int
+entrada.
+
+00:21:00.577 --> 00:21:04.827
+A su vez de comunicación salida tendremos
+
+00:21:07.272 --> 00:21:08.054
+datos S,
+
+00:21:12.304 --> 00:21:14.068
+que es un registro de datos
+
+00:21:16.012 --> 00:21:16.493
+que
+
+00:21:22.615 --> 00:21:28.782
+hace que cuando yo escribo en ese registro
+de datos, lo que yo escriba se transmite
+
+00:21:28.882 --> 00:21:30.964
+por la línea de comunicaciones.
+
+00:21:36.390 --> 00:21:41.475
+El controlador de salida, de comunicación
+de salida, también tiene una interrupción
+
+00:21:41.495 --> 00:21:43.798
+que llama a int salida.
+
+00:21:47.082 --> 00:21:52.167
+Y la condición para que el controlador de
+salida genere un pedido de interrupción
+
+00:21:53.007 --> 00:21:57.071
+es que finalizó la transmisión anterior.
+
+00:22:01.956 --> 00:22:06.300
+Hasta tanto no se finalice la transmisión
+anterior,
+
+00:22:07.601 --> 00:22:13.527
+no se debería escribir nuevamente el
+registro de datos, porque si yo hago eso,
+
+00:22:14.789 --> 00:22:17.251
+genera una corrupción en lo que se está
+transmitiendo.
+
+00:22:18.893 --> 00:22:20.314
+O sea, que en realidad,
+
+00:22:21.239 --> 00:22:26.407
+Yo tengo que tener la precaución de
+escribir en el registro de datos de salida
+
+00:22:26.427 --> 00:22:33.158
+solamente cuando estoy seguro que no está
+transmitiendo nada que haya resultado de
+
+00:22:33.198 --> 00:22:35.942
+una operación de escritura previa sobre
+ese mismo registro.
+
+00:22:42.613 --> 00:22:42.693
+¿Ok?
+
+00:22:42.713 --> 00:22:42.973
+¿Se entiende?
+
+00:22:42.993 --> 00:22:43.073
+¿Sí?
+
+00:22:43.093 --> 00:22:45.137
+Bueno, ¿y cómo funciona mi multiplexor?
+
+00:22:45.157 --> 00:22:46.639
+¿Qué es lo que...
+
+00:22:47.260 --> 00:22:53.028
+Digamos, el departamento de marketing de
+mi compañía decidió poner a la venta y
+
+00:22:53.068 --> 00:22:53.889
+promocionar.
+
+00:22:53.909 --> 00:23:00.979
+El multiplexor lo que hace es recibir
+caracteres ASCII codificados en el
+
+00:23:00.999 --> 00:23:02.822
+ASCII, digamos, puro.
+
+00:23:04.003 --> 00:23:06.307
+Por tanto, son de cuántos bits reales.
+
+00:23:06.407 --> 00:23:11.614
+O sea, si bien lo reciben 8, ¿cuántos bits
+tiene un carácter ASCII puro?
+
+00:23:12.421 --> 00:23:13.062
+7.
+
+00:23:13.582 --> 00:23:14.043
+Perfecto.
+
+00:23:14.063 --> 00:23:18.969
+Entonces recibe caracteres ASCII
+codificados en 7 bits, lo recibe en un
+
+00:23:19.009 --> 00:23:24.195
+byte porque tanto el controlador de
+comunicaciones 1 como el 2 están
+
+00:23:24.356 --> 00:23:27.259
+conectados a líneas que transmiten de a
+byte
+
+00:23:28.681 --> 00:23:30.864
+y mi multiplexador tendrá que sacar
+
+00:23:32.245 --> 00:23:33.787
+a medida que van llegando
+
+00:23:35.890 --> 00:23:41.837
+sacar por la línea de comunicaciones
+multiplexada los caracteres que vengan
+
+00:23:42.695 --> 00:23:48.403
+Por la línea 1 van a tener que salir con
+el bit más significativo en 0 y los que
+
+00:23:48.483 --> 00:23:52.809
+vienen por la línea 2 tendrán que salir
+con el bit más significativo en 1.
+
+00:23:52.829 --> 00:23:54.492
+¿Para qué?
+
+00:23:54.512 --> 00:23:59.238
+Para que luego lo que se coloque más allá
+en la línea sepa si originalmente ese
+
+00:23:59.599 --> 00:24:01.241
+carácter vino por la línea 1 o
+
+00:24:02.583 --> 00:24:03.524
+vino por la línea 2.
+
+00:24:03.544 --> 00:24:05.547
+¿Cómo se hará eso?
+
+00:24:05.988 --> 00:24:10.474
+Simplemente quien reciba esto en el otro
+extremo de la comunicación
+
+00:24:11.348 --> 00:24:16.274
+averiguará si el bit más significativo
+está en 0, con lo cual dirá, ok, esto es
+
+00:24:17.135 --> 00:24:22.161
+la línea 1, o sea, originalmente llegó por
+la línea 1, y si el bit más significativo
+
+00:24:22.221 --> 00:24:27.027
+está en 1, va a decir, esto originalmente
+llegó por la línea 2.
+
+00:24:27.047 --> 00:24:28.809
+¿De acuerdo?
+
+00:24:29.170 --> 00:24:32.654
+¿Se entendió entonces cuál es el objetivo
+del problema?
+
+00:24:34.236 --> 00:24:36.258
+¿Sí?
+
+00:24:36.278 --> 00:24:37.660
+El otro dato que tiene el problema
+
+00:24:39.662 --> 00:24:40.343
+es que
+
+00:24:43.057 --> 00:24:48.486
+Todas las líneas de comunicación, todos
+estos canales de comunicación, trabajan a
+
+00:24:48.526 --> 00:24:49.387
+la misma velocidad.
+
+00:24:50.909 --> 00:24:57.039
+Todos trabajan, pongámosle a 100 kilobits
+por segundo.
+
+00:24:57.059 --> 00:24:59.803
+Todos.
+
+00:24:59.823 --> 00:25:00.585
+Son de 100
+
+00:25:06.474 --> 00:25:06.895
+kilobits por segundo.
+
+00:25:06.915 --> 00:25:09.739
+O de 1 megabit por segundo, no sé, el
+número que quieran ustedes, no importa.
+
+00:25:11.120 --> 00:25:15.906
+pero todos transmiten a la misma velocidad
+instantánea, a la misma velocidad de
+
+00:25:16.006 --> 00:25:20.151
+ráfaga.
+
+00:25:20.171 --> 00:25:29.623
+Bien.
+
+00:25:29.643 --> 00:25:31.986
+La letra del problema es escribir
+
+00:25:33.909 --> 00:25:38.815
+todo el software que sea necesario para
+hacer funcionar este hardware
+
+00:25:39.706 --> 00:25:40.968
+como un multiplexor de
+
+00:25:42.811 --> 00:25:43.292
+datos
+
+00:25:44.614 --> 00:25:50.383
+tal cual describimos, que en la línea
+multiplexada saque los caracteres que
+
+00:25:50.443 --> 00:25:53.588
+vienen por una línea de entrada con el bit
+apagado y los que vienen por la otra línea
+
+00:25:53.608 --> 00:25:55.571
+de entrada con el bit prendido, el más
+significativo.
+
+00:25:56.492 --> 00:25:57.333
+Esa es la letra del problema.
+
+00:25:58.295 --> 00:26:02.081
+¿OK?
+
+00:26:02.101 --> 00:26:02.201
+Bien.
+
+00:26:02.221 --> 00:26:02.862
+¿Qué hacemos?
+
+00:26:11.245 --> 00:26:11.686
+Nos vamos.
+
+00:26:13.127 --> 00:26:14.769
+Salimos corriendo del salón.
+
+00:26:17.112 --> 00:26:17.673
+Huimos.
+
+00:26:17.693 --> 00:26:17.713
+Y
+
+00:26:19.656 --> 00:26:20.417
+volvemos en febrero.
+
+00:26:26.204 --> 00:26:27.105
+Podemos poner
+
+00:26:30.129 --> 00:26:36.437
+un multiplexor que tenga un clock que está
+cambiando y que la ventana pueda salir.
+
+00:26:36.457 --> 00:26:39.160
+Podemos poner un menú que cuando esté
+disponibilizado
+
+00:26:40.439 --> 00:26:42.823
+Vos querés resolver por hardware.
+
+00:26:43.223 --> 00:26:46.308
+Me encantan los ingenieros de software que
+quieren resolver cosas por hardware.
+
+00:26:48.291 --> 00:26:53.078
+Te equivocaste de carrera.
+
+00:26:53.098 --> 00:26:54.060
+Porque, ¿sabés lo peor?
+
+00:26:54.080 --> 00:26:59.829
+Es que los ingenieros de hardware quieren
+resolver todo por software.
+
+00:26:59.849 --> 00:27:03.654
+Hay que juntarlos y decirles, pónganse de
+acuerdo cómo se resuelve.
+
+00:27:03.674 --> 00:27:05.417
+Ahora estamos resolviendo por software.
+
+00:27:06.140 --> 00:27:07.061
+El hardware ya está.
+
+00:27:07.081 --> 00:27:07.602
+Es este.
+
+00:27:08.523 --> 00:27:09.544
+Me entregaron la plaquetita.
+
+00:27:09.765 --> 00:27:10.466
+Esta es la plaqueta.
+
+00:27:10.506 --> 00:27:12.148
+Acá enchufá la línea de entrada.
+
+00:27:12.188 --> 00:27:13.329
+Acá enchufá el coso.
+
+00:27:13.870 --> 00:27:14.631
+Esta es tu memoria.
+
+00:27:14.691 --> 00:27:17.575
+Poné una memoria EEPROM con el programa
+acá.
+
+00:27:17.635 --> 00:27:18.296
+Y esto tiene que andar.
+
+00:27:18.616 --> 00:27:18.937
+Listo.
+
+00:27:20.258 --> 00:27:32.434
+Ahora es tu parte.
+
+00:27:38.135 --> 00:27:39.517
+Ahora, el primer análisis que hay que
+hacer es,
+
+00:27:40.939 --> 00:27:45.224
+vamos a hacer el inventario de qué
+software tenemos que escribir.
+
+00:27:46.826 --> 00:27:47.307
+Empecemos por ahí.
+
+00:27:50.010 --> 00:27:51.192
+Un main y dos interrupciones.
+
+00:27:51.632 --> 00:27:52.173
+Muy bien.
+
+00:27:52.193 --> 00:27:53.935
+Tenemos un main.
+
+00:27:53.955 --> 00:27:56.699
+Ese main ya sabemos qué característica
+tiene.
+
+00:27:58.501 --> 00:28:01.705
+Ya sea en cualquier estrategia posible de
+programación.
+
+00:28:02.627 --> 00:28:05.610
+Ese main, ¿cómo está?
+
+00:28:05.631 --> 00:28:06.792
+Está en loop infinito.
+
+00:28:07.582 --> 00:28:08.944
+Porque la máquina tiene que andar siempre.
+
+00:28:09.665 --> 00:28:12.288
+Desde que la prendo hasta que la apago, la
+máquina esto multiplexa.
+
+00:28:12.849 --> 00:28:14.451
+Entonces está en loop infinito.
+
+00:28:14.471 --> 00:28:15.533
+Bien.
+
+00:28:15.553 --> 00:28:18.817
+Tengo que hacer un main que va a tener un
+loop infinito y tengo que hacer dos
+
+00:28:18.917 --> 00:28:19.919
+rutinas de interrupción.
+
+00:28:19.939 --> 00:28:21.461
+Eso es lo que tengo que hacer.
+
+00:28:21.481 --> 00:28:25.987
+Perfecto.
+
+00:28:26.007 --> 00:28:26.147
+Bueno.
+
+00:28:26.408 --> 00:28:30.553
+Muchos de ustedes están tentados de
+escribir la palabra void main, paréntesis,
+
+00:28:30.593 --> 00:28:31.935
+corchete y arrancarlo.
+
+00:28:33.181 --> 00:28:37.227
+No, vamos a tratar de pensar un poco
+porque tenemos que diseñar una estrategia
+
+00:28:37.267 --> 00:28:39.310
+de programación, tenemos que ver qué
+hacemos con esto.
+
+00:28:40.812 --> 00:28:45.218
+Y créanme, vale la pena planificar antes
+de escribir.
+
+00:28:45.699 --> 00:28:51.608
+Yo sé que ustedes son de una generación
+donde la inmediatez es lo que vale y por
+
+00:28:51.688 --> 00:28:56.134
+tanto van a intentar arrancar a escribir
+el programa ya, ya mismo.
+
+00:28:56.485 --> 00:28:57.726
+No, vamos a ir
+
+00:28:59.148 --> 00:29:02.072
+en la vieja escuela, en la vieja guardia,
+vamos a pensar un poquito.
+
+00:29:02.252 --> 00:29:04.494
+Un poquito nada más, tampoco se alarmen
+demasiado.
+
+00:29:07.858 --> 00:29:11.002
+Bien.
+
+00:29:11.022 --> 00:29:11.422
+¿Qué hacemos?
+
+00:29:19.572 --> 00:29:20.273
+Chequear el estado.
+
+00:29:22.355 --> 00:29:23.516
+Sí.
+
+00:29:23.537 --> 00:29:24.838
+¿Para qué precisa chequear el estado?
+
+00:29:27.400 --> 00:29:34.929
+¿Cómo vas a sacar el dato?
+
+00:29:34.949 --> 00:29:35.070
+¿Cómo?
+
+00:29:35.090 --> 00:29:35.190
+¿Qué?
+
+00:29:35.210 --> 00:29:35.350
+Perdón.
+
+00:29:35.370 --> 00:29:35.991
+Para saber dónde sacar el dato.
+
+00:29:36.011 --> 00:29:36.071
+Sí.
+
+00:29:36.091 --> 00:29:38.434
+O sea, vos ya me estás diciendo cómo
+escribir la rutina de introducción
+
+00:29:38.654 --> 00:29:39.135
+inte-entrada.
+
+00:29:43.240 --> 00:29:43.480
+Más o menos.
+
+00:29:43.500 --> 00:29:44.481
+No estoy diciendo cómo escribir la
+introducción.
+
+00:29:44.501 --> 00:29:48.546
+Está, pero si estás hablando del estado,
+el estado solamente aplica a la entrada.
+
+00:29:49.187 --> 00:29:52.972
+Ya estás pensando en la rutina, o estás
+pensando en la parte de la entrada.
+
+00:29:53.953 --> 00:29:55.154
+Más o menos.
+
+00:29:55.174 --> 00:29:55.635
+Bien.
+
+00:29:56.290 --> 00:29:58.452
+Eso que dice el compañero es cierto.
+
+00:29:58.472 --> 00:30:01.154
+O sea, en algún momento, en algún lado,
+todavía no decimos dónde,
+
+00:30:02.396 --> 00:30:04.478
+vamos a tener que identificar
+
+00:30:05.839 --> 00:30:09.362
+qué controlador de entrada está
+interrumpiendo, porque tenemos dos, están
+
+00:30:09.382 --> 00:30:13.546
+en la misma línea, por lo tanto, ¿se
+acuerdan que en ese caso, cuando tengo
+
+00:30:14.807 --> 00:30:17.730
+dos controladores de interrupciones
+interrumpiendo por la misma línea de
+
+00:30:17.830 --> 00:30:23.495
+pedido, de quién es responsabilidad de
+identificar el controlador que
+
+00:30:23.535 --> 00:30:24.576
+interrumpió?
+
+00:30:24.910 --> 00:30:25.631
+el software.
+
+00:30:25.992 --> 00:30:29.177
+Solamente lo puede hacer el software, no
+lo puede hacer el hardware.
+
+00:30:29.198 --> 00:30:34.066
+Entonces el software, después veremos
+quién, pero seriamente va a ser la rutina
+
+00:30:34.086 --> 00:30:35.388
+de interrupción, no va a pegar en el palo,
+
+00:30:37.272 --> 00:30:41.639
+va a necesitar como primera etapa
+identificar cuál de los dos controladores
+
+00:30:41.659 --> 00:30:42.901
+fue el que pedía interrupción.
+
+00:30:43.142 --> 00:30:44.003
+Y eso se hace ¿cómo?
+
+00:30:45.486 --> 00:30:46.648
+Como dijo el compañero,
+
+00:30:47.067 --> 00:30:51.553
+El registro de estado por algo tiene ese
+bit más significativo que dice si el
+
+00:30:51.733 --> 00:30:55.017
+controlador está pidiendo interrupción,
+con lo cual lo más razonable parece
+
+00:30:55.838 --> 00:30:57.220
+consultar ese bit.
+
+00:30:58.301 --> 00:31:04.449
+Si ese bit está en 1, quiere decir que ese
+controlador está pidiendo interrupción.
+
+00:31:04.469 --> 00:31:04.549
+¿Ok?
+
+00:31:04.569 --> 00:31:05.270
+Bien, esa es una idea.
+
+00:31:06.471 --> 00:31:06.592
+Pero
+
+00:31:08.074 --> 00:31:12.739
+yo quiero algo, si se quiere, previo, algo
+anterior a esto.
+
+00:31:12.759 --> 00:31:12.880
+¿No?
+
+00:31:13.641 --> 00:31:15.623
+Conceptualizar un poco más el problema.
+
+00:31:21.627 --> 00:31:27.335
+A ver, supongan que tengo, supongan que,
+como dijo el compañero, ok, pregunto en
+
+00:31:27.375 --> 00:31:31.702
+algún lado por el controlador de entrada,
+me dice, tal, el controlador 1 está
+
+00:31:31.742 --> 00:31:37.971
+interrumpiendo, voy y leo el registro de
+datos del controlador 1.
+
+00:31:37.991 --> 00:31:39.813
+¿Y qué hago con ese carácter?
+
+00:31:48.826 --> 00:31:49.427
+¿Cuál es el registro de datos?
+
+00:31:49.447 --> 00:31:50.048
+¿Cuál es el registro de datos?
+
+00:31:51.445 --> 00:32:09.688
+¿Y cómo chequeo si terminó?
+
+00:32:11.229 --> 00:32:13.092
+Supongamos que puedo chequear.
+
+00:32:13.212 --> 00:32:14.393
+Simplifico el problema.
+
+00:32:14.433 --> 00:32:17.257
+Supongamos que puedo chequear que terminó
+o no terminó.
+
+00:32:17.277 --> 00:32:18.178
+Si terminó, ¿qué hago?
+
+00:32:19.407 --> 00:32:19.948
+Lo pongo ahí.
+
+00:32:20.108 --> 00:32:20.648
+¿Y si no terminó?
+
+00:32:22.890 --> 00:32:25.873
+¿Y qué hago con eso?
+
+00:32:25.893 --> 00:32:29.937
+Espero.
+
+00:32:29.957 --> 00:32:32.260
+Sí.
+
+00:32:32.280 --> 00:32:36.344
+¿Y qué pasa si mientras estoy esperando me
+llega uno en la línea 2?
+
+00:32:40.087 --> 00:32:41.208
+Ajá, lo encolás.
+
+00:32:41.989 --> 00:32:42.249
+Bien.
+
+00:32:43.050 --> 00:32:48.115
+Entonces, apareció un elemento nuevo que
+hasta ahora no estaba en todo esto que...
+
+00:32:48.955 --> 00:32:49.295
+es
+
+00:32:50.577 --> 00:32:52.819
+una cola, exactamente.
+
+00:32:52.839 --> 00:32:54.240
+Y ahí empezamos a
+
+00:32:55.502 --> 00:32:56.383
+modelizar
+
+00:32:57.984 --> 00:33:02.849
+en forma más abstracta este problema y
+llegamos al título.
+
+00:33:03.670 --> 00:33:07.874
+Este es un problema típico de producción y
+consumidor, productor-consumidor.
+
+00:33:07.894 --> 00:33:09.336
+¿Por qué?
+
+00:33:10.056 --> 00:33:11.978
+Porque se puede pensar que este sistema
+
+00:33:14.281 --> 00:33:18.625
+tenemos alguien o alguienes, en este caso,
+
+00:33:19.600 --> 00:33:20.802
+que están produciendo,
+
+00:33:22.324 --> 00:33:23.626
+en este caso caracteres,
+
+00:33:24.968 --> 00:33:28.252
+y alguien que está consumiendo caracteres.
+
+00:33:29.734 --> 00:33:30.435
+Yo produzco
+
+00:33:31.697 --> 00:33:33.480
+y consumo.
+
+00:33:33.500 --> 00:33:35.402
+¿De acuerdo?
+
+00:33:35.422 --> 00:33:38.547
+Este es un ejemplo típico de un sistema
+productor-consumidor.
+
+00:33:40.229 --> 00:33:43.234
+Y los sistemas productor-consumidor tienen
+algunos problemas típicos
+
+00:33:48.040 --> 00:33:49.202
+que corresponden
+
+00:33:49.672 --> 00:33:55.878
+a ciertas características que tenga la
+producción y ciertas características que
+
+00:33:55.938 --> 00:33:59.982
+tenga el consumo.
+
+00:34:00.002 --> 00:34:03.045
+Para que todo funcione de maravillas, ¿qué
+tendría que suceder?
+
+00:34:04.826 --> 00:34:06.428
+Para que todo sea un relojito.
+
+00:34:13.474 --> 00:34:14.415
+Exacto.
+
+00:34:14.435 --> 00:34:16.337
+La tasa de producción...
+
+00:34:16.520 --> 00:34:19.625
+debería ser igual que la tasa de consumo.
+
+00:34:21.368 --> 00:34:25.876
+Eso en algunos casos sucede en algunos
+sistemas, en otros sistemas no sucede.
+
+00:34:28.942 --> 00:34:31.827
+Cuando la tasa de producción es
+
+00:34:33.189 --> 00:34:35.914
+menor que la tasa de consumo,
+
+00:34:38.138 --> 00:34:40.482
+en principio no tengo problemas.
+
+00:34:40.502 --> 00:34:41.143
+¿Por qué?
+
+00:34:42.440 --> 00:34:45.343
+Porque voy consumiendo a medida que
+aparezca la producción.
+
+00:34:45.363 --> 00:34:49.288
+O sea, yo estoy esperando que aparezca un
+producto y después lo consumo.
+
+00:34:51.571 --> 00:34:54.214
+O sea, cuando son iguales está todo
+bárbaro.
+
+00:34:54.755 --> 00:35:01.082
+Cuando la tasa de producción es menor que
+la tasa de consumo, en principio
+
+00:35:02.303 --> 00:35:03.325
+no hay problema tampoco.
+
+00:35:04.106 --> 00:35:07.850
+Pero, ¿qué pasa cuando la tasa de
+producción es mayor que la tasa de
+
+00:35:08.130 --> 00:35:08.751
+consumo?
+
+00:35:15.734 --> 00:35:16.295
+Exacto.
+
+00:35:16.495 --> 00:35:17.377
+Aquí tenemos un problema.
+
+00:35:17.657 --> 00:35:20.302
+Se empieza a apilar producción.
+
+00:35:22.165 --> 00:35:26.873
+Y entonces, llegamos a la situación que si
+la tasa de producción es
+
+00:35:28.756 --> 00:35:35.388
+sistemáticamente mayor que la tasa de
+consumo, ¿qué podemos decir del sistema de
+
+00:35:35.448 --> 00:35:36.930
+producción, del sistema este?
+
+00:35:36.950 --> 00:35:38.012
+¿Qué podemos decir?
+
+00:35:42.633 --> 00:35:44.877
+que es impracticable, no es factible.
+
+00:35:44.977 --> 00:35:45.378
+¿Por qué?
+
+00:35:46.480 --> 00:35:48.623
+Porque se producía una acumulación al
+infinito.
+
+00:35:49.044 --> 00:35:53.993
+O sea, si siempre consumo menos de lo que
+produzco, acumula, acumula, acumula,
+
+00:35:54.053 --> 00:35:56.517
+acumula, acumula, acumulo y no tiene
+límite.
+
+00:35:58.000 --> 00:36:04.551
+Entonces, los sistemas
+productor-consumidor no pueden
+
+00:36:05.012 --> 00:36:07.476
+tener una tasa promedio
+
+00:36:08.620 --> 00:36:14.647
+o efectiva de producción mayor que la de
+consumo porque si no, revienta.
+
+00:36:15.969 --> 00:36:17.651
+Pero sí puede pasar
+
+00:36:20.173 --> 00:36:26.941
+que la tasa instantánea de producción
+supere a la tasa instantánea de consumo.
+
+00:36:35.852 --> 00:36:37.834
+Y en esos casos, ¿cómo se arregla?
+
+00:36:40.430 --> 00:36:44.536
+cuando tengo una tasa de producción que
+instantáneamente es mayor que la tasa de
+
+00:36:44.616 --> 00:36:50.925
+consumo, pero en largo plazo no.
+
+00:36:50.945 --> 00:36:51.867
+Lo arreglo acumulando.
+
+00:36:53.930 --> 00:36:56.454
+Yo produzco, acumulo y luego consumo
+
+00:36:58.336 --> 00:36:59.478
+a la tasa que corresponda.
+
+00:37:00.560 --> 00:37:02.843
+Pero como globalmente...
+
+00:37:03.683 --> 00:37:10.751
+Las tasas promedio están bien, entonces el
+único problema es aguantar la ráfaga de
+
+00:37:10.811 --> 00:37:11.311
+producción.
+
+00:37:13.573 --> 00:37:15.816
+Para eso sirven los depósitos.
+
+00:37:16.757 --> 00:37:22.563
+Cuando yo fabrico mercadería, la guardo en
+depósitos y después la voy despachando.
+
+00:37:26.007 --> 00:37:32.914
+Ejemplo típico, si quieren pensarlo así,
+las fábricas de fuegos artificiales.
+
+00:37:34.919 --> 00:37:39.725
+no producen, digamos, el día antes de
+Navidad o de fin de año, ¿no?
+
+00:37:39.765 --> 00:37:43.830
+Se producen todo el año y de a poquito van
+guardando, van guardando y si no se les
+
+00:37:43.850 --> 00:37:44.350
+prende fuego
+
+00:37:46.313 --> 00:37:48.295
+logran venderlo a fin de año, ¿no?
+
+00:37:49.877 --> 00:37:51.339
+Entonces ahí tenemos un ejemplo típico de
+
+00:37:52.821 --> 00:37:54.743
+que con una producción a
+
+00:37:57.847 --> 00:38:02.412
+lo largo del tiempo que es, digamos,
+
+00:38:02.662 --> 00:38:09.209
+mayor que el consumo instantáneo de ese
+momento, el consumo global,
+
+00:38:10.910 --> 00:38:18.158
+medido en el macro-tiempo, es mayor o
+igual que la producción, o sea, será igual
+
+00:38:18.178 --> 00:38:24.744
+por lo menos, y entonces no tengo
+problemas con eso.
+
+00:38:24.764 --> 00:38:30.230
+En el ejemplo que estamos poniendo, ¿cómo
+son las tasas instantáneas de producción y
+
+00:38:30.550 --> 00:38:31.251
+de consumo?
+
+00:38:40.816 --> 00:38:43.340
+¿A qué velocidad pueden llegar los
+caracteres?
+
+00:38:49.309 --> 00:38:49.409
+¿Qué?
+
+00:38:49.429 --> 00:38:53.235
+Pueden llegar, si cada línea es de 100
+kilobits por segundo,
+
+00:38:54.738 --> 00:38:58.343
+los caracteres pueden llegar a 200
+kilobits por segundo.
+
+00:38:59.285 --> 00:39:03.191
+Eso hay que dividirlo entre 8 para que me
+vea la cantidad de kilobytes por segundo o
+
+00:39:03.211 --> 00:39:06.296
+kilocaracteres por segundo.
+
+00:39:06.316 --> 00:39:07.718
+Este...
+
+00:39:08.255 --> 00:39:14.021
+Estamos hablando de 12.5 por 2, o sea 25
+kilobytes por segundo.
+
+00:39:16.783 --> 00:39:18.185
+¿Y a qué velocidad salen?
+
+00:39:19.226 --> 00:39:22.029
+A 100, o sea a 12.5 kilobytes por segundo.
+
+00:39:22.089 --> 00:39:28.455
+O sea que a nivel de tasas instantáneas
+estamos en el problema de que la tasa de
+
+00:39:28.555 --> 00:39:33.860
+producción es mayor que la tasa de
+consumo.
+
+00:39:33.880 --> 00:39:35.562
+Con lo cual en realidad...
+
+00:39:36.436 --> 00:39:42.506
+Falta un dato en la letra del problema que
+dimos y el dato que falta es que esas son
+
+00:39:42.646 --> 00:39:49.818
+tasas instantáneas y que en realidad en la
+tasa promedio, en la tasa en el macro
+
+00:39:49.898 --> 00:39:50.319
+tiempo,
+
+00:39:51.561 --> 00:39:53.404
+la relación correcta se cumple.
+
+00:39:53.504 --> 00:40:00.475
+Quiere decir que la tasa de consumo o la
+tasa de producción es menor que la
+
+00:40:00.575 --> 00:40:02.899
+capacidad de consumo.
+
+00:40:04.094 --> 00:40:12.162
+Pero como estoy en el caso en el cual
+tengo la situación de las
+
+00:40:12.302 --> 00:40:19.529
+tasas de producción mayor que la tasa de
+consumo, tengo que hacer depósito.
+
+00:40:21.311 --> 00:40:27.997
+Y una forma razonable de hacer depósito, o
+sea, de depositar cosas en software, ¿cuál
+
+00:40:28.057 --> 00:40:28.197
+es?
+
+00:40:29.659 --> 00:40:31.941
+La que planteó el compañero.
+
+00:40:32.984 --> 00:40:40.515
+una cola que me permita ir guardando e ir
+sacando a medida que la voy precisando.
+
+00:40:41.777 --> 00:40:49.207
+Entonces, lo que va a suceder es que
+nosotros vamos a pensar este sistema
+
+00:40:49.247 --> 00:40:56.638
+como un productor-consumidor y que tenga
+un amortiguador,
+
+00:40:56.658 --> 00:41:00.223
+un buffer, una cola...
+
+00:41:02.195 --> 00:41:08.585
+de manera tal de compensar las ráfagas de
+entrada respecto a la capacidad de salida.
+
+00:41:08.605 --> 00:41:10.327
+¿Se entendió?
+
+00:41:10.347 --> 00:41:14.353
+¿Sí?
+
+00:41:14.373 --> 00:41:20.783
+Preguntas.
+
+00:41:20.803 --> 00:41:20.923
+Bueno.
+
+00:41:20.943 --> 00:41:27.513
+Y como este es un productor consumidor,
+¿quién sería el productor acá, allá a
+
+00:41:27.553 --> 00:41:28.675
+nivel de software?
+
+00:41:29.937 --> 00:41:32.380
+¿Quién representaría en el software al
+productor?
+
+00:41:37.546 --> 00:41:41.450
+Los controladores de entrada, o sea, los
+que son atendidos por Intentrada.
+
+00:41:41.470 --> 00:41:43.893
+¿Y quién sería el consumidor?
+
+00:41:45.194 --> 00:41:46.416
+La salida.
+
+00:41:47.417 --> 00:41:50.621
+Entonces acá si ven como que
+
+00:41:53.084 --> 00:41:56.147
+de las distintas estrategias que vimos el
+otro día,
+
+00:41:58.540 --> 00:42:01.383
+Ustedes tuvieran que elegir una estrategia
+posible.
+
+00:42:02.224 --> 00:42:04.367
+En este caso, ¿por cuál se inclinarían?
+
+00:42:20.926 --> 00:42:21.026
+¿Qué?
+
+00:42:21.046 --> 00:42:23.569
+Poner la lógica en el main o en la salida.
+
+00:42:25.945 --> 00:42:32.135
+Pero las alternativas eran, no eran esas,
+eran en el main, en las interrupciones o
+
+00:42:32.196 --> 00:42:35.641
+mezcla.
+
+00:42:35.661 --> 00:42:36.763
+En el main.
+
+00:42:36.783 --> 00:42:49.745
+En el
+
+00:42:49.765 --> 00:42:49.866
+main.
+
+00:42:49.886 --> 00:42:51.328
+En el main.
+
+00:42:52.928 --> 00:42:56.633
+Ustedes no les parece que conceptualizado
+esto es algo así?
+
+00:42:59.197 --> 00:42:59.698
+Esto es
+
+00:43:04.244 --> 00:43:04.805
+un buffer
+
+00:43:06.527 --> 00:43:06.928
+donde
+
+00:43:08.690 --> 00:43:09.371
+la entrada
+
+00:43:12.075 --> 00:43:12.736
+va poniendo
+
+00:43:15.740 --> 00:43:16.461
+y la salida
+
+00:43:17.783 --> 00:43:18.364
+va sacando?
+
+00:43:21.448 --> 00:43:22.750
+Conceptualmente no es esto?
+
+00:43:24.451 --> 00:43:26.473
+Sí, ¿no?
+
+00:43:26.493 --> 00:43:29.616
+Lo acabamos de discutir y más o menos
+acordar.
+
+00:43:31.137 --> 00:43:31.518
+Y eso,
+
+00:43:32.919 --> 00:43:33.920
+¿a qué se parece mucho?
+
+00:43:37.984 --> 00:43:41.707
+A escribir una rutina de introducción de
+entrada que guarde caracteres de una cola
+
+00:43:41.727 --> 00:43:44.810
+y escribir una rutina de introducción de
+salida que saque caracteres de una cola.
+
+00:43:48.573 --> 00:43:50.595
+Y el problema principal, básicamente, no
+haga nada.
+
+00:43:52.357 --> 00:43:52.517
+¿No?
+
+00:43:53.037 --> 00:43:53.457
+¿Por qué?
+
+00:43:53.477 --> 00:43:58.162
+Porque acá está claramente identificado y
+está desacoplado casi, en realidad vamos a
+
+00:43:58.242 --> 00:44:02.166
+ver que en realidad no es tan así, pero
+está bastante desacoplado qué hace cada
+
+00:44:02.246 --> 00:44:02.446
+quien.
+
+00:44:05.609 --> 00:44:07.811
+Entonces, en vez de tener un plan
+principal que tenga que estar pensando,
+
+00:44:07.911 --> 00:44:10.994
+no, ahí interrumpió la entrada, entonces
+voy a ver la entrada, después veo si me
+
+00:44:11.014 --> 00:44:17.200
+interrumpo de salida, entonces hago el de
+salida, es bastante más directo, bastante
+
+00:44:17.300 --> 00:44:17.540
+más,
+
+00:44:18.961 --> 00:44:21.964
+llamémosle...
+
+00:44:23.817 --> 00:44:24.398
+Claro
+
+00:44:26.060 --> 00:44:28.823
+que si yo hago una rutina de entrada que
+
+00:44:30.805 --> 00:44:32.908
+mueva la entrada hacia
+
+00:44:34.390 --> 00:44:38.975
+la cola que hace de buffer, el
+almacenamiento, y haga una rutina de
+
+00:44:38.995 --> 00:44:41.638
+salida que lo que haga es sacar para
+afuera hacia el control de entrada de
+
+00:44:41.759 --> 00:44:47.866
+salida lo que está en esa cola, parece que
+es un diseño bastante limpio, bastante
+
+00:44:47.926 --> 00:44:50.449
+elegante para este problema.
+
+00:44:55.255 --> 00:44:55.776
+¿Les suena?
+
+00:44:55.796 --> 00:44:56.997
+¿Les parece?
+
+00:44:57.017 --> 00:44:58.699
+¿Comparten la observación?
+
+00:44:58.739 --> 00:45:04.587
+Los que propusieron, igual estamos
+dispuestos a charlar con los que
+
+00:45:04.727 --> 00:45:05.948
+propusieron main.
+
+00:45:05.968 --> 00:45:08.371
+¿Por qué la lógica en el main les pareció
+más apropiado?
+
+00:45:15.961 --> 00:45:23.750
+Alguien que regule qué.
+
+00:45:23.771 --> 00:45:24.992
+¿Qué es lo que tenés que regular?
+
+00:45:26.980 --> 00:45:39.210
+Están
+
+00:45:39.230 --> 00:45:39.791
+desacopladas.
+
+00:45:40.413 --> 00:45:43.420
+Uno guarda en la cola, el otro saca de la
+cola.
+
+00:45:44.918 --> 00:45:48.262
+Después vamos a ver que en realidad de eso
+hay un detalle, por la forma en que se
+
+00:45:48.302 --> 00:45:51.647
+genera la interrupción, que en Instagram
+sí, o sea, hay cierto grado de
+
+00:45:51.667 --> 00:45:52.228
+acoplamiento.
+
+00:45:52.828 --> 00:45:56.954
+Pero desde el punto de vista, sabemos, de
+diseño, de teórico,
+
+00:45:58.916 --> 00:46:00.719
+parece bastante desacoplada las tareas,
+¿no?
+
+00:46:00.839 --> 00:46:02.782
+Uno está guardando y otro está sacando.
+
+00:46:04.324 --> 00:46:06.987
+Entonces, parece razonable.
+
+00:46:07.908 --> 00:46:11.533
+Por allá también habían partidarios del
+Main, ¿no?
+
+00:46:13.927 --> 00:46:15.489
+No sé si alguien quiere defender su
+posición.
+
+00:46:22.758 --> 00:46:26.262
+Bueno, como siempre gana la banca y
+entonces vamos a hacer lo que yo digo y
+
+00:46:26.282 --> 00:46:29.827
+listo.
+
+00:46:29.847 --> 00:46:30.908
+Bueno, vamos a implementar esto.
+
+00:46:31.148 --> 00:46:33.271
+Entonces vamos a implementar las rutinas.
+
+00:46:35.353 --> 00:46:38.297
+Vamos a empezar por la rutina de entrada,
+¿no?
+
+00:46:52.891 --> 00:46:54.593
+¿Qué argumentos recibe Inde Entrada?
+
+00:46:56.294 --> 00:46:57.035
+Ninguno.
+
+00:46:57.055 --> 00:47:00.298
+Bien.
+
+00:47:00.318 --> 00:47:05.883
+Eso les quedó.
+
+00:47:05.903 --> 00:47:06.023
+Bueno.
+
+00:47:06.043 --> 00:47:06.303
+¿Qué?
+
+00:47:06.323 --> 00:47:07.484
+Ah, sos de los puristas.
+
+00:47:07.724 --> 00:47:14.810
+Bien, sí, tenés
+
+00:47:14.830 --> 00:47:14.951
+razón.
+
+00:47:14.971 --> 00:47:18.514
+Igual, el Kahneman-Richie compila igual.
+
+00:47:18.534 --> 00:47:22.257
+Hay algún compilador más sensible que te
+lo señale.
+
+00:47:23.030 --> 00:47:25.275
+Bueno, ¿qué tengo que hacer en la rutina
+de entrada?
+
+00:47:39.864 --> 00:47:42.810
+Perfecto.
+
+00:47:43.651 --> 00:47:45.895
+Es lo que decía hoy el compañero por acá.
+
+00:47:45.915 --> 00:47:50.482
+Tengo que saber, porque dado que la int
+entrada se llama cada vez que interrumpe
+
+00:47:50.522 --> 00:47:55.250
+un control de entrada, tengo que averiguar
+cuál de los dos fue, en particular para
+
+00:47:55.350 --> 00:48:00.399
+poder leer su registro de datos, y
+segundo, para poder prender el bit más
+
+00:48:00.419 --> 00:48:05.367
+significativo o no para mandarlo a la
+salida, o sea, en realidad para encolarlo.
+
+00:48:05.387 --> 00:48:08.853
+Entonces, ¿cómo hago eso?
+
+00:48:08.873 --> 00:48:08.933
+Sí.
+
+00:48:13.064 --> 00:48:15.586
+Sí, todavía no la definí.
+
+00:48:20.691 --> 00:48:23.794
+Bueno, yo voy a escribir todos los
+programas, así que si está inicializado o
+
+00:48:23.855 --> 00:48:24.755
+no va a ser responsabilidad mía.
+
+00:48:28.159 --> 00:48:31.422
+Ahora vamos a pensar cómo hacemos para
+conseguir el carácter y después vamos a
+
+00:48:31.442 --> 00:48:32.163
+ver cómo lo guardamos.
+
+00:48:33.984 --> 00:48:34.165
+Bien,
+
+00:48:35.466 --> 00:48:37.888
+¿cómo conseguimos averiguar qué
+controlador interrumpió?
+
+00:48:39.930 --> 00:48:41.232
+Máscara, perfecto.
+
+00:48:41.252 --> 00:48:42.733
+Entonces lo que hacemos es...
+
+00:48:43.270 --> 00:48:46.354
+If in
+
+00:48:47.956 --> 00:48:52.162
+de estado 1
+
+00:48:53.464 --> 00:48:58.310
+and, ¿qué máscara?
+
+00:48:58.330 --> 00:48:58.651
+1 y 2, 0.
+
+00:48:58.671 --> 00:49:06.421
+Sí, ¿en hexa?
+
+00:49:06.441 --> 00:49:06.642
+8, 0.
+
+00:49:06.662 --> 00:49:06.882
+8, 0.
+
+00:49:12.329 --> 00:49:14.492
+Hago este AND y pregunto si esto
+
+00:49:16.154 --> 00:49:16.535
+es qué.
+
+00:49:21.061 --> 00:49:21.322
+¿1?
+
+00:49:22.163 --> 00:49:22.624
+¿Igual a 1?
+
+00:49:29.493 --> 00:49:32.798
+Si hago así, si lo hago igual, ¿igual a
+qué tiene que ser?
+
+00:49:34.020 --> 00:49:34.500
+¿A 1?
+
+00:49:36.423 --> 00:49:38.646
+Ah, sí.
+
+00:49:38.666 --> 00:49:39.147
+Ojo.
+
+00:49:41.135 --> 00:49:43.699
+Lo que acabas de hacer es un error muy
+habitual.
+
+00:49:44.921 --> 00:49:48.186
+O sea, me quedo con el bit y pregunto si
+es 1.
+
+00:49:48.206 --> 00:49:49.107
+No, está bien.
+
+00:49:49.127 --> 00:49:52.512
+Pero la forma de preguntar si ese bit es 1
+es esta.
+
+00:49:53.233 --> 00:49:57.139
+La única forma en que coincida lo que vos
+decís con lo que hay que hacer es si es 0,
+
+00:49:57.239 --> 00:49:58.801
+1 en la máscara.
+
+00:49:58.942 --> 00:50:00.284
+Ahí sí podés preguntar por 1.
+
+00:50:01.826 --> 00:50:04.510
+Bien, entonces, si esto ocurre, ¿qué
+quiere decir?
+
+00:50:10.058 --> 00:50:14.622
+Estoy en que el bit más significativo está
+en 1, con lo cual
+
+00:50:16.004 --> 00:50:20.588
+el control 1 tiene un dato para
+entregarme, tiene un carácter para
+
+00:50:20.648 --> 00:50:21.289
+entregarme.
+
+00:50:22.470 --> 00:50:23.972
+Entonces, ¿qué tendría que hacer?
+
+00:50:29.637 --> 00:50:31.739
+Tendría que leer ese dato
+
+00:50:33.020 --> 00:50:35.102
+y guardarlo en esa estructura de
+
+00:50:36.804 --> 00:50:38.766
+una cola.
+
+00:50:40.079 --> 00:50:47.843
+Bien, ¿cómo implementamos la estructura
+cola?
+
+00:50:50.009 --> 00:50:52.577
+¿Es necesario poner el doble igual?
+
+00:50:52.597 --> 00:50:54.443
+¿Por qué no es que si es punto de cero lo
+tomamos?
+
+00:50:55.739 --> 00:50:56.039
+Sí.
+
+00:50:58.503 --> 00:51:00.085
+Todos los truquitos del C valen.
+
+00:51:00.726 --> 00:51:03.049
+Yo prefiero explicitarlos para
+
+00:51:04.611 --> 00:51:05.893
+que sea más fácil la lectura
+
+00:51:07.155 --> 00:51:07.816
+del código y
+
+00:51:09.117 --> 00:51:10.239
+por razones de portabilidad.
+
+00:51:10.279 --> 00:51:16.227
+Si un día agarrás un compilador que te
+hace algo distinto, estás en un problema.
+
+00:51:16.247 --> 00:51:17.309
+Pero tenés razón, sí.
+
+00:51:17.329 --> 00:51:19.011
+Puedes preguntarle.
+
+00:51:19.031 --> 00:51:21.434
+Puedes preguntarle si es distinto, cosas
+por el estilo, es lo mismo.
+
+00:51:21.454 --> 00:51:22.956
+Bien.
+
+00:51:22.976 --> 00:51:23.417
+Bien.
+
+00:51:26.047 --> 00:51:29.610
+Si van a usar los truquitos del C cuando
+escriban soluciones de problemas, de
+
+00:51:29.650 --> 00:51:33.554
+examen especialmente, está permitido, pero
+háganlo bien.
+
+00:51:40.560 --> 00:51:40.680
+Bueno.
+
+00:51:40.700 --> 00:51:44.183
+¿Cómo implemento la estructura de la cola?
+
+00:51:44.203 --> 00:51:48.887
+¿Eh?
+
+00:51:48.907 --> 00:51:49.688
+Con un arreglo.
+
+00:51:51.409 --> 00:51:52.090
+Buena respuesta.
+
+00:51:52.130 --> 00:51:54.552
+Estaba esperando la respuesta...
+
+00:51:55.038 --> 00:51:57.982
+tail, ese tipo de cosas fantásticas y
+
+00:51:59.444 --> 00:52:03.569
+head y todas esas cosas fantásticas que
+acá no funcionan estamos escribiendo una
+
+00:52:03.909 --> 00:52:09.176
+maquinita que tiene que capaz funcionar
+con un microprocesador absolutamente
+
+00:52:09.356 --> 00:52:13.081
+mínimo y por tanto esas fantásticas
+estructuras de alto nivel que ustedes ya
+
+00:52:13.341 --> 00:52:18.989
+conocen de otras asignaturas acá no, acá
+hay que hacerlo a pedal
+
+00:52:20.450 --> 00:52:24.876
+y la forma de hacerlo a pedal es con un
+array ¿ok?
+
+00:52:27.303 --> 00:52:31.428
+Y para tener un array, lo mejor es hacer
+un array que simplemente una cola
+
+00:52:31.508 --> 00:52:32.670
+circular, ¿verdad?
+
+00:52:32.690 --> 00:52:38.838
+Porque yo tengo que ir colocando e ir
+sacando a medida, o sea, una política
+
+00:52:38.858 --> 00:52:40.059
+FIFO, ¿no?
+
+00:52:40.220 --> 00:52:41.201
+First in, first out.
+
+00:52:42.142 --> 00:52:45.727
+Y eso está muy bien resuelto con las colas
+circulares.
+
+00:52:45.747 --> 00:52:50.573
+¿Cómo implemento una cola circular?
+
+00:52:50.593 --> 00:52:52.836
+Sí.
+
+00:52:52.856 --> 00:52:53.817
+Es una buena pregunta.
+
+00:52:54.877 --> 00:52:56.719
+¿De qué tamaño dirías tú que es ese
+arreglo?
+
+00:52:56.919 --> 00:53:01.165
+¿O qué debería ser?
+
+00:53:01.185 --> 00:53:07.893
+Justamente porque vos al establecer un
+tamaño, si estoy haciendo más, la cosa no
+
+00:53:07.913 --> 00:53:08.273
+va a tener colado.
+
+00:53:08.293 --> 00:53:09.355
+Es por lo que, si me llegan a abrir más,
+me la ponen.
+
+00:53:09.375 --> 00:53:11.117
+Bien.
+
+00:53:11.137 --> 00:53:11.778
+¿Y dónde la ponés?
+
+00:53:14.741 --> 00:53:14.881
+No sé.
+
+00:53:14.901 --> 00:53:16.884
+A ver.
+
+00:53:16.904 --> 00:53:17.925
+Solamente hay dos respuestas.
+
+00:53:18.966 --> 00:53:20.428
+O le caminás por arriba al último...
+
+00:53:21.252 --> 00:53:22.775
+O lo descartás.
+
+00:53:23.416 --> 00:53:24.538
+O la caminás por arriba al primero.
+
+00:53:24.558 --> 00:53:26.161
+Primero sería la peor.
+
+00:53:26.181 --> 00:53:27.002
+Esa yo la descarto.
+
+00:53:27.022 --> 00:53:30.448
+O sea, caminarle por arriba al primero,
+no.
+
+00:53:30.468 --> 00:53:32.532
+Eso es horrible.
+
+00:53:32.552 --> 00:53:36.379
+Caminarle por arriba al último, y bueno,
+sí, puede ser una estrategia posible.
+
+00:53:37.821 --> 00:53:39.925
+O descartarlo es la otra estrategia
+posible.
+
+00:53:41.127 --> 00:53:42.750
+Ahora, ese es un límite físico.
+
+00:53:42.870 --> 00:53:45.775
+Si yo tengo tanta memoria para hacer esa
+estructura...
+
+00:53:46.582 --> 00:53:51.327
+Y si me llega más que eso, algo tengo que
+decidir, no puedo hacer magia.
+
+00:53:53.489 --> 00:53:58.294
+Y el tamaño de esa estructura es un
+parámetro de diseño del sistema
+
+00:53:58.514 --> 00:54:00.776
+condicionado por el hardware de memoria
+que dispongas
+
+00:54:01.997 --> 00:54:03.599
+y también condicionado por una realidad.
+
+00:54:03.619 --> 00:54:07.843
+¿Qué es lo que tendrías que verificar si
+vos quisieras hacer un diseño óptimo?
+
+00:54:08.444 --> 00:54:12.447
+Tendrías que dialogar con el ingenio de
+hardware y con el departamento de
+
+00:54:12.507 --> 00:54:15.070
+marketing y decir, ok, bueno,
+
+00:54:17.277 --> 00:54:22.922
+¿Ustedes quieren que esto soporte qué?
+
+00:54:22.942 --> 00:54:24.724
+Y ahí te dejo para que me completes la
+pregunta.
+
+00:54:25.705 --> 00:54:26.766
+¿Qué tienen que preguntarle
+
+00:54:28.428 --> 00:54:31.831
+al jefe de producto, al que diseña el
+producto, al que piensa el producto?
+
+00:54:31.851 --> 00:54:32.812
+¿Qué tienen que preguntarle?
+
+00:54:35.314 --> 00:54:40.219
+¿Tienen que preguntarle cuál es el peor
+caso de qué?
+
+00:54:42.962 --> 00:54:44.483
+¿De que soporte respecto a?
+
+00:54:46.522 --> 00:54:50.828
+Respecto a la tasa efectiva de
+transmisión, o sea, ¿cuál es la peor
+
+00:54:51.890 --> 00:54:54.894
+ráfaga que querés que esto banque?
+
+00:54:54.914 --> 00:55:00.142
+O sea, ¿cuántos caracteres a lo máximo
+querés que esto banque como ráfaga?
+
+00:55:01.084 --> 00:55:06.912
+Y bueno, te digan, no, bueno, yo ráfaga de
+más de 1024 caracteres, está, ok, no, que
+
+00:55:06.952 --> 00:55:07.393
+se pierdan.
+
+00:55:07.834 --> 00:55:11.519
+Está, perfecto, entonces ya sabes cuál es
+el tamaño de tu estructura.
+
+00:55:12.360 --> 00:55:13.422
+¿No?
+
+00:55:13.442 --> 00:55:14.183
+Este...
+
+00:55:15.057 --> 00:55:19.443
+Y si te dicen, no, yo quiero que banque
+todo, ¿qué le tenés que decir?
+
+00:55:21.205 --> 00:55:22.126
+Buscate otro programador.
+
+00:55:24.530 --> 00:55:28.114
+A mí no me pidas eso.
+
+00:55:28.134 --> 00:55:28.215
+¿Ok?
+
+00:55:28.235 --> 00:55:28.655
+Entonces,
+
+00:55:30.718 --> 00:55:36.165
+acá vamos a suponer que tiene un cierto
+valor, no importa, le llamaremos largo
+
+00:55:36.185 --> 00:55:38.128
+cola, la raíz S, y está, está.
+
+00:55:38.268 --> 00:55:40.491
+Es una etiqueta que alguien definirá.
+
+00:55:40.741 --> 00:55:44.407
+cuánto vale en función de todos esos
+elementos de diseño que tienen que ver con
+
+00:55:44.447 --> 00:55:48.373
+el hardware disponible y a su vez tienen
+que ver con el objetivo del producto.
+
+00:55:50.175 --> 00:55:50.376
+Bien.
+
+00:55:51.637 --> 00:55:54.963
+Y esa cola circular la hacemos con un
+array y ¿qué otra cosa?
+
+00:56:03.075 --> 00:56:03.255
+Sí.
+
+00:56:03.916 --> 00:56:08.503
+Típicamente un índice o un puntero de
+carga y un índice o puntero de descarga.
+
+00:56:09.327 --> 00:56:14.215
+Y ahí, ¿qué más hay que definir para
+completar la definición de la estructura
+
+00:56:14.255 --> 00:56:15.638
+de tipo cola?
+
+00:56:18.823 --> 00:56:21.708
+Claro, ¿cuáles son las condiciones de cola
+llena y cuáles son las condiciones de cola
+
+00:56:21.728 --> 00:56:21.989
+vacía?
+
+00:56:22.469 --> 00:56:24.833
+Son las dos condiciones que tienen que
+suceder.
+
+00:56:25.795 --> 00:56:27.398
+Y ahí hay más de un criterio.
+
+00:56:30.703 --> 00:56:34.069
+Por ejemplo, algún criterio posible que
+ustedes propongan.
+
+00:56:35.450 --> 00:56:42.702
+Cuando
+
+00:56:43.083 --> 00:56:48.292
+el de carga sea el inmediatamente anterior
+al de descarga, decís.
+
+00:56:49.194 --> 00:56:50.516
+Sí.
+
+00:56:50.536 --> 00:56:51.297
+Y cuando está vacía.
+
+00:56:55.404 --> 00:56:56.045
+Cuando son iguales.
+
+00:56:57.989 --> 00:56:58.690
+Está bien.
+
+00:56:59.902 --> 00:57:02.245
+Bien, eso sería efectivamente un
+
+00:57:03.967 --> 00:57:07.131
+criterio, vamos a usarlo, que vamos a
+considerar
+
+00:57:08.332 --> 00:57:15.381
+que si tengo que avanzar encima del
+primero, entonces para mí está
+
+00:57:15.962 --> 00:57:18.845
+lleno y el punteo de carga no puede
+avanzar,
+
+00:57:20.327 --> 00:57:22.069
+digamos, sobre el de descarga.
+
+00:57:22.089 --> 00:57:27.816
+Es otra posible.
+
+00:57:30.310 --> 00:57:33.093
+Si...
+
+00:57:33.113 --> 00:57:34.915
+No, a ver.
+
+00:57:34.935 --> 00:57:36.276
+Acá yo estoy escribiendo todo el software.
+
+00:57:36.697 --> 00:57:38.579
+Puedo tener varias globales, puedo tener
+lo que quiera.
+
+00:57:39.680 --> 00:57:40.821
+O sea, en esto no tengo ningún problema.
+
+00:57:42.202 --> 00:57:44.885
+O sea, de hecho, si...
+
+00:57:44.905 --> 00:57:49.390
+Esta estructura de la cola va a estar
+compartida entre la rutina de introducción
+
+00:57:49.410 --> 00:57:50.751
+de entrada y la rutina de introducción de
+salida.
+
+00:57:50.771 --> 00:57:53.254
+Y posiblemente también el programa
+principal porque tiene que inicializarla.
+
+00:57:53.895 --> 00:57:56.037
+O sea, todo el software que estoy
+escribiendo va a tener como
+
+00:57:57.338 --> 00:57:59.040
+necesidad de acceso a la misma estructura.
+
+00:57:59.100 --> 00:58:00.081
+Con lo cual...
+
+00:58:00.550 --> 00:58:06.055
+Claramente todo va a ser global.
+
+00:58:06.075 --> 00:58:11.280
+Entonces, bien.
+
+00:58:11.300 --> 00:58:13.342
+Acá entonces, ¿qué tendría que hacer?
+
+00:58:22.710 --> 00:58:23.911
+Preguntar si está llena.
+
+00:58:23.931 --> 00:58:25.893
+¿Y cómo pregunto si está llena?
+
+00:58:29.076 --> 00:58:30.237
+Acabamos de decir.
+
+00:58:31.347 --> 00:58:37.517
+De lo que tenemos que evitar es que si yo
+incremento el puntero de carga, quede
+
+00:58:37.537 --> 00:58:39.419
+encima del puntero de descarga.
+
+00:58:40.161 --> 00:58:43.225
+Con lo cual, la pregunta que tengo que
+hacer es,
+
+00:58:46.210 --> 00:58:46.490
+if
+
+00:58:49.775 --> 00:58:50.497
+p carga
+
+00:58:52.179 --> 00:58:55.384
+más 1, ¿y acá qué hago?
+
+00:58:57.187 --> 00:58:57.928
+¿Módulo qué?
+
+00:59:00.254 --> 00:59:01.075
+módulo
+
+00:59:04.039 --> 00:59:08.264
+largo cola, que es el tamaño del array.
+
+00:59:09.465 --> 00:59:10.086
+Si esto
+
+00:59:12.149 --> 00:59:12.890
+es igual
+
+00:59:15.393 --> 00:59:17.676
+a... ¿a quién?
+
+00:59:17.696 --> 00:59:19.798
+O mejor dicho, vamos a
+
+00:59:24.945 --> 00:59:25.585
+hacer al revés.
+
+00:59:25.605 --> 00:59:26.987
+Si esto es distinto
+
+00:59:28.638 --> 00:59:30.420
+distinto de
+
+00:59:32.303 --> 00:59:33.124
+P descarga
+
+00:59:37.931 --> 00:59:38.832
+entonces ¿qué hago?
+
+00:59:40.294 --> 00:59:40.995
+puedo guardar
+
+00:59:42.637 --> 00:59:46.783
+el byte y eso voy a hacer en buffer
+
+00:59:48.846 --> 00:59:49.687
+de P carga
+
+00:59:54.434 --> 00:59:55.115
+voy a poner
+
+00:59:56.657 --> 00:59:57.598
+el IN
+
+00:59:58.102 --> 01:00:00.946
+de datos1, llamé, ¿no?
+
+01:00:00.966 --> 01:00:01.968
+Sí.
+
+01:00:01.988 --> 01:00:02.689
+Datos1.
+
+01:00:05.873 --> 01:00:07.516
+Y acá voy a actualizar pCarga.
+
+01:00:08.117 --> 01:00:08.818
+En pCarga
+
+01:00:10.821 --> 01:00:12.283
+voy a poner pCarga
+
+01:00:14.346 --> 01:00:14.806
+más 1.
+
+01:00:20.234 --> 01:00:20.956
+Dejen lugar.
+
+01:00:25.042 --> 01:00:26.083
+Por acá dejen lugar.
+
+01:00:27.430 --> 01:00:28.652
+Después vamos a ver por qué.
+
+01:00:30.174 --> 01:00:33.640
+Bien.
+
+01:00:33.660 --> 01:00:36.023
+Con eso terminé este if.
+
+01:00:36.043 --> 01:00:38.728
+Con ese lugarcito que dejé, un par de
+rengloncitos que dejé.
+
+01:00:45.058 --> 01:00:48.202
+¿Y después qué hago?
+
+01:00:48.222 --> 01:00:49.605
+¿Qué?
+
+01:00:49.625 --> 01:00:50.546
+Preguntar por el segundo.
+
+01:00:51.568 --> 01:00:51.828
+If
+
+01:00:53.270 --> 01:00:54.973
+int estado
+
+01:00:57.080 --> 01:01:05.291
+2 and 0x80 igual a 0x80
+
+01:01:06.372 --> 01:01:07.013
+entonces
+
+01:01:08.915 --> 01:01:10.718
+lo que hago de vuelta, if
+
+01:01:13.141 --> 01:01:17.546
+p carga más 1 módulo
+
+01:01:19.569 --> 01:01:20.110
+largo
+
+01:01:21.772 --> 01:01:24.235
+cola distinto
+
+01:01:25.818 --> 01:01:27.180
+de pDescarga,
+
+01:01:30.905 --> 01:01:31.666
+entonces
+
+01:01:33.188 --> 01:01:34.209
+lo que hago es
+
+01:01:35.931 --> 01:01:36.612
+buffer
+
+01:01:38.394 --> 01:01:39.215
+de pCarga
+
+01:01:41.859 --> 01:01:42.420
+igual a qué?
+
+01:01:46.725 --> 01:01:49.929
+InDatos2
+
+01:01:54.235 --> 01:01:55.116
+InDatos2 nomás?
+
+01:01:56.227 --> 01:01:56.988
+¿Qué me falta?
+
+01:01:59.172 --> 01:02:03.939
+Tengo que prenderle el bit más
+significativo, porque recordemos que la
+
+01:02:04.059 --> 01:02:06.383
+rutina de salida va a tomar directamente
+los
+
+01:02:07.585 --> 01:02:09.287
+caracteres de la cola y los va a mandar
+para afuera.
+
+01:02:10.209 --> 01:02:16.859
+Entonces ya tenemos que colocar el bit más
+significativo, el octavo bit, en 1 para
+
+01:02:16.899 --> 01:02:19.743
+indicar que este carácter vino por la
+línea 2.
+
+01:02:19.763 --> 01:02:23.950
+¿Cómo hago eso?
+
+01:02:23.970 --> 01:02:24.090
+Or 80.
+
+01:02:28.357 --> 01:02:36.833
+Y después hago lo mismo que ahí.
+
+01:02:36.853 --> 01:02:40.239
+Perdón, acá me faltó algo.
+
+01:02:40.259 --> 01:02:50.277
+Me faltó el módulo.
+
+01:02:50.297 --> 01:02:50.418
+¿Cuál?
+
+01:02:50.438 --> 01:02:52.121
+¿Este?
+
+01:02:52.141 --> 01:02:52.221
+¿Eh?
+
+01:02:55.002 --> 01:02:58.166
+No, el Lord tiene... son dos rayitas
+verticales.
+
+01:03:02.030 --> 01:03:04.613
+Bueno, depende de qué tabla ASCII uses.
+
+01:03:07.336 --> 01:03:11.721
+En general, en la tabla ASCII aparece así.
+
+01:03:11.741 --> 01:03:12.662
+Tiene una pequeña separación.
+
+01:03:13.483 --> 01:03:13.904
+Es el Lord.
+
+01:03:14.605 --> 01:03:18.709
+Por si capaz que en algún juego de
+caracteres aparece en línea derecha, pero,
+
+01:03:18.810 --> 01:03:20.011
+o sea, completa.
+
+01:03:20.031 --> 01:03:20.892
+Pero en general es así.
+
+01:03:31.334 --> 01:03:42.389
+Largo cola.
+
+01:03:42.409 --> 01:03:44.072
+Dejen espacio.
+
+01:03:46.395 --> 01:03:47.617
+Y con esto terminé,
+
+01:03:51.843 --> 01:03:55.368
+¿no?
+
+01:03:55.388 --> 01:03:55.788
+¿Cómo, cómo?
+
+01:03:55.808 --> 01:03:58.893
+¿Qué paréntesis?
+
+01:03:58.913 --> 01:03:59.974
+¿Cómo?
+
+01:04:00.325 --> 01:04:05.515
+Sí, pero
+
+01:04:07.178 --> 01:04:08.701
+esto no precisa...
+
+01:04:08.741 --> 01:04:09.703
+No,
+
+01:04:11.346 --> 01:04:14.151
+no.
+
+01:04:14.171 --> 01:04:18.639
+Bueno, esto hace la expresión y la asigna
+acá.
+
+01:04:18.659 --> 01:04:20.222
+Funciona así.
+
+01:04:20.242 --> 01:04:20.503
+No, no.
+
+01:04:20.964 --> 01:04:21.625
+No precisa así.
+
+01:04:27.865 --> 01:04:30.853
+Si ponemos bañantes tampoco, digamos, no
+tiene problema.
+
+01:04:30.873 --> 01:04:33.099
+O sea, pero no son necesarios.
+
+01:04:34.844 --> 01:04:36.769
+Bueno, tenemos la rutina de entrada.
+
+01:04:37.130 --> 01:04:39.917
+Vamos a hacer la rutina de salida.
+
+01:05:07.960 --> 01:05:10.303
+Bueno, ¿qué tiene que hacer la rutina de
+salida?
+
+01:05:15.989 --> 01:05:30.365
+A ver.
+
+01:05:30.385 --> 01:05:36.111
+A ver.
+
+01:05:36.327 --> 01:05:39.511
+¿Cuál es el objetivo primario de la rutina
+de introducción y salida?
+
+01:05:40.071 --> 01:05:43.935
+En el esquema de diseño que hicimos por
+ahí, acá en esto.
+
+01:05:43.955 --> 01:05:44.256
+¿Qué tiene
+
+01:05:46.598 --> 01:05:46.799
+que hacer?
+
+01:05:46.819 --> 01:05:50.102
+Tiene que sacar un carácter de la cola y
+mandarlo.
+
+01:05:50.122 --> 01:05:53.786
+Ahora, ¿eso lo tiene que hacer siempre
+qué?
+
+01:05:53.806 --> 01:05:57.230
+Siempre que haya un carácter en la cola
+para mandar.
+
+01:05:57.250 --> 01:05:59.293
+Entonces, lo que debería hacer esta
+rutina,
+
+01:06:00.914 --> 01:06:05.980
+dado que esta rutina interrumpe cada vez
+que terminó de transmitir un carácter,
+
+01:06:07.124 --> 01:06:10.088
+o sea que está en condiciones de
+transmitir el siguiente, lo
+
+01:06:11.390 --> 01:06:12.652
+que debería hacer sería
+
+01:06:14.155 --> 01:06:19.042
+fijarse si hay algún carácter en la
+estructura y en ese caso mandarlo.
+
+01:06:20.504 --> 01:06:22.607
+Entonces, ¿qué tiene que hacer?
+
+01:06:22.627 --> 01:06:26.433
+Tiene que averiguar si la cola no está
+vacía.
+
+01:06:26.453 --> 01:06:30.138
+¿Y cómo se hace eso?
+
+01:06:30.159 --> 01:06:30.499
+Si son distintos.
+
+01:06:44.992 --> 01:06:46.895
+Lo que hago en este caso es
+
+01:06:50.220 --> 01:06:51.922
+out en datos S
+
+01:06:57.771 --> 01:07:08.647
+buffer de pDescarga.
+
+01:07:08.667 --> 01:07:09.428
+Y luego hago
+
+01:07:11.972 --> 01:07:12.973
+pDescarga
+
+01:07:14.303 --> 01:07:14.984
+igual
+
+01:07:16.425 --> 01:07:17.726
+p descarga más uno
+
+01:07:20.289 --> 01:07:23.231
+módulo largo cola.
+
+01:07:27.755 --> 01:07:29.677
+Acá cierro este paréntesis,
+
+01:07:33.961 --> 01:07:34.642
+dejo en un lugar,
+
+01:07:36.504 --> 01:07:38.806
+cierro la rutina de introducción.
+
+01:07:40.748 --> 01:07:43.450
+Y en principio lo único que me faltaría
+
+01:07:53.740 --> 01:07:55.923
+Sería definir las estructuras.
+
+01:07:55.943 --> 01:07:55.963
+O
+
+01:07:57.265 --> 01:08:04.254
+sea, tendría que tener un define, largo
+cola,
+
+01:08:04.274 --> 01:08:11.604
+y aquí pondría el número que me diga el
+jefe producto, el diseñador,
+
+01:08:11.644 --> 01:08:12.225
+el arquitecto.
+
+01:08:12.265 --> 01:08:14.228
+Acá pondría
+
+01:08:21.338 --> 01:08:21.638
+unsigned chart.
+
+01:08:26.663 --> 01:08:28.085
+buffer
+
+01:08:30.928 --> 01:08:31.549
+largo cola
+
+01:08:36.375 --> 01:08:39.439
+acá pondría enteros p carga
+
+01:08:41.481 --> 01:08:42.222
+p descarga
+
+01:08:46.548 --> 01:08:47.389
+y acá pondría
+
+01:08:49.151 --> 01:08:56.400
+void main void sí
+
+01:08:59.637 --> 01:09:01.339
+Un sign and char significa que
+
+01:09:03.262 --> 01:09:05.585
+usás los 8 bits.
+
+01:09:05.605 --> 01:09:07.927
+Estás definiendo un byte sin signo.
+
+01:09:07.948 --> 01:09:12.894
+Es eso.
+
+01:09:12.914 --> 01:09:16.458
+¿Dónde?
+
+01:09:16.478 --> 01:09:18.421
+No.
+
+01:09:18.441 --> 01:09:19.202
+Ahí, vamos a empezar.
+
+01:09:20.243 --> 01:09:23.367
+Afuera del main, lo único que puse son
+definiciones de estructuras.
+
+01:09:24.578 --> 01:09:29.244
+Afuera del main, o sea, código solamente
+puede ir en la rutina de introducción o en
+
+01:09:29.284 --> 01:09:29.585
+el main.
+
+01:09:30.746 --> 01:09:32.268
+No puedo poner código
+
+01:09:33.570 --> 01:09:34.031
+volando.
+
+01:09:34.051 --> 01:09:40.880
+¿Qué tendría que hacer en el main de
+acuerdo a lo que vine haciendo en la
+
+01:09:40.920 --> 01:09:42.202
+estrategia de programación que usé?
+
+01:09:42.222 --> 01:09:48.510
+¿Qué tengo que hacer en el main?
+
+01:09:51.254 --> 01:09:54.298
+Tengo básicamente que inicializar las
+variables...
+
+01:09:55.780 --> 01:09:59.084
+y tengo que habilitar las interrupciones y
+
+01:10:00.446 --> 01:10:01.987
+tengo que quedarme
+
+01:10:04.731 --> 01:10:04.891
+en loop.
+
+01:10:04.911 --> 01:10:05.492
+No tengo mucho más que hacer.
+
+01:10:05.512 --> 01:10:09.637
+También tendría que hacer otra cosa si
+estuviera trabajando en bajo nivel, que es
+
+01:10:09.937 --> 01:10:11.619
+instalar las rutinas de interrupción.
+
+01:10:11.659 --> 01:10:14.102
+También si estuviera trabajando en un
+sistema operativo tendría que hacerlo.
+
+01:10:15.384 --> 01:10:18.227
+Acá simplemente le vamos a poner como
+comentario.
+
+01:10:27.944 --> 01:10:30.567
+¿Qué significa instalar las rutinas de
+interrupción?
+
+01:10:30.587 --> 01:10:39.059
+¿Qué?
+
+01:10:39.079 --> 01:10:44.446
+Instalar las rutinas de interrupción
+significa armar la estructura de datos que
+
+01:10:44.586 --> 01:10:48.511
+usa la CPU para invocar a las rutinas de
+interrupción.
+
+01:10:48.531 --> 01:10:53.057
+¿Qué estructura de datos usa la CPU para
+invocar las rutinas de interrupción?
+
+01:10:57.897 --> 01:11:01.321
+¿Cómo sabe dónde está una rutina de
+introducción a CPU?
+
+01:11:04.044 --> 01:11:07.188
+La dirección de comienzo de la primera
+instrucción de la rutina de introducción.
+
+01:11:07.208 --> 01:11:07.929
+¿Y eso dónde está?
+
+01:11:11.273 --> 01:11:12.194
+Sí, ¿en qué lugar?
+
+01:11:12.214 --> 01:11:17.200
+¿Eh?
+
+01:11:17.220 --> 01:11:21.405
+No.
+
+01:11:21.425 --> 01:11:25.791
+¿Cómo se llama la estructura de datos que
+contiene las direcciones o,
+
+01:11:27.012 --> 01:11:27.853
+digamos...
+
+01:11:28.525 --> 01:11:31.109
+La forma de acceder a la rutina de
+interrupción.
+
+01:11:40.582 --> 01:11:41.183
+Ya se olvidaron.
+
+01:11:42.826 --> 01:11:44.488
+Vector de interrupciones.
+
+01:11:44.508 --> 01:11:46.591
+¿Se acuerdan de lo que era el vector de
+interrupciones?
+
+01:11:46.651 --> 01:11:50.998
+Una estructura de datos que, en el caso
+del procesador RIS, contenía las cuatro
+
+01:11:51.038 --> 01:11:52.460
+primeras instrucciones de la rutina de
+interrupción.
+
+01:11:53.601 --> 01:11:57.046
+O, en el caso de Intel, contiene la
+dirección de la primera instrucción de la
+
+01:11:57.106 --> 01:11:58.228
+rutina de interrupción.
+
+01:11:58.394 --> 01:12:00.056
+¿Y cómo se accede a ese vector?
+
+01:12:00.076 --> 01:12:02.539
+Se accede con el identificador del
+
+01:12:04.522 --> 01:12:05.303
+pedido de interrupción.
+
+01:12:06.585 --> 01:12:11.531
+Acá, en este modelo, que es un nivel de
+abstracción superior, nosotros asumimos
+
+01:12:11.551 --> 01:12:15.136
+que ya alguien mágicamente colocó eso,
+
+01:12:16.538 --> 01:12:22.726
+y cuando el controlador de entrada
+interrumpa, se va a invocar int entrada, y
+
+01:12:22.806 --> 01:12:25.810
+cuando el controlador de salida
+interrumpa, se va a invocar int salida.
+
+01:12:25.870 --> 01:12:27.372
+Pero en realidad eso...
+
+01:12:27.638 --> 01:12:33.467
+Para hacerlo bien, habría que colocar la
+dirección de comienzo de la rutina int
+
+01:12:33.507 --> 01:12:37.613
+entrada en memoria, o sea, donde quede
+ubicada en la memoria, habría que
+
+01:12:37.673 --> 01:12:43.943
+colocarlo en el vector de interrupciones
+en el lugar correspondiente al
+
+01:12:43.963 --> 01:12:46.226
+identificador de la interrupción entrada.
+
+01:12:47.107 --> 01:12:51.294
+Y lo mismo habría que hacer con la de
+salida.
+
+01:12:51.314 --> 01:12:53.397
+Bien, entonces por ahora es solamente un
+comentario.
+
+01:12:54.158 --> 01:12:56.802
+Luego lo que hago es hacer pcarga.
+
+01:12:57.963 --> 01:13:00.406
+igual cero para inicializar, para estar
+seguro.
+
+01:13:00.426 --> 01:13:02.389
+pDescarga
+
+01:13:04.251 --> 01:13:04.972
+igual cero.
+
+01:13:04.992 --> 01:13:07.936
+¿Necesito inicializar el buffer?
+
+01:13:12.442 --> 01:13:15.606
+No, no es necesario porque en efectiva voy
+a ir escribiendo encima de lo que haya y
+
+01:13:15.786 --> 01:13:16.347
+no me preocupa.
+
+01:13:18.149 --> 01:13:22.595
+Y lo que sí tengo que hacer es el enable.
+
+01:13:22.615 --> 01:13:23.456
+Ahí me falta una cosita.
+
+01:13:24.077 --> 01:13:25.699
+No importa.
+
+01:13:25.719 --> 01:13:26.240
+Enable.
+
+01:13:26.260 --> 01:13:26.400
+Enable.
+
+01:13:29.317 --> 01:13:31.219
+Y luego hago ¿qué?
+
+01:13:31.239 --> 01:13:32.160
+¿Qué le falta al final?
+
+01:13:36.605 --> 01:13:37.145
+Un while ¿qué?
+
+01:13:38.947 --> 01:13:41.049
+Un while true.
+
+01:13:41.069 --> 01:13:41.690
+O while
+
+01:13:46.135 --> 01:13:46.175
+1.
+
+01:13:46.195 --> 01:13:46.856
+Punto y coma.
+
+01:13:47.116 --> 01:13:58.648
+Y acá terminó mi programa principal.
+
+01:14:00.704 --> 01:14:03.646
+Los compiladores aceptan cualquier cosa en
+general.
+
+01:14:03.667 --> 01:14:07.970
+O sea, lo que sí tenés que indicar, y
+nuevamente, si no usas el main como
+
+01:14:07.990 --> 01:14:12.094
+programa inicial, tenés que indicar en
+algún lado cuál es el programa inicial.
+
+01:14:12.614 --> 01:14:16.878
+Si no, si vos escribís un main, el
+compilador asume que el main es el
+
+01:14:16.898 --> 01:14:19.660
+programa que empieza.
+
+01:14:19.680 --> 01:14:23.864
+Sí.
+
+01:14:23.884 --> 01:14:25.205
+¿Por qué declaraste el buffer fuera del
+main y no dentro del main?
+
+01:14:25.225 --> 01:14:26.206
+Para que sea global.
+
+01:14:27.647 --> 01:14:30.289
+Para que sea visible también a la rutina
+de introducción.
+
+01:14:30.944 --> 01:14:34.909
+Lo mismo hice con el pCarga y el pDescarga
+para que use todas las variables globales.
+
+01:14:40.296 --> 01:14:42.839
+Bueno, ¿se entendió?
+
+01:14:42.859 --> 01:14:43.940
+Y ahora la gran pregunta.
+
+01:14:47.585 --> 01:14:51.570
+¿Por qué no anda esto?
+
+01:14:51.590 --> 01:14:54.994
+Repito, ¿por qué esto no funciona?
+
+01:14:59.918 --> 01:15:01.459
+Esto prendes y no anda.
+
+01:15:03.761 --> 01:15:04.963
+Se queda ahí mismo.
+
+01:15:14.431 --> 01:15:14.531
+¿Qué?
+
+01:15:14.551 --> 01:15:18.215
+No llamaste a la interrupción dentro del
+while.
+
+01:15:18.235 --> 01:15:19.536
+¿Quién llama a las interrupciones?
+
+01:15:26.662 --> 01:15:27.563
+Enseñanza.
+
+01:15:29.450 --> 01:15:33.520
+Ustedes invocan a una rutina de
+introducción dentro del while
+
+01:15:34.783 --> 01:15:36.908
+y ya ni vengan a la muestra.
+
+01:15:47.092 --> 01:15:47.914
+¿Por qué esta no manda?
+
+01:15:56.264 --> 01:16:02.431
+Una sagrada observación en el compañero.
+
+01:16:02.451 --> 01:16:07.017
+Yo años anteriores escribía todo seguido y
+después hacía insertar cosas en el medio y
+
+01:16:07.037 --> 01:16:13.865
+se me quejaban, no, queda todo manchado
+acá, tengo que poner llamadas.
+
+01:16:14.205 --> 01:16:18.070
+O sea, digo, no, dejen el lugar y ya les
+doy pistas de que efectivamente algo
+
+01:16:18.190 --> 01:16:18.631
+falta.
+
+01:16:21.955 --> 01:16:23.376
+Claro.
+
+01:16:23.396 --> 01:16:24.077
+¿Qué falta?
+
+01:16:42.468 --> 01:16:44.731
+¿Quién saca caracteres de la cola?
+
+01:16:48.036 --> 01:16:49.819
+Insalida.
+
+01:16:50.820 --> 01:16:52.323
+Vamos a hacer una pregunta previa.
+
+01:16:52.343 --> 01:16:54.366
+¿Quién coloca los caracteres en la cola?
+
+01:16:56.188 --> 01:16:56.669
+Indentrada.
+
+01:16:57.891 --> 01:17:00.775
+Indentrada, ¿cuándo se invoca?
+
+01:17:00.795 --> 01:17:04.881
+¿En qué condición se invoca indentrada?
+
+01:17:10.209 --> 01:17:10.770
+¿En qué condición se invoca?
+
+01:17:12.488 --> 01:17:14.791
+Sí, sí, pero ¿qué quiere decir eso?
+
+01:17:15.111 --> 01:17:19.956
+Correcto, depende del bit de estado, pero
+¿por qué?
+
+01:17:19.976 --> 01:17:21.918
+Bueno, pero ¿por qué interrumpe uno?
+
+01:17:21.938 --> 01:17:22.699
+Porque llega un carácter.
+
+01:17:22.719 --> 01:17:28.786
+O sea, cada vez que llega un carácter, el
+hardware produce una interrupción, se
+
+01:17:28.826 --> 01:17:34.733
+ejecuta una rutina que su código lo que
+hace es guardar, mientras, digamos,
+
+01:17:36.354 --> 01:17:38.817
+haya lugar, guarda.
+
+01:17:39.590 --> 01:17:42.613
+Ya que estamos en un pequeño paréntesis,
+¿qué estrategia,
+
+01:17:43.815 --> 01:17:47.078
+por defecto, porque ni siquiera la
+preguntamos, ¿qué estrategia implementé?
+
+01:17:47.939 --> 01:17:51.823
+¿Qué hago en caso de que no haya más lugar
+en la cola?
+
+01:18:02.715 --> 01:18:02.815
+¿Qué?
+
+01:18:02.835 --> 01:18:03.036
+Descartes.
+
+01:18:03.056 --> 01:18:03.116
+Sí.
+
+01:18:03.136 --> 01:18:03.336
+Descartes.
+
+01:18:08.328 --> 01:18:09.930
+No, se apaga solo.
+
+01:18:09.950 --> 01:18:11.772
+Es una pregunta que puede... Está bien.
+
+01:18:12.293 --> 01:18:13.735
+Normalmente las bits se apagan solo.
+
+01:18:13.855 --> 01:18:17.780
+Por ejemplo, el hecho de leer el registro
+de estado provoca que se apague el bit.
+
+01:18:20.122 --> 01:18:27.792
+Eso capaz que no lo acabe explícitamente,
+pero es normal que ocurra eso.
+
+01:18:27.812 --> 01:18:27.972
+¿Perdón?
+
+01:18:27.992 --> 01:18:28.333
+Sí, sí.
+
+01:18:28.353 --> 01:18:32.378
+El control de entrada y salida lo que hace
+es cuando vos lees el registro de estado,
+
+01:18:33.379 --> 01:18:34.420
+asume que lo atendiste.
+
+01:18:36.880 --> 01:18:39.104
+Bien, entonces, volviendo a la pregunta.
+
+01:18:40.766 --> 01:18:44.232
+La rutina de entrada, cuando viene un
+carácter, se dispara y
+
+01:18:45.694 --> 01:18:50.643
+guarda el carácter.
+
+01:18:50.663 --> 01:19:03.504
+¿Cuándo se ejecuta la rutina que saca los
+caracteres, la rutina de salida?
+
+01:19:03.524 --> 01:19:03.584
+No.
+
+01:19:03.604 --> 01:19:03.664
+No.
+
+01:19:07.137 --> 01:19:07.297
+No.
+
+01:19:07.317 --> 01:19:09.960
+¿Cuándo dijimos que interrumpía?
+
+01:19:13.283 --> 01:19:16.847
+¿En qué condiciones interrumpe el control
+de salida?
+
+01:19:19.890 --> 01:19:25.296
+Cuando termina de transmitir el carácter
+que previamente se haya escrito en su
+
+01:19:25.376 --> 01:19:26.136
+registro de datos.
+
+01:19:26.156 --> 01:19:29.480
+¿Ok?
+
+01:19:29.500 --> 01:19:35.286
+Entonces supónganse que yo le escribo en
+un momento, ¿no?
+
+01:19:35.306 --> 01:19:36.587
+Nuestra rutina está por acá.
+
+01:19:37.293 --> 01:19:43.581
+Escribo el carácter en un momento,
+fenómeno, hago el audatos, el tipo viene,
+
+01:19:44.842 --> 01:19:46.905
+saca ese byte por la línea,
+
+01:19:48.507 --> 01:19:52.933
+se queda, digamos, vacío el registro de
+datos, o sea, logró despacharlo,
+
+01:19:52.953 --> 01:19:53.553
+interrumpe.
+
+01:19:55.035 --> 01:20:01.023
+Vengo acá y digo, P carga distinto a P
+descarga, no, P carga es igual a P
+
+01:20:01.043 --> 01:20:03.185
+descarga.
+
+01:20:03.546 --> 01:20:05.609
+Entonces, ¿esta rutina qué hace?
+
+01:20:05.629 --> 01:20:06.810
+Así como está programada.
+
+01:20:07.988 --> 01:20:08.508
+Termina.
+
+01:20:09.369 --> 01:20:16.957
+Se va.
+
+01:20:16.977 --> 01:20:17.057
+¿Ok?
+
+01:20:17.077 --> 01:20:25.265
+Entonces,
+
+01:20:25.285 --> 01:20:29.348
+termina la rutina de salida sin escribir
+nada en datos salida.
+
+01:20:29.368 --> 01:20:36.956
+¿Y eso qué provoca?
+
+01:20:36.976 --> 01:20:37.236
+¿Qué provoca?
+
+01:20:40.203 --> 01:20:42.105
+Quiere decir que no voy a transmitir nada.
+
+01:20:43.407 --> 01:20:46.091
+Porque si yo no escribo nada en datos S,
+no se transmite nada.
+
+01:20:47.132 --> 01:20:48.594
+Y si no se transmite nada, ¿qué sucede?
+
+01:20:53.881 --> 01:20:55.002
+No hay más interrupciones en salida.
+
+01:20:56.124 --> 01:20:59.308
+Porque la interrupción en salida ocurre
+si...
+
+01:20:59.558 --> 01:21:02.581
+se termina de transmitir un carácter.
+
+01:21:03.042 --> 01:21:08.527
+O sea, la rutina de salida se invoca
+cuando termina de transmitir un carácter.
+
+01:21:08.968 --> 01:21:14.453
+Si yo no escribo ningún carácter, ningún
+byte, en el registro de datos salida,
+
+01:21:15.995 --> 01:21:18.657
+no va a transmitir nada y si no transmite
+nada, no va a interrumpir.
+
+01:21:23.442 --> 01:21:29.008
+Entonces, el problema que tengo es que por
+la forma que interrumpe este controlador,
+
+01:21:29.714 --> 01:21:34.680
+De la manera que programé las rutinas,
+llegado el caso que la cola esté vacía,
+
+01:21:34.780 --> 01:21:37.122
+que es quizás bastante habitual,
+
+01:21:40.206 --> 01:21:40.987
+me trancaría.
+
+01:21:41.307 --> 01:21:47.394
+O sea, no se invocaría nuevamente la
+rutina de salida y, por tanto, por más que
+
+01:21:47.434 --> 01:21:52.860
+luego lleguen caracteres y se acumulen en
+la cola circular, nadie los va a
+
+01:21:52.920 --> 01:21:56.364
+transmitir para afuera.
+
+01:21:56.384 --> 01:21:56.464
+¿OK?
+
+01:21:58.655 --> 01:22:03.687
+Entonces, ¿qué tengo que hacer para
+corregir esto?
+
+01:22:48.993 --> 01:22:56.729
+Y en
+
+01:22:56.869 --> 01:23:04.825
+ese
+
+01:23:04.865 --> 01:23:05.707
+caso, ¿qué tengo que hacer?
+
+01:23:05.727 --> 01:23:08.352
+Si la cola está vacía, ¿qué tendría que
+hacer?
+
+01:23:11.875 --> 01:23:15.881
+Bueno, a ver, podría tomar una decisión,
+pero que eso es cambiar de letra el
+
+01:23:15.921 --> 01:23:16.241
+problema.
+
+01:23:16.261 --> 01:23:19.867
+Que es que si no tengo nada en la cuerda,
+transmito algo.
+
+01:23:19.887 --> 01:23:21.669
+Fijo.
+
+01:23:21.689 --> 01:23:22.230
+Que no es nada.
+
+01:23:23.312 --> 01:23:25.916
+Eso podría ser una solución, pero no es lo
+que dice la letra.
+
+01:23:26.216 --> 01:23:30.803
+La letra dice que los caracteres que
+vienen por la 1 van a iguales y los
+
+01:23:30.883 --> 01:23:33.246
+caracteres que vienen por la 2 van con el
+mismo significado prendido.
+
+01:23:34.348 --> 01:23:39.115
+No hable nada de que si no viene nada por
+ninguna de las dos, manda tal cosa.
+
+01:23:40.343 --> 01:23:44.067
+Y en principio puedo venir cualquier
+carácter de 7 bits y cualquier carácter de
+
+01:23:44.107 --> 01:23:49.253
+7 bits con el bit más significativo
+prendido puede ser, o apagado, puede ser
+
+01:23:49.313 --> 01:23:51.415
+cualquier combinación de 0, 6, 1, 8 bits.
+
+01:23:51.455 --> 01:23:53.838
+Con lo cual no tengo ninguno reservado
+para esa función.
+
+01:23:54.459 --> 01:23:57.903
+Y lo confundiría con un dato de una línea
+de entrada.
+
+01:23:58.824 --> 01:24:00.545
+Con lo cual en principio esa solución está
+descartada.
+
+01:24:00.946 --> 01:24:03.088
+Transmitir algo igual está descartado.
+
+01:24:03.108 --> 01:24:06.452
+¿Qué tengo que hacer entonces?
+
+01:24:11.461 --> 01:24:18.588
+¿Y eso lo puedo controlar?
+
+01:24:18.608 --> 01:24:21.431
+¿Eso lo podría controlar?
+
+01:24:23.474 --> 01:24:25.275
+No, sí, lo sabés.
+
+01:24:25.295 --> 01:24:25.876
+La respuesta es no.
+
+01:24:26.937 --> 01:24:28.799
+Porque vos no controlás cuando llegan los
+caracteres.
+
+01:24:34.205 --> 01:24:35.406
+Y que vas a poliarlo, entonces.
+
+01:24:36.047 --> 01:24:36.727
+Igual tenés el problema.
+
+01:24:37.969 --> 01:24:38.329
+Sí.
+
+01:24:40.267 --> 01:24:52.740
+¿Habilitar
+
+01:24:52.760 --> 01:24:55.082
+las interrupciones y volver a llamarse a
+ella misma?
+
+01:24:55.102 --> 01:24:59.287
+Todo eso es... O sea, repitamos, el
+compañero quiere habilitar las
+
+01:24:59.427 --> 01:25:01.669
+interrupciones y llamarse a sí misma.
+
+01:25:01.689 --> 01:25:05.633
+O sea, que esa es una función recursiva de
+las interrupciones.
+
+01:25:07.132 --> 01:25:08.433
+No.
+
+01:25:08.453 --> 01:25:09.915
+No.
+
+01:25:09.935 --> 01:25:10.395
+Mala idea.
+
+01:25:10.415 --> 01:25:14.099
+¿Por qué mala idea?
+
+01:25:14.119 --> 01:25:16.601
+Primero, porque dijimos que hay una regla
+de oro.
+
+01:25:17.102 --> 01:25:19.344
+Nunca llames a una rutina de interrupción.
+
+01:25:19.785 --> 01:25:22.748
+Jamás.
+
+01:25:22.768 --> 01:25:26.231
+Y el compañero estaría llamando a una
+rutina de interrupción, como si fuera de
+
+01:25:26.311 --> 01:25:26.692
+software.
+
+01:25:27.192 --> 01:25:29.895
+O sea, estaría haciendo un call a una
+rutina de interrupción.
+
+01:25:30.896 --> 01:25:34.219
+Entonces ya me está violentando la primera
+regla básica.
+
+01:25:34.975 --> 01:25:39.819
+La segunda regla básica es, para que vos
+puedas hacer eso tendrás que escribir una
+
+01:25:39.939 --> 01:25:45.144
+rutina de introducción reentrante, lo cual
+ya es toda una problemática adicional.
+
+01:25:47.726 --> 01:25:48.307
+No es
+
+01:25:49.568 --> 01:25:50.829
+una buena idea, créanme.
+
+01:25:53.271 --> 01:25:54.012
+¿Qué hacemos?
+
+01:25:54.032 --> 01:25:54.753
+¿No tiene solución esto?
+
+01:26:01.398 --> 01:26:03.160
+Obviamente sí tiene solución.
+
+01:26:03.916 --> 01:26:11.247
+Y la solución es, ok, ¿cuál es la rutina
+que estoy seguro que siempre
+
+01:26:11.267 --> 01:26:12.909
+que haya caracteres se va a ejecutar?
+
+01:26:15.252 --> 01:26:15.733
+La de entrada.
+
+01:26:16.434 --> 01:26:22.703
+Entonces la rutina de entrada va a tener
+que determinar si no hay ningún carácter
+
+01:26:22.743 --> 01:26:23.504
+en la cola o
+
+01:26:26.409 --> 01:26:28.692
+si en realidad lo que sucedió
+anteriormente
+
+01:26:28.722 --> 01:26:30.224
+para ser más explícito es
+
+01:26:31.505 --> 01:26:35.790
+la última vez que se ejecutó la rutina de
+introducción y salida no transmitió nada
+
+01:26:36.510 --> 01:26:41.796
+entonces tengo que hacer algo distinto que
+guardar en la cola o si quieren guardo en
+
+01:26:41.856 --> 01:26:45.520
+la cola y tengo que sacar también ¿para
+qué?
+
+01:26:45.540 --> 01:26:50.926
+para que la rutina de entrada sea la que
+escriba en la salida para volver a hacer
+
+01:26:51.006 --> 01:26:54.109
+funcionar el mecanismo si no me quedo
+trancado
+
+01:26:55.631 --> 01:26:57.413
+entonces lo que hay que hacer acá
+
+01:26:58.979 --> 01:26:59.399
+es
+
+01:27:04.285 --> 01:27:04.705
+poner
+
+01:27:18.461 --> 01:27:19.182
+una variable
+
+01:27:20.763 --> 01:27:24.868
+en true, simplemente para indicar, le
+llamé con la vacía,
+
+01:27:25.034 --> 01:27:30.022
+No sé, me fui sin mandar, no mandé, yo qué
+sé, cualquier nombre.
+
+01:27:30.042 --> 01:27:31.263
+¿No?
+
+01:27:31.284 --> 01:27:31.904
+Si quieren,
+
+01:27:33.427 --> 01:27:35.850
+más explícito con la función que quiero
+que tenga.
+
+01:27:38.194 --> 01:27:43.863
+Salida no mandó.
+
+01:27:43.883 --> 01:27:44.784
+Es bien hemotécnica.
+
+01:27:44.804 --> 01:27:49.712
+¿Ok?
+
+01:27:49.732 --> 01:27:49.932
+Sí.
+
+01:27:49.952 --> 01:27:50.012
+Sí.
+
+01:27:53.519 --> 01:27:58.425
+En realidad, sí, tenés razón.
+
+01:27:58.446 --> 01:27:58.586
+By NLs.
+
+01:27:58.606 --> 01:27:58.746
+Sí, sí.
+
+01:27:58.766 --> 01:28:17.811
+Fue mi intención, pero me olvidé.
+
+01:28:17.831 --> 01:28:18.372
+Perfecto.
+
+01:28:18.392 --> 01:28:20.775
+Entonces, pongo esa variable en true.
+
+01:28:22.392 --> 01:28:25.074
+Esta variable la voy a tener
+
+01:28:28.117 --> 01:28:31.500
+que inicializar.
+
+01:28:31.520 --> 01:28:32.801
+La tengo que definir también.
+
+01:28:32.821 --> 01:28:45.073
+¿En
+
+01:28:45.113 --> 01:28:46.734
+qué valor la tengo que inicializar?
+
+01:28:46.754 --> 01:28:50.037
+¿En false o en true?
+
+01:28:53.088 --> 01:29:01.780
+¿Qué?
+
+01:29:01.800 --> 01:29:02.260
+Exacto.
+
+01:29:02.761 --> 01:29:03.182
+¿Por qué?
+
+01:29:03.922 --> 01:29:05.124
+Porque al principio
+
+01:29:07.928 --> 01:29:10.091
+no ocurrió ninguna transmisión anterior,
+con lo cual
+
+01:29:11.413 --> 01:29:16.059
+el controlador, si la semántica es
+estrictamente la que dije, que es anuncia
+
+01:29:16.159 --> 01:29:18.522
+que terminó de transmitir lo anterior...
+
+01:29:19.582 --> 01:29:23.287
+no va a haber transmitido, nunca, y por
+tanto no va a interrumpir.
+
+01:29:24.588 --> 01:29:28.753
+A veces los controladores de este tipo
+tienen una semántica distinta e
+
+01:29:28.793 --> 01:29:34.040
+interrumpen cuando está vacío, o sea,
+cuando no hay nada escrito
+
+01:29:35.742 --> 01:29:39.026
+en el dato, si en ese caso interrumpiría,
+pero está.
+
+01:29:39.046 --> 01:29:44.653
+Pero ahora es en true la semántica que
+asigné al controlador.
+
+01:29:45.254 --> 01:29:45.454
+Bien.
+
+01:29:46.215 --> 01:29:48.458
+¿Y qué hago en la de entrada?
+
+01:30:03.389 --> 01:30:05.972
+Bueno, podría hacer varias cosas.
+
+01:30:06.873 --> 01:30:11.579
+Podría controlar cada vez que voy a cargar
+si está vacía y en ese caso no cargar.
+
+01:30:15.564 --> 01:30:19.288
+El problema que tiene esa estrategia es
+que voy a precisar más líneas que las que
+
+01:30:19.349 --> 01:30:22.452
+dejé acá.
+
+01:30:22.472 --> 01:30:22.613
+O
+
+01:30:23.814 --> 01:30:27.639
+capaz que lo que puedo hacer es que
+después que hice la carga,
+
+01:30:30.022 --> 01:30:30.342
+¿no?
+
+01:30:31.672 --> 01:30:38.941
+O sea, después que pasé por acá y pasé por
+acá, antes de irme, ¿qué hago?
+
+01:30:38.962 --> 01:30:40.964
+No.
+
+01:30:40.984 --> 01:30:45.310
+Antes de irme, pregunto si está seteada
+esa variable.
+
+01:30:46.411 --> 01:30:47.793
+Y si está seteada esa variable,
+
+01:30:49.055 --> 01:30:51.558
+hago de rutina de salida.
+
+01:30:51.578 --> 01:30:56.564
+¿Qué hago?
+
+01:30:56.584 --> 01:30:57.926
+Hago if
+
+01:31:00.690 --> 01:31:01.611
+salida...
+
+01:31:02.300 --> 01:31:03.081
+No mandó.
+
+01:31:07.024 --> 01:31:08.165
+¿Qué hago en ese caso?
+
+01:31:09.306 --> 01:31:11.708
+Vamos a hacer un poquito más de lugar para
+que vean que están juntos.
+
+01:31:20.636 --> 01:31:27.723
+Si salía no mandó, lo que hago es, igual
+que aquella, hago el out
+
+01:31:29.104 --> 01:31:30.265
+de datos S.
+
+01:31:35.273 --> 01:31:36.034
+de
+
+01:31:38.537 --> 01:31:39.638
+buffer de pDescarga
+
+01:31:43.984 --> 01:31:44.464
+y hago
+
+01:31:46.227 --> 01:31:47.188
+pDescarga
+
+01:31:48.870 --> 01:31:49.371
+igual
+
+01:31:50.933 --> 01:31:51.854
+pDescarga
+
+01:31:53.596 --> 01:31:55.959
+más 1 módulo largo cola.
+
+01:31:55.979 --> 01:32:00.184
+¿Y qué más tengo que hacer?
+
+01:32:02.122 --> 01:32:11.141
+O sea, saqué el dato, actualicé el punteo
+de descarga y ¿qué más tengo que hacer?
+
+01:32:11.162 --> 01:32:11.983
+Tengo que poner el esfuerzo.
+
+01:32:13.928 --> 01:32:14.609
+Salida,
+
+01:32:16.132 --> 01:32:20.181
+no mando, igual, esfuerzo.
+
+01:32:50.249 --> 01:32:57.077
+¿Se entendió?
+
+01:32:57.117 --> 01:33:00.001
+¿Sí?
+
+01:33:00.782 --> 01:33:00.942
+A
+
+01:33:05.167 --> 01:33:12.216
+ver, ¿podría darse el caso que no entradas
+a ninguno
+
+01:33:12.256 --> 01:33:13.057
+de los dos if?
+
+01:33:16.481 --> 01:33:16.541
+No.
+
+01:33:16.561 --> 01:33:19.024
+O sea, estoy usando una simplificación.
+
+01:33:19.257 --> 01:33:23.903
+Que si yo entré ahí en la entrada, estoy
+seguro que uno de los dos interrumpió.
+
+01:33:24.884 --> 01:33:27.247
+Estoy seguro que voy a tener algo en la
+cola.
+
+01:33:27.327 --> 01:33:29.129
+Entonces, no verifico nada.
+
+01:33:29.269 --> 01:33:34.396
+Saco en caso que no haya sacado la rutina
+de salida o que no esté habilitado esto.
+
+01:33:34.436 --> 01:33:38.561
+Entonces, sí que tengo algo para sacar.
+
+01:33:38.581 --> 01:33:41.925
+Porque por lo menos guardé uno, que fue el
+que interrumpió en la entrada.
+
+01:33:42.465 --> 01:33:46.090
+¿De acuerdo?
+
+01:33:46.110 --> 01:33:46.210
+Bien.
+
+01:33:48.417 --> 01:33:49.879
+¿Se entendió el problema?
+
+01:33:49.899 --> 01:33:51.521
+¿Se entendió cómo se encaró?
+
+01:33:51.541 --> 01:33:59.210
+¿Ok?
+
+01:33:59.230 --> 01:34:00.431
+Bueno.
+
+01:34:00.451 --> 01:34:00.671
+Sí, decime.
+
+01:34:01.512 --> 01:34:06.758
+Se ejecuta siempre que se haya un
+carácter.
+
+01:34:06.778 --> 01:34:06.859
+Sí.
+
+01:34:06.879 --> 01:34:11.744
+¿Cuál?
+
+01:34:11.764 --> 01:34:13.987
+Pero si no entró nada, ¿vos tenés que
+sacar algo?
+
+01:34:14.007 --> 01:34:14.087
+¿No?
+
+01:34:16.227 --> 01:34:24.057
+¿Y entonces por qué querés ejecutar?
+
+01:34:24.077 --> 01:34:26.420
+O sea, si desde que vos prendiste tu
+máquina no llegó nada,
+
+01:34:27.682 --> 01:34:28.864
+no tengo nada para sacar.
+
+01:34:31.827 --> 01:34:33.049
+¿No?
+
+01:34:33.069 --> 01:34:37.915
+Y la primera vez que llega un carácter,
+salía, no mandó, va a estar en true, con
+
+01:34:37.975 --> 01:34:42.201
+lo cual vas a guardarlo en la cola y
+enseguida lo vas a sacar.
+
+01:34:43.919 --> 01:34:44.740
+Está.
+
+01:34:44.760 --> 01:34:49.367
+Capaz que es más óptimo poner un código
+acá que verifique en caso que sea no sé
+
+01:34:49.487 --> 01:34:52.031
+qué, entonces no guardarlo siquiera.
+
+01:34:52.692 --> 01:34:53.193
+Pero está.
+
+01:34:53.213 --> 01:34:53.894
+Hicimos una solución
+
+01:34:56.739 --> 01:35:01.025
+capaz menos elegante desde ese punto de
+vista, pero más efectiva.
+
+01:35:02.728 --> 01:35:07.695
+Especialmente porque no tenía lugar.
+
+01:35:07.715 --> 01:35:08.316
+Sí, pero eso no tiene sentido.
+
+01:35:08.336 --> 01:35:08.456
+¿Cómo?
+
+01:35:08.476 --> 01:35:08.597
+¿Cómo?
+
+01:35:08.617 --> 01:35:08.897
+¿Cómo?
+
+01:35:10.244 --> 01:35:11.967
+Pero si no vino nada.
+
+01:35:11.987 --> 01:35:12.929
+A ver, si no viene nada.
+
+01:35:13.810 --> 01:35:14.772
+¿Tu máquina qué tiene que hacer?
+
+01:35:16.755 --> 01:35:16.996
+Nada.
+
+01:35:17.717 --> 01:35:18.459
+¿Y qué hace tu máquina?
+
+01:35:18.479 --> 01:35:20.863
+¿Qué hace esta máquina cuando no viene
+nada?
+
+01:35:24.489 --> 01:35:24.930
+No hace nada.
+
+01:35:25.551 --> 01:35:26.352
+Está en el loop este.
+
+01:35:26.653 --> 01:35:27.154
+¿O el true?
+
+01:35:28.817 --> 01:35:29.398
+True, true, true, true, true.
+
+01:35:29.418 --> 01:35:29.518
+Nada.
+
+01:35:37.345 --> 01:35:37.485
+Sí.
+
+01:35:37.565 --> 01:35:39.708
+Sacó todo.
+
+01:35:40.049 --> 01:35:44.115
+Vino, vino entre los caracteres, manchaste
+la cola, llegaste acá, pusiste...
+
+01:35:44.135 --> 01:35:44.796
+No queda nada.
+
+01:35:44.956 --> 01:35:54.150
+Salida no mandó, igual true.
+
+01:35:54.891 --> 01:35:57.615
+Y no es preciso que se ejecute esto hasta
+que venga otro carácter.
+
+01:35:59.357 --> 01:36:00.739
+¿No?
+
+01:36:00.760 --> 01:36:05.506
+Va a ir percalándose de cuándo se ejecuta
+el salida dentro de la entrada, cuándo se
+
+01:36:05.527 --> 01:36:05.867
+ejecuta el salida
+
+01:36:06.303 --> 01:36:07.765
+Pero esto no es en salida, dentro de
+entrada.
+
+01:36:07.805 --> 01:36:09.427
+Esto es un código que simplemente manda.
+
+01:36:12.030 --> 01:36:13.832
+Es muy parecido a salida, pero no es
+salida.
+
+01:36:14.453 --> 01:36:17.817
+Hacen la misma cosa, pero conceptualmente
+esto no es una interrupción.
+
+01:36:18.618 --> 01:36:24.925
+Esto es un código dentro de entrada.
+
+01:36:24.945 --> 01:36:25.726
+¿Te quedó más claro ahora?
+
+01:36:25.746 --> 01:36:33.535
+¿Qué es lo que no entendés?
+
+01:36:33.555 --> 01:36:33.635
+¿Eh?
+
+01:36:33.655 --> 01:36:34.116
+Ah, no sé lo que... Sí.
+
+01:36:37.150 --> 01:36:43.041
+No, esa fue la solución que propuso el
+otro compañero, yo le dije que eso no era
+
+01:36:43.121 --> 01:36:44.123
+contradictorio con la letra.
+
+01:36:45.205 --> 01:36:50.736
+Lo que tenemos que arreglar es, insalida
+cuando encuentra la cola vacía, termina
+
+01:36:50.836 --> 01:36:54.142
+sin hacer nada, o terminaba sin hacer
+nada.
+
+01:36:54.984 --> 01:36:59.833
+Eso que provocaba, provocaba que nunca más
+se ejecutara.
+
+01:37:00.927 --> 01:37:07.194
+Porque nadie, hasta que nosotros agregamos
+aquel parte del código, había una sola
+
+01:37:07.314 --> 01:37:10.698
+parte del código que escribía en el
+registro de datos salida, esta.
+
+01:37:11.939 --> 01:37:15.183
+Y esta es condición necesaria para que
+luego haya interrupción.
+
+01:37:16.985 --> 01:37:21.010
+Si vos entrabas, como estaba escrito
+antes, entrabas acá, te salteabas esto y
+
+01:37:21.090 --> 01:37:25.174
+te ibas, nunca pasabas por un out a datos.
+
+01:37:25.354 --> 01:37:27.677
+Y, por tanto, nunca iba a interrumpir de
+vuelta.
+
+01:37:28.771 --> 01:37:32.256
+Ahora, le agregué un código parecido en
+
+01:37:33.838 --> 01:37:33.898
+la
+
+01:37:35.340 --> 01:37:35.681
+entrada.
+
+01:37:35.801 --> 01:37:36.662
+Quiere decir que
+
+01:37:38.044 --> 01:37:43.031
+como la rutina de entrada se ejecuta
+cuando llegan caracteres evento externo y
+
+01:37:44.754 --> 01:37:50.963
+que indica que tengo algo para hacer,
+llega un carácter y ahí en ese caso, si es
+
+01:37:51.023 --> 01:37:57.232
+el primer carácter y por lo tanto lo acabo
+de colocar en la cola y estoy en esta
+
+01:37:57.272 --> 01:37:58.153
+situación,
+
+01:37:58.994 --> 01:38:05.020
+La rutina de entrada es la que la escribe,
+la saca, lo pone en la cola y lo saca de
+
+01:38:05.060 --> 01:38:06.161
+la cola la rutina de entrada.
+
+01:38:06.782 --> 01:38:13.689
+Es una especie de trampita a este esquema
+teórico que hicimos,
+
+01:38:14.229 --> 01:38:19.775
+muy elegante, pero que por la semántica de
+la interrupción tenés que hacer esta
+
+01:38:19.875 --> 01:38:28.043
+trampa para que funcione, si no, no
+funciona.
+
+01:38:28.063 --> 01:38:28.123
+Sí.
+
+01:38:30.668 --> 01:38:37.869
+Claro, el tema es, va a depender a qué
+velocidad lleguen las cosas
+
+01:38:37.910 --> 01:38:39.033
+y a qué velocidad podés sacarlas.
+
+01:38:40.277 --> 01:38:42.262
+Si vos llegas muy rápido, vas a ir
+acumulando.
+
+01:38:43.807 --> 01:38:44.830
+Y vas a ir sacando.
+
+01:38:47.324 --> 01:38:48.705
+Depende, porque acuérdate que
+
+01:38:50.027 --> 01:38:52.069
+la entrada va al doble velocidad que la
+salida.
+
+01:38:52.149 --> 01:38:54.431
+Entonces, potencialmente vas a ir
+acumulando.
+
+01:38:54.652 --> 01:38:58.376
+Sabemos que vas a ir acumulando por
+ciertos momentos del tiempo, porque se
+
+01:38:58.496 --> 01:39:03.921
+supone que quien diseñó esto te definió un
+largo para el buffer suficientemente
+
+01:39:03.961 --> 01:39:07.605
+grande como para que el sistema funcione.
+
+01:39:08.266 --> 01:39:12.851
+Entonces vas a acumular, eventualmente
+hasta que se llene, pero a su vez la
+
+01:39:12.911 --> 01:39:14.192
+salida va a ir sacando.
+
+01:39:15.033 --> 01:39:20.919
+Y el problema se ocurre cuando saca todo y
+cuando estamos esperando una nueva láfaga.
+
+01:39:22.100 --> 01:39:30.529
+Ahí tenemos que tener este mecanismo para
+poder recuperar las interrupciones.
+
+01:39:30.629 --> 01:39:39.618
+Exacto.
+
+01:39:39.638 --> 01:39:45.023
+Vos con aquello lográs que la int de
+entrada despierte a las futuras insalidas.
+
+01:39:45.728 --> 01:39:48.832
+Y si se vuelve a dormir, aquella la vuelve
+a despertar.
+
+01:39:50.013 --> 01:39:55.921
+Se vuelve a reactivar el mecanismo de
+interrupciones y salidas.
+
+01:39:55.941 --> 01:39:56.021
+¿Ok?
+
+01:39:56.041 --> 01:40:03.631
+Bueno, ¿se entendió esto?
+
+01:40:03.651 --> 01:40:03.711
+Sí.
+
+01:40:03.731 --> 01:40:07.095
+No, no, al final me decidí por poner
+solamente aquello.
+
+01:40:08.054 --> 01:40:13.162
+Porque hay otra forma de hacer esto más
+elegante, que es en cada caso fijarse y
+
+01:40:13.182 --> 01:40:14.904
+decir, esta cosa está vacía, y hacerlo.
+
+01:40:14.924 --> 01:40:19.391
+Pero me di cuenta que había dejado muy
+poco lugar en el pizarrón, por lo menos,
+
+01:40:20.452 --> 01:40:21.354
+para hacerlo de esa forma.
+
+01:40:22.075 --> 01:40:24.218
+Entonces, me decidí por una solución que
+capaz que no es
+
+01:40:26.001 --> 01:40:28.104
+tan pura, pero es efectiva.
+
+01:40:34.133 --> 01:40:34.674
+Ah, perdón.
+
+01:40:34.714 --> 01:40:36.296
+Sí, me faltó un colchete.
+
+01:40:36.316 --> 01:40:36.897
+Tengo razón.
+
+01:40:38.952 --> 01:40:39.773
+Faltó ese corchete.
+
+01:40:42.097 --> 01:40:42.999
+Sí.
+
+01:40:43.019 --> 01:40:44.201
+Estaba mal puesto el corchete.
+
+01:40:45.803 --> 01:40:47.646
+Este corchete va acá.
+
+01:40:47.666 --> 01:40:50.651
+O sea, está al mismo nivel que este if y
+que este if.
+
+01:40:52.895 --> 01:40:54.738
+O sea, son los tres if al mismo nivel.
+
+01:40:56.380 --> 01:40:57.883
+Por el siguiente ejemplo que vamos a
+poner,
+
+01:41:00.808 --> 01:41:04.033
+que calculo que no nos va a dar para
+terminarlo, pero por lo menos lo
+
+01:41:04.053 --> 01:41:04.774
+analizamos.
+
+01:41:07.218 --> 01:41:12.086
+Es un problema de examen, fresquito, es de
+julio de este año.
+
+01:41:12.106 --> 01:41:17.133
+Y la letra del problema número 1
+
+01:41:18.816 --> 01:41:21.400
+dice algo como esto.
+
+01:41:26.668 --> 01:41:28.551
+La empresa Porquelle...
+
+01:41:29.189 --> 01:41:35.076
+está ingresando en el mercado de radares
+de fiscalización de tránsito y ha diseñado
+
+01:41:35.116 --> 01:41:41.924
+el siguiente dispositivo para detectar
+velocidad excesiva y o cruce con luz roja.
+
+01:41:44.247 --> 01:41:47.892
+Había una fotito del aparatito, pero
+imaginen los que están colocando la
+
+01:41:48.052 --> 01:41:49.533
+Intendencia por allí, ¿no?
+
+01:41:51.496 --> 01:41:54.960
+El dispositivo consta de una cámara
+
+01:41:55.801 --> 01:42:02.727
+y sensores que permiten reconocer la
+matrícula del auto y la
+
+01:42:02.827 --> 01:42:06.551
+distancia a la que se encuentra de la
+ubicación del radar.
+
+01:42:08.612 --> 01:42:12.296
+Entonces, este dibujo no estaba, pero
+
+01:42:13.537 --> 01:42:14.638
+para hacerlo más rápido,
+
+01:42:16.840 --> 01:42:17.280
+es así.
+
+01:42:18.782 --> 01:42:19.122
+Acá
+
+01:42:20.523 --> 01:42:23.766
+está el poste donde está la cámara mirando
+para allá.
+
+01:42:25.788 --> 01:42:38.722
+Los autos circulan para allá y acá hay un
+semáforo.
+
+01:42:38.742 --> 01:42:42.546
+Entonces, esta cámara va a controlar dos
+cosas.
+
+01:42:42.586 --> 01:42:48.953
+La velocidad de estos autos, la infracción
+por exceso de velocidad y la infracción de
+
+01:42:49.053 --> 01:42:52.437
+cruzar esta calle con Roja.
+
+01:42:54.155 --> 01:43:01.142
+El cruce de calle se encuentra a 25 metros
+del radar, o sea que esto de acá
+
+01:43:01.162 --> 01:43:03.184
+a acá es 25 metros,
+
+01:43:05.767 --> 01:43:13.415
+y la calle tiene 5 metros.
+
+01:43:13.435 --> 01:43:14.516
+Cuando un auto
+
+01:43:16.017 --> 01:43:20.702
+sobrepasa el límite de 72 kilómetros por
+hora,
+
+01:43:27.500 --> 01:43:29.862
+o cruza con roja,
+
+01:43:31.444 --> 01:43:38.731
+el sistema le toma una única fotografía
+con flash por cada tipo
+
+01:43:38.791 --> 01:43:42.434
+de infracción a los efectos de registrar
+la misma.
+
+01:43:44.636 --> 01:43:51.623
+A ver, si el auto va a 72 km por hora, le
+tomo solamente, o más de 72 km por hora,
+
+01:43:51.823 --> 01:43:53.164
+le tomo solamente una foto.
+
+01:43:53.665 --> 01:43:57.068
+De hecho, yo lo voy a estar detectando
+durante un trayecto
+
+01:43:57.824 --> 01:44:01.409
+Y no voy a tomarle una foto cada vez que
+detecto que está a más de 72 kilómetros.
+
+01:44:01.509 --> 01:44:02.411
+Le tomo una foto y listo.
+
+01:44:03.532 --> 01:44:05.876
+Lo mismo con el cruce con la luz roja.
+
+01:44:07.077 --> 01:44:10.362
+Si el tipo se para en la mitad de la calle
+con la luz roja, no voy a tomarle foto,
+
+01:44:10.422 --> 01:44:13.226
+foto, foto, foto, foto, foto, que se
+mueva.
+
+01:44:13.246 --> 01:44:13.306
+No.
+
+01:44:13.327 --> 01:44:14.288
+Le tomo una y listo.
+
+01:44:15.369 --> 01:44:20.176
+Ahora, si hace las dos infracciones, tengo
+que tener una foto por la luz roja y una
+
+01:44:20.217 --> 01:44:25.164
+foto por la velocidad.
+
+01:44:25.184 --> 01:44:25.264
+¿Ok?
+
+01:44:25.284 --> 01:44:25.384
+Bien.
+
+01:44:26.697 --> 01:44:30.903
+Se cuenta con las siguientes
+interrupciones, o sea, hay hardware que
+
+01:44:30.923 --> 01:44:31.704
+interrumpe,
+
+01:44:33.026 --> 01:44:33.767
+una se llama
+
+01:44:36.330 --> 01:44:37.612
+autodetectado
+
+01:44:42.419 --> 01:44:49.228
+y se ejecuta cada vez que una nueva
+matrícula es detectada por la cámara.
+
+01:44:50.491 --> 01:44:57.039
+En el puerto de entrada-salida de solo
+lectura de 16 bits en la dirección chapa,
+
+01:45:00.603 --> 01:45:07.532
+queda accesible un identificador numérico
+relacionado a la matrícula del
+
+01:45:07.612 --> 01:45:08.413
+auto detectado.
+
+01:45:09.514 --> 01:45:11.497
+O sea, esto solamente detecta que hay un
+auto y
+
+01:45:12.878 --> 01:45:16.583
+te da un identificador numérico asociado a
+su matrícula.
+
+01:45:17.491 --> 01:45:19.835
+Ustedes saben que las matrículas nuestras
+ahora tienen letras y números.
+
+01:45:20.075 --> 01:45:21.477
+Esto solamente te entrega un número.
+
+01:45:22.439 --> 01:45:28.689
+Hace una función de hash sobre la
+matrícula y te entrega un número.
+
+01:45:28.709 --> 01:45:35.921
+Y timer,
+
+01:45:35.941 --> 01:45:41.490
+que es una rutina que se ejecuta a una
+frecuencia de 10 Hz.
+
+01:45:44.727 --> 01:45:47.311
+También esto es muy típico, contar con
+
+01:45:48.733 --> 01:45:50.075
+hardware de timer.
+
+01:45:50.095 --> 01:45:55.103
+Hardware de timer es un hardware que
+produce interrupciones periódicas
+
+01:45:56.365 --> 01:46:00.412
+a una cierta frecuencia o con un cierto
+periodo que es equivalente.
+
+01:46:00.872 --> 01:46:06.641
+¿Qué quiere decir que interrumpe a una
+frecuencia de 10 Hz?
+
+01:46:07.483 --> 01:46:10.467
+¿Cuántas veces interrumpe por segundo?
+
+01:46:10.487 --> 01:46:10.988
+Diez.
+
+01:46:11.744 --> 01:46:18.353
+Eso quiere decir, o es lo mismo que decir
+que interrumpe 10 veces por segundo.
+
+01:46:18.373 --> 01:46:18.454
+¿Ok?
+
+01:46:18.474 --> 01:46:20.857
+Bien.
+
+01:46:20.877 --> 01:46:25.744
+También se cuenta con los siguientes
+puertos de entrada-salida.
+
+01:46:25.904 --> 01:46:27.066
+Estas son las interrupciones.
+
+01:46:27.106 --> 01:46:30.311
+Estas son las interrupciones.
+
+01:46:30.331 --> 01:46:33.415
+Y ahora la entrada-salida es...
+
+01:46:35.588 --> 01:46:42.198
+un puerto de entrada-salida de 16 bits de
+solo escritura en la dirección leer
+
+01:46:42.538 --> 01:46:43.920
+distancia,
+
+01:46:51.191 --> 01:46:58.221
+donde se debe escribir el identificador
+del auto del cual se quiere saber la
+
+01:46:58.342 --> 01:47:00.685
+distancia a la que está del radar.
+
+01:47:02.082 --> 01:47:09.011
+O sea, yo escribo en ese puerto y el radar
+me va a decir a qué distancia
+
+01:47:09.091 --> 01:47:12.496
+está esa matrícula o ese identificador de
+matrícula.
+
+01:47:14.578 --> 01:47:21.087
+Puerto de entrada-salida de 16 bits de
+solo lectura en la dirección decímetros.
+
+01:47:27.580 --> 01:47:34.150
+que contiene la distancia al radar del
+auto cuyo identificador se haya escrito
+
+01:47:34.350 --> 01:47:37.776
+previamente en el puerto en la dirección
+leer distancia.
+
+01:47:38.116 --> 01:47:45.287
+La distancia está expresada en décimas de
+metro, como el nombre de
+
+01:47:45.408 --> 01:47:46.309
+la dirección indica.
+
+01:47:48.092 --> 01:47:53.440
+Tener presente que por la manera en que
+está instalado el radar, los autos se
+
+01:47:53.520 --> 01:47:55.343
+alejan del mismo.
+
+01:47:56.605 --> 01:48:03.653
+El valor 0 en dicho puerto significa que
+el auto solicitado salió del
+
+01:48:03.713 --> 01:48:04.714
+alcance del radar.
+
+01:48:06.236 --> 01:48:12.563
+O sea que si el auto pasó y se fue lejos y
+el radar ya no lo ve, si yo pido la
+
+01:48:12.623 --> 01:48:15.747
+distancia a la que está ese auto, me va a
+devolver 0.
+
+01:48:16.167 --> 01:48:22.174
+O sea, a continuación leo en decímetros y
+me da 0.
+
+01:48:24.398 --> 01:48:30.487
+Puerto de entrada-salida de 8 bits de solo
+lectura en la dirección semáforo.
+
+01:48:31.729 --> 01:48:32.690
+Esto es escritura.
+
+01:48:34.673 --> 01:48:35.474
+Esto es lectura.
+
+01:48:37.256 --> 01:48:41.783
+Semáforo.
+
+01:48:41.803 --> 01:48:46.870
+Es de lectura.
+
+01:48:46.890 --> 01:48:51.537
+Que indica qué luz está encendida para la
+calle que se controla.
+
+01:48:53.525 --> 01:48:58.910
+O sea, quiere decir que la luz en rojo en
+ese semáforo es el cruce prohibido, o sea,
+
+01:48:58.950 --> 01:48:59.771
+es lo que estoy controlando.
+
+01:49:01.452 --> 01:49:07.277
+El bit 7, el más significativo, indica el
+estado de la luz verde, el bit 6, el de la
+
+01:49:07.337 --> 01:49:09.819
+amarilla, y el bit 5, el de la roja.
+
+01:49:10.080 --> 01:49:10.480
+O sea,
+
+01:49:13.983 --> 01:49:21.209
+bit 7, verde, bit 6, amarilla,
+
+01:49:21.230 --> 01:49:21.810
+bit 5, roja.
+
+01:49:25.469 --> 01:49:26.630
+Y finalmente tenemos
+
+01:49:31.035 --> 01:49:36.501
+un puerto o un registro de entrada y
+salida de 8 bits de solo escritura en la
+
+01:49:36.541 --> 01:49:37.622
+elección foto.
+
+01:49:39.084 --> 01:49:43.208
+Al escribir en este puerto, la cámara toma
+la foto con flash.
+
+01:49:44.229 --> 01:49:50.716
+En los dos bits más significativos se debe
+indicar la o las infracciones cometidas
+
+01:49:50.796 --> 01:49:51.477
+por el auto.
+
+01:49:52.638 --> 01:49:55.602
+En realidad es la infracción cometida
+porque dijimos que son separadas.
+
+01:49:56.484 --> 01:50:02.352
+El bit 7 en 1 significa cruce con roja, el
+bit 6 velocidad excesiva.
+
+01:50:03.474 --> 01:50:10.004
+Acá es el bit 7 roja, el bit 6 velocidad.
+
+01:50:11.606 --> 01:50:14.891
+Y la letra termina diciendo, se pide
+
+01:50:16.874 --> 01:50:20.940
+implementar en un lenguaje de alto nivel,
+preferentemente C...
+
+01:50:21.882 --> 01:50:25.667
+todas las rutinas necesarias del sistema
+de radar electrónico.
+
+01:50:26.548 --> 01:50:29.672
+Se dispone de un procesador dedicado para
+la tarea.
+
+01:50:30.533 --> 01:50:36.141
+Se puede asumir que nunca existirán más de
+50 autos en el campo de detección del
+
+01:50:36.201 --> 01:50:36.621
+sistema.
+
+01:50:37.663 --> 01:50:43.911
+Se entiende que se genera una infracción
+por velocidad si en cualquier momento se
+
+01:50:44.011 --> 01:50:49.358
+detecta una velocidad instantánea mayor o
+igual a la permitida.
+
+01:50:50.654 --> 01:50:55.839
+Ocurre una infracción de cruce con roja si
+detecta un auto en cualquier lugar de la
+
+01:50:55.960 --> 01:50:59.964
+calle que cruza mientras está en rojo el
+semáforo.
+
+01:51:02.166 --> 01:51:07.491
+O sea, la infracción de velocidad es, este
+auto en cualquier momento que esté bajo la
+
+01:51:08.012 --> 01:51:13.157
+visibilidad del radar, su velocidad
+instantánea calculada es mayor o igual a
+
+01:51:13.177 --> 01:51:15.700
+72 km por hora, constituye una infracción.
+
+01:51:16.523 --> 01:51:20.511
+Y si este auto aparece en cualquier lugar
+de
+
+01:51:21.955 --> 01:51:26.705
+la calle que está cruzando, mientras el
+semáforo está en rojo, es la infracción
+
+01:51:26.785 --> 01:51:34.682
+por rojo.
+
+01:51:34.702 --> 01:51:34.962
+¿Se entendió?
+
+01:51:34.982 --> 01:51:35.062
+¿Sí?
+
+01:51:35.083 --> 01:51:35.183
+Bien.
+
+01:51:35.203 --> 01:51:36.726
+¿Cómo lo hacemos?
+
+01:51:46.207 --> 01:51:46.916
+Julio 2018.
+
+01:51:48.556 --> 01:51:49.163
+Fresquito.
+
+01:52:25.171 --> 01:52:29.397
+Repitamos la pregunta, seguimos corriendo,
+nos presentamos en diciembre.
+
+01:52:40.031 --> 01:52:45.999
+No, el auto detectado se ejecuta cada vez
+que una nueva matrícula, o sea, un auto
+
+01:52:46.039 --> 01:52:50.986
+con una matrícula nueva, está bien, si hay
+dos autos que hay una matrícula, se invoca
+
+01:52:51.006 --> 01:52:54.891
+dos veces, pero normalmente eso no pasa.
+
+01:52:57.217 --> 01:53:09.112
+O sea, se invoca una sola vez por
+matrícula.
+
+01:53:09.132 --> 01:53:15.239
+O sea, tenemos un conjunto de dispositivos
+de entrada-salida, tenemos la forma de
+
+01:53:15.299 --> 01:53:18.183
+saber si el semáforo está en rojo, tenemos
+
+01:53:19.965 --> 01:53:22.448
+una lectura de radar que yo por cada...
+
+01:53:23.052 --> 01:53:27.618
+digamos, matrícula que yo le entrego, el
+radar me devuelve a qué distancia está.
+
+01:53:28.820 --> 01:53:35.349
+Tengo un puerto para sacar la foto y con
+un bit indico si la foto es por exceso de
+
+01:53:35.369 --> 01:53:37.793
+velocidad o es por roja.
+
+01:53:39.875 --> 01:53:43.340
+Entonces, mi sistema lo que tiene que
+hacer es sacar fotos, básicamente.
+
+01:53:43.901 --> 01:53:46.905
+¿En qué condiciones tengo que sacar fotos?
+
+01:53:47.466 --> 01:53:48.908
+Cuando ocurran infracciones.
+
+01:53:51.638 --> 01:53:54.021
+Y el otro hardware que tengo es
+
+01:53:55.663 --> 01:54:01.751
+un sistema de cámara que me dice cuándo
+aparece por primera vez un auto en el
+
+01:54:01.831 --> 01:54:03.033
+rango de acción del radar.
+
+01:54:03.053 --> 01:54:03.073
+Y
+
+01:54:04.735 --> 01:54:12.025
+tengo un timer que me hace ejecutar
+periódicamente, cada 100 milisegundos,
+
+01:54:12.065 --> 01:54:15.309
+una rutina de interrupción.
+
+01:54:15.329 --> 01:54:15.469
+Sí.
+
+01:54:19.134 --> 01:54:20.155
+Sí.
+
+01:54:20.175 --> 01:54:21.477
+Yo lo que hago es...
+
+01:54:22.115 --> 01:54:27.762
+Para usar el radar, yo tengo que escribir,
+en leer distancia, tengo que escribir el
+
+01:54:28.142 --> 01:54:31.186
+identificador numérico del auto.
+
+01:54:33.488 --> 01:54:39.696
+Y cuando yo hago eso, a continuación, si
+leo decímetros, me devuelve la distancia
+
+01:54:39.736 --> 01:54:41.358
+en decímetros de ese identificador.
+
+01:54:41.378 --> 01:54:47.285
+Y si la distancia que me devuelve es cero,
+quiere decir que ese identificador ya no
+
+01:54:47.305 --> 01:54:49.187
+está más accesible al radar.
+
+01:54:50.188 --> 01:54:51.109
+Ya se fue lejos.
+
+01:54:53.266 --> 01:55:03.538
+¿Cuál
+
+01:55:03.858 --> 01:55:10.946
+rutina?
+
+01:55:10.966 --> 01:55:17.514
+¿Cuál
+
+01:55:18.255 --> 01:55:22.800
+rutina?
+
+01:55:24.653 --> 01:55:36.807
+Bien.
+
+01:55:36.828 --> 01:55:37.969
+Wildecímetros.
+
+01:55:37.989 --> 01:55:41.954
+¿Ustedes se quedan esperando por cada auto
+para controlar cada auto?
+
+01:55:41.974 --> 01:55:48.041
+Avísenme dónde están en ese radar porque
+entonces veo a qué auto están controlando
+
+01:55:48.061 --> 01:55:50.904
+y yo voy como taponazo, no pasa nada.
+
+01:55:50.924 --> 01:55:51.505
+No me agarren.
+
+01:55:55.957 --> 01:55:57.740
+Si vos te quedás enganchado con un auto,
+
+01:55:58.942 --> 01:56:00.023
+hay varios carriles, ¿no?
+
+01:56:00.083 --> 01:56:02.687
+O sea, vos engañaste justo
+
+01:56:04.130 --> 01:56:07.335
+al pobre Dominguero que salió a 35, ¿no?
+
+01:56:07.936 --> 01:56:13.324
+Así de pasito y te pasa una Ferrari a 140
+y chau, la ignorás por completo.
+
+01:56:15.886 --> 01:56:40.730
+Vamos
+
+01:56:40.770 --> 01:56:44.374
+a pensar un nivel de abstracción de vuelta
+superior.
+
+01:56:46.582 --> 01:56:48.024
+Está bien.
+
+01:56:48.044 --> 01:56:49.026
+Yo tengo que controlar
+
+01:56:51.610 --> 01:56:52.332
+el cruce con roja.
+
+01:56:52.352 --> 01:56:53.814
+¿El cruce con roja qué significa?
+
+01:56:55.156 --> 01:56:57.620
+Significa que tengo que detectar una
+situación que
+
+01:56:59.744 --> 01:57:02.849
+ocurre en una especie de AND, ¿no?
+
+01:57:02.869 --> 01:57:06.555
+Entre que la luz está en roja y que del
+vehículo.
+
+01:57:09.019 --> 01:57:12.505
+Que esté a más de 25 y menos de 30.
+
+01:57:12.974 --> 01:57:16.418
+Si se dan esas dos condiciones juntas, eso
+es
+
+01:57:18.040 --> 01:57:19.822
+infracción.
+
+01:57:19.842 --> 01:57:21.023
+Perfecto.
+
+01:57:21.043 --> 01:57:23.346
+Eso en algún lado tengo que hacerlo.
+
+01:57:23.366 --> 01:57:25.308
+¿Qué más tengo que hacer?
+
+01:57:27.811 --> 01:57:29.113
+Tengo que calcular la velocidad.
+
+01:57:29.133 --> 01:57:31.415
+¿Y qué dispongo para calcular la
+velocidad?
+
+01:57:37.463 --> 01:57:39.645
+Dispongo de distancia nada más.
+
+01:57:39.665 --> 01:57:41.327
+Nada más por ahora.
+
+01:57:43.180 --> 01:57:44.201
+y del tiempo.
+
+01:57:47.165 --> 01:57:52.811
+Entonces, lo que tengo que hacer es, dado
+que lo que yo tengo es un timer y
+
+01:57:55.194 --> 01:57:59.298
+algo que me mide distancias, puedo de
+alguna forma
+
+01:58:00.500 --> 01:58:06.927
+traducir la restricción de velocidad a una
+restricción ¿de qué tipo?
+
+01:58:07.728 --> 01:58:12.934
+De variación de la distancia entre ticks
+del timer.
+
+01:58:14.197 --> 01:58:14.437
+¿No?
+
+01:58:16.681 --> 01:58:23.390
+Dije que como la velocidad es instantánea,
+yo la velocidad en forma instantánea con
+
+01:58:23.431 --> 01:58:27.517
+mejor precisión que puedo lograr calcular,
+¿cuál es?
+
+01:58:29.319 --> 01:58:32.424
+Es la que la gran unidad de mi base de
+tiempo me permite.
+
+01:58:32.784 --> 01:58:34.186
+¿Cuál es la gran unidad de mi base de
+tiempo?
+
+01:58:35.909 --> 01:58:41.277
+A mí me interrumpen cada 100 milisegundos,
+o sea, voy a tener eso como base
+
+01:58:41.297 --> 01:58:41.537
+instantánea.
+
+01:58:42.496 --> 01:58:49.906
+Si el tipo subió a 120 y bajó a 60 en
+menos de 100 milisegundos,
+
+01:58:50.026 --> 01:58:51.408
+yo no tengo forma de darme cuenta.
+
+01:58:53.451 --> 01:58:55.273
+Eso es medio raro que pase, ¿no?
+
+01:58:55.293 --> 01:58:55.674
+Para empezar.
+
+01:58:57.877 --> 01:59:03.264
+Entonces, razonablemente, yo puedo
+convertir esa restricción, que es una
+
+01:59:03.284 --> 01:59:09.372
+restricción en velocidad, en distancia
+recorrida entre dos interrupciones del
+
+01:59:09.472 --> 01:59:10.073
+timer.
+
+01:59:11.200 --> 01:59:17.690
+Bueno, podemos ver qué implica, pero vamos
+a tratar de entender qué
+
+01:59:18.371 --> 01:59:20.354
+tengo que hacer, qué es lo que tengo que
+hacer.
+
+01:59:21.075 --> 01:59:25.402
+La de la luz roja resultó más o menos
+fácil, lo que tengo que hacer es fácil, o
+
+01:59:25.482 --> 01:59:26.684
+relativamente fácil.
+
+01:59:28.667 --> 01:59:32.853
+La de la velocidad está un poquito más
+complicada, pero si lo traduzco a
+
+01:59:34.936 --> 01:59:38.001
+distancia entre dos ticks del timer,
+
+01:59:39.382 --> 01:59:45.772
+La condición esta de menor o igual a 72, o
+sea, o en realidad mayor o igual a 72 es
+
+01:59:45.792 --> 01:59:46.192
+multa.
+
+01:59:54.405 --> 01:59:55.406
+O sea, esto
+
+02:00:03.198 --> 02:00:05.541
+lo quiero traducir a algo que yo pueda
+manipular.
+
+02:00:06.803 --> 02:00:08.646
+Que lo que yo puedo manipular es
+distancia.
+
+02:00:09.689 --> 02:00:12.613
+Entonces voy a convertirlo a distancia
+
+02:00:13.995 --> 02:00:19.282
+relativa entre dos ticks del timer, entre
+dos interrupciones del timer.
+
+02:00:19.302 --> 02:00:25.310
+Fíjense ustedes que si yo hago un diagrama
+en el tiempo, el timer me interrumpe acá,
+
+02:00:25.330 --> 02:00:28.514
+me interrumpe acá, me interrumpe acá, y
+entre estos dos, ¿qué hay?
+
+02:00:29.436 --> 02:00:33.261
+Hay 100 milisegundos, ¿no?
+
+02:00:33.281 --> 02:00:37.266
+O sea, tengo una base constante de tiempo
+que cada 100 milisegundos me genera una
+
+02:00:37.306 --> 02:00:37.907
+interrupción.
+
+02:00:39.693 --> 02:00:41.716
+Si yo de alguna forma puedo medir
+
+02:00:43.498 --> 02:00:45.120
+cuánto recorrió el auto
+
+02:00:47.263 --> 02:00:47.724
+entre
+
+02:00:50.748 --> 02:00:51.910
+este T0 y
+
+02:00:53.212 --> 02:00:54.253
+este T1,
+
+02:00:55.615 --> 02:01:02.404
+la velocidad que es igual es la distancia,
+o sea, el delta de distancia dividido T1
+
+02:01:02.685 --> 02:01:03.446
+menos T0.
+
+02:01:04.908 --> 02:01:06.510
+Esto es constante.
+
+02:01:07.587 --> 02:01:09.229
+para cada intervalo.
+
+02:01:09.309 --> 02:01:10.630
+Siempre es en milisegundos.
+
+02:01:14.514 --> 02:01:17.457
+Entonces, yo puedo convertir esto en
+
+02:01:18.819 --> 02:01:21.902
+una restricción de distancia entre tics.
+
+02:01:23.304 --> 02:01:28.169
+¿Y cómo sería eso?
+
+02:01:28.189 --> 02:01:31.232
+Y bueno, podemos ver cuánto significa 72
+kilómetros por hora.
+
+02:01:32.326 --> 02:01:34.509
+En 100 milisegundos.
+
+02:01:34.529 --> 02:01:37.914
+¿Cuánto recorre un auto que va a 72
+kilómetros por hora?
+
+02:01:37.954 --> 02:01:38.996
+En 100 milisegundos.
+
+02:01:39.016 --> 02:01:39.837
+¿Y cómo hago esa cuenta?
+
+02:01:44.103 --> 02:01:49.171
+Y bueno, 72 kilómetros por hora, ¿cuántos
+decímetros por hora son?
+
+02:01:49.811 --> 02:01:53.557
+Porque además la cuenta es en decímetros,
+porque lo que yo tengo para leer son
+
+02:01:53.597 --> 02:01:54.098
+decímetros.
+
+02:01:58.564 --> 02:02:00.527
+A ver, 72...
+
+02:02:01.621 --> 02:02:05.905
+Kilómetros es 1, 2, 3 para llegar a
+
+02:02:07.347 --> 02:02:07.747
+metros.
+
+02:02:07.767 --> 02:02:09.228
+Y para llegar a decímetros,
+
+02:02:10.850 --> 02:02:11.571
+un cero más.
+
+02:02:18.217 --> 02:02:19.118
+Si yo lo divido
+
+02:02:20.840 --> 02:02:27.926
+por la cantidad de segundos que tengo en
+una hora, ¿qué
+
+02:02:27.966 --> 02:02:28.607
+me da?
+
+02:02:32.182 --> 02:02:33.805
+¿Cuántos segundos tienen ahora?
+
+02:02:33.825 --> 02:02:35.309
+3600.
+
+02:02:35.389 --> 02:02:39.858
+¿Esto qué me da?
+
+02:02:41.862 --> 02:02:47.334
+Esto me da 7200 dividido 36.
+
+02:02:47.354 --> 02:02:50.280
+¿Esto qué es?
+
+02:02:52.625 --> 02:02:52.765
+200.
+
+02:02:52.785 --> 02:02:53.346
+200.
+
+02:02:56.515 --> 02:03:02.462
+O sea, que la velocidad límite son 200
+decímetros
+
+02:03:04.445 --> 02:03:05.106
+por segundo.
+
+02:03:06.608 --> 02:03:11.554
+Y esto es equivalente a cuántos decímetros
+por tic.
+
+02:03:11.574 --> 02:03:18.603
+20.
+
+02:03:18.623 --> 02:03:21.126
+Estos son 20 decímetros
+
+02:03:23.829 --> 02:03:24.430
+por tic.
+
+02:03:25.895 --> 02:03:26.455
+Perfecto.
+
+02:03:27.617 --> 02:03:33.642
+Entonces, esta es posiblemente la parte
+más complicada del problema, que es
+
+02:03:33.762 --> 02:03:38.246
+traducir las restricciones que tengo a
+algo que pueda manejar con lo que
+
+02:03:38.306 --> 02:03:41.189
+dispongo.
+
+02:03:41.209 --> 02:03:42.430
+¿No?
+
+02:03:42.450 --> 02:03:44.952
+Entonces, tenía una restricción de
+velocidad, la traduje en la restricción de
+
+02:03:44.972 --> 02:03:48.175
+decímetros, entre tics de un timer que
+también dispongo.
+
+02:03:48.535 --> 02:03:53.119
+Sí.
+
+02:03:53.139 --> 02:03:54.100
+¿Cuánto es todo?
+
+02:03:54.120 --> 02:03:54.180
+50.
+
+02:04:00.387 --> 02:04:00.748
+Bueno,
+
+02:04:02.130 --> 02:04:04.294
+y acá viene la parte de poner un poquito
+de suspicacia.
+
+02:04:04.314 --> 02:04:08.842
+¿Para qué me habrán dicho que como máximo
+tengo 50 autos?
+
+02:04:13.331 --> 02:04:16.476
+Y porque en realidad, ¿qué voy a precisar
+yo?
+
+02:04:17.759 --> 02:04:23.509
+La parte de la luz roja, capaz que lo hago
+en forma instantánea.
+
+02:04:25.042 --> 02:04:31.469
+Porque es lo que ocurre ahora, pero esto
+tengo que saber cuánto había antes.
+
+02:04:32.590 --> 02:04:38.036
+Porque lo que me importa es la variación
+de decímetros entre un tic y el siguiente,
+
+02:04:38.056 --> 02:04:41.480
+y lo que el radar siempre me da es la
+distancia al radar,
+
+02:04:42.761 --> 02:04:45.384
+no la distancia relativa al último tic.
+
+02:04:46.806 --> 02:04:49.128
+Yo tengo que leer en un tic tengo que la
+distancia,
+
+02:04:50.770 --> 02:04:54.694
+guardarla y a su vez compararla con el tic
+anterior.
+
+02:04:56.378 --> 02:04:56.979
+Si lo hubo.
+
+02:04:56.999 --> 02:04:59.821
+¿No?
+
+02:04:59.841 --> 02:05:00.742
+¿Y cómo hago eso?
+
+02:05:00.802 --> 02:05:02.323
+¿Qué preciso para tener eso?
+
+02:05:04.405 --> 02:05:06.047
+Preciso tener una estructura de datos
+
+02:05:08.609 --> 02:05:09.730
+que me permita guardar
+
+02:05:11.392 --> 02:05:15.275
+cosas tales como la distancia al radar del
+último tic.
+
+02:05:15.295 --> 02:05:21.801
+¿Y qué tamaño tiene que tener esa
+estructura de datos, por lo menos?
+
+02:05:23.523 --> 02:05:25.204
+Tiene que tener 50 lugares.
+
+02:05:25.808 --> 02:05:31.155
+Porque lo que la letra me dice es, no hay
+más de 50 autos en la zona.
+
+02:05:35.360 --> 02:05:41.909
+También me dice algo la letra que me ayuda
+a manejar esa estructura de datos.
+
+02:05:41.929 --> 02:05:43.611
+¿Qué me dice la letra?
+
+02:05:46.435 --> 02:05:48.918
+Exacto, que cuando se alejan del radar
+quedan en cero.
+
+02:05:50.140 --> 02:05:51.141
+Con lo cual...
+
+02:05:51.779 --> 02:05:58.686
+Digamos, lo que yo puedo hacer es usar ese
+cero como indicación de que
+
+02:05:59.386 --> 02:06:02.289
+ese elemento de la estructura está libre
+para ser utilizado.
+
+02:06:04.011 --> 02:06:08.755
+Y simplificar la tarea de hacer una rutina
+de clean, pues ya tendría que hacer una
+
+02:06:08.795 --> 02:06:11.978
+estructura que tendría que acomodar,
+limpiarla.
+
+02:06:11.998 --> 02:06:16.603
+Esas cosas no se hacen cuando estoy
+escribiendo código para máquinas de este
+
+02:06:16.663 --> 02:06:16.903
+tipo.
+
+02:06:17.724 --> 02:06:21.027
+O sea, siempre piensen que estas cosas
+son, tienen que ser muy simples.
+
+02:06:21.698 --> 02:06:23.421
+Porque esto tiene que ser muy rápido.
+
+02:06:23.441 --> 02:06:24.803
+Esto tiene que volar.
+
+02:06:27.829 --> 02:06:29.712
+Sí, eso te pasa.
+
+02:06:31.415 --> 02:06:36.303
+Pero eso es más eficiente que estar
+acomodando las estructuras, limpiando,
+
+02:06:36.343 --> 02:06:41.532
+haciendo... Porque acá uno empieza a
+fantasear y hace listas y cosas
+
+02:06:41.552 --> 02:06:42.554
+encadenadas.
+
+02:06:43.195 --> 02:06:44.076
+No, no, no, nada de eso.
+
+02:06:44.357 --> 02:06:44.958
+Olvídense.
+
+02:06:46.280 --> 02:06:47.402
+Esto es...
+
+02:06:47.720 --> 02:06:48.741
+Tablas o Arrays.
+
+02:06:48.761 --> 02:06:49.963
+Punto.
+
+02:06:49.983 --> 02:06:51.205
+Nada de estructuras complejas.
+
+02:06:51.685 --> 02:06:54.149
+En esta asignatura no hay estructuras
+complejas.
+
+02:06:54.409 --> 02:07:02.260
+Punto.
+
+02:07:02.280 --> 02:07:06.846
+Sí, acá lo que conviene es tener... Se
+puede hacer, sí, Arrays 2.0.
+
+02:07:07.167 --> 02:07:12.614
+Acá lo que conviene hacer es definir un
+elemento, definir un struct que tenga los
+
+02:07:12.634 --> 02:07:15.098
+datos que es preciso mantener del auto.
+
+02:07:15.118 --> 02:07:15.198
+¿No?
+
+02:07:15.218 --> 02:07:15.398
+¿No?
+
+02:07:15.935 --> 02:07:19.100
+Tengo que mantener, ¿qué tengo que
+mantener en el auto?
+
+02:07:19.120 --> 02:07:21.624
+La chapa, o sea, el identificador numérico
+asociado a la chapa.
+
+02:07:22.906 --> 02:07:24.248
+Tengo que guardar la última distancia.
+
+02:07:24.268 --> 02:07:26.632
+¿Y qué más me va a convenir guardar?
+
+02:07:28.354 --> 02:07:30.958
+Si saqué foto o no, exactamente.
+
+02:07:30.978 --> 02:07:31.559
+¿Por qué?
+
+02:07:31.579 --> 02:07:32.621
+Para evitar sacar otra foto.
+
+02:07:34.083 --> 02:07:36.427
+¿Qué?
+
+02:07:36.447 --> 02:07:38.550
+Para cada elemento.
+
+02:07:39.222 --> 02:07:42.567
+Para cada caso puedo hacerlo en forma
+independiente, pero como te fijás que
+
+02:07:42.627 --> 02:07:45.571
+tiene unos bits, capaz que puedo hacer un
+truquito y
+
+02:07:46.932 --> 02:07:47.954
+usar un solo byte.
+
+02:07:49.917 --> 02:07:51.419
+Entonces, efectivamente,
+
+02:07:54.603 --> 02:08:00.191
+lo que vamos a hacer es definir una
+estructura que vamos a llamarle, acá en la
+
+02:08:00.211 --> 02:08:01.653
+solución le habíamos puesto autos.
+
+02:08:08.402 --> 02:08:08.622
+Una struct.
+
+02:08:10.913 --> 02:08:11.834
+que tiene
+
+02:08:14.238 --> 02:08:14.738
+un int
+
+02:08:16.701 --> 02:08:17.362
+la chapa,
+
+02:08:18.704 --> 02:08:21.969
+o digamos, chapa,
+
+02:08:25.173 --> 02:08:28.017
+tiene un int que es la posición y
+
+02:08:31.001 --> 02:08:31.642
+tiene
+
+02:08:36.990 --> 02:08:38.592
+un... Vamos a hacerlo separado, char...
+
+02:08:39.770 --> 02:08:45.135
+Char cruce roja
+
+02:08:48.638 --> 02:08:49.138
+y Char
+
+02:08:52.101 --> 02:08:53.202
+velocidad excesiva.
+
+02:08:59.328 --> 02:09:09.557
+Y esto es autos de 50.
+
+02:09:12.828 --> 02:09:13.930
+Sí, sí,
+
+02:09:15.272 --> 02:09:15.332
+sí.
+
+02:09:15.352 --> 02:09:15.933
+Eso no es el problema.
+
+02:09:16.814 --> 02:09:18.757
+Son a raíz multidimensionales, en
+definitiva.
+
+02:09:19.979 --> 02:09:23.285
+Te podemos saber que estos son muy fáciles
+de pasar al lenguaje de máquina,
+
+02:09:23.305 --> 02:09:28.333
+inclusive, porque es simplemente calcular
+el tamaño de la estructura y moverte en la
+
+02:09:28.393 --> 02:09:29.735
+memoria con el tamaño de la estructura.
+
+02:09:30.436 --> 02:09:31.257
+Es bastante sencillo.
+
+02:09:32.559 --> 02:09:36.125
+Si ya manejás aritmética de puntero o
+cosas de ese estilo, se te podría
+
+02:09:36.185 --> 02:09:38.008
+complicar un poquito, pero así está bien.
+
+02:09:39.271 --> 02:09:46.861
+Entonces, esta estructura
+
+02:09:47.321 --> 02:09:49.504
+me va a servir para mis fines.
+
+02:09:52.468 --> 02:09:53.670
+Y ahora vamos a programar.
+
+02:09:55.051 --> 02:09:57.074
+Antes de programar, pensemos brevemente.
+
+02:09:57.094 --> 02:10:00.098
+¿Qué estrategia de programación les parece
+a ustedes de seguida?
+
+02:10:08.414 --> 02:10:11.679
+O sea, es máquina dedicada, puedo seguir
+cualquier estrategia.
+
+02:10:23.017 --> 02:10:28.946
+A ver, la esencia de la detección está en
+el timer, porque es la que fija
+
+02:10:30.689 --> 02:10:33.493
+la variación, donde yo voy a calcular la
+variación...
+
+02:10:34.688 --> 02:10:38.373
+Voy a actualizar los datos de distancia.
+
+02:10:38.393 --> 02:10:44.721
+Entonces, parece razonable, nuevamente, al
+igual que el ejemplo anterior, parece
+
+02:10:44.801 --> 02:10:48.325
+razonable que pongamos la lógica en las
+rutinas de interrupción.
+
+02:10:49.026 --> 02:10:52.150
+Y el programa principal no haga
+prácticamente nada más que inicializar.
+
+02:10:53.752 --> 02:10:54.273
+Entonces,
+
+02:10:55.835 --> 02:10:57.817
+escribamos las rutinas de interrupción.
+
+02:10:57.837 --> 02:11:01.422
+¿Qué tiene que hacer...
+
+02:11:10.717 --> 02:11:13.020
+la rutina autodetectado
+
+02:11:21.970 --> 02:11:23.933
+la rutina autodetectado que tiene que
+hacer
+
+02:11:31.061 --> 02:11:36.808
+exactamente tiene que insertar un auto en
+la estructura
+
+02:11:37.210 --> 02:11:42.581
+Y para hacer eso, como dice el compañero,
+tengo que recorrer el array hasta
+
+02:11:42.621 --> 02:11:44.926
+encontrar un lugar libre.
+
+02:11:44.946 --> 02:11:46.650
+¿Cuál será un lugar libre?
+
+02:11:46.710 --> 02:11:48.273
+Aquel que tenga qué condición.
+
+02:11:49.536 --> 02:11:52.963
+Posición cero, porque dijimos que es la
+que está fuera de distancia.
+
+02:11:53.805 --> 02:11:57.312
+Entonces, lo que voy a hacer es...
+
+02:12:00.481 --> 02:12:07.469
+Vamos a definir un índice y voy a hacer el
+índice igual cero y voy a
+
+02:12:07.510 --> 02:12:07.870
+hacer
+
+02:12:09.232 --> 02:12:09.912
+un while
+
+02:12:17.241 --> 02:12:17.442
+y
+
+02:12:19.564 --> 02:12:23.569
+menor que 50 y
+
+02:12:29.135 --> 02:12:38.925
+y auto
+
+02:12:38.945 --> 02:12:40.026
+auto de i
+
+02:12:41.688 --> 02:12:48.735
+punto posición distinto de cero
+
+02:12:48.755 --> 02:12:50.897
+¿qué hago?
+
+02:12:50.917 --> 02:12:52.099
+hago i++
+
+02:12:54.221 --> 02:12:56.323
+y con eso salgo de este while
+
+02:12:59.392 --> 02:13:04.918
+usé i menor que 50 por proligidad porque
+si bien la letra me asegura que no se va a
+
+02:13:04.938 --> 02:13:09.082
+dar la condición por las dudas,
+programación defensiva no está de más en
+
+02:13:09.142 --> 02:13:09.342
+esto
+
+02:13:10.804 --> 02:13:11.465
+entonces
+
+02:13:13.567 --> 02:13:14.688
+si i
+
+02:13:16.149 --> 02:13:16.430
+es
+
+02:13:19.813 --> 02:13:25.399
+distinto de 50 entonces lo que hago
+
+02:13:26.847 --> 02:13:29.350
+es insertar el auto en la estructura.
+
+02:13:29.370 --> 02:13:32.994
+¿Cómo hago para insertar el auto en la
+estructura?
+
+02:13:43.106 --> 02:13:46.229
+Bien, lo que hago es
+
+02:13:48.192 --> 02:13:51.235
+auto.di.chapa
+
+02:13:55.653 --> 02:13:57.955
+es igual a IN de chapa,
+
+02:14:04.441 --> 02:14:09.926
+auto de I punto, como puse, cruce con
+roja,
+
+02:14:13.690 --> 02:14:14.531
+igual false,
+
+02:14:17.293 --> 02:14:19.375
+auto de I
+
+02:14:20.817 --> 02:14:23.179
+punto velocidad excesiva,
+
+02:14:31.546 --> 02:14:32.529
+Es igual false.
+
+02:14:35.719 --> 02:14:38.607
+Y finalmente, ahí tengo un detallecito.
+
+02:14:41.215 --> 02:14:41.877
+Bueno.
+
+02:14:44.270 --> 02:14:50.797
+El tema es que capaz que haber usado el 0
+como marca de que no está, no es la mejor
+
+02:14:50.917 --> 02:14:55.181
+idea, porque posiblemente cuando detecte
+el auto se considera que está a la
+
+02:14:55.241 --> 02:14:56.583
+distancia 0 del radar.
+
+02:14:57.644 --> 02:14:59.286
+Eso es algo que uno podría suponer.
+
+02:14:59.946 --> 02:15:03.089
+De hecho, lo aclaramos en el momento del
+examen porque nos decía la letra.
+
+02:15:03.890 --> 02:15:06.933
+Entonces, en realidad, lo que conviene es
+usar
+
+02:15:08.795 --> 02:15:12.319
+un menos 1 acá como marca de no está.
+
+02:15:13.058 --> 02:15:15.660
+y acá inicializar en cero
+
+02:15:18.923 --> 02:15:19.944
+punto posición igual
+
+02:15:23.047 --> 02:15:25.069
+cero para que estemos
+
+02:15:26.530 --> 02:15:28.012
+indicando eso.
+
+02:15:29.573 --> 02:15:31.615
+Esta es la rutina de introducción de
+autodetectado.
+
+02:15:33.396 --> 02:15:36.639
+Ya me estoy pasando la hora así que
+hacemos brevemente
+
+02:15:38.701 --> 02:15:40.703
+la rutina del timer.
+
+02:16:09.286 --> 02:16:10.688
+Bien, ¿qué tiene que hacer el timer?
+
+02:16:16.014 --> 02:16:33.034
+O
+
+02:16:33.094 --> 02:16:33.555
+sea...
+
+02:16:34.801 --> 02:16:38.646
+Tengo que actualizar los datos en la
+estructura, tengo que verificar si se
+
+02:16:38.706 --> 02:16:40.709
+cumplen las condiciones de multa y multar.
+
+02:16:41.530 --> 02:16:42.712
+¿No?
+
+02:16:42.732 --> 02:16:43.793
+Y sacar la foto.
+
+02:16:43.813 --> 02:16:46.016
+Tengo que hacer todo, básicamente, en el
+time.
+
+02:16:46.677 --> 02:16:48.379
+Entonces, ¿para eso qué tengo que hacer?
+
+02:16:48.399 --> 02:16:52.184
+Y bueno, tengo que también recorrer la
+estructura,
+
+02:17:02.779 --> 02:17:02.859
+¿no?
+
+02:17:02.879 --> 02:17:03.880
+Y entonces...
+
+02:17:07.235 --> 02:17:11.342
+Para cada auto, o sea, para cada lugar de
+la estructura que
+
+02:17:13.024 --> 02:17:15.248
+no esté libre, tengo que procesar.
+
+02:17:15.528 --> 02:17:18.012
+Entonces, pregunto primero si
+
+02:17:19.375 --> 02:17:27.648
+auto de i.posición está distinto de menos
+1.
+
+02:17:27.668 --> 02:17:31.434
+Entonces, en este caso, tengo que
+procesarlo.
+
+02:17:33.077 --> 02:17:34.018
+Entonces, ¿qué hago?
+
+02:17:35.298 --> 02:17:38.362
+Y bueno, por ejemplo, voy a leer la nueva
+posición.
+
+02:17:39.964 --> 02:17:41.667
+Con la nueva posición voy a hacer dos
+cosas.
+
+02:17:42.468 --> 02:17:47.234
+Voy a verificar que no se cumpla la
+condición de roja y voy a verificar la
+
+02:17:47.294 --> 02:17:50.719
+condición de velocidad comparando, o sea,
+restando la anterior.
+
+02:17:51.960 --> 02:17:53.262
+Entonces, ¿qué tengo que hacer?
+
+02:17:54.704 --> 02:17:57.087
+Tengo que hacer un out
+
+02:17:58.529 --> 02:18:00.732
+a leer distancia.
+
+02:18:04.390 --> 02:18:07.776
+¿Qué tengo que poner acá?
+
+02:18:07.796 --> 02:18:09.178
+Tengo que poner la chapa, ¿no?
+
+02:18:21.920 --> 02:18:25.345
+Luego que puse ese auto en la distancia,
+¿qué voy a poder hacer?
+
+02:18:26.527 --> 02:18:28.170
+Voy a poder leer...
+
+02:18:34.141 --> 02:18:41.291
+nueva pos,
+
+02:18:41.311 --> 02:18:46.539
+nueva posición es igual in de decímetros.
+
+02:18:46.559 --> 02:18:56.734
+¿Qué
+
+02:18:56.814 --> 02:19:01.541
+puede suceder en este caso?
+
+02:19:01.561 --> 02:19:02.983
+¿Qué me puede devolver
+
+02:19:05.005 --> 02:19:09.249
+me puede volver cero, entonces tengo que
+verificar if
+
+02:19:11.051 --> 02:19:11.611
+nueva
+
+02:19:13.814 --> 02:19:20.980
+posición igual cero
+
+02:19:22.402 --> 02:19:23.123
+entonces
+
+02:19:24.424 --> 02:19:25.745
+lo que tengo que hacer es
+
+02:19:27.707 --> 02:19:30.810
+auto de i punto posición
+
+02:19:32.832 --> 02:19:36.976
+igual menos 1, o sea, lo pongo en libre,
+en lugar.
+
+02:19:36.996 --> 02:19:41.441
+Y si no, en el else, lo que tengo que
+hacer
+
+02:19:43.243 --> 02:19:43.463
+es
+
+02:19:45.806 --> 02:19:49.409
+calcular ahora las dos condiciones.
+
+02:19:49.469 --> 02:19:50.911
+Tengo que verificar las dos condiciones.
+
+02:19:51.832 --> 02:19:53.814
+Entonces, primero pregunto,
+
+02:19:55.075 --> 02:19:55.356
+if
+
+02:19:59.520 --> 02:20:01.422
+nueva posición
+
+02:20:03.578 --> 02:20:07.303
+Mayor o igual a 25 era, ¿no?
+
+02:20:07.323 --> 02:20:08.024
+Si no me equivoco.
+
+02:20:09.566 --> 02:20:20.560
+Y... 20 era...
+
+02:20:20.580 --> 02:20:23.443
+No, el cruce se encuentra a 25 y tiene 5.
+
+02:20:23.463 --> 02:20:27.949
+O sea, es 25 y la nueva posición...
+
+02:20:31.270 --> 02:20:34.275
+es menor o igual que 30.
+
+02:20:36.618 --> 02:20:40.044
+Entonces, si se dan esas dos condiciones,
+¿qué sucede?
+
+02:20:48.917 --> 02:20:49.418
+Perdón, tenés razón, ¿sí?
+
+02:20:49.438 --> 02:20:51.041
+Porque son decímetros.
+
+02:20:51.061 --> 02:20:54.486
+250 y 300.
+
+02:20:56.469 --> 02:20:57.210
+Buena observación.
+
+02:20:58.574 --> 02:21:01.238
+Porque lo que me devuelve posiciones es
+decímetros.
+
+02:21:02.099 --> 02:21:03.281
+Si se cumple esa condición,
+
+02:21:05.384 --> 02:21:06.165
+¿qué tengo que hacer?
+
+02:21:14.136 --> 02:21:17.100
+Primero tengo que fijarme si ya lo multé.
+
+02:21:18.342 --> 02:21:20.384
+Porque si ya lo multé, no tengo que sacar
+foto.
+
+02:21:21.766 --> 02:21:23.669
+Entonces, en ese caso hago if
+
+02:21:25.752 --> 02:21:27.214
+auto de i
+
+02:21:28.156 --> 02:21:29.798
+punto cruce
+
+02:21:33.523 --> 02:21:35.105
+con roja cruce roja
+
+02:21:37.708 --> 02:21:38.129
+cruce roja
+
+02:21:39.431 --> 02:21:45.859
+en realidad lo que vamos a hacer es
+preguntar por el negado de este
+
+02:21:47.781 --> 02:21:49.343
+en caso que no lo haya multado
+
+02:21:50.885 --> 02:21:51.626
+tengo que poner
+
+02:21:53.429 --> 02:21:56.813
+auto de i punto cruce roja
+
+02:21:59.915 --> 02:22:09.705
+¿Lo tengo que poner dentro?
+
+02:22:09.725 --> 02:22:13.489
+Ah, perdón, sí, no, faltó acá.
+
+02:22:13.509 --> 02:22:16.292
+Perdón, teníamos totalmente razón, pero
+eso faltó acá.
+
+02:22:17.233 --> 02:22:24.420
+Tengo que ver que esta condición se cumpla
+y a su vez se cumpla, ¿cuál condición?
+
+02:22:26.797 --> 02:22:28.559
+El bit 5 está en 1.
+
+02:22:28.979 --> 02:22:29.740
+O sea que,
+
+02:22:30.981 --> 02:22:37.507
+in semáforo, and.
+
+02:22:38.508 --> 02:22:39.188
+¿Qué máscara?
+
+02:22:42.972 --> 02:22:44.293
+¿Cuál es la máscara para el bit 5?
+
+02:22:44.313 --> 02:22:44.453
+20,
+
+02:22:50.799 --> 02:22:51.059
+¿no?
+
+02:22:51.159 --> 02:22:55.403
+0x20 sea igual a 0x20.
+
+02:22:56.210 --> 02:23:03.059
+Y ahora sí, si se le da que la posición
+está entre 250 y 300 y además la luz está
+
+02:23:03.099 --> 02:23:03.539
+en roja,
+
+02:23:05.101 --> 02:23:06.463
+se configura la infracción.
+
+02:23:07.144 --> 02:23:10.248
+Con lo cual, si todavía no lo multé,
+
+02:23:11.870 --> 02:23:16.276
+voy a multarlo haciendo out en foto
+
+02:23:18.398 --> 02:23:20.180
+de...
+
+02:23:20.201 --> 02:23:21.302
+No me acuerdo cuál bit prendía.
+
+02:23:23.344 --> 02:23:24.546
+Era...
+
+02:23:26.264 --> 02:23:29.148
+el bit más significativo, o sea tengo que
+mandar
+
+02:23:40.262 --> 02:23:40.423
+un 0x80.
+
+02:23:40.443 --> 02:23:43.707
+Entonces, ahora estoy abajo de este if,
+
+02:23:45.009 --> 02:23:51.377
+ya pregunté si la condición de la roja se
+cumplía y ahora voy a consultar
+
+02:23:51.543 --> 02:23:52.024
+la
+
+02:23:56.550 --> 02:23:57.171
+distancia.
+
+02:23:57.211 --> 02:23:58.253
+Entonces, ¿qué tengo que hacer?
+
+02:23:58.674 --> 02:23:58.954
+If
+
+02:24:00.657 --> 02:24:06.145
+nueva posición menos
+
+02:24:07.907 --> 02:24:09.390
+auto de i
+
+02:24:10.672 --> 02:24:18.223
+punto posición mayor
+
+02:24:18.423 --> 02:24:21.027
+o igual que 20,
+
+02:24:23.605 --> 02:24:24.586
+¿Qué tiene que suceder?
+
+02:24:28.791 --> 02:24:31.094
+Tengo que verificar si ya la multé.
+
+02:24:31.114 --> 02:24:31.414
+If
+
+02:24:32.956 --> 02:24:38.563
+not auto de i punto velocidad excesiva.
+
+02:24:45.150 --> 02:24:51.638
+En este caso pongo auto de i punto
+velocidad excesiva.
+
+02:24:52.580 --> 02:24:53.501
+Excesiva,
+
+02:24:55.003 --> 02:25:03.433
+igual true.
+
+02:25:03.453 --> 02:25:06.116
+Y lo que hago es out,
+
+02:25:07.678 --> 02:25:08.178
+foto,
+
+02:25:09.760 --> 02:25:10.121
+0x40.
+
+02:25:10.141 --> 02:25:11.983
+¿OK?
+
+02:25:12.003 --> 02:25:18.891
+¿Y luego qué hago?
+
+02:25:20.272 --> 02:25:24.096
+Actualizo la posición con la nueva
+posición, porque ya le hice el cálculo,
+
+02:25:24.136 --> 02:25:31.925
+así que ahora puedo hacer autoDI, punto
+posición, igual,
+
+02:25:33.586 --> 02:25:37.631
+nueva posición.
+
+02:25:37.651 --> 02:25:38.111
+Y acá
+
+02:25:39.473 --> 02:25:42.296
+termino el for y termino la rutina.
+
+02:25:45.800 --> 02:25:45.860
+Sí.
+
+02:25:45.880 --> 02:25:46.060
+Sí.
+
+02:25:50.512 --> 02:25:53.035
+Sí.
+
+02:25:53.055 --> 02:25:53.815
+El true es 1.
+
+02:25:57.019 --> 02:25:57.619
+Está esa conversión.
+
+02:26:05.087 --> 02:26:05.187
+Bien.
+
+02:26:05.207 --> 02:26:06.088
+¿Y qué faltaría hacer?
+
+02:26:10.473 --> 02:26:11.754
+Faltaría solamente hacer el main.
+
+02:26:11.854 --> 02:26:16.359
+Si me dan un minutito, hacemos el main.
+
+02:26:16.379 --> 02:26:17.380
+Podríamos hacerlo por acá.
+
+02:26:22.827 --> 02:26:23.307
+¿Eso supone
+
+02:26:33.138 --> 02:26:34.779
+que cada vez que distancia un auto está
+exactamente a distancia cero de la cámara?
+
+02:26:34.799 --> 02:26:34.939
+Sí, sí.
+
+02:26:34.959 --> 02:26:36.321
+Está suponiendo eso, exactamente.
+
+02:26:37.362 --> 02:26:39.704
+Bueno, lo que tengo que hacer es instalar
+las introducciones.
+
+02:26:45.370 --> 02:26:47.853
+Tengo que inicializar la estructura.
+
+02:26:48.433 --> 02:26:51.196
+La única parte que me interesa
+inicializar, porque esta estructura se
+
+02:26:51.216 --> 02:26:52.277
+inicializa sola ya,
+
+02:26:53.303 --> 02:26:54.464
+Lo que tengo que inicializar...
+
+02:27:00.893 --> 02:27:05.418
+Igual 0, i menor que 50, i más más.
+
+02:27:06.179 --> 02:27:07.841
+Tengo que poner autos
+
+02:27:09.704 --> 02:27:12.267
+de i punto posición al menos 1.
+
+02:27:16.152 --> 02:27:17.934
+Porque de esta forma dejo todo el mundo
+libre.
+
+02:27:18.955 --> 02:27:21.859
+Fíjense que acá yo inicializo después cada
+una de las...
+
+02:27:22.345 --> 02:27:26.050
+Los lugares libres le pongo el valor en
+cero, el true y todo lo demás.
+
+02:27:28.693 --> 02:27:29.594
+Pongo el enable.
+
+02:27:32.938 --> 02:27:38.064
+Y pongo el while true.
+
+02:27:38.085 --> 02:27:39.386
+Para el loop infinito.
+
+02:27:40.508 --> 02:27:41.709
+Y terminé.
+
+02:27:49.138 --> 02:27:50.580
+Esto como muchas veces pasa...
+
+02:27:52.501 --> 02:27:54.704
+algunas veces pasan los exámenes,
+
+02:27:57.887 --> 02:28:01.912
+lo que había que escribir de código era
+muy chico, o sea, entra en una página, o
+
+02:28:01.932 --> 02:28:07.558
+sea, podés escribir una página más todo
+esto, pero llevaba pensar un rato.
+
+02:28:08.720 --> 02:28:13.625
+O sea, ustedes se van a encontrar con dos
+tipos de problemas siempre, ¿no?
+
+02:28:13.645 --> 02:28:19.352
+Los problemas que el código, una vez que
+uno lo piensa, es muy cortito, o...
+
+02:28:19.552 --> 02:28:23.698
+en los otros problemas donde no hay mucho
+que pensar y simplemente hay que escribir.
+
+02:28:25.160 --> 02:28:30.088
+Este era del primer tipo, donde, digamos,
+pensando un poquito cómo armar la
+
+02:28:30.108 --> 02:28:35.836
+estructura de datos y cuáles eran las
+condiciones, luego el código era muy
+
+02:28:35.896 --> 02:28:37.098
+sencillo.
+
+02:28:37.118 --> 02:28:39.261
+¿Preguntas?
+
+02:28:39.281 --> 02:28:41.064
+Nos vemos el lunes.
+
+02:28:41.084 --> 02:28:41.745
+Buen fin de semana.
+

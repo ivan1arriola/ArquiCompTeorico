@@ -1,0 +1,975 @@
+WEBVTT
+
+00:00:01.128 --> 00:00:03.551
+Tráctico 4, ejercicio 7.
+
+00:00:05.093 --> 00:00:06.655
+Ahora lo que vamos a hacer es
+
+00:00:08.637 --> 00:00:10.539
+ver cómo podemos armar una ROM
+
+00:00:11.941 --> 00:00:16.086
+más grande a partir de ROMs más pequeñas,
+que es lo que plantea este ejercicio.
+
+00:00:16.907 --> 00:00:19.450
+Entonces, por un lado, nos dice que
+
+00:00:21.012 --> 00:00:28.181
+disponemos de dos ROMs de 2K por 4 bits,
+
+00:00:28.201 --> 00:00:31.084
+de una ROM de 4K por 8 bits,
+
+00:00:32.093 --> 00:00:34.416
+Y de una ROM de 1K por 16 bits.
+
+00:00:35.718 --> 00:00:41.246
+Y entonces nos pide que implementemos una
+ROM que tenga 8 bits de palabra.
+
+00:00:41.306 --> 00:00:44.430
+Eso quiere decir que la salida de la ROM
+va a ser de 8 bits.
+
+00:00:44.450 --> 00:00:48.396
+Que almacene palabras de este largo.
+
+00:00:48.416 --> 00:00:49.257
+De esta capacidad.
+
+00:00:50.579 --> 00:00:54.464
+Y lo otro que nos pide es que maximicemos
+la capacidad de almacenamiento.
+
+00:00:55.265 --> 00:00:56.207
+Eso quiere decir que,
+
+00:00:57.488 --> 00:01:00.733
+integrando estos chips que nos dan...
+
+00:01:01.220 --> 00:01:06.086
+tratemos de usar todo el espacio de
+memoria disponible que se encuentra en
+
+00:01:06.126 --> 00:01:07.348
+esos chips.
+
+00:01:08.830 --> 00:01:16.640
+Entonces, lo primero que nos pide en la
+parte A es especificar entradas,
+
+00:01:16.720 --> 00:01:22.067
+salidas y el tamaño en kilobytes de la ROM
+a implementar.
+
+00:01:27.013 --> 00:01:29.016
+Entonces,
+
+00:01:30.312 --> 00:01:35.119
+lo primero que tendríamos que hacer es
+decir bueno ver cuál es la capacidad de
+
+00:01:35.199 --> 00:01:38.283
+todos esos chips juntos y ver si después
+
+00:01:40.466 --> 00:01:46.154
+cuál y en la parte de ver si los podemos
+acomodar para obtener la mayor capacidad
+
+00:01:46.234 --> 00:01:52.262
+posible entonces vamos a estudiar la
+capacidad de cada uno de estos chips el
+
+00:01:52.322 --> 00:01:53.063
+primero
+
+00:01:58.932 --> 00:02:03.521
+Son dos chips de 2K por 4 bits.
+
+00:02:05.605 --> 00:02:06.167
+Entonces
+
+00:02:08.070 --> 00:02:09.313
+lo que tenemos es
+
+00:02:15.185 --> 00:02:17.149
+8K bits por 2,
+
+00:02:18.652 --> 00:02:19.894
+porque son dos chips.
+
+00:02:25.797 --> 00:02:29.142
+Entonces esta memoria es capaz de
+almacenar 16 kilobits.
+
+00:02:30.664 --> 00:02:32.407
+2K por 4
+
+00:02:33.829 --> 00:02:37.354
+son los 8 multiplicado por los 2 chips,
+tenemos 16K.
+
+00:02:37.374 --> 00:02:38.035
+Esta
+
+00:02:40.839 --> 00:02:44.705
+es de 4, 8 por 4, 32.
+
+00:02:46.708 --> 00:02:47.750
+Entonces tenemos 32K.
+
+00:02:47.790 --> 00:02:47.810
+Y
+
+00:02:52.096 --> 00:02:55.281
+esta última es de 1K por 16.
+
+00:02:56.273 --> 00:03:05.086
+O sea que es de 16K.
+
+00:03:05.106 --> 00:03:08.551
+Bien, entonces...
+
+00:03:08.571 --> 00:03:12.937
+La primera memoria almacena de 16
+kilobits, la segunda 32 kilobits y la
+
+00:03:12.997 --> 00:03:15.040
+tercera 16 nuevamente.
+
+00:03:15.982 --> 00:03:18.746
+La memoria total es 64
+
+00:03:24.214 --> 00:03:24.394
+kilobits.
+
+00:03:24.414 --> 00:03:25.015
+Ahora...
+
+00:03:26.429 --> 00:03:33.118
+Lo que nos dicen es que la ROM que tenemos
+que implementar nosotros tiene 8 bits en
+
+00:03:33.178 --> 00:03:38.866
+la salida, o sea, cada palabra es de un
+byte, o 8 bits que es lo mismo.
+
+00:03:38.886 --> 00:03:44.233
+Entonces, si nosotros dividimos 64 por 8,
+
+00:03:45.495 --> 00:03:47.037
+nos va a dar 8K.
+
+00:03:50.510 --> 00:03:56.578
+Entonces, la memoria más grande que
+podemos formar es una memoria de 8
+
+00:03:57.019 --> 00:03:57.679
+kilobytes
+
+00:03:58.901 --> 00:04:05.109
+o de 64 kilobits.
+
+00:04:06.391 --> 00:04:06.912
+Entonces,
+
+00:04:10.036 --> 00:04:13.460
+esto lo podemos escribir como una memoria
+de
+
+00:04:15.663 --> 00:04:17.766
+8K por 8 kilobytes.
+
+00:04:20.918 --> 00:04:25.142
+O también de 2 a la 13 por 8.
+
+00:04:26.424 --> 00:04:32.930
+Siendo 8, como dijimos, el tamaño de
+palabra.
+
+00:04:35.373 --> 00:04:41.359
+Y 8K es la cantidad de palabras o 2 a la
+13 palabras de 8 bits.
+
+00:04:41.379 --> 00:04:46.504
+Bien, esa sería la organización de la ROM.
+
+00:04:47.851 --> 00:04:51.175
+Vamos a hacer un dibujo de cómo nos
+debería quedar esta ROM.
+
+00:05:00.586 --> 00:05:02.167
+Es una ROM, como dijimos, de
+
+00:05:04.490 --> 00:05:06.052
+8K por 8.
+
+00:05:07.634 --> 00:05:13.200
+Sabemos que va a tener 8 salidas, es
+decir, de la salida S0 a
+
+00:05:14.702 --> 00:05:15.883
+la S7.
+
+00:05:18.209 --> 00:05:23.896
+Va a tener 13 bits de direccionamiento, es
+decir de la dirección A0
+
+00:05:28.321 --> 00:05:29.783
+hasta la dirección A12.
+
+00:05:29.823 --> 00:05:29.843
+Y
+
+00:05:35.129 --> 00:05:35.510
+además
+
+00:05:38.373 --> 00:05:42.939
+va a tener la entrada Output Enable que
+pasa la ROM a tercer estado y la
+
+00:05:44.240 --> 00:05:45.702
+entrada Chip Select.
+
+00:05:51.554 --> 00:05:57.180
+Para muchas de estas operaciones les
+conviene tener presente las memorias de 2
+
+00:05:57.220 --> 00:06:01.665
+que yo las puse acá en el pizarrón, las
+potencias de 2, perdón, de memoria.
+
+00:06:02.746 --> 00:06:05.970
+Lo ideal es que se lo aprendan de memoria,
+así no pierden tiempo buscando ni
+
+00:06:06.050 --> 00:06:06.791
+calculándolo.
+
+00:06:07.752 --> 00:06:13.478
+Es lo más práctico y les sirve muchísimo
+en el correr del desarrollo de esta
+
+00:06:13.498 --> 00:06:14.039
+asignatura.
+
+00:06:16.061 --> 00:06:18.844
+Entonces esta sería la ROM que queremos
+armar.
+
+00:06:19.718 --> 00:06:21.601
+Ahora vamos a pasar a la parte B.
+
+00:06:23.804 --> 00:06:25.045
+Yo por acá ya tengo
+
+00:06:27.970 --> 00:06:34.499
+los chips que me da la letra, que son,
+recuerden, dos de 2K por 4, uno de 1K por
+
+00:06:34.519 --> 00:06:37.122
+16 y el último de 4K por 8.
+
+00:06:38.144 --> 00:06:42.109
+Y por otro lado un esquema acá muy
+chiquito de cómo nos tenía que quedar,
+
+00:06:42.610 --> 00:06:45.334
+cómo queremos que nos quede el resultado
+final.
+
+00:06:45.354 --> 00:06:48.358
+Una ROM de 8K por 8, que tiene...
+
+00:06:49.233 --> 00:06:55.822
+8 bits de salida y 13 bits de direcciones
+que van desde
+
+00:06:56.483 --> 00:06:57.665
+el A0 hasta el A12.
+
+00:06:59.287 --> 00:07:04.475
+Además de la entrada output enable y chip
+select que tienen que funcionar bien.
+
+00:07:04.495 --> 00:07:09.081
+Entonces, imaginen que yo agarro los
+chips, los dispuse espacialmente.
+
+00:07:09.432 --> 00:07:10.553
+para armar el circuito y
+
+00:07:12.095 --> 00:07:17.001
+acá punteado en violeta tienen lo que
+sería este chip, el que yo quiero formar,
+
+00:07:17.542 --> 00:07:20.705
+que tiene sus 8 salidas y sus 13 entradas.
+
+00:07:22.788 --> 00:07:24.450
+Bien.
+
+00:07:24.470 --> 00:07:29.316
+Entonces voy a ir viendo cómo hago con
+cada uno de los chips para lograr tener lo
+
+00:07:29.376 --> 00:07:29.836
+que quiero.
+
+00:07:31.718 --> 00:07:37.505
+Además, recuerden que vamos a tener la
+entrada de Output Enable y la de Chip
+
+00:07:37.525 --> 00:07:38.106
+Select.
+
+00:07:41.562 --> 00:07:45.050
+que también tiene que formar parte de la
+ROM final.
+
+00:07:45.070 --> 00:07:50.021
+Entonces, vamos a ir por la más fácil.
+
+00:07:53.810 --> 00:07:59.723
+La ROM de 4K por 8 ya tiene la cantidad de
+salidas que yo necesito.
+
+00:08:00.277 --> 00:08:07.286
+y almacena 4K de información es decir que
+tiene 12 bits de direccionamiento que van
+
+00:08:07.326 --> 00:08:08.768
+desde la 0 hasta la 11
+
+00:08:10.430 --> 00:08:15.637
+entonces si recuerdan la parte A vieron
+que en esta se almacenaban 32K y en las
+
+00:08:15.777 --> 00:08:21.645
+otras dos 16K en cada una entonces yo de
+alguna manera voy a poner toda la mitad de
+
+00:08:21.705 --> 00:08:25.890
+la información va a quedar en este chip y
+la otra mitad se va a dividir entre el
+
+00:08:25.950 --> 00:08:26.671
+chip de abajo y
+
+00:08:28.714 --> 00:08:29.575
+el de arriba
+
+00:08:31.006 --> 00:08:32.328
+Entonces, en principio,
+
+00:08:35.893 --> 00:08:37.595
+a este no lo tendría que modificar.
+
+00:08:38.356 --> 00:08:40.059
+Voy a ver el que le sigue.
+
+00:08:40.179 --> 00:08:45.626
+Por ejemplo, este de 1K por 16.
+
+00:08:47.028 --> 00:08:52.616
+Este tiene el problema de que tenemos 16
+salidas y nosotros queremos tener palabras
+
+00:08:52.696 --> 00:08:53.037
+de 8.
+
+00:08:53.077 --> 00:08:56.001
+Entonces, de alguna manera tenemos que
+dividir.
+
+00:08:56.723 --> 00:09:03.613
+el contenido de esta ROM para que salgan
+en un momento palabras de 8 y en el otro
+
+00:09:03.673 --> 00:09:08.180
+momento la mitad de palabras digamos que
+sean de 8 y en el otro momento la otra
+
+00:09:08.280 --> 00:09:08.581
+mitad.
+
+00:09:09.382 --> 00:09:13.408
+Para eso una de las estrategias que
+podemos utilizar es
+
+00:09:15.331 --> 00:09:17.955
+multiplexar la salida y según
+
+00:09:18.661 --> 00:09:25.188
+alguna dirección de control de entrada
+adicional elegir entre por ejemplo los
+
+00:09:25.228 --> 00:09:25.648
+valores
+
+00:09:26.950 --> 00:09:28.992
+pares y los valores impares de la salida
+
+00:09:30.693 --> 00:09:33.056
+entonces yo lo que voy a hacer es
+
+00:09:34.297 --> 00:09:36.559
+agregar para cada
+
+00:09:38.401 --> 00:09:41.284
+bit de salida una compuerta
+
+00:09:43.567 --> 00:09:44.027
+AND
+
+00:09:48.023 --> 00:09:56.416
+que a su vez, la salida
+
+00:09:56.456 --> 00:09:59.821
+de cada una de estas AND va a ser la
+entrada de una compuerta OR,
+
+00:10:03.686 --> 00:10:06.591
+a la cual a una va a ir D0 y a la otra va
+a ir
+
+00:10:08.714 --> 00:10:09.475
+D1.
+
+00:10:18.905 --> 00:10:21.149
+Lo mismo voy a hacer con cada una de
+ellas.
+
+00:10:21.369 --> 00:10:24.755
+Voy a poner D15 y D14 como ejemplo
+adicional.
+
+00:10:26.398 --> 00:10:28.201
+Pero la idea es exactamente la misma.
+
+00:10:29.483 --> 00:10:32.348
+D14 va para una y D15 va para la otra.
+
+00:10:33.229 --> 00:10:37.577
+Y las salidas las integramos en una
+compuerta OR.
+
+00:10:41.584 --> 00:10:43.647
+Bien, entonces...
+
+00:10:44.487 --> 00:10:49.955
+Cada una de estas AND va a estar
+controlada por una entrada adicional, que
+
+00:10:50.016 --> 00:10:50.717
+yo voy a llamar,
+
+00:10:52.099 --> 00:10:56.826
+dado que esta ya tiene desde la A0 hasta
+la A9, voy a utilizar A10.
+
+00:11:01.473 --> 00:11:02.274
+Para controlar
+
+00:11:04.137 --> 00:11:06.281
+cuál sale, si la par o la impar.
+
+00:11:06.301 --> 00:11:09.786
+Entonces, en una voy a poner negado.
+
+00:11:11.318 --> 00:11:15.061
+A10 negado y en el otro voy a poner A10
+directo.
+
+00:11:18.204 --> 00:11:20.967
+Entonces en las impares pongo A10 negado y
+
+00:11:23.169 --> 00:11:25.631
+en las pares pongo A10 directo.
+
+00:11:27.112 --> 00:11:31.316
+Entonces cuando A10 es otra entrada, ¿vale
+0?
+
+00:11:33.598 --> 00:11:39.403
+En realidad solo voy a tener en la salida
+los valores impares y cuando vale 1 los
+
+00:11:39.523 --> 00:11:40.144
+pares.
+
+00:11:40.833 --> 00:11:41.775
+Y a esta salida,
+
+00:11:43.878 --> 00:11:46.884
+de 16 bits de salida, ahora pasé a tener
+8.
+
+00:11:47.284 --> 00:11:51.191
+Tengo que hacer esto con cada una de las
+parejas de bits par impar.
+
+00:11:51.993 --> 00:11:55.198
+Entonces la voy a nombrar desde S0 hasta
+S7.
+
+00:11:57.382 --> 00:12:01.048
+Porque pasé de 16 a 8.
+
+00:12:01.910 --> 00:12:05.997
+Bueno, estas no las nombré, pero también
+las voy a nombrar S0, S1...
+
+00:12:07.360 --> 00:12:10.984
+hasta S7, dado que esta también tenía 8
+bits de salida.
+
+00:12:12.986 --> 00:12:19.493
+Entonces con el valor de A10 yo controlo,
+como dijimos, en esta de 1K por 16,
+
+00:12:21.715 --> 00:12:26.360
+controlo la posibilidad de sacar la mitad
+de los datos de cada vez.
+
+00:12:27.782 --> 00:12:30.685
+Y luego en las que son de 2K por 4,
+
+00:12:31.205 --> 00:12:37.656
+en realidad acá tendría que ponerlas en
+paralelo de forma de que sumando las dos
+
+00:12:39.198 --> 00:12:41.983
+tenga los 8 bits que necesito entonces acá
+
+00:12:43.225 --> 00:12:47.752
+no tengo que agregarle más nada sino que
+nombrar las direcciones S0, S1
+
+00:12:50.196 --> 00:12:53.702
+hasta S3 y continuar en S4
+
+00:12:55.044 --> 00:12:57.448
+hasta S7
+
+00:13:00.652 --> 00:13:04.137
+Esto nosotros decimos como que las
+pegamos, en realidad las ponemos en
+
+00:13:04.197 --> 00:13:04.718
+paralelo.
+
+00:13:06.720 --> 00:13:12.828
+Una vez que yo fijo el valor de entrada de
+las direcciones en ambas, la mitad de la
+
+00:13:12.929 --> 00:13:17.655
+palabra está en uno de los chips y la otra
+mitad está en el otro.
+
+00:13:18.817 --> 00:13:24.344
+Entonces, ahora lo que podemos ver es que
+ya tenemos los chips adaptados y que
+
+00:13:24.885 --> 00:13:28.009
+obtenemos de cada uno la salida que
+queríamos.
+
+00:13:30.453 --> 00:13:34.538
+bueno entonces como dijimos ya tenemos los
+chips adaptados y
+
+00:13:36.179 --> 00:13:40.104
+lo que tenemos que hacer ahora es integrar
+la información de cada uno de los chips
+
+00:13:41.405 --> 00:13:48.373
+para darle forma al chip principal
+entonces hay varias formas de
+
+00:13:48.413 --> 00:13:53.659
+hacer esto de integrar la información una
+es con un or a través de compuertas es
+
+00:13:53.719 --> 00:13:56.022
+decir que unificó
+
+00:13:56.930 --> 00:13:58.933
+la salida del chip de abajo
+
+00:14:00.695 --> 00:14:06.604
+con los de arriba utilizando compuertas
+esa es una forma de hacerlo otra es hacer
+
+00:14:07.084 --> 00:14:14.114
+un OR cableado que es literalmente
+haciendo que los cables entren en contacto
+
+00:14:14.314 --> 00:14:14.935
+entre ellos
+
+00:14:16.998 --> 00:14:21.965
+y el control lo voy a hacer con las
+entradas de Output Enable que van a ir
+
+00:14:22.005 --> 00:14:23.427
+habilitando un chip
+
+00:14:24.267 --> 00:14:26.991
+la vez y deshabilitando el resto
+
+00:14:28.313 --> 00:14:34.182
+para que no haya cortocircuito siempre que
+yo opto por el orcableado que lo que voy a
+
+00:14:34.262 --> 00:14:34.482
+hacer
+
+00:14:37.287 --> 00:14:39.650
+es sólo puede haber un chip funcionando a
+la vez
+
+00:14:41.012 --> 00:14:41.493
+no todos
+
+00:14:43.135 --> 00:14:44.778
+entonces en este caso
+
+00:14:46.981 --> 00:14:49.084
+dado que voy a usar el output enable
+además
+
+00:14:51.408 --> 00:14:52.249
+el
+
+00:14:53.832 --> 00:14:59.379
+no tengo problema en usarlo en el chip de
+abajo y en los de arriba pero para el chip
+
+00:14:59.419 --> 00:15:05.125
+del medio tengo que hacer una adaptación
+que es agregarle el output enable al final
+
+00:15:05.486 --> 00:15:12.154
+porque al haber puesto este multiplexor
+este conjunto de compuertas aunque yo
+
+00:15:12.294 --> 00:15:15.638
+ponga el output enable en cero en este
+chip
+
+00:15:16.563 --> 00:15:20.771
+que lo que va a hacer es que todas las
+salidas queden en tercer estado, las
+
+00:15:20.851 --> 00:15:25.680
+salidas de ese 0 a ese 7 no van a estar en
+tercer estado, dado que las compuertas
+
+00:15:26.221 --> 00:15:28.586
+siempre tienen un nivel lógico 0 o 1.
+
+00:15:29.908 --> 00:15:36.140
+Entonces, vamos a modificar esta salida y
+le vamos a agregar compuertas tercer
+
+00:15:36.221 --> 00:15:37.002
+estado 0.
+
+00:15:47.748 --> 00:15:49.511
+Todas controladas por el mismo
+
+00:15:56.802 --> 00:15:57.022
+OE.
+
+00:15:59.727 --> 00:16:04.193
+Y estas salidas de ese 0 hasta ese 7
+
+00:16:06.036 --> 00:16:08.841
+ya están en condiciones de ser integradas
+con el resto.
+
+00:16:10.543 --> 00:16:11.966
+Y ahora el OE
+
+00:16:13.688 --> 00:16:16.152
+que teníamos lo vamos a poner en...
+
+00:16:16.486 --> 00:16:20.312
+A positivo, a BCC.
+
+00:16:20.332 --> 00:16:25.880
+Eso es porque lo que va a controlar
+realmente la salida va a ser el OE que
+
+00:16:25.920 --> 00:16:26.861
+acabamos de generar.
+
+00:16:32.149 --> 00:16:35.694
+Entonces en este chip el OE va a quedar
+siempre habilitado.
+
+00:16:36.295 --> 00:16:43.506
+Y se va, lo vamos a elegir luego con las
+compuertas 3-state que pusimos al final.
+
+00:16:43.756 --> 00:16:46.862
+Bueno, entonces vamos a ir
+
+00:16:49.566 --> 00:16:53.734
+diagramando cómo vamos a ir eligiendo los
+chips.
+
+00:16:55.998 --> 00:16:58.522
+Dijimos que la mitad de los datos están
+abajo, entonces
+
+00:17:03.411 --> 00:17:04.633
+cuando OE...
+
+00:17:12.646 --> 00:17:15.809
+cuando A12 mejor dicho vale 1
+
+00:17:17.411 --> 00:17:18.952
+se va a habilitar el OE
+
+00:17:21.995 --> 00:17:26.720
+de la ROM de abajo y entonces estas de
+arriba tienen que quedar deshabilitadas
+
+00:17:37.050 --> 00:17:42.535
+es decir que acá A12 va a ir negado
+
+00:17:43.983 --> 00:17:46.546
+y en el OE de la de arriba también va a ir
+negado
+
+00:18:01.425 --> 00:18:02.887
+bien esto significa que cuando
+
+00:18:05.130 --> 00:18:06.292
+la entrada 12 vale 1
+
+00:18:08.515 --> 00:18:11.138
+solo este chip está funcionando
+
+00:18:11.776 --> 00:18:13.559
+Y estos dos chips están apagados.
+
+00:18:13.999 --> 00:18:19.228
+Uno porque están cortadas las triestays
+del final y el otro porque sus salidas
+
+00:18:19.268 --> 00:18:20.870
+están deshabilitadas por el OE.
+
+00:18:22.693 --> 00:18:23.374
+Bien, ahora,
+
+00:18:25.057 --> 00:18:30.866
+cuando A12 vale 0, este chip está
+deshabilitado, o sea, sus salidas quedan
+
+00:18:30.886 --> 00:18:31.727
+en tercer estado.
+
+00:18:31.747 --> 00:18:31.767
+Y
+
+00:18:34.051 --> 00:18:38.678
+de estos dos, en principio, quedan los dos
+con...
+
+00:18:39.012 --> 00:18:44.119
+quedan las dos habilitadas pero eso no
+puede suceder dado que nosotros vamos a
+
+00:18:44.199 --> 00:18:45.661
+integrar las tres salidas
+
+00:18:47.324 --> 00:18:53.072
+a la vez entonces tenemos que usar otro
+valor que en este caso va a ser A11 para
+
+00:18:53.132 --> 00:18:59.861
+elegir entre esta ROM y los chips de
+arriba entonces lo que vamos a hacer es
+
+00:18:59.881 --> 00:19:00.142
+poner
+
+00:19:04.228 --> 00:19:07.332
+A11 negado arriba
+
+00:19:08.543 --> 00:19:09.725
+y A11 directo
+
+00:19:14.492 --> 00:19:15.654
+en el AND de abajo.
+
+00:19:16.616 --> 00:19:23.206
+Entonces, si A12 vale 0, ahora lo que va a
+definir si se elige este chip o el de
+
+00:19:23.246 --> 00:19:25.069
+arriba va a ser A11.
+
+00:19:25.870 --> 00:19:30.918
+Si A11 vale 1, se va a elegir este de acá
+del medio.
+
+00:19:31.399 --> 00:19:35.165
+Si A11 vale 0, se va a elegir el chip de
+arriba.
+
+00:19:35.185 --> 00:19:36.407
+O sea, los dos de arriba.
+
+00:19:39.222 --> 00:19:45.170
+Bueno, entonces con eso ya uso todos los
+valores de entrada desde A0, A1
+
+00:19:46.472 --> 00:19:47.313
+hasta A12.
+
+00:19:49.777 --> 00:19:54.884
+Los estoy usando para direccionar las
+memorias y además elegir los chips.
+
+00:19:57.187 --> 00:19:57.508
+Además,
+
+00:19:59.070 --> 00:20:01.053
+la entrada OE también tiene que estar
+
+00:20:07.021 --> 00:20:07.862
+funcional.
+
+00:20:09.597 --> 00:20:15.122
+Esto va a ser para los tres chips, es
+decir que si el O de afuera me
+
+00:20:16.463 --> 00:20:19.986
+ponen el OE en cero, todos los chips
+tienen que estar deshabilitados.
+
+00:20:20.947 --> 00:20:22.208
+Acá vamos a poner OE,
+
+00:20:24.510 --> 00:20:24.910
+OE
+
+00:20:26.391 --> 00:20:29.594
+y OE.
+
+00:20:29.614 --> 00:20:30.935
+Por otro lado el chip select
+
+00:20:32.497 --> 00:20:33.658
+lo vamos a poner directo
+
+00:20:37.321 --> 00:20:38.642
+para cada caso.
+
+00:20:41.069 --> 00:20:43.471
+Recuerden que el chip select lo que hacía
+era
+
+00:20:46.615 --> 00:20:50.358
+poner en cero el valor de las salidas.
+
+00:20:51.680 --> 00:20:58.707
+Entonces, si yo tengo el OE habilitado y
+el chip select en cero, eso significa que
+
+00:20:58.747 --> 00:21:03.091
+estas salidas van a valer cero, estas
+salidas van a valer cero, por lo tanto la
+
+00:21:03.151 --> 00:21:07.195
+salida de la compuerta va a ser en cero y
+estas también van a ser cero.
+
+00:21:09.200 --> 00:21:12.464
+Bueno, entonces acá ya tengo el OE
+funcional, el chip select
+
+00:21:14.968 --> 00:21:21.136
+funcional, todas las direcciones
+controlando, como decía, el
+
+00:21:21.156 --> 00:21:23.639
+direccionamiento y cuál chip va a ser
+elegido.
+
+00:21:25.462 --> 00:21:26.483
+Y lo único que queda es
+
+00:21:28.546 --> 00:21:35.255
+unirlos, las salidas, que en realidad yo
+ya por el nombre las tengo unidas.
+
+00:21:35.275 --> 00:21:35.335
+Acá
+
+00:21:36.777 --> 00:21:38.920
+vamos a tener C0, C1...
+
+00:21:39.760 --> 00:21:40.160
+hasta
+
+00:21:41.522 --> 00:21:43.103
+S6 y S7
+
+00:21:44.505 --> 00:21:45.105
+recuerden que
+
+00:21:47.147 --> 00:21:49.850
+el poner S0 acá significa que
+
+00:21:51.071 --> 00:21:55.636
+lo voy a hacer gráfico que el cable que
+representa S0
+
+00:21:57.658 --> 00:21:59.420
+efectivamente viene para acá
+
+00:22:03.264 --> 00:22:07.388
+este S0 se une al mismo cable y el S0
+
+00:22:09.612 --> 00:22:10.754
+de la ROM de arriba
+
+00:22:12.997 --> 00:22:14.159
+forma parte de ese cable
+
+00:22:16.563 --> 00:22:19.227
+eso por haberle puesto el mismo nombre S0
+
+00:22:21.851 --> 00:22:25.276
+lo mismo va a pasar con S1 y con S7 con
+todas
+
+00:22:26.638 --> 00:22:30.945
+lo hago así utilizando nombres para no
+tener que dibujar todos los cables voy a
+
+00:22:30.985 --> 00:22:31.926
+hacer un ejemplo más
+
+00:22:34.350 --> 00:22:35.552
+con S7
+
+00:22:42.451 --> 00:22:46.077
+Este es el cable de S7 que se une con la
+salida
+
+00:22:47.420 --> 00:22:50.224
+de este chip y con esta salida.
+
+00:22:58.158 --> 00:23:03.447
+Bien, y con eso queda finalizado el
+ejercicio 7 del práctico 4.
+

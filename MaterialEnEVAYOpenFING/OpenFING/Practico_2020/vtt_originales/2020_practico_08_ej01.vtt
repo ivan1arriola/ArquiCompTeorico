@@ -1,0 +1,1677 @@
+WEBVTT
+
+00:00:00.352 --> 00:00:00.933
+Buenos días.
+
+00:00:01.535 --> 00:00:08.550
+Hoy vamos a hacer el ejercicio 1 del
+práctico 9 de recursión en 8086.
+
+00:00:08.690 --> 00:00:14.644
+Este ejercicio no es complicado, pero
+tiene una letra bastante larga.
+
+00:00:14.664 --> 00:00:14.704
+Lo
+
+00:00:16.728 --> 00:00:17.550
+voy a leer.
+
+00:00:18.830 --> 00:00:22.074
+Y acá está el programita que nos piden
+hacer.
+
+00:00:23.535 --> 00:00:28.661
+Dice, se dispone de una lista enlazada de
+caracteres representada mediante un
+
+00:00:28.681 --> 00:00:29.141
+arreglo.
+
+00:00:30.002 --> 00:00:34.707
+Cada elemento del arreglo contiene un
+carácter y el índice dentro de ese arreglo
+
+00:00:35.248 --> 00:00:36.970
+del siguiente elemento de la lista.
+
+00:00:38.151 --> 00:00:42.896
+La lista vacía se representará mediante un
+índice con valor negativo.
+
+00:00:42.916 --> 00:00:47.301
+O sea, cuando termina es porque el índice
+tiene un valor negativo.
+
+00:00:48.513 --> 00:00:53.504
+Específicamente la variable lista se
+define mediante esta declaración que es un
+
+00:00:53.544 --> 00:01:00.378
+estructurado llamado ítem que tiene un
+carácter y un short a siguiente.
+
+00:01:00.799 --> 00:01:01.641
+Y luego tenemos un
+
+00:01:03.705 --> 00:01:06.792
+arreglo llamado lista de n elementos.
+
+00:01:07.396 --> 00:01:14.484
+Entonces acá, antes de ver la rutina que
+queremos hacer, vamos
+
+00:01:14.624 --> 00:01:18.828
+a ver un poquito la estructura esta, cómo
+es que está en memoria.
+
+00:01:19.929 --> 00:01:20.710
+Cada elemento
+
+00:01:22.132 --> 00:01:23.814
+ocupa tres bytes.
+
+00:01:23.834 --> 00:01:25.155
+Un byte para el carácter.
+
+00:01:29.680 --> 00:01:30.321
+Y dos bytes
+
+00:01:33.744 --> 00:01:34.365
+para...
+
+00:01:35.240 --> 00:01:41.709
+indicar el siguiente índice dentro del
+arreglo entonces acá yo puse supónganse
+
+00:01:41.769 --> 00:01:48.658
+que en la memoria para cierto segmento a
+partir del desplazamiento 1000 por ejemplo
+
+00:01:48.698 --> 00:01:50.841
+arranca la lista
+
+00:01:53.224 --> 00:01:57.390
+entonces el ítem de 0 ocupa las primeras
+tres posiciones
+
+00:01:58.872 --> 00:02:03.238
+de memoria a partir de esa dirección donde
+acá está el carácter
+
+00:02:04.349 --> 00:02:06.411
+y acá está el índice al siguiente
+elemento.
+
+00:02:07.732 --> 00:02:12.977
+Luego viene ítem D1, que también ocupa
+tres lugares, luego ítem D2, que también
+
+00:02:12.997 --> 00:02:17.701
+ocupa tres lugares, ítem D3 y así
+sucesivamente hasta completar los n
+
+00:02:17.721 --> 00:02:18.222
+elementos.
+
+00:02:18.682 --> 00:02:22.646
+Entonces, ¿uno cómo haría una cadena con
+esta estructura?
+
+00:02:22.846 --> 00:02:29.532
+Bueno, por ejemplo, puedo tener que
+arranco en el ítem D0 y tengo
+
+00:02:29.872 --> 00:02:32.955
+una letra, por ejemplo la H,
+
+00:02:34.420 --> 00:02:38.428
+Y luego en el índice indico dónde continúa
+esta cadena.
+
+00:02:38.629 --> 00:02:40.493
+Por ejemplo, podría ser la posición 4.
+
+00:02:40.633 --> 00:02:48.149
+Entonces, si yo quiero que mi estructura
+de lista represente la
+
+00:02:48.470 --> 00:02:49.372
+frase hola,
+
+00:02:52.418 --> 00:02:55.264
+en la posición 4 tendría que poner la
+hola.
+
+00:02:57.370 --> 00:03:03.578
+y supónganse que yo digo que ahora sigue
+en la posición 2 en la posición 2 estaría
+
+00:03:03.838 --> 00:03:04.599
+la L
+
+00:03:06.882 --> 00:03:13.891
+y supónganse que en la 1 está la A y
+
+00:03:13.951 --> 00:03:16.915
+como acá termina pondría un valor negativo
+
+00:03:17.283 --> 00:03:20.025
+que dice que es lo que indica el fin de la
+cadena.
+
+00:03:20.406 --> 00:03:21.847
+Por ejemplo, menos 1.
+
+00:03:23.088 --> 00:03:29.714
+Entonces, esta estructura me permite
+mantener un orden de los elementos a
+
+00:03:29.754 --> 00:03:31.095
+partir de los índices.
+
+00:03:31.115 --> 00:03:37.001
+O sea que yo voy obteniendo el dato a
+partir del campo C y el siguiente elemento
+
+00:03:37.041 --> 00:03:39.903
+en la lista a partir del campo siguiente.
+
+00:03:40.464 --> 00:03:45.709
+Si arranco en este ejemplito en la
+posición 0 tendría una H, luego tengo que
+
+00:03:45.749 --> 00:03:47.290
+ir a la posición 4
+
+00:03:47.270 --> 00:03:49.875
+Tengo la O, luego la posición 2,
+
+00:03:51.939 --> 00:03:56.307
+tengo la L y luego a la posición 1 y tengo
+la A.
+
+00:03:56.948 --> 00:04:01.537
+Y como ahí dice "-1", ahí terminaría ese
+string y quedaría hola.
+
+00:04:05.264 --> 00:04:06.326
+Bien, entonces
+
+00:04:07.608 --> 00:04:10.273
+tenemos esta función que nos dan ya.
+
+00:04:10.490 --> 00:04:15.679
+Implementada en alto nivel que se llama
+construir cadena, que construye una cadena
+
+00:04:15.719 --> 00:04:21.109
+de caracteres representada de acuerdo a la
+convención del lenguaje C, o sea, aquí Z
+
+00:04:21.129 --> 00:04:28.142
+es una secuencia de caracteres terminada
+por el código nulo, barra cero
+
+00:04:28.302 --> 00:04:28.903
+o nulo.
+
+00:04:32.242 --> 00:04:39.229
+y carga es en el buffer ese de destino el
+contenido de la lista o sea tiene que
+
+00:04:39.309 --> 00:04:43.573
+seguir la secuencia e ir copiando los
+valores la rutina se llama construir
+
+00:04:43.633 --> 00:04:46.276
+cadena recibe un índice y
+
+00:04:47.517 --> 00:04:48.558
+el buffer de destino y
+
+00:04:51.902 --> 00:04:54.124
+vamos a ver que es una función recursiva
+lo que hace es
+
+00:04:55.606 --> 00:05:02.012
+se fija si el índice es menor a cero en
+ese caso guarda en el buffer
+
+00:05:04.068 --> 00:05:07.351
+carácter de fin de cadena, el barra cero.
+
+00:05:08.953 --> 00:05:09.373
+Esto es
+
+00:05:11.796 --> 00:05:12.557
+el paso base
+
+00:05:15.820 --> 00:05:16.520
+de la recursión.
+
+00:05:18.082 --> 00:05:21.405
+Si no estoy en el paso base, que es cuando
+terminé de recorrer la cadena, es porque
+
+00:05:21.445 --> 00:05:23.507
+voy a estar en el paso recursivo.
+
+00:05:23.528 --> 00:05:30.254
+En ese caso copio en la dirección apuntada
+por buffer el contenido del
+
+00:05:31.175 --> 00:05:32.016
+carácter
+
+00:05:33.397 --> 00:05:37.982
+de la lista en la posición índice.
+
+00:05:39.864 --> 00:05:46.412
+Y llama recursivamente a sí misma,
+pasándole ahora como índice el
+
+00:05:47.793 --> 00:05:48.394
+siguiente
+
+00:05:50.556 --> 00:05:51.518
+del elemento actual.
+
+00:05:51.778 --> 00:05:57.244
+O sea, se fija en lista de índice, el
+campo siguiente tiene
+
+00:05:57.983 --> 00:06:02.990
+el siguiente índice que debo tratar y
+ahora la posición donde tiene que grabar
+
+00:06:03.010 --> 00:06:07.316
+el carácter que va a procesar es en la
+posición buffer más uno.
+
+00:06:08.658 --> 00:06:10.681
+Entonces si yo en este mismo ejemplito
+
+00:06:12.223 --> 00:06:13.665
+tengo esto en la memoria y
+
+00:06:15.628 --> 00:06:15.949
+tengo
+
+00:06:17.991 --> 00:06:20.074
+por acá arranca mi buffer, supónganse
+
+00:06:24.180 --> 00:06:25.442
+el buffer arranca acá
+
+00:06:27.532 --> 00:06:32.479
+Se llamaría construir cadena inicialmente
+pasándole 0 como índice y
+
+00:06:34.101 --> 00:06:35.603
+buffer como la posición.
+
+00:06:35.643 --> 00:06:39.389
+Supongamos que esa es la posición 0x2000.
+
+00:06:44.075 --> 00:06:48.962
+Índice es 0, así que no es menor a 0, así
+que va a ser el paso recursivo.
+
+00:06:49.463 --> 00:06:54.670
+Va a poner en buffer el contenido de la
+posición 0
+
+00:06:55.612 --> 00:06:58.435
+Acá voy a ir poniendo cuánto vale índice
+en este momento.
+
+00:07:01.198 --> 00:07:02.659
+Índice en este momento vale 0.
+
+00:07:03.460 --> 00:07:09.606
+El carácter en la posición 0 de este
+arreglo es la h y lo pongo en buffer.
+
+00:07:10.867 --> 00:07:12.889
+Entonces acá va a poner una h.
+
+00:07:15.112 --> 00:07:19.576
+Luego va a llamar recursivamente a la
+función pasándole el siguiente.
+
+00:07:20.077 --> 00:07:23.340
+El siguiente para el índice 0 es 4.
+
+00:07:24.367 --> 00:07:27.091
+entonces se llama la rutina ahora
+
+00:07:28.813 --> 00:07:33.760
+pasándole 4 como índice y moviendo un
+lugar el buffer o sea
+
+00:07:37.786 --> 00:07:39.528
+poniendo esta ubicación
+
+00:07:41.471 --> 00:07:42.552
+cuando vale 4
+
+00:07:43.954 --> 00:07:45.457
+se fija en la posición 4
+
+00:07:47.299 --> 00:07:49.362
+el siguiente índice es 2
+
+00:07:49.595 --> 00:07:54.141
+así que no es menor a 0, por lo tanto
+copia el carácter que es una O y lo pone
+
+00:07:54.161 --> 00:07:54.462
+acá.
+
+00:07:56.144 --> 00:08:02.653
+Nuevamente se fija cuál es el siguiente,
+el siguiente dice que es 2, así que se
+
+00:08:02.673 --> 00:08:07.860
+llama recursivamente la función, ahora
+pasándole 2 como índice y corre otro
+
+00:08:07.920 --> 00:08:10.283
+lugar, buffer, lo pone acá.
+
+00:08:12.226 --> 00:08:13.487
+El índice en 2
+
+00:08:17.172 --> 00:08:19.095
+no es menor a 0,
+
+00:08:20.780 --> 00:08:23.524
+Así que copio el valor, que es una L,
+
+00:08:26.108 --> 00:08:26.709
+y lo pone acá.
+
+00:08:30.374 --> 00:08:30.454
+Y
+
+00:08:31.916 --> 00:08:33.258
+el siguiente ítem es 1.
+
+00:08:35.021 --> 00:08:38.947
+Se llama recursivamente otra vez,
+corriendo otra vez un lugar buffer.
+
+00:08:40.088 --> 00:08:43.914
+Ahora en la posición 1, que no es menor a
+0, así que de vuelta estoy en el paso
+
+00:08:43.974 --> 00:08:48.120
+recursivo, es una A, así que copio la A.
+
+00:08:51.290 --> 00:08:58.176
+y ahora índice es menos 1 se vuelve a
+llamar a la rutina recursivamente pero
+
+00:08:58.256 --> 00:09:03.881
+ahora pasándole menos 1 como índice así
+que ahora si entra en el paso base porque
+
+00:09:03.981 --> 00:09:08.325
+índice es menor a 0 por lo tanto guardan
+el buffer que lo había corrido también un
+
+00:09:08.365 --> 00:09:09.666
+barra cero y
+
+00:09:14.971 --> 00:09:19.255
+se va y retorna y cuando retorna vuelve de
+la recursión
+
+00:09:19.673 --> 00:09:23.820
+que no tiene nada más para hacer, que
+retorna, que retorna, que retorna, que
+
+00:09:23.900 --> 00:09:25.924
+retorna y que al final termina y
+
+00:09:27.266 --> 00:09:32.876
+terminamos teniendo el string hola
+terminado en barra cero a partir del
+
+00:09:32.936 --> 00:09:33.296
+buffer.
+
+00:09:35.620 --> 00:09:35.721
+Bien.
+
+00:09:35.741 --> 00:09:38.485
+Entonces lo que nos piden es compilar esta
+función
+
+00:09:41.611 --> 00:09:42.833
+en assembler de 8086.
+
+00:09:43.173 --> 00:09:44.736
+Recuerden tener la cartilla.
+
+00:09:45.863 --> 00:09:49.667
+Y nos dan los siguientes datos sobre cómo
+se pasan los parámetros, estos parámetros.
+
+00:09:50.808 --> 00:09:53.892
+Nos dicen que el parámetro índice lista
+
+00:09:56.875 --> 00:10:02.701
+se pasa en el registro BX y la variable
+lista está apuntada por DSSI.
+
+00:10:03.282 --> 00:10:07.026
+O sea, la variable lista, que arranca acá,
+
+00:10:10.810 --> 00:10:13.052
+está en DSSI.
+
+00:10:17.234 --> 00:10:18.015
+El índice
+
+00:10:19.376 --> 00:10:23.239
+con el que arranco se guarda en BX.
+
+00:10:23.339 --> 00:10:27.603
+Entonces acá vemos cómo podría ser una
+llamada.
+
+00:10:27.803 --> 00:10:28.524
+Por acá tengo
+
+00:10:29.845 --> 00:10:31.446
+definido mi buffer en algún lado.
+
+00:10:32.227 --> 00:10:34.069
+Esta es la parte de definición de datos.
+
+00:10:34.089 --> 00:10:37.832
+Y por acá arranca el que llama, el main,
+digamos.
+
+00:10:40.955 --> 00:10:44.017
+Que carga en BX un valor inicial para
+índice.
+
+00:10:44.037 --> 00:10:47.140
+En el ejemplito que puse arrancaría en 0
+el índice.
+
+00:10:48.368 --> 00:10:52.894
+carga momentáneamente en AX el offset de
+buffer,
+
+00:10:54.917 --> 00:10:57.160
+porque no se puede pushear una constante.
+
+00:10:58.241 --> 00:11:01.425
+Ahora sí lo pushea porque el
+desplazamiento se
+
+00:11:03.288 --> 00:11:08.475
+pasa por la pila, el parámetro buffer
+destino se pasa en la pila como un
+
+00:11:08.515 --> 00:11:14.843
+desplazamiento respecto al segmento
+apuntado por S y la función no retira este
+
+00:11:14.923 --> 00:11:16.165
+parámetro del stack.
+
+00:11:16.702 --> 00:11:20.405
+Entonces se llama, cuando quiero llamar a
+la rutina a construir cadena, cuando
+
+00:11:20.505 --> 00:11:23.448
+vuelvo tengo que retirar el parámetro del
+stack.
+
+00:11:23.748 --> 00:11:30.834
+Porque la convención para este ejercicio
+es que este desplazamiento se
+
+00:11:30.954 --> 00:11:35.678
+pasa por el stack y la rutina no lo retira
+del stack.
+
+00:11:35.899 --> 00:11:38.701
+El encargado de retirarlo del stack es el
+llamador.
+
+00:11:42.004 --> 00:11:45.747
+Así que una llamada a la función se
+realiza mediante los siguientes pasos.
+
+00:11:46.098 --> 00:11:49.963
+Se asigna el valor del parámetro índice
+lista al registro BX.
+
+00:11:51.104 --> 00:11:55.829
+Se coloca buffer destino, desplazamiento
+con respecto a S, en el tope de la pila.
+
+00:11:56.510 --> 00:11:57.451
+Son estas dos instrucciones.
+
+00:11:58.092 --> 00:12:03.258
+Se llama a la rutina construir cadena y
+una vez que terminó se retira el parámetro
+
+00:12:04.499 --> 00:12:05.601
+buffer destino de la pila.
+
+00:12:05.921 --> 00:12:08.364
+O sea, se hace un pop para quitarlo.
+
+00:12:10.546 --> 00:12:15.312
+Así que vamos a compilar esto en 8086.
+
+00:12:20.050 --> 00:12:24.234
+Y no me dicen nada sobre si tengo o no que
+preservar los registros.
+
+00:12:24.274 --> 00:12:27.817
+Este programa
+
+00:12:29.278 --> 00:12:30.520
+lo que tiene es que
+
+00:12:31.841 --> 00:12:38.487
+una vez que se llama a la función
+recursiva, cuando vuelve no hace nada más.
+
+00:12:40.529 --> 00:12:46.114
+Por lo tanto, eso me da ciertas libertades
+y no tengo por qué mantener todo el
+
+00:12:46.194 --> 00:12:48.336
+contexto, si no quiero.
+
+00:12:48.805 --> 00:12:50.127
+porque después no voy a hacer nada.
+
+00:12:50.207 --> 00:12:55.395
+Si no me piden explícitamente que tengo
+que mantener todos los registros, bueno,
+
+00:12:55.415 --> 00:12:56.436
+decido yo qué hago.
+
+00:12:56.917 --> 00:13:00.122
+Tengan siempre cuidado cuando no mantienen
+el contexto
+
+00:13:02.044 --> 00:13:06.591
+que no vayan a corromper un registro que
+después lo van a usar más adelante.
+
+00:13:09.375 --> 00:13:11.498
+Así que vamos viendo.
+
+00:13:11.518 --> 00:13:14.903
+Acá voy a ir escribiendo el programa y
+podemos ir viendo lo que hay en la
+
+00:13:14.963 --> 00:13:15.364
+memoria,
+
+00:13:17.307 --> 00:13:18.188
+en la pila.
+
+00:13:20.463 --> 00:13:22.947
+a medida que se va ejecutando el programa.
+
+00:13:25.592 --> 00:13:28.917
+Así que vamos a suponer que por acá está
+el stack.
+
+00:13:28.937 --> 00:13:31.241
+Por acá arriba están las direcciones más
+altas de memoria.
+
+00:13:33.264 --> 00:13:34.807
+Por acá están las direcciones más bajas.
+
+00:13:41.859 --> 00:13:46.226
+Y por acá arranca el stack que va para
+abajo.
+
+00:13:46.246 --> 00:13:46.707
+Bien.
+
+00:13:53.993 --> 00:13:57.958
+Entonces, bueno, por acá voy a escribir el
+programita.
+
+00:13:57.978 --> 00:13:59.740
+Es construir cadena.
+
+00:14:08.030 --> 00:14:13.417
+Proc.
+
+00:14:13.437 --> 00:14:15.439
+Cuando me llaman ponen el offset
+
+00:14:18.022 --> 00:14:18.803
+del buffer.
+
+00:14:23.879 --> 00:14:24.520
+el offset
+
+00:14:27.543 --> 00:14:28.924
+del buffer y hacen el call.
+
+00:14:29.044 --> 00:14:30.886
+O sea que por acá está la dirección de
+
+00:14:36.291 --> 00:14:36.732
+retorno.
+
+00:14:42.217 --> 00:14:43.018
+El stack pointer
+
+00:14:44.479 --> 00:14:47.482
+entonces cuando arranca la primera vez mi
+rutina está apuntando por aquí.
+
+00:14:48.984 --> 00:14:52.127
+Recuerden que va bajando el stack pointer
+a medida que hago push y cuando hago pop
+
+00:14:52.467 --> 00:14:53.228
+lo recupero.
+
+00:14:55.773 --> 00:14:59.240
+Y bueno, lo primero que me pide es
+
+00:15:04.830 --> 00:15:07.515
+preguntar si el índice es menor a cero.
+
+00:15:07.655 --> 00:15:09.399
+En ese caso tengo que poner
+
+00:15:12.404 --> 00:15:13.146
+buffer en cero.
+
+00:15:14.568 --> 00:15:16.532
+Para poder acceder a buffer...
+
+00:15:16.782 --> 00:15:20.087
+Lo que pasa es que necesito obtener este
+dato que está acá.
+
+00:15:20.908 --> 00:15:22.711
+Que está un lugar arriba
+
+00:15:24.032 --> 00:15:26.136
+en el stack.
+
+00:15:26.156 --> 00:15:28.499
+Entonces, lo que voy a hacer
+
+00:15:30.181 --> 00:15:30.742
+es retirar
+
+00:15:36.951 --> 00:15:40.757
+la dirección de retorno en algún registro
+temporal, en AX.
+
+00:15:40.777 --> 00:15:43.060
+Y...
+
+00:15:44.440 --> 00:15:47.425
+retirar el desplazamiento del buffer
+
+00:15:48.967 --> 00:15:54.957
+del stack.
+
+00:15:54.977 --> 00:15:55.498
+Por ejemplo,
+
+00:15:56.700 --> 00:15:57.061
+en DI.
+
+00:15:57.882 --> 00:15:59.144
+Entonces, en DI
+
+00:16:00.727 --> 00:16:03.411
+tengo el desplazamiento del buffer.
+
+00:16:10.883 --> 00:16:14.887
+Pero la letra me dice que no tengo que
+retirar los parámetros del stack.
+
+00:16:15.308 --> 00:16:18.631
+Así que los vuelvo a colocar otra vez y
+dejo todo como estaba.
+
+00:16:19.212 --> 00:16:23.096
+Porque explícitamente me piden que no
+retire los parámetros del stack.
+
+00:16:23.156 --> 00:16:26.460
+Así que lo único que hago es lo saco
+momentáneamente para obtener el valor.
+
+00:16:26.480 --> 00:16:29.743
+En AX momentáneamente está la dirección de
+retorno.
+
+00:16:29.783 --> 00:16:33.707
+En DI ahora tengo el desplazamiento del
+buffer.
+
+00:16:34.909 --> 00:16:36.250
+Y dejo todo como estaba.
+
+00:16:37.495 --> 00:16:41.279
+Esto lo sacó y volvió SP, quedó apuntando
+hasta acá.
+
+00:16:42.060 --> 00:16:46.344
+Porque dice pop a X, pop de Y.
+
+00:16:46.364 --> 00:16:47.866
+Y ahora los vuelvo a colocar otra vez.
+
+00:16:48.787 --> 00:16:49.167
+Push de Y.
+
+00:16:50.008 --> 00:16:51.810
+Recuerden que sea esto en orden inverso.
+
+00:16:52.271 --> 00:16:53.953
+Push de Y, push
+
+00:16:56.555 --> 00:16:57.056
+a X.
+
+00:16:58.397 --> 00:17:03.823
+Así que esto deja todo el stack
+exactamente como estaba, pero...
+
+00:17:04.023 --> 00:17:06.286
+En DI tengo el desplazamiento al buffer.
+
+00:17:06.507 --> 00:17:17.383
+En AX tengo la dirección de retorno, pero
+esa igual no importa.
+
+00:17:17.403 --> 00:17:19.326
+Bueno, entonces ahora sí puedo
+
+00:17:20.949 --> 00:17:21.870
+compilar esta parte.
+
+00:17:22.511 --> 00:17:23.693
+Si índice es menor a cero.
+
+00:17:24.734 --> 00:17:27.178
+En BX tengo índice.
+
+00:17:27.631 --> 00:17:29.314
+Porque eso era parte de la llamada.
+
+00:17:29.374 --> 00:17:31.498
+No puedo tocar BX porque en BX está el
+índice.
+
+00:17:31.518 --> 00:17:33.180
+O sea, no lo podría romper.
+
+00:17:33.201 --> 00:17:35.785
+Lo que puedo hacer ahora acá entonces es
+comparar CMP,
+
+00:17:38.009 --> 00:17:40.473
+BX, 0.
+
+00:17:41.635 --> 00:17:44.300
+Y quiero que si es mayor o igual,
+
+00:17:46.083 --> 00:17:47.685
+entrar al paso recursivo.
+
+00:17:47.705 --> 00:17:49.268
+Y si es menor, 0.
+
+00:17:50.075 --> 00:17:51.877
+hacer esto.
+
+00:17:51.917 --> 00:17:57.562
+Entonces voy a escribir si es mayor o
+igual salto a esta parte, así puedo
+
+00:17:57.582 --> 00:17:59.003
+escribir este código directo.
+
+00:18:03.607 --> 00:18:05.329
+j, g, el c.
+
+00:18:09.793 --> 00:18:10.173
+Así que
+
+00:18:12.135 --> 00:18:17.020
+si es menor es porque estoy en el paso
+base, en ese caso tengo que poner en el
+
+00:18:17.200 --> 00:18:19.542
+buffer el carácter cero.
+
+00:18:20.028 --> 00:18:25.294
+Eso lo hago accediendo a memoria, MOV.
+
+00:18:25.314 --> 00:18:27.116
+El buffer está en el segmento ES.
+
+00:18:30.901 --> 00:18:31.842
+Y el desplazamiento,
+
+00:18:33.764 --> 00:18:36.567
+tengo que grabar un byte, así que tengo
+que indicarle que es un byte.
+
+00:18:37.668 --> 00:18:38.509
+MOV byte
+
+00:18:40.191 --> 00:18:44.396
+PTR de ES, dos puntos,
+
+00:18:46.058 --> 00:18:46.879
+BX.
+
+00:18:49.492 --> 00:18:55.138
+Eso estaría grabando esto.
+
+00:18:55.178 --> 00:18:59.543
+Tengo que indicar el byte PTR porque hay
+ambigüedad en este caso y tengo que
+
+00:18:59.603 --> 00:19:04.429
+indicar si quiero grabar una palabra de
+contenido cero o un byte de contenido
+
+00:19:04.489 --> 00:19:04.649
+cero.
+
+00:19:04.669 --> 00:19:06.791
+En este caso es un byte de contenido cero.
+
+00:19:09.514 --> 00:19:10.275
+Una vez que hice eso
+
+00:19:12.117 --> 00:19:12.778
+puedo retornar.
+
+00:19:12.958 --> 00:19:14.180
+No hace nada más la rutina.
+
+00:19:14.500 --> 00:19:15.381
+Después de acá
+
+00:19:16.508 --> 00:19:18.972
+No hay nada más de código, así que puedo
+retornar.
+
+00:19:19.894 --> 00:19:24.962
+Cuando retorno, si estoy en ese caso, lo
+que haría es el red saca la dirección de
+
+00:19:25.022 --> 00:19:31.032
+retorno y deja el stack pointer apuntando
+al offset buffer para que lo quite el
+
+00:19:31.092 --> 00:19:31.493
+llamador.
+
+00:19:33.717 --> 00:19:36.281
+Si no, es porque estoy en el paso
+recursivo.
+
+00:19:36.662 --> 00:19:37.122
+Estoy aquí.
+
+00:19:38.244 --> 00:19:39.867
+En ese caso tengo que cargar...
+
+00:19:41.112 --> 00:19:43.194
+el carácter asociado al
+
+00:19:44.616 --> 00:19:46.077
+ítem índice de la lista.
+
+00:19:46.938 --> 00:19:51.142
+Para esto, en alto nivel se escribe así
+nomás, pero en bajo nivel tengo que
+
+00:19:51.222 --> 00:19:57.008
+calcular cuál es el desplazamiento
+respecto del comienzo de la lista hasta
+
+00:19:57.028 --> 00:20:03.455
+llegar a la posición lista de índice para
+luego poder conseguir C. Entonces para eso
+
+00:20:04.095 --> 00:20:07.879
+hay que tener en cuenta que cada ítem
+consume 3 bytes.
+
+00:20:08.973 --> 00:20:10.496
+Por eso eran estas direcciones.
+
+00:20:10.556 --> 00:20:12.740
+Suponiendo que arrancaban la dirección
+1000,
+
+00:20:14.503 --> 00:20:17.930
+ítem de 0 está a partir de la dirección
+1000.
+
+00:20:19.152 --> 00:20:22.398
+En la 1001 hay 2 bytes que está el
+siguiente índice.
+
+00:20:22.418 --> 00:20:27.328
+En la 1003 está lista de 1.
+
+00:20:27.368 --> 00:20:30.694
+Arranca el ítem 1 de la lista.
+
+00:20:32.581 --> 00:20:37.386
+En la 1006 arranca el ítem 2 de la lista.
+
+00:20:37.847 --> 00:20:39.248
+En la 1009 el ítem 3.
+
+00:20:39.349 --> 00:20:42.732
+O sea, cada ítem ocupa 3 posiciones.
+
+00:20:42.933 --> 00:20:50.501
+Por lo tanto, yo tengo que multiplicar
+índice por 3 para en bajo nivel obtener la
+
+00:20:50.561 --> 00:20:55.807
+dirección de comienzo del ítem y décimo.
+
+00:20:55.827 --> 00:21:02.014
+Y bueno, para eso puedo, por ejemplo,
+copiar
+
+00:21:03.800 --> 00:21:04.481
+en AX
+
+00:21:06.605 --> 00:21:08.108
+el valor del índice
+
+00:21:10.372 --> 00:21:14.820
+puedo correr un lugar a la izquierda el
+índice que está en BX
+
+00:21:16.283 --> 00:21:23.375
+SHL BX,1 corro un lugar a la izquierda
+
+00:21:23.395 --> 00:21:25.960
+o sea que ahora acá tengo índice por 2
+
+00:21:26.834 --> 00:21:33.762
+Si yo a eso le sumo ax, que tiene índice,
+estoy calculando índice por 3.
+
+00:21:34.743 --> 00:21:40.809
+Así que hago add bx,
+
+00:21:42.671 --> 00:21:44.013
+ax.
+
+00:21:44.213 --> 00:21:48.658
+Entonces ahora bx es igual a índice
+
+00:21:51.281 --> 00:21:51.922
+por 3.
+
+00:21:53.163 --> 00:21:54.985
+Y eso es lo que...
+
+00:21:55.707 --> 00:21:59.073
+me indica la dirección donde está el byte
+que quiero cargar.
+
+00:22:00.555 --> 00:22:05.845
+Como no puedo copiar de memoria a memoria,
+tengo que usar algún registro temporal.
+
+00:22:08.329 --> 00:22:10.272
+Por ejemplo, CL.
+
+00:22:16.844 --> 00:22:19.268
+Y la estructura
+
+00:22:19.906 --> 00:22:20.367
+Está
+
+00:22:21.649 --> 00:22:23.012
+en DSSI.
+
+00:22:23.814 --> 00:22:26.078
+Ahí es donde arranca y le voy a sumar BX.
+
+00:22:27.000 --> 00:22:27.400
+Así que
+
+00:22:30.887 --> 00:22:33.412
+BX más SI.
+
+00:22:33.452 --> 00:22:36.438
+Recuerden que DS es el segmento por
+defecto.
+
+00:22:37.680 --> 00:22:39.163
+Y esto es lo que tengo que copiar.
+
+00:22:40.185 --> 00:22:41.728
+Perdón, acá me equivoqué.
+
+00:22:42.451 --> 00:22:43.372
+Acá no es BX.
+
+00:22:44.815 --> 00:22:47.820
+Acá es DI.
+
+00:22:47.880 --> 00:22:51.586
+Porque el desplazamiento de buffer está en
+DI, no en BX.
+
+00:22:55.171 --> 00:22:58.777
+Ahora sí.
+
+00:22:58.797 --> 00:23:00.219
+Esta instrucción era esta.
+
+00:23:01.501 --> 00:23:04.887
+Pone nulo en el contenido de buffer.
+
+00:23:05.267 --> 00:23:07.050
+Entonces es en DI.
+
+00:23:07.070 --> 00:23:08.172
+Recuerden que...
+
+00:23:09.299 --> 00:23:10.901
+en DI de HelloSetDebuffer.
+
+00:23:11.842 --> 00:23:18.110
+Y entonces ahora sí, tengo que copiar MOV
+ES
+
+00:23:20.133 --> 00:23:26.521
+dos puntos DI coma CL.
+
+00:23:28.123 --> 00:23:33.690
+Eso termina de grabar en buffer, manda a
+grabar en buffer el contenido de
+
+00:23:34.992 --> 00:23:37.315
+lista de índice punto C.
+
+00:23:38.678 --> 00:23:41.401
+Y ahora lo que tengo que hacer es
+
+00:23:44.844 --> 00:23:51.191
+llamar a construir cadena con lista de
+índice, punto siguiente y buffer más uno.
+
+00:23:52.952 --> 00:23:54.014
+El índice
+
+00:23:58.718 --> 00:23:58.898
+es
+
+00:24:00.700 --> 00:24:03.403
+el que se tiene que poner en BX.
+
+00:24:05.273 --> 00:24:11.441
+Y buffer más uno es el que se pasa por
+stack.
+
+00:24:12.963 --> 00:24:15.206
+Así que grabo
+
+00:24:16.869 --> 00:24:17.710
+buffer más uno.
+
+00:24:22.056 --> 00:24:22.656
+Es inc
+
+00:24:29.926 --> 00:24:30.066
+de ahí.
+
+00:24:30.086 --> 00:24:30.166
+Ahí.
+
+00:24:30.186 --> 00:24:31.348
+Lo pulleo.
+
+00:24:38.517 --> 00:24:39.719
+Y ahora cargo
+
+00:24:42.242 --> 00:24:43.864
+en BX
+
+00:24:45.306 --> 00:24:46.307
+el próximo índice.
+
+00:24:51.113 --> 00:24:54.678
+Voy a hacer la misma llamada con el mismo
+orden, así que vamos a hacer el push
+
+00:24:54.738 --> 00:24:55.018
+después.
+
+00:24:55.979 --> 00:24:56.620
+Voy a poner acá
+
+00:24:58.322 --> 00:24:58.583
+MOV
+
+00:25:00.004 --> 00:25:00.705
+BX,
+
+00:25:02.327 --> 00:25:02.888
+coma.
+
+00:25:05.973 --> 00:25:08.756
+bx más si
+
+00:25:10.018 --> 00:25:10.919
+más 1.
+
+00:25:10.939 --> 00:25:13.321
+¿Por qué bx más si más 1?
+
+00:25:14.022 --> 00:25:18.767
+Porque ds dos puntos si es el comienzo
+
+00:25:20.349 --> 00:25:20.870
+de lista.
+
+00:25:25.335 --> 00:25:28.278
+ds dos puntos de si más bx
+
+00:25:29.579 --> 00:25:31.862
+es el comienzo del ítem
+
+00:25:32.635 --> 00:25:38.564
+que en el que estoy trabajando y si a eso
+le sumo 1 ahí estoy apuntando al siguiente
+
+00:25:38.624 --> 00:25:39.145
+índice.
+
+00:25:43.492 --> 00:25:44.032
+Y ahora sí
+
+00:25:46.997 --> 00:25:48.519
+voy a pushear
+
+00:25:49.781 --> 00:25:51.724
+el índice
+
+00:25:54.202 --> 00:26:00.358
+el desplazamiento de buffer que estaba en
+DI, al que fue incrementado, así que hago
+
+00:26:00.379 --> 00:26:03.507
+push DI y ahora sí puedo hacer el call
+
+00:26:05.432 --> 00:26:07.317
+a construir cadena.
+
+00:26:19.075 --> 00:26:25.926
+A la vuelta de la llamada recursiva tengo
+que quitar el parámetro del stack, porque
+
+00:26:25.946 --> 00:26:30.633
+la letra me dice que el llamador es el
+encargado de quitar el parámetro.
+
+00:26:31.294 --> 00:26:31.674
+Así que
+
+00:26:33.377 --> 00:26:36.822
+lo retiro haciendo un pop de i.
+
+00:26:37.884 --> 00:26:41.910
+Y después no tengo nada más, así que puedo
+retornar recta.
+
+00:26:45.518 --> 00:26:48.321
+Y acá terminaría la rutina.
+
+00:26:48.341 --> 00:27:01.673
+Construir.
+
+00:27:01.693 --> 00:27:06.938
+Entonces veamos cómo funcionaría con este
+ejemplito.
+
+00:27:08.299 --> 00:27:10.441
+Vamos a probar a ejecutarlo con este
+ejemplito.
+
+00:27:13.624 --> 00:27:14.985
+En BX...
+
+00:27:15.117 --> 00:27:16.479
+arranco poniendo 0
+
+00:27:17.781 --> 00:27:24.931
+que es donde arrancaba mi rutina así que
+podríamos decir que arranco con
+
+00:27:24.951 --> 00:27:25.471
+bx
+
+00:27:27.174 --> 00:27:33.142
+igual a 0 bueno pongo el offset de mi
+buffer
+
+00:27:40.612 --> 00:27:44.938
+lo guardo en el stack y hago call a
+construir cadena
+
+00:27:46.977 --> 00:27:52.368
+Mi rutina retira a x y retira en dy
+
+00:27:55.093 --> 00:27:55.774
+el buffer.
+
+00:27:55.794 --> 00:27:58.620
+Así que dy es igual
+
+00:28:00.043 --> 00:28:06.876
+a offset buffer.
+
+00:28:06.896 --> 00:28:08.800
+Y luego deja el stack como estaba.
+
+00:28:10.298 --> 00:28:15.345
+Compara bx con 0, si es mayor o igual va
+al else, que es lo que tiene que hacer
+
+00:28:15.465 --> 00:28:17.147
+porque todavía no llegamos al paso base.
+
+00:28:17.367 --> 00:28:23.576
+Así que salta al else, que me olvidé de
+ponerlo, así que eso es importante, pero
+
+00:28:23.596 --> 00:28:32.187
+el else va acá.
+
+00:28:32.207 --> 00:28:32.948
+Salta al else.
+
+00:28:34.177 --> 00:28:37.221
+El LC lo que hace es en AX poner BX.
+
+00:28:37.802 --> 00:28:40.166
+Eso fue lo que dijimos es el truquito para
+multiplicar por 3.
+
+00:28:41.388 --> 00:28:45.634
+Corro a la izquierda BX que multiplica por
+2 y le suma AX
+
+00:28:47.356 --> 00:28:48.137
+que tenía BX.
+
+00:28:48.178 --> 00:28:53.305
+O sea que en definitiva BX que es el
+índice termina quedando con índice por 3.
+
+00:28:54.907 --> 00:28:58.733
+Carga en CL el contenido de DS1.
+
+00:28:59.540 --> 00:29:04.506
+Dos puntos SI, que es donde arranca la
+lista, más el índice.
+
+00:29:04.526 --> 00:29:07.590
+En este caso, como era 0 BX, es 0.
+
+00:29:07.610 --> 00:29:08.011
+Así que
+
+00:29:09.933 --> 00:29:10.814
+carga en CL
+
+00:29:12.637 --> 00:29:13.117
+la H.
+
+00:29:15.741 --> 00:29:22.129
+Luego guarda en S dos puntos DI, que está
+apuntando acá,
+
+00:29:23.030 --> 00:29:26.374
+lo que tenía en CL, que es la H, así que
+pone la H.
+
+00:29:29.763 --> 00:29:36.936
+Incrementa de Y, carga en BX
+
+00:29:37.357 --> 00:29:43.908
+el contenido del próximo índice, que era
+esta base más 1, o sea el 4.
+
+00:29:44.570 --> 00:29:45.612
+Así que ahora BX
+
+00:29:48.697 --> 00:29:49.378
+tiene 4.
+
+00:29:51.682 --> 00:29:52.564
+Puyea de Y.
+
+00:29:54.451 --> 00:29:59.819
+que tiene el desplazamiento de buffer más
+uno y llama a construir cadena, o sea que
+
+00:30:00.360 --> 00:30:03.284
+al pujear ahora acá DI tengo buffer más
+uno
+
+00:30:05.247 --> 00:30:08.392
+acá y acá tengo otra nueva dirección de
+retorno.
+
+00:30:09.714 --> 00:30:14.481
+Esta dirección de retorno es de este col,
+esta dirección de retorno es de este col.
+
+00:30:16.464 --> 00:30:22.753
+Arranca de vuelta ahora por acá, hace de
+vuelta lo mismo, otra vez obtiene DX que
+
+00:30:24.269 --> 00:30:31.277
+Es 4, que tampoco es... que sigue siendo
+mayor o igual a 0, por lo tanto
+
+00:30:31.337 --> 00:30:31.897
+va al LC.
+
+00:30:32.738 --> 00:30:38.585
+Ahora como tiene 4, tiene que hacer 4 por
+3, que es 12.
+
+00:30:39.306 --> 00:30:45.512
+Por lo tanto va a la posición doceava, que
+acá en EXA es la 1000C, y toma la letra O
+
+00:30:46.714 --> 00:30:47.675
+y la pone en CL.
+
+00:30:48.456 --> 00:30:51.939
+Eso es lo que graba en el buffer de
+destino, que ahora está apuntando a la
+
+00:30:52.020 --> 00:30:54.242
+siguiente carácter, así que pone la O.
+
+00:30:56.720 --> 00:31:00.225
+Incrementa de Y para que el buffer ahora
+esté un lugar más arriba.
+
+00:31:01.567 --> 00:31:08.237
+Carga ahora sí la base que era ese Y con
+BX que valía 12, porque era 4 por 3, 12,
+
+00:31:08.718 --> 00:31:09.579
+más 1, 13.
+
+00:31:11.482 --> 00:31:14.246
+Y ese es este, toma este valor que es 0.
+
+00:31:14.766 --> 00:31:21.897
+Así que BX, no, perdón, es...
+
+00:31:21.917 --> 00:31:23.419
+Sí, es 0.
+
+00:31:26.588 --> 00:31:27.249
+No, tomé mal.
+
+00:31:27.269 --> 00:31:28.050
+Es 2, perdón.
+
+00:31:28.070 --> 00:31:28.290
+Es 2.
+
+00:31:28.630 --> 00:31:28.991
+Acá está.
+
+00:31:29.011 --> 00:31:29.872
+Estoy mirando la O.
+
+00:31:29.992 --> 00:31:30.473
+Acá.
+
+00:31:30.493 --> 00:31:32.094
+Es 2 ese valor.
+
+00:31:32.875 --> 00:31:33.796
+Así que BX.
+
+00:31:35.499 --> 00:31:36.940
+Ahora vale 2.
+
+00:31:37.481 --> 00:31:38.222
+Pushé a DI.
+
+00:31:39.203 --> 00:31:40.244
+Esto era SBUF
+
+00:31:41.566 --> 00:31:41.986
+más 2.
+
+00:31:42.747 --> 00:31:45.070
+Guarda la dirección de retorno al hacer el
+call.
+
+00:31:45.630 --> 00:31:46.772
+Que otra vez es la misma.
+
+00:31:48.193 --> 00:31:49.355
+Y bueno, vuelve a repetir.
+
+00:31:49.375 --> 00:31:50.336
+Ahora lo mismo.
+
+00:31:50.536 --> 00:31:52.418
+Hace exactamente lo mismo pero ahora con
+el 2.
+
+00:31:52.458 --> 00:31:53.760
+Así que pone la L.
+
+00:31:56.035 --> 00:31:56.676
+Y pone
+
+00:31:57.978 --> 00:31:58.739
+bx en 1.
+
+00:31:59.961 --> 00:32:01.584
+Esto lo hago más rápido porque es lo
+mismo.
+
+00:32:01.604 --> 00:32:04.068
+Acá es buff más 3.
+
+00:32:04.088 --> 00:32:04.108
+Y
+
+00:32:05.810 --> 00:32:07.112
+dir otra vez.
+
+00:32:07.873 --> 00:32:10.878
+Cuando el índice es 1, agarra el a.
+
+00:32:13.723 --> 00:32:14.284
+Pon el a.
+
+00:32:16.367 --> 00:32:19.652
+Y cuando toma el índice es menos 1.
+
+00:32:19.992 --> 00:32:23.578
+Así que ahora bx es igual a menos 1.
+
+00:32:26.174 --> 00:32:28.337
+En el stack incrementa ADI.
+
+00:32:29.058 --> 00:32:30.320
+En BX cargo menos 1.
+
+00:32:30.521 --> 00:32:33.225
+Cuando puse ADI ahora es buff más 4.
+
+00:32:33.265 --> 00:32:35.248
+Ese es el valor que está.
+
+00:32:36.169 --> 00:32:38.913
+Guardo otra vez la dirección de retorno
+cuando se hace este call.
+
+00:32:40.816 --> 00:32:43.981
+Que nuevamente es esta.
+
+00:32:44.001 --> 00:32:44.622
+Y ahora...
+
+00:32:46.053 --> 00:32:52.318
+Lo que cambia es que cuando ahora acá
+obtiene esta comparación, BX vale menos 1.
+
+00:32:52.599 --> 00:32:53.019
+Así que
+
+00:32:55.021 --> 00:33:01.086
+este salto, que es saltar si es mayor o
+igual al ELSE, no se toma porque vale
+
+00:33:01.106 --> 00:33:01.606
+menos 1.
+
+00:33:01.646 --> 00:33:01.666
+Y
+
+00:33:04.048 --> 00:33:05.269
+por lo tanto graba
+
+00:33:06.851 --> 00:33:15.418
+en el buffer, graba el carácter 0, que es
+el barra 0.
+
+00:33:17.474 --> 00:33:18.135
+y retorna.
+
+00:33:18.576 --> 00:33:19.577
+Este es el paso base.
+
+00:33:21.240 --> 00:33:28.010
+Cuando retorna, quita, vuelve, toma esta
+dirección de retorno que es acá.
+
+00:33:29.393 --> 00:33:30.695
+Así que vuelve acá.
+
+00:33:32.317 --> 00:33:36.403
+Y el stack pointer que estaba apuntando
+acá, sube por el red y queda apuntando
+
+00:33:36.423 --> 00:33:36.724
+acá.
+
+00:33:37.545 --> 00:33:41.271
+Se sacó la dirección de retorno, ahora se
+hace este pop de ahí
+
+00:33:41.757 --> 00:33:45.241
+que saca este dato del stack y se retorna.
+
+00:33:45.682 --> 00:33:51.209
+Y el retorno es acá otra vez, porque esta
+dirección de retorno era acá.
+
+00:33:51.229 --> 00:33:56.896
+Entonces se quita la dirección de retorno,
+se ejecuta este pop y se quita este dato.
+
+00:33:56.916 --> 00:33:58.498
+Y si esto se repite
+
+00:34:00.480 --> 00:34:00.720
+así,
+
+00:34:02.122 --> 00:34:04.125
+hasta que llega la última,
+
+00:34:05.787 --> 00:34:10.853
+lo que era la primera recursión, que ahora
+sí, cuando hace el ret,
+
+00:34:11.305 --> 00:34:16.670
+Esta dirección de retorno es acá.
+
+00:34:16.690 --> 00:34:20.874
+Así que el stack pointer queda apuntando
+acá y la rutina sigue ejecutando por acá.
+
+00:34:20.894 --> 00:34:23.337
+El main, que ahora hace este popa x
+
+00:34:24.618 --> 00:34:26.860
+y termina de limpiar el stack.
+
+00:34:28.121 --> 00:34:30.864
+Bien.
+
+00:34:30.884 --> 00:34:36.269
+El ejercicio no lo pide, pero podríamos
+calcular cuál es el consumo del stack.
+
+00:34:36.569 --> 00:34:38.511
+Bueno, eso fue lo que...
+
+00:34:38.677 --> 00:34:40.600
+lo que fui dibujando acá en este caso.
+
+00:34:40.620 --> 00:34:42.784
+El paso base
+
+00:34:44.888 --> 00:34:47.272
+consumió 4 bytes, que era
+
+00:34:49.155 --> 00:34:52.460
+el desplazamiento, el parámetro que se
+pasó por el stack y la dirección de
+
+00:34:52.500 --> 00:34:52.901
+retorno.
+
+00:34:53.542 --> 00:34:57.048
+Y cada uno de los pasos recursivos también
+ocupó 4 bytes.
+
+00:34:58.070 --> 00:35:03.599
+Dos para el desplazamiento del buffer y
+dos para la dirección de retorno.
+
+00:35:03.619 --> 00:35:04.060
+Bien.
+

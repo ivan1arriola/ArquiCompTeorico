@@ -1,0 +1,5501 @@
+WEBVTT
+
+00:00:16.096 --> 00:00:16.657
+Buenas noches.
+
+00:00:20.543 --> 00:00:21.505
+El viernes
+
+00:00:23.608 --> 00:00:24.550
+estuvimos viendo
+
+00:00:26.313 --> 00:00:27.895
+la arquitectura de Von Neumann.
+
+00:00:28.857 --> 00:00:35.147
+Al final de la clase vimos también la
+arquitectura de Harvard, que como decíamos
+
+00:00:35.228 --> 00:00:35.829
+el viernes,
+
+00:00:37.772 --> 00:00:39.775
+en nuestra opinión es una variante
+
+00:00:44.193 --> 00:00:48.318
+de la arquitectura von Neumann que impacta
+sobre el rendimiento, sobre la capacidad
+
+00:00:48.378 --> 00:00:52.884
+que tiene de procesar, como vamos a ver
+más adelante, pero que en definitiva no
+
+00:00:53.064 --> 00:00:56.929
+cambia la esencia de lo que es la
+arquitectura von Neumann,
+
+00:00:58.290 --> 00:01:04.878
+porque en definitiva esa arquitectura
+sigue ejecutando instrucciones, sigue
+
+00:01:04.979 --> 00:01:05.519
+teniendo
+
+00:01:06.901 --> 00:01:10.285
+una unidad central de proceso, memoria y
+entrada y salida.
+
+00:01:14.163 --> 00:01:18.307
+¿Se acuerdan cómo llegamos al concepto de
+arquitectura, en particular la
+
+00:01:18.327 --> 00:01:19.048
+arquitectura de Goldman?
+
+00:01:19.068 --> 00:01:20.649
+¿Por qué fuimos hacia allí?
+
+00:01:23.452 --> 00:01:27.717
+Nosotros habíamos partido de la definición
+más general posible de una computadora que
+
+00:01:27.757 --> 00:01:31.941
+era ¿qué?
+
+00:01:31.961 --> 00:01:32.161
+Una
+
+00:01:34.383 --> 00:01:36.265
+máquina lógica general programable.
+
+00:01:36.285 --> 00:01:38.267
+¿Y cómo llegamos a
+
+00:01:39.869 --> 00:01:44.153
+la existencia de una CPU, de la memoria,
+de la entrada-salida y eso?
+
+00:01:47.542 --> 00:01:48.984
+¿Cómo pasamos de un caso a otro?
+
+00:01:49.004 --> 00:01:50.766
+O sea, de una situación a otra.
+
+00:01:51.527 --> 00:01:53.549
+¿La máquina lógica general programable qué
+era?
+
+00:01:58.275 --> 00:02:02.700
+Correcto, que ese enfoque, si bien
+teóricamente era el nivel de abstracción
+
+00:02:02.961 --> 00:02:09.749
+más alto que podíamos
+
+00:02:10.069 --> 00:02:13.093
+tener, la definición más abstracta de la
+computadora...
+
+00:02:13.765 --> 00:02:18.251
+no era practicable, o sea, no era
+implementable en la práctica por
+
+00:02:20.353 --> 00:02:26.221
+el tamaño de los dispositivos de hardware,
+en particular de las memorias, ya sea en
+
+00:02:26.321 --> 00:02:31.567
+ROM o RAM, que rápidamente conducía esa
+aproximación teórica.
+
+00:02:32.509 --> 00:02:38.937
+Y entonces surgía la disciplina de
+arquitectura como una forma de lograr
+
+00:02:39.077 --> 00:02:41.700
+construir en la práctica la computadora.
+
+00:02:41.760 --> 00:02:43.182
+Y ahí decíamos
+
+00:02:44.697 --> 00:02:50.963
+que las computadoras desde tiempos
+bastante lejanos en términos informáticos
+
+00:02:53.005 --> 00:02:57.970
+se construyen siguiendo las directivas,
+siguiendo los lineamientos que definió
+
+00:02:58.131 --> 00:02:58.811
+John von Neumann
+
+00:03:00.093 --> 00:03:06.699
+en la construcción de la EDVAC a partir de
+la ENIAC y de allí surgió
+
+00:03:08.121 --> 00:03:12.325
+un concepto arquitectónico, una forma de
+construir las computadoras
+
+00:03:12.980 --> 00:03:15.322
+que, dado que se originan los trabajos
+
+00:03:16.544 --> 00:03:19.327
+de este matemático, entonces
+
+00:03:20.788 --> 00:03:23.391
+se lo denomina arquitectura von Neumann.
+
+00:03:24.772 --> 00:03:25.653
+Y dijimos que
+
+00:03:30.799 --> 00:03:34.643
+con algunas diferencias, naturalmente, a
+nivel tecnológico, a nivel de
+
+00:03:34.663 --> 00:03:38.667
+implementación, a nivel de ciertas
+mejoras,
+
+00:03:40.030 --> 00:03:44.396
+a nivel conceptual no ha cambiado gran
+cosa desde aquella época hasta los
+
+00:03:44.476 --> 00:03:47.060
+modernos procesadores que tenemos hoy en
+día.
+
+00:03:49.063 --> 00:03:50.966
+Y lo que nosotros vimos el otro día
+
+00:03:54.270 --> 00:03:58.657
+fueron las características, además de
+tener tres bloques constructivos, la CPU,
+
+00:03:58.717 --> 00:04:05.707
+la memoria y la entrada y la salida, vimos
+las características, o sea,
+
+00:04:05.727 --> 00:04:09.312
+qué elementos permitían
+
+00:04:11.553 --> 00:04:16.398
+atribuirle a una arquitectura von Neumann
+en particular sus características
+
+00:04:16.438 --> 00:04:23.545
+distintivas, o sea, qué caracteriza cada
+diseño basado en la filosofía de diseño
+
+00:04:23.585 --> 00:04:24.346
+von Neumann.
+
+00:04:24.906 --> 00:04:27.409
+La arquitectura von Neumann es como una
+especie de marco,
+
+00:04:28.650 --> 00:04:35.117
+una especie de guía hacia los diseñadores
+de computadoras, en particular a
+
+00:04:36.258 --> 00:04:41.323
+los diseñadores de la unidad central de
+proceso y del sistema de memoria,
+
+00:04:42.113 --> 00:04:42.493
+que
+
+00:04:43.995 --> 00:04:49.500
+los guía a esa filosofía de diseño, pero
+que tiene grados de libertad, o sea,
+
+00:04:49.520 --> 00:04:52.303
+pueden tomar decisiones en el diseño y por
+eso se consiguen
+
+00:04:53.945 --> 00:04:57.729
+computadoras distintas, se consiguen en
+particular procesadores, CPUs distintos
+
+00:04:57.789 --> 00:04:58.309
+unos de otros.
+
+00:04:59.971 --> 00:05:06.557
+Y así mencionábamos una serie de ítems,
+una serie de elementos que pueden marcar
+
+00:05:06.658 --> 00:05:09.100
+la diferencia entre una implementación y
+otra.
+
+00:05:12.235 --> 00:05:14.438
+Repasemos brevemente cuáles son esos
+
+00:05:15.939 --> 00:05:18.102
+elementos que mencionábamos el pasado.
+
+00:05:19.303 --> 00:05:22.828
+Para empezar, uno que es sustancial, que
+es básico.
+
+00:05:22.848 --> 00:05:24.329
+¿Cuál es?
+
+00:05:32.859 --> 00:05:35.202
+No es tan difícil de deducir, ¿no?
+
+00:05:35.222 --> 00:05:36.724
+¿Cuál es la esencia de Von Neumann?
+
+00:05:39.269 --> 00:05:42.473
+¿La esencia de la filosofía de diseño von
+Neumann se basa en qué?
+
+00:05:54.246 --> 00:05:56.088
+Por favor, de a uno, que no se atropellen.
+
+00:06:04.638 --> 00:06:04.799
+¿Perdón?
+
+00:06:04.819 --> 00:06:06.981
+Esos son los bloques constitutivos.
+
+00:06:07.889 --> 00:06:13.536
+Pero atrás de esos, o sea, esos bloques
+constructivos responden a una concepción o
+
+00:06:14.517 --> 00:06:15.738
+a una idea.
+
+00:06:15.758 --> 00:06:26.672
+¿Esa idea cuál es?
+
+00:06:26.692 --> 00:06:27.993
+Conviven con ellos todos los días.
+
+00:06:36.624 --> 00:06:37.845
+Sí, es la de ejecutar programas.
+
+00:06:38.433 --> 00:06:42.578
+concebidos como una secuencia ordenada de
+instrucciones, de sentencias, de
+
+00:06:44.260 --> 00:06:49.367
+comandos a un hardware que va a
+interpretarlo, que lo va a llevar
+
+00:06:49.407 --> 00:06:49.907
+adelante.
+
+00:06:50.808 --> 00:06:53.292
+Y a través de esos algoritmos, a través de
+esos programas,
+
+00:06:55.074 --> 00:06:57.076
+por más que el hardware no tenga
+
+00:06:58.278 --> 00:07:02.303
+toda la potencialidad o todas las
+operaciones que yo pretendo realizar en
+
+00:07:02.403 --> 00:07:07.309
+forma nativa, a través de programas puedo
+lograr operaciones
+
+00:07:07.846 --> 00:07:12.032
+más completas o más complejas que las que
+el hardware dispone de por sí.
+
+00:07:13.414 --> 00:07:18.581
+Esa es la idea von Neumann esencial, la
+idea del algoritmo, la idea de la
+
+00:07:18.681 --> 00:07:20.543
+secuencia ordenada de instrucciones.
+
+00:07:21.164 --> 00:07:23.748
+Por lo tanto, la esencia de von Neumann
+son las instrucciones.
+
+00:07:26.231 --> 00:07:30.137
+Y por tanto, ¿cuál le parece a ustedes que
+puede ser
+
+00:07:31.338 --> 00:07:36.165
+la principal característica de una
+implementación von Neumann?
+
+00:07:38.052 --> 00:07:40.555
+el conjunto o el set de instrucciones.
+
+00:07:40.575 --> 00:07:44.040
+Claramente, o sea, si justamente la gracia
+que tiene Von Neumann es ejecutar
+
+00:07:44.160 --> 00:07:47.444
+instrucciones, bueno, ¿qué instrucciones
+puedo ejecutar
+
+00:07:48.886 --> 00:07:54.253
+a nivel ese, a nivel del lenguaje de
+máquina, que es el nivel más bajo en el
+
+00:07:54.374 --> 00:07:58.299
+cual un programador puede actuar?
+
+00:07:58.319 --> 00:08:03.245
+Entonces, el conjunto de instrucciones,
+claramente, es una característica que
+
+00:08:03.285 --> 00:08:06.810
+diferencia una implementación Von Neumann
+de otras.
+
+00:08:09.760 --> 00:08:12.984
+Y en la práctica, en la práctica nuestra,
+cotidiana,
+
+00:08:14.286 --> 00:08:20.474
+esa diferencia que hay en el set de
+instrucciones, ¿qué consecuencias tiene?
+
+00:08:37.835 --> 00:08:38.316
+Ninguna.
+
+00:08:39.950 --> 00:08:42.052
+Vivimos con eso tranquilamente, no pasa
+nada.
+
+00:08:57.247 --> 00:09:00.169
+Por ejemplo, ustedes descargan una
+aplicación, un
+
+00:09:01.511 --> 00:09:02.732
+videojuego para el PC
+
+00:09:04.073 --> 00:09:06.075
+y después lo instalan en la tablet y
+funciona.
+
+00:09:13.008 --> 00:09:13.389
+¿Por qué?
+
+00:09:13.549 --> 00:09:17.534
+Porque el procesador que tiene la tablet
+es distinto, tiene un set de instrucciones
+
+00:09:17.554 --> 00:09:19.397
+distinto que el set de instrucciones que
+tiene el PC.
+
+00:09:20.318 --> 00:09:26.226
+Uno usa un procesador, o sea, en CPU
+Intel, de la familia x86, y el otro usa un
+
+00:09:26.246 --> 00:09:28.809
+procesador ARM, o algo que se parezca a
+eso.
+
+00:09:29.991 --> 00:09:30.812
+Entonces, claramente,
+
+00:09:32.514 --> 00:09:33.876
+el set de instrucciones
+
+00:09:35.298 --> 00:09:35.799
+genera
+
+00:09:38.162 --> 00:09:40.545
+la compatibilidad que se puede llamar la
+compatibilidad binaria.
+
+00:09:40.886 --> 00:09:42.508
+O sea, o si...
+
+00:09:43.417 --> 00:09:48.464
+Una máquina puede ser binaria o compatible
+si el código ya compilado al nivel del
+
+00:09:48.484 --> 00:09:55.173
+lenguaje de máquina puede ejecutar en una
+u otra máquina de forma indistinta.
+
+00:09:55.193 --> 00:09:57.616
+Eso está determinado por el set de
+instrucciones, obviamente.
+
+00:10:00.720 --> 00:10:06.167
+Y si bien, después vamos a ver, cuando
+veamos, por ejemplo, x86 y demás...
+
+00:10:06.873 --> 00:10:12.299
+las mismas familias del mismo fabricante
+puede dar variantes en cuanto a alguna
+
+00:10:12.339 --> 00:10:13.420
+instrucción más o menos,
+
+00:10:15.402 --> 00:10:19.246
+lo que acá estamos hablando son de la
+compatibilidad gruesa, ¿no?
+
+00:10:19.266 --> 00:10:21.548
+O sea, cuando el 6 de instrucciones es
+radicalmente distinto.
+
+00:10:23.470 --> 00:10:26.073
+Muy bien, entonces, 6 de instrucciones,
+muy importante.
+
+00:10:26.133 --> 00:10:28.976
+Ahí dijimos que había dos filosofías de
+diseño de 6 de instrucciones.
+
+00:10:28.996 --> 00:10:34.081
+¿Cuáles?
+
+00:10:34.101 --> 00:10:34.602
+No escuché.
+
+00:10:38.716 --> 00:10:39.077
+¿Sí?
+
+00:10:40.740 --> 00:10:41.742
+Bien, RIS y SISC.
+
+00:10:41.762 --> 00:10:43.907
+Perfecto.
+
+00:10:43.927 --> 00:10:48.135
+¿Qué otra característica que está muy
+vinculada al ser instrucciones?
+
+00:10:48.175 --> 00:10:50.901
+Digamos, puede ser
+
+00:10:52.685 --> 00:10:58.557
+objeto de diseño, puede ser objeto de toma
+de decisiones por parte de quien diseña
+
+00:10:58.797 --> 00:11:00.100
+una arquitectura One New Market.
+
+00:11:08.956 --> 00:11:09.757
+¿El largo de qué?
+
+00:11:11.519 --> 00:11:13.201
+El largo de la instrucción.
+
+00:11:13.221 --> 00:11:13.281
+Sí.
+
+00:11:13.301 --> 00:11:17.626
+¿Y más en general?
+
+00:11:17.646 --> 00:11:19.288
+¿La cantidad de qué?
+
+00:11:19.308 --> 00:11:21.691
+La cantidad de instrucciones es una
+característica del set de instrucciones.
+
+00:11:23.213 --> 00:11:24.554
+El formato de instrucción.
+
+00:11:24.815 --> 00:11:25.495
+Efectivamente.
+
+00:11:25.515 --> 00:11:27.878
+¿El formato de instrucción de qué habla?
+
+00:11:27.918 --> 00:11:31.002
+Esa característica es relacionada a qué.
+
+00:11:32.584 --> 00:11:33.745
+¿A qué de las instrucciones?
+
+00:11:33.765 --> 00:11:33.785
+A
+
+00:11:35.968 --> 00:11:37.950
+la codificación de las instrucciones.
+
+00:11:38.639 --> 00:11:40.802
+Y de allí entonces la codificación de
+
+00:11:43.366 --> 00:11:46.991
+las instrucciones tiene características
+como ser la que dijo el compañero, el
+
+00:11:47.091 --> 00:11:47.531
+largo.
+
+00:11:48.553 --> 00:11:49.494
+¿No?
+
+00:11:49.514 --> 00:11:50.095
+Y ahí podemos
+
+00:11:53.880 --> 00:11:58.927
+analizar el tema del largo desde el punto
+de vista de la cantidad de bits y desde
+
+00:11:58.967 --> 00:11:59.929
+qué otro punto de vista.
+
+00:12:03.754 --> 00:12:05.176
+Si es fijo, si es variable.
+
+00:12:06.378 --> 00:12:06.458
+¿No?
+
+00:12:06.478 --> 00:12:06.638
+¿No?
+
+00:12:07.158 --> 00:12:11.905
+¿Y qué otra característica, por ejemplo,
+podemos distinguir en un formato de
+
+00:12:11.945 --> 00:12:12.386
+instrucción?
+
+00:12:14.789 --> 00:12:16.972
+¿Qué otro estilo, si quieren, de diseño?
+
+00:12:19.796 --> 00:12:21.358
+La cantidad operando las instrucciones.
+
+00:12:21.378 --> 00:12:24.503
+¿Cuáles son las dos variantes clásicas?
+
+00:12:27.708 --> 00:12:28.489
+De 2 y de 3.
+
+00:12:28.969 --> 00:12:30.351
+Bien.
+
+00:12:30.371 --> 00:12:32.895
+¿Cuál es la diferencia entre tener 2 y 3
+operando 2?
+
+00:12:38.444 --> 00:12:39.185
+origen.
+
+00:12:39.205 --> 00:12:40.307
+Perfecto.
+
+00:12:40.327 --> 00:12:44.073
+Cuando tengo dos operandos en el formato
+de instrucción, solamente puedo poner dos
+
+00:12:44.113 --> 00:12:48.520
+operandos, el resultado se escribe, se
+sobreescribe, digamos, o sea, se escribe
+
+00:12:48.561 --> 00:12:49.141
+en uno de ellos.
+
+00:12:49.943 --> 00:12:51.045
+O sea, en uno de los operandos de origen.
+
+00:12:52.948 --> 00:12:53.128
+Perfecto.
+
+00:12:53.148 --> 00:12:56.233
+Bueno, ¿qué otra cosa caracteriza un
+arquitecto de Von Neumann?
+
+00:13:12.245 --> 00:13:13.807
+El set de registros, exactamente.
+
+00:13:13.867 --> 00:13:17.853
+El conjunto de registros que vamos a tener
+a disposición de
+
+00:13:22.120 --> 00:13:22.801
+las instrucciones.
+
+00:13:22.821 --> 00:13:29.831
+¿Qué otra
+
+00:13:29.912 --> 00:13:31.554
+característica tiene
+
+00:13:33.176 --> 00:13:36.902
+una implementación particular de una
+arquitectura Wall Newmark?
+
+00:13:50.332 --> 00:13:51.514
+Los modos de diseñamiento.
+
+00:13:51.534 --> 00:13:57.502
+¿Y eso a qué se refiere?
+
+00:13:57.522 --> 00:13:57.963
+Exacto.
+
+00:13:58.083 --> 00:14:04.051
+Es la forma que en la instrucción quedan
+referenciados, quedan señalados los
+
+00:14:05.073 --> 00:14:07.216
+operandos que van a participar de la
+operación.
+
+00:14:07.496 --> 00:14:10.761
+Tanto como operando su origen,
+eventualmente, como operando su destino.
+
+00:14:12.223 --> 00:14:14.406
+Bien.
+
+00:14:14.426 --> 00:14:19.393
+¿Cuáles son los tres formatos o los tres
+modos de diseñamiento básicos?
+
+00:14:34.291 --> 00:14:34.731
+¿Inmediato?
+
+00:14:34.751 --> 00:14:36.473
+¿Y?
+
+00:14:37.774 --> 00:14:38.895
+Directo e indirecto.
+
+00:14:38.915 --> 00:14:39.256
+Muy bien.
+
+00:14:40.237 --> 00:14:41.838
+¿Quién me dice cuál es el inmediato?
+
+00:14:47.604 --> 00:14:51.227
+Viene el operando, o sea, el valor del
+operando viene codificado en la
+
+00:14:51.247 --> 00:14:51.628
+instrucción.
+
+00:14:52.068 --> 00:14:52.548
+Perfecto.
+
+00:14:53.109 --> 00:14:55.571
+¿Qué significa modo de accionamiento
+directo?
+
+00:14:55.591 --> 00:15:01.497
+¿Qué es lo que viene en la instrucción en
+ese caso?
+
+00:15:02.810 --> 00:15:05.193
+la dirección donde está el operando.
+
+00:15:06.074 --> 00:15:08.677
+Bien, ¿y qué dos variantes tenemos del
+modo directo?
+
+00:15:17.167 --> 00:15:18.609
+La memoria principal, en realidad.
+
+00:15:18.629 --> 00:15:20.211
+Más que fija, si es una memoria fija es
+muy rara.
+
+00:15:21.272 --> 00:15:24.095
+Bien, efectivamente, el modo de
+accedimiento directo tiene dos variantes,
+
+00:15:24.356 --> 00:15:26.218
+a registro y a memoria.
+
+00:15:26.603 --> 00:15:30.167
+Eso quiere decir que lo que viene en la
+instrucción es el identificador de un
+
+00:15:30.227 --> 00:15:34.192
+registro que dice, ok, el operando está
+contenido en el registro.
+
+00:15:34.212 --> 00:15:37.076
+O en la instrucción viene la dirección,
+una dirección de memoria.
+
+00:15:37.116 --> 00:15:38.958
+El operando está en esta dirección.
+
+00:15:42.001 --> 00:15:51.333
+Bien, ¿y el indirecto cuál es?
+
+00:15:51.353 --> 00:15:54.256
+¿Qué es lo que viene en la instrucción en
+el caso del modo de excedimiento
+
+00:15:54.496 --> 00:15:54.957
+indirecto?
+
+00:15:55.932 --> 00:16:03.662
+Bien.
+
+00:16:03.682 --> 00:16:07.307
+O sea, en términos generales, en el modo
+de seguimiento indirecto, lo que viene en
+
+00:16:07.327 --> 00:16:12.775
+la instrucción es la dirección de donde
+está la dirección del operando.
+
+00:16:12.795 --> 00:16:13.956
+¿Y cuántas variantes tiene?
+
+00:16:18.843 --> 00:16:19.864
+Teóricamente tiene dos.
+
+00:16:20.044 --> 00:16:22.147
+En la práctica tiene solamente una, que es
+el registro.
+
+00:16:22.988 --> 00:16:25.652
+O sea, el indirecto, como dijo el
+compañero acá adelante, es...
+
+00:16:26.155 --> 00:16:30.482
+En la instrucción viene identificado el
+registro donde está guardada la dirección
+
+00:16:30.522 --> 00:16:32.445
+de la plana.
+
+00:16:32.465 --> 00:16:37.213
+Bien, y finalmente había un cuarto modo de
+examinamiento que en realidad era una
+
+00:16:37.293 --> 00:16:38.294
+combinación de dos.
+
+00:16:38.314 --> 00:16:40.578
+¿Cómo se llama y es combinación de qué?
+
+00:16:47.028 --> 00:16:47.249
+¿Sí?
+
+00:16:47.269 --> 00:16:48.771
+Indizado y es combinación de...
+
+00:16:53.948 --> 00:16:59.355
+Sí, es combinación del indirecto con el
+directo a memoria.
+
+00:16:59.375 --> 00:17:01.297
+Ok.
+
+00:17:01.317 --> 00:17:02.819
+Y finalmente habíamos mencionado
+
+00:17:04.381 --> 00:17:07.726
+un par más de características de
+
+00:17:09.188 --> 00:17:10.289
+una arquitectura von Neumann.
+
+00:17:10.309 --> 00:17:10.970
+¿Cuáles serán?
+
+00:17:17.338 --> 00:17:18.420
+El manejo de entrada y salida.
+
+00:17:18.440 --> 00:17:21.824
+¿Y qué más?
+
+00:17:21.844 --> 00:17:22.985
+Y el manejo de interrupciones.
+
+00:17:23.005 --> 00:17:23.466
+Perfecto.
+
+00:17:25.387 --> 00:17:33.220
+Bien, entonces,
+
+00:17:33.240 --> 00:17:39.290
+hoy lo que vamos a ver, vamos a seguir
+profundizando los aspectos que tienen que
+
+00:17:39.330 --> 00:17:43.277
+ver con la unidad central de proceso.
+
+00:17:45.333 --> 00:17:52.261
+La arquitectura de una computadora es más
+amplio que la arquitectura de la unidad
+
+00:17:52.341 --> 00:17:56.866
+central de proceso, del procesador, de la
+CPU, como quieran llamarlo.
+
+00:17:56.886 --> 00:17:58.989
+Sin duda, la unidad central de proceso es
+
+00:18:00.691 --> 00:18:05.777
+un elemento sumamente importante y
+determinante en la arquitectura de una
+
+00:18:05.817 --> 00:18:06.357
+computadora.
+
+00:18:09.902 --> 00:18:13.686
+Entonces, muchas veces...
+
+00:18:14.341 --> 00:18:20.568
+Cuando hablamos de la arquitectura de la
+computadora estamos hablando, sin hacer
+
+00:18:20.628 --> 00:18:25.534
+demasiada distinción y sin entrar en
+detalles finos, de la arquitectura de la
+
+00:18:25.614 --> 00:18:26.735
+unidad central de proceso.
+
+00:18:29.919 --> 00:18:34.364
+Y hoy vamos a estudiar lo que se llama
+
+00:18:37.368 --> 00:18:38.409
+organización
+
+00:18:41.112 --> 00:18:41.372
+de
+
+00:18:42.634 --> 00:18:43.875
+la CPU.
+
+00:18:44.632 --> 00:18:50.100
+...o de la unidad central de proceso.
+
+00:18:50.120 --> 00:18:55.388
+Y acá de entrada conviene... ...precisar
+los siguientes términos.
+
+00:18:56.149 --> 00:18:58.252
+¿Qué entendemos por arquitectura?
+
+00:18:58.272 --> 00:19:03.040
+¿Y qué entendemos por organización?
+
+00:19:08.568 --> 00:19:09.289
+En realidad...
+
+00:19:11.564 --> 00:19:16.114
+El uso que vamos a hacer de estos dos
+términos es un uso convencional, o sea, es
+
+00:19:16.155 --> 00:19:16.836
+una convención,
+
+00:19:19.903 --> 00:19:24.153
+porque el término general de arquitectura
+también podría aplicar a lo que después
+
+00:19:24.193 --> 00:19:26.839
+vamos a determinar organización, como
+vamos a ver.
+
+00:19:45.095 --> 00:19:51.961
+Cuando nosotros hablemos en general de
+arquitectura de una CPU,
+
+00:19:52.141 --> 00:19:53.883
+en particular de una unidad central de
+proceso,
+
+00:19:55.524 --> 00:19:56.905
+nos vamos a estar refiriendo
+
+00:19:58.687 --> 00:20:05.793
+a lo que el programador de bajo nivel
+conoce, o si se quieren, necesita
+
+00:20:05.833 --> 00:20:08.896
+conocer de esa arquitectura
+
+00:20:10.177 --> 00:20:11.618
+para poder,
+
+00:20:13.600 --> 00:20:14.781
+o de esa CPU, perdón,
+
+00:20:15.250 --> 00:20:18.455
+para poder escribir programas de bajo
+nivel que funcionen.
+
+00:20:20.118 --> 00:20:25.908
+O sea, para poder utilizar el set de
+instrucciones, el conjunto de registros,
+
+00:20:25.928 --> 00:20:30.475
+los modos de accionamiento, la entrada y
+salida, el tipo de instrucciones y demás
+
+00:20:31.076 --> 00:20:32.058
+para escribir programas.
+
+00:20:33.440 --> 00:20:34.982
+O sea, la arquitectura es
+
+00:20:36.505 --> 00:20:38.689
+lo que se ve a nivel del programador.
+
+00:20:39.911 --> 00:20:42.034
+Es lo que tengo disponible
+
+00:20:43.702 --> 00:20:48.308
+para a nivel de lenguaje de máquina poder
+hacer programas.
+
+00:20:49.950 --> 00:20:51.992
+Mientras que la organización
+
+00:20:53.935 --> 00:21:01.044
+tiene que ver con cómo se implementa en
+hardware, cómo se implementa
+
+00:21:01.084 --> 00:21:02.385
+en circuitos lógicos esa
+
+00:21:03.627 --> 00:21:07.532
+unidad central de proceso para que haga lo
+que
+
+00:21:09.514 --> 00:21:12.358
+la arquitectura visible dice que hace.
+
+00:21:14.600 --> 00:21:16.202
+Entonces, por ejemplo,
+
+00:21:17.763 --> 00:21:23.268
+si la arquitectura de la CPU tiene la
+instrucción suma y
+
+00:21:24.770 --> 00:21:28.313
+es de tres operandos que suma los dos
+primeros y lo guarda en el tercero y
+
+00:21:30.935 --> 00:21:35.820
+esa arquitectura, esa instrucción tiene un
+cierto código binario que la codifica
+
+00:21:38.763 --> 00:21:44.488
+y hace referencia a tal y cual registro
+como origen y tal registro como destino
+
+00:21:46.342 --> 00:21:53.552
+La organización, digamos, nos describe
+cómo
+
+00:21:53.733 --> 00:21:59.501
+es el hardware dentro de la CPU que logra
+ejecutar esa instrucción y el resto de las
+
+00:21:59.541 --> 00:21:59.962
+instrucciones.
+
+00:22:01.223 --> 00:22:04.628
+O sea, es cómo se implementa a nivel
+circuital la
+
+00:22:08.975 --> 00:22:12.079
+parte interna, digamos, de la unidad
+central de proceso.
+
+00:22:15.569 --> 00:22:16.550
+¿Se entiende la diferencia
+
+00:22:17.952 --> 00:22:19.353
+entre arquitectura y organización?
+
+00:22:20.855 --> 00:22:24.719
+En realidad, uno también podría llamar que
+la organización es una arquitectura,
+
+00:22:24.739 --> 00:22:29.664
+porque en definitiva se refiere a cómo
+construyo los circuitos necesarios para
+
+00:22:29.724 --> 00:22:30.225
+hacer algo.
+
+00:22:30.285 --> 00:22:43.059
+Pero bueno, vamos a tratar de hacer esta
+distinción para referirnos a eso.
+
+00:22:43.079 --> 00:22:44.260
+En el curso...
+
+00:22:45.438 --> 00:22:52.627
+Este va a ser el único momento que vamos a
+bajar más adentro de
+
+00:22:53.589 --> 00:22:55.291
+la arquitectura visible.
+
+00:22:56.172 --> 00:23:01.319
+El tema de este capítulo, organización de
+la CPU, es la única vez en el curso que
+
+00:23:01.479 --> 00:23:04.743
+vamos a mirar adentro de la CPU.
+
+00:23:04.803 --> 00:23:06.986
+Después nos vamos a conformar con mirar
+afuera.
+
+00:23:07.587 --> 00:23:14.095
+Vamos a conformar con saber cómo escribo
+programas
+
+00:23:14.547 --> 00:23:18.232
+Y no nos va a preocupar tanto saber cómo
+logra ejecutarlos.
+
+00:23:19.434 --> 00:23:23.239
+En este capítulo vamos a intentar entender
+cómo logra ejecutar los programas una
+
+00:23:24.421 --> 00:23:25.643
+unidad central de proceso.
+
+00:23:25.663 --> 00:23:32.933
+¿Ok?
+
+00:23:32.953 --> 00:23:33.053
+Bien.
+
+00:23:33.073 --> 00:23:38.100
+Nosotros ya vimos algo de la unidad
+central de proceso.
+
+00:23:38.160 --> 00:23:43.508
+Ya dijimos qué de ella, qué es lo que
+habíamos ya mencionado.
+
+00:23:43.707 --> 00:23:43.967
+La
+
+00:23:48.552 --> 00:23:48.993
+CPU.
+
+00:23:53.578 --> 00:23:56.661
+¿Por qué elementos estaba compuesta?
+
+00:23:56.681 --> 00:23:59.064
+¿Por cuáles elementos está compuesta?
+
+00:24:04.349 --> 00:24:04.830
+Exacto.
+
+00:24:04.850 --> 00:24:05.430
+Teníamos
+
+00:24:06.772 --> 00:24:07.933
+algo que llamábamos
+
+00:24:12.318 --> 00:24:12.398
+ALU.
+
+00:24:14.808 --> 00:24:15.909
+algo que era
+
+00:24:21.654 --> 00:24:22.935
+el banco de registros
+
+00:24:27.500 --> 00:24:30.082
+y la unidad de control.
+
+00:24:30.102 --> 00:24:42.613
+Esto era la CPU.
+
+00:24:42.633 --> 00:24:43.414
+Entonces,
+
+00:24:56.354 --> 00:24:56.854
+Vamos a
+
+00:24:58.296 --> 00:25:01.839
+reiterar algunos conceptos e introducir
+algunos nuevos respecto a estos tres
+
+00:25:01.899 --> 00:25:02.400
+elementos.
+
+00:25:03.621 --> 00:25:06.384
+Primero, la unidad aritmética y lógica.
+
+00:25:06.404 --> 00:25:09.787
+¿Qué dijimos que hacía?
+
+00:25:09.867 --> 00:25:13.931
+¿De qué se encarga adentro de la CPU?
+
+00:25:13.951 --> 00:25:25.443
+¿Él es responsable de qué?
+
+00:25:25.463 --> 00:25:25.703
+Bien.
+
+00:25:25.987 --> 00:25:33.016
+Implementa un conjunto de operaciones
+simples o básicas, llamémosle,
+
+00:25:33.036 --> 00:25:37.041
+a partir de las cuales...
+
+00:25:37.061 --> 00:25:42.808
+Antes de decir eso, conviene señalar que
+esas operaciones básicas son las que las
+
+00:25:42.868 --> 00:25:47.334
+instrucciones usan, o sea, las que puedo
+hacer directamente mediante una
+
+00:25:47.374 --> 00:25:47.795
+instrucción.
+
+00:25:48.536 --> 00:25:49.657
+Por ejemplo, suma.
+
+00:25:50.218 --> 00:25:51.399
+Por ejemplo, resta.
+
+00:25:52.020 --> 00:25:52.821
+Por ejemplo...
+
+00:25:53.155 --> 00:25:54.978
+Desplazamiento de bits.
+
+00:25:54.998 --> 00:25:58.263
+Por ejemplo, ¿qué más?
+
+00:25:58.884 --> 00:25:59.886
+And bit a bit.
+
+00:26:00.046 --> 00:26:01.529
+Por ejemplo, or bit a bit.
+
+00:26:02.390 --> 00:26:06.297
+Por ejemplo, multiplicación en algún caso,
+división en algún caso.
+
+00:26:07.058 --> 00:26:08.180
+No todas las CPUs tienen.
+
+00:26:09.742 --> 00:26:12.146
+Pero esas son las operaciones básicas que
+hace.
+
+00:26:12.587 --> 00:26:15.412
+Y que una instrucción, digamos,
+
+00:26:16.614 --> 00:26:19.298
+en su formato de instrucción, tiene...
+
+00:26:19.733 --> 00:26:24.398
+Parte de los bits de codificación
+destinados a lo que se llama el código de
+
+00:26:24.438 --> 00:26:24.979
+operaciones.
+
+00:26:24.999 --> 00:26:27.281
+Es decir, qué es lo que va a hacer la
+instrucción.
+
+00:26:27.882 --> 00:26:32.547
+Y en muchos casos de instrucciones, ese
+código de operación va a estar vinculado
+
+00:26:33.128 --> 00:26:35.290
+con lo que tiene que hacer la ALU.
+
+00:26:36.772 --> 00:26:39.275
+La instrucción de suma hace la suma.
+
+00:26:41.558 --> 00:26:43.400
+La multiplicación hace multiplicación.
+
+00:26:43.480 --> 00:26:44.841
+El AND hace el AND.
+
+00:26:44.861 --> 00:26:45.202
+¿Por qué?
+
+00:26:45.302 --> 00:26:47.344
+Porque utilizan la ALU para hacerlo.
+
+00:26:48.691 --> 00:26:52.154
+Después, si necesito una operación más
+compleja que no esté implementada en la
+
+00:26:52.175 --> 00:26:56.078
+ALU, tengo que hacerla mediante un
+programa, que es una colección, una
+
+00:26:56.419 --> 00:26:58.381
+secuencia ordenada de instrucciones.
+
+00:26:59.122 --> 00:27:05.408
+Cada una de ellas hace una operación
+básica que, correctamente encadenadas, me
+
+00:27:05.488 --> 00:27:07.830
+genera una operación más compleja.
+
+00:27:10.493 --> 00:27:12.395
+¿OK?
+
+00:27:12.415 --> 00:27:17.500
+Las ALUs, dijimos, se caracterizan por qué
+elemento.
+
+00:27:28.330 --> 00:27:33.557
+que de alguna manera también impacta sobre
+esa misma característica de la CPU y por
+
+00:27:33.657 --> 00:27:34.779
+tanto de la arquitectura.
+
+00:27:44.572 --> 00:27:47.476
+Sí, pero más, digamos, eso puede ser un
+elemento, pero
+
+00:27:48.678 --> 00:27:54.726
+hay otro elemento más significativo a los
+efectos de caracterizar la arquitectura.
+
+00:28:03.515 --> 00:28:07.359
+Sí, el tamaño de operandos, básicamente,
+que soporta.
+
+00:28:07.439 --> 00:28:10.161
+Así hay ALUs de 8 bits, de 16 bits, de 32,
+64.
+
+00:28:10.301 --> 00:28:10.441
+OK.
+
+00:28:10.461 --> 00:28:10.582
+Bien.
+
+00:28:10.602 --> 00:28:11.202
+Entonces,
+
+00:28:15.006 --> 00:28:17.808
+eso es lo que respecta a la ALU.
+
+00:28:18.589 --> 00:28:21.371
+Lo que tiene que ver con los registros.
+
+00:28:24.574 --> 00:28:28.498
+Los registros, decíamos, son posiciones de
+memoria especiales, posiciones de memoria
+
+00:28:28.678 --> 00:28:32.762
+que, por su ubicación dentro de la propia
+CPU,
+
+00:28:34.227 --> 00:28:37.372
+tienen ventajas respecto a su velocidad de
+acceso,
+
+00:28:38.715 --> 00:28:44.344
+son de acceso prácticamente instantáneo,
+entre comillas, o sea, a la misma
+
+00:28:44.404 --> 00:28:48.431
+velocidad que el reloj de la CPU tenga,
+que es lo que marque la cadencia del reloj
+
+00:28:48.451 --> 00:28:48.872
+de la CPU.
+
+00:28:50.054 --> 00:28:53.159
+Mientras que el acceso a memoria, a otras
+posiciones de memoria, puede tener un
+
+00:28:53.199 --> 00:28:53.940
+impacto importante.
+
+00:28:55.118 --> 00:28:59.422
+porque no van a tener la misma velocidad
+de acceso, las memorias principales son
+
+00:28:59.522 --> 00:29:04.167
+más lentas que la memoria que se usa para
+los registros, con lo cual tiene esa
+
+00:29:04.187 --> 00:29:04.908
+característica.
+
+00:29:08.031 --> 00:29:14.898
+Los registros, luego vamos a profundizar
+más cuando dentro de un rato veamos cómo
+
+00:29:14.958 --> 00:29:17.861
+se implementa alguna cosa de estas, algún
+ejemplo de implementación.
+
+00:29:19.483 --> 00:29:24.568
+Los registros se pueden clasificar en tres
+categorías.
+
+00:29:32.446 --> 00:29:34.528
+Los registros visibles
+
+00:29:36.611 --> 00:29:41.016
+son aquellos que el programador puede
+manipular directamente en las
+
+00:29:41.056 --> 00:29:41.617
+instrucciones.
+
+00:29:41.837 --> 00:29:47.844
+O sea, que los puede usar como operando
+origen o como operando destino de las
+
+00:29:48.104 --> 00:29:51.047
+instrucciones que el programador de bajo
+nivel
+
+00:29:52.749 --> 00:29:53.610
+decide utilizar.
+
+00:29:57.575 --> 00:30:00.158
+También hay algunos registros
+
+00:30:01.488 --> 00:30:03.551
+que son parcialmente
+
+00:30:07.956 --> 00:30:08.557
+visibles.
+
+00:30:12.442 --> 00:30:15.686
+¿Qué quiere decir esto?
+
+00:30:15.706 --> 00:30:20.873
+Quiere decir que el programador no los
+puede manipular libremente en las
+
+00:30:20.933 --> 00:30:21.554
+instrucciones.
+
+00:30:23.656 --> 00:30:23.997
+Pero
+
+00:30:25.318 --> 00:30:30.705
+las instrucciones o algunas instrucciones
+tienen un efecto lateral sobre el
+
+00:30:30.805 --> 00:30:31.326
+registro.
+
+00:30:33.989 --> 00:30:36.491
+O sea, yo no puedo
+
+00:30:38.013 --> 00:30:41.816
+forzar a que la CPU use ese registro en la
+suma, por ejemplo.
+
+00:30:42.777 --> 00:30:48.822
+Pero hay otras instrucciones por allí que
+de alguna manera modifican el valor de ese
+
+00:30:48.903 --> 00:30:52.105
+registro.
+
+00:30:52.125 --> 00:30:52.206
+¿Ok?
+
+00:30:52.226 --> 00:30:54.067
+Por eso se llama parcialmente visible.
+
+00:30:54.247 --> 00:31:00.653
+O sea, el programador es consciente de la
+existencia de ese registro porque hay
+
+00:31:00.713 --> 00:31:02.595
+instrucciones que alteran su valor
+
+00:31:03.487 --> 00:31:07.272
+pero no lo puede usar libremente, o sea,
+no puede disponer de él.
+
+00:31:07.292 --> 00:31:19.390
+¿De acuerdo?
+
+00:31:19.410 --> 00:31:26.340
+Y finalmente tenemos los registros
+
+00:31:26.480 --> 00:31:27.081
+internos,
+
+00:31:28.643 --> 00:31:30.726
+o registros invisibles, si quieran.
+
+00:31:31.803 --> 00:31:38.550
+que son registros que usa la CPU para
+lograr su objetivo, digamos,
+
+00:31:39.952 --> 00:31:44.737
+pero que el programador no puede
+manipularlos ni es consciente de su
+
+00:31:44.777 --> 00:31:45.457
+existencia.
+
+00:31:47.920 --> 00:31:53.606
+O sea, salvo que haya estudiado esta
+materia.
+
+00:31:53.646 --> 00:31:57.490
+Acá le vamos a contar algunos registros
+internos, pero si no...
+
+00:31:57.942 --> 00:32:01.527
+Alguien que quiera conocer cómo programar
+la máquina bajo nivel, el lenguaje de
+
+00:32:01.587 --> 00:32:05.211
+máquina, no tiene ni por qué conocer la
+existencia de esos registros.
+
+00:32:06.834 --> 00:32:07.314
+No hacen
+
+00:32:09.237 --> 00:32:15.224
+a la parte visible de la arquitectura que
+es lo que se puede programar.
+
+00:32:15.244 --> 00:32:15.525
+¿Ok?
+
+00:32:19.170 --> 00:32:19.270
+Bien.
+
+00:32:19.290 --> 00:32:21.513
+Y finalmente, la unidad de control.
+
+00:32:22.714 --> 00:32:27.240
+El otro día cuando la presentamos, ¿qué
+dijimos que hacía en una CPU?
+
+00:32:32.738 --> 00:32:44.270
+Sí, más en general.
+
+00:32:44.290 --> 00:32:45.591
+Estoy de acuerdo, eso lo hace.
+
+00:32:45.611 --> 00:32:45.771
+Pero
+
+00:32:47.093 --> 00:32:48.114
+quiere una definición más genérica.
+
+00:32:54.000 --> 00:32:55.121
+Ejecuta las instrucciones.
+
+00:32:55.922 --> 00:33:01.167
+O sea, la línea de control es responsable
+de lograr que la CPU ejecute las
+
+00:33:01.227 --> 00:33:01.868
+instrucciones.
+
+00:33:02.523 --> 00:33:07.388
+Por tanto, va a tener que ir a buscar las
+instrucciones, va a tener que hacer lo que
+
+00:33:07.428 --> 00:33:09.890
+tengan que hacer, guardar resultados, etc.
+
+00:33:11.291 --> 00:33:13.193
+En realidad, la unidad de control,
+
+00:33:14.714 --> 00:33:17.877
+esa máquina, va a ser responsable
+
+00:33:28.187 --> 00:33:29.188
+de ejecutar
+
+00:33:30.856 --> 00:33:36.304
+Lo que se llama el ciclo de instrucción.
+
+00:33:36.324 --> 00:33:38.027
+Que es algo que vamos a ver
+
+00:33:39.629 --> 00:33:40.851
+en breve a continuación.
+
+00:33:42.714 --> 00:33:46.099
+Pero antes, adelantemos algo.
+
+00:33:46.119 --> 00:33:49.624
+La unidad de control, dijimos también el
+otro día que era que...
+
+00:34:05.163 --> 00:34:06.084
+¿Qué?
+
+00:34:06.104 --> 00:34:07.626
+Una máquina secuencial, exactamente.
+
+00:34:08.467 --> 00:34:10.350
+Entonces, esa máquina secuencial,
+
+00:34:12.152 --> 00:34:13.414
+que es la unidad de control,
+
+00:34:15.036 --> 00:34:17.400
+se puede implementar de dos maneras.
+
+00:34:26.131 --> 00:34:27.854
+Ustedes que conocen de máquinas
+secuenciales.
+
+00:34:31.038 --> 00:34:34.022
+Si yo les dije, tienen que construir esta
+máquina secuencial.
+
+00:34:34.525 --> 00:34:35.506
+que tiene que hacer esto.
+
+00:34:35.526 --> 00:34:41.594
+¿Cómo lo harían?
+
+00:34:41.614 --> 00:34:47.321
+Bien, sí, con metodología, que consistirá
+en... hago el diagrama de estados, paso la
+
+00:34:47.381 --> 00:34:48.282
+tabla de estados,
+
+00:34:49.523 --> 00:34:56.452
+codifico entradas y salidas y estados,
+defino con eso la tabla de transiciones y
+
+00:34:56.472 --> 00:34:58.935
+de salida, elijo los flip-flops
+
+00:35:00.256 --> 00:35:03.300
+y a partir de ahí tengo las tablas de
+verdad y...
+
+00:35:04.124 --> 00:35:08.913
+Con Carnot logro minimizar los circuitos y
+con eso tengo mi máquina de estados.
+
+00:35:10.336 --> 00:35:12.139
+Esa forma de construir se llama
+
+00:35:14.423 --> 00:35:15.084
+lógica
+
+00:35:16.287 --> 00:35:16.908
+cableada.
+
+00:35:25.023 --> 00:35:26.706
+¿Por qué se llama lógica cableada?
+
+00:35:28.205 --> 00:35:32.311
+Porque de alguna forma, fíjense que el
+diseño que ustedes hacen tiene compuertas,
+
+00:35:32.371 --> 00:35:33.052
+tiene todo, ¿no?
+
+00:35:33.112 --> 00:35:34.874
+Está conectado, está todo conectado.
+
+00:35:36.296 --> 00:35:40.742
+Y esa máquina secuencial va a ser
+exactamente aquel diagrama de estados que
+
+00:35:40.882 --> 00:35:41.663
+ustedes diseñaron.
+
+00:35:44.046 --> 00:35:44.988
+Ahora, supónganse
+
+00:35:46.730 --> 00:35:52.618
+que ustedes terminan de diseñar o lanzan
+al mercado la nueva CPU fantástica y viene
+
+00:35:53.980 --> 00:35:55.782
+la gente de venta y se dice, no...
+
+00:35:56.842 --> 00:35:59.466
+Sabés que los programas están demandando
+una nueva instrucción.
+
+00:35:59.506 --> 00:36:02.510
+Ahora está de moda la instrucción que no
+se
+
+00:36:04.953 --> 00:36:06.856
+hace...
+
+00:36:06.876 --> 00:36:07.677
+No tenía el XOR.
+
+00:36:07.697 --> 00:36:08.638
+Ahora necesitamos el XOR.
+
+00:36:09.159 --> 00:36:09.659
+No la tenía.
+
+00:36:10.841 --> 00:36:17.630
+Entonces, ustedes, ¿qué tienen que hacer
+en ese caso?
+
+00:36:17.650 --> 00:36:18.572
+Volver a hacer todo.
+
+00:36:18.592 --> 00:36:22.737
+Tienen que borrar todo, hacer todo de
+vuelta, porque ese circuito está hecho
+
+00:36:22.777 --> 00:36:24.740
+específicamente para eso.
+
+00:36:24.760 --> 00:36:24.840
+¿Ok?
+
+00:36:27.875 --> 00:36:28.956
+Vamos a poner un desafío,
+
+00:36:30.579 --> 00:36:30.699
+a ver.
+
+00:36:30.719 --> 00:36:33.062
+Dije que hay una segunda forma de hacer
+esto.
+
+00:36:33.803 --> 00:36:37.068
+Una segunda forma de diseñar unidades de
+control.
+
+00:36:39.731 --> 00:36:40.913
+Si ustedes tuvieran que
+
+00:36:45.479 --> 00:36:46.100
+arriesgar,
+
+00:36:48.083 --> 00:36:55.193
+apostar, ¿cuál sería esa otra forma de
+diseñar CPUs?
+
+00:36:55.213 --> 00:36:55.433
+¿Qué?
+
+00:36:55.453 --> 00:36:55.553
+¿Qué?
+
+00:36:56.596 --> 00:36:58.859
+Lógica programable, sí.
+
+00:37:00.081 --> 00:37:01.543
+Tiene algo que ver con eso.
+
+00:37:09.015 --> 00:37:11.458
+Pero la lógica programable no te salva
+hacer el diseño de vuelta.
+
+00:37:14.964 --> 00:37:17.327
+Te permite con el mismo hardware
+reprogramarlo.
+
+00:37:17.988 --> 00:37:20.191
+La lógica programable te permitiría eso.
+
+00:37:20.211 --> 00:37:21.253
+Pero no te salva...
+
+00:37:21.892 --> 00:37:24.259
+de hacer el diseño de nuevo.
+
+00:37:24.279 --> 00:37:28.330
+Yo estoy planteando una solución que me
+salva hacer el diseño nuevo totalmente.
+
+00:37:29.112 --> 00:37:30.737
+Le hago un pequeño cambiecito y sigo.
+
+00:37:59.860 --> 00:38:00.581
+Una pista.
+
+00:38:03.003 --> 00:38:05.685
+¿En qué diseño arquitectónico estamos?
+
+00:38:10.209 --> 00:38:12.891
+Von Neumann.
+
+00:38:12.911 --> 00:38:12.992
+¿No?
+
+00:38:13.012 --> 00:38:28.245
+¿Cuál es el principio filosófico de diseño
+de Von Neumann?
+
+00:38:28.265 --> 00:38:28.365
+¿Qué?
+
+00:38:30.083 --> 00:38:35.771
+Las funciones, no.
+
+00:38:35.791 --> 00:38:36.532
+Lo dijimos hace un rato.
+
+00:38:36.552 --> 00:38:37.534
+¿Ya se olvidaron?
+
+00:38:41.760 --> 00:38:44.043
+Los programas, ¿no?
+
+00:38:44.063 --> 00:38:45.865
+O sea, Boy Newman dice,
+
+00:38:47.488 --> 00:38:49.991
+el viejo querido divide y conquistarás,
+¿no?
+
+00:38:50.031 --> 00:38:52.335
+O sea, tengo un problema,
+
+00:38:53.897 --> 00:38:54.538
+entonces
+
+00:38:55.880 --> 00:38:58.183
+ese problema lo resuelvo con una máquina
+
+00:39:00.560 --> 00:39:05.645
+más simple, con operaciones más simples y
+con una secuencia de operaciones más
+
+00:39:05.685 --> 00:39:05.985
+simples.
+
+00:39:08.068 --> 00:39:12.212
+Entonces, si yo tengo mi vía de control,
+que es una máquina secuencial compleja,
+
+00:39:12.232 --> 00:39:14.794
+porque para ejecutar todas las
+instrucciones, sin duda, es una máquina
+
+00:39:14.814 --> 00:39:26.286
+secuencial compleja, ¿qué puedo hacer?
+
+00:39:26.306 --> 00:39:26.406
+¿Qué?
+
+00:39:26.426 --> 00:39:30.330
+Puedo construir una máquina secuencial más
+simple y un programa
+
+00:39:31.458 --> 00:39:33.300
+que haga de unidad de control.
+
+00:39:35.001 --> 00:39:36.623
+Eso se llama lógica
+
+00:39:40.827 --> 00:39:41.807
+microprogramada.
+
+00:39:51.917 --> 00:39:55.880
+Después vamos a profundizar en eso más
+adelante, pero para adelantarles la idea
+
+00:39:55.940 --> 00:39:56.881
+de eso es que
+
+00:39:58.423 --> 00:40:00.064
+las instrucciones
+
+00:40:00.382 --> 00:40:06.130
+que la unidad de control ejecuta, lo hace
+a partir de un microprograma
+
+00:40:08.172 --> 00:40:11.977
+de los cuales hay uno por cada instrucción
+que la unidad de control tiene que
+
+00:40:11.997 --> 00:40:12.358
+ejecutar.
+
+00:40:12.958 --> 00:40:16.864
+O sea, por cada tip, por cada una de las
+instrucciones definidas en la
+
+00:40:16.884 --> 00:40:22.851
+arquitectura, la unidad de control tiene
+un programa llamado microprograma, porque
+
+00:40:23.392 --> 00:40:27.497
+está compuesto por microinstrucciones, que
+logra que esa instrucción específica se
+
+00:40:27.517 --> 00:40:27.958
+ejecute.
+
+00:40:29.660 --> 00:40:34.646
+Esta diferencia de lógica cableada y
+lógica microprogramada también es una de
+
+00:40:34.686 --> 00:40:40.654
+las diferencias entre las filosofías de
+diseño RISC y las filosofías de diseño
+
+00:40:40.894 --> 00:40:41.335
+CISC.
+
+00:40:43.357 --> 00:40:48.684
+Si ustedes tuvieran que apostar, ¿cuál es
+RISC y cuál es CISC?
+
+00:40:48.704 --> 00:40:50.326
+¿Cuál dirían que es cada una?
+
+00:40:59.337 --> 00:40:59.397
+No.
+
+00:41:00.372 --> 00:41:03.096
+Microgramada no es RISC.
+
+00:41:03.116 --> 00:41:04.218
+RISC es lógica cableada.
+
+00:41:04.238 --> 00:41:04.719
+¿Por qué?
+
+00:41:07.083 --> 00:41:09.286
+Porque la máquina es más simple.
+
+00:41:09.307 --> 00:41:10.148
+Exacto.
+
+00:41:10.168 --> 00:41:12.512
+Y entonces la filosofía es
+
+00:41:14.675 --> 00:41:15.717
+lo más rápido posible.
+
+00:41:18.141 --> 00:41:19.183
+Todo el software.
+
+00:41:20.064 --> 00:41:22.768
+Pocas instrucciones y todo al software
+alto nivel.
+
+00:41:24.571 --> 00:41:26.835
+Al de lenguaje de máquina para arriba.
+
+00:41:27.743 --> 00:41:28.544
+¿Y qué logran?
+
+00:41:28.564 --> 00:41:29.045
+¿Qué pasa?
+
+00:41:29.085 --> 00:41:30.607
+La microprogramación,
+
+00:41:32.009 --> 00:41:32.891
+vos pagás un precio.
+
+00:41:32.911 --> 00:41:37.938
+¿Qué precio pagás?
+
+00:41:37.958 --> 00:41:42.225
+Que a nivel de frecuencia de reloj,
+precisás ejecutar un microprograma.
+
+00:41:42.245 --> 00:41:47.753
+O sea, precisás más pasos para lograr el
+mismo efecto que podrías lograr en menos
+
+00:41:47.873 --> 00:41:49.997
+pasos en la lógica cableada.
+
+00:41:50.017 --> 00:41:53.923
+Entonces hay un tema de performance, hay
+un tema de rendimiento que hace que la
+
+00:41:53.983 --> 00:41:56.907
+filosofía RISC apunte a la lógica
+cableada.
+
+00:41:57.646 --> 00:41:58.427
+Después vamos a volver
+
+00:41:59.689 --> 00:42:03.374
+y creo que va a quedar más claro el tema
+cuando veamos cómo se construye
+
+00:42:03.454 --> 00:42:05.597
+internamente una CPU dentro de un rato.
+
+00:42:07.399 --> 00:42:14.950
+Por ahora, vamos a revisar el famoso tema
+este del ciclo de instrucción.
+
+00:42:14.970 --> 00:42:23.121
+¿Qué es el ciclo de instrucción?
+
+00:42:23.141 --> 00:42:24.683
+El ciclo de instrucción...
+
+00:42:28.190 --> 00:42:28.591
+es
+
+00:42:32.536 --> 00:42:33.617
+una secuencia
+
+00:42:35.860 --> 00:42:38.864
+de etapas o de tareas o de actividades, o
+
+00:42:40.566 --> 00:42:43.070
+si quieren es la secuencia de actividades,
+
+00:42:44.371 --> 00:42:48.937
+que la unidad de control debe llevar
+adelante
+
+00:42:50.940 --> 00:42:51.781
+para lograr
+
+00:42:53.543 --> 00:42:54.805
+ejecutar una instrucción.
+
+00:43:01.433 --> 00:43:06.761
+Hay muchas desagregaciones de
+
+00:43:08.343 --> 00:43:14.171
+la tarea básica de ejecutar una
+instrucción en etapas o subetapas.
+
+00:43:15.774 --> 00:43:19.038
+Nosotros vamos a ver una, después vamos a
+ver más adelante otras variantes.
+
+00:43:19.058 --> 00:43:19.078
+Y
+
+00:43:20.881 --> 00:43:21.702
+la que vamos a ver
+
+00:43:23.885 --> 00:43:24.606
+comienza
+
+00:43:26.129 --> 00:43:29.213
+por el principio, como corresponde.
+
+00:43:32.990 --> 00:43:34.272
+Cuando la unidad de control
+
+00:43:36.336 --> 00:43:37.037
+tiene que
+
+00:43:39.301 --> 00:43:45.712
+empezar a ejecutar una instrucción, ¿qué
+piensan ustedes que es lo primero que
+
+00:43:45.792 --> 00:43:49.117
+tiene que hacer?
+
+00:43:49.137 --> 00:43:49.959
+Saber cuál es.
+
+00:43:50.720 --> 00:43:51.021
+Bien.
+
+00:43:51.862 --> 00:43:52.082
+Sí.
+
+00:43:53.665 --> 00:43:54.186
+Estoy de acuerdo.
+
+00:43:56.830 --> 00:43:57.071
+Bien.
+
+00:43:57.091 --> 00:43:58.373
+¿Alguien sabe cómo sabe?
+
+00:44:04.428 --> 00:44:08.954
+El programa va a estar cargado en algún
+lado.
+
+00:44:09.235 --> 00:44:10.717
+Perfecto.
+
+00:44:10.737 --> 00:44:14.102
+Entonces, como el programa va a estar
+cargado en algún lado, la instrucción que
+
+00:44:14.823 --> 00:44:16.024
+va a ejecutar está en algún lado.
+
+00:44:17.346 --> 00:44:18.848
+Bien.
+
+00:44:18.889 --> 00:44:22.353
+Por lo tanto, lo que tiene que conocer de
+la instrucción es qué.
+
+00:44:26.599 --> 00:44:27.060
+¿Dónde está?
+
+00:44:27.080 --> 00:44:29.944
+¿Y eso se llama?
+
+00:44:29.964 --> 00:44:30.385
+Dirección.
+
+00:44:31.166 --> 00:44:34.030
+Tiene que conocer la dirección de la
+instrucción que va a ejecutar.
+
+00:44:34.718 --> 00:44:37.463
+Perfecto.
+
+00:44:37.483 --> 00:44:38.304
+La dirección de
+
+00:44:44.595 --> 00:44:54.010
+la instrucción... ¿Dónde
+
+00:44:54.030 --> 00:44:56.094
+está?
+
+00:44:56.114 --> 00:44:57.877
+¿Dónde piensan ustedes que puede estar?
+
+00:44:57.897 --> 00:44:58.077
+Perfecto.
+
+00:45:01.752 --> 00:45:03.513
+En los registros.
+
+00:45:04.574 --> 00:45:05.735
+En algún registro.
+
+00:45:06.736 --> 00:45:08.137
+Bien.
+
+00:45:08.157 --> 00:45:08.998
+Efectivamente.
+
+00:45:10.960 --> 00:45:11.380
+En realidad,
+
+00:45:12.721 --> 00:45:14.983
+habría dos respuestas posibles a esta
+pregunta.
+
+00:45:15.183 --> 00:45:16.424
+Una es la que dijo el compañero.
+
+00:45:17.645 --> 00:45:19.287
+El otro lugar posible, ¿cuál sería?
+
+00:45:27.814 --> 00:45:28.755
+En la memoria.
+
+00:45:29.576 --> 00:45:31.337
+A ver, explícate.
+
+00:45:32.870 --> 00:45:48.411
+a ver
+
+00:45:48.431 --> 00:45:53.057
+la dirección de la instrucción el
+compañero dijo está en un registro
+
+00:45:54.299 --> 00:45:59.806
+yo dije estoy de acuerdo puede estar en
+otro lugar vos decís en la memoria en qué
+
+00:45:59.826 --> 00:46:00.227
+memoria
+
+00:46:02.620 --> 00:46:03.983
+En la memoria principal.
+
+00:46:04.003 --> 00:46:07.790
+¿Y en qué lugar de memoria principal?
+
+00:46:07.810 --> 00:46:09.974
+En un lugar fijo de la memoria.
+
+00:46:09.994 --> 00:46:12.458
+Bien.
+
+00:46:13.039 --> 00:46:18.309
+Eso teóricamente sería posible siempre y
+cuando la dirección de la memoria donde
+
+00:46:18.329 --> 00:46:21.255
+estuviera la dirección de la propia
+instrucción, la instrucción que vas a
+
+00:46:21.275 --> 00:46:23.980
+cargar, fuera una dirección fija.
+
+00:46:24.000 --> 00:46:26.164
+Suponga que está de acuerdo.
+
+00:46:26.482 --> 00:46:30.827
+No sé, se nos ocurrió que en la posición
+cero de memoria, ahí, en la posición cero
+
+00:46:30.867 --> 00:46:35.593
+de memoria, guardamos la dirección de la
+instrucción.
+
+00:46:35.613 --> 00:46:35.674
+Ok.
+
+00:46:35.694 --> 00:46:36.875
+Teóricamente eso es posible.
+
+00:46:36.895 --> 00:46:39.138
+¿Te parece una buena solución de
+ingeniería?
+
+00:46:46.427 --> 00:46:49.671
+Lo que digas, te voy a pedir que lo
+argumentes, así que vos elegís.
+
+00:46:50.613 --> 00:46:59.288
+No,
+
+00:46:59.368 --> 00:47:06.880
+ninguno.
+
+00:47:06.900 --> 00:47:07.822
+No.
+
+00:47:07.842 --> 00:47:13.592
+Yo lo que digo es que la dirección de la
+instrucción a ejecutar se guarda siempre,
+
+00:47:13.732 --> 00:47:14.794
+se guarda a posición cero.
+
+00:47:15.675 --> 00:47:16.276
+¿No?
+
+00:47:16.296 --> 00:47:16.857
+En la memoria.
+
+00:47:19.452 --> 00:47:23.618
+Un concepto básico, esa dirección cero de
+memoria, ¿qué yo tendría que hacer
+
+00:47:23.698 --> 00:47:24.058
+siempre?
+
+00:47:27.042 --> 00:47:30.467
+Tendría que ir a buscar, por cada
+instrucción que yo vaya a ejecutar,
+
+00:47:31.228 --> 00:47:33.571
+tendría que ir a buscar la dirección allí.
+
+00:47:35.394 --> 00:47:36.395
+¿Y qué más todavía?
+
+00:47:36.415 --> 00:47:37.897
+¿Qué tendría que hacer además?
+
+00:47:39.359 --> 00:47:39.900
+Guardar
+
+00:47:41.262 --> 00:47:44.887
+en ese lugar la dirección de la próxima
+instrucción que tendría que ejecutar,
+
+00:47:44.947 --> 00:47:45.848
+porque esto...
+
+00:47:46.469 --> 00:47:50.053
+Acá estoy razonando con una instrucción,
+pero un programa es una secuencia de
+
+00:47:50.093 --> 00:47:50.574
+instrucciones.
+
+00:47:55.079 --> 00:47:55.460
+Exacto.
+
+00:47:56.401 --> 00:47:58.924
+Entonces, ¿cómo responderías mi pregunta?
+
+00:48:00.126 --> 00:48:01.267
+¿Es una buena solución de ingeniería?
+
+00:48:01.868 --> 00:48:02.248
+No.
+
+00:48:02.268 --> 00:48:02.569
+¿Por qué?
+
+00:48:04.311 --> 00:48:05.152
+Porque tardás mucho tiempo.
+
+00:48:05.512 --> 00:48:07.895
+Justamente, los registros que hacían
+
+00:48:09.597 --> 00:48:10.398
+acortaban el tiempo.
+
+00:48:10.418 --> 00:48:15.244
+Y de hecho, fíjate que ese registro o esa
+posición de memoria que sería...
+
+00:48:15.595 --> 00:48:20.239
+el que contiene dirección de las
+instrucciones, se tiene que leer y
+
+00:48:20.299 --> 00:48:23.422
+actualizar en cada instrucción que
+ejegutes.
+
+00:48:25.024 --> 00:48:27.726
+Entonces, posiblemente sea la posición de
+memoria más actualizada que haya en tu
+
+00:48:27.746 --> 00:48:29.708
+programa.
+
+00:48:29.728 --> 00:48:32.150
+Razón de más para tenerla en el banco de
+registros.
+
+00:48:33.071 --> 00:48:35.333
+En particular, el registro se llama
+
+00:48:37.995 --> 00:48:39.697
+IP o PC.
+
+00:48:40.498 --> 00:48:43.100
+IP es Instruction Pointer, punto de
+instrucción.
+
+00:48:43.140 --> 00:48:45.282
+IPC es Program Counter.
+
+00:48:45.498 --> 00:48:47.340
+contador del programa.
+
+00:48:47.360 --> 00:48:50.603
+Ese registro es un registro parcialmente
+visible
+
+00:48:53.527 --> 00:48:54.908
+y está en el banco de registros.
+
+00:48:55.929 --> 00:49:02.316
+Bien, descartada la memoria principal por
+razones que acabamos de esplayar.
+
+00:49:04.058 --> 00:49:11.065
+¿Cuál sería para ustedes el otro lugar
+donde podría estar la dirección de la
+
+00:49:11.125 --> 00:49:13.648
+instrucción a ejecutarse ahora?
+
+00:49:16.582 --> 00:49:17.924
+En la ALU.
+
+00:49:17.944 --> 00:49:18.885
+¿La ALU de qué se encarga?
+
+00:49:21.188 --> 00:49:21.909
+Operaciones básicas.
+
+00:49:22.230 --> 00:49:23.432
+No tiene nada que ver con direcciones.
+
+00:49:26.596 --> 00:49:29.160
+Es una pregunta difícil de contestar.
+
+00:49:29.400 --> 00:49:30.502
+Esta es difícil por 500.
+
+00:49:34.748 --> 00:49:38.733
+¿Cómo lo podrías poner dentro de la unidad
+de control?
+
+00:49:38.753 --> 00:49:41.757
+Por ejemplo, si hay un registro, ¿no?
+
+00:49:41.777 --> 00:49:42.218
+O sea...
+
+00:49:43.177 --> 00:49:47.265
+Claramente no es memoria principal y no es
+un registro porque el registro ya está.
+
+00:49:48.087 --> 00:49:49.850
+Tiene que ser otra cosa, otra entidad.
+
+00:49:52.395 --> 00:49:57.785
+Si es una ROM, marchamos porque la ROM
+solamente se lee.
+
+00:49:57.806 --> 00:49:58.587
+No, no es ROM.
+
+00:50:11.476 --> 00:50:14.119
+Bueno, no creo que sea tan fácil para
+ustedes contestar esto.
+
+00:50:15.140 --> 00:50:17.883
+El otro lugar donde puede estar la
+dirección de la instrucción que voy a
+
+00:50:17.903 --> 00:50:22.367
+ejecutar ahora es en la instrucción
+anterior, la que acabo de ejecutar.
+
+00:50:25.290 --> 00:50:30.956
+Porque o está en una memoria, registro o
+memoria, dijimos registro por razones
+
+00:50:31.036 --> 00:50:32.277
+tecnológicas de performance,
+
+00:50:34.199 --> 00:50:34.319
+o
+
+00:50:35.540 --> 00:50:36.742
+está en algo del programa.
+
+00:50:36.762 --> 00:50:38.704
+¿Qué es el programa?
+
+00:50:38.844 --> 00:50:40.065
+Las instrucciones, o sea,
+
+00:50:41.530 --> 00:50:42.571
+El
+
+00:50:44.293 --> 00:50:48.537
+único que puede conocer cuál es la próxima
+instrucción a ejecutarse, que es la que
+
+00:50:48.617 --> 00:50:54.823
+tengo que ir a buscar ahora, es la
+anterior instrucción que ejecuté.
+
+00:50:54.843 --> 00:50:55.824
+Y por eso puede estar ahí.
+
+00:50:57.086 --> 00:50:59.468
+Hay muy pocas arquitecturas, aunque
+conozco alguna,
+
+00:51:00.789 --> 00:51:02.351
+que implementa eso de que
+
+00:51:06.635 --> 00:51:10.599
+la dirección de la siguiente instrucción
+que va a ser ejecutada está contenida en
+
+00:51:10.619 --> 00:51:11.200
+la instrucción.
+
+00:51:12.040 --> 00:51:16.106
+O si quieren leerlo al revés, la dirección
+de la instrucción que tengo que ejecutar
+
+00:51:16.126 --> 00:51:21.474
+ahora está contenida en la instrucción que
+acabo de ejecutar.
+
+00:51:21.494 --> 00:51:25.681
+Bueno, las arquitecturas que nos interesan
+en este curso y en general en la vida,
+
+00:51:25.721 --> 00:51:27.223
+usan
+
+00:51:28.525 --> 00:51:32.251
+un registro parcialmente visible para
+tener.
+
+00:51:32.271 --> 00:51:33.893
+Ok, entonces respondimos la pregunta de
+
+00:51:35.155 --> 00:51:37.238
+¿dónde tengo que ir a buscarla?
+
+00:51:40.424 --> 00:51:41.905
+¿La actividad cuál es?
+
+00:51:44.348 --> 00:51:44.969
+Ir a buscarla.
+
+00:51:46.530 --> 00:51:47.551
+Ya sé dónde tengo que buscarla.
+
+00:51:48.192 --> 00:51:48.993
+Pero claramente,
+
+00:51:50.514 --> 00:51:51.675
+si yo no voy a buscarla,
+
+00:51:52.956 --> 00:51:55.419
+si no voy a leer la instrucción, las
+instrucciones no se guardan.
+
+00:51:55.899 --> 00:51:56.620
+Las instrucciones.
+
+00:51:59.623 --> 00:52:00.964
+Se guardan todas en la memoria principal.
+
+00:52:01.805 --> 00:52:04.628
+O sea, siempre están en la memoria
+principal.
+
+00:52:06.230 --> 00:52:08.592
+Entonces, tengo que hacer algo con eso.
+
+00:52:09.398 --> 00:52:11.441
+Tengo que ir a leer la memoria principal y
+
+00:52:13.083 --> 00:52:13.884
+esa actividad
+
+00:52:17.089 --> 00:52:18.591
+recibe el nombre en inglés
+
+00:52:20.413 --> 00:52:21.194
+de Fetch,
+
+00:52:22.676 --> 00:52:24.239
+que es justamente ir a buscar.
+
+00:52:36.435 --> 00:52:37.617
+Entonces el Fetch...
+
+00:52:39.318 --> 00:52:40.299
+Lo que hace es
+
+00:52:42.863 --> 00:52:46.107
+ir a buscar la instrucción que tiene que
+ejecutar la CPU.
+
+00:52:48.691 --> 00:52:54.058
+Y traducido en acciones específicas.
+
+00:52:54.078 --> 00:52:56.181
+¿Eso qué significa?
+
+00:53:04.252 --> 00:53:07.115
+Para traer la instrucción, ¿qué hago?
+
+00:53:07.135 --> 00:53:07.536
+¿Qué hago?
+
+00:53:09.389 --> 00:53:09.649
+No.
+
+00:53:09.669 --> 00:53:10.971
+¿Leo qué?
+
+00:53:12.894 --> 00:53:15.998
+Leo la memoria principal en la dirección
+contenida en el IP.
+
+00:53:18.101 --> 00:53:22.988
+Leo la palabra o lo que sea, en función de
+cómo sea el formato de instrucción, que
+
+00:53:23.008 --> 00:53:26.493
+está contenida en esa dirección que está
+
+00:53:28.135 --> 00:53:30.458
+almacenada en IP.
+
+00:53:30.478 --> 00:53:33.102
+Y esa lectura lo traigo hacia la CPU.
+
+00:53:38.127 --> 00:53:39.609
+Después vamos a ver un detallecito ahí.
+
+00:53:41.351 --> 00:53:44.816
+Pero el segundo paso, ¿cuál sería?
+
+00:53:47.320 --> 00:53:48.461
+Yo leí la instrucción.
+
+00:53:49.663 --> 00:53:56.272
+En realidad, ¿qué es lo que leí?
+
+00:53:56.292 --> 00:53:58.595
+Leí una cadena de bits, un conjunto de
+bits.
+
+00:53:59.636 --> 00:54:00.918
+¿Qué es la instrucción?
+
+00:54:03.642 --> 00:54:03.882
+No.
+
+00:54:08.080 --> 00:54:12.226
+Leí el código binario que codifica la
+instrucción.
+
+00:54:12.246 --> 00:54:13.467
+Leí un código binario.
+
+00:54:13.487 --> 00:54:14.509
+Ese código binario tiene
+
+00:54:15.770 --> 00:54:18.474
+los campos que haya definido en el formato
+de instrucción.
+
+00:54:18.534 --> 00:54:22.800
+Tendrá un código de operación, un operando
+este, modo de hicimiento tal, bla, bla,
+
+00:54:22.820 --> 00:54:23.040
+bla.
+
+00:54:26.625 --> 00:54:28.908
+Y entonces, ahí es donde yo sé qué tengo
+que hacer.
+
+00:54:30.891 --> 00:54:34.936
+Entonces, una vez que leo el código
+binario, ¿qué tengo que hacer a
+
+00:54:35.016 --> 00:54:37.800
+continuación para poder estar en
+condiciones adecuadas?
+
+00:54:38.287 --> 00:54:40.270
+de llevar adelante la operación
+
+00:54:41.772 --> 00:54:46.839
+tengo que decodificar es lo conocido como
+decode
+
+00:55:04.745 --> 00:55:06.387
+entonces de ese decode
+
+00:55:07.345 --> 00:55:13.052
+de esa tarea que tengo que hacer, ¿qué
+información voy a obtener?
+
+00:55:14.674 --> 00:55:16.697
+Voy a obtener el código de operación.
+
+00:55:16.717 --> 00:55:21.043
+Eso me va a decir, por ejemplo, cuál es la
+operación que tengo que hacer a nivel del
+
+00:55:21.203 --> 00:55:28.132
+ALU o algún otro elemento del hardware.
+
+00:55:28.152 --> 00:55:31.136
+Voy a también leer los operandos.
+
+00:55:31.156 --> 00:55:32.998
+¿Y qué voy a saber de los operandos?
+
+00:55:36.151 --> 00:55:37.753
+voy a exactamente saber
+
+00:55:39.115 --> 00:55:39.976
+dónde los ubico.
+
+00:55:40.077 --> 00:55:44.943
+Capaz que son inmediatos o capaz son
+registros o capaz son memoria.
+
+00:55:45.464 --> 00:55:50.671
+Porque dependiendo si el formato de
+dirección es inmediato, es indirecto o es
+
+00:55:50.711 --> 00:55:54.797
+directo a memoria, directo a registro,
+tengo distintos lugares donde
+
+00:55:56.199 --> 00:56:05.232
+puedo obtener o voy a requerir obtener el
+operando, el valor del operando.
+
+00:56:05.272 --> 00:56:06.073
+Entonces,
+
+00:56:08.618 --> 00:56:09.980
+en caso que
+
+00:56:15.766 --> 00:56:19.070
+alguno, algunos en principio, pero en
+particular algunos de los operandos,
+
+00:56:20.291 --> 00:56:23.194
+tenga modo de discernimiento directo a
+memoria.
+
+00:56:25.537 --> 00:56:32.064
+Antes de lograr llevar adelante la
+operación y decirle al ALU sumá o restá o
+
+00:56:32.124 --> 00:56:34.407
+multiplicá, ¿qué voy a tener que hacer?
+
+00:56:42.065 --> 00:56:49.131
+Voy a tener que ir a memoria a leer el
+operando
+
+00:56:49.312 --> 00:56:51.233
+o los operandos.
+
+00:56:51.614 --> 00:56:54.997
+Esa etapa o esa tarea, esa actividad,
+
+00:56:56.198 --> 00:56:58.340
+es la denominada read.
+
+00:57:03.284 --> 00:57:09.810
+Es leer los operandos en memoria, o sea,
+los operandos fuente que tenga en memoria.
+
+00:57:13.064 --> 00:57:17.310
+Entonces, tengo la instrucción porque hice
+el fetch.
+
+00:57:17.330 --> 00:57:21.675
+Ya sé qué voy a hacer porque le hice el
+decode, la decodificación.
+
+00:57:21.695 --> 00:57:25.100
+Ya fui y leí los operandos que estaban en
+memoria.
+
+00:57:25.120 --> 00:57:26.922
+¿Qué puedo hacer ahora?
+
+00:57:26.942 --> 00:57:34.832
+Que estoy en condiciones de hacer.
+
+00:57:34.912 --> 00:57:35.193
+Ejecutar.
+
+00:57:35.613 --> 00:57:38.858
+O sea, puedo efectivamente llevar adelante
+la operación.
+
+00:57:38.898 --> 00:57:40.780
+Realizar la operación que me piden.
+
+00:57:42.162 --> 00:57:43.003
+Esta tarea...
+
+00:57:43.388 --> 00:57:44.009
+Se llama
+
+00:57:48.836 --> 00:57:48.996
+execute.
+
+00:57:49.016 --> 00:57:55.124
+Pero fíjense que se refiere a la ejecución
+en sí misma, o sea, a realizar la
+
+00:57:55.185 --> 00:57:56.166
+operación pedida.
+
+00:57:57.287 --> 00:58:03.056
+Todo lo anterior son tareas preparatorias
+para lograr la ejecución.
+
+00:58:04.678 --> 00:58:08.383
+Porque para poder ejecutar tengo que saber
+que tengo que operar, tengo que...
+
+00:58:08.718 --> 00:58:11.681
+O sea, tengo que tener una instrucción,
+tengo que decodificarla, tengo que saber
+
+00:58:11.702 --> 00:58:13.924
+qué tengo que hacer y tengo que conseguir
+esos parámetros.
+
+00:58:14.244 --> 00:58:15.746
+Una vez que ya tengo todos esos elementos,
+
+00:58:17.588 --> 00:58:19.871
+entonces ejecuto la operación.
+
+00:58:22.134 --> 00:58:26.159
+Y una vez que tengo el resultado de la
+operación, o sea, la ALU
+
+00:58:27.400 --> 00:58:31.705
+realizó el cálculo, ¿qué tengo que hacer?
+
+00:58:34.233 --> 00:58:39.564
+En particular, si el operando destino es
+una ubicación de memoria.
+
+00:58:42.610 --> 00:58:47.561
+Tengo que escribir el resultado en la
+posición de memoria que corresponda.
+
+00:58:47.581 --> 00:58:55.136
+Esa tarea se llama
+
+00:58:55.157 --> 00:58:55.277
+write.
+
+00:58:55.297 --> 00:58:55.397
+Bien.
+
+00:59:04.979 --> 00:59:08.503
+Este ciclo de instrucción de cinco etapas
+es un ciclo clásico,
+
+00:59:12.087 --> 00:59:13.348
+que normalmente
+
+00:59:14.930 --> 00:59:19.775
+la máquina secuencial, la unidad de
+control, en caso que implementara este
+
+00:59:19.875 --> 00:59:22.958
+ciclo de instrucción, lo que haría sería
+
+00:59:24.800 --> 00:59:27.283
+una tarea por cada ciclo de reloj.
+
+00:59:30.606 --> 00:59:33.349
+O sea, algo capaz que no dijimos en forma
+explícita, pero...
+
+00:59:34.426 --> 00:59:41.945
+Las computadoras son máquinas secuenciales
+sincrónicas.
+
+00:59:42.787 --> 00:59:43.750
+O sea, tienen reloj.
+
+00:59:44.812 --> 00:59:47.018
+Fue aquella discusión que dijimos que...
+
+00:59:47.386 --> 00:59:51.290
+diseñar circuitos secuenciales
+asincrónicos es mucho más complejo.
+
+00:59:51.350 --> 00:59:56.355
+Imaginando la complejidad enorme que tiene
+una computadora es prácticamente imposible
+
+00:59:56.455 --> 00:59:57.456
+pensarla sin reloj.
+
+00:59:58.036 --> 01:00:02.100
+Por eso las computadoras son circuitos
+secuenciales con relojes
+
+01:00:03.842 --> 01:00:04.663
+asincrónicos.
+
+01:00:06.284 --> 01:00:13.532
+Entonces, ese reloj de alguna forma va a
+marcar la cadencia
+
+01:00:13.552 --> 01:00:17.055
+de las actividades que haga la CPU y en
+particular
+
+01:00:17.356 --> 01:00:21.141
+va a marcar la cadencia de las actividades
+que lleva adelante la unidad de control
+
+01:00:21.221 --> 01:00:21.882
+dentro de la CPU.
+
+01:00:23.765 --> 01:00:28.451
+Y en cada ciclo de reloj, vamos a ver que
+hay algunas variantes, pero en cada ciclo
+
+01:00:28.471 --> 01:00:28.691
+de reloj
+
+01:00:30.454 --> 01:00:32.136
+vamos a hacer una de las actividades.
+
+01:00:32.597 --> 01:00:38.064
+Entonces, esto va a ser Fetch, Decode,
+Read, Execute, Write.
+
+01:00:38.084 --> 01:00:44.212
+Fetch, Decode, Read, Execute, Write.
+
+01:00:44.252 --> 01:00:47.076
+Hay dos detalles del ciclo de instrucción
+
+01:00:48.659 --> 01:00:50.461
+que conviene señalar.
+
+01:00:55.406 --> 01:00:56.747
+Dijimos que el Fitch
+
+01:00:59.530 --> 01:01:01.852
+hace la lectura de la instrucción.
+
+01:01:06.757 --> 01:01:12.543
+También debería ser algo más que eso.
+
+01:01:12.563 --> 01:01:14.846
+¿Qué piensan ustedes que es otra
+
+01:01:16.988 --> 01:01:18.109
+actividad
+
+01:01:19.405 --> 01:01:25.574
+vinculada directamente al fetch que tiene
+que hacer la CPU, en particular en el
+
+01:01:25.594 --> 01:01:25.894
+control.
+
+01:01:35.127 --> 01:01:39.674
+Sí, tiene que actualizar el punteo de
+instrucción.
+
+01:01:39.694 --> 01:01:40.435
+O sea...
+
+01:01:48.886 --> 01:01:53.813
+Actualizar el PIP, el punto de
+instrucción, el Instruction Pointer, es
+
+01:01:53.893 --> 01:01:57.859
+una actividad que tiene que ocurrir en
+algún momento del ciclo de instrucción.
+
+01:02:00.143 --> 01:02:01.665
+Muchas veces ocurre en el Fetch.
+
+01:02:05.451 --> 01:02:06.993
+O por ahí cerca.
+
+01:02:08.034 --> 01:02:10.839
+Después vamos a ver también, más adelante,
+
+01:02:12.261 --> 01:02:13.122
+algunos...
+
+01:02:14.789 --> 01:02:18.414
+algunas particularidades del tema este de
+cuándo actualizo el puntero de
+
+01:02:18.474 --> 01:02:18.975
+instrucción.
+
+01:02:21.478 --> 01:02:24.403
+Y cuando dije que yo leo la
+
+01:02:26.025 --> 01:02:27.988
+instrucción en la actividad de fecha,
+
+01:02:30.651 --> 01:02:32.294
+leo la memoria y qué hago con eso.
+
+01:02:41.927 --> 01:02:43.750
+Fíjense que yo voy a precisar
+
+01:02:44.725 --> 01:02:49.730
+El código binario de la instrucción en la
+etapa de decode, obviamente para
+
+01:02:49.810 --> 01:02:50.811
+decodificar la instrucción.
+
+01:02:52.172 --> 01:02:57.037
+Pero también voy a precisar eventualmente
+el código binario en la etapa de read,
+
+01:02:57.097 --> 01:02:58.738
+¿para qué?
+
+01:02:58.758 --> 01:03:01.141
+Para determinar la dirección donde tengo
+que buscarlo operando.
+
+01:03:03.082 --> 01:03:07.867
+Y voy a precisar de vuelta el código de
+operación en el execute para de alguna
+
+01:03:07.947 --> 01:03:13.492
+forma instruir adecuadamente a la ALU a
+realizar la operación que está
+
+01:03:13.512 --> 01:03:14.293
+establecida.
+
+01:03:14.898 --> 01:03:19.124
+Y también lo voy a precisar en el write,
+eventualmente, para saber la dirección
+
+01:03:19.144 --> 01:03:21.167
+donde tengo que guardar el resultado.
+
+01:03:25.192 --> 01:03:30.219
+Yo no voy a estar leyendo la memoria de la
+instrucción cada vez.
+
+01:03:30.239 --> 01:03:32.523
+No tiene sentido que yo cada vez lea la
+instrucción.
+
+01:03:33.905 --> 01:03:36.989
+Entonces, cuando hago el fetch, ¿qué tengo
+que hacer con la instrucción?
+
+01:03:38.431 --> 01:03:39.032
+Guardarla.
+
+01:03:39.272 --> 01:03:41.415
+¿Y dónde se piensan ustedes que tengo que
+ir a guardarla?
+
+01:03:43.578 --> 01:03:44.179
+En un registro.
+
+01:03:47.213 --> 01:03:48.214
+Y ese registro
+
+01:03:54.102 --> 01:03:55.363
+es un registro interno
+
+01:03:56.865 --> 01:04:05.035
+que se llama IR normalmente, Instruction
+Register o registro de instrucción.
+
+01:04:05.055 --> 01:04:09.521
+Ese registro existe en todas las
+arquitecturas, puede tener variantes o
+
+01:04:09.541 --> 01:04:10.622
+puede ser más de uno.
+
+01:04:12.425 --> 01:04:16.330
+pero no es visible al programador, ni
+siquiera parcialmente visible.
+
+01:04:16.390 --> 01:04:17.352
+O sea, uno sabe que está,
+
+01:04:18.733 --> 01:04:23.019
+pero no tiene forma de acceder a él, ni
+directa ni indirectamente.
+
+01:04:36.257 --> 01:04:36.337
+¿OK?
+
+01:04:36.357 --> 01:04:36.998
+¿Preguntas?
+
+01:04:41.011 --> 01:04:45.297
+Se entendió el ciclo de instrucción porque
+es muy importante que este concepto lo
+
+01:04:45.377 --> 01:04:47.821
+tengan claro porque si no lo que viene a
+continuación
+
+01:04:49.183 --> 01:04:50.145
+no van a poder seguirlo.
+
+01:04:53.790 --> 01:04:59.118
+O sea, en definitiva, la unidad de control
+es una máquina secuencial responsable de
+
+01:04:59.158 --> 01:04:59.779
+ejecutar
+
+01:05:01.021 --> 01:05:03.965
+en secuencia esas cinco actividades.
+
+01:05:05.748 --> 01:05:08.672
+Vamos a ver que esas cinco actividades
+pueden implicar muchas cosas.
+
+01:05:09.412 --> 01:05:15.938
+Pero se clasifican en el Fetch, Decode,
+Read, Execute y Write.
+
+01:05:15.958 --> 01:05:16.939
+Como adelantamos,
+
+01:05:19.081 --> 01:05:21.463
+esto es un ciclo de instrucción posible.
+
+01:05:23.065 --> 01:05:25.207
+No es el único.
+
+01:05:25.227 --> 01:05:30.472
+Hay ciclo de instrucción de cuatro etapas,
+hay ciclo de instrucción de siete etapas,
+
+01:05:30.552 --> 01:05:33.114
+de diez etapas, o sea, tareas.
+
+01:05:33.795 --> 01:05:36.297
+Porque depende de qué granularidad uno le
+establece.
+
+01:05:37.340 --> 01:05:43.135
+abra en las tareas que tiene que hacer la
+unidad de control para poder, digamos,
+
+01:05:43.917 --> 01:05:50.974
+tener más o menos etapas.
+
+01:05:50.994 --> 01:05:54.403
+Bueno, entonces, si no hay preguntas sobre
+este punto...
+
+01:06:15.241 --> 01:06:15.741
+Vamos
+
+01:06:18.604 --> 01:06:20.185
+a ver un ejemplo
+
+01:06:34.438 --> 01:06:39.823
+de cómo se organiza internamente, o sea,
+cómo se construye una CPU,
+
+01:06:42.025 --> 01:06:43.206
+qué elementos
+
+01:06:43.591 --> 01:06:45.113
+de hardware dispone y
+
+01:06:46.454 --> 01:06:52.181
+en definitiva qué es lo que determina o
+qué es lo que debe hacer la unidad de
+
+01:06:52.301 --> 01:06:57.628
+control para que las instrucciones se
+ejecuten.
+
+01:06:57.648 --> 01:07:10.543
+Nosotros vamos a usar
+
+01:07:15.839 --> 01:07:16.780
+Nosotros vamos a usar
+
+01:07:20.305 --> 01:07:21.387
+el diseño
+
+01:07:24.491 --> 01:07:29.558
+MIG-1 de la arquitectura interna, la
+organización de CPU MIG-1,
+
+01:07:31.381 --> 01:07:38.170
+que es una arquitectura y una
+organización, digamos, didáctica de
+
+01:07:38.210 --> 01:07:38.831
+enseñanza
+
+01:07:40.514 --> 01:07:42.977
+propuesta por Andrew Tannenbaum.
+
+01:07:44.240 --> 01:07:46.804
+que es el autor de uno de los libros que
+mencionamos,
+
+01:07:48.306 --> 01:07:50.469
+son referencia del curso.
+
+01:07:51.771 --> 01:07:55.956
+Creo que se llama Arquitectura de
+Computadores, de Andrew Tannenbaum.
+
+01:07:55.976 --> 01:08:01.604
+En particular, para confundir un poco,
+Tannenbaum cambió su diseño a partir de la
+
+01:08:02.005 --> 01:08:03.487
+edición cuarta del libro.
+
+01:08:04.288 --> 01:08:08.214
+Hasta la edición tercera tenía un MIG-1
+hecho de una manera, a partir de la
+
+01:08:08.274 --> 01:08:10.317
+edición cuarta tiene un MIG-1 hecho de
+otra.
+
+01:08:11.118 --> 01:08:14.162
+Nosotros nos mantuvimos en el MIG-1
+
+01:08:14.851 --> 01:08:20.119
+de la tercera edición, con lo cual si van
+a buscar la bibliografía tengan cuidado
+
+01:08:20.199 --> 01:08:22.363
+con ese detalle porque si no, no van a
+entender nada.
+
+01:08:25.107 --> 01:08:26.509
+En las notas, o sea, lo que está
+
+01:08:27.851 --> 01:08:34.201
+tomado en las notas del curso corresponde,
+como decía, a la tercera edición del
+
+01:08:34.321 --> 01:08:34.622
+libro.
+
+01:08:35.363 --> 01:08:38.348
+La MIC-1 pre-Java, digamos.
+
+01:08:38.708 --> 01:08:41.753
+Después se hizo una máquina que ejecuta
+Java, algo por el estilo.
+
+01:08:42.458 --> 01:08:47.085
+Es un poquito más entreverada y por eso
+preferimos mantenernos en la MIG 1
+
+01:08:47.125 --> 01:08:53.375
+original, que ilustra mejor los conceptos
+que queremos mostrar aquí en este curso.
+
+01:08:55.238 --> 01:08:57.401
+Entonces, dicho esto,
+
+01:09:02.368 --> 01:09:04.512
+vamos a hacer un dibujito que está en las
+notas.
+
+01:09:08.959 --> 01:09:09.259
+No es sencillo.
+
+01:09:14.504 --> 01:09:15.225
+No
+
+01:09:16.567 --> 01:09:17.909
+voy a dejar espacio.
+
+01:09:17.929 --> 01:09:25.960
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+
+01:09:25.980 --> 01:09:42.503
+12, 13,
+
+01:09:43.006 --> 01:09:59.445
+Gracias.
+
+01:10:12.318 --> 01:10:13.571
+Gracias.
+
+01:12:26.474 --> 01:12:40.045
+Gracias.
+
+01:13:00.393 --> 01:13:10.369
+Gracias.
+
+01:13:24.794 --> 01:13:32.340
+Gracias.
+
+01:13:57.768 --> 01:14:02.023
+Gracias.
+
+01:15:52.788 --> 01:16:09.868
+Gracias.
+
+01:16:21.222 --> 01:16:49.930
+22 minutos.
+
+01:16:52.745 --> 01:17:06.900
+bueno,
+
+01:17:06.920 --> 01:17:14.067
+a ver,
+
+01:17:14.087 --> 01:17:19.933
+peguemos un poquito el dibujo
+
+01:17:22.293 --> 01:17:23.014
+El dibujo
+
+01:17:24.295 --> 01:17:26.858
+de este procesador MIC-1
+
+01:17:31.262 --> 01:17:33.784
+incluye en este diagrama solamente lo que
+
+01:17:35.086 --> 01:17:39.390
+tiene que ver con los recursos de
+registros, banco de registros y la ALU.
+
+01:17:39.410 --> 01:17:44.355
+No está dibujada la unidad de control, o
+sea, lo único que hay de control son las
+
+01:17:44.455 --> 01:17:47.338
+señales de control, lo que tiene que...
+
+01:17:47.740 --> 01:17:50.865
+manipular la unidad de control para lograr
+hacer las cosas.
+
+01:17:51.185 --> 01:17:54.410
+Ahora vamos a ver qué es eso.
+
+01:17:54.430 --> 01:17:56.132
+Primero, tiene un banco de registros
+
+01:17:58.215 --> 01:17:59.858
+formado por todos estos registros.
+
+01:17:59.998 --> 01:18:01.921
+El PC es el program counter.
+
+01:18:03.143 --> 01:18:04.785
+El AC es el acumulador.
+
+01:18:06.808 --> 01:18:10.053
+Viene de la época de Von Neumann.
+
+01:18:10.073 --> 01:18:12.737
+El SP es el stack pointer.
+
+01:18:14.199 --> 01:18:17.123
+La arquitectura MIC-1 usa stack.
+
+01:18:18.706 --> 01:18:24.193
+Que quiere decir que tiene por hardware
+implementada operaciones que implementan,
+
+01:18:24.454 --> 01:18:25.475
+valga la redundancia, un
+
+01:18:26.717 --> 01:18:28.119
+stack en memoria.
+
+01:18:30.061 --> 01:18:34.908
+¿Cuáles son las operaciones básicas de un
+stack?
+
+01:18:34.928 --> 01:18:35.148
+Push y pop.
+
+01:18:35.168 --> 01:18:37.191
+Bueno, eso está implementado en la
+arquitectura
+
+01:18:38.633 --> 01:18:44.441
+de MIG-1 y por tanto tiene un registro que
+básicamente lo que hace es apuntar al tope
+
+01:18:44.481 --> 01:18:44.781
+del stack.
+
+01:18:48.237 --> 01:18:50.681
+Después tiene dos registros de
+instrucciones.
+
+01:18:50.741 --> 01:18:54.346
+Tiene el IR y el TIR.
+
+01:18:54.426 --> 01:18:56.569
+El TIR es el temporal IR.
+
+01:18:59.373 --> 01:19:02.959
+Porque por la forma que hace la
+decodificación de esta arquitectura,
+
+01:19:03.660 --> 01:19:05.222
+necesita tener dos registros de
+instrucción.
+
+01:19:11.531 --> 01:19:17.400
+Luego tiene algunos registros, hay tres
+registros anticuriosos.
+
+01:19:20.283 --> 01:19:23.809
+El registro 0, el registro más 1 y el
+registro menos 1.
+
+01:19:27.334 --> 01:19:30.479
+El registro 0 contiene siempre 0.
+
+01:19:33.484 --> 01:19:34.726
+Siempre está en 0.
+
+01:19:34.746 --> 01:19:38.792
+Y por más que me intente escribir, no
+logro cambiar el valor 0.
+
+01:19:40.595 --> 01:19:45.122
+Al igual que el 0, el registro más 1 tiene
+el 1.
+
+01:19:45.623 --> 01:19:47.826
+Tiene la codificación binaria del 1.
+
+01:19:49.139 --> 01:19:51.483
+Y el registro menos 1 tiene
+
+01:19:52.865 --> 01:19:55.930
+la codificación en complemento a 2 del
+menos 1.
+
+01:20:00.397 --> 01:20:02.341
+O sea, son constantes más que registros.
+
+01:20:03.322 --> 01:20:08.491
+Sin embargo, son direccionables como parte
+del banco de registros para poder
+
+01:20:08.531 --> 01:20:10.033
+utilizarlos en instrucciones.
+
+01:20:29.437 --> 01:20:34.023
+¿Para qué piensan ustedes que podría ser
+útil contar con un registro que valga
+
+01:20:34.123 --> 01:20:34.724
+siempre 0?
+
+01:20:34.744 --> 01:20:48.804
+¿Y
+
+01:20:48.864 --> 01:20:50.906
+un registro que valga 1 o menos 1?
+
+01:20:55.913 --> 01:20:58.617
+Piensen que no todas las instrucciones son
+ad...
+
+01:20:59.137 --> 01:21:01.981
+O sea, suma, resta, and, or, todas esas.
+
+01:21:03.463 --> 01:21:08.871
+Hay otras instrucciones que pueden ayudar
+en algunos casos, por ejemplo, una
+
+01:21:08.891 --> 01:21:10.073
+instrucción que se llama el clear.
+
+01:21:11.695 --> 01:21:13.979
+Y esa instrucción clear, ¿qué haría en
+esta arquitectura?
+
+01:21:16.362 --> 01:21:21.249
+Borraría el contenido del registro que yo
+diga, en particular el acumulador que es
+
+01:21:21.289 --> 01:21:22.231
+el registro visible.
+
+01:21:26.357 --> 01:21:27.338
+Por ejemplo...
+
+01:21:27.638 --> 01:21:32.844
+Podríamos tener una instrucción INC de
+incrementar que incremente en 1 el valor
+
+01:21:32.884 --> 01:21:33.384
+de registro.
+
+01:21:34.225 --> 01:21:38.170
+O una instrucción DEC de decrementar que
+decremente en 1 el valor de registro.
+
+01:21:39.171 --> 01:21:42.655
+Entonces, ¿para qué serían útiles estos
+valores guardados aparentemente?
+
+01:21:44.196 --> 01:21:47.060
+Y van a ser útiles para implementar
+fácilmente esas instrucciones.
+
+01:21:47.080 --> 01:21:51.124
+¿OK?
+
+01:21:51.144 --> 01:21:55.229
+Bien, después el AMASK y el SMASK también
+son dos registros que lo tienen
+
+01:21:55.349 --> 01:21:56.430
+constantes.
+
+01:21:57.355 --> 01:21:59.219
+Esas constantes tienen que ver
+
+01:22:00.421 --> 01:22:04.790
+con la decodificación de las
+instrucciones, tienen que ver con los
+
+01:22:04.870 --> 01:22:10.321
+operandos inmediatos y tienen que ver con
+las direcciones, los modos de excedimiento
+
+01:22:10.381 --> 01:22:13.207
+directos para poder quitar, digamos,
+
+01:22:15.351 --> 01:22:18.317
+del código de la instrucción las
+direcciones.
+
+01:22:20.356 --> 01:22:27.445
+Y finalmente los registros A, B, C, D, E,
+F, son seis registros, son internos.
+
+01:22:28.887 --> 01:22:31.650
+Uno cuando los ve por primera vez dice,
+ah, esos son registros para usar.
+
+01:22:31.670 --> 01:22:33.172
+No.
+
+01:22:33.192 --> 01:22:37.738
+El programador no puede usarlos, son
+registros internos de CPU.
+
+01:22:37.818 --> 01:22:43.245
+Esos no son los únicos registros internos
+de CPU.
+
+01:22:43.285 --> 01:22:44.727
+Hay por lo menos...
+
+01:22:46.917 --> 01:22:51.084
+Dos más y un par que vamos a comentar
+específicamente.
+
+01:22:52.345 --> 01:22:53.427
+Estos son muy importantes.
+
+01:22:55.030 --> 01:22:56.933
+Uno es el MAR y otro es el MBR.
+
+01:22:58.275 --> 01:23:02.021
+El MAR es el Memory Address Register.
+
+01:23:03.002 --> 01:23:04.745
+Registro dirección de memoria.
+
+01:23:08.391 --> 01:23:13.819
+Dado que acceder a la memoria puede llevar
+varios ciclos de reloj.
+
+01:23:14.947 --> 01:23:20.974
+y durante todos esos ciclos de reloj yo
+debo mantener la dirección fija, la que
+
+01:23:21.014 --> 01:23:21.595
+quiero acceder,
+
+01:23:24.278 --> 01:23:26.540
+este registro logra ese efecto.
+
+01:23:27.942 --> 01:23:34.850
+Yo cuando de alguna forma logro colocar
+acá, escribir una dirección, luego puedo
+
+01:23:34.910 --> 01:23:40.196
+seguir trabajando acá, en todo el resto,
+que la dirección va a aparecer en forma
+
+01:23:40.456 --> 01:23:41.477
+permanente
+
+01:23:41.997 --> 01:23:48.226
+en el bus de direcciones, en la conexión
+con la memoria, por más que el resto del
+
+01:23:48.286 --> 01:23:49.868
+circuito, el resto de la CPU cambie.
+
+01:23:51.390 --> 01:23:56.156
+Es la forma de mantener fija la dirección
+de memoria.
+
+01:23:56.176 --> 01:24:00.042
+Y el MBR cumple una función parecida para
+el bus
+
+01:24:01.684 --> 01:24:02.385
+de datos.
+
+01:24:07.411 --> 01:24:12.318
+Ya sea en la escritura de memoria, que
+cumple la misma función que el MAR,
+
+01:24:13.399 --> 01:24:18.887
+almacena en forma permanente hasta que se
+complete la operación en la memoria, el
+
+01:24:18.947 --> 01:24:22.371
+valor que quiero escribir, o cuando leo de
+memoria,
+
+01:24:24.194 --> 01:24:24.274
+lo
+
+01:24:26.297 --> 01:24:30.162
+traigo a SMBR para que quede disponible
+para el resto de CPU,
+
+01:24:30.766 --> 01:24:33.429
+sin necesidad de tener que leerlo cada vez
+de la memoria.
+
+01:24:33.889 --> 01:24:36.732
+Durante todo el ciclo de la instrucción,
+lo que continúe trabajando en la
+
+01:24:36.772 --> 01:24:42.298
+instrucción, está disponible el dato en el
+MBR.
+
+01:24:42.318 --> 01:24:47.703
+Después hay otros dos registros que se
+llaman ALH y VLH.
+
+01:24:47.723 --> 01:24:54.831
+En realidad el ALH y el VLH existen en el
+diseño interno del
+
+01:24:54.891 --> 01:24:59.035
+MIC-1, en la organización del MIC-1, del
+CPU MIC-1,
+
+01:25:01.327 --> 01:25:07.395
+Por razones estrictamente vinculadas al
+tipo de flip-flops que usó Talenbaum en su
+
+01:25:07.455 --> 01:25:07.875
+diseño.
+
+01:25:08.937 --> 01:25:11.060
+Usó flip-flops asincrónicos.
+
+01:25:13.142 --> 01:25:14.344
+O sea, sin reloj.
+
+01:25:15.525 --> 01:25:20.592
+Y por tanto, tuvo que sincronizar en un
+momento para poder mantener el sincronismo
+
+01:25:20.632 --> 01:25:21.213
+de toda CPU.
+
+01:25:21.253 --> 01:25:24.617
+Y lo sincroniza en el ALH y en el VLH.
+
+01:25:24.968 --> 01:25:29.955
+Si usábamos freeflops sincrónicos para
+implementar el banco de registros, el ALH
+
+01:25:30.455 --> 01:25:33.019
+y el VLH serían innecesarios, ya estarían
+sincronizados.
+
+01:25:35.763 --> 01:25:41.791
+El ALH y el VLH son una consecuencia del
+tipo de registros que eligió en el diseño
+
+01:25:41.951 --> 01:25:44.574
+Tannenbaum.
+
+01:25:44.594 --> 01:25:49.862
+Por razones de ser fieles al diseño
+original de Tannenbaum, los mantenemos en
+
+01:25:49.882 --> 01:25:52.485
+el esquema, pero en realidad no son
+necesarios.
+
+01:25:53.026 --> 01:25:54.688
+Si usamos freeflops sincrónicos,
+
+01:25:55.242 --> 01:25:59.708
+sincrónicos, por flanco, en el caso del
+banco de registros.
+
+01:26:01.249 --> 01:26:05.435
+Finalmente, el AMUX es un multiplexor,
+
+01:26:06.696 --> 01:26:11.582
+que a la salida del multiplexor coloca lo
+que viene de esta conexión llamada bus A,
+
+01:26:11.602 --> 01:26:14.886
+o sea, a través de la LATCH, o lo que
+viene del MBR.
+
+01:26:18.190 --> 01:26:22.836
+Y presenta la elección de una de esas dos
+fuentes de
+
+01:26:23.643 --> 01:26:26.626
+Operando A, una de las operandos de la
+ALU.
+
+01:26:27.828 --> 01:26:30.711
+El otro operando viene del VLH, del bus B.
+
+01:26:33.353 --> 01:26:33.934
+La ALU
+
+01:26:35.175 --> 01:26:37.178
+de Tannenbaum hace cuatro operaciones.
+
+01:26:39.020 --> 01:26:39.941
+Hace A más B.
+
+01:26:41.803 --> 01:26:45.487
+Hace A and B.
+
+01:26:45.507 --> 01:26:49.611
+Hace, digamos, A es este, ¿no?
+
+01:26:49.631 --> 01:26:52.074
+A y este es B. Operando A, operando B.
+
+01:26:52.754 --> 01:26:53.295
+A más B.
+
+01:26:53.765 --> 01:27:01.113
+a, and, b, not a, y identidad
+
+01:27:01.293 --> 01:27:04.196
+a, igual a.
+
+01:27:04.216 --> 01:27:05.337
+Son esas cuatro operaciones.
+
+01:27:14.927 --> 01:27:19.872
+Pregunta.
+
+01:27:19.892 --> 01:27:22.995
+¿Les parece que la CPU de MIC 1 de Talamon
+funciona?
+
+01:27:24.038 --> 01:27:25.700
+O sea, ¿puede
+
+01:27:26.942 --> 01:27:28.123
+escribir programas reales?
+
+01:27:29.765 --> 01:27:30.326
+Sí, ¿por qué?
+
+01:27:33.831 --> 01:27:34.491
+Sí, es completo.
+
+01:27:35.272 --> 01:27:36.274
+Tiene el AND y tiene el
+
+01:27:37.836 --> 01:27:37.976
+NOT A.
+
+01:27:37.996 --> 01:27:40.459
+O sea, con el NOT A y el AND tenés el
+NAND.
+
+01:27:41.080 --> 01:27:44.064
+Y dijimos que el NAND es lógicamente
+completo.
+
+01:27:44.084 --> 01:27:48.349
+Será muy complicada para escribir cosas,
+pero se puede.
+
+01:27:48.369 --> 01:27:50.792
+O sea, estamos teóricamente a salvo.
+
+01:27:53.055 --> 01:27:53.156
+Bien.
+
+01:27:53.176 --> 01:27:53.556
+Bien.
+
+01:27:56.624 --> 01:28:01.553
+El diseño de Tannenbaum explicita el
+llamado shifter.
+
+01:28:02.996 --> 01:28:03.857
+El shifter
+
+01:28:07.524 --> 01:28:13.595
+es una pieza de hardware que o mueve un
+bit a la izquierda, lo
+
+01:28:14.777 --> 01:28:20.488
+que le viene del ALU, o lo mueve a la
+derecha o no lo mueve.
+
+01:28:25.143 --> 01:28:29.770
+En muchos diseños de ALU, el shifter se
+coloca dentro de la ALU y es parte de las
+
+01:28:29.830 --> 01:28:31.132
+operaciones que hace la ALU.
+
+01:28:32.014 --> 01:28:32.875
+Por algún motivo,
+
+01:28:34.798 --> 01:28:39.185
+posiblemente didáctico, el diseño de
+Tannenbaum lo deja afuera.
+
+01:28:39.806 --> 01:28:47.398
+Lo pone explícito afuera el shifter.
+
+01:28:47.418 --> 01:28:49.581
+¿Y qué son todas estas cosas que están
+acá?
+
+01:28:49.602 --> 01:28:51.825
+L0, L1...
+
+01:28:52.345 --> 01:28:59.275
+X0, F0, F1, S0, S1, M0, M1, M2, M3 y
+
+01:28:59.375 --> 01:29:08.107
+todas estas que son A0, A1, A2, A3, B0,
+B1, B2, B3, C0, C1, C2, C3 y ANC.
+
+01:29:08.147 --> 01:29:14.657
+Todas esas más RD y WR, Read y Write, son
+señales de control.
+
+01:29:17.060 --> 01:29:17.661
+Por ejemplo...
+
+01:29:19.042 --> 01:29:22.906
+S0 y S1 le dicen al shifter qué hacer.
+
+01:29:23.987 --> 01:29:29.293
+O corro a la derecha, o corro a la
+izquierda, o no corro.
+
+01:29:29.313 --> 01:29:30.033
+F0 y F1
+
+01:29:31.695 --> 01:29:33.377
+le dicen al ALU qué hacer.
+
+01:29:34.138 --> 01:29:34.738
+O suma.
+
+01:29:36.620 --> 01:29:40.464
+O el AND, o el NOT, o la identidad.
+
+01:29:40.484 --> 01:29:43.007
+X0 le dice al MUX...
+
+01:29:43.257 --> 01:29:46.421
+que esta es la luz A si toma
+
+01:29:47.662 --> 01:29:55.131
+la entrada que viene del VR o toma la
+entrada que viene del latch A M0
+
+01:29:56.353 --> 01:29:59.236
+activa el MAR para guardar
+
+01:30:00.918 --> 01:30:07.626
+la dirección que va a presentar el bus de
+direcciones M1, M2 y M3 es un poquito más
+
+01:30:07.646 --> 01:30:11.391
+complejo porque lo que tiene que
+determinar es
+
+01:30:13.008 --> 01:30:19.055
+si guardo en el MBR lo que viene de
+memoria o lo que viene de la salida del
+
+01:30:19.115 --> 01:30:19.715
+SHIFT
+
+01:30:29.466 --> 01:30:34.131
+y además tiene que decir cuándo lo guardo,
+o sea tiene que, hay veces que dicen, lo
+
+01:30:34.151 --> 01:30:40.298
+guardo ahora, lo guardo en tal sentido,
+para acá, para allá y lo guardo ahora.
+
+01:30:42.573 --> 01:30:47.540
+Todas las señales A, B y C
+
+01:30:49.002 --> 01:30:50.784
+lo que hacen es determinar
+
+01:30:53.407 --> 01:30:56.712
+qué registro está conectado al bus A,
+
+01:30:57.953 --> 01:31:04.502
+qué registro está conectado al bus B y qué
+registro está conectado al bus C.
+
+01:31:05.744 --> 01:31:08.968
+Fíjense que el bus A y bus B
+
+01:31:09.151 --> 01:31:15.639
+son buses conectados a las salidas de los
+discos, mientras que el bus C
+
+01:31:16.419 --> 01:31:18.322
+es un bus conectado a la entrada
+
+01:31:22.246 --> 01:31:23.488
+de los discos.
+
+01:31:23.508 --> 01:31:30.255
+Los bits ABC, o sea las cuaternas de bits
+A, B y C, determinan las conexiones,
+
+01:31:30.596 --> 01:31:32.458
+o sea eligen tres discos.
+
+01:31:32.759 --> 01:31:39.252
+Uno está conectado, su salida está
+conectada al bus A, otro salida conectada
+
+01:31:39.292 --> 01:31:45.143
+al bus B y otro salida conectada al bus C.
+Y a su vez hay una señal adicional que se
+
+01:31:45.163 --> 01:31:47.668
+llama Enset Enabled Set.
+
+01:31:49.171 --> 01:31:53.499
+Y lo que hace esta señal es decir que el
+bus C está activo.
+
+01:31:53.860 --> 01:31:55.543
+Quiere decir eso que
+
+01:31:55.895 --> 01:32:03.003
+en el flanco se va a inscribir en los
+tiflops correspondientes al registro
+
+01:32:03.043 --> 01:32:05.566
+seleccionado por los mitos.
+
+01:32:09.070 --> 01:32:15.438
+Bueno, el SN1 lo que hacen es lachear, o
+sea, activan estos registros, estos
+
+01:32:15.458 --> 01:32:15.738
+laches.
+
+01:32:18.281 --> 01:32:18.321
+Y
+
+01:32:19.663 --> 01:32:21.505
+finalmente, ¿qué son L y Z?
+
+01:32:21.525 --> 01:32:23.387
+L y Z son las flags,
+
+01:32:24.970 --> 01:32:29.155
+que entrega la AL como resultado de la
+atracción.
+
+01:32:30.457 --> 01:32:37.986
+La flag Z es 1 cuando el resultado es 0 y
+la flag N es
+
+01:32:38.006 --> 01:32:41.631
+1 cuando el resultado es negativo.
+
+01:32:41.651 --> 01:32:49.020
+Son la bandera de negativo y la bandera de
+0.
+
+01:32:51.515 --> 01:32:53.257
+Es una
+
+01:32:54.879 --> 01:32:56.782
+herramienta un poquito complicada.
+
+01:32:56.802 --> 01:33:11.281
+Lo tiene el Carver, el Overflop, pero
+bueno, se puede ver.
+
+01:33:11.301 --> 01:33:17.148
+Y ese cero hace uno, este cero hace uno,
+este cero hace uno, este cero hace uno,
+
+01:33:17.729 --> 01:33:19.311
+este cero hace uno, este cero hace uno,
+
+01:33:19.493 --> 01:33:23.100
+Todas las A, todas las B y la NC.
+
+01:33:24.082 --> 01:33:26.286
+Además de lo que ya explicamos que eran.
+
+01:33:26.366 --> 01:33:31.435
+¿Qué son?
+
+01:33:31.455 --> 01:33:38.869
+¿O qué tienen que ser para que eso
+funcione?
+
+01:33:57.479 --> 01:34:17.456
+Vamos a ver,
+
+01:34:18.017 --> 01:34:20.702
+vamos a razonar.
+
+01:34:21.256 --> 01:34:27.246
+¿Qué efecto tienen todas esas señales?
+
+01:34:27.526 --> 01:34:36.842
+Hoy dije, son
+
+01:34:36.862 --> 01:34:38.705
+señales de control.
+
+01:34:38.725 --> 01:34:40.348
+¿Qué hacen?
+
+01:34:40.368 --> 01:34:45.156
+Controlan cómo se conectan las cosas
+dentro de la salud.
+
+01:34:45.176 --> 01:34:45.897
+¿No?
+
+01:34:47.986 --> 01:34:51.091
+El nombre señal de control, ¿no
+mencionaba?
+
+01:34:51.111 --> 01:34:52.953
+La unidad de control.
+
+01:34:52.974 --> 01:34:54.135
+Sí, la unidad de control.
+
+01:34:54.155 --> 01:34:56.599
+¿Y qué es la unidad de control?
+
+01:34:56.619 --> 01:34:57.801
+Que tiene que encargar
+
+01:34:59.043 --> 01:35:00.425
+de manejar eso.
+
+01:35:00.445 --> 01:35:02.007
+Exacto.
+
+01:35:02.027 --> 01:35:05.893
+Todas las señales de control son la salida
+de la unidad de control.
+
+01:35:07.004 --> 01:35:08.687
+¿Por qué?
+
+01:35:08.707 --> 01:35:13.995
+Porque para poder ejecutar la instrucción,
+la unidad de control tiene que activar
+
+01:35:14.015 --> 01:35:20.365
+adecuadamente en cada instante del tiempo,
+en cada ciclo del reloj, 10 señales
+
+01:35:21.066 --> 01:35:23.570
+para poder hacer lo que
+
+01:35:25.073 --> 01:35:26.515
+la instrucción dice que hay que hacer.
+
+01:35:31.388 --> 01:35:49.267
+veamos
+
+01:35:49.287 --> 01:35:50.969
+en forma simplificada
+
+01:35:52.591 --> 01:36:00.619
+qué cosa debería dar la unidad de control
+para llevar adelante su tarea
+
+01:36:03.991 --> 01:36:06.114
+A ver.
+
+01:36:06.134 --> 01:36:19.171
+¿Cómo
+
+01:36:19.191 --> 01:36:26.360
+hago un fecho?
+
+01:36:26.380 --> 01:36:32.648
+¿Qué tengo que hacer para hacer un fecho?
+
+01:36:34.062 --> 01:36:40.409
+que tengo que hacer la pregunta es ¿qué
+valor 0 o 1 tiene que tener cada una de
+
+01:36:40.429 --> 01:36:57.268
+las señales de control para aludar a hacer
+un fecho?
+
+01:37:01.653 --> 01:37:03.388
+Soy Pedro
+
+01:37:04.983 --> 01:37:06.617
+López
+
+01:37:13.769 --> 01:37:21.056
+¿Qué significa?
+
+01:37:21.076 --> 01:37:23.198
+¿Qué significa?
+
+01:37:23.218 --> 01:37:24.299
+¿Qué significa?
+
+01:37:24.319 --> 01:37:28.282
+¿Qué significa?
+
+01:37:28.302 --> 01:37:31.665
+¿Qué significa?
+
+01:37:31.685 --> 01:37:40.093
+¿Qué significa?
+
+01:37:40.113 --> 01:37:42.375
+¿Qué significa?
+
+01:37:44.026 --> 01:37:49.075
+Hoy cuando dijimos, ¿qué era hacer un
+fetch?
+
+01:37:49.095 --> 01:38:00.214
+¿Qué era hacer un fetch?
+
+01:38:00.254 --> 01:38:01.336
+¿Ya se olvidaron de algo?
+
+01:38:01.356 --> 01:38:05.683
+¿Qué pasó?
+
+01:38:05.703 --> 01:38:08.128
+Sí, es ir a buscar expresiones de humor.
+
+01:38:08.148 --> 01:38:09.510
+¿Y eso qué operación es?
+
+01:38:13.928 --> 01:38:14.148
+Leer
+
+01:38:17.553 --> 01:38:26.025
+la memoria Para leer la memoria Tengo que
+decir ¿Qué cosa?
+
+01:38:26.045 --> 01:38:29.190
+¿Qué dirección quiero leer?
+
+01:38:29.210 --> 01:38:29.290
+¿No?
+
+01:38:29.310 --> 01:38:36.400
+Entonces, hacer el page Como precisa es
+Leer la memoria En la dirección
+
+01:38:36.640 --> 01:38:38.002
+contenida ¿Dónde?
+
+01:38:38.583 --> 01:38:43.750
+En el PC Claro, que es la dirección que se
+llama PC Proacto
+
+01:38:44.624 --> 01:38:51.132
+Entonces, lo que tengo que hacer es lograr
+leer la memoria en la dirección que está
+
+01:38:51.412 --> 01:38:54.516
+almacenada en el registro PC.
+
+01:38:54.536 --> 01:38:57.219
+Y a lectura de la memoria, ¿dónde tengo
+que guardarla?
+
+01:38:57.239 --> 01:39:01.584
+O sea, ¿dónde tengo que dejar en su casa
+lectura?
+
+01:39:01.805 --> 01:39:02.565
+En el registro IA.
+
+01:39:02.585 --> 01:39:05.409
+El equipo PC guarda en el registro IA.
+
+01:39:05.429 --> 01:39:06.791
+Perfecto.
+
+01:39:06.811 --> 01:39:07.411
+¿Cómo hago
+
+01:39:08.813 --> 01:39:08.893
+eso?
+
+01:39:09.818 --> 01:39:25.853
+No se escucha.
+
+01:39:37.612 --> 01:39:44.020
+para poder leer la memoria en la dirección
+contenida en el PC.
+
+01:39:44.881 --> 01:39:49.007
+Hay algo que tengo que hacer, sí o sí.
+
+01:39:49.027 --> 01:39:54.594
+Ese sistema, ¿qué dirección de memoria
+lee?
+
+01:39:54.614 --> 01:39:58.279
+La que esté dónde.
+
+01:39:58.699 --> 01:40:00.982
+En el MAC, en el MDR.
+
+01:40:01.002 --> 01:40:06.189
+Por tanto, para que lea la dirección
+contenida en el program counter, en el PC,
+
+01:40:06.389 --> 01:40:07.230
+¿qué tengo que hacer?
+
+01:40:07.548 --> 01:40:14.478
+tengo que copiar el contenido del front
+counter en el macro si no, no va a
+
+01:40:14.498 --> 01:40:20.547
+funcionar eso es lo básico y como logro
+que se encargue
+
+01:40:22.630 --> 01:40:23.772
+en este registro
+
+01:40:25.655 --> 01:40:32.365
+el contenido del front counter yo tengo
+que
+
+01:40:33.927 --> 01:40:34.307
+activar m0
+
+01:40:35.890 --> 01:40:36.711
+m0 m1
+
+01:40:37.400 --> 01:40:39.442
+Lo activo.
+
+01:40:39.462 --> 01:40:40.903
+Tengo que conectar el PC con el bus B.
+
+01:40:42.645 --> 01:40:44.747
+Tengo que conectar el PC con el bus B.
+
+01:40:44.767 --> 01:40:45.207
+¿Por qué?
+
+01:40:46.969 --> 01:40:51.874
+Porque fíjense en que la única conexión de
+entrada al mar viene del latch B.
+
+01:40:53.135 --> 01:40:53.715
+Del bus B.
+
+01:40:53.975 --> 01:40:59.280
+Por lo tanto, tengo que conectar la salida
+del front down del bus B.
+
+01:41:00.602 --> 01:41:06.327
+Entonces... B3...
+
+01:41:06.627 --> 01:41:08.871
+B2, B1, B0 serán,
+
+01:41:10.434 --> 01:41:15.744
+por ejemplo, 0, 0, 0 si esta es la
+multiplicación que trabajamos.
+
+01:41:15.764 --> 01:41:19.371
+Acá estoy asumiendo que esta es la
+multiplicación.
+
+01:41:19.391 --> 01:41:22.057
+¿De acuerdo?
+
+01:41:22.077 --> 01:41:27.166
+Bien, ¿qué más?
+
+01:41:27.186 --> 01:41:29.631
+¿Nos alcanzó?
+
+01:41:34.302 --> 01:41:47.239
+para
+
+01:41:47.299 --> 01:41:47.780
+activar el
+
+01:41:51.165 --> 01:41:55.490
+VH si hice todo esto, en el siguiente
+efecto de reloj se va a cargar esto acá y
+
+01:41:55.571 --> 01:41:58.875
+va a estar la visión presentable y ahí,
+que más
+
+01:42:02.737 --> 01:42:04.921
+¿Qué más tengo que hacer para devolver mi
+liga?
+
+01:42:15.142 --> 01:42:16.746
+¿Eh?
+
+01:42:16.766 --> 01:42:18.830
+Sí, really right.
+
+01:42:19.251 --> 01:42:20.914
+En realidad, este really right
+
+01:42:21.248 --> 01:42:30.037
+se deducen de M1, M2 y M3 son lo mismo
+casi
+
+01:42:30.057 --> 01:42:34.562
+por lo cual si bien tengo que poner RD
+también tengo que poner M1, M2 y M3 para
+
+01:42:34.642 --> 01:42:40.949
+exarque tengo que activar el MBR y tengo
+que decirle que estoy leyendo desde
+
+01:42:40.969 --> 01:42:46.375
+memoria no estoy jugando esto, estoy
+jugando esto entonces tengo que
+
+01:42:48.096 --> 01:42:49.618
+colocar
+
+01:42:50.020 --> 01:42:53.926
+M1, M2, M3, en lo que
+
+01:42:55.267 --> 01:42:57.551
+corresponda, importa, en lo que sea
+
+01:42:59.373 --> 01:43:00.154
+Para lograr qué?
+
+01:43:00.495 --> 01:43:10.449
+Para lograr lectura de memoria Esto es
+lectura de memoria
+
+01:43:10.469 --> 01:43:15.056
+Y esto en particular implica el PRD o el
+UNI
+
+01:43:16.257 --> 01:43:18.120
+Para decirles que hay un ritmo
+
+01:43:27.044 --> 01:43:33.392
+Si obviamos el problema de los ciclos, no
+es que demore la memoria en devolverme el
+
+01:43:33.412 --> 01:43:39.180
+valor, vamos a abstraernos de ella que me
+va a generar en definitiva ciclos de
+
+01:43:39.200 --> 01:43:41.342
+espera, son ciclos vacíos y no hago nada.
+
+01:43:41.362 --> 01:43:46.649
+¿Qué más tengo que hacer ahora?
+
+01:43:47.651 --> 01:43:52.697
+Dije que lo que leía de memoria, ¿dónde
+voy a guardar?
+
+01:43:53.065 --> 01:43:53.846
+El hierro.
+
+01:43:53.866 --> 01:43:57.289
+¿Cómo guardo lo que leí de memoria en el
+
+01:44:01.754 --> 01:44:03.395
+hierro?
+
+01:44:03.415 --> 01:44:05.557
+Con el bus C. Con el bus C, sí.
+
+01:44:06.378 --> 01:44:10.142
+¿Y cómo llego al bus C?
+
+01:44:10.162 --> 01:44:13.245
+¿Qué?
+
+01:44:13.805 --> 01:44:14.706
+Desde la ALU.
+
+01:44:15.127 --> 01:44:17.269
+Hay una única forma de llegar al bus C.
+
+01:44:18.470 --> 01:44:20.592
+El bus C es la salida del hierro.
+
+01:44:21.432 --> 01:44:24.456
+Por tanto, para llegar a la serie de
+chifres tengo que pasar por la entrada del
+
+01:44:24.556 --> 01:44:25.577
+chifre y que la salida de la luz.
+
+01:44:26.238 --> 01:44:28.521
+Y para llegar a la serie de la luz tengo
+que pasar por
+
+01:44:30.263 --> 01:44:31.184
+la entrada de la luz.
+
+01:44:31.204 --> 01:44:37.171
+Si ustedes tienen que elegir qué harían
+para que eso sea posible.
+
+01:44:37.191 --> 01:44:39.114
+¿Qué es lo que tengo que guardar en el IR?
+
+01:44:39.134 --> 01:44:40.235
+¿Lo que está dónde?
+
+01:44:41.076 --> 01:44:42.638
+La luz tiene que tener la función
+identidad.
+
+01:44:43.279 --> 01:44:45.661
+La tiene.
+
+01:44:45.682 --> 01:44:47.944
+Tengo que aplicar la función identidad.
+
+01:44:48.645 --> 01:44:50.207
+Entonces, ¿tengo que hacer qué?
+
+01:44:51.014 --> 01:44:54.358
+tengo que poner X0 para donde?
+
+01:44:57.382 --> 01:44:59.325
+vamos a poner que es 0, pero que estoy
+eligiendo?
+
+01:45:03.591 --> 01:45:04.572
+que más tengo que hacer?
+
+01:45:06.875 --> 01:45:09.058
+tengo que poner F1 o F0 en 1
+
+01:45:11.361 --> 01:45:15.086
+o 0, vamos a ver esto que es?
+
+01:45:15.166 --> 01:45:16.768
+identidad
+
+01:45:19.533 --> 01:45:22.136
+Tengo que poner S1, S0 en 00.
+
+01:45:22.156 --> 01:45:24.179
+¿Esto qué es?
+
+01:45:24.679 --> 01:45:27.683
+No es el identidad.
+
+01:45:31.968 --> 01:45:32.890
+¿Qué más
+
+01:45:35.132 --> 01:45:35.773
+tengo que
+
+01:45:36.995 --> 01:45:37.455
+hacer?
+
+01:45:37.636 --> 01:45:44.804
+Tengo que poner C3, C2, C1, C0 en 0000
+para que se elija
+
+01:45:44.864 --> 01:45:46.907
+el bus C. ¿Y qué más tengo que hacer?
+
+01:45:47.917 --> 01:45:55.087
+Tengo que hacer enable C1 para que se
+active pronto.
+
+01:45:55.768 --> 01:45:56.449
+C1.
+
+01:45:56.469 --> 01:45:57.351
+C4.
+
+01:45:57.391 --> 01:46:00.896
+C3.
+
+01:46:01.517 --> 01:46:10.870
+C4.
+
+01:46:12.267 --> 01:46:19.494
+Ah,
+
+01:46:21.016 --> 01:46:26.361
+ahí está la clasificación acá.
+
+01:46:26.381 --> 01:46:29.324
+Bueno, en realidad no sé cómo lo he
+puesto.
+
+01:46:29.885 --> 01:46:32.507
+Ahí lo he puesto, lo respondo.
+
+01:46:32.527 --> 01:46:35.991
+O sea, capaz que lo van a hacer más
+prolijos.
+
+01:46:36.872 --> 01:46:39.034
+O no recuerdo cuál es, no recuerdo.
+
+01:46:39.976 --> 01:46:50.089
+Bien, notemos que estas dos
+
+01:46:50.290 --> 01:47:05.089
+cosas
+
+01:47:05.744 --> 01:47:11.553
+dependiendo un poco de como sean los
+sintonismos y demás se puede hacer en un
+
+01:47:11.613 --> 01:47:16.720
+solo ciclo de reloj obviando el tema de la
+memoria o se tiene que hacer en un ciclo
+
+01:47:16.740 --> 01:47:17.241
+de reloj separado
+
+01:47:19.324 --> 01:47:19.464
+¿está?
+
+01:47:19.484 --> 01:47:26.074
+por definitiva con esto leo sobre el MBR
+con esto grabo el MBR en el
+
+01:47:26.494 --> 01:47:28.357
+IR ¿de acuerdo?
+
+01:47:28.858 --> 01:47:30.300
+¿entendió?
+
+01:47:54.783 --> 01:48:04.716
+Bien.
+
+01:48:04.736 --> 01:48:07.359
+¿Y qué más tengo que hacer en la etapa de
+fecho?
+
+01:48:07.379 --> 01:48:10.002
+¿Puedo hacer la etapa de fecho?
+
+01:48:10.042 --> 01:48:15.349
+Actualizar el programa.
+
+01:48:15.369 --> 01:48:19.254
+La arquitectura MIG-1 es una arquitectura
+de algo fijo.
+
+01:48:19.955 --> 01:48:20.636
+De instrucción.
+
+01:48:22.238 --> 01:48:23.119
+Y que...
+
+01:48:24.584 --> 01:48:26.967
+direcciona a palabra
+
+01:48:30.532 --> 01:48:31.113
+o mejor dicho
+
+01:48:32.815 --> 01:48:37.822
+ahí es muy rara esto porque todas las
+estructuras direccionan a byte pero aquí
+
+01:48:37.842 --> 01:48:43.149
+ninguno por lo menos el ejemplo que vamos
+a ver no vamos a suponer que direcciona a
+
+01:48:43.169 --> 01:48:49.698
+palabra una instrucción se codifica en una
+palabra tiene datos fijos y cada código
+
+01:48:49.718 --> 01:48:53.443
+binario de instrucción se codifica en una
+palabra
+
+01:48:54.301 --> 01:48:59.490
+Bien.
+
+01:48:59.510 --> 01:49:01.113
+Entonces vamos a hacer el fetch.
+
+01:49:02.194 --> 01:49:07.123
+Una vez que logramos crear la instrucción,
+vamos a completar el fetch haciendo la
+
+01:49:07.343 --> 01:49:10.148
+actualización del modelo de instrucción.
+
+01:49:10.168 --> 01:49:18.162
+¿Cómo
+
+01:49:18.202 --> 01:49:19.043
+se hace eso?
+
+01:49:22.887 --> 01:49:29.437
+Si dijimos que todas las instrucciones
+tienen cabello fijo y que tienen el
+
+01:49:29.577 --> 01:49:36.948
+formato de instrucción es de una palabra,
+¿cuál es la dirección
+
+01:49:36.968 --> 01:49:38.770
+de la siguiente instrucción a ejecutarse?
+
+01:49:43.217 --> 01:49:47.423
+¿Cómo hago para actualizar el criterio de
+instrucción, en este caso el llamado por
+
+01:49:47.443 --> 01:49:48.625
+ancauto?
+
+01:49:54.747 --> 01:49:55.968
+¿Qué tengo que hacer?
+
+01:49:58.411 --> 01:50:01.515
+¿Cuál es el largo de la palabra?
+
+01:50:01.535 --> 01:50:04.298
+¿El largo de la instrucción?
+
+01:50:04.318 --> 01:50:06.200
+¿El largo de la instrucción?
+
+01:50:06.221 --> 01:50:10.746
+Sí, ¿cuál es el largo de la instrucción?
+
+01:50:10.766 --> 01:50:11.327
+Definido.
+
+01:50:12.328 --> 01:50:13.309
+No, acabo de definirlo.
+
+01:50:13.329 --> 01:50:19.957
+Dije, la declaración 1 tiene largo de
+instrucción fijo y es igual a una palabra,
+
+01:50:20.497 --> 01:50:22.780
+largo, y dirección a palabra.
+
+01:50:23.384 --> 01:50:29.272
+O sea, la dirección, digamos, la mínima
+dirección posible de dirección a una
+
+01:50:29.332 --> 01:50:29.813
+palabra.
+
+01:50:31.656 --> 01:50:32.397
+Es 1.
+
+01:50:32.417 --> 01:50:35.341
+Entonces, ¿qué le pasa para actualizar el
+punto de destrucción al crowd counter?
+
+01:50:36.623 --> 01:50:37.123
+Sumarle 1.
+
+01:50:37.624 --> 01:50:40.989
+¿Cómo hago para sumarle 1 al crowd
+
+01:50:45.836 --> 01:50:45.996
+counter?
+
+01:50:46.016 --> 01:50:46.877
+¿Cómo hago para sumarle 1 al crowd
+counter?
+
+01:50:51.582 --> 01:51:02.634
+¿Qué
+
+01:51:02.654 --> 01:51:03.756
+tengo que hacer básicamente?
+
+01:51:03.796 --> 01:51:09.402
+Tengo que presentarlo a la ANU, en un
+lugar, en uno de los operandos, el
+
+01:51:10.283 --> 01:51:13.867
+contenido del PRODUCT COUNTER, en otro
+operando tengo el contenido del
+
+01:51:14.047 --> 01:51:17.331
+CONTENT.SUM, decirle a la ANU que sume,
+
+01:51:19.253 --> 01:51:21.235
+decirle al SHIFTER que no haga nada,
+
+01:51:22.463 --> 01:51:26.687
+y conectar el bus C ¿a quién?
+
+01:51:27.788 --> 01:51:31.933
+al PRODUCT COUNTER y habilitar el bus C
+para que guarde el resultado
+
+01:51:34.395 --> 01:51:37.959
+entonces, ¿qué tengo que hacer?
+
+01:51:37.979 --> 01:51:46.868
+me pusieron por ahí el PRODUCT COUNTER a
+la ¿viste?
+
+01:51:47.549 --> 01:51:48.690
+bien, entonces de vuelta a 3 a 2
+
+01:51:49.345 --> 01:51:52.610
+a 1, a 0, lo pongo en 0
+
+01:51:54.773 --> 01:52:02.065
+después de 3, de 2, de 1 y de 0 lo pongo
+
+01:52:02.085 --> 01:52:09.656
+en 0, 1, 2, 3, 4, 5,
+
+01:52:10.017 --> 01:52:17.108
+6 0, 110 pongo el de 0 igual al de 1,
+igual a 1 para activar los caches
+
+01:52:18.033 --> 01:52:23.858
+el X0 ¿en que lo pongo?
+
+01:52:23.878 --> 01:52:25.320
+en 1 para que sea A
+
+01:52:27.061 --> 01:52:34.108
+después pongo F1, F0, F00 a medida de lo
+que sea
+
+01:52:34.148 --> 01:52:34.809
+A más B
+
+01:52:37.311 --> 01:52:40.634
+después pongo S1, S0 en ZZ que
+
+01:52:43.457 --> 01:52:46.099
+es identidad y A
+
+01:52:47.345 --> 01:52:52.352
+Después pongo C3, C2, C1, C0 en 0
+
+01:52:55.115 --> 01:53:08.593
+para que sea el run out del destino y el
+negro en C en 1 para activar el buceo.
+
+01:53:14.581 --> 01:53:21.767
+también tenia que poner el M0 en 0 y donde
+corresponda el de los M1 y M3 en 0 para
+
+01:53:22.588 --> 01:53:27.532
+que no haga nada ni el MAR ni el ERROR
+para que eso me lleve a memoria, para que
+
+01:53:27.632 --> 01:53:30.555
+sea algo interno totalmente no es
+
+01:53:33.217 --> 01:53:42.825
+lo que hiciste pero veamos, todo lo demás
+va inactivo
+
+01:53:42.845 --> 01:53:43.626
+¿ok?
+
+01:53:45.749 --> 01:53:47.952
+Refíjense, en un ciclo de reloj,
+
+01:53:49.795 --> 01:53:54.082
+le digo a la memoria y la traigo al MBR,
+en el siguiente ciclo de reloj,
+
+01:53:55.664 --> 01:53:59.530
+copio el MBR al IR y en el siguiente ciclo
+de reloj,
+
+01:54:00.812 --> 01:54:04.657
+actualizo, sumándole 1 y lo levantamos.
+
+01:54:04.678 --> 01:54:06.340
+Ya completé el ejercicio.
+
+01:54:16.765 --> 01:54:20.009
+Bien, pensemos un minuto, ¿cómo haríamos
+el de Cobos?
+
+01:54:20.029 --> 01:54:23.232
+O sea, ¿qué alternativas tenemos para
+hacer el de Cobos?
+
+01:54:25.995 --> 01:54:40.351
+¿Cómo
+
+01:54:40.371 --> 01:54:46.097
+haríamos el de Cobos?
+
+01:54:50.127 --> 01:54:57.116
+Ya cumplí el fech, una vez cumplido el
+fech tengo en el IR la
+
+01:54:57.136 --> 01:55:04.707
+instrucción y como dijimos que el formato
+de instrucción MI1 tiene
+
+01:55:05.948 --> 01:55:12.978
+como largo del código de instrucción al
+largo de palabra toda la
+
+01:55:13.038 --> 01:55:14.440
+instrucción está contenida
+
+01:55:17.744 --> 01:55:19.206
+en el registro IR
+
+01:55:25.835 --> 01:55:28.458
+¿Puedo hablar?
+
+01:55:28.478 --> 01:55:29.960
+¿Puedo
+
+01:55:31.342 --> 01:55:32.063
+hablar?
+
+01:55:32.083 --> 01:55:44.178
+¿Puedo hablar?
+
+01:55:44.198 --> 01:55:47.141
+¿Puedo hablar?
+
+01:55:47.161 --> 01:55:51.927
+¿Puedo hablar?
+
+01:56:03.635 --> 01:56:13.187
+¿Qué
+
+01:56:13.327 --> 01:56:14.348
+es lo que
+
+01:56:20.235 --> 01:56:25.221
+hicimos?
+
+01:56:27.209 --> 01:56:34.544
+Leímos la instrucción que tiene tamaño una
+palabra y lo guardamos en el registro
+
+01:56:34.564 --> 01:56:36.668
+IR que tiene tamaño una palabra.
+
+01:56:37.450 --> 01:56:41.959
+Lo registro tiene nuevamente el tamaño de
+la palabra.
+
+01:56:41.979 --> 01:56:49.133
+Y ahora, ¿qué hacemos?
+
+01:56:49.619 --> 01:56:59.772
+¿Qué?
+
+01:56:59.792 --> 01:57:01.515
+Sí, sí, pero ahora
+
+01:57:03.057 --> 01:57:06.581
+Tenemos que decodificar ¿Qué?
+
+01:57:06.601 --> 01:57:13.190
+Sí, es así Pero vamos a pensar un momento
+en abstracto O sea, vamos a pensar
+
+01:57:14.372 --> 01:57:18.377
+abstracto
+
+01:57:18.728 --> 01:57:20.170
+¿Qué es lo que necesitamos hacer?
+
+01:57:20.190 --> 01:57:20.851
+O sea,
+
+01:57:22.233 --> 01:57:35.794
+decodificar... Y finalmente tendría
+
+01:57:35.914 --> 01:57:36.134
+que
+
+01:57:39.239 --> 01:57:46.349
+definir qué señales manejo en el radio
+para lograr hacer el radio en la dirección
+
+01:57:46.370 --> 01:57:46.710
+correcta.
+
+01:57:48.007 --> 01:57:54.334
+Todo eso, o sea, todo esto, es dependiente
+del código.
+
+01:57:54.354 --> 01:57:59.621
+En realidad, es dependiente del código
+final que codifica la instrucción.
+
+01:57:59.641 --> 01:58:01.223
+¿Ok?
+
+01:58:01.243 --> 01:58:09.692
+Entonces, si ustedes fueran a hacer un
+diseño así, en medio, llamémosle,
+
+01:58:09.712 --> 01:58:17.001
+sin analizar demasiado, ¿qué dirían
+ustedes que debería ser
+
+01:58:17.588 --> 01:58:27.598
+el código de unidad de discusión, ¿qué
+debería ser de unidad de control?
+
+01:58:27.618 --> 01:58:33.523
+O una forma de resolver este problema, una
+forma de definir la salida de unidad de
+
+01:58:33.543 --> 01:58:34.404
+control
+
+01:58:35.605 --> 01:58:38.548
+dependiendo de la instrucción que estoy
+discutiendo.
+
+01:58:41.311 --> 01:58:43.613
+Para hacer eso, ¿qué tiene que ser
+
+01:58:44.403 --> 01:58:48.973
+El código ideario de la instrucción debe
+abrir el control.
+
+01:58:48.993 --> 01:58:54.584
+Para que pueda decidir su comportamiento.
+
+01:58:54.604 --> 01:58:57.791
+Muy fácil la respuesta.
+
+01:58:58.412 --> 01:59:00.015
+Entrar, entrar.
+
+01:59:00.717 --> 01:59:01.779
+Entrar es una clase secuencial.
+
+01:59:01.799 --> 01:59:03.423
+¿Qué influye esto en la clase secuencial?
+
+01:59:03.463 --> 01:59:04.605
+Su estado de entrada.
+
+01:59:05.918 --> 01:59:12.030
+Si yo quiero cambiar el comportamiento de
+las siguientes etapas, real, by, internet,
+
+01:59:12.050 --> 01:59:12.511
+etc.
+
+01:59:13.533 --> 01:59:17.341
+Yo la primera forma de escalar el problema
+sería colocar
+
+01:59:20.267 --> 01:59:26.239
+los bits del cierre conectados a la
+entrada de la ventana de control.
+
+01:59:30.995 --> 01:59:35.842
+Y no hay control en función de cuál es el
+software, va a pasar por estos estados,
+
+01:59:35.862 --> 01:59:36.203
+cosas,
+
+01:59:37.986 --> 01:59:43.755
+y va a hacer o no el RIF en función de la
+entrada, en función de las indicaciones,
+
+01:59:43.775 --> 01:59:44.756
+el código binario, etc.
+
+01:59:45.377 --> 01:59:50.305
+Va a ser tal o cual el sitio en función de
+ese código binario, y va a ser o no la
+
+01:59:50.825 --> 01:59:53.830
+etapa de on-ride con tal o cual dirección
+de la entrada.
+
+01:59:55.514 --> 02:00:02.061
+entonces yo conecto el registro de
+instrucciones, el diálogo, conecto a
+
+02:00:02.602 --> 02:00:10.110
+la línea de control como entrada, yo puedo
+modificar el comportamiento de esa
+
+02:00:10.130 --> 02:00:15.075
+máquina secuencial de la línea de control
+y que va a manejar distintas salidas, va a
+
+02:00:15.095 --> 02:00:22.283
+controlar distintos componentes internos
+de la CPU para el
+
+02:00:22.303 --> 02:00:22.703
+reglamento.
+
+02:00:24.404 --> 02:00:24.885
+¿Qué es el
+
+02:00:29.411 --> 02:00:29.691
+diseño masivo?
+
+02:00:29.711 --> 02:00:33.016
+No es el que eligió Darwin.
+
+02:00:33.036 --> 02:00:35.820
+Y no es que quiera hacer diseño por una
+razón sencilla.
+
+02:00:36.881 --> 02:00:40.005
+Porque la vaina que se logra hacer así es
+compleja.
+
+02:00:41.147 --> 02:00:42.649
+Porque hay muchos filtros de entrada.
+
+02:00:43.150 --> 02:00:46.514
+El otro punto es el diseño masivo.
+
+02:00:49.038 --> 02:00:53.584
+Que es decodificar usando la área.
+
+02:00:55.066 --> 02:01:00.571
+una cosa bastante integral que nosotros no
+vamos a ver en el curso pero si ustedes
+
+02:01:01.953 --> 02:01:04.916
+quieren vayan al libro y van a ver como
+
+02:01:06.317 --> 02:01:06.958
+es que
+
+02:01:08.319 --> 02:01:09.480
+comienza a leer
+
+02:01:11.402 --> 02:01:13.765
+comienza a leer la instrucción la copia
+
+02:01:15.266 --> 02:01:19.931
+del TIR para poder manipularla
+
+02:01:22.613 --> 02:01:24.195
+y después va haciendo
+
+02:01:27.432 --> 02:01:31.419
+desplazamientos de la instrucción y
+
+02:01:32.781 --> 02:01:33.663
+preguntando
+
+02:01:34.945 --> 02:01:38.932
+si el bit más significativo es 1.
+
+02:01:38.952 --> 02:01:48.529
+¿Cómo sabe si el bit más significativo es
+
+02:01:48.549 --> 02:01:48.589
+1?
+
+02:01:48.610 --> 02:01:51.735
+¿Cómo sabe si el bit más significativo es
+1 o 0?
+
+02:01:52.019 --> 02:01:57.326
+No, más fácil la 1.
+
+02:01:58.007 --> 02:02:05.817
+Simplemente haciendo pasar por la A, la
+identidad, si me vale 1, que me vale
+
+02:02:05.837 --> 02:02:07.058
+1, si me vale 0, que me vale 0.
+
+02:02:08.220 --> 02:02:12.686
+Entonces, hace una especie de
+decodificación paso a paso, donde va
+
+02:02:12.806 --> 02:02:13.627
+averiguando.
+
+02:02:15.549 --> 02:02:19.494
+Primero, se explica que es más
+significativo que eso, dice, bueno, ya se
+
+02:02:19.514 --> 02:02:21.537
+pagó la mitad de instrucciones de la otra
+mitad de instrucciones.
+
+02:02:21.989 --> 02:02:30.123
+después shifteo y me fijo el siguiente
+bit, y así voy por mi partición hasta
+
+02:02:30.143 --> 02:02:31.405
+llegar a la instrucción que
+
+02:02:32.867 --> 02:02:32.967
+hice.
+
+02:02:32.987 --> 02:02:37.515
+Normalmente los códigos binarios de
+instrucciones o de instrucciones tienen en
+
+02:02:37.555 --> 02:02:38.697
+la parte más alta el
+
+02:02:39.899 --> 02:02:42.343
+código correspondiente a la operación que
+hay que hacer.
+
+02:02:42.813 --> 02:02:46.521
+y si no asume una resta, no va a dar nada.
+
+02:02:46.541 --> 02:02:50.790
+Entonces, con este sistema de
+descodificación por su partición, se va
+
+02:02:50.810 --> 02:02:57.383
+fijando en el valor que está ahí, hasta la
+hora de terminar la operación.
+
+02:02:57.403 --> 02:03:00.670
+Y después recurre al IRC para...
+
+02:03:00.970 --> 02:03:08.321
+despejarlos obrando las direcciones y para
+eso usan las máscaras que decimos
+
+02:03:08.341 --> 02:03:08.781
+nosotros.
+
+02:03:09.342 --> 02:03:13.949
+Son máscaras de dirección y máscaras de
+lado.
+
+02:03:13.969 --> 02:03:20.418
+Entonces nuevamente pasa el IR por la ANU,
+le hace un ANU con la máscara,
+
+02:03:21.180 --> 02:03:25.686
+que es el más que tiene la dirección, o
+tiene la obrando.
+
+02:03:25.706 --> 02:03:27.429
+Y lo guarda en un registro de medio y
+
+02:03:29.131 --> 02:03:29.712
+así sucede.
+
+02:03:30.670 --> 02:03:31.531
+es una
+
+02:03:32.893 --> 02:03:40.183
+maquinita bien simple la que usa TANI MAP
+porque justamente es algo
+
+02:03:40.283 --> 02:03:40.563
+que
+
+02:03:42.445 --> 02:03:44.108
+ya no vamos a ver en el día de
+
+02:03:47.112 --> 02:03:54.361
+hoy y es porque en realidad la máquina que
+implementa TANI MAP es una máquina
+
+02:03:54.381 --> 02:03:55.362
+micro programada
+
+02:03:56.744 --> 02:03:57.285
+o sea
+
+02:03:57.518 --> 02:04:04.508
+del diseño lógica cambiada o diseño
+máquina micro programada hasta que
+
+02:04:04.528 --> 02:04:08.213
+uno elige construir una máquina micro
+programada.
+
+02:04:08.233 --> 02:04:13.701
+Entonces, volviendo al concepto de lógica
+cambiada versus lógica micro programada,
+
+02:04:15.384 --> 02:04:17.046
+acá queda un poco más claro
+
+02:04:18.768 --> 02:04:21.332
+cómo son las repercusiones de uno u otro
+caso.
+
+02:04:25.953 --> 02:04:32.422
+Si yo fuera a hacer un diseño de máquina
+lógica estableada, de medida de control
+
+02:04:32.442 --> 02:04:34.985
+estableada, ¿qué tendría
+
+02:04:36.607 --> 02:04:36.808
+que hacer?
+
+02:04:36.828 --> 02:04:38.550
+Tendría que hacer un diagrama de estados.
+
+02:04:40.713 --> 02:04:45.239
+Que los primeros tres estados serían
+básicamente estos.
+
+02:04:46.200 --> 02:04:47.482
+Serían siempre el mismo, ¿no?
+
+02:04:47.502 --> 02:04:50.226
+Porque el FED es igual para todas las
+funciones.
+
+02:04:51.027 --> 02:04:53.310
+Desde el estado inicial, el estado
+siguiente, el estado siguiente.
+
+02:04:55.028 --> 02:04:57.453
+Y después, y la gama de estados
+
+02:04:59.137 --> 02:05:06.153
+se abriría en tantas ramas como
+instrucciones distintas que
+
+02:05:06.173 --> 02:05:10.523
+hubiera para hacer y eventualmente en
+función de los
+
+02:05:11.043 --> 02:05:16.169
+de tramas adicionales, por supuesto que
+pasarían cada vez que hice la primera
+
+02:05:16.189 --> 02:05:23.056
+etapa del DECO tendrán que ver el tipo de
+diseñamiento, si es imperial, si es
+
+02:05:23.076 --> 02:05:29.243
+directo, etc. para hacer el RIG o no
+hacerlo, etc. tendrían inmensa maquina de
+
+02:05:29.263 --> 02:05:35.570
+escabos con varias decenas de escabos que
+lo que harían sería aplicar la defensa de
+
+02:05:35.590 --> 02:05:39.514
+la política, que es lo que están todos
+
+02:05:40.726 --> 02:05:47.392
+considerando los estados más las entradas
+que serían los valores de los bits
+
+02:05:48.433 --> 02:05:56.841
+del código binario que representa la
+instrucción y que afecten en cada etapa
+
+02:05:56.861 --> 02:05:59.563
+de la máquina de estados, con todo eso
+
+02:06:00.884 --> 02:06:07.230
+habría una inmensa tabla de estados y
+pasaría, bueno, en la modificación, claro
+
+02:06:07.250 --> 02:06:10.193
+acá, llegaría a construir
+
+02:06:10.713 --> 02:06:16.718
+un circuito secuencial cuyas salidas
+serían todas acciones de control
+
+02:06:19.621 --> 02:06:21.523
+y cuyas entradas serían
+
+02:06:23.564 --> 02:06:25.947
+los bits del hierro.
+
+02:06:27.788 --> 02:06:34.955
+Y esa máquina diseñada para ejecutar las
+instrucciones de la máquina
+
+02:06:35.135 --> 02:06:36.236
+que hemos definido,
+
+02:06:37.917 --> 02:06:39.859
+se funcionaría y sería la misma capacidad.
+
+02:06:40.885 --> 02:06:43.628
+Pero como dijimos hoy, el problema que
+tendría ese diseño,
+
+02:06:45.509 --> 02:06:46.030
+es que
+
+02:06:47.511 --> 02:06:50.534
+si yo cambio una instrucción, agrego una
+instrucción, o
+
+02:06:53.517 --> 02:06:54.258
+quito una instrucción,
+
+02:06:55.939 --> 02:07:00.244
+esa máquina tengo que cambiar de todo,
+tengo que diseñarla de nuevo, hacer el
+
+02:07:00.264 --> 02:07:05.028
+diagrama de estado de nuevo, la tabla de
+estado de nuevo, la tabla de precisión, la
+
+02:07:05.268 --> 02:07:08.091
+calificación, la tabla de verdad,
+
+02:07:15.445 --> 02:07:22.452
+a la gente que pensó la microprogramación
+se le ocurrió
+
+02:07:22.472 --> 02:07:29.759
+algo que puede resultar bastante
+
+02:07:29.779 --> 02:07:33.363
+evidente si uno mira lo que
+
+02:07:37.087 --> 02:07:37.967
+se tiene que hacer ¿qué se tiene que
+hacer?
+
+02:07:37.987 --> 02:07:38.528
+en definitiva yo tengo
+
+02:07:40.090 --> 02:07:41.571
+un conjunto de
+
+02:07:43.340 --> 02:07:50.391
+acá tengo 12, 13, 14, 15, 16, 17, 18, 19,
+
+02:07:50.411 --> 02:07:56.560
+20, 21, 22, 23, 24 señales de controlado
+
+02:08:03.390 --> 02:08:05.494
+tengo 24 señales para controlar
+
+02:08:07.997 --> 02:08:11.743
+esto
+
+02:08:14.930 --> 02:08:20.277
+es darle un valor a esas 24 señales, 0 o
+1.
+
+02:08:20.297 --> 02:08:22.921
+Esto, como vuelve a tener que ver
+regálico,
+
+02:08:24.443 --> 02:08:29.871
+es darle valor a esas 24 señales, 0 o 1.
+
+02:08:29.891 --> 02:08:37.141
+Esto que es el actualizar esta carta, es
+asignarle un valor a esas 24 señales.
+
+02:08:40.465 --> 02:08:42.388
+Hacer de coach, a saber
+
+02:08:43.533 --> 02:08:45.116
+¿Qué tengo que hacer?
+
+02:08:46.157 --> 02:08:54.031
+Va a ser también mover tapas y así en
+algo, cero segundos, a todo momento.
+
+02:08:54.051 --> 02:08:59.881
+Entonces, alguien se me ocurrió que por
+quizás 24 señales, me
+
+02:09:03.968 --> 02:09:05.811
+había conseguido una instrucción.
+
+02:09:09.132 --> 02:09:12.356
+una instrucción muy elemental, la
+instrucción ya dice lo que tengo que hacer
+
+02:09:12.396 --> 02:09:18.565
+simplemente tengo que poner los valores de
+las esquemas y si además
+
+02:09:21.229 --> 02:09:23.411
+en 8 bits
+
+02:09:26.215 --> 02:09:32.564
+digo cuál es la next cuando digo la
+próxima me refiero a la próxima
+
+02:09:32.604 --> 02:09:35.528
+instrucción de tipo
+
+02:09:35.761 --> 02:09:43.911
+que
+
+02:09:43.931 --> 02:09:47.375
+son las microinstrucciones.
+
+02:09:47.395 --> 02:09:50.799
+Entonces, yo podría diseñar una máquina
+secuencial más chiquita
+
+02:09:52.461 --> 02:09:57.347
+que vaya ejecutando estas dos etapas,
+estas dos instrucciones.
+
+02:09:58.188 --> 02:10:04.063
+que es básicamente colocar este valor,
+este valor de 0 segundos en la 24, o sea,
+
+02:10:04.083 --> 02:10:10.298
+en el control de salida, y a continuación
+pasar a ejecutar
+
+02:10:11.180 --> 02:10:15.471
+la discusión que es indicada en los
+últimos 8 minutos.
+
+02:10:18.016 --> 02:10:22.741
+¿Cuántas instituciones distintas tendrían
+en ese caso?
+
+02:10:22.761 --> 02:10:29.188
+Tendrían 276 instituciones posibles,
+
+02:10:30.489 --> 02:10:31.010
+distintas.
+
+02:10:31.030 --> 02:10:32.251
+No, no distintas.
+
+02:10:32.271 --> 02:10:34.413
+Tendrían 276 instituciones en un programa.
+
+02:10:35.214 --> 02:10:40.920
+O en todos los programas posibles de micro
+programación.
+
+02:10:40.940 --> 02:10:44.123
+Justamente esta es la idea que implementa
+Daemon.
+
+02:10:44.704 --> 02:10:47.567
+Que implementa micro programación.
+
+02:10:47.834 --> 02:10:48.555
+¿Para qué?
+
+02:10:49.797 --> 02:10:54.524
+Para que la máquina de control sea más
+simple y sea más genérica.
+
+02:10:54.544 --> 02:11:00.252
+Yo modificando el microprograma puedo
+implementar instrucciones distintas, puedo
+
+02:11:00.292 --> 02:11:03.657
+modificar rápidamente.
+
+02:11:03.677 --> 02:11:05.921
+¿Dónde se almacena el microprograma?
+
+02:11:05.941 --> 02:11:10.247
+Se almacena en la ROM, que está metida
+dentro de la máquina de control.
+
+02:11:12.877 --> 02:11:17.043
+Para cambiar el comportamiento en el
+control y cambiar en definitiva cómo se
+
+02:11:17.123 --> 02:11:22.110
+ejecutan instrucciones, quitando además de
+instrucciones, no tengo que rediseñar la
+
+02:11:22.250 --> 02:11:24.873
+unidad de control como un mato de la
+gestión inicial global.
+
+02:11:25.534 --> 02:11:26.596
+Tengo que modificar
+
+02:11:28.058 --> 02:11:28.579
+la unidad de control.
+
+02:11:28.599 --> 02:11:34.647
+Es mucho más fácil el diseño que diseñar
+toda una unidad de control.
+
+02:11:34.667 --> 02:11:38.032
+O sea, no es eficiente, por lo que dijimos
+en la sesión
+
+02:11:39.514 --> 02:11:40.555
+anterior.
+
+02:11:45.783 --> 02:11:49.108
+Recuerden que el viernes, al final de la
+clase de
+
+02:11:50.831 --> 02:11:58.042
+teórico, se hace la presentación de la
+tarea y se hace un tutorial sobre
+
+02:11:59.104 --> 02:12:02.750
+la herramienta del software de diseño de
+los circuitos.
+
+02:12:02.770 --> 02:12:08.118
+Recuerden que el viernes, el viernes de
+noche, va a quedar publicada la tarea para
+
+02:12:08.138 --> 02:12:14.288
+que la estén leyendo y se pueda llevar a
+cabo la presentación.
+

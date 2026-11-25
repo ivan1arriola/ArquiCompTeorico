@@ -1,0 +1,5762 @@
+WEBVTT
+
+00:00:16.552 --> 00:00:18.455
+Buenas tardes.
+
+00:00:18.475 --> 00:00:20.659
+Hoy vamos a arrancar a ver 886.
+
+00:00:21.420 --> 00:00:26.188
+Sergio está de viaje por un par de
+semanas, por lo tanto
+
+00:00:27.951 --> 00:00:29.293
+este tema me va a tocar darlo a mí.
+
+00:00:30.375 --> 00:00:34.041
+La idea es ver una arquitectura en
+concreto real.
+
+00:00:34.462 --> 00:00:37.547
+Hasta ahora hemos más bien jugado con
+arquitecturas de juguete.
+
+00:00:37.882 --> 00:00:43.229
+Ahora vamos a ver una arquitectura que si
+bien hoy en día está ampliamente superada,
+
+00:00:43.269 --> 00:00:49.158
+las bases de alguna manera siguen todavía
+vigentes en muchas de las computadoras
+
+00:00:50.459 --> 00:00:53.824
+que utilizamos hoy en día.
+
+00:00:53.844 --> 00:01:00.874
+Es bastante importante para realmente
+agarrarle la idea a la arquitectura
+
+00:01:00.894 --> 00:01:05.340
+que traten de hacer los ejercicios de
+práctico, si pueden vayan a los talleres,
+
+00:01:05.725 --> 00:01:10.354
+porque otros años hemos visto que esta
+parte se empieza a complicar.
+
+00:01:10.434 --> 00:01:11.896
+Si se desfasan en este tema,
+
+00:01:14.581 --> 00:01:15.984
+después es difícil recuperarse.
+
+00:01:16.545 --> 00:01:18.889
+Por lo tanto, traten de seguirlo más o
+menos.
+
+00:01:20.292 --> 00:01:23.077
+Hagan los ejercicios, vayan a los
+talleres, ahí se ven ejemplos.
+
+00:01:23.478 --> 00:01:26.864
+En el práctico también vamos a ver algún
+ejemplo, etc. Y probablemente en el
+
+00:01:26.904 --> 00:01:28.948
+teórico hagamos alguna cosa también.
+
+00:01:29.283 --> 00:01:29.725
+Bien.
+
+00:01:30.790 --> 00:01:36.053
+Bueno, entonces la idea es arrancar con
+ver una arquitectura específica 8086.
+
+00:01:37.484 --> 00:01:40.769
+Sí, típicamente llamada 80X86.
+
+00:01:40.809 --> 00:01:48.180
+Originalmente, hace 34, 35 años, Intel
+lanzó el 8086 y el 888.
+
+00:01:49.582 --> 00:01:55.652
+Así que era una CPU de 16 bits, la cual
+luego fue realizando sucesivas
+
+00:01:55.772 --> 00:01:57.735
+generaciones nuevas sobre la misma idea,
+
+00:01:59.197 --> 00:02:03.103
+sobre la misma arquitectura, digamos,
+extendiéndola cada vez más.
+
+00:02:03.607 --> 00:02:08.938
+pero con una particularidad importante y
+es que, desde el punto de vista de la
+
+00:02:08.978 --> 00:02:14.049
+interfaz binaria de la aplicación, era
+compatible siempre hacia atrás.
+
+00:02:15.051 --> 00:02:18.779
+O sea que cuando salió una generación
+nueva de las arquitecturas 80X86,
+
+00:02:18.840 --> 00:02:24.231
+empezando por 8086 y 828, luego vino 80...
+
+00:02:24.599 --> 00:02:31.835
+1.86, que no importa mucho, pero los
+82.86, 83.86, 84.86, y así sucesivamente,
+
+00:02:32.356 --> 00:02:34.100
+eran todas compatibles hacia atrás.
+
+00:02:34.561 --> 00:02:37.608
+Por lo tanto, un programa que ya estaba
+compilado perfectamente lo podía ejecutar
+
+00:02:37.628 --> 00:02:40.374
+en una CPU de una generación más nueva.
+
+00:02:41.176 --> 00:02:44.363
+Luego se hizo el salto a los 32 bits en
+cierto momento.
+
+00:02:44.883 --> 00:02:49.728
+pero también manteniendo compatibilidad
+con la arquitectura original 886 en modo
+
+00:02:49.749 --> 00:02:50.069
+16 bits.
+
+00:02:50.089 --> 00:02:57.017
+Nosotros vamos a ver la primer generación
+de esta serie de CPUs,
+
+00:02:57.337 --> 00:02:59.980
+que era una CPU de 16 bits.
+
+00:03:00.641 --> 00:03:05.727
+Hoy en día Intel, que es el fabricante
+original de esta arquitectura, trabaja con
+
+00:03:05.767 --> 00:03:06.748
+arquitecturas de 64 bits.
+
+00:03:06.808 --> 00:03:08.730
+En ese caso,
+
+00:03:09.385 --> 00:03:13.992
+ya no es compatible realmente con código
+de 16 bits.
+
+00:03:14.673 --> 00:03:19.440
+Cuando el CPU está en modo 64 bits, de las
+computadoras de hoy en día, los Core i7 64
+
+00:03:19.820 --> 00:03:25.329
+bits, cuando está la CPU en modo 64 bits,
+no es compatible con el código de 16 bits,
+
+00:03:25.509 --> 00:03:29.655
+lo cual es razonable porque estamos
+comparando una tecnología
+
+00:03:29.635 --> 00:03:31.439
+30 años anterior, digamos.
+
+00:03:31.700 --> 00:03:37.013
+Pero el modo 32 bits sigue pudiendo
+ejecutar código 886 compilado exactamente
+
+00:03:37.033 --> 00:03:41.063
+el binario como si yo lo hubiera compilado
+hace 30 años.
+
+00:03:41.583 --> 00:03:45.907
+Las generalidades básicas, lo que vamos a
+ver hoy es las generalidades de la familia
+
+00:03:45.927 --> 00:03:46.187
+8086.
+
+00:03:46.367 --> 00:03:50.211
+Recuerden, nosotros vamos a ver
+simplemente la
+
+00:03:51.472 --> 00:03:56.036
+primer generación de estas arquitecturas,
+que era la más sencilla, 16 bits, e
+
+00:03:56.136 --> 00:04:00.319
+incluso vamos a ver un subconjunto
+bastante reducido, en particular de las
+
+00:04:00.379 --> 00:04:02.001
+instrucciones que vamos a usar para el
+curso.
+
+00:04:03.022 --> 00:04:06.485
+Vamos a ver los modos de direccionamiento
+con los que trabaja la CPU, que van a ver
+
+00:04:06.545 --> 00:04:10.088
+que básicamente son todos los que dieron
+para las arquitecturas de Born-Neumann.
+
+00:04:11.452 --> 00:04:14.277
+Vamos a ver el set de instrucciones
+reducido, que es con el cual vamos a
+
+00:04:14.377 --> 00:04:15.298
+trabajar en el curso.
+
+00:04:15.318 --> 00:04:21.208
+El set original tiene más instrucciones
+aún, pero que nosotros en particular no
+
+00:04:21.268 --> 00:04:22.069
+las vamos a trabajar.
+
+00:04:22.089 --> 00:04:22.109
+Y
+
+00:04:23.431 --> 00:04:27.658
+a medida que fueron saliendo generaciones
+nuevas de la arquitectura, fueron cada vez
+
+00:04:27.738 --> 00:04:31.604
+agregando más instrucciones y más
+capacidades que obviamente no las vamos a
+
+00:04:31.725 --> 00:04:32.025
+ver.
+
+00:04:32.798 --> 00:04:37.466
+Y en particular, dado que nosotros no
+vamos en esta arquitectura a trabajar con
+
+00:04:37.506 --> 00:04:41.512
+el código máquina, con el código binario
+en sí de los programas, sino que vamos a
+
+00:04:41.573 --> 00:04:45.820
+trabajar al siguiente nivel de atracción
+que, si se acuerdan, era programar en
+
+00:04:45.900 --> 00:04:46.360
+assembler.
+
+00:04:47.342 --> 00:04:52.491
+Nosotros ya vimos varios casos de
+ejemplitos, CPUs de test que se vieron en
+
+00:04:52.531 --> 00:04:53.372
+el curso.
+
+00:04:53.352 --> 00:04:56.258
+los cuales cada uno le inventábamos un
+assembler.
+
+00:04:56.278 --> 00:04:59.424
+Bueno, acá en particular no vamos a
+inventar ningún assembler, sino que de
+
+00:04:59.484 --> 00:05:04.554
+hecho vamos a usar el assembler que Intel
+presentó cuando presentó la arquitectura
+
+00:05:04.574 --> 00:05:05.476
+8086.
+
+00:05:05.516 --> 00:05:08.863
+Y no es el único assembler que existe.
+
+00:05:09.080 --> 00:05:11.925
+Existe más de un assembler para esta
+arquitectura.
+
+00:05:11.985 --> 00:05:15.090
+Nosotros vamos a ver uno en particular,
+que es el más extendido.
+
+00:05:15.130 --> 00:05:18.475
+Obviamente, de vuelta, reducido a lo que
+vamos a ver en el curso.
+
+00:05:19.156 --> 00:05:23.583
+Y luego vamos a ver algunos ejemplitos
+sobre cómo compilar, dado un programa en
+
+00:05:23.643 --> 00:05:27.730
+alto nivel, donde alto nivel es C de bajo
+nivel.
+
+00:05:27.710 --> 00:05:32.641
+Un programa escrito en C, más bien de bajo
+nivel, cómo poder pasar eso, compilar a
+
+00:05:32.702 --> 00:05:37.453
+mano y tener un programa en Assembler de
+8086, que eventualmente alguien ahí sí
+
+00:05:37.553 --> 00:05:42.765
+podría hacer el mapeo uno a uno con las
+instrucciones de código máquina asociadas.
+
+00:05:42.745 --> 00:05:44.449
+a cada instrucción de assembler.
+
+00:05:44.909 --> 00:05:48.838
+Todo esto no lo vamos a ver en una clase,
+sino que nos va a llevar más de una clase,
+
+00:05:48.858 --> 00:05:53.127
+pero la idea es poder ver hoy lo
+suficiente como para que puedan esta
+
+00:05:53.187 --> 00:05:56.574
+semana ya hacer el taller que va a ser de
+886.
+
+00:05:57.596 --> 00:06:02.506
+Vamos a tener, en principio serían tres
+talleres de 886, abarcando distintos
+
+00:06:02.606 --> 00:06:03.488
+temas.
+
+00:06:03.637 --> 00:06:07.386
+Esta semana va a ser algo para ir
+arrancando, o sea, cosas sencillas,
+
+00:06:07.466 --> 00:06:08.930
+compilar algún código sencillo.
+
+00:06:08.970 --> 00:06:14.022
+Luego vamos a ver recursión en 8086 y
+vamos a ver probablemente un taller que
+
+00:06:14.042 --> 00:06:20.898
+haya con interrupciones utilizando esta
+CPU.
+
+00:06:20.918 --> 00:06:21.780
+Bueno, entonces.
+
+00:06:22.672 --> 00:06:26.041
+La presentación del microprocesador Intel
+886.
+
+00:06:26.523 --> 00:06:33.442
+Son la base de las computadoras IBM PC,
+que sus descendientes es lo que aún hoy
+
+00:06:33.522 --> 00:06:38.335
+seguimos utilizando la mayoría de
+nosotros, salvo los que usan Mac.
+
+00:06:38.534 --> 00:06:40.657
+Hay gente acá que use Mac.
+
+00:06:40.677 --> 00:06:45.465
+Bueno, Mac no vendría a ser descendiente
+de un IBM PC, pero igualmente Mac también
+
+00:06:45.585 --> 00:06:49.952
+usa procesadores Intel descendientes de
+886 hoy en día.
+
+00:06:50.052 --> 00:06:53.898
+Así que, aunque usen Mac, también están
+usando un descendiente del procesador que
+
+00:06:53.919 --> 00:06:55.321
+vamos a ver hoy.
+
+00:06:55.401 --> 00:07:00.589
+Esto fue introducido en el 78, o sea, hace
+35 años, más de 35 años.
+
+00:07:00.609 --> 00:07:04.896
+Y la primer PC de IBM fue presentada en el
+81.
+
+00:07:05.872 --> 00:07:09.884
+En aquella época era bastante común que
+las CPU fueran CISC.
+
+00:07:11.048 --> 00:07:12.673
+Y esta es una CPU CISC.
+
+00:07:13.275 --> 00:07:17.367
+Tiene un conjunto de instrucciones
+bastante interesante.
+
+00:07:17.802 --> 00:07:24.791
+que incluye instrucciones que pueden hacer
+comparación de strings, copias de bloques
+
+00:07:24.831 --> 00:07:26.293
+de memoria, de strings, etcétera.
+
+00:07:26.373 --> 00:07:30.117
+Cosas que a la CPU le van a insumir
+bastante tiempo de cómputo.
+
+00:07:30.518 --> 00:07:34.863
+Comparar una string en memoria con otra
+string en memoria claramente va a llevar
+
+00:07:34.963 --> 00:07:36.045
+muchos ciclos de CPU.
+
+00:07:37.687 --> 00:07:44.215
+Tiene soporte para multiplicación y
+división entera dentro de la CPU, algo que
+
+00:07:44.482 --> 00:07:48.670
+En aquella época no era mandatorio,
+digamos, para las CPUs, no era que todas
+
+00:07:48.730 --> 00:07:49.291
+las tuvieran.
+
+00:07:50.233 --> 00:07:52.196
+El 8086 y el 88 sí lo tenían.
+
+00:07:52.236 --> 00:07:58.328
+Y bueno, los procesadores Intel, AMD y
+algunos otros competidores están basados
+
+00:07:58.348 --> 00:08:01.714
+en este original y de hecho son
+compatibles con este.
+
+00:08:02.015 --> 00:08:05.782
+Al menos hasta la arquitectura de 32 bits.
+
+00:08:05.902 --> 00:08:10.029
+Cuando nos pasamos a 64 bits, la CPU se
+tiene que pasar al modo compatible de 32
+
+00:08:10.209 --> 00:08:13.395
+bits para poder ejecutar código de 16
+bits.
+
+00:08:15.639 --> 00:08:18.003
+Está pasándose un poco de fase, digamos.
+
+00:08:19.446 --> 00:08:22.872
+Bueno, entonces el 816 es un procesador de
+16 bits.
+
+00:08:22.892 --> 00:08:24.715
+Los registros van a ser 16 bits.
+
+00:08:25.657 --> 00:08:29.707
+El bus de datos va a ser de 16 bits.
+
+00:08:29.727 --> 00:08:35.621
+El bus de direcciones no va a ser de 16
+bits porque con 16 bits, ¿cuántas cosas
+
+00:08:35.702 --> 00:08:39.531
+puedo direccionar o diferenciar?
+
+00:08:41.452 --> 00:08:47.884
+65.536 direcciones distintas, lo cual
+sería muy pequeño para una CPU de 16
+
+00:08:49.567 --> 00:08:50.068
+bits.
+
+00:08:50.228 --> 00:08:53.273
+Por lo tanto, ahí va a haber algo que
+vamos a tener que trabajar para ver cómo
+
+00:08:53.313 --> 00:08:58.663
+hace para, utilizando el registro de 16
+bits, poder direccionar más memoria de la
+
+00:08:58.723 --> 00:08:58.944
+que
+
+00:09:00.206 --> 00:09:03.612
+podría direccionar con un solo registro de
+16 bits.
+
+00:09:04.688 --> 00:09:09.994
+El bus de datos externo para el 8086, que
+es el que vamos a ver, es de 16 bits.
+
+00:09:10.014 --> 00:09:15.040
+Originalmente, Intel presentó dos
+versiones, dos variantes, 8086 y 8088.
+
+00:09:15.080 --> 00:09:19.164
+La diferencia era que el 8088 tenía un bus
+de datos de 8 bits.
+
+00:09:19.645 --> 00:09:23.389
+Por lo tanto, cuando uno quería leer una
+palabra de 16 bits, realmente se tenían
+
+00:09:23.429 --> 00:09:27.333
+que hacer dos transacciones de memoria
+para traer los dos bytes que componen una
+
+00:09:27.393 --> 00:09:28.975
+palabra de 16 bits.
+
+00:09:28.955 --> 00:09:33.595
+En este curso igual nos vamos a centrar en
+el 886, así que pueden suponer sin ningún
+
+00:09:33.635 --> 00:09:37.210
+tipo de problema de que el bus de datos va
+a ser de 16 bits.
+
+00:09:38.776 --> 00:09:42.962
+Y esto no lo vamos a ver en esta clase,
+sino que lo vamos a ver probablemente en
+
+00:09:43.002 --> 00:09:43.623
+la siguiente.
+
+00:09:44.585 --> 00:09:49.812
+Se utilizaron algunas técnicas para
+optimizar la eficiencia en la ejecución en
+
+00:09:49.972 --> 00:09:50.613
+esta CPU.
+
+00:09:50.693 --> 00:09:51.535
+Particularmente,
+
+00:09:53.297 --> 00:09:56.822
+en aquella época aún más, había mucha
+diferencia entre la velocidad con que uno
+
+00:09:56.883 --> 00:09:59.907
+podía acceder a la memoria y la velocidad
+de la CPU.
+
+00:09:59.887 --> 00:10:05.355
+Por lo tanto, era importante que las
+transacciones de la memoria hacia la CPU
+
+00:10:05.376 --> 00:10:07.439
+sean eficientes.
+
+00:10:07.499 --> 00:10:12.026
+Por lo tanto, se agregó una unidad de lo
+que se llama prefetch, que va trayendo
+
+00:10:12.547 --> 00:10:18.476
+cosas de la memoria que probablemente va a
+usar la CPU y, por lo tanto, va agilizando
+
+00:10:18.496 --> 00:10:18.536
+lo
+
+00:10:20.078 --> 00:10:23.143
+que ya eventualmente va a tener que pasar,
+que es traer datos de memoria.
+
+00:10:24.457 --> 00:10:29.370
+Y vamos a ver que se trabaja con un modelo
+de memoria segmentado y esto era lo que
+
+00:10:29.390 --> 00:10:34.062
+les comentaba hoy de que si yo tengo
+registros que son todos de 16 bits,
+
+00:10:34.480 --> 00:10:39.950
+pero con 16 bits solo podría direccionar
+64 kilobytes de memoria, eso es muy poco,
+
+00:10:40.411 --> 00:10:47.543
+incluso para la época en la cual se lanzó
+la PC, digamos el 826, eso es muy poco
+
+00:10:47.563 --> 00:10:52.151
+y por lo tanto hay que hacer algo para
+poder direccionar mayor cantidad de
+
+00:10:52.231 --> 00:10:52.632
+memoria.
+
+00:10:53.313 --> 00:10:56.299
+La técnica que utilizó Intel es lo que se
+llama utilizar un modelo de memoria
+
+00:10:56.379 --> 00:10:58.783
+segmentado, que es lo que vamos a ver
+ahora en un ratito.
+
+00:11:00.502 --> 00:11:04.228
+Por otro lado, el formato de datos es lo
+que se llama Little Endian.
+
+00:11:04.388 --> 00:11:12.261
+Eso es la manera con que uno almacena o
+obtiene datos de memoria, escalares,
+
+00:11:12.561 --> 00:11:16.688
+datos de memoria, cuando son mayores que
+un byte.
+
+00:11:16.668 --> 00:11:21.198
+Cuando uno tiene que almacenar en memoria
+más de un byte, tiene que ver en qué orden
+
+00:11:21.478 --> 00:11:22.540
+van a ser almacenados.
+
+00:11:22.641 --> 00:11:26.930
+Si el byte menos significativo se guarda
+en la dirección más baja de memoria o el
+
+00:11:26.990 --> 00:11:30.858
+byte más significativo se guarda en la
+dirección más baja de memoria y de ahí
+
+00:11:30.918 --> 00:11:31.459
+para adelante.
+
+00:11:31.860 --> 00:11:34.626
+Vamos a ver un ejemplito para que vean
+bien cuál es la idea de esto.
+
+00:11:35.804 --> 00:11:37.329
+Y por último comentarles que
+
+00:11:38.532 --> 00:11:43.428
+es bastante clásico en los CISC, se tiene
+un manejo de stack por hardware, con
+
+00:11:43.488 --> 00:11:47.721
+instrucciones especializadas para trabajar
+con una pila.
+
+00:11:48.376 --> 00:11:53.304
+Todo el mundo que trabaja con lenguajes
+imperativos sabe que por atrás hay una
+
+00:11:53.324 --> 00:11:58.473
+estructura de datos que es la pila, que es
+en la cual uno va almacenando justamente
+
+00:11:58.513 --> 00:12:03.401
+un stack, una pila de invocaciones a
+funciones, por donde uno pasa parámetros y
+
+00:12:03.481 --> 00:12:07.347
+a veces le retorna los parámetros de las
+funciones.
+
+00:12:08.440 --> 00:12:15.611
+El 886 implementa un stack, la estructura
+para poder manejar un stack por hardware,
+
+00:12:15.631 --> 00:12:19.937
+para poder almacenar en memoria esta pila,
+pero utilizando instrucciones
+
+00:12:19.977 --> 00:12:25.485
+especializadas del set de instrucciones
+del 886 para guardar cosas en el stack o
+
+00:12:25.646 --> 00:12:30.773
+para hacer invocaciones a funciones y
+luego retornar de ellas haciendo uso de
+
+00:12:30.793 --> 00:12:32.035
+este stack por hardware.
+
+00:12:35.862 --> 00:12:38.804
+Bueno, sobre el orden de los bytes, que
+era lo que les comentaba.
+
+00:12:39.046 --> 00:12:39.932
+La idea es que
+
+00:12:40.756 --> 00:12:46.163
+Cuando yo tengo que almacenar en memoria,
+si ustedes colocan, asuman que tengo la
+
+00:12:46.223 --> 00:12:49.326
+memoria, la puedo ver como un arreglo de
+bytes.
+
+00:12:49.827 --> 00:12:53.611
+Esta CPU direcciona de a byte, que es lo
+normal en las CPUs.
+
+00:12:54.312 --> 00:12:59.258
+Yo puedo direccionar de a byte, pero la
+transacción cuántos bytes voy a escribir
+
+00:12:59.298 --> 00:13:01.701
+en memoria o cuántos voy a leer, depende
+de la instrucción.
+
+00:13:01.721 --> 00:13:05.105
+Hay instrucciones que almacenan un byte,
+hay instrucciones que almacenan dos bytes
+
+00:13:05.225 --> 00:13:06.527
+o una palabra.
+
+00:13:06.592 --> 00:13:09.998
+Y podría haber instrucciones que almacenan
+más bytes incluso.
+
+00:13:10.018 --> 00:13:13.704
+Y de hecho, incluso cuando yo quiero tener
+una estructura memoria, quiero saber cómo
+
+00:13:13.745 --> 00:13:17.591
+se va a mapear esa estructura dentro de la
+memoria física.
+
+00:13:18.633 --> 00:13:21.298
+Entonces, para eso hay dos caminos.
+
+00:13:21.318 --> 00:13:24.644
+Básicamente, hay dos caminos posibles que
+implementan las distintas CPUs.
+
+00:13:25.405 --> 00:13:28.791
+Una es lo que se llama Elite Lendian, que
+quiere decir que cuando yo tengo un
+
+00:13:29.111 --> 00:13:30.574
+escalar de más de un byte,
+
+00:13:31.718 --> 00:13:36.926
+que lo voy a guardar a partir de cierta
+dirección, supónganse que la dirección es
+
+00:13:37.026 --> 00:13:39.229
+0xabcd, y
+
+00:13:40.631 --> 00:13:45.218
+supónganse que quiero almacenar una
+palabra de 2 bytes, esta va a ocupar dos
+
+00:13:45.459 --> 00:13:52.950
+direcciones de memoria, la 0xabcd y la
+0xabce.
+
+00:13:53.791 --> 00:13:59.167
+¿Dónde va la parte baja y dónde va la
+parte alta de esa palabra que quiero
+
+00:13:59.227 --> 00:13:59.749
+almacenar?
+
+00:14:00.130 --> 00:14:00.431
+¿Sí?
+
+00:14:00.451 --> 00:14:04.122
+Bueno, cuando es la CPU Slitlendian,
+
+00:14:05.738 --> 00:14:10.444
+en las direcciones más bajas se almacena
+la parte más baja de
+
+00:14:12.246 --> 00:14:13.948
+la palabra de memoria que quiero
+almacenar.
+
+00:14:14.529 --> 00:14:16.191
+En las arquitecturas Big Endian,
+
+00:14:17.552 --> 00:14:22.318
+en las direcciones más bajas se almacena
+la parte más alta de la palabra que quiero
+
+00:14:22.378 --> 00:14:22.719
+guardar.
+
+00:14:22.899 --> 00:14:29.607
+O sea que si yo tengo una palabra que es
+de 2 bytes, supónganse, que es 0x1234,
+
+00:14:30.228 --> 00:14:30.689
+estos son 2
+
+00:14:32.030 --> 00:14:33.552
+bytes, si es Little Endian,
+
+00:14:33.987 --> 00:14:39.414
+Acá iría 0x34 y aquí iría 0x12.
+
+00:14:40.475 --> 00:14:47.564
+Esto sería Little Endian.
+
+00:14:47.644 --> 00:14:50.648
+Ahora, si la arquitectura es Big Endian,
+
+00:14:53.311 --> 00:14:58.398
+acá iría 0x12 y acá iría 0x34.
+
+00:14:58.418 --> 00:14:59.779
+¿Se entiende la diferencia?
+
+00:15:00.320 --> 00:15:01.902
+Y esta es Big Endian.
+
+00:15:06.100 --> 00:15:10.726
+Lo mismo ocurriría si tuviera una palabra,
+un bloque de memoria de mayor tamaño.
+
+00:15:10.966 --> 00:15:12.668
+Se ordena siempre de esa misma manera.
+
+00:15:13.109 --> 00:15:15.192
+El 8086 es Little Endian.
+
+00:15:15.973 --> 00:15:20.578
+Esto ténganlo bien presente porque muchas
+veces nosotros les pedimos, dada cierta
+
+00:15:20.619 --> 00:15:23.763
+estructura, cómo se va a mapear esa
+estructura en memoria.
+
+00:15:23.823 --> 00:15:29.530
+Y ustedes tienen que tener bien presente
+en qué orden se almacenan los bytes de las
+
+00:15:29.590 --> 00:15:31.973
+estructuras que quiero almacenar.
+
+00:15:32.813 --> 00:15:36.058
+Existen otras CPUs que son Big Endian.
+
+00:15:36.699 --> 00:15:42.808
+Y existen algunas CPUs que tienen un bit
+especial que les dice, en este momento soy
+
+00:15:42.848 --> 00:15:45.031
+Little Endian o en este momento soy Big
+Endian.
+
+00:15:45.692 --> 00:15:49.578
+8086 está prefijado que es Little Endian y
+no hay discusión al respecto.
+
+00:15:50.159 --> 00:15:52.402
+¿Bien?
+
+00:15:52.422 --> 00:15:53.484
+¿Alguna duda sobre esto?
+
+00:15:55.667 --> 00:15:56.128
+No.
+
+00:15:56.148 --> 00:15:56.408
+Bien.
+
+00:15:58.447 --> 00:16:03.416
+Bueno, ahora vamos a pasar entonces a ver
+cómo es, qué hace la CPU para direccionar
+
+00:16:03.456 --> 00:16:03.516
+una
+
+00:16:05.720 --> 00:16:06.682
+dirección de memoria.
+
+00:16:06.702 --> 00:16:07.183
+¿Sí?
+
+00:16:07.203 --> 00:16:09.307
+Cómo para acceder a cierta dirección de
+memoria.
+
+00:16:09.367 --> 00:16:13.114
+Ustedes tengan presente que la CPU en todo
+momento va a estar
+
+00:16:13.297 --> 00:16:16.622
+trayendo datos de memoria, en particular
+las instrucciones que tiene que ejecutar y
+
+00:16:17.303 --> 00:16:21.589
+probablemente también traiga datos que
+están en memoria, haga cálculos, cómputos
+
+00:16:21.609 --> 00:16:25.395
+y los vuelva a dejar en distintas
+direcciones de memoria.
+
+00:16:25.836 --> 00:16:28.780
+Tenemos que ver cómo hace la CPU para
+direccionar la
+
+00:16:30.202 --> 00:16:30.603
+memoria.
+
+00:16:31.284 --> 00:16:35.951
+En particular, 886 puede direccionar un
+megabyte de memoria.
+
+00:16:36.932 --> 00:16:41.599
+Un megabyte de memoria escrito en potencia
+de 2, ¿cómo sería?
+
+00:16:42.760 --> 00:16:49.453
+Un megabyte de memoria.
+
+00:16:53.040 --> 00:16:54.463
+¿Cómo lo escribo en potencia de 2?
+
+00:16:57.930 --> 00:17:01.457
+Es igual a 2 a la... ¿Cuánto?
+
+00:17:02.539 --> 00:17:04.262
+2 a la 10 es un K. ¿Cuánto?
+
+00:17:05.440 --> 00:17:06.261
+2 a la 20,
+
+00:17:07.623 --> 00:17:08.986
+un mega.
+
+00:17:09.006 --> 00:17:10.528
+Así que es 2 a la 20.
+
+00:17:11.730 --> 00:17:16.217
+Por lo tanto, si yo quiero direccionar un
+megabyte de memoria, lo que preciso es
+
+00:17:16.598 --> 00:17:23.248
+poder tener 20 bits de dirección para
+poder direccionar cualquier dirección del
+
+00:17:23.308 --> 00:17:24.691
+megabyte que tengo acceso.
+
+00:17:26.413 --> 00:17:28.697
+Pero, dado que yo tengo...
+
+00:17:29.183 --> 00:17:35.793
+todos registros de 16 bits, en particular
+el registro que es el puntero de
+
+00:17:36.354 --> 00:17:42.102
+instrucción, que en el 886 es el IP, se
+llama Instruction Pointer IP.
+
+00:17:42.563 --> 00:17:44.266
+Este también es un registro de 16 bits.
+
+00:17:45.367 --> 00:17:51.536
+Por lo tanto, este por sí solo no puede
+acceder, no tiene cantidad suficiente de
+
+00:17:51.556 --> 00:17:53.259
+bits para direccionar toda la memoria.
+
+00:17:53.960 --> 00:17:58.026
+Entonces, en aquella época había al menos
+dos caminos posibles.
+
+00:17:58.411 --> 00:18:02.776
+Uno era concatenar dos registros.
+
+00:18:02.936 --> 00:18:07.282
+Supónganse que yo tuviera el registro IP y
+tuviera un registro que fuera base de IP o
+
+00:18:07.382 --> 00:18:07.902
+algo así.
+
+00:18:08.583 --> 00:18:14.410
+Uno podría concatenar los dos, dos
+registros de 16 bits y tendría 32 bits,
+
+00:18:14.430 --> 00:18:18.715
+con lo cual podría direccionar 4 GB de
+memoria, que en aquella época era un
+
+00:18:18.735 --> 00:18:19.356
+disparate.
+
+00:18:20.011 --> 00:18:25.043
+Otra opción podría haber sido que algunos
+registros particulares de la arquitectura
+
+00:18:25.163 --> 00:18:27.509
+tuvieran un tamaño un poco más grande.
+
+00:18:27.689 --> 00:18:32.080
+Por ejemplo, que el IP, en vez de tener 16
+bits, tuviera 20 bits.
+
+00:18:32.802 --> 00:18:36.325
+Pero Intel decidió que no, que quería que
+todos los registros fueran de tamaño fijo,
+
+00:18:36.345 --> 00:18:37.386
+16 bits.
+
+00:18:37.406 --> 00:18:42.090
+Y lo que hizo fue implementar un modelo de
+memoria segmentado, en el cual una
+
+00:18:42.150 --> 00:18:46.033
+dirección se calcula, la dirección
+efectiva, la cual viaja por el bus de
+
+00:18:46.093 --> 00:18:51.038
+direcciones, se calcula a partir de dos
+registros, uno que se llama registro de
+
+00:18:51.078 --> 00:18:55.682
+segmento y otro que se llama el registro
+de desplazamiento u offset.
+
+00:18:55.702 --> 00:19:00.306
+Y a partir de esos dos registros, yo puedo
+formar una dirección de 20 bits.
+
+00:19:01.006 --> 00:19:02.067
+Ahora bien,
+
+00:19:02.232 --> 00:19:08.469
+los registros de segmento también son de
+16 bits, porque todos los registros del
+
+00:19:08.489 --> 00:19:12.721
+886 son de 16 bits.
+
+00:19:12.741 --> 00:19:16.933
+Entonces hay que hacer algo para formar
+una dirección de 20 bits a partir de...
+
+00:19:17.352 --> 00:19:22.339
+32 bits que tengo en total, porque tengo
+16 bits de segmento más 16 bits de
+
+00:19:22.359 --> 00:19:25.864
+desplazamiento, tengo 32 bits en total,
+pero en realidad se va a hacer una
+
+00:19:25.944 --> 00:19:31.092
+cuentita particular para obtener
+finalmente una dirección efectiva o lineal
+
+00:19:31.372 --> 00:19:32.894
+de 20 bits.
+
+00:19:33.936 --> 00:19:37.981
+Entonces lo que hacemos para poder
+direccionar todo el megabyte de memoria es
+
+00:19:38.122 --> 00:19:40.906
+utilizar el modelo de memoria segmentado.
+
+00:19:45.192 --> 00:19:46.093
+Modelo de memoria segmentado.
+
+00:19:48.537 --> 00:19:49.238
+Segmentado.
+
+00:19:52.261 --> 00:19:54.983
+Eso quiere decir que voy a tener segmentos
+y
+
+00:19:58.827 --> 00:19:59.268
+offset.
+
+00:20:00.489 --> 00:20:03.192
+Lo escribo en inglés porque es más común
+verlo en inglés, pero sería
+
+00:20:03.212 --> 00:20:03.932
+desplazamiento.
+
+00:20:08.137 --> 00:20:08.837
+Desplazamiento.
+
+00:20:08.857 --> 00:20:11.080
+¿Y cómo forma una dirección efectiva?
+
+00:20:11.660 --> 00:20:15.564
+Dirección efectiva que viene a ser la
+dirección que viaja por el bus de
+
+00:20:15.584 --> 00:20:16.485
+direcciones.
+
+00:20:18.541 --> 00:20:19.522
+De la siguiente manera.
+
+00:20:23.306 --> 00:20:24.608
+Segmento por 16
+
+00:20:26.030 --> 00:20:26.290
+más
+
+00:20:28.773 --> 00:20:30.935
+offset.
+
+00:20:34.579 --> 00:20:35.100
+Esto es
+
+00:20:39.445 --> 00:20:44.751
+dirección efectiva o lineal.
+
+00:20:49.253 --> 00:20:55.423
+O sea, tomo el contenido del segmento
+particular con el que esté trabajando, lo
+
+00:20:55.503 --> 00:21:01.012
+multiplico por 16 y a eso le sumo el
+desplazamiento y con eso formo una
+
+00:21:01.072 --> 00:21:02.434
+dirección de 20 bits.
+
+00:21:03.576 --> 00:21:06.480
+Multiplicar por 16, ¿a qué es equivalente?
+
+00:21:08.744 --> 00:21:12.510
+Hacer un corrimiento hacia la izquierda de
+4 lugares.
+
+00:21:12.710 --> 00:21:14.133
+del segmento.
+
+00:21:14.193 --> 00:21:16.277
+Por lo tanto, es algo muy sencillo para la
+CPU.
+
+00:21:16.297 --> 00:21:18.902
+Es simplemente un renombre de cablecitos.
+
+00:21:18.922 --> 00:21:21.426
+Es un corrimiento a la izquierda de cuatro
+lugares.
+
+00:21:21.446 --> 00:21:25.554
+Y luego sumarle desplazamiento, para eso
+simplemente precisa un sumador.
+
+00:21:26.115 --> 00:21:30.263
+Si esto se pasa de 20 bits,
+
+00:21:30.631 --> 00:21:36.962
+La arquitectura original 886, una suma
+puede desbordar, eventualmente si desborda
+
+00:21:37.042 --> 00:21:38.524
+se trunca lo que se pierde.
+
+00:21:38.645 --> 00:21:41.730
+O sea, se trunca si hay desborde.
+
+00:21:43.613 --> 00:21:47.820
+Luego en distintas generaciones de la
+arquitectura eso fue cambiando, pero en la
+
+00:21:47.840 --> 00:21:49.483
+886 se trunca.
+
+00:21:50.392 --> 00:21:51.794
+Entonces vamos a ver algún ejemplito.
+
+00:21:52.695 --> 00:21:57.522
+Particularmente para formar entonces una
+dirección efectiva, lo que voy a precisar
+
+00:21:57.562 --> 00:22:02.409
+es un registro de segmento de entre los
+que tenga disponibles, que la arquitectura
+
+00:22:02.790 --> 00:22:06.535
+original tiene cuatro registros de
+segmento.
+
+00:22:07.276 --> 00:22:10.581
+Uno que se llama CS, Code Segment.
+
+00:22:11.001 --> 00:22:13.024
+Otro que se llama DS, Data Segment.
+
+00:22:13.285 --> 00:22:15.608
+Otro que se llama SS, Stack Segment.
+
+00:22:15.688 --> 00:22:18.492
+Y otro que se llama ES, Extra Segment.
+
+00:22:18.472 --> 00:22:23.499
+Y a eso le voy a sumar el desplazamiento
+para obtener la dirección efectiva.
+
+00:22:24.641 --> 00:22:30.168
+Vean que se ve algo ya bastante claro de
+las arquitecturas CISC de la época y es
+
+00:22:30.229 --> 00:22:32.812
+que los registros están personalizados.
+
+00:22:32.852 --> 00:22:37.839
+En particular, estos registros de
+segmento, el nombre claramente ya les está
+
+00:22:37.919 --> 00:22:39.502
+dando la personalidad que tienen.
+
+00:22:40.283 --> 00:22:46.031
+El Code Segment va a ser el registro que
+contiene el segmento donde están las
+
+00:22:46.091 --> 00:22:48.394
+instrucciones que estoy ejecutando en este
+momento.
+
+00:22:49.640 --> 00:22:55.829
+El data segment va a tener como contenido
+el número de segmentos de donde voy a
+
+00:22:55.869 --> 00:22:58.292
+obtener los datos que quiera leer o
+escribir de memoria.
+
+00:22:58.332 --> 00:23:02.939
+El stack segment va a tener el segmento
+donde está la pila en este momento.
+
+00:23:02.959 --> 00:23:10.109
+Y el extra segment es un segmento que a
+veces lo uso también para traer datos
+
+00:23:10.129 --> 00:23:14.155
+y particularmente lo uso cuando quiero
+trabajar con cadenas, con strings.
+
+00:23:15.177 --> 00:23:16.879
+Ese es el que particularmente se usa.
+
+00:23:18.057 --> 00:23:20.286
+Entonces vamos a ver, creo que hay por acá
+algún ejemplito.
+
+00:23:23.219 --> 00:23:25.107
+Del modelo de memoria segmentado yo tengo
+
+00:23:26.533 --> 00:23:27.477
+para cualquier...
+
+00:23:28.638 --> 00:23:34.808
+Para formar cualquier dirección del mega
+posible, o sea, desde la dirección 0000 en
+
+00:23:34.968 --> 00:23:42.160
+hexadecimal hasta la FFFFF en hexadecimal,
+estos son 4 bits por cada dígito
+
+00:23:42.180 --> 00:23:45.104
+hexadecimal, me da los 20 bits que yo
+realmente puedo direccionar.
+
+00:23:45.725 --> 00:23:51.454
+Para formar cualquier dirección efectiva,
+lo que tengo que hacer es tomar el número
+
+00:23:51.474 --> 00:23:56.282
+de segmento, que va a estar contenido en
+algún registro de segmento, eso...
+
+00:23:56.262 --> 00:24:00.609
+En definitiva, agregarle cuatro ceros, que
+es lo mismo que multiplicarlo por 16 o
+
+00:24:00.789 --> 00:24:03.152
+hacerle un shift de cuatro lugares a la
+izquierda.
+
+00:24:03.172 --> 00:24:03.192
+Y
+
+00:24:04.935 --> 00:24:08.440
+sumarle un desplazamiento también de 16
+bits.
+
+00:24:08.460 --> 00:24:14.590
+Y con eso tengo una dirección física de 20
+bits, que es lo que va a viajar por el bus
+
+00:24:14.610 --> 00:24:17.494
+de direcciones para leer o escribir datos.
+
+00:24:19.212 --> 00:24:24.681
+Noten que acá donde dice segment register
+file viene a ser el banco de registro de
+
+00:24:24.741 --> 00:24:27.686
+segmento que tenemos cuatro segmentos
+disponibles.
+
+00:24:27.706 --> 00:24:30.992
+El code segment, stack segment, data
+segment y extra segment.
+
+00:24:31.413 --> 00:24:33.897
+Cada uno adentro tiene un número de 16
+bits.
+
+00:24:34.855 --> 00:24:36.938
+que me está diciendo cuál es el número de
+segmento.
+
+00:24:37.098 --> 00:24:42.487
+Cada número de segmento está viendo, en
+definitiva, una ventana de 64 kilobytes de
+
+00:24:42.567 --> 00:24:42.987
+memoria.
+
+00:24:43.849 --> 00:24:49.077
+Porque cuando yo tengo un segmento, un
+número de segmento, a partir de ahí tengo
+
+00:24:49.097 --> 00:24:54.325
+64K para sumarle de desplazamiento y con
+eso obtengo la ventana que está
+
+00:24:54.405 --> 00:24:56.408
+visualizando este segmento.
+
+00:24:56.523 --> 00:25:00.751
+Estos segmentos pueden estar apuntando a
+distintas regiones de memoria o
+
+00:25:01.272 --> 00:25:05.499
+eventualmente pueden estar apuntando a
+regiones solapadas de memoria o pueden
+
+00:25:05.519 --> 00:25:09.186
+estar todos apuntando a la misma región de
+memoria, por ejemplo.
+
+00:25:09.767 --> 00:25:14.817
+Era bastante común cuando se lanzó el 886,
+en esa época el sistema operativo que
+
+00:25:14.837 --> 00:25:17.822
+usaba era uno que se llamaba DOS, que...
+
+00:25:18.207 --> 00:25:21.031
+los ejecutables, los programitas, todos
+tuvieran
+
+00:25:22.312 --> 00:25:25.897
+CS, SS, DS y S, todos estuvieran apuntando
+al mismo segmento.
+
+00:25:26.938 --> 00:25:31.284
+De tal manera que todos apuntaban a un
+bloquecito de una ventana de 64K y mi
+
+00:25:31.344 --> 00:25:33.446
+programa tenía que poder ejecutar en esos
+64K.
+
+00:25:34.428 --> 00:25:35.329
+Eso era bastante común.
+
+00:25:37.692 --> 00:25:38.713
+Pero, de hecho...
+
+00:25:39.503 --> 00:25:44.652
+Pueden estar solapados, totalmente
+separados o apuntando todos al mismo
+
+00:25:44.692 --> 00:25:45.313
+lugar.
+
+00:25:45.974 --> 00:25:48.618
+Y yo puedo en cualquier momento, salvo
+
+00:25:50.501 --> 00:25:53.907
+CS, los demás les puedo cargar el valor
+que yo quiera cuando quiera.
+
+00:25:54.949 --> 00:25:59.416
+Voy a tener una instrucción que pueda
+cargar estos tres registros de segmento.
+
+00:26:00.658 --> 00:26:04.184
+No les puedo cargar con una constante,
+pero sí puedo cargarlos a partir de otro
+
+00:26:04.224 --> 00:26:05.747
+de los registros que vamos a ver ahora.
+
+00:26:06.132 --> 00:26:09.356
+Así que puedo copiar el valor de un
+registro en alguno de estos registros de
+
+00:26:09.396 --> 00:26:09.776
+segmento.
+
+00:26:10.237 --> 00:26:15.643
+Este registro particular, el CodeSegment,
+es un registro parcialmente visible.
+
+00:26:16.323 --> 00:26:20.688
+Porque es el que me está indicando, es el
+que me ayuda a saber dónde está la próxima
+
+00:26:20.748 --> 00:26:21.589
+instrucción a ejecutar.
+
+00:26:22.070 --> 00:26:28.397
+La próxima instrucción a ejecutar está
+dada por la dirección segmentada cs://ip.
+
+00:26:28.657 --> 00:26:33.102
+O sea, por segmento cs y offset ip.
+
+00:26:35.647 --> 00:26:38.753
+Y voy a poder modificar el valor de CSS
+
+00:26:40.155 --> 00:26:44.063
+con alguna instrucción, no directamente,
+sino con alguna instrucción particular
+
+00:26:44.103 --> 00:26:45.545
+para modificar la
+
+00:26:48.851 --> 00:26:50.975
+ejecución normal de código.
+
+00:26:51.196 --> 00:26:53.640
+Un salto, un jump o un call.
+
+00:26:54.221 --> 00:26:56.085
+Eso va a poder modificar el CSS.
+
+00:26:56.265 --> 00:26:58.870
+O una interrupción también va a modificar
+este valor.
+
+00:27:04.537 --> 00:27:06.260
+¿Se entendió el modelo de memoria
+segmentado?
+
+00:27:07.822 --> 00:27:14.212
+Vieron que es una complejidad adicional
+para poder direccionar más de 64K, porque
+
+00:27:14.252 --> 00:27:20.201
+no tendría sentido que una CPU de 16 bits
+solamente pudiera direccionar 64K de
+
+00:27:20.261 --> 00:27:20.622
+memoria.
+
+00:27:20.682 --> 00:27:22.765
+Por lo tanto, algo tenían que hacer.
+
+00:27:22.745 --> 00:27:25.830
+Lo que inventaron fue este modelo...
+Bueno, no lo inventaron.
+
+00:27:25.910 --> 00:27:29.996
+Lo que implementaron fue este modelo de
+memoria segmentado que tiene ciertas
+
+00:27:30.056 --> 00:27:34.783
+ventajas para la época, en la cual, como
+máximo, podía direccionar un megabyte de
+
+00:27:34.843 --> 00:27:37.067
+memoria, que era muchísimo en esa época.
+
+00:27:37.347 --> 00:27:40.892
+Las computadoras tendrían 64K o 128K como
+mucho.
+
+00:27:42.555 --> 00:27:46.621
+Vean un detalle que no se ve acá, por lo
+menos así, capaz que no lo ven directo,
+
+00:27:46.841 --> 00:27:47.102
+pero
+
+00:27:48.363 --> 00:27:50.727
+una misma dirección efectiva
+
+00:27:52.613 --> 00:27:53.654
+se puede formar
+
+00:27:54.956 --> 00:27:58.880
+con distintas combinaciones de segmento y
+desplazamiento.
+
+00:28:01.303 --> 00:28:02.905
+Vean esto porque es bastante importante.
+
+00:28:03.125 --> 00:28:03.586
+O sea,
+
+00:28:04.988 --> 00:28:07.691
+supónganse que yo en realidad quiero
+acceder...
+
+00:28:13.017 --> 00:28:22.148
+Supónganse que yo quiero acceder a la
+dirección efectiva 0x12345.
+
+00:28:23.107 --> 00:28:28.572
+Tengo 4096 maneras de acceder, de formar
+esta dirección.
+
+00:28:29.273 --> 00:28:30.174
+Les voy a dar dos.
+
+00:28:30.855 --> 00:28:32.737
+Una de ellas es que
+
+00:28:35.920 --> 00:28:44.969
+segmento igual 0x1000 desplazamiento
+0x2345
+
+00:28:44.989 --> 00:28:48.612
+¿Y por qué es esto?
+
+00:28:49.333 --> 00:28:52.236
+Porque si yo hago segmento
+
+00:28:52.705 --> 00:28:59.816
+por 16 más desplazamiento, esto me da
+0x10000
+
+00:28:59.896 --> 00:29:00.857
+más
+
+00:29:02.460 --> 00:29:04.022
+0x2345, o sea, 0x12345.
+
+00:29:04.202 --> 00:29:07.387
+Pero,
+
+00:29:08.809 --> 00:29:14.979
+por ejemplo, también yo podría poner
+segmento igual 0x123
+
+00:29:18.103 --> 00:29:19.185
+y desplazamiento
+
+00:29:21.950 --> 00:29:27.077
+igual 0x45, por ejemplo.
+
+00:29:27.737 --> 00:29:32.864
+Y el resultado es el mismo, porque la suma
+de esto por 16 más esto sigue siendo
+
+00:29:32.884 --> 00:29:35.487
+0x12345.
+
+00:29:35.908 --> 00:29:40.894
+Entonces la memoria
+
+00:29:42.476 --> 00:29:45.820
+en el modelo este de 826 se divide en lo
+que se llaman párrafos.
+
+00:29:47.062 --> 00:29:49.345
+Cada párrafo es de 16
+
+00:29:51.668 --> 00:29:51.788
+bytes.
+
+00:29:51.852 --> 00:29:54.321
+Y es lo mínimo que puede ver un segmento.
+
+00:29:54.803 --> 00:29:59.661
+Porque como el segmento se multiplica por
+16, si yo divido la memoria en párrafos de
+
+00:29:59.681 --> 00:30:02.993
+16 bytes, quiere decir que
+
+00:30:03.327 --> 00:30:09.933
+cada segmento arranca a partir del inicio
+de un párrafo.
+
+00:30:09.953 --> 00:30:15.037
+O sea, el segmento 0 arranca en el primer
+párrafo, que es la dirección todos ceros.
+
+00:30:15.077 --> 00:30:19.982
+El segmento 1 arranca en la dirección
+0x000010,
+
+00:30:26.087 --> 00:30:26.807
+que es la dirección 16.
+
+00:30:27.448 --> 00:30:31.111
+Y sería el siguiente párrafo y así
+sucesivamente.
+
+00:30:31.732 --> 00:30:32.052
+¿Bien?
+
+00:30:39.440 --> 00:30:42.003
+Bueno, entonces ahora vamos a ver
+distintas características de la
+
+00:30:42.423 --> 00:30:43.244
+arquitectura 8086.
+
+00:30:43.844 --> 00:30:47.208
+Esa instrucciones, como les comenté, va a
+ser CISC de largo variable.
+
+00:30:47.228 --> 00:30:51.492
+Hay instrucciones que ocupan un byte hasta
+seis bytes
+
+00:30:53.194 --> 00:30:58.559
+con la posibilidad de agregar algunos
+prefijos a la instrucción.
+
+00:30:58.639 --> 00:31:03.905
+Los prefijos le instruyen a la CPU que
+cambie el significado de ciertos
+
+00:31:03.925 --> 00:31:05.186
+argumentos de la instrucción.
+
+00:31:05.647 --> 00:31:08.029
+Puede agregar hasta tres prefijos.
+
+00:31:10.996 --> 00:31:16.085
+Y obviamente las instrucciones demoran en
+ejecutar también un tiempo variable
+
+00:31:16.165 --> 00:31:18.630
+dependiendo de lo que tenga que hacer la
+instrucción.
+
+00:31:18.650 --> 00:31:22.297
+Hay instrucciones, por ejemplo, que mueven
+bloques de memoria o que comparan strings
+
+00:31:22.437 --> 00:31:25.202
+que eventualmente consumen muchos ciclos
+de CPU.
+
+00:31:25.222 --> 00:31:29.129
+Y hay otras instrucciones que son muy
+sencillas y que consumen muy pocos ciclos
+
+00:31:29.169 --> 00:31:29.730
+de CPU.
+
+00:31:30.875 --> 00:31:35.302
+La ALU tiene soporte para multiplicación y
+división entera, pero no para
+
+00:31:35.382 --> 00:31:37.285
+multiplicación y división en punto
+flotante.
+
+00:31:37.345 --> 00:31:41.591
+Eso originalmente se agregaba en lo que se
+llamaba un coprocesador de punto flotante
+
+00:31:41.611 --> 00:31:44.876
+que implementaba las operaciones de punto
+flotante.
+
+00:31:45.417 --> 00:31:49.003
+Y si no, si no se tenía ese coprocesador
+en aquella época, había que implementarlas
+
+00:31:49.063 --> 00:31:51.827
+por software.
+
+00:31:51.847 --> 00:31:55.172
+Y tiene, ya les digo, ciertas
+instrucciones bastante complejas como
+
+00:31:55.913 --> 00:31:59.599
+mover, comparar, buscar strings, o sea,
+cadenas de bytes.
+
+00:32:00.727 --> 00:32:04.147
+Estas en particular, en este curso
+nosotros en general no vamos a ver las
+
+00:32:04.187 --> 00:32:05.877
+instrucciones y no las vamos a usar.
+
+00:32:07.342 --> 00:32:11.589
+Es una arquitectura también bastante
+típico de las arquitecturas CISC, que es
+
+00:32:11.609 --> 00:32:13.071
+de dos operandos.
+
+00:32:13.091 --> 00:32:13.872
+¿Se acuerdan eso?
+
+00:32:13.952 --> 00:32:17.097
+Normalmente estaban las arquitecturas de
+tres operandos y las de dos operandos.
+
+00:32:17.157 --> 00:32:20.382
+Los RISC normalmente eran arquitecturas de
+tres operandos.
+
+00:32:20.863 --> 00:32:26.812
+Por lo tanto, las operaciones binarias, la
+suma, la resta, el AND, bit a bit,
+
+00:32:26.832 --> 00:32:30.658
+etcétera, tomaban dos operandos y el
+resultado lo podía poner en un tercer
+
+00:32:30.738 --> 00:32:31.639
+registro, por ejemplo.
+
+00:32:32.441 --> 00:32:33.282
+En este caso...
+
+00:32:34.679 --> 00:32:37.844
+Es una arquitectura de dos operandos, por
+lo tanto la instrucción recibe como
+
+00:32:37.904 --> 00:32:40.527
+argumento a lo máximo dos parámetros y
+
+00:32:41.950 --> 00:32:45.395
+por lo tanto el resultado se va a tener
+que almacenar en uno de ellos.
+
+00:32:45.415 --> 00:32:50.822
+O sea que modifica el contenido de, si
+quiero hacer un AND bit a bit, el
+
+00:32:50.903 --> 00:32:53.707
+resultado se va a colocar en uno de los
+dos operandos.
+
+00:32:54.207 --> 00:32:59.455
+Después vamos a ver cuál es la mnemotecnia
+que se usa para saber cuál es el operando
+
+00:32:59.535 --> 00:33:01.598
+que es el que se modifica.
+
+00:33:03.603 --> 00:33:07.014
+Y bueno, el formato de instrucción es
+variable de 1 a 6 bytes.
+
+00:33:07.034 --> 00:33:08.639
+Y lo que comenté que soportaba prefijos.
+
+00:33:08.860 --> 00:33:12.671
+En general, el formato de instrucción
+sigue una regla que creo que está por acá,
+
+00:33:12.832 --> 00:33:14.497
+que es bastante estándar.
+
+00:33:14.999 --> 00:33:16.684
+Formato de la instrucción.
+
+00:33:17.693 --> 00:33:19.295
+Lo que vamos a comentar rápidamente.
+
+00:33:19.315 --> 00:33:25.143
+Algunas instrucciones no siguen
+exactamente este formato, pero además de
+
+00:33:25.203 --> 00:33:29.128
+esto, sepan que antes de la instrucción,
+que voy a leer de memoria para ejecutar,
+
+00:33:29.308 --> 00:33:31.571
+puede ser que tenga algunos prefijos.
+
+00:33:31.591 --> 00:33:36.437
+Cuando se leen de la memoria, quiere decir
+que la próxima instrucción le voy a
+
+00:33:36.497 --> 00:33:38.520
+modificar algún parámetro.
+
+00:33:38.500 --> 00:33:41.528
+el comportamiento de algún parámetro en la
+instrucción.
+
+00:33:41.548 --> 00:33:44.716
+Acá lo que vemos son bytes.
+
+00:33:44.736 --> 00:33:49.307
+Un byte, dos, tres, cuatro, cinco, seis.
+
+00:33:49.829 --> 00:33:53.057
+Por eso, largo variable de uno a seis
+bytes.
+
+00:33:53.077 --> 00:33:55.463
+Y, en general, lo que ocurre es que
+
+00:33:56.607 --> 00:33:58.369
+yo tengo que poder identificar
+
+00:34:00.111 --> 00:34:01.532
+cuánto va a ocupar la instrucción.
+
+00:34:01.592 --> 00:34:06.117
+Como es un CISC de largo variable, yo
+tengo que poder saber hasta dónde tengo
+
+00:34:06.177 --> 00:34:09.261
+que leer para saber qué instrucción
+ejecutar.
+
+00:34:09.701 --> 00:34:13.245
+Si la instrucción ocupa 2 bytes, no es lo
+mismo que se ocupa 4 bytes, porque si
+
+00:34:13.305 --> 00:34:15.668
+ocupa 4 bytes, tengo que leer 2 bytes más.
+
+00:34:15.688 --> 00:34:21.494
+Entonces, el código de operación está en
+el primer byte, obviando los prefijos que
+
+00:34:21.514 --> 00:34:22.615
+les comentaba hoy.
+
+00:34:23.320 --> 00:34:28.528
+Entonces, en general se usan de los bits 7
+al 2 para indicar un código de operación.
+
+00:34:29.589 --> 00:34:34.456
+Luego tenemos un bit que indica la
+dirección, que no lo vamos a usar
+
+00:34:34.517 --> 00:34:38.883
+nosotros, de hecho, que es la dirección
+cuando se hace el manejo de cadenas, de
+
+00:34:38.903 --> 00:34:44.271
+arreglos de bytes, comparación de strings,
+etc. Eso le está indicando si tiene que ir
+
+00:34:44.772 --> 00:34:47.936
+comparando hacia direcciones más altas o
+hacia direcciones más bajas.
+
+00:34:49.619 --> 00:34:49.639
+W
+
+00:34:51.041 --> 00:34:52.483
+me está indicando...
+
+00:34:52.919 --> 00:34:58.947
+Si la operación va a usar palabras o bytes
+y todavía no vimos cuáles son los
+
+00:34:59.027 --> 00:35:03.353
+registros, yo dije que todos los registros
+eran 16 bits, pero si bien es cierto que
+
+00:35:03.413 --> 00:35:07.959
+todos los registros son 16 bits, esta
+arquitectura me permite para algunos
+
+00:35:08.019 --> 00:35:13.426
+registros particulares acceder a su parte
+alta y a su parte baja de forma separada.
+
+00:35:13.827 --> 00:35:15.349
+O sea, voy a poder, por ejemplo,
+
+00:35:15.329 --> 00:35:21.026
+cargar la parte alta de cierto registro o
+hacer un AND bit a bit entre la parte baja
+
+00:35:21.046 --> 00:35:21.147
+y la
+
+00:35:22.551 --> 00:35:29.271
+parte alta y una constante de otro
+registro.
+
+00:35:30.685 --> 00:35:32.268
+Viene en el segundo byte
+
+00:35:33.651 --> 00:35:36.256
+un campito que se llama Mod, que es el
+modo de direccionamiento.
+
+00:35:36.456 --> 00:35:39.823
+Van a ver que ahí se va a poder elegir
+entre todos los que ustedes ya vieron con
+
+00:35:39.843 --> 00:35:40.724
+Sergio, ¿sí?
+
+00:35:40.805 --> 00:35:46.075
+De acceso directo, indirecto, indizado,
+inmediato, etcétera.
+
+00:35:46.135 --> 00:35:47.277
+Eso lo vamos a ver todos.
+
+00:35:51.087 --> 00:35:56.634
+Luego tenemos otro campito más que puede
+tener o el segundo registro cuando estoy
+
+00:35:56.694 --> 00:36:00.799
+haciendo una instrucción cuyos operandos
+son ambos registros o
+
+00:36:02.221 --> 00:36:06.846
+me da información si estoy accediendo a
+memoria en realidad sobre cómo voy a hacer
+
+00:36:06.866 --> 00:36:08.008
+el acceso a esa memoria.
+
+00:36:09.389 --> 00:36:14.596
+Luego puedo tener, vean que acá ya también
+es Little Endian, acá se ve también en la
+
+00:36:14.696 --> 00:36:18.801
+parte de los datos cuando la instrucción
+va a tener como uno de sus operandos
+
+00:36:18.881 --> 00:36:19.862
+datos.
+
+00:36:20.078 --> 00:36:23.963
+Si el dato es de 16 bits, va a estar
+primero la parte baja y va a estar luego
+
+00:36:24.083 --> 00:36:24.784
+la parte alta.
+
+00:36:24.824 --> 00:36:27.888
+Y acá de vuelta vemos lo del Inlandia, va
+a quedar así formado en memoria.
+
+00:36:27.948 --> 00:36:29.650
+Primero parte baja y luego parte alta.
+
+00:36:30.592 --> 00:36:36.759
+Y cuando se accede a memoria, muchas veces
+cuando tengo direccionamiento, que puedo a
+
+00:36:36.820 --> 00:36:42.627
+partir de cierta base, cierta posición de
+memoria o cierta dirección de memoria,
+
+00:36:42.674 --> 00:36:49.182
+de cierto segmento, eso va en los bytes
+quinto y sexto, que está el desplazamiento
+
+00:36:49.222 --> 00:36:51.305
+cuando quiero hacer un acceso a memoria.
+
+00:36:51.826 --> 00:36:57.193
+Y noten que no tengo opción de dar dos
+desplazamientos de memoria distintos.
+
+00:36:57.734 --> 00:37:02.440
+Eso es porque la arquitectura prohíbe que
+una instrucción tenga dos operandos que
+
+00:37:02.480 --> 00:37:03.701
+vayan a memoria.
+
+00:37:04.843 --> 00:37:09.629
+O sea, cuando yo le indico los operandos,
+a lo sumo uno puede ser memoria, pero no
+
+00:37:09.769 --> 00:37:10.470
+los dos.
+
+00:37:10.450 --> 00:37:15.998
+O sea que si yo quiero mover un dato de
+cierto lugar de memoria a otro dato de
+
+00:37:16.018 --> 00:37:20.585
+memoria, sí o sí lo voy a tener que hacer
+con más una instrucción, una que copie de
+
+00:37:20.645 --> 00:37:24.711
+la región de memoria de fuente a algún
+registro temporal y luego del registro
+
+00:37:24.811 --> 00:37:26.513
+temporal a memoria, por ejemplo.
+
+00:37:26.894 --> 00:37:28.316
+Y lo mismo para cualquier otra operación.
+
+00:37:28.396 --> 00:37:31.821
+Si quiero hacer un ant bit a bit, no voy a
+poder hacerlo entre dos direcciones de
+
+00:37:31.881 --> 00:37:32.262
+memoria.
+
+00:37:32.742 --> 00:37:36.087
+Voy a tener que hacerlo siempre dirección
+de memoria contra...
+
+00:37:36.708 --> 00:37:40.514
+registro o registro, registro, etcétera,
+pero nunca memoria, memoria.
+
+00:37:48.586 --> 00:37:50.669
+Bueno, veamos entonces el set de
+registros.
+
+00:37:50.689 --> 00:37:55.256
+Yo les hablé de cuatro registros que eran
+los registros de segmentos que los tuve
+
+00:37:55.296 --> 00:37:59.862
+que presentar primero porque era la manera
+de poder decirles cómo se direccionaba la
+
+00:37:59.943 --> 00:38:04.129
+memoria y cómo formaba una dirección
+efectiva a partir de una dirección
+
+00:38:04.169 --> 00:38:05.010
+segmentada.
+
+00:38:05.480 --> 00:38:10.848
+Pero, ¿cuáles son en sí los registros que
+vendrían a ser de uso general de la CPU?
+
+00:38:11.669 --> 00:38:13.632
+Aunque algunos de ellos están
+personalizados.
+
+00:38:15.915 --> 00:38:19.600
+Bueno, son el AX, BX, CX y DX.
+
+00:38:19.620 --> 00:38:24.828
+En general, en sucesivas generaciones de
+la arquitectura, o sea, el 83, 86, 84, 86,
+
+00:38:24.868 --> 00:38:27.792
+los Pentium, etc.,
+
+00:38:29.408 --> 00:38:33.593
+Luego, las instrucciones pueden usar
+cualquier combinación de registros, todos
+
+00:38:33.633 --> 00:38:36.557
+con todos, del estilo de RISC.
+
+00:38:36.597 --> 00:38:42.264
+Pero en el 886, algunos registros son
+privilegiados para ciertas instrucciones.
+
+00:38:42.785 --> 00:38:45.789
+Algunas instrucciones solo pueden trabajar
+con ciertos registros y en ese caso es
+
+00:38:45.849 --> 00:38:48.272
+donde toma la personalidad el registro.
+
+00:38:48.653 --> 00:38:52.237
+Y hay otras instrucciones que permiten
+cualquier combinación de registros sin
+
+00:38:52.297 --> 00:38:52.778
+ningún problema.
+
+00:38:52.878 --> 00:38:58.285
+Por ejemplo, uno puede generalmente mover
+de AX a BX, de BX a BX, etcétera.
+
+00:38:59.142 --> 00:39:03.297
+Entonces los registros de 16 bits son AX,
+BX, CX, DX.
+
+00:39:03.779 --> 00:39:07.091
+AX es el acumulador y va a tener los
+resultados, por ejemplo, en las
+
+00:39:07.151 --> 00:39:09.439
+multiplicaciones o las divisiones.
+
+00:39:09.588 --> 00:39:12.192
+ahí uno de los operandos va a ser AX.
+
+00:39:12.633 --> 00:39:15.277
+Y el resultado, parte del resultado va a
+estar en AX también.
+
+00:39:16.078 --> 00:39:21.547
+BX se llama a veces registro base porque
+lo voy a usar para direccionamiento
+
+00:39:21.647 --> 00:39:27.636
+indirecto o indizado, para poner una base,
+la posición donde arranco, por ejemplo, a
+
+00:39:27.656 --> 00:39:30.060
+leer ciertas posiciones de memoria.
+
+00:39:30.563 --> 00:39:36.974
+CX se utiliza particularmente en algunas
+instrucciones que contabilizan, que van
+
+00:39:37.034 --> 00:39:42.844
+sumando uno, restando uno automáticamente
+y saltan si se cumple cierta condición o
+
+00:39:42.864 --> 00:39:43.525
+no se cumple.
+
+00:39:44.326 --> 00:39:45.308
+Para eso se usa CX.
+
+00:39:45.849 --> 00:39:51.158
+Y DX muchas veces se usa para poder
+almacenar datos, en particular para hacer
+
+00:39:51.198 --> 00:39:52.420
+entrada-salida.
+
+00:39:53.193 --> 00:39:59.143
+Eso lo vamos a ver más adelante, pero el
+8086 utiliza un modelo de entrada-salida
+
+00:39:59.284 --> 00:40:02.229
+separado, aislado de la memoria.
+
+00:40:02.249 --> 00:40:02.950
+¿Se acuerdan?
+
+00:40:03.010 --> 00:40:08.179
+O sea, con instrucciones especializadas
+para acceder a los puertos in y out.
+
+00:40:08.199 --> 00:40:11.605
+Se van a utilizar instrucciones del estilo
+in y out para poder acceder a puertos de
+
+00:40:11.625 --> 00:40:15.792
+entrada-salida y para eso el registro de X
+es el registro preferido.
+
+00:40:17.425 --> 00:40:23.117
+Estos cuatro registros, que son 16 bits, a
+su vez se pueden acceder individualmente
+
+00:40:23.137 --> 00:40:24.640
+sus partes altas y bajas.
+
+00:40:25.201 --> 00:40:26.504
+Y ahí le damos el nombre.
+
+00:40:27.366 --> 00:40:34.621
+AH para la parte alta de AX, AL para la
+parte baja de AX, BH, BL, CH, CL,
+
+00:40:34.661 --> 00:40:36.265
+DH, DL.
+
+00:40:36.285 --> 00:40:38.269
+¿Se entiende?
+
+00:40:38.485 --> 00:40:44.854
+Yo podría cargar AH con cierto valor y AL
+con otro valor y luego mirar AX y AX sería
+
+00:40:45.155 --> 00:40:47.118
+la concatenación de AH con AL.
+
+00:40:47.659 --> 00:40:52.526
+Porque de hecho AX se parte en parte alta
+y parte baja.
+
+00:40:52.946 --> 00:40:55.350
+Y lo mismo para BX, CX y DX.
+
+00:40:55.690 --> 00:41:02.841
+Son los únicos cuatro registros para los
+cuales el 8086 permite acceder a nivel
+
+00:41:02.881 --> 00:41:03.923
+de byte.
+
+00:41:03.963 --> 00:41:07.648
+Los demás se van todos a acceder a nivel
+de palabra 16 bits.
+
+00:41:11.948 --> 00:41:15.852
+Luego tenemos en el conjunto de registros
+los de segmento que ya hablé.
+
+00:41:16.352 --> 00:41:21.957
+El CS que contiene el segmento donde está
+el código actualmente ejecutando.
+
+00:41:21.977 --> 00:41:22.017
+DS
+
+00:41:23.258 --> 00:41:24.319
+que es el segmento de datos.
+
+00:41:24.339 --> 00:41:27.262
+SS que es el segmento donde está la pila
+en este momento.
+
+00:41:27.282 --> 00:41:34.588
+Y es el segmento extra que también se usa
+para trabajar con la memoria nomás.
+
+00:41:34.608 --> 00:41:41.955
+Y luego tenemos los registros de punteros
+a la pila.
+
+00:41:43.420 --> 00:41:46.923
+que está apuntando al tope de la pila
+siempre.
+
+00:41:47.184 --> 00:41:50.747
+Va a haber instrucciones, las vamos a ver,
+instrucciones que colocan un dato en la
+
+00:41:50.847 --> 00:41:52.469
+pila o quitan un dato en la pila.
+
+00:41:53.249 --> 00:41:58.695
+SP tiene el desplazamiento dentro del
+registro de segmento donde está el tope de
+
+00:41:58.755 --> 00:41:59.235
+la pila.
+
+00:41:59.816 --> 00:42:01.117
+Es decir, que si la pila
+
+00:42:02.518 --> 00:42:08.824
+está en memoria, la pila va a estar
+mapeada a partir del registro SS, que va a
+
+00:42:08.864 --> 00:42:10.626
+indicar en qué segmento está.
+
+00:42:10.977 --> 00:42:15.503
+Y luego SP va a estar indicando dónde está
+el tope de la pila.
+
+00:42:16.984 --> 00:42:21.510
+Y las pilas en aquella época, en general,
+decrecían.
+
+00:42:22.051 --> 00:42:26.736
+Cuando yo coloco un dato en la pila, en
+realidad me voy moviendo hacia abajo,
+
+00:42:26.937 --> 00:42:28.859
+hacia direcciones bajas de memoria.
+
+00:42:28.879 --> 00:42:31.242
+O sea, desde direcciones altas a
+direcciones bajas.
+
+00:42:31.422 --> 00:42:35.127
+Cuando quito un dato de la pila, me subo
+el puntero hacia arriba.
+
+00:42:36.348 --> 00:42:37.930
+La idea de eso es que
+
+00:42:38.652 --> 00:42:43.501
+El código ejecuta siempre hacia
+direcciones más altas, salvo que haga una
+
+00:42:43.561 --> 00:42:44.222
+bifurcación.
+
+00:42:44.242 --> 00:42:49.992
+O sea, el registro IP, que es el
+instruction pointer, se va a ir moviendo
+
+00:42:50.032 --> 00:42:51.294
+hacia direcciones más altas.
+
+00:42:51.975 --> 00:42:53.558
+Supóngase que por acá está
+
+00:42:56.884 --> 00:42:58.226
+el segmento de código.
+
+00:42:58.246 --> 00:43:01.993
+Entonces, el IP en algún momento está por
+acá.
+
+00:43:02.176 --> 00:43:06.602
+Cada vez que voy ejecutando instrucciones,
+esta IP va hacia direcciones más altas.
+
+00:43:07.123 --> 00:43:08.545
+Empieza a ir hacia arriba.
+
+00:43:09.627 --> 00:43:11.329
+Entonces, la idea original, ¿cuál era?
+
+00:43:11.429 --> 00:43:17.458
+Que la pila arrancara bien arriba de la
+memoria, de tal manera que no se choquen
+
+00:43:18.179 --> 00:43:19.982
+tanto el código
+
+00:43:21.184 --> 00:43:23.627
+con la pila o si utilizo por acá
+
+00:43:25.089 --> 00:43:28.634
+información que yo esté guardando memoria,
+quiero que también esté lo más separada
+
+00:43:28.694 --> 00:43:29.636
+posible de la pila.
+
+00:43:30.237 --> 00:43:31.879
+Por eso la pila decrece por abajo.
+
+00:43:33.057 --> 00:43:38.386
+Luego tenemos otro registro que se llama
+BP, que en inglés es Base Pointer, en
+
+00:43:38.426 --> 00:43:44.617
+español sería la base a la pila, que se
+usa como auxiliar para acceder a la pila
+
+00:43:45.177 --> 00:43:46.259
+no en forma de pila.
+
+00:43:46.740 --> 00:43:50.847
+Una pila solo tiene dos operaciones, push
+y pop.
+
+00:43:50.827 --> 00:43:55.276
+Pero muchas veces yo lo que quiero es, por
+lo menos cuando estoy programando a bajo
+
+00:43:55.316 --> 00:43:58.202
+nivel, es ver qué hay por allá arriba en
+la pila.
+
+00:43:58.362 --> 00:44:01.288
+Dos o tres o cuatro o cinco lugares más
+arriba de la pila.
+
+00:44:01.368 --> 00:44:04.133
+Entonces para eso se utiliza registro BP.
+
+00:44:04.815 --> 00:44:09.644
+Hago que BP apunte, tenga el mismo
+contenido que SP en algún momento y
+
+00:44:09.705 --> 00:44:11.468
+entonces a partir de ese momento...
+
+00:44:11.633 --> 00:44:14.296
+puedo acceder a toda la pila sin ningún
+problema.
+
+00:44:14.376 --> 00:44:18.962
+Eso luego lo vamos a ver con los ejemplos
+bien para qué me sirve tener dos registros
+
+00:44:18.982 --> 00:44:20.985
+que de hecho interactúan con la pila.
+
+00:44:26.832 --> 00:44:30.377
+Y por último tenemos un par de registros
+llamados índices.
+
+00:44:30.717 --> 00:44:34.061
+La idea de los registros índices es que me
+van a servir cuando quiero recorrer
+
+00:44:34.081 --> 00:44:36.004
+estructuras en memoria.
+
+00:44:36.084 --> 00:44:36.865
+Por ejemplo,
+
+00:44:37.368 --> 00:44:42.282
+no sé, un string, si quiero recorrer un
+string, bueno, utilizo
+
+00:44:43.375 --> 00:44:47.839
+Me paro en la base donde comienza el
+string y a partir de eso me voy moviendo
+
+00:44:47.940 --> 00:44:52.344
+con SI o con DI los índices para irme
+moviendo a partir de ese string.
+
+00:44:52.364 --> 00:44:55.527
+A partir de 7 direcciones de memoria me
+puedo ir moviendo para arriba o para abajo
+
+00:44:56.008 --> 00:44:57.249
+con los registros índices.
+
+00:44:57.729 --> 00:45:01.974
+Estos registros también son 16 bits y van
+a ver que también están personalizados
+
+00:45:02.094 --> 00:45:06.458
+porque para ciertos modos de
+direccionamiento estos registros son
+
+00:45:06.518 --> 00:45:10.942
+preferidos y son los que puedo usar para
+hacer, por ejemplo, acceso indirecto a
+
+00:45:11.002 --> 00:45:11.543
+memoria.
+
+00:45:13.379 --> 00:45:15.903
+Bueno, el IP ya lo había comentado, es el
+puntero de instrucción.
+
+00:45:16.804 --> 00:45:18.286
+Junto con el CS
+
+00:45:19.809 --> 00:45:23.775
+forman la dirección efectiva donde está la
+próxima instrucción a ejecutar.
+
+00:45:23.935 --> 00:45:28.682
+O sea, CS dos puntos IP me está indicando
+dónde está la siguiente instrucción que
+
+00:45:28.722 --> 00:45:29.323
+voy a ejecutar.
+
+00:45:31.006 --> 00:45:36.594
+Y por último tengo un registro de
+banderas, también de 16 bits, de los
+
+00:45:36.674 --> 00:45:38.918
+cuales originalmente no se usaban todos
+los bits.
+
+00:45:38.938 --> 00:45:41.682
+Hay algunos bits con valor desconocido,
+pero...
+
+00:45:42.607 --> 00:45:46.551
+En particular tienen todos los registros
+que ya hemos visto típicos que va a
+
+00:45:46.591 --> 00:45:48.413
+generar una ALU y algunos más.
+
+00:45:48.533 --> 00:45:55.199
+Por ejemplo, tengo el bit de carry, el bit
+de paridad, el bit de cero y el bit de
+
+00:45:55.300 --> 00:45:55.880
+overflow.
+
+00:45:57.001 --> 00:46:00.585
+Mirando la última operación como si
+hubiese sido hecha en complemento a dos.
+
+00:46:01.366 --> 00:46:06.611
+Y algunos bits extra, por ejemplo, este
+bit que es el bit de carry auxiliar que me
+
+00:46:06.731 --> 00:46:08.473
+sirve para operaciones en BCD.
+
+00:46:08.913 --> 00:46:10.875
+Es el bit de semi acarreo.
+
+00:46:12.728 --> 00:46:15.712
+Tengo, bueno, el bit de paridad.
+
+00:46:15.752 --> 00:46:18.495
+Se calcula automáticamente un bit de
+paridad.
+
+00:46:18.535 --> 00:46:25.424
+Este bit de flag, que es una trap, cuando
+está encendido, la
+
+00:46:26.605 --> 00:46:31.311
+CPU está en modo de debug y, por lo tanto,
+luego de ejecutar cada instrucción,
+
+00:46:31.351 --> 00:46:35.536
+automáticamente va a generar una
+interrupción que yo voy a poder hacer
+
+00:46:35.617 --> 00:46:38.901
+algo, por ejemplo, inspeccionar qué es lo
+que está haciendo el código en ese
+
+00:46:38.961 --> 00:46:40.002
+momento.
+
+00:46:40.505 --> 00:46:44.730
+Tengo un bit para encender o habilitar o
+deshabilitar las interrupciones.
+
+00:46:44.790 --> 00:46:48.896
+Obviamente las interrupciones
+enmascarables.
+
+00:46:49.276 --> 00:46:52.100
+Esto me habilita o deshabilita las
+interrupciones enmascarables.
+
+00:46:53.601 --> 00:46:57.426
+El bit de dirección es el bit por defecto,
+por el cual
+
+00:46:58.628 --> 00:47:01.832
+parecía lo que comentaba hoy en la
+instrucción que decía hacia dónde va a ir
+
+00:47:02.633 --> 00:47:03.694
+las comparaciones.
+
+00:47:05.497 --> 00:47:08.961
+Y no sé si me queda algún bit más, pero en
+principio ahí están todos.
+
+00:47:09.181 --> 00:47:12.045
+Y hay algunos bits que no sabemos su
+significado.
+
+00:47:15.749 --> 00:47:17.011
+¿Cuáles son entonces
+
+00:47:19.473 --> 00:47:22.917
+los modos de direccionamiento que soporta
+la arquitectura?
+
+00:47:22.957 --> 00:47:25.280
+Son todos los que hemos visto.
+
+00:47:25.701 --> 00:47:29.625
+Para este ejemplo vamos a agarrar, para
+ver los modos de direccionamiento, vamos a
+
+00:47:29.665 --> 00:47:30.987
+ver una instrucción básica que
+
+00:47:32.709 --> 00:47:33.630
+es MOV.
+
+00:47:34.623 --> 00:47:39.589
+que lo que hace, como el nombre ya lo
+indica, y seguramente lo vieron en algún
+
+00:47:39.649 --> 00:47:45.075
+otro ejemplito, arquitectura de ejemplo,
+es copiar un dato hacia otro lado.
+
+00:47:45.996 --> 00:47:46.657
+Entonces tenemos,
+
+00:47:47.898 --> 00:47:48.299
+mov,
+
+00:47:50.822 --> 00:47:52.464
+destino, fuente.
+
+00:47:54.526 --> 00:47:59.652
+Son una instrucción con, otra vez, dos
+vías, dos operandos.
+
+00:48:00.492 --> 00:48:05.198
+El primer operando es el destino, el
+segundo operando es la fuente.
+
+00:48:05.218 --> 00:48:08.322
+¿Qué tipo de
+
+00:48:10.665 --> 00:48:12.888
+modo de direccionamiento tengo para las
+instrucciones?
+
+00:48:13.249 --> 00:48:20.058
+Bueno, el inmediato es cuando lo que yo
+coloco en la propia instrucción está una
+
+00:48:20.118 --> 00:48:20.659
+constante.
+
+00:48:21.520 --> 00:48:24.424
+Que puede ser una constante de 8 bits o de
+16 bits.
+
+00:48:25.925 --> 00:48:28.609
+Lo único que es importante es que si yo
+coloco...
+
+00:48:29.163 --> 00:48:33.732
+Una constante de 8 bits la puedo poner en
+un registro de 16 bits sin problema.
+
+00:48:34.594 --> 00:48:39.384
+Pero una constante de 16 bits no la podría
+poner en la parte alta o parte baja de un
+
+00:48:39.444 --> 00:48:40.305
+registro de 8
+
+00:48:42.490 --> 00:48:42.931
+bits.
+
+00:48:43.051 --> 00:48:50.105
+O sea, yo puedo hacer MOV AX, 500 y eso
+copiaría 500 en AX, en el
+
+00:48:50.145 --> 00:48:51.087
+registro AX.
+
+00:48:51.556 --> 00:48:58.184
+Puedo hacer MOV AH,10, por ejemplo, pero
+no puedo hacer MOV
+
+00:48:58.985 --> 00:49:04.151
+AH,270, por ejemplo, porque esto es mayor
+que 8 bits.
+
+00:49:04.771 --> 00:49:08.456
+Eso sería inválido, obviamente.
+
+00:49:08.476 --> 00:49:10.118
+Bien.
+
+00:49:10.138 --> 00:49:13.281
+Modo de direccionamiento inmediato,
+entonces, es bien claro.
+
+00:49:13.321 --> 00:49:18.087
+En la propia instrucción está codificado
+la constante que quiero modificar.
+
+00:49:19.197 --> 00:49:20.759
+mover hacia el destino.
+
+00:49:21.760 --> 00:49:25.765
+En particular para estos ejemplos estoy
+usando como destino un registro, pero el
+
+00:49:25.825 --> 00:49:33.895
+destino podría ser otro de los registros
+que haya o podría ser memoria también.
+
+00:49:33.915 --> 00:49:35.076
+Bueno, directo a registro.
+
+00:49:35.837 --> 00:49:41.003
+En el caso de direccionamiento directo a
+registro, la instrucción lo que tiene es
+
+00:49:42.738 --> 00:49:46.565
+¿Qué registro voy a usar como destino o
+como fuente?
+
+00:49:46.585 --> 00:49:49.991
+En realidad, en este ejemplo, estoy usando
+dos modos de direccionamiento.
+
+00:49:50.031 --> 00:49:51.794
+De hecho, uno que es directo a registro.
+
+00:49:51.814 --> 00:49:54.980
+Estoy indicando que el resultado, el
+destino, va a ir en el registro X.
+
+00:49:55.420 --> 00:49:59.127
+Y la fuente es un inmediato que era 500.
+
+00:49:59.410 --> 00:50:02.693
+Entonces el caso directo a registro es
+cuando la instrucción lo que está
+
+00:50:02.753 --> 00:50:07.617
+codificando es cuál es el registro del
+operando que voy a usar.
+
+00:50:07.657 --> 00:50:12.021
+Entonces, por ejemplo, el ejemplito es
+MOVAX, BX.
+
+00:50:12.422 --> 00:50:19.368
+En este caso tenemos que esta instrucción
+está codificando directo a registro tanto
+
+00:50:19.408 --> 00:50:20.609
+el destino como la fuente.
+
+00:50:21.490 --> 00:50:22.130
+¿Se entiende?
+
+00:50:24.472 --> 00:50:27.375
+Pasemos entonces ahora a alguno más.
+
+00:50:28.300 --> 00:50:30.002
+Un poquito más complejo.
+
+00:50:30.022 --> 00:50:32.606
+Modo de direccionamiento directo a
+memoria.
+
+00:50:33.066 --> 00:50:40.697
+En este caso, la instrucción tiene el
+desplazamiento de
+
+00:50:41.398 --> 00:50:44.382
+dónde está el contenido que quiero usar
+como operando.
+
+00:50:45.062 --> 00:50:49.789
+Entonces, para el caso de un mob,
+supónganse que quiero cargar,
+
+00:50:51.090 --> 00:50:52.232
+como en este ejemplito,
+
+00:50:53.765 --> 00:51:00.195
+MOBA L384 lo que está haciendo es, la
+instrucción tiene, no sé si se acuerdan
+
+00:51:00.215 --> 00:51:05.864
+que yo había mostrado que una instrucción
+tenía hasta 6 bytes, habían los últimos 2
+
+00:51:05.884 --> 00:51:06.946
+bytes indicaban el
+
+00:51:08.228 --> 00:51:10.251
+desplazamiento en los accesos a memoria.
+
+00:51:10.451 --> 00:51:13.756
+Bueno, en ese caso tengo el
+desplazamiento, en este caso sería 384,
+
+00:51:13.816 --> 00:51:17.562
+que es un número de 16 bits, que me está
+indicando...
+
+00:51:18.082 --> 00:51:21.968
+de dónde obtener el dato que voy a copiar
+a AL.
+
+00:51:23.030 --> 00:51:24.071
+Pero ¿cómo se forma?
+
+00:51:24.111 --> 00:51:30.421
+Si yo tengo acá la memoria y tengo la
+instrucción MOV AL,384,
+
+00:51:32.484 --> 00:51:36.150
+es un acceso directo a memoria, yo
+necesito saber cuál es la dirección
+
+00:51:36.190 --> 00:51:37.592
+efectiva
+
+00:51:37.859 --> 00:51:39.682
+de esta instrucción.
+
+00:51:39.702 --> 00:51:44.228
+Para eso, recuerden que siempre trabajamos
+con un modelo de memoria segmentado.
+
+00:51:44.308 --> 00:51:48.014
+Por lo tanto, yo necesito saber cuál es el
+segmento que voy a estar usando para este
+
+00:51:48.074 --> 00:51:48.895
+acceso a memoria.
+
+00:51:49.516 --> 00:51:54.122
+Si no digo nada, el acceso a memoria de
+este estilo en una instrucción de tipo
+
+00:51:54.142 --> 00:51:58.308
+MOV, va a usar el segmento DS, que es el
+segmento de datos.
+
+00:51:58.348 --> 00:52:00.812
+Entonces, supónganse que DS
+
+00:52:03.492 --> 00:52:08.477
+Vale, 0x1234, 0x1000 vamos a poner, así es
+más sencillo.
+
+00:52:08.497 --> 00:52:11.660
+0x1000, a partir de ahí tengo una ventana
+de 64K.
+
+00:52:13.122 --> 00:52:18.287
+Lo que voy a estar haciendo es accediendo
+a la dirección 0x1000
+
+00:52:20.369 --> 00:52:22.671
+por 16 más 384.
+
+00:52:23.152 --> 00:52:29.758
+Y esa dirección que estará por acá, voy a
+leer el byte y el contenido que haya es lo
+
+00:52:29.778 --> 00:52:31.780
+que voy a poner en AL.
+
+00:52:31.801 --> 00:52:32.301
+¿Entienden?
+
+00:52:32.770 --> 00:52:34.315
+Es acceso directo a memoria.
+
+00:52:34.355 --> 00:52:40.857
+Si yo no digo nada, en un mod va a usar el
+segmento DS.
+
+00:52:41.309 --> 00:52:45.355
+Pero yo si quiero, le digo que no, que
+quiero que use otro segmento.
+
+00:52:45.435 --> 00:52:46.917
+Por ejemplo, el segmento ES.
+
+00:52:47.037 --> 00:52:50.663
+Más adelante vamos a ver cómo hago para
+pasarle por arriba lo que por defecto
+
+00:52:50.703 --> 00:52:56.091
+utilizaría la CPU y decirle, en realidad,
+no, no quiero que uses DS, quiero que uses
+
+00:52:56.411 --> 00:52:56.652
+ES.
+
+00:52:57.192 --> 00:53:00.397
+Ese es uno de esos prefijos que van al
+principio de la instrucción, que le
+
+00:53:00.457 --> 00:53:03.942
+indican, bueno, quiero que uses tal otro
+segmento en vez del que usarías por
+
+00:53:03.982 --> 00:53:04.363
+defecto.
+
+00:53:06.284 --> 00:53:09.910
+Luego tenemos el modo de direccionamiento
+indirecto.
+
+00:53:10.471 --> 00:53:15.078
+El modo indirecto, lo que tenemos, de
+vuelta, estamos accediendo a una dirección
+
+00:53:15.118 --> 00:53:22.189
+de memoria, pero a partir no de una
+constante donde yo digo
+
+00:53:22.970 --> 00:53:25.995
+cuál es el desplazamiento, en la
+instrucción está codificado el
+
+00:53:26.035 --> 00:53:31.243
+desplazamiento al cual voy a acceder, sino
+que la instrucción indica qué registros
+
+00:53:31.584 --> 00:53:33.507
+usar para...
+
+00:53:33.908 --> 00:53:35.110
+ir a la memoria.
+
+00:53:35.130 --> 00:53:41.158
+O sea, tiene que mirar el contenido de los
+registros y a partir de eso, junto con el
+
+00:53:41.218 --> 00:53:45.324
+registro del segmento que corresponda,
+armar una dirección y recién ahí ir a
+
+00:53:45.364 --> 00:53:46.486
+buscar el dato a memoria.
+
+00:53:48.168 --> 00:53:49.590
+Ese sería el indirecto.
+
+00:53:50.111 --> 00:53:55.038
+O sea, estoy referenciando una dirección
+de memoria a partir de cierta combinación
+
+00:53:55.058 --> 00:53:57.482
+de entre las posibles de registros.
+
+00:53:57.702 --> 00:54:01.367
+Y van a ver que solamente valen algunas
+combinaciones particulares.
+
+00:54:02.663 --> 00:54:06.549
+De hecho, lo que vale es poner...
+
+00:54:06.569 --> 00:54:08.232
+Supongan de vuelta que quiero copiar...
+
+00:54:09.033 --> 00:54:10.896
+Ahora supónganse que quiero copiar AX.
+
+00:54:11.417 --> 00:54:14.602
+En AX quiero copiar el contenido de cierta
+dirección.
+
+00:54:16.524 --> 00:54:20.411
+Yo puedo poner OBX, OBP
+
+00:54:21.612 --> 00:54:25.518
+y además sumarle si quiero SI o DI.
+
+00:54:27.161 --> 00:54:29.785
+Entonces podría, por ejemplo, poner...
+
+00:54:30.963 --> 00:54:33.005
+BX más SI.
+
+00:54:34.427 --> 00:54:35.748
+Entonces, ¿esto qué es lo que va a hacer?
+
+00:54:36.609 --> 00:54:41.734
+Va a ver el contenido del registro BX,
+sumarle el contenido del registro SI,
+
+00:54:45.338 --> 00:54:50.043
+asumir que el registro del segmento es DS
+y formar la dirección DS
+
+00:54:51.264 --> 00:54:51.545
+por 16
+
+00:54:52.926 --> 00:54:55.529
+más BX más SI.
+
+00:54:56.149 --> 00:54:59.653
+Y esta es la dirección de memoria que voy
+a buscar para
+
+00:55:00.005 --> 00:55:01.830
+cargar en el registro AX.
+
+00:55:01.850 --> 00:55:02.672
+¿Se entiende?
+
+00:55:04.778 --> 00:55:05.480
+Puedo elegir
+
+00:55:06.844 --> 00:55:08.709
+BX o BP
+
+00:55:10.253 --> 00:55:11.496
+y si quiero le puedo sumar SI o
+
+00:55:12.720 --> 00:55:13.542
+DI.
+
+00:55:13.775 --> 00:55:19.364
+Si elijo BX, el registro por defecto de
+segmento va a ser DS.
+
+00:55:19.484 --> 00:55:23.590
+Si elijo BP, ¿se acuerdan que BP era el
+puntero, la base de la pila?
+
+00:55:24.071 --> 00:55:30.200
+Por lo tanto, la CPU por defecto elige el
+segmento de stack, el segmento de la pila.
+
+00:55:31.182 --> 00:55:33.706
+Luego, si quiero, le sumo SI o DI.
+
+00:55:33.726 --> 00:55:38.273
+La idea es que uno después va moviendo SI
+y DI en un bucle y puede ir copiando,
+
+00:55:38.353 --> 00:55:40.997
+comparando, etcétera, cadenas y cosas de
+bytes.
+
+00:55:42.732 --> 00:55:48.253
+O si quiero, pongo solo SI o DI y no pongo
+ni BX ni BP.
+
+00:55:49.678 --> 00:55:54.075
+O sea, a lo sumo puedo hacer una suma de
+dos registros.
+
+00:55:54.528 --> 00:55:58.815
+El primer conjunto de registro tiene que
+ser BX o BP y el segundo SI o DI.
+
+00:55:59.216 --> 00:56:04.604
+Si no, puedo si quiero solamente usar BX o
+solamente usar BP o si no, solamente usar
+
+00:56:04.624 --> 00:56:06.227
+SI o solamente usar DI.
+
+00:56:06.808 --> 00:56:08.130
+Y esas son las combinaciones válidas.
+
+00:56:08.591 --> 00:56:11.896
+Ustedes van a tener una cartilla donde les
+da todas las combinaciones válidas para
+
+00:56:11.936 --> 00:56:12.958
+que les quede más claro.
+
+00:56:13.681 --> 00:56:19.294
+Pero vean que, por ejemplo, no puedo
+acceder a partir de AX o a partir de CX o
+
+00:56:19.334 --> 00:56:20.477
+a partir de DX.
+
+00:56:20.858 --> 00:56:22.482
+Que eran otros registros de propósito
+general.
+
+00:56:22.662 --> 00:56:23.605
+Esos no los puedo usar.
+
+00:56:23.785 --> 00:56:26.111
+Tengo que usar solo los que están acá en
+esta combinación.
+
+00:56:27.634 --> 00:56:29.820
+Y el último que nos queda, por ver,
+
+00:56:31.223 --> 00:56:32.145
+va a pasar de PPT.
+
+00:56:33.020 --> 00:56:37.611
+es el que combina el directo y el
+indirecto, que es el indizado.
+
+00:56:38.874 --> 00:56:45.932
+El indizado es igual al indirecto, o sea,
+tiene BX o BP, y además SI o DI, y además
+
+00:56:45.952 --> 00:56:50.623
+un desplazamiento que es una constante,
+que está incluida...
+
+00:56:51.211 --> 00:56:52.773
+en la instrucción que voy a ejecutar.
+
+00:56:52.793 --> 00:56:55.656
+O sea, ya está codificada en la
+instrucción cuál es el desplazamiento a
+
+00:56:55.736 --> 00:56:56.056
+usar.
+
+00:56:56.477 --> 00:57:01.262
+Entonces, por ejemplo, en este ejemplito
+yo podría hacer BX más SI más una
+
+00:57:01.322 --> 00:57:01.842
+constante.
+
+00:57:02.383 --> 00:57:03.924
+Más, no sé, 55.
+
+00:57:03.965 --> 00:57:03.985
+Y
+
+00:57:06.647 --> 00:57:13.154
+ahí sería indizado.
+
+00:57:13.174 --> 00:57:17.619
+Y en esta tablita lo que se ve es, por
+defecto, si yo no le indico un prefijo,
+
+00:57:17.659 --> 00:57:19.161
+acá yo no indiqué ningún prefijo.
+
+00:57:19.421 --> 00:57:20.442
+En este caso...
+
+00:57:21.248 --> 00:57:23.632
+usaría como segmento DS.
+
+00:57:24.072 --> 00:57:27.678
+Si yo en realidad no quiero ir a DS, sino
+que quiero que use, por ejemplo, el
+
+00:57:27.738 --> 00:57:32.085
+segmento ES, pongo ES dos puntos
+
+00:57:33.828 --> 00:57:34.448
+al principio.
+
+00:57:34.609 --> 00:57:39.516
+Y eso le está indicando a la instrucción
+que va a usar el segmento que no es por
+
+00:57:39.556 --> 00:57:41.059
+defecto.
+
+00:57:41.079 --> 00:57:45.185
+Entonces, en esta tablita se ven cuáles
+son los segmentos, cómo se pueden poner,
+
+00:57:45.405 --> 00:57:49.031
+si son con prefijos o por defecto, qué es
+lo que va a usar.
+
+00:57:49.111 --> 00:57:49.652
+Entonces,
+
+00:57:52.079 --> 00:57:57.525
+Cuando tengo una dirección de memoria
+segmentada formada a partir de CS e IP, en
+
+00:57:57.585 --> 00:57:59.647
+realidad no puedo prefijarle nada.
+
+00:58:00.328 --> 00:58:07.155
+Siempre sí o sí, la próxima instrucción a
+ejecutar está dada por CS dos puntos IP.
+
+00:58:07.735 --> 00:58:11.379
+Y no puedo cambiar por prefijo nada más.
+
+00:58:11.399 --> 00:58:16.164
+Si está prefijado a fuego, CS dos puntos
+IP es el puntero de la próxima
+
+00:58:16.244 --> 00:58:16.905
+instrucción.
+
+00:58:18.809 --> 00:58:25.177
+En el caso del registro SP, también, que
+es el puntero a la pila, siempre usa el
+
+00:58:25.538 --> 00:58:27.901
+segmento de stack como segmento y no lo
+puedo cambiar.
+
+00:58:28.842 --> 00:58:29.964
+O sea que las instrucciones que
+
+00:58:31.606 --> 00:58:35.371
+colocan un dato en la pila o quitan un
+dato de la pila, esas instrucciones
+
+00:58:35.471 --> 00:58:40.918
+siempre sí o sí usan el segmento de stack
+y van a usar, obviamente, sí o sí el
+
+00:58:40.978 --> 00:58:42.420
+registro SP como puntero.
+
+00:58:43.463 --> 00:58:50.335
+Luego, el registro BP, si hago un acceso
+indizado o indirecto, por defecto
+
+00:58:51.016 --> 00:58:57.306
+usa el segmento stack, porque el BP en
+teoría es el registro que apunta a la base
+
+00:58:57.346 --> 00:58:59.991
+de la pila, que era para acceder a la
+estructura de la pila.
+
+00:59:00.411 --> 00:59:04.358
+Pero si quiero por prefijo, le elijo
+cualquiera de los otros tres segmentos.
+
+00:59:05.620 --> 00:59:11.816
+El BX, por defecto, prefiere usar al
+segmento DS, que era el de datos, pero si
+
+00:59:11.896 --> 00:59:14.422
+yo quiero con prefijo, les digo que use
+cualquiera de los otros.
+
+00:59:14.442 --> 00:59:14.462
+Y
+
+00:59:16.087 --> 00:59:17.470
+SI y DI...
+
+00:59:18.125 --> 00:59:22.931
+Por defecto usan DS, salvo para las
+instrucciones de cadena, que son las que
+
+00:59:22.972 --> 00:59:27.317
+en realidad no vemos en este curso, que
+ahí usarían el segmento extra por defecto.
+
+00:59:27.738 --> 00:59:32.464
+Pero si yo les pongo un prefijo, puedo
+igual indicarles cualquier otro segmento.
+
+00:59:32.845 --> 00:59:37.671
+Y noten que incluso puedo indicar como
+segmento el CS.
+
+00:59:38.292 --> 00:59:44.020
+O sea que puedo inspeccionar, grabar o
+escribir el segmento de código, donde está
+
+00:59:44.060 --> 00:59:45.141
+el código ejecutable.
+
+00:59:45.742 --> 00:59:47.845
+Eso la arquitectura lo permite.
+
+00:59:50.710 --> 00:59:54.817
+No es buena idea estar tocando el código
+ejecutable en una propia rutina.
+
+00:59:55.438 --> 00:59:56.681
+Pero se puede hacer.
+
+00:59:56.741 --> 00:59:58.744
+En aquella época era más común que se
+hiciera.
+
+00:59:58.884 --> 01:00:05.496
+Hoy en día está muy mal visto modificar el
+código que estoy ejecutando por programa.
+
+01:00:08.682 --> 01:00:13.597
+Bueno, respecto a la entrada-salida, yo
+les comenté que utilizaba entrada-salida
+
+01:00:13.637 --> 01:00:14.159
+aislada.
+
+01:00:14.199 --> 01:00:17.970
+Eso quiere decir que el espacio de
+direccionamiento de entrada-salida está
+
+01:00:18.010 --> 01:00:21.882
+separado del espacio de direccionamiento
+de memoria.
+
+01:00:23.060 --> 01:00:28.587
+Eso no implica que además no pueda tener
+entrada y salida solapada con memoria.
+
+01:00:28.687 --> 01:00:32.792
+De hecho, 886 tenía entrada y salida
+solapada con memoria también.
+
+01:00:32.812 --> 01:00:35.195
+En particular, la tarjeta de video,
+
+01:00:36.416 --> 01:00:42.504
+donde se mostraron los datos, no sé por
+qué está bambaleando ahí.
+
+01:00:42.544 --> 01:00:46.909
+En particular, la entrada y salida de
+video, o sea, la salida de video, estaba
+
+01:00:46.969 --> 01:00:47.910
+mapeada a memoria.
+
+01:00:48.491 --> 01:00:51.835
+Pero la arquitectura, en principio,
+trabaja con memoria.
+
+01:00:52.152 --> 01:00:56.305
+un espacio de direccionamiento aislado
+para realizar entrada-salida y para ello
+
+01:00:56.485 --> 01:01:02.002
+utiliza dos instrucciones especializadas
+IN que lee un puerto a partir de un puerto
+
+01:01:02.022 --> 01:01:06.094
+y OUT que escribe en un puerto los puertos
+
+01:01:07.171 --> 01:01:07.552
+pueden
+
+01:01:09.054 --> 01:01:12.058
+ser en el ancho de datos de 8 bits o de 16
+bits.
+
+01:01:12.078 --> 01:01:16.023
+O sea, yo puedo escribir un byte o una
+palabra de 16 bits y también puedo leer un
+
+01:01:16.063 --> 01:01:17.746
+byte o una palabra de un puerto.
+
+01:01:18.426 --> 01:01:24.174
+Y el espacio de direccionamiento de la
+entrada-salida es de 16 bits.
+
+01:01:24.595 --> 01:01:29.362
+O sea que tengo 65,536 puertos distintos
+para leer o escribir.
+
+01:01:30.363 --> 01:01:33.347
+Y luego los periféricos se tendrán que
+mapear
+
+01:01:33.327 --> 01:01:37.674
+Entre ellos se pelearán para ver qué
+puerto usa cada uno, pero solo hay 65.526
+
+01:01:37.814 --> 01:01:38.355
+en total.
+
+01:01:38.375 --> 01:01:38.896
+¿Bien?
+
+01:01:38.916 --> 01:01:38.936
+Y
+
+01:01:40.258 --> 01:01:46.328
+luego, ya les digo que hay algunos
+periféricos que utilizan entrada-salida
+
+01:01:46.408 --> 01:01:49.613
+mapeada memoria porque es más eficiente
+para algunas cosas.
+
+01:01:49.693 --> 01:01:52.618
+Por ejemplo, para la salida de video.
+
+01:01:53.847 --> 01:01:58.854
+Para el caso de entrada-salida, ahí el
+registro de X es el preferido.
+
+01:01:59.315 --> 01:02:05.585
+Entonces, por ejemplo, si yo quiero
+acceder a un puerto que sea de 0 a 255,
+
+01:02:05.985 --> 01:02:09.210
+puedo poner la constante con el número de
+puerto.
+
+01:02:09.571 --> 01:02:14.618
+Pero si el dispositivo está mapeado en un
+puerto mayor a 255, estoy obligado a usar
+
+01:02:14.678 --> 01:02:15.940
+el registro de X.
+
+01:02:15.920 --> 01:02:19.292
+O sea que tendría que cargar en DX,
+supónganse que el dispositivo está en el
+
+01:02:19.352 --> 01:02:24.290
+puerto 1000, tendría que cargar en DX el
+valor 1000 para recién hacer la lectura
+
+01:02:24.351 --> 01:02:27.482
+del puerto y no puedo usar otro registro
+ni una constante más grande.
+
+01:02:30.938 --> 01:02:35.104
+Bueno, entonces ahora vamos a ver un poco
+el set de instrucciones con el que van a
+
+01:02:35.144 --> 01:02:36.185
+poder jugar ustedes.
+
+01:02:37.307 --> 01:02:40.251
+Van a ver que este es un set de
+instrucciones reducido.
+
+01:02:40.271 --> 01:02:44.296
+En realidad, 8086 tiene unas cuantas
+instrucciones más que nosotros en el curso
+
+01:02:44.356 --> 01:02:44.937
+no las vemos.
+
+01:02:44.997 --> 01:02:48.221
+La idea es que ustedes usen las
+instrucciones que vemos en el curso.
+
+01:02:48.822 --> 01:02:52.888
+Más allá de que existan algunas otras, no
+muchas, pero algunas más que no vemos en
+
+01:02:52.948 --> 01:02:53.409
+el curso.
+
+01:02:54.150 --> 01:02:56.433
+Hay una cartilla reducida que la pueden
+bajar.
+
+01:02:56.453 --> 01:02:58.195
+La cartilla reducida viene a ser...
+
+01:02:59.255 --> 01:03:03.424
+En una línea, instrucción y un comentario
+sobre qué hace la instrucción.
+
+01:03:03.464 --> 01:03:04.387
+Y es
+
+01:03:05.830 --> 01:03:09.418
+la cartilla que ocupa dos carillas, o sea,
+una hoja.
+
+01:03:10.420 --> 01:03:13.748
+Hasta acá creo, a ver si yo la había
+dejado como para mostrarles, pero esta ya
+
+01:03:13.768 --> 01:03:14.850
+la van a poder bajar.
+
+01:03:15.539 --> 01:03:19.867
+Esta cartilla que tiene qué instrucciones
+hay, se comenta cuáles son los operandos
+
+01:03:19.887 --> 01:03:23.374
+que puede recibir, si son registro,
+memoria, etcétera, qué es lo que hace la
+
+01:03:23.434 --> 01:03:25.658
+operación y qué flags afectan.
+
+01:03:25.798 --> 01:03:28.303
+No todas las instrucciones modifican todas
+las flags.
+
+01:03:28.764 --> 01:03:32.511
+Algunas modifican unas flags con valores
+desconocidos y otras con el valor que
+
+01:03:32.571 --> 01:03:34.695
+ustedes esperan que vaya a modificar.
+
+01:03:35.418 --> 01:03:41.368
+Son dos hojitas y también vean acá que se
+comenta cuál era la combinación posible
+
+01:03:41.989 --> 01:03:46.277
+cuando quieren hacer acceso a memoria
+indirecto o indizado, cuáles son las
+
+01:03:46.317 --> 01:03:47.900
+combinaciones de registros válidos.
+
+01:03:48.902 --> 01:03:52.628
+Así que esa cartilla la van a tener
+disponible cuando ustedes vayan a los
+
+01:03:52.668 --> 01:03:57.236
+parciales, exámenes, etc. Y para hacer los
+ejercicios también les recomendamos que la
+
+01:03:57.296 --> 01:04:00.582
+tengan a mano porque son las instrucciones
+que en principio vamos a usar.
+
+01:04:03.818 --> 01:04:06.482
+Bueno, en la serie de instrucciones en
+particular vamos a ver instrucciones
+
+01:04:06.502 --> 01:04:10.427
+aritméticas, lógicas, de corrimiento y de
+rotación.
+
+01:04:10.487 --> 01:04:14.233
+Algunas que manejan ciertos bits del
+registro de flags.
+
+01:04:15.254 --> 01:04:19.420
+Bifurcaciones, son saltos incondicionales,
+saltos condicionales.
+
+01:04:19.480 --> 01:04:22.965
+Interrupciones, que eso no lo vamos a ver
+hoy.
+
+01:04:23.285 --> 01:04:26.990
+Manejo de stack, colocar un dato en la
+pila o quitar un dato de la pila.
+
+01:04:27.010 --> 01:04:30.515
+Y básicamente ese es el conjunto de
+instrucciones que van a tener que
+
+01:04:30.575 --> 01:04:31.817
+manejarse ustedes.
+
+01:04:32.152 --> 01:04:35.637
+Normalmente lo que van a tener es, les
+vamos a decir que planteen cierta
+
+01:04:35.717 --> 01:04:40.484
+situación, lo van a resolver en alto
+nivel, que va a ser un programa escrito en
+
+01:04:40.584 --> 01:04:44.950
+C, pero sin usar funciones raras, o sea,
+porque después van a tener que compilar
+
+01:04:45.030 --> 01:04:45.211
+todo.
+
+01:04:45.231 --> 01:04:51.059
+Y luego van a tener que pasar ese código
+escrito en general en C a assembler de
+
+01:04:51.079 --> 01:04:53.663
+8086 y esa sería la compilación a mano.
+
+01:04:53.843 --> 01:04:57.228
+Tiene que ser una compilación fiel del
+código de alto nivel al código de bajo
+
+01:04:57.268 --> 01:04:57.608
+nivel.
+
+01:04:58.910 --> 01:05:00.893
+Usando las instrucciones que estamos
+viendo ahora.
+
+01:05:01.953 --> 01:05:04.857
+En particular, las instrucciones tienen el
+siguiente formato.
+
+01:05:05.738 --> 01:05:11.506
+Código que es el mnemónico, lo que
+identifica la instrucción.
+
+01:05:11.526 --> 01:05:11.626
+Y los
+
+01:05:12.827 --> 01:05:13.528
+operandos.
+
+01:05:14.029 --> 01:05:17.113
+Como es una arquitectura de dos operandos,
+en principio son dos operandos.
+
+01:05:17.574 --> 01:05:19.536
+Hay algunas instrucciones que no tienen
+operandos.
+
+01:05:19.736 --> 01:05:24.443
+Por ejemplo, la instrucción NOP, que no
+hace nada, que es No Operation, no hace
+
+01:05:24.463 --> 01:05:26.866
+nada, simplemente demora un poquito a la
+CPU.
+
+01:05:28.127 --> 01:05:30.070
+Hay instrucciones que tienen un solo
+operando.
+
+01:05:30.404 --> 01:05:33.489
+Bueno, hay instrucciones con dos
+operandos.
+
+01:05:33.549 --> 01:05:35.252
+Luego, cuando lean la cartilla,
+
+01:05:36.895 --> 01:05:39.560
+van a ver que para cada operando va a
+indicar
+
+01:05:40.922 --> 01:05:44.228
+con estas letritas qué tipo de operando va
+a poder recibir.
+
+01:05:44.328 --> 01:05:48.035
+Por ejemplo, I es un inmediato de uno o
+dos bytes.
+
+01:05:48.055 --> 01:05:52.262
+Entonces, si yo hago un MOV, que fue la
+instrucción que vimos hoy, en el primer
+
+01:05:52.302 --> 01:05:54.606
+operando no es válido poner I.
+
+01:05:55.598 --> 01:06:01.325
+Porque el destino, yo no puedo copiar como
+destino poner una constante.
+
+01:06:01.405 --> 01:06:04.249
+Lo que puedo poner es como fuente una
+constante, pero no como destino.
+
+01:06:04.549 --> 01:06:09.074
+Entonces van a ver que mod, como primer
+operando, no va a tener a la i como
+
+01:06:09.175 --> 01:06:09.575
+posible.
+
+01:06:10.556 --> 01:06:16.143
+D quiere decir que la instrucción acepta
+un desplazamiento inmediato de un byte.
+
+01:06:16.263 --> 01:06:21.910
+O sea, en el rango 0, 155 o a veces puede
+ser menos 128, 127.
+
+01:06:22.750 --> 01:06:26.895
+R es que acepta cualquier registro de uso
+general.
+
+01:06:26.955 --> 01:06:34.163
+Los registros de uso general eran AX, BX,
+CX, DX, SI, DI, BP.
+
+01:06:36.126 --> 01:06:41.412
+Y eventualmente puede ser la parte alta o
+parte baja de AX, BX, CX, DX.
+
+01:06:41.432 --> 01:06:45.737
+O sea, HAL, BHBL, CHCL, DHDL.
+
+01:06:48.164 --> 01:06:52.129
+Cuando aparece solo una R mayúscula,
+quiere decir que solamente puedo usar
+
+01:06:52.430 --> 01:06:54.853
+registros de uso general, pero de 16 bits.
+
+01:06:55.274 --> 01:07:01.662
+Por ejemplo, si yo hago un pop para quitar
+un dato de la pila, los datos en la pila
+
+01:07:01.762 --> 01:07:03.625
+se colocan siempre de 16 bits.
+
+01:07:03.845 --> 01:07:05.527
+No puedo colocar 8 bits en la pila.
+
+01:07:05.587 --> 01:07:06.989
+Siempre tengo que colocar 16 bits.
+
+01:07:07.009 --> 01:07:11.876
+Y cuando saco un dato de la pila, también
+solamente puedo sacar 16 bits.
+
+01:07:11.896 --> 01:07:15.220
+Entonces, en ese caso, iría una R
+mayúscula que me indica que la instrucción
+
+01:07:15.260 --> 01:07:17.884
+recibe, como va operando, solo un registro
+de 16 bits.
+
+01:07:19.163 --> 01:07:21.928
+M minúscula es una palabra de memoria de
+
+01:07:24.813 --> 01:07:26.657
+uno o dos bytes eventualmente.
+
+01:07:28.159 --> 01:07:30.123
+Puedo leer o escribir un byte o dos bytes.
+
+01:07:30.183 --> 01:07:31.385
+La instrucción permite hacer eso.
+
+01:07:31.726 --> 01:07:36.354
+Cuando la M es mayúscula, quiere decir que
+solo admite una palabra de memoria que va
+
+01:07:36.374 --> 01:07:37.476
+a ser de dos bytes.
+
+01:07:38.502 --> 01:07:42.729
+Y a veces aparece un registro en
+particular, por ejemplo, CL, que quiere
+
+01:07:42.789 --> 01:07:46.436
+decir que esta instrucción solo puede
+trabajar con este registro.
+
+01:07:46.596 --> 01:07:51.504
+Un ejemplo fue el que comenté recién, el
+IN y el OUT, cuando el puerto era mayor a
+
+01:07:51.544 --> 01:07:54.409
+255, sí o sí tiene que usar el registro
+DX.
+
+01:07:54.670 --> 01:07:58.075
+Entonces, ahí van a ver en la cartilla que
+dice DX, porque es el único registro que
+
+01:07:58.095 --> 01:07:58.536
+pueden usar.
+
+01:07:59.017 --> 01:08:02.603
+Hay algún otro caso de algunas otras
+instrucciones que solo permiten CL.
+
+01:08:03.528 --> 01:08:07.469
+Luego está la lógica con el pseudocódigo
+de qué es lo que hace la instrucción.
+
+01:08:07.630 --> 01:08:10.365
+Uno debería poder leer eso y entender qué
+hace la instrucción.
+
+01:08:11.577 --> 01:08:16.625
+La descripción y las banderas es cómo
+afecta la instrucción las banderas
+
+01:08:16.725 --> 01:08:17.366
+particulares.
+
+01:08:18.207 --> 01:08:20.891
+X quiere decir que afecta la bandera con
+lo que uno espera.
+
+01:08:20.971 --> 01:08:24.477
+Por ejemplo, si hace una suma, el bit de
+carry se afecta como uno esperaría.
+
+01:08:25.077 --> 01:08:28.743
+Signo de pregunta quiere decir que esa
+flag particular no sabemos qué va a pasar
+
+01:08:28.783 --> 01:08:30.205
+después de que se ejecute la instrucción.
+
+01:08:31.026 --> 01:08:34.371
+Una rayita quiere decir que la flag se ve
+inalterada.
+
+01:08:34.392 --> 01:08:35.593
+Y
+
+01:08:37.036 --> 01:08:38.698
+hay una por ahí...
+
+01:08:39.185 --> 01:08:40.486
+Puede ser que sea una constante.
+
+01:08:40.786 --> 01:08:46.472
+La flag queda con 0, con 1, que no se ve
+acá.
+
+01:08:46.492 --> 01:08:49.694
+Bueno, entonces veamos algunas
+instrucciones de acuerdo a lo que vimos.
+
+01:08:51.436 --> 01:08:54.739
+En realidad, en vez de ver la ad, primero
+vamos a ver la mob, que fue la que comenté
+
+01:08:54.779 --> 01:08:55.500
+hoy al principio.
+
+01:08:56.060 --> 01:08:57.421
+Fue la con la que estuvimos trabajando.
+
+01:08:57.582 --> 01:08:59.163
+Mob recibe dos operandos.
+
+01:08:59.944 --> 01:09:04.067
+Como dije, el operando destino puede ser o
+
+01:09:06.129 --> 01:09:09.192
+una palabra de memoria de un byte o de dos
+bytes.
+
+01:09:09.442 --> 01:09:13.027
+O puede ser un registro de 8 bits o de 16
+bits,
+
+01:09:15.070 --> 01:09:17.654
+pero no puede ser un inmediato el destino,
+eso está claro.
+
+01:09:18.155 --> 01:09:23.723
+Y el operando 2 sí puede ser un registro
+acceso a memoria o un inmediato.
+
+01:09:24.404 --> 01:09:29.371
+Con una salvedad, atención, no puedo mover
+de memoria a memoria, o sea, no puedo
+
+01:09:29.451 --> 01:09:30.032
+poner...
+
+01:09:30.535 --> 01:09:34.302
+que estos dos sean los dos M. O sea, no
+puedo mover en una sola instrucción de un
+
+01:09:34.382 --> 01:09:38.450
+lugar de la memoria a otro lugar de la
+memoria porque eso implicaría poder
+
+01:09:38.490 --> 01:09:41.556
+indicar en la instrucción dos
+desplazamientos distintos de memoria y,
+
+01:09:41.596 --> 01:09:45.103
+como vimos, el formato de instrucción no
+permitía eso.
+
+01:09:45.203 --> 01:09:47.447
+O sea que no puedo acceder de memoria a
+memoria.
+
+01:09:48.440 --> 01:09:52.424
+Y en este caso vemos que, por ejemplo, las
+banderas no se ven afectadas por esta
+
+01:09:52.464 --> 01:09:52.904
+instrucción.
+
+01:09:53.284 --> 01:09:55.727
+O sea, las banderas quedan tal cual
+estaban.
+
+01:09:56.207 --> 01:10:00.291
+Una operación que copia un dato de una
+fuente o un destino no modifica ninguna
+
+01:10:00.351 --> 01:10:00.671
+bandera.
+
+01:10:04.715 --> 01:10:06.877
+Bueno, luego tenemos instrucciones tipo
+add y
+
+01:10:08.078 --> 01:10:09.880
+su contraparte que es sub.
+
+01:10:09.900 --> 01:10:10.701
+Add hace la suma.
+
+01:10:11.001 --> 01:10:14.604
+Fíjense, de vuelta, instrucciones con dos
+operandos.
+
+01:10:15.425 --> 01:10:16.506
+El operando...
+
+01:10:16.874 --> 01:10:20.018
+No solo es fuente, sino que también es
+destino en la suma.
+
+01:10:20.939 --> 01:10:26.065
+Esto lo que hace es operando 1 igual
+operando 1 más operando 2.
+
+01:10:26.345 --> 01:10:27.407
+Esa sería la lógica.
+
+01:10:27.427 --> 01:10:29.009
+¿La entienden?
+
+01:10:29.029 --> 01:10:31.131
+¿La ven cómo se hace?
+
+01:10:31.151 --> 01:10:34.856
+Entonces, uno de los dos operandos no solo
+es fuente, sino que es destino en este
+
+01:10:34.916 --> 01:10:35.136
+caso.
+
+01:10:35.176 --> 01:10:39.041
+Es una operación, la suma binaria que toma
+dos operandos y el resultado además queda
+
+01:10:39.081 --> 01:10:39.962
+en el primer operando.
+
+01:10:40.803 --> 01:10:41.385
+¿Sí?
+
+01:10:41.405 --> 01:10:45.661
+Y acá vemos cómo se afectan las flag,
+obviamente, la de overflow signo, cero,
+
+01:10:45.702 --> 01:10:49.476
+semiacarreo, paridad y carry.
+
+01:10:49.496 --> 01:10:49.817
+¿Sí?
+
+01:10:51.063 --> 01:10:54.248
+El sub hace la resta, también es lo mismo.
+
+01:10:54.268 --> 01:10:56.531
+Luego tenemos ADC y SBB.
+
+01:10:56.932 --> 01:10:59.115
+ADC viene a ser add con carry.
+
+01:10:59.476 --> 01:11:02.881
+Es cuando uno quiere hacer sumas
+consecutivas teniendo en cuenta el bit de
+
+01:11:02.901 --> 01:11:03.361
+acarreo.
+
+01:11:04.383 --> 01:11:09.831
+O sea, que es la suma más el carry que
+tuviera en el carry.
+
+01:11:10.172 --> 01:11:13.797
+Me sirve para hacer encascadas sumas y
+tener una suma de más bits.
+
+01:11:14.148 --> 01:11:20.458
+Y SDB es Subtract With Borrow, en inglés,
+que viene a ser restar con, te pido
+
+01:11:20.498 --> 01:11:23.623
+prestado, que es cuando tengo que restarle
+uno más.
+
+01:11:23.683 --> 01:11:29.873
+O sea, es operador 1, igual operador 1,
+menos operador 2, menos el bit de carry.
+
+01:11:33.219 --> 01:11:34.140
+Bueno, el mode ya lo comenté.
+
+01:11:34.681 --> 01:11:37.185
+Mool, que hace la multiplicación entera.
+
+01:11:37.638 --> 01:11:39.923
+Noten que este usa particularmente AX.
+
+01:11:39.943 --> 01:11:42.849
+Es donde va a caer el resultado.
+
+01:11:42.869 --> 01:11:46.457
+O sea, mul, la instrucción solo recibe un
+argumento.
+
+01:11:46.938 --> 01:11:49.664
+Pero la multiplicación, obviamente, es
+binaria también.
+
+01:11:49.684 --> 01:11:52.370
+Toma dos argumentos y el resultado queda
+en otro lugar.
+
+01:11:52.390 --> 01:11:54.214
+Bueno.
+
+01:11:54.234 --> 01:11:54.735
+Lo que...
+
+01:11:55.745 --> 01:11:58.829
+Toma es el operando a multiplicar.
+
+01:11:59.050 --> 01:12:06.079
+Si el operando es de tipo byte, o sea, es
+algo que es de 0 a 255, entonces ax
+
+01:12:06.199 --> 01:12:10.505
+es igual a lo que había en al
+anteriormente multiplicado por op.
+
+01:12:10.525 --> 01:12:15.793
+Noten que en una multiplicación, lo que es
+razonable, el resultado tiene el doble de
+
+01:12:15.873 --> 01:12:18.116
+bits que los operandos fuentes.
+
+01:12:18.136 --> 01:12:19.558
+¿Se acuerdan de eso?
+
+01:12:19.538 --> 01:12:23.604
+En una suma el resultado tiene un bit más,
+que es el bit de carry.
+
+01:12:24.284 --> 01:12:28.090
+En una multiplicación el resultado queda
+con el doble de bits.
+
+01:12:28.430 --> 01:12:33.837
+Por eso en AX, que es la parte alta y la
+parte baja, o sea, AH y AL concatenados,
+
+01:12:33.878 --> 01:12:38.644
+es el resultado de multiplicar AL por el
+operando de un byte.
+
+01:12:38.624 --> 01:12:45.595
+En el caso que el operando sea de 16 bits,
+entonces el resultado queda la parte alta
+
+01:12:46.056 --> 01:12:49.602
+en DX y la parte baja en AX, o sea, queda
+un resultado de 32 bits,
+
+01:12:51.485 --> 01:12:56.132
+que es el resultado de multiplicar AX, que
+es un registro de 16 bits, por un operando
+
+01:12:56.252 --> 01:12:57.394
+también de 16 bits.
+
+01:12:57.815 --> 01:13:01.781
+El resultado de vuelta es de 32 bits y
+queda guardado en DX y AX.
+
+01:13:02.022 --> 01:13:04.125
+DX parte alta, AX parte baja.
+
+01:13:04.679 --> 01:13:08.045
+Y por acá les indica cómo quedan las flags
+en esos casos.
+
+01:13:08.927 --> 01:13:13.456
+Recuerden entonces que la multiplicación,
+el resultado siempre involucra a X y
+
+01:13:13.536 --> 01:13:16.081
+eventualmente el resultado también
+modifica de X.
+
+01:13:17.864 --> 01:13:21.692
+Bueno, la contraparte del MUL es el DIV,
+vean en la cartilla, pero básicamente es
+
+01:13:21.712 --> 01:13:23.676
+al revés que la multiplicación.
+
+01:13:24.357 --> 01:13:27.042
+Cuando vean la cartilla van a ver que hace
+el opuesto, hace la división.
+
+01:13:28.523 --> 01:13:33.111
+INC es muy útil, es sumarle uno a uno
+operando.
+
+01:13:33.211 --> 01:13:38.940
+Uno podría hacer add registro coma uno, y
+eso vale.
+
+01:13:38.960 --> 01:13:45.190
+Pero INC es una manera más compacta de
+sumarle uno a uno operando.
+
+01:13:46.473 --> 01:13:51.561
+Por lo tanto, si yo quiero sumarle uno a
+un registro o al contenido de una posición
+
+01:13:51.621 --> 01:13:52.843
+de memoria incluso,
+
+01:13:53.549 --> 01:13:57.956
+Puedo hacerlo utilizando la instrucción
+INC, que es una instrucción que se ejecuta
+
+01:13:58.036 --> 01:13:59.298
+más rápido que hacer una suma.
+
+01:14:00.920 --> 01:14:02.823
+La contraparte es DEC.
+
+01:14:02.843 --> 01:14:03.685
+DEC le resta 1.
+
+01:14:03.945 --> 01:14:08.833
+Obviamente en este tipo de instrucciones,
+cuando INC desborda, vuelve a 0.
+
+01:14:09.173 --> 01:14:15.663
+Y cuando DEC estaba en 0 y operando, pasa
+a valer el número más grande.
+
+01:14:16.525 --> 01:14:17.987
+Todos unos en binario.
+
+01:14:19.081 --> 01:14:21.523
+Y luego, esta instrucción en general no la
+vamos a usar mucho.
+
+01:14:21.583 --> 01:14:23.685
+Es convert by to word.
+
+01:14:24.486 --> 01:14:25.387
+Bien hacer, CW.
+
+01:14:26.167 --> 01:14:28.930
+Lo que hace es expandir el signo de AL en
+AH.
+
+01:14:29.330 --> 01:14:34.875
+O sea, mira el bit más significativo de AL
+y copia ese bit en todos los bits de AH.
+
+01:14:35.356 --> 01:14:37.337
+De esa manera, si yo tengo
+
+01:14:38.839 --> 01:14:43.703
+en la parte baja de AX, o sea, en AL,
+tengo un número visto en complemento a 2
+
+01:14:43.803 --> 01:14:49.088
+de 8 bits, se convierte en un número visto
+en complemento a 2 de 16 bits.
+
+01:14:49.068 --> 01:14:53.980
+Bueno, NOT hace el NOT bit a bit.
+
+01:14:55.764 --> 01:14:59.794
+CMP es exactamente igual a hacer una
+resta.
+
+01:15:01.238 --> 01:15:06.250
+Modifica la FLAX de la misma manera que
+una resta lo haría, pero no modifica...
+
+01:15:06.803 --> 01:15:09.789
+operador uno, o sea, no guarda el
+resultado en ningún lado.
+
+01:15:10.731 --> 01:15:17.024
+La idea es, yo quiero hacer un salto de
+acuerdo a comparar dos operandos, pero no
+
+01:15:17.104 --> 01:15:19.108
+quiero modificar ninguno de los operandos.
+
+01:15:19.569 --> 01:15:22.315
+Como tengo operando de dos vías, si uso
+sub,
+
+01:15:22.700 --> 01:15:26.568
+uno de los dos operandos se
+sobreescribiría con el resultado de la
+
+01:15:26.668 --> 01:15:26.928
+resta.
+
+01:15:27.329 --> 01:15:30.475
+Cuando yo no quiero hacer eso, simplemente
+quiero que se modifiquen las flags, pero
+
+01:15:30.495 --> 01:15:33.641
+que no se grabe el resultado, uso la
+instrucción CMP.
+
+01:15:34.102 --> 01:15:38.110
+CMP hace la resta, pero modifica las flags
+y no guarda
+
+01:15:38.090 --> 01:15:41.114
+el resultado en ningún otro lado, solo
+modifica las flags.
+
+01:15:41.635 --> 01:15:47.002
+Esto en conjunto con las instrucciones de
+bifurcación, de salto condicional, es lo
+
+01:15:47.042 --> 01:15:53.050
+que me va a permitir implementar bucles
+if, if then else, while, for, etc. O sea
+
+01:15:53.090 --> 01:15:54.952
+que esta la tienen que tener bien clarita.
+
+01:15:56.494 --> 01:16:00.980
+Bueno, y luego tenemos las operaciones bit
+a bit, and, or, exor, etc. O sea, puedo
+
+01:16:01.000 --> 01:16:04.925
+hacer el and bit a bit, el or bit a bit,
+el exor bit a bit, etc.
+
+01:16:04.986 --> 01:16:06.848
+Ahí a placer, digamos.
+
+01:16:09.697 --> 01:16:10.819
+Los desplazamientos.
+
+01:16:12.762 --> 01:16:15.666
+SHR es Shift Right en inglés.
+
+01:16:15.827 --> 01:16:21.475
+Si saben inglés, en general las
+instrucciones es el acrónimo de lo que
+
+01:16:21.535 --> 01:16:23.318
+hace la instrucción.
+
+01:16:23.338 --> 01:16:26.283
+Si no, igual miran la cartilla y se
+acuerdan.
+
+01:16:27.004 --> 01:16:29.909
+SHR hace un corrimiento a la derecha.
+
+01:16:29.929 --> 01:16:37.240
+Y las opciones son, o corro un lugar a la
+derecha, el operando 1.
+
+01:16:38.789 --> 01:16:41.453
+O corro CL lugares a la derecha.
+
+01:16:41.553 --> 01:16:43.276
+Son las dos opciones que puedo.
+
+01:16:43.296 --> 01:16:45.440
+No puedo correr tres lugares como una
+constante.
+
+01:16:46.021 --> 01:16:49.186
+Puedo correr o un lugar o CL lugares.
+
+01:16:49.927 --> 01:16:53.072
+Donde CL es el contenido del registro CL
+en ese momento.
+
+01:16:54.935 --> 01:17:00.363
+Y lo que hace es, obviamente, tirar, poner
+ceros a la izquierda y descartar los otros
+
+01:17:00.444 --> 01:17:02.146
+bits.
+
+01:17:02.166 --> 01:17:05.151
+SHL hace lo mismo, pero para el otro lado,
+para la izquierda.
+
+01:17:06.532 --> 01:17:13.163
+SAR es el shift aritmético a la derecha,
+que lo que hace es mover a la derecha,
+
+01:17:13.523 --> 01:17:15.306
+pero en vez de colocar ceros,
+
+01:17:17.209 --> 01:17:18.932
+deja el bit más significativo.
+
+01:17:19.032 --> 01:17:21.055
+Coloca el bit más significativo acá.
+
+01:17:21.075 --> 01:17:23.359
+¿Eso se les ocurre para qué puede servir?
+
+01:17:25.195 --> 01:17:30.001
+La idea es la siguiente, si yo miro esto
+como un número en complemento a dos, si le
+
+01:17:30.081 --> 01:17:35.187
+hago un S, si el número era negativo, el
+bit más significativo valía uno.
+
+01:17:35.547 --> 01:17:42.555
+Si yo le hago un SHR, o sea, lo corro a la
+derecha un bit, y acá coloca un cero,
+
+01:17:42.675 --> 01:17:44.237
+el número pasa a ser positivo.
+
+01:17:45.198 --> 01:17:47.581
+Queda mal, no es la división entre dos.
+
+01:17:48.542 --> 01:17:53.388
+Si yo hago un shift aritmético a la
+derecha, un SAR, como se copia el bit más
+
+01:17:53.428 --> 01:17:54.409
+significativo,
+
+01:17:55.435 --> 01:17:57.558
+Si acá había un 1, se mantiene un 1.
+
+01:17:57.818 --> 01:17:59.681
+Si A valía 1, acá también queda 1.
+
+01:17:59.721 --> 01:18:03.446
+Y eso es equivalente a la división entera
+entre 2.
+
+01:18:04.267 --> 01:18:06.170
+Que es algo bastante usual querer hacer.
+
+01:18:06.210 --> 01:18:08.053
+División entera entre 2.
+
+01:18:08.714 --> 01:18:13.320
+Así como un shift a la izquierda es
+multiplicación por 2, un shift a la
+
+01:18:13.380 --> 01:18:14.962
+derecha es división entera entre 2.
+
+01:18:15.142 --> 01:18:21.291
+Si hago con ese AR, eso también es cierto,
+visto el número como complemento a 2.
+
+01:18:22.587 --> 01:18:26.531
+Y luego tenemos las operaciones de
+rotación, roll y roar.
+
+01:18:26.892 --> 01:18:28.713
+Rotar a la izquierda, rotar a la derecha.
+
+01:18:28.753 --> 01:18:29.795
+Lo que hacen es
+
+01:18:31.016 --> 01:18:32.037
+rotar a la izquierda,
+
+01:18:33.919 --> 01:18:36.882
+pasa para acá y todo esto se corre a un
+lugar, digamos.
+
+01:18:37.342 --> 01:18:40.406
+Y además el bit de acarreo queda con el
+valor que se va.
+
+01:18:40.846 --> 01:18:43.249
+En general el bit de acarreo queda con el
+valor que se va.
+
+01:18:44.970 --> 01:18:46.452
+Roar, rota a la derecha.
+
+01:18:47.596 --> 01:18:52.221
+O sea, todo este bloque existe, lo
+correría para acá y la H quedaría para acá
+
+01:18:52.422 --> 01:18:53.863
+y además también quedan en el acarreo.
+
+01:18:54.524 --> 01:19:01.953
+Y luego hay otras dos que no están ahí,
+que es R, C, L y R, C,
+
+01:19:01.973 --> 01:19:02.974
+R, que rotan.
+
+01:19:03.455 --> 01:19:08.160
+Es una rotación en vez de 8 bits, en este
+caso, de 9 bits, porque incluyen al bit de
+
+01:19:08.240 --> 01:19:09.922
+carry en la rotación.
+
+01:19:10.663 --> 01:19:12.485
+O sea, que el bit de carry también se
+mueve.
+
+01:19:14.087 --> 01:19:15.909
+Sería parecido a tener acá el bit de
+carry.
+
+01:19:15.949 --> 01:19:17.451
+Entonces, si roto a la derecha...
+
+01:19:17.903 --> 01:19:21.349
+Lo que tenía el bit de carry pasa para
+acá, este pasa para acá, pasa para acá,
+
+01:19:21.369 --> 01:19:23.613
+pasa para acá y este pasa el bit de carry.
+
+01:19:30.366 --> 01:19:31.888
+Bueno, in y out.
+
+01:19:31.908 --> 01:19:33.972
+Ya lo había comentado.
+
+01:19:35.302 --> 01:19:39.308
+El operando destino puede ser solamente o
+AL o AX.
+
+01:19:39.328 --> 01:19:44.555
+O sea, cuando yo hago una lectura, tengo
+que usar sí o sí o AL si es un puerto de 8
+
+01:19:44.856 --> 01:19:47.459
+bits y AX es un puerto de 16 bits.
+
+01:19:47.980 --> 01:19:54.189
+Y como fuente puede ser un inmediato de 0
+a 255 o de registro de X y nada más.
+
+01:19:54.209 --> 01:19:59.797
+Y lo que esto hace es hacer una
+transacción del puerto indicado.
+
+01:20:00.378 --> 01:20:03.402
+Lee de tal puerto y lo coloca en AL o en
+AX.
+
+01:20:04.057 --> 01:20:06.142
+y out hacia el revés.
+
+01:20:06.442 --> 01:20:09.809
+Tengo cierta información en el registro y
+la quiero mandar a un puerto.
+
+01:20:10.471 --> 01:20:17.486
+CLC es
+
+01:20:17.707 --> 01:20:20.192
+Clear Carry Flag.
+
+01:20:20.392 --> 01:20:24.599
+Lo que hace es, deja toda la flag como
+estaba, pero la flag de carry la pone en
+
+01:20:24.679 --> 01:20:24.960
+cero.
+
+01:20:25.521 --> 01:20:30.489
+Eso a veces me puede servir porque muchas
+veces uso el bit de carry para indicar si
+
+01:20:30.529 --> 01:20:35.258
+hubo o no hubo error en cierta operación,
+en cierta función que estoy implementando.
+
+01:20:35.278 --> 01:20:39.044
+Muchas veces se usa el bit de carry para
+indicar cuando uno está programando a bajo
+
+01:20:39.084 --> 01:20:39.565
+nivel,
+
+01:20:39.545 --> 01:20:43.831
+para indicar que hubo un error en la
+función, precisa un bit de información y
+
+01:20:43.871 --> 01:20:45.453
+muchas veces usa el bit de carry.
+
+01:20:45.734 --> 01:20:51.341
+Entonces con CLC lo pone en 0, con STC lo
+pone en 1 y con eso le indica al que llamó
+
+01:20:51.361 --> 01:20:53.885
+a la función si hubo o no hubo error en la
+función.
+
+01:20:55.908 --> 01:20:58.611
+Luego tenemos CLI y STI.
+
+01:20:58.631 --> 01:21:04.119
+CLI borra, deshabilita las interrupciones,
+las interrupciones enmascarables.
+
+01:21:04.600 --> 01:21:07.864
+STI habilita las interrupciones
+enmascarables.
+
+01:21:08.452 --> 01:21:11.719
+Eso lo vamos a ver más adelante cuando
+veamos cómo se trabaja con interrupciones.
+
+01:21:14.144 --> 01:21:17.852
+Y luego tenemos un conjunto gigantesco de
+
+01:21:19.876 --> 01:21:21.018
+saltos condicionales.
+
+01:21:21.620 --> 01:21:22.962
+Acá vamos a ver un par nomás.
+
+01:21:23.463 --> 01:21:26.550
+Jump carry o jump below, dice.
+
+01:21:26.670 --> 01:21:28.975
+JC o JB.
+
+01:21:29.562 --> 01:21:33.950
+Recibe un operando que es un
+desplazamiento más menos, es un
+
+01:21:34.070 --> 01:21:37.236
+desplazamiento visto en complemento a 2 de
+8 bits.
+
+01:21:37.476 --> 01:21:43.828
+O sea, es un salto relativo pequeño o
+salto hasta 127 lugares para adelante o
+
+01:21:44.128 --> 01:21:46.693
+hasta menos 128 lugares para atrás.
+
+01:21:46.813 --> 01:21:49.157
+Me sirve para hacer bucles y ese tipo de
+cosas.
+
+01:21:50.352 --> 01:21:55.800
+Y en este caso lo que hace es, si la carry
+flag vale 1, entonces IP es igual a IP más
+
+01:21:55.820 --> 01:21:57.802
+el desplazamiento este que puse acá.
+
+01:21:58.543 --> 01:22:01.227
+Hace un salto relativo si el bit de carry
+vale 1.
+
+01:22:02.068 --> 01:22:04.492
+Por eso se llama jam carry.
+
+01:22:04.512 --> 01:22:06.174
+Entonces, por ejemplo, si yo hago una
+resta,
+
+01:22:08.137 --> 01:22:11.181
+puedo saber si hago una comparación.
+
+01:22:11.341 --> 01:22:14.706
+Comparo AX, BX.
+
+01:22:15.007 --> 01:22:19.359
+Si ax es más chico que bx, el carry va a
+quedar en 1 y, por lo tanto, puedo hacer
+
+01:22:19.480 --> 01:22:22.649
+jc y saltar cuando ax es más chico que bx.
+
+01:22:22.970 --> 01:22:23.150
+¿Sí?
+
+01:22:23.311 --> 01:22:23.852
+Por ejemplo.
+
+01:22:24.727 --> 01:22:27.832
+Luego van a ver, eso lo ven en la
+cartilla, tenemos más o menos todas las
+
+01:22:27.872 --> 01:22:32.460
+combinaciones posibles o que nos van a
+interesar de condiciones de flags.
+
+01:22:32.941 --> 01:22:38.250
+Saltar si es mayor, saltar si no es menor,
+saltar si no es mayor, saltar si es igual,
+
+01:22:38.370 --> 01:22:43.880
+si no es igual, si es más grande con
+signos, si hay overflow, si no hay
+
+01:22:43.900 --> 01:22:44.601
+overflow, etcétera.
+
+01:22:44.641 --> 01:22:46.785
+O sea, hay todas las combinaciones
+posibles en general.
+
+01:22:46.845 --> 01:22:49.890
+O sea, uno compara dos operandos, hace un
+CMP.
+
+01:22:49.972 --> 01:22:53.337
+De dos operandos y luego salta según lo
+que se le antoje.
+
+01:22:53.377 --> 01:22:56.022
+En la cartilla dice bien en qué caso es.
+
+01:22:56.683 --> 01:22:59.006
+Normalmente ya lo ven, es un acrónimo en
+inglés.
+
+01:22:59.106 --> 01:23:01.330
+Por ejemplo, JE es jump equal.
+
+01:23:01.751 --> 01:23:07.219
+Entonces, si yo comparo dos cosas y hago
+JE, estaría saltando a donde le indique
+
+01:23:07.379 --> 01:23:10.625
+solo si son iguales las dos cosas que
+acabo de comparar.
+
+01:23:11.065 --> 01:23:15.372
+Y si hago JNE, jump not equal, saltaría si
+no son iguales.
+
+01:23:15.689 --> 01:23:20.615
+Eso después en la cartilla van a ver todas
+las opciones posibles.
+
+01:23:22.237 --> 01:23:24.660
+Luego tenemos el par col y ret.
+
+01:23:24.820 --> 01:23:28.945
+Col me sirve para hacer una llamada a una
+función.
+
+01:23:30.246 --> 01:23:34.872
+Lo que hace, yo le digo, llama a tal
+función.
+
+01:23:34.912 --> 01:23:39.217
+Normalmente cuando ustedes lo escriban en
+Assembler van a poner col Pepito.
+
+01:23:39.237 --> 01:23:42.841
+Y Pepito es una función que ustedes
+escriben por ahí, también escrita en
+
+01:23:42.861 --> 01:23:43.502
+Assembler.
+
+01:23:44.360 --> 01:23:52.457
+Y lo que esto hace es colocar en la pila,
+en el stack, colocar...
+
+01:23:52.477 --> 01:23:53.199
+Hay dos opciones.
+
+01:23:53.980 --> 01:23:55.203
+Por ahora veamos la más sencilla.
+
+01:23:55.323 --> 01:24:01.035
+Colocar el instruction pointer actual en
+la pila y poner en IP...
+
+01:24:01.167 --> 01:24:04.673
+el salto a donde quiero ir, el call a
+donde quiero ir.
+
+01:24:04.693 --> 01:24:08.720
+O sea que lo que hizo fue poner en la pila
+la dirección de retorno para saber dónde
+
+01:24:08.820 --> 01:24:10.884
+continuar cuando termine la función que
+llamé.
+
+01:24:11.305 --> 01:24:13.829
+Supónganse que implementé una función que
+se llama raíz cuadrada.
+
+01:24:13.849 --> 01:24:16.033
+Entonces yo hago call raíz cuadrada.
+
+01:24:16.894 --> 01:24:22.624
+Lo que hace es poner en la pila la
+dirección actual donde estoy ejecutando,
+
+01:24:22.985 --> 01:24:24.668
+donde hice el call.
+
+01:24:24.688 --> 01:24:25.369
+Saltar.
+
+01:24:25.906 --> 01:24:27.492
+a la dirección de memoria donde está
+
+01:24:28.897 --> 01:24:30.161
+implementada la raíz cuadrada.
+
+01:24:30.202 --> 01:24:31.205
+Eso se ejecuta.
+
+01:24:31.225 --> 01:24:33.614
+Y cuando llega a la instrucción red,
+
+01:24:34.999 --> 01:24:38.110
+una instrucción red lo que hace es quitar
+de la pila
+
+01:24:38.697 --> 01:24:45.064
+la dirección de retorno y ponerla en IP y
+por lo tanto volver a el llamador que era
+
+01:24:45.405 --> 01:24:47.667
+el que me había invocado a la función raíz
+cuadrada.
+
+01:24:47.747 --> 01:24:51.432
+Es igual a cómo programan hoy en día
+cuando programan en C. Llaman a una
+
+01:24:51.532 --> 01:24:56.317
+función, eso en el fondo lo que está
+pasando es que se coloca en la pila la
+
+01:24:56.778 --> 01:25:00.602
+dirección de retorno y luego se salta la
+función que quiero llamar.
+
+01:25:00.702 --> 01:25:05.508
+Cuando esa función termina, se quita de la
+pila la dirección de retorno para saber a
+
+01:25:05.528 --> 01:25:07.270
+dónde volver.
+
+01:25:07.435 --> 01:25:11.982
+Acá está separado en dos casos porque la
+llamada puede ser far o near, se llama.
+
+01:25:12.142 --> 01:25:18.071
+Near es cuando la llamada está en el mismo
+segmento de código que el programa que
+
+01:25:18.152 --> 01:25:19.133
+estoy ejecutando.
+
+01:25:19.794 --> 01:25:21.857
+Eso lo tiene que determinar el
+ensamblador.
+
+01:25:21.877 --> 01:25:23.320
+O sea, que compila mi programa.
+
+01:25:23.720 --> 01:25:29.349
+Cuando yo hago call a raíz cuadrada, el
+ensamblador ya sabe si está dentro del
+
+01:25:29.389 --> 01:25:30.571
+mismo segmento de código.
+
+01:25:30.631 --> 01:25:33.576
+Si está dentro del mismo segmento de
+código, es una llamada near, que quiere
+
+01:25:33.596 --> 01:25:35.198
+decir cercana en español.
+
+01:25:35.735 --> 01:25:41.141
+Entonces, solo necesita guardar el IP,
+pero el CS se mantiene.
+
+01:25:41.201 --> 01:25:45.766
+Ahora, si la función está en otro segmento
+de código, por ejemplo, tengo un programa
+
+01:25:45.866 --> 01:25:50.932
+muy grande que ocupa más de 64K, por lo
+tanto, no entra todo en una sola ventana
+
+01:25:50.952 --> 01:25:53.395
+de 64K para el segmento de código.
+
+01:25:53.835 --> 01:25:58.280
+En ese caso, la llamada, el ensamblador se
+va a dar cuenta de eso y va a hacer una
+
+01:25:58.360 --> 01:26:00.282
+llamada que se llama far o lejana.
+
+01:26:00.583 --> 01:26:04.687
+Entonces, en ese caso, además de guardar
+el IP, tiene que guardar el segmento de
+
+01:26:04.767 --> 01:26:05.488
+código actual.
+
+01:26:06.127 --> 01:26:12.059
+y cargar el segmento de código y el IP de
+la función que estoy llamando.
+
+01:26:12.860 --> 01:26:18.431
+En ese caso el read, la instrucción read
+que retorna al llamador, tiene que quitar
+
+01:26:18.471 --> 01:26:19.393
+de la pila
+
+01:26:20.200 --> 01:26:24.486
+la dirección de retorno y el segmento de
+código del llamador.
+
+01:26:25.126 --> 01:26:30.433
+O sea que si bien se llaman col y ret, hay
+dos sabores de col y ret.
+
+01:26:30.453 --> 01:26:35.760
+Uno que es col far y otro que es col near
+y hay un ret que es ret far y hay un ret
+
+01:26:35.840 --> 01:26:36.902
+que es ret near.
+
+01:26:37.623 --> 01:26:39.886
+Eso normalmente lo resuelve el
+ensamblador.
+
+01:26:39.946 --> 01:26:44.392
+Y ustedes, cuando están programando en
+Assembler, en principio no les importa
+
+01:26:44.452 --> 01:26:45.533
+mucho
+
+01:26:45.513 --> 01:26:47.436
+simplemente usan call y read.
+
+01:26:47.456 --> 01:26:51.884
+Pero si nosotros después les pedimos que
+nos digan cómo está el stack, tienen que
+
+01:26:51.964 --> 01:26:53.787
+saber cuál call se hizo.
+
+01:26:53.848 --> 01:26:57.674
+Si se hizo un call near o un call far,
+porque en ese caso el stack cambió.
+
+01:26:58.836 --> 01:27:03.585
+En el caso del call far, además de guardar
+la dirección de retorno, el IP actual,
+
+01:27:03.685 --> 01:27:06.991
+tiene que guardar el segmento de código
+actual.
+
+01:27:07.011 --> 01:27:07.251
+¿Sí?
+
+01:27:07.906 --> 01:27:10.075
+Y el RET también hace la contraparte.
+
+01:27:10.115 --> 01:27:14.173
+O sea, quita o la dirección de retorno o
+solamente, o además la dirección de
+
+01:27:14.193 --> 01:27:14.554
+retorno y
+
+01:27:16.502 --> 01:27:17.848
+el segmento de código.
+
+01:27:18.132 --> 01:27:21.475
+Y la instrucción jump es más sencilla en
+realidad que el call.
+
+01:27:22.076 --> 01:27:24.558
+Es igual al call, pero no guarda nada en
+la pila.
+
+01:27:24.578 --> 01:27:26.400
+O sea, simplemente hace un salto
+incondicional.
+
+01:27:26.440 --> 01:27:28.742
+En ese caso, no me interesa saber dónde
+estaba cuando
+
+01:27:30.204 --> 01:27:34.228
+ejecuté esta instrucción, porque no es que
+planeo volver a donde me habían llamado.
+
+01:27:35.188 --> 01:27:36.510
+En ese caso, no se usa el stack.
+
+01:27:36.550 --> 01:27:38.732
+Simplemente salta a tal lugar.
+
+01:27:38.752 --> 01:27:42.596
+Y él salta a esa dirección y no interactúa
+con el stack en ese caso.
+
+01:27:46.519 --> 01:27:47.160
+Bueno, push y pop.
+
+01:27:48.980 --> 01:27:52.724
+Estas son las que trabajan directamente
+con el stack.
+
+01:27:52.744 --> 01:27:58.871
+Yo puedo pushear, puede ser un registro
+que tiene que ser 16 bits o una dirección
+
+01:27:58.911 --> 01:28:02.375
+de memoria, pero que va a acceder a una
+palabra de 16 bits.
+
+01:28:03.996 --> 01:28:10.383
+Y la lógica es, decrementa el puntero de
+stack dos lugares, porque cada elemento
+
+01:28:10.423 --> 01:28:17.451
+del stack ocupa dos bytes, una palabra, y
+hace, copia el operando en...
+
+01:28:17.988 --> 01:28:22.473
+La dirección segmentada, stack segment,
+dos puntos, stack pointer.
+
+01:28:22.573 --> 01:28:24.916
+La dirección apuntada por SS, dos puntos,
+SP.
+
+01:28:25.897 --> 01:28:30.843
+Y noten lo que les comentaba hace un rato
+largo, que el stack crece hacia abajo.
+
+01:28:31.403 --> 01:28:32.645
+Hacia direcciones más chicas.
+
+01:28:33.085 --> 01:28:37.951
+Cada vez que yo meto un elemento en el
+stack, yo tengo acá direcciones altas,
+
+01:28:37.971 --> 01:28:42.976
+0xFF, FFF.
+
+01:28:42.996 --> 01:28:44.458
+Tengo un elemento en el stack.
+
+01:28:44.478 --> 01:28:46.240
+Cuando coloco un dato...
+
+01:28:47.570 --> 01:28:50.253
+queda acá y el stack se mueve para abajo
+dos lugares.
+
+01:28:50.653 --> 01:28:53.737
+Si coloco otro dato, el stack se mueve
+otros dos lugares para abajo y guarda el
+
+01:28:53.797 --> 01:28:54.037
+dato.
+
+01:28:54.818 --> 01:28:58.782
+Y el stack pointer siempre está apuntando
+al último dato que yo haya pusheado, que
+
+01:28:59.002 --> 01:29:01.445
+yo haya colocado en el stack.
+
+01:29:01.465 --> 01:29:01.665
+Bien.
+
+01:29:02.966 --> 01:29:04.748
+La operación pop hace la inversa.
+
+01:29:05.089 --> 01:29:10.714
+Lee lo apuntado por el segmento de stack y
+el stack pointer, lo coloca en el operando
+
+01:29:10.855 --> 01:29:15.099
+1, que puede ser un registro de 16 bits o
+una dirección de memoria que apunta una
+
+01:29:15.159 --> 01:29:15.940
+palabra.
+
+01:29:16.628 --> 01:29:18.792
+Y suma dos lugares al stack.
+
+01:29:19.032 --> 01:29:22.098
+O sea, lo que hace es quitar el del
+elemento del stack.
+
+01:29:22.459 --> 01:29:25.244
+Noten que no lo borra de la memoria,
+simplemente lo quita.
+
+01:29:25.404 --> 01:29:27.648
+O sea, lo copia la memoria y mueve el
+puntero.
+
+01:29:27.708 --> 01:29:30.754
+El dato que había acá, en principio, sigue
+sin modificar.
+
+01:29:31.575 --> 01:29:32.477
+Queda como estaba.
+
+01:29:33.892 --> 01:29:36.696
+Y tenemos dos instrucciones particulares.
+
+01:29:36.716 --> 01:29:39.980
+El registro de flags es un registro
+parcialmente visible.
+
+01:29:40.000 --> 01:29:42.404
+Yo no puedo interactuar directamente con
+él.
+
+01:29:42.424 --> 01:29:43.765
+Lo hago a partir de instrucciones.
+
+01:29:43.785 --> 01:29:45.788
+La suma, la resta, etc.
+
+01:29:46.369 --> 01:29:51.356
+Pero además, si quiero, puedo hacer push
+F, que lo que hace es guardar el contenido
+
+01:29:51.376 --> 01:29:52.918
+actual de la flags en el stack.
+
+01:29:53.979 --> 01:29:58.245
+Y puedo hacer pop F, que lo que hace es
+quitar del stack...
+
+01:29:58.664 --> 01:30:01.648
+una palabra y colocarla en el registro de
+las flags.
+
+01:30:02.469 --> 01:30:06.794
+O sea que indirectamente puedo modificar
+las flags o ver los valores que tienen
+
+01:30:06.854 --> 01:30:11.419
+todas las flags haciendo un push F y luego
+leyendo el contenido de la memoria donde
+
+01:30:11.479 --> 01:30:16.305
+dejó el dato de las flags y puedo saber
+cuánto valían las flags en ese momento.
+
+01:30:20.250 --> 01:30:20.610
+Bueno, constantes.
+
+01:30:20.630 --> 01:30:22.492
+Ahora pasemos a cómo hago.
+
+01:30:23.193 --> 01:30:27.979
+Básicamente ahí vimos un repaso de las
+instrucciones que vamos a usar.
+
+01:30:28.634 --> 01:30:32.644
+Vean de vuelta la cartilla de esa reducida
+que está ahí completo el set, pero
+
+01:30:32.804 --> 01:30:36.132
+básicamente lo que vimos cubre todo lo que
+vemos en este curso.
+
+01:30:37.255 --> 01:30:40.623
+Lo que vamos a ver ahora es cómo hago para
+escribir un programa en Assembler.
+
+01:30:40.663 --> 01:30:42.067
+Un programa en Assembler de 8086.
+
+01:30:44.031 --> 01:30:45.495
+Vamos a empezar viendo...
+
+01:30:45.610 --> 01:30:46.993
+Por ejemplo, las constantes.
+
+01:30:47.013 --> 01:30:49.999
+¿Cómo hago para escribir las constantes en
+mi programa?
+
+01:30:50.060 --> 01:30:53.848
+Normalmente, cuando accedo a un puerto, yo
+tengo que saber cuál es la constante.
+
+01:30:53.968 --> 01:30:58.037
+Muchas veces un programa me dice que los
+datos están a partir de cierta dirección
+
+01:30:58.077 --> 01:30:59.720
+de memoria, etcétera, que son constantes.
+
+01:30:59.821 --> 01:31:03.348
+Por lo tanto, tengo que poder indicar en
+el programa que estoy escribiendo cuáles
+
+01:31:03.368 --> 01:31:04.210
+son las constantes.
+
+01:31:05.303 --> 01:31:08.688
+Las constantes pueden ser valores
+binarios, que son tigras 0 y 1, que
+
+01:31:08.728 --> 01:31:09.489
+terminan con b.
+
+01:31:09.529 --> 01:31:14.336
+Eso es a diferencia de un programa en C,
+que no les permitimos escribir constantes
+
+01:31:14.416 --> 01:31:14.797
+binarias.
+
+01:31:14.817 --> 01:31:17.721
+En Assembler sí les permitimos escribir
+constantes binarias.
+
+01:31:18.542 --> 01:31:19.944
+Octales no los vamos a usar.
+
+01:31:21.266 --> 01:31:25.873
+Pueden ser valores hexadecimales, que los
+pueden escribir como 0x igual que en C, o
+
+01:31:26.173 --> 01:31:31.020
+el número con una h al final, que eso
+también indicaría que está en hexadecimal.
+
+01:31:31.721 --> 01:31:35.226
+Pueden ser decimales, un número nomás, una
+constante decimal.
+
+01:31:36.944 --> 01:31:40.933
+Y por el lado de los enteros, digamos,
+vendría a ser eso.
+
+01:31:40.953 --> 01:31:45.644
+Luego, punto flotante no vamos a ver en
+Assembler porque nosotros en este curso no
+
+01:31:45.664 --> 01:31:50.415
+estamos asumiendo de vuelta que es el 8086
+original que no tenía instrucciones de
+
+01:31:50.495 --> 01:31:51.177
+punto flotante.
+
+01:31:51.718 --> 01:31:55.206
+Por lo tanto, el ensamblador no conoce
+
+01:31:55.507 --> 01:31:57.089
+cómo trabajar con punto flotante.
+
+01:31:57.670 --> 01:32:01.694
+Podría ser que nosotros les pidiéramos un
+ejercicio que implemente algo en punto
+
+01:32:01.754 --> 01:32:06.039
+flotante, pero ahí el ensamblador, de
+hecho, no conocería eso, sino que sería
+
+01:32:06.059 --> 01:32:07.261
+algo implementado por ustedes.
+
+01:32:08.963 --> 01:32:13.448
+Además de enteros, podemos trabajar con
+strings, que son secuencias de caracteres
+
+01:32:13.468 --> 01:32:13.808
+ASCII.
+
+01:32:14.669 --> 01:32:15.210
+Van con
+
+01:32:17.152 --> 01:32:20.076
+comita, el string que quiero poner y
+termina con una comita.
+
+01:32:20.596 --> 01:32:22.138
+Por ejemplo, hola mundo.
+
+01:32:26.270 --> 01:32:28.573
+A veces lo que yo quiero, hay dos cosas.
+
+01:32:28.593 --> 01:32:33.981
+Yo a veces quiero que una constante esté
+guardada en memoria, en cierta posición de
+
+01:32:34.041 --> 01:32:34.542
+la memoria.
+
+01:32:34.922 --> 01:32:39.168
+Y a veces lo que quiero es que el
+ensamblador conozca una constante, pero no
+
+01:32:39.208 --> 01:32:42.132
+necesariamente esté en tal o cual
+dirección de memoria.
+
+01:32:42.613 --> 01:32:46.378
+Cuando lo que yo quiero es que conozca una
+constante, uso la directiva EQ.
+
+01:32:46.398 --> 01:32:46.979
+EQ
+
+01:32:48.261 --> 01:32:53.188
+sería el equivalente en C, no sé si
+ustedes lo usaron, al DEFINE.
+
+01:32:55.548 --> 01:32:56.551
+¿Alguno de ustedes vio esto?
+
+01:32:57.353 --> 01:32:58.215
+Defínense.
+
+01:32:58.235 --> 01:33:00.080
+¿Qué es para definir constantes?
+
+01:33:00.100 --> 01:33:03.108
+Bueno, en Assembler la directiva se llama
+EQ.
+
+01:33:03.128 --> 01:33:05.153
+Y hace lo mismo, define una constante.
+
+01:33:06.010 --> 01:33:11.556
+Por ejemplo, si quiero el valor ASCII 0,
+el null, cuando quiero hacer un string con
+
+01:33:11.836 --> 01:33:16.181
+ASCII Z, digamos, que termine con el valor
+0, puedo poner null EQ 0.
+
+01:33:16.942 --> 01:33:19.745
+Eso quiere decir que la constante null
+vale 0.
+
+01:33:20.546 --> 01:33:25.712
+O supónganse que, no sé, digo, acá tengo
+una constante que se llama tamaño elemento
+
+01:33:25.732 --> 01:33:26.973
+EQ 4 por 8.
+
+01:33:27.013 --> 01:33:31.758
+El ensamblador resuelve esta cuenta en
+tiempo de ensamblado, porque se puede
+
+01:33:31.818 --> 01:33:32.940
+resolver en ese momento.
+
+01:33:33.020 --> 01:33:35.022
+Es un resultado que no va a cambiar.
+
+01:33:35.255 --> 01:33:38.498
+Así que 4 por 8 es 32, así que tamelen
+vale 32.
+
+01:33:38.698 --> 01:33:38.718
+O
+
+01:33:42.202 --> 01:33:44.204
+puedo poner una constante binaria, etc.
+
+01:33:47.968 --> 01:33:51.571
+Luego tenemos las directivas que le
+indican al ensamblador que
+
+01:33:53.693 --> 01:33:55.915
+deje lugares en memoria.
+
+01:33:56.436 --> 01:34:01.041
+Deje valores en la memoria o también para
+definir lo que son variables.
+
+01:34:01.601 --> 01:34:03.523
+Cuando yo tengo una variable global...
+
+01:34:04.246 --> 01:34:08.533
+y quiero después poder escribir o leerla,
+bueno, necesito en algún lugar declarar
+
+01:34:08.593 --> 01:34:09.294
+esa variable.
+
+01:34:10.697 --> 01:34:16.105
+Eso se hace con las directivas DB, DW, DDW
+y DUP.
+
+01:34:16.326 --> 01:34:20.553
+DB lo que hace es reserva un byte.
+
+01:34:20.593 --> 01:34:22.335
+DW reserva una palabra.
+
+01:34:23.077 --> 01:34:27.604
+DDW reserva una doble palabra, o sea, 32
+bits.
+
+01:34:27.753 --> 01:34:32.938
+Y dup sirve para decir reservar cierta
+cantidad de bytes, por ejemplo, o cierta
+
+01:34:33.018 --> 01:34:34.900
+cantidad de elementos, de enteros.
+
+01:34:35.420 --> 01:34:40.745
+Entonces, uno puede, por ejemplo, decir,
+bueno, quiero tener una variable global
+
+01:34:40.805 --> 01:34:42.246
+que se llame iter elem,
+
+01:34:43.588 --> 01:34:44.088
+que sea
+
+01:34:46.510 --> 01:34:48.132
+de 16 bits.
+
+01:34:48.152 --> 01:34:50.073
+Entonces, es una palabra, dw, y
+
+01:34:51.455 --> 01:34:53.116
+que inicialmente tenga el valor 0.
+
+01:34:53.136 --> 01:34:57.220
+El compilador se encarga, el ensamblador
+se encarga de dejarle el valor 0.
+
+01:34:57.554 --> 01:35:02.283
+Quiero definir un vector que esté en
+memoria y que inicialmente tenga
+
+01:35:03.505 --> 01:35:05.870
+la cadena 1, 2, 3, 4, 5, 6.
+
+01:35:06.070 --> 01:35:08.474
+Esos bytes.
+
+01:35:08.514 --> 01:35:13.323
+Entonces, en memoria, a partir de la
+dirección vector chico,
+
+01:35:15.628 --> 01:35:17.892
+que será cierta dirección de memoria,
+
+01:35:18.310 --> 01:35:20.133
+va a estar 1, 2, 3, 4, 5 y 6.
+
+01:35:20.153 --> 01:35:20.293
+Eso
+
+01:35:21.595 --> 01:35:21.775
+es
+
+01:35:25.321 --> 01:35:27.524
+lo que va a tener al iniciar el programa.
+
+01:35:27.624 --> 01:35:29.948
+Después yo puedo cambiarle los valores.
+
+01:35:30.729 --> 01:35:34.375
+Porque como son variables, esto en
+realidad está apuntando a direcciones de
+
+01:35:34.415 --> 01:35:34.695
+memoria.
+
+01:35:34.755 --> 01:35:37.540
+Por lo tanto, yo les puedo cambiar el
+contenido en tiempo de ejecución.
+
+01:35:38.822 --> 01:35:42.427
+Entonces, por ejemplo, puedo hacer MOBAX,
+iter elem.
+
+01:35:42.447 --> 01:35:43.609
+Lo que hace es...
+
+01:35:44.365 --> 01:35:47.468
+anda a la dirección donde está iter elem
+
+01:35:48.769 --> 01:35:48.929
+y
+
+01:35:50.131 --> 01:35:52.333
+copia el contenido en AX.
+
+01:35:53.154 --> 01:35:55.196
+Que según este ejemplito valdría cero.
+
+01:35:55.276 --> 01:35:57.017
+Originalmente AX se pondría con cero.
+
+01:35:57.678 --> 01:36:00.581
+Pero después podría agarrar y cambiarle el
+valor a iter elem.
+
+01:36:00.681 --> 01:36:07.788
+Podría poner mov iter elem coma 1234 y ahí
+cambiaría el contenido en memoria
+
+01:36:07.868 --> 01:36:11.011
+donde está iter elem y en vez de valer
+cero, valdría 1234.
+
+01:36:11.031 --> 01:36:12.212
+¿Bien?
+
+01:36:15.095 --> 01:36:19.302
+O sea que esto me sirve para definir
+variables globales, vendrían a ser.
+
+01:36:21.585 --> 01:36:23.769
+La directiva macro, olvídensela, no la
+vamos a usar.
+
+01:36:24.851 --> 01:36:31.040
+Las directivas by ptr y word ptr me sirven
+cuando hay ambigüedad.
+
+01:36:32.102 --> 01:36:32.222
+Y
+
+01:36:33.685 --> 01:36:36.850
+el ensamblador no sabría qué decisión
+tomar.
+
+01:36:36.910 --> 01:36:39.634
+Supónganse que yo pongo mov ptr.
+
+01:36:39.935 --> 01:36:43.359
+es dos puntos bx coma cero.
+
+01:36:43.799 --> 01:36:51.648
+El destino es el segmento es offset bx y
+la fuente es la constante cero.
+
+01:36:51.668 --> 01:36:55.232
+Ahora, ¿estoy guardando un byte o una
+palabra?
+
+01:36:56.353 --> 01:36:56.854
+No lo sé.
+
+01:36:57.034 --> 01:36:59.116
+Así por defecto podría ser cualquiera de
+las dos.
+
+01:36:59.136 --> 01:37:01.599
+Porque yo puedo mover tantos bytes como
+palabras.
+
+01:37:02.800 --> 01:37:06.044
+Entonces, por defecto el ensamblador, si
+yo no pongo nada, me va a asumir que es
+
+01:37:06.104 --> 01:37:06.705
+una palabra.
+
+01:37:06.725 --> 01:37:08.727
+O sea, va a copiar dos bytes.
+
+01:37:09.854 --> 01:37:16.521
+Si yo lo que quiero es que copie un solo
+byte, le pongo byte PTR.
+
+01:37:16.721 --> 01:37:21.626
+Le estoy indicando al ensamblador que en
+realidad este destino es de un byte y no
+
+01:37:21.686 --> 01:37:23.809
+de dos bytes, que es lo que hubiera tomado
+por defecto.
+
+01:37:24.389 --> 01:37:29.515
+Normalmente, si la constante fuera mayor a
+255, no había ninguna ambigüedad.
+
+01:37:29.635 --> 01:37:34.880
+Pero como es una constante menor a 255, no
+sabe el ensamblador si es un byte o una
+
+01:37:34.940 --> 01:37:35.541
+palabra.
+
+01:37:36.162 --> 01:37:38.505
+Entonces, esto le indica si es byte o
+palabra.
+
+01:37:38.906 --> 01:37:41.449
+Lo mismo en la instrucción, por ejemplo,
+esta, la de multiplicación.
+
+01:37:41.469 --> 01:37:44.794
+¿Se acuerdan que podía ser multiplicación
+de 8 bits o de 16 bits?
+
+01:37:45.034 --> 01:37:47.557
+Si yo solo le pongo mul,
+
+01:37:48.979 --> 01:37:52.264
+corchetito de i, quiere decir multiplicar
+el contenido de di.
+
+01:37:52.544 --> 01:37:55.588
+Ahora, ¿es una multiplicación de 8 bits o
+de 16 bits?
+
+01:37:56.007 --> 01:37:56.988
+En principio no lo sé.
+
+01:37:57.469 --> 01:38:01.695
+Entonces le digo, en este caso, que es
+wordptr para indicarle, mira que lo que
+
+01:38:01.775 --> 01:38:05.420
+quiero es una multiplicación de 16 bits y
+no de 8 bits.
+
+01:38:05.440 --> 01:38:10.488
+Si quisiera hacer una multiplicación de 8
+bits, le pondría mul byteptr, corchetitos
+
+01:38:10.528 --> 01:38:11.209
+de i, por ejemplo.
+
+01:38:12.210 --> 01:38:12.290
+¿Sí?
+
+01:38:12.310 --> 01:38:12.651
+¿Se entiende?
+
+01:38:12.671 --> 01:38:16.396
+Entonces, ¿para qué sirven la directiva
+byteptr y wordptr?
+
+01:38:16.957 --> 01:38:20.161
+No lo usen cuando no tiene sentido, porque
+ahí estaría mal.
+
+01:38:20.321 --> 01:38:22.765
+Por ejemplo, hacer mob
+
+01:38:24.367 --> 01:38:24.968
+byteptr.
+
+01:38:25.825 --> 01:38:30.331
+PTR AL,5 está mal.
+
+01:38:30.351 --> 01:38:34.817
+O byte PTR AX,5 está mal.
+
+01:38:34.837 --> 01:38:39.703
+Porque AX es un registro de 16 bits y no
+existe decirle que es de 8 bits.
+
+01:38:41.045 --> 01:38:42.747
+Así que esto no.
+
+01:38:42.767 --> 01:38:51.018
+Solo cuando tiene sentido hay que usarlo y
+si no probablemente esté mal.
+
+01:38:51.038 --> 01:38:52.440
+Bueno, la directiva PROC.
+
+01:38:52.994 --> 01:38:58.121
+La directiva proc me permite crear
+procedimientos en Assembler.
+
+01:38:58.762 --> 01:39:00.784
+Entonces, el formato es el siguiente.
+
+01:39:00.965 --> 01:39:06.692
+Digo, en el nombre del procedimiento que
+quiero hacer, proc y luego puedo decir si
+
+01:39:06.793 --> 01:39:07.954
+es near o far.
+
+01:39:08.154 --> 01:39:10.277
+¿Se acuerdan lo de near o far que comenté
+hace un rato?
+
+01:39:10.297 --> 01:39:14.984
+Cuando uno hace un call, el ensamblador
+tiene que saber si la llamada es near o
+
+01:39:15.004 --> 01:39:19.990
+far para saber si tiene que guardar en el
+stack el segmento de código o si no lo
+
+01:39:20.151 --> 01:39:20.852
+tiene que guardar.
+
+01:39:21.252 --> 01:39:22.714
+Entonces, cuando uno hace un programa,
+
+01:39:24.719 --> 01:39:28.664
+Tiene que decirle si es near o far y si
+no, el ensamblador va a tomar una
+
+01:39:28.725 --> 01:39:29.606
+suposición.
+
+01:39:29.626 --> 01:39:33.892
+En los programitas chiquitos que estamos
+haciendo nosotros, tomaríamos como que es
+
+01:39:33.912 --> 01:39:34.533
+todo near.
+
+01:39:35.694 --> 01:39:36.856
+Y las llamadas serían near.
+
+01:39:37.216 --> 01:39:39.079
+Pero hay veces que tengo que decirle que
+es far.
+
+01:39:39.199 --> 01:39:41.442
+Por ejemplo, en las interrupciones son
+todas far.
+
+01:39:42.003 --> 01:39:45.608
+Las rutinas de atención a la interrupción,
+esto lo vamos a ver en otra clase, pero
+
+01:39:45.808 --> 01:39:47.250
+van a ser far todas.
+
+01:39:48.800 --> 01:39:52.824
+Asociado a la directiva proc está la
+directiva endp o endproc, que me dice
+
+01:39:52.844 --> 01:39:54.505
+dónde termina ese procedimiento.
+
+01:39:54.806 --> 01:39:58.249
+Entonces yo, para hacer un procedimiento,
+pongo nombre del procedimiento, por
+
+01:39:58.289 --> 01:40:00.751
+ejemplo, raíz cuadrada, proc.
+
+01:40:01.932 --> 01:40:05.055
+Acá pongo todo mi código en Assembler, que
+hace la raíz cuadrada.
+
+01:40:05.075 --> 01:40:09.619
+Y luego raíz cuadrada, endp o endproc.
+
+01:40:09.639 --> 01:40:11.461
+Y ahí queda claro que termina el
+procedimiento.
+
+01:40:12.222 --> 01:40:14.964
+Y luego, una vez que lo tengo así
+definido, yo puedo hacer col raíz
+
+01:40:14.984 --> 01:40:17.727
+cuadrada, por ejemplo, o jump raíz
+cuadrada.
+
+01:40:18.044 --> 01:40:24.815
+porque ya está definido y el ensamblador
+va a saber cómo usarlo.
+
+01:40:24.835 --> 01:40:29.282
+Bueno, las instrucciones, cuando las
+escribo en Assembler, ya dijimos que
+
+01:40:29.583 --> 01:40:33.229
+cuando uno lo ensamble va a ser una
+secuencia de 1 o 6 bytes y además podrían
+
+01:40:33.309 --> 01:40:37.776
+tener los prefijos, los bytes de prefijo,
+pero en principio nosotros no vamos a ver
+
+01:40:37.796 --> 01:40:40.641
+el código máquina de las instrucciones,
+nos va a interesar el código de Assembler
+
+01:40:40.681 --> 01:40:41.963
+no más.
+
+01:40:41.983 --> 01:40:44.828
+Pero el formato va a ser eventualmente una
+etiqueta
+
+01:40:45.162 --> 01:40:49.989
+Como ya vieron para otras CPUs de juguete
+que vimos, la etiqueta lo que está
+
+01:40:50.049 --> 01:40:54.155
+diciendo es apuntando, poniendo un puntero
+a esa instrucción.
+
+01:40:54.295 --> 01:40:57.439
+Por ejemplo, si yo tengo un bucle,
+probablemente le pongo una etiqueta que se
+
+01:40:57.459 --> 01:40:59.842
+llama while o algo así, while dos puntos.
+
+01:41:00.563 --> 01:41:04.769
+Entonces, eso quiere decir que el
+ensamblador sabe en qué dirección de
+
+01:41:04.809 --> 01:41:08.054
+memoria está esa instrucción, que es la
+siguiente que voy a poner.
+
+01:41:08.815 --> 01:41:11.018
+Entonces, tengo opcionalmente una
+etiqueta.
+
+01:41:11.386 --> 01:41:15.813
+la instrucción que quiero poner y los
+operandos y luego punto y coma y
+
+01:41:16.394 --> 01:41:18.176
+comentarios si son relevantes.
+
+01:41:18.697 --> 01:41:23.064
+Si quiero poner algún comentario, le pongo
+punto y coma y el comentario que quiera.
+
+01:41:23.104 --> 01:41:25.628
+Las etiquetas, en principio, pongan lo que
+quieran como etiquetas.
+
+01:41:25.688 --> 01:41:26.208
+Por ejemplo,
+
+01:41:27.570 --> 01:41:29.573
+while, if1, if2.
+
+01:41:29.754 --> 01:41:32.037
+Lo que no pueden hacer es poner una
+etiqueta repetida.
+
+01:41:32.197 --> 01:41:33.900
+Porque si ponen una etiqueta repetida,
+
+01:41:34.353 --> 01:41:38.443
+Nosotros no vamos a saber, somos
+compiladores manuales y no vamos a saber a
+
+01:41:38.524 --> 01:41:41.130
+cuál de todas se está refiriendo.
+
+01:41:41.150 --> 01:41:44.940
+O sea que las etiquetas lo que tienen que
+hacer es que sean únicas dentro del
+
+01:41:45.000 --> 01:41:47.687
+contexto, por lo menos del procedimiento
+que estén implementando.
+

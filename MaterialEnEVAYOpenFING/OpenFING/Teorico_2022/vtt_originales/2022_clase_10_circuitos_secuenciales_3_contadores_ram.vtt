@@ -1,0 +1,5843 @@
+WEBVTT
+
+00:00:01.043 --> 00:00:04.787
+Buenas noches.
+
+00:00:04.807 --> 00:00:11.294
+Bueno, hoy nos toca seguir con el tema que
+ya arrancamos hace un par de clases, que
+
+00:00:11.354 --> 00:00:12.535
+tiene que ver con
+
+00:00:14.177 --> 00:00:16.439
+el otro tipo de circuitos.
+
+00:00:18.722 --> 00:00:23.266
+La otra categoría de circuitos, hemos
+visto los circuitos combinatorios y ahora
+
+00:00:23.326 --> 00:00:29.633
+estamos desarrollando el tema de circuito
+secuencial.
+
+00:00:36.076 --> 00:00:37.558
+Hasta ahora hemos visto,
+
+00:00:40.102 --> 00:00:42.766
+de los circuitos secuenciales, primero
+vimos
+
+00:00:44.448 --> 00:00:46.171
+la definición de alguna forma,
+
+00:00:55.444 --> 00:00:59.029
+o los caracterizamos, a diferencia de
+circuitos combinatorios,
+
+00:01:00.157 --> 00:01:02.041
+¿Por cuál cualidad?
+
+00:01:02.061 --> 00:01:05.708
+¿Qué es lo que los diferencia a los
+circuitos secuenciales y los circuitos
+
+00:01:05.748 --> 00:01:06.369
+combinatorios?
+
+00:01:06.389 --> 00:01:14.164
+¿Su
+
+00:01:14.265 --> 00:01:16.429
+salida depende de una secuencia de
+entradas?
+
+00:01:16.750 --> 00:01:18.092
+Sí, correcto.
+
+00:01:18.693 --> 00:01:22.080
+O si quieren, para decirlo en comparación
+con los combinatorios...
+
+00:01:22.820 --> 00:01:28.532
+no depende solamente del valor actual de
+las entradas, sino que depende también del
+
+00:01:28.592 --> 00:01:35.065
+valor histórico o el valor anterior o,
+como bien señaló el compañero, y de ahí el
+
+00:01:35.166 --> 00:01:43.022
+nombre, por la secuencia pasada de
+entradas que tuvo ese circuito.
+
+00:01:43.998 --> 00:01:46.080
+Después de haber hecho esta introducción
+en,
+
+00:01:47.602 --> 00:01:52.007
+digamos, hace un par de clases a este tipo
+de circuitos, vimos por un lado el
+
+00:01:52.067 --> 00:01:54.851
+circuito más simple, el FIFLOP.
+
+00:01:54.871 --> 00:01:56.793
+Y luego, la vez pasada, vimos
+
+00:01:58.775 --> 00:02:00.597
+dos circuitos secuenciales particulares.
+
+00:02:01.438 --> 00:02:01.619
+Uno
+
+00:02:02.820 --> 00:02:08.807
+que son los contadores, que aprendimos
+cómo construir contadores de alguna forma
+
+00:02:09.648 --> 00:02:15.395
+O en base a FIFLOC tipo T, en el caso de
+contadores binarios, módulo potencia de 2,
+
+00:02:15.555 --> 00:02:21.483
+que esos son un diseño muy sencillo de
+hacer con el FIFLOC tipo T, aprovechando
+
+00:02:21.583 --> 00:02:25.628
+que el FIFLOC tipo T funciona como un
+divisor de frecuencias cuando
+
+00:02:29.533 --> 00:02:36.021
+su entrada vale 1, porque va conmutando la
+salida en función de cada flanco de reloj.
+
+00:02:36.041 --> 00:02:37.883
+Y luego fuimos un contador...
+
+00:02:39.078 --> 00:02:41.120
+código gray que contaba hasta 10.
+
+00:02:41.260 --> 00:02:42.562
+Sabíamos cómo diseñar
+
+00:02:44.024 --> 00:02:48.969
+un contador que contara no binario, que
+contara otra cosa y que contara no una
+
+00:02:49.029 --> 00:02:51.452
+potencia de 2, en ese caso 10.
+
+00:02:53.374 --> 00:02:57.559
+Y luego el otro circuito particular
+secuencial especial
+
+00:03:00.122 --> 00:03:03.786
+que vimos fueron las memorias RAM, que es
+
+00:03:04.120 --> 00:03:10.388
+el circuito secuencial que nos permite
+almacenar información en las computadoras.
+
+00:03:11.769 --> 00:03:13.912
+Es decir, un conjunto de flip-flops.
+
+00:03:14.453 --> 00:03:17.977
+Después vimos que había otras técnicas
+posibles basadas en algunos trucos
+
+00:03:18.037 --> 00:03:22.302
+electrónicos, pero que bueno, en principio
+desde el punto de vista lógico es un
+
+00:03:22.362 --> 00:03:28.991
+conjunto de flip-flops que almacenan bits
+de información ordenados o organizados,
+
+00:03:29.291 --> 00:03:30.212
+para ser más preciso,
+
+00:03:31.036 --> 00:03:35.000
+en arreglos de 2 a la m palabras y n
+
+00:03:36.261 --> 00:03:40.225
+bits cada palabra.
+
+00:03:40.265 --> 00:03:46.331
+Bueno, hoy vamos a ver, vamos a comenzar a
+ver en realidad, esto nos va a llevar la
+
+00:03:46.371 --> 00:03:48.033
+clase de hoy y la del lunes,
+
+00:03:49.594 --> 00:03:53.999
+una metodología para diseñar circuitos
+secuenciales en forma genérica.
+
+00:03:54.840 --> 00:03:59.104
+O sea, salirnos de esos casos
+particulares, en particular de los
+
+00:03:59.184 --> 00:04:00.165
+contadores,
+
+00:04:00.770 --> 00:04:05.095
+que aprendimos una forma de diseñarlos
+pero bueno son circuitos muy especiales
+
+00:04:05.195 --> 00:04:07.217
+porque en particular
+
+00:04:09.119 --> 00:04:13.243
+qué característica tiene un contador que
+lo hace especial como circuito secuencial
+
+00:04:19.890 --> 00:04:20.711
+no tiene nada de raro
+
+00:04:23.414 --> 00:04:27.098
+no tiene entrada exacto es un circuito
+secuencial que
+
+00:04:27.517 --> 00:04:30.901
+Tiene un reloj, eso está en todos los
+circuitos sincrónicos y tiene solamente
+
+00:04:30.981 --> 00:04:32.822
+salidas, no hay entradas.
+
+00:04:33.363 --> 00:04:35.966
+Bueno, hoy vamos a empezar a ver
+
+00:04:37.287 --> 00:04:38.769
+una metodología para
+
+00:04:40.130 --> 00:04:47.017
+poder diseñar circuitos secuenciales que
+tengan entradas, además de salidas y de un
+
+00:04:47.057 --> 00:04:47.398
+reloj.
+
+00:04:49.560 --> 00:04:52.663
+Y para eso vamos a introducir
+
+00:04:54.820 --> 00:05:00.135
+o mejor dicho, vamos a basarnos, esa
+metodología se va a basar en un modelado
+
+00:05:00.155 --> 00:05:00.195
+de
+
+00:05:02.221 --> 00:05:05.330
+las que se denominan máquinas
+
+00:05:08.940 --> 00:05:09.522
+de estado.
+
+00:05:21.466 --> 00:05:27.535
+El modelado de circuitos secuenciales a
+través de máquinas de estado es una forma
+
+00:05:27.835 --> 00:05:29.377
+de diseñar circuitos secuenciales.
+
+00:05:30.679 --> 00:05:31.460
+Pueden existir otras.
+
+00:05:32.882 --> 00:05:37.749
+O sea, nosotros no decimos que esta sea la
+única manera de encarar el diseño de un
+
+00:05:37.769 --> 00:05:38.670
+circuito secuencial.
+
+00:05:39.672 --> 00:05:41.955
+Pero es la que vamos a usar en el curso.
+
+00:05:43.943 --> 00:05:48.091
+Por lo cual, primero vamos a estudiar el
+concepto de máquina de estados, de cómo se
+
+00:05:48.131 --> 00:05:54.062
+especifica una máquina de estados, porque
+en esa especificación de máquina de
+
+00:05:54.082 --> 00:06:01.136
+estados vamos luego a desarrollar, vamos
+a, digamos, describir la metodología que
+
+00:06:01.336 --> 00:06:03.741
+vamos a emplear para diseñar los circuitos
+secuenciales.
+
+00:06:05.324 --> 00:06:05.985
+Entonces...
+
+00:06:08.918 --> 00:06:12.963
+La idea de la máquina de estados aplicada
+a un circuito secuencial tiene que ver
+
+00:06:13.124 --> 00:06:17.910
+justamente con lo que el compañero
+señalaba como característica de estos
+
+00:06:17.950 --> 00:06:18.411
+circuitos.
+
+00:06:18.811 --> 00:06:20.594
+La secuencia de entradas.
+
+00:06:22.757 --> 00:06:27.543
+Dijimos, las salidas de un circuito
+secuencial dependen no solamente del valor
+
+00:06:27.643 --> 00:06:31.609
+actual de las entradas, sino de la
+historia, lo que pasó antes.
+
+00:06:31.629 --> 00:06:36.175
+¿Cuál fue la secuencia de valores de
+entrada en el tiempo?
+
+00:06:37.724 --> 00:06:43.372
+Y entonces las máquinas de estado lo que
+nos permiten es de alguna manera
+
+00:06:43.413 --> 00:06:49.121
+abstraernos, abstraer el concepto de esa
+secuencia de entradas,
+
+00:06:50.363 --> 00:06:52.466
+porque en particular las secuencias de
+entradas
+
+00:06:54.109 --> 00:07:00.078
+tienen algunos inconvenientes para ser
+encaradas así tan, digamos, de forma tan
+
+00:07:00.118 --> 00:07:03.783
+directa, porque las secuencias de entrada
+que yo puedo considerar son infinitas y
+
+00:07:04.845 --> 00:07:06.347
+además de largo infinito.
+
+00:07:07.728 --> 00:07:08.349
+Porque,
+
+00:07:10.292 --> 00:07:14.057
+bueno, podríamos considerar, hacia el
+pasado podríamos decir que empezaron
+
+00:07:14.178 --> 00:07:17.923
+cuando se encendió la máquina, pero hacia
+el futuro, mientras la máquina está
+
+00:07:17.943 --> 00:07:19.225
+encendida, son infinitas.
+
+00:07:21.348 --> 00:07:24.873
+Entonces, manejar los infinitos no es algo
+tan sencillo.
+
+00:07:25.414 --> 00:07:30.141
+Necesitamos algo que nos permita mover de
+ese mundo infinito a un mundo finito, un
+
+00:07:30.181 --> 00:07:31.423
+mundo que podamos manejar.
+
+00:07:32.180 --> 00:07:37.986
+Y ahí aparece el concepto de máquinas de
+estados y, en particular, el concepto de
+
+00:07:38.026 --> 00:07:38.366
+estado.
+
+00:07:39.447 --> 00:07:42.711
+El concepto de estado va a, mejor dicho,
+
+00:07:44.953 --> 00:07:48.276
+busca y logra realizar esa abstracción.
+
+00:07:49.317 --> 00:07:54.883
+O sea, reemplazar las infinitas secuencias
+por otro concepto, el concepto de estado.
+
+00:07:56.224 --> 00:07:59.908
+Ahora, a continuación, la vamos a tratar
+de definir en forma más precisa.
+
+00:08:01.373 --> 00:08:02.474
+en términos formales,
+
+00:08:03.776 --> 00:08:10.504
+pero lo primero que hay que decir es que
+la palabra está elegida porque
+
+00:08:11.405 --> 00:08:17.473
+se refiere también a la acepción cotidiana
+que nosotros le damos a la palabra Estado.
+
+00:08:17.913 --> 00:08:18.895
+No nos estamos refiriendo al
+
+00:08:20.296 --> 00:08:24.682
+Estado, digamos, el gobierno de un país,
+una sociedad, no estamos hablando de
+
+00:08:24.722 --> 00:08:28.366
+Estado-nación, no puede ser, estamos
+hablando del Estado de las cosas.
+
+00:08:29.628 --> 00:08:31.330
+Cuando uno coloquialmente habla
+
+00:08:32.491 --> 00:08:33.833
+¿Cómo llegué a este estado?
+
+00:08:34.514 --> 00:08:37.798
+Eso a veces uno se pregunta, por ejemplo,
+los domingos de madrugada,
+
+00:08:39.159 --> 00:08:42.083
+después de un sábado de noche intenso,
+
+00:08:44.125 --> 00:08:47.650
+y obviamente casi nadie se acuerda de cómo
+uno llegó a ese estado.
+
+00:08:49.152 --> 00:08:52.396
+Bueno, pero ese concepto es el mismo que
+vamos a aplicar,
+
+00:08:54.158 --> 00:08:55.880
+porque en realidad no nos va a importar
+
+00:08:57.202 --> 00:09:00.746
+cómo llegamos a ese estado el domingo
+mañana, sino que nos va a importar qué
+
+00:09:00.766 --> 00:09:02.228
+hacemos para salir del estado bueno.
+
+00:09:03.170 --> 00:09:06.493
+Y acá va a aplicar exactamente la misma
+idea.
+
+00:09:06.734 --> 00:09:11.839
+No nos interesa demasiado cómo se llegó a
+ese estado, sino nos interesa lo que pasa
+
+00:09:11.859 --> 00:09:14.101
+a partir de ahí hacia adelante.
+
+00:09:15.703 --> 00:09:18.986
+En el caso del ejemplo de esa vida
+cotidiana con nuestras vidas, acá con las
+
+00:09:19.046 --> 00:09:21.068
+máquinas secuenciales o con los circuitos
+secuenciales.
+
+00:09:23.110 --> 00:09:25.032
+Y entonces, ahora sí, yendo
+
+00:09:26.353 --> 00:09:28.215
+a una definición un poquito más formal,
+
+00:09:29.765 --> 00:09:33.451
+Para aproximarnos al concepto de estado,
+lo que vamos a
+
+00:09:35.134 --> 00:09:40.263
+establecer entre las distintas e infinitas
+secuencias que le puedo presentar a una
+
+00:09:40.364 --> 00:09:43.749
+máquina, a un circuito secuencial, vamos a
+establecer
+
+00:09:45.633 --> 00:09:48.077
+una relación de equivalencias.
+
+00:10:01.726 --> 00:10:03.549
+Esta relación de equivalencia
+
+00:10:05.412 --> 00:10:12.202
+dice que dos secuencias son equivalentes
+si se cumplen dos condiciones en
+
+00:10:13.243 --> 00:10:14.405
+forma simultánea.
+
+00:10:17.069 --> 00:10:21.295
+Primera condición, que a partir de cierto
+punto coinciden.
+
+00:10:23.499 --> 00:10:25.922
+O sea, condición 1
+
+00:10:28.066 --> 00:10:29.067
+coinciden...
+
+00:10:31.257 --> 00:10:39.928
+a partir de cierto
+
+00:10:39.948 --> 00:10:40.108
+punto.
+
+00:10:40.168 --> 00:10:43.553
+Y la segunda condición para la
+equivalencia
+
+00:10:45.195 --> 00:10:46.897
+es que la salida
+
+00:10:50.181 --> 00:10:50.802
+de la máquina
+
+00:10:55.047 --> 00:10:56.269
+es la misma
+
+00:10:59.692 --> 00:11:01.474
+a partir de ese mismo punto.
+
+00:11:10.504 --> 00:11:11.506
+Entonces, primera cosa,
+
+00:11:12.767 --> 00:11:17.092
+ya nos vamos dando cuenta que la relación
+de equivalencia depende de la máquina que
+
+00:11:17.392 --> 00:11:18.073
+estoy trabajando.
+
+00:11:19.635 --> 00:11:21.838
+O sea, no es independiente de la máquina,
+no es una relación de equivalencia
+
+00:11:22.038 --> 00:11:26.543
+genérica y abstracta, sino que es concreta
+y específica para cada máquina.
+
+00:11:27.434 --> 00:11:32.960
+La máquina que yo estoy diseñando, que yo
+estoy analizando, que yo estoy modelando.
+
+00:11:32.980 --> 00:11:34.902
+Y tiene que cumplirse al mismo tiempo que,
+
+00:11:37.746 --> 00:11:41.690
+para que haya equivalencia entre dos
+secuencias, a partir de cierto valor, de
+
+00:11:41.730 --> 00:11:44.493
+cierto momento, de cierto lugar, son la
+misma.
+
+00:11:45.054 --> 00:11:46.195
+Coinciden hasta el infinito.
+
+00:11:47.897 --> 00:11:53.643
+Y además, a partir de ese mismo punto, la
+salida de la máquina es la misma.
+
+00:11:56.186 --> 00:11:56.867
+Entonces,
+
+00:11:58.265 --> 00:12:05.494
+Por ejemplo, 0 1 1 1 0 0 1 1 0
+
+00:12:05.714 --> 00:12:12.502
+1 0 1 1 0 1 y la 1 0 1 1 1 0 0
+
+00:12:13.824 --> 00:12:20.492
+1 0 1 0 1 1 0 1 y así siguen todo igual.
+
+00:12:22.194 --> 00:12:24.897
+Estas dos secuencias a partir de aquí
+
+00:12:27.695 --> 00:12:30.319
+coinciden.
+
+00:12:30.499 --> 00:12:35.547
+Esta es la secuencia A, esta es la
+secuencia B.
+
+00:12:36.909 --> 00:12:38.832
+Esta es una de las condiciones en que se
+debe cumplir.
+
+00:12:39.853 --> 00:12:41.936
+La otra condición es que la salida
+
+00:12:43.659 --> 00:12:44.320
+para A
+
+00:12:46.510 --> 00:12:55.132
+Acá sería 0 0 1 1 0 1 0 0 0 1 0 0 0 1
+
+00:12:55.152 --> 00:12:58.621
+0
+
+00:13:00.846 --> 00:13:03.152
+y la salida para B
+
+00:13:04.786 --> 00:13:12.435
+que era 1, 0, 1, 0, 1, 1, 1, 0, 0,
+
+00:13:12.455 --> 00:13:16.861
+1, 0, 0, 0, 1, 0.
+
+00:13:17.882 --> 00:13:20.906
+Para el mismo punto y a partir de ese
+mismo punto,
+
+00:13:22.208 --> 00:13:30.378
+las salidas de la máquina también
+coinciden.
+
+00:13:30.398 --> 00:13:30.658
+Sí.
+
+00:13:36.595 --> 00:13:39.858
+No.
+
+00:13:39.878 --> 00:13:39.938
+No.
+
+00:13:39.958 --> 00:13:41.800
+Tiene que ser el mismo punto.
+
+00:13:45.964 --> 00:13:47.185
+O sea... Bueno, a ver.
+
+00:13:47.205 --> 00:13:47.525
+Está bien.
+
+00:13:49.387 --> 00:13:50.328
+Esas dos...
+
+00:13:50.448 --> 00:13:53.431
+Si vos decís, la salida en realidad
+coincide a partir de acá,
+
+00:13:54.672 --> 00:13:56.614
+la relación de equivalencia está definida
+a partir de acá.
+
+00:13:56.994 --> 00:14:01.278
+Esas dos... Porque el punto es parte de la
+relación de equivalencia.
+
+00:14:01.578 --> 00:14:02.459
+Es parte de definición.
+
+00:14:02.479 --> 00:14:02.499
+O
+
+00:14:03.760 --> 00:14:04.341
+sea...
+
+00:14:04.844 --> 00:14:07.126
+porque ya vamos a ver a qué está asociado
+el punto.
+
+00:14:08.168 --> 00:14:15.075
+O sea, al decir a partir de este lugar son
+iguales y a partir de este lugar
+
+00:14:15.576 --> 00:14:22.543
+en la salida es la misma, el lugar es
+parte de lo que vamos a
+
+00:14:22.623 --> 00:14:26.667
+definir a continuación, que es dada la
+relación de equivalencia,
+
+00:14:28.189 --> 00:14:31.813
+que es lo que normalmente uno hace con las
+relaciones de equivalencia.
+
+00:14:33.616 --> 00:14:36.740
+¿Para qué?
+
+00:14:36.760 --> 00:14:37.641
+Dividir en clases.
+
+00:14:37.961 --> 00:14:45.771
+O sea, las relaciones de equivalencia me
+permite clasificar.
+
+00:14:45.791 --> 00:15:01.591
+O sea, dividir en clases de equivalencia.
+
+00:15:01.611 --> 00:15:02.492
+Entonces...
+
+00:15:04.666 --> 00:15:09.813
+una clase de equivalencia va a estar
+conformada por todas las secuencias
+
+00:15:09.914 --> 00:15:10.594
+equivalentes
+
+00:15:13.318 --> 00:15:18.005
+que deben todas, a partir del mismo punto,
+ser iguales y a partir del mismo punto
+
+00:15:18.025 --> 00:15:19.908
+tener las salidas iguales.
+
+00:15:21.851 --> 00:15:28.140
+Pero notemos que, apuntando un poco a lo
+que preguntaba recién el compañero de qué
+
+00:15:28.240 --> 00:15:31.264
+pasa si la coincidencia de salidas es más
+adelante,
+
+00:15:33.927 --> 00:15:38.953
+Una misma secuencia puede pertenecer a
+distintas clases de equivalencia si
+
+00:15:39.053 --> 00:15:44.900
+concedió puntos distintos a partir de los
+cuales se cumple la equivalencia.
+
+00:15:45.721 --> 00:15:48.825
+Simplemente que va a ser equivalente a
+otra y capaz que a otras.
+
+00:15:51.067 --> 00:15:57.976
+Entonces, la clase de equivalencia está
+asociada a qué?
+
+00:15:59.417 --> 00:16:03.242
+Está asociada a ese punto a partir del
+cual...
+
+00:16:03.914 --> 00:16:08.079
+coinciden las secuencias de entrada y
+coinciden las salidas.
+
+00:16:08.099 --> 00:16:10.202
+¿Se entiende?
+
+00:16:11.043 --> 00:16:16.069
+O sea, defino la relación de equivalencia
+considerando un punto a partir del cual se
+
+00:16:16.189 --> 00:16:17.150
+cumplen estas propiedades.
+
+00:16:17.170 --> 00:16:17.190
+A
+
+00:16:18.652 --> 00:16:24.099
+partir de allí separo en clases de
+equivalencia que la clase de equivalencia
+
+00:16:24.319 --> 00:16:27.102
+claramente va a estar relacionada con ese
+punto.
+
+00:16:27.523 --> 00:16:29.185
+No es independiente el punto.
+
+00:16:30.246 --> 00:16:33.550
+El punto es a partir del cual se cumplen
+las propiedades de equivalencia.
+
+00:16:35.167 --> 00:16:38.390
+es parte sustancial de la clasificación.
+
+00:16:40.853 --> 00:16:42.154
+Y como las secuencias son infinitas,
+
+00:16:43.516 --> 00:16:47.980
+puede ser que una secuencia a partir de un
+cierto punto es equivalente con una
+
+00:16:49.462 --> 00:16:51.184
+y a partir de otro punto es equivalente
+con otra.
+
+00:16:52.625 --> 00:16:56.389
+O sea, una secuencia infinita dada puede
+pertenecer a todas las clases de
+
+00:16:56.429 --> 00:16:59.232
+equivalencia, pero a partir de puntos
+distintos.
+
+00:17:01.534 --> 00:17:02.035
+¿Se entiende?
+
+00:17:04.681 --> 00:17:04.981
+Bien.
+
+00:17:10.590 --> 00:17:11.231
+Para ustedes,
+
+00:17:13.133 --> 00:17:15.677
+esas clases de equivalencia, ¿qué
+representan?
+
+00:17:18.802 --> 00:17:20.665
+¿O qué me permiten abstraer?
+
+00:17:27.495 --> 00:17:29.097
+Esta parte es de un conjunto, sí, está
+bien.
+
+00:17:29.257 --> 00:17:32.562
+Como toda clasificación, hemos partido el
+conjunto, pero...
+
+00:17:38.532 --> 00:17:38.913
+Ahí va.
+
+00:17:40.074 --> 00:17:41.997
+No tengo que analizar todas las
+secuencias.
+
+00:17:43.840 --> 00:17:47.065
+Tengo que analizar solamente las clases de
+equivalencia de las secuencias.
+
+00:17:50.190 --> 00:17:54.136
+Y en realidad, ¿qué me está abstrayendo
+esa clase de equivalencia?
+
+00:17:54.296 --> 00:17:55.979
+Me está abstrayendo todo el pasado.
+
+00:17:57.100 --> 00:17:59.184
+Porque a partir de ahí todo ocurre igual.
+
+00:18:00.766 --> 00:18:02.008
+Y no me importa cómo llegue hasta acá.
+
+00:18:03.440 --> 00:18:08.325
+No me importa si esta fue la secuencia A y
+esta la B y acá hubo una C distinta, una D
+
+00:18:08.546 --> 00:18:09.987
+distinta y no sé cuántas.
+
+00:18:10.047 --> 00:18:11.329
+Si se cumple a partir de acá,
+
+00:18:12.670 --> 00:18:14.132
+el pasado no me importa.
+
+00:18:15.253 --> 00:18:19.318
+La evolución que hubo en el pasado de las
+secuencias individuales pertenecientes a
+
+00:18:19.358 --> 00:18:21.741
+la misma clase no me interesa.
+
+00:18:26.826 --> 00:18:32.152
+Entonces me alcanza con analizar la
+evolución de las clases de secuencias y no
+
+00:18:32.172 --> 00:18:32.873
+de las secuencias.
+
+00:18:36.160 --> 00:18:41.428
+Y si esta relación de equivalencia, en
+función de la máquina que definí,
+
+00:18:42.690 --> 00:18:49.801
+arroja un conjunto finito de clases de
+equivalencia, entonces
+
+00:18:50.322 --> 00:18:56.812
+puedo reducir el análisis de algo que es
+infinito al análisis de algo que es
+
+00:18:57.373 --> 00:18:57.713
+finito.
+
+00:19:10.518 --> 00:19:11.419
+¿Hasta aquí se entendió?
+
+00:19:11.439 --> 00:19:24.280
+¿Sí?
+
+00:19:24.300 --> 00:19:29.428
+Las clases de equivalencia, o en realidad
+a cada clase de equivalencia,
+
+00:19:31.432 --> 00:19:32.253
+se le asocia
+
+00:19:34.096 --> 00:19:35.378
+un estado.
+
+00:19:39.205 --> 00:19:44.251
+Porque como la clase de equivalencia
+realiza la abstracción de lo que pasó en
+
+00:19:44.311 --> 00:19:44.871
+el pasado y
+
+00:19:46.773 --> 00:19:53.401
+solo le importa de dónde estoy y hacia
+dónde voy en el futuro,
+
+00:19:55.843 --> 00:20:02.831
+es el equivalente de no me importa cómo
+llegué hasta acá.
+
+00:20:02.851 --> 00:20:03.191
+Llegué hasta acá.
+
+00:20:03.211 --> 00:20:06.495
+Si vine por aquel camino, por aquel o por
+aquel, me da lo mismo.
+
+00:20:07.640 --> 00:20:11.805
+Porque ahora, con esta abstracción, yo voy
+a poder saber cómo va a evolucionar la
+
+00:20:11.885 --> 00:20:12.766
+máquina en el futuro.
+
+00:20:15.209 --> 00:20:17.733
+Y eso es lo que mencionábamos hoy como
+concepto,
+
+00:20:19.034 --> 00:20:20.997
+digamos, intuitivo de estado.
+
+00:20:22.238 --> 00:20:29.267
+Y de ahí que las clases de equivalencia
+que se definen están relacionadas con los
+
+00:20:29.367 --> 00:20:29.828
+estados.
+
+00:20:32.711 --> 00:20:37.157
+Y por tanto, el requisito que mencionamos
+hace un rato...
+
+00:20:38.335 --> 00:20:41.399
+Se traduce en que la cantidad de estados
+
+00:20:43.361 --> 00:20:44.062
+sea finita.
+
+00:20:45.004 --> 00:20:50.671
+Y puedo hablar de la cantidad de estados
+de la máquina, porque como dijimos, la
+
+00:20:50.751 --> 00:20:54.676
+relación de equivalencia que definí
+depende de cada máquina.
+
+00:20:55.157 --> 00:20:57.700
+No es neutral, no es una cosa que sea
+independiente.
+
+00:20:58.461 --> 00:21:00.744
+Entonces los estados son,
+
+00:21:02.786 --> 00:21:05.710
+como consecuencia, parte inherente de la
+máquina.
+
+00:21:07.057 --> 00:21:11.223
+el conjunto de estados, o sea, el conjunto
+de clases de equivalencia que van a
+
+00:21:11.243 --> 00:21:15.709
+resultar de la relación de equivalencia
+definida para la máquina particular que yo
+
+00:21:15.729 --> 00:21:18.894
+estoy pensando, que estoy diseñando o que
+estoy analizando,
+
+00:21:21.157 --> 00:21:22.199
+va a determinar
+
+00:21:24.021 --> 00:21:28.969
+un cierto conjunto de estados que son
+específicos de la máquina.
+
+00:21:30.951 --> 00:21:32.794
+Que en definitiva me van a decir
+
+00:21:33.736 --> 00:21:37.400
+o me van a permitir representar, modelar
+su comportamiento.
+
+00:21:47.231 --> 00:21:49.473
+Las máquinas de estado son en definitiva
+
+00:21:54.439 --> 00:22:01.026
+lo que se llaman autómatas finitos
+
+00:22:03.048 --> 00:22:03.829
+deterministas
+
+00:22:09.697 --> 00:22:10.538
+los AFDs
+
+00:22:13.903 --> 00:22:19.010
+ustedes van a estudiar esto en teoría o en
+alguna asignatura vinculada a ciencias
+
+00:22:19.050 --> 00:22:22.274
+digamos la teoría de la computación acá
+
+00:22:24.357 --> 00:22:28.262
+nosotros no nos va a preocupar esta parte
+más teórica pero en definitiva las
+
+00:22:28.283 --> 00:22:31.587
+máquinas de estado corresponde al concepto
+de autómatas finitos deterministas
+
+00:22:32.326 --> 00:22:36.552
+Determinista en el sentido de que las
+salidas están determinadas en función de
+
+00:22:36.592 --> 00:22:37.813
+la secuencia histórica de entrada.
+
+00:22:39.075 --> 00:22:41.458
+Finito, pero lo acabamos de decir, porque
+
+00:22:45.123 --> 00:22:47.446
+tiene un conjunto finito de estados y por
+tanto
+
+00:22:49.689 --> 00:22:51.151
+va a poder ser construible.
+
+00:22:53.394 --> 00:22:56.619
+Y el automata, bueno, porque es una
+máquina, en definitiva.
+
+00:23:00.023 --> 00:23:00.544
+Esto...
+
+00:23:02.313 --> 00:23:07.161
+Tiene importancia y ustedes lo van
+nuevamente a estudiar a fondo en otras
+
+00:23:07.241 --> 00:23:13.691
+asignaturas, pero lo que sí quería
+comentar, porque tiene cierta relevancia
+
+00:23:13.811 --> 00:23:16.275
+también para nuestra asignatura,
+
+00:23:18.359 --> 00:23:18.499
+es
+
+00:23:21.884 --> 00:23:26.792
+que esto de ser un automata finito
+determinista está vinculado con la
+
+00:23:27.593 --> 00:23:29.316
+computabilidad de los problemas.
+
+00:23:30.798 --> 00:23:37.795
+O sea, no todo problema es computable, en
+el sentido de que no
+
+00:23:37.955 --> 00:23:40.341
+todo problema es resoluble por una
+máquina.
+
+00:23:41.524 --> 00:23:46.616
+Es algo que hoy por hoy me tienen que
+creer, pero que ustedes van a estudiar y
+
+00:23:46.656 --> 00:23:47.558
+van a demostrar.
+
+00:23:48.871 --> 00:23:55.579
+Y nosotros vamos a construir máquinas que
+en definitiva todo el objetivo final de
+
+00:23:55.739 --> 00:23:59.683
+toda esta historia que estamos recorriendo
+es llegar a construir una computadora o
+
+00:23:59.743 --> 00:24:03.047
+llegar a decir cómo es una computadora,
+cómo se construye una computadora.
+
+00:24:05.530 --> 00:24:11.657
+Ya haciendo un poco de spoiler del final,
+les voy avisando que una computadora es
+
+00:24:12.798 --> 00:24:14.760
+un automata finito determinista en
+definitiva.
+
+00:24:16.124 --> 00:24:22.552
+Y por tanto va a poder resolver un cierto
+conjunto de problemas que
+
+00:24:23.833 --> 00:24:26.236
+justamente se definen como aquellos que
+son computables.
+
+00:24:27.317 --> 00:24:27.738
+Para poner
+
+00:24:32.283 --> 00:24:38.411
+un par de ejemplos para que ustedes
+entiendan la relación de finito y
+
+00:24:38.551 --> 00:24:40.633
+computable, que si bien son relaciones
+
+00:24:42.015 --> 00:24:43.617
+parecidas, no son lo mismo.
+
+00:24:45.706 --> 00:24:49.251
+Porque nosotros impusimos la restricción
+de número finito de estados.
+
+00:24:49.331 --> 00:24:51.133
+Eso va a ser para poder construir la
+máquina.
+
+00:24:51.533 --> 00:24:54.838
+Si nosotros tuviéramos una máquina con un
+infinito de estados, no podríamos
+
+00:24:54.938 --> 00:24:55.519
+construirla.
+
+00:24:58.282 --> 00:25:00.064
+Y entonces, algo que no es construible
+
+00:25:01.306 --> 00:25:01.346
+y
+
+00:25:03.208 --> 00:25:08.936
+que requiriera una máquina no construible
+para resolverse, es un problema no
+
+00:25:08.996 --> 00:25:11.179
+resoluble para una máquina.
+
+00:25:11.379 --> 00:25:12.220
+Ese es el concepto.
+
+00:25:15.811 --> 00:25:22.298
+Ahora, una máquina con un número finito de
+estados, una máquina construible, puede
+
+00:25:22.358 --> 00:25:22.818
+manejar,
+
+00:25:25.321 --> 00:25:30.966
+por ejemplo, puede manejar problemas que
+son de entradas infinitas.
+
+00:25:30.986 --> 00:25:31.006
+O
+
+00:25:33.309 --> 00:25:35.791
+sea, el infinito no es en principio el
+problema.
+
+00:25:37.113 --> 00:25:41.737
+No asocien de que, ah, bueno, cualquier
+cosa que es infinito
+
+00:25:43.259 --> 00:25:43.880
+no es computable.
+
+00:25:44.961 --> 00:25:45.261
+No.
+
+00:25:46.169 --> 00:25:48.111
+Es computable siempre y cuando
+
+00:25:53.297 --> 00:25:56.060
+me conduzca una máquina que tiene un
+número finito de estados.
+
+00:25:57.742 --> 00:25:58.182
+Ejemplo.
+
+00:26:00.926 --> 00:26:01.907
+Hay algunos conocidos
+
+00:26:03.969 --> 00:26:05.611
+que son sencillos de ver cómo son.
+
+00:26:06.171 --> 00:26:06.752
+Por ejemplo,
+
+00:26:08.734 --> 00:26:12.899
+el problema de generar la siguiente
+secuencia de salidas.
+
+00:26:13.400 --> 00:26:13.780
+Salidas.
+
+00:26:39.410 --> 00:26:46.764
+Que es 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0,
+
+00:26:46.784 --> 00:26:51.633
+0, 0, 1, 0, 0, 0, 0, 0, 1 y así.
+
+00:26:53.717 --> 00:26:55.300
+Para ustedes, ese problema,
+
+00:26:56.582 --> 00:26:58.245
+o sea, ¿puedo construir una máquina que
+haga eso?
+
+00:27:13.497 --> 00:27:18.023
+O sea, si esa secuencia es una secuencia
+infinita, definida por n
+
+00:27:22.529 --> 00:27:29.639
+ceros seguido de un 1, y acá va n más 1
+seguido
+
+00:27:29.959 --> 00:27:30.500
+de un 1, y
+
+00:27:34.405 --> 00:27:35.166
+con n es genérico,
+
+00:27:38.190 --> 00:27:41.074
+ese problema no se puede, yo no puedo
+construir una máquina que haga eso.
+
+00:27:42.117 --> 00:27:46.143
+La puedo hacer con la restricción que dijo
+el compañero, que es hasta cierto punto.
+
+00:27:47.025 --> 00:27:50.069
+Pero no puedo hacer una máquina genética
+que haga eso.
+
+00:27:53.394 --> 00:27:56.820
+O sea, el problema de generación de esa
+secuencia
+
+00:28:00.145 --> 00:28:05.693
+no es resoluble.
+
+00:28:05.713 --> 00:28:08.057
+Ahí tenemos un ejemplo de una...
+
+00:28:10.754 --> 00:28:13.206
+Secuencia infinita que no puedo generar.
+
+00:28:16.763 --> 00:28:17.406
+Y esta...
+
+00:28:33.215 --> 00:28:40.522
+0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0,
+
+00:28:40.542 --> 00:28:42.023
+1 y así.
+
+00:28:46.387 --> 00:28:49.510
+¿Puedo construir una máquina que haga
+secuencia infinita?
+
+00:28:57.818 --> 00:28:58.118
+Sí, porque
+
+00:28:59.580 --> 00:28:59.940
+repite el mismo 4.
+
+00:28:59.960 --> 00:29:00.100
+Exacto.
+
+00:29:02.543 --> 00:29:06.868
+Porque siempre hago lo mismo.
+
+00:29:06.888 --> 00:29:08.811
+Llevado fácilmente pensando
+
+00:29:10.172 --> 00:29:10.633
+ahora
+
+00:29:12.676 --> 00:29:13.857
+en términos de estados.
+
+00:29:15.679 --> 00:29:17.522
+Vamos a empezar por la de abajo que es la
+fácil de hacer.
+
+00:29:17.542 --> 00:29:22.127
+¿Qué tendría que acordarme yo?
+
+00:29:22.147 --> 00:29:23.669
+Generé un cero.
+
+00:29:24.250 --> 00:29:26.352
+Ahora genero un uno.
+
+00:29:26.392 --> 00:29:28.195
+Luego tengo que generar dos ceros.
+
+00:29:29.797 --> 00:29:30.798
+Luego tengo que generar
+
+00:29:32.200 --> 00:29:32.500
+un cero.
+
+00:29:32.783 --> 00:29:39.411
+Y ahora tengo que generar un cero que es
+volver al principio.
+
+00:29:39.431 --> 00:29:40.072
+Ya está.
+
+00:29:40.092 --> 00:29:40.653
+Vuelve al principio.
+
+00:29:42.555 --> 00:29:43.917
+Terminó.
+
+00:29:43.937 --> 00:29:47.922
+Me tengo que acordar básicamente de cuatro
+cosas.
+
+00:29:47.942 --> 00:29:51.546
+No mucho más que eso.
+
+00:29:51.586 --> 00:29:55.731
+En realidad son cinco.
+
+00:29:55.751 --> 00:29:59.116
+Si consideramos cada salida.
+
+00:29:59.136 --> 00:30:01.018
+Podría aplicar la misma técnica acá.
+
+00:30:02.956 --> 00:30:10.107
+Y bueno, me tendría que acordar que aquí
+puse n ceros, pongo un 1 y ahora
+
+00:30:10.187 --> 00:30:10.727
+tengo que poner
+
+00:30:12.230 --> 00:30:16.776
+n más 1 ceros y la siguiente tendría que
+poner n más 2 ceros y la siguiente tendría
+
+00:30:16.796 --> 00:30:22.325
+que poner n más 3 y así n más m. Me
+tendría que acordar de un número
+
+00:30:24.368 --> 00:30:25.369
+infinito de ceros.
+
+00:30:27.509 --> 00:30:32.416
+O sea, pensándolo en de qué me tengo que
+acordar, digamos, que tengo que llevar la
+
+00:30:32.536 --> 00:30:32.796
+cuenta.
+
+00:30:32.916 --> 00:30:34.619
+Tengo que llevar la cuenta de cuántos
+ceros puse antes.
+
+00:30:37.362 --> 00:30:41.268
+Y ese número de ceros que puse antes crece
+indefinidamente, no tengo un top.
+
+00:30:43.651 --> 00:30:46.495
+Y claramente yo no puedo contar hasta el
+infinito.
+
+00:30:48.438 --> 00:30:50.260
+No puedo, no tengo forma de contar hasta
+el infinito.
+
+00:30:51.320 --> 00:30:56.125
+Matemáticamente yo puedo representar el
+infinito y mentalmente lo puedo
+
+00:30:56.185 --> 00:30:57.647
+representar, pero el infinito no es un
+número.
+
+00:31:00.190 --> 00:31:00.870
+En sí mismo, ¿no?
+
+00:31:00.890 --> 00:31:05.635
+O sea, no lo puedo guardar en algún lado,
+no lo puedo escribir en ningún lado.
+
+00:31:06.897 --> 00:31:07.277
+¿Se entiende?
+
+00:31:08.899 --> 00:31:13.264
+Entonces, lo que vamos a hacer son
+máquinas que puedan construir o puedan
+
+00:31:13.344 --> 00:31:14.905
+resolver este tipo de problemas.
+
+00:31:16.307 --> 00:31:19.310
+Nunca van a poder resolver este otro tipo
+de problemas.
+
+00:31:19.330 --> 00:31:20.972
+¿Ok?
+
+00:31:22.825 --> 00:31:27.449
+Porque estos son problemas que son
+resolubles, los de abajo, por autómatas
+
+00:31:27.489 --> 00:31:28.390
+finitos deterministas.
+
+00:31:29.331 --> 00:31:32.053
+Que es, en definitiva, las máquinas de
+estado terminan siendo eso.
+
+00:31:33.755 --> 00:31:38.980
+Como les dije, la parte más formal y más
+teórica de todo este tema de
+
+00:31:39.040 --> 00:31:43.804
+computabilidad, lo van a ver, si ya no lo
+vieron, lo van a ver en alguna asignatura
+
+00:31:43.864 --> 00:31:49.329
+de teoría próximamente.
+
+00:31:49.349 --> 00:31:50.250
+¿Se entendió esto?
+
+00:31:50.568 --> 00:31:52.891
+¿Se entendió el concepto de estado?
+
+00:31:53.752 --> 00:31:58.699
+Las clases de equivalencia y asociar el
+estado a cada clase de equivalencia que
+
+00:32:01.002 --> 00:32:05.909
+se obtiene a partir de aplicar la relación
+de equivalencia a las secuencias infinitas
+
+00:32:05.989 --> 00:32:07.751
+de entrada a una máquina.
+
+00:32:07.771 --> 00:32:10.014
+¿Sí?
+
+00:32:10.034 --> 00:32:17.044
+¿Preguntas?
+
+00:32:17.064 --> 00:32:18.586
+Bien.
+
+00:32:18.606 --> 00:32:20.288
+Dentro de las máquinas de estado...
+
+00:32:21.128 --> 00:32:23.854
+se consideran dos clases de máquinas de
+estado.
+
+00:32:25.959 --> 00:32:27.101
+Están las llamadas
+
+00:32:29.126 --> 00:32:29.707
+máquinas
+
+00:32:31.712 --> 00:32:32.714
+o máquina de Millie
+
+00:32:36.743 --> 00:32:38.547
+y la máquina de Moore.
+
+00:32:51.790 --> 00:32:53.131
+La máquina de Millie
+
+00:32:58.677 --> 00:32:59.357
+define
+
+00:33:00.919 --> 00:33:04.242
+o especifica una máquina de estados a
+
+00:33:05.784 --> 00:33:07.205
+través de dos funciones
+
+00:33:12.030 --> 00:33:12.490
+que son
+
+00:33:17.355 --> 00:33:20.498
+la salida y es una función
+
+00:33:29.033 --> 00:33:29.193
+de
+
+00:33:32.697 --> 00:33:35.440
+la entrada x y el estado
+
+00:33:39.284 --> 00:33:39.504
+y
+
+00:33:40.986 --> 00:33:48.334
+e' es una función de la entrada y el
+estado, e' es el siguiente
+
+00:33:48.394 --> 00:33:53.740
+estado.
+
+00:33:53.760 --> 00:33:55.682
+Si quieren verlo de otra forma,
+
+00:33:56.101 --> 00:33:58.905
+Para especificar una máquina de estados,
+la
+
+00:34:00.206 --> 00:34:02.329
+máquina de Millie hace dos tablas,
+
+00:34:04.051 --> 00:34:08.577
+que son básicamente equivalentes a estas
+dos
+
+00:34:09.899 --> 00:34:10.580
+funciones.
+
+00:34:12.222 --> 00:34:14.605
+Una se llama tabla de salida.
+
+00:34:19.071 --> 00:34:24.117
+También se denomina tabla de transferencia
+o función de transferencia.
+
+00:34:26.122 --> 00:34:45.328
+y la otra es la tabla de transiciones.
+
+00:34:46.034 --> 00:34:47.495
+¿Por qué tenemos estas dos tablas?
+
+00:34:47.516 --> 00:34:53.642
+Estas dos tablas me van a alcanzar para
+especificar o para definir, modelar una
+
+00:34:53.722 --> 00:34:55.404
+cierta máquina de estados.
+
+00:34:55.704 --> 00:34:56.965
+En este caso, usando
+
+00:34:58.467 --> 00:34:59.988
+el concepto de máquina de mili.
+
+00:35:01.970 --> 00:35:06.194
+Porque en definitiva, como yo abstraje
+toda la historia pasada en el estado,
+
+00:35:09.738 --> 00:35:13.662
+lo que me va a interesar saber es, dado
+una cierta entrada
+
+00:35:14.148 --> 00:35:17.454
+que se presenta estando en un cierto
+estado,
+
+00:35:18.816 --> 00:35:23.424
+me va a interesar saber a qué estado
+siguiente voy a pasar, o sea, cuál va a
+
+00:35:23.544 --> 00:35:29.715
+ser a la siguiente clase de equivalencia
+que va a pertenecer todas las secuencias
+
+00:35:29.835 --> 00:35:33.321
+que pertenecen a esta clase de
+equivalencia cuando se muevan
+
+00:35:34.482 --> 00:35:39.387
+mediante un 0 o mediante un 1, que son las
+únicas dos posibles valores si tengo una
+
+00:35:39.407 --> 00:35:40.809
+sola entrada, si tengo un bit.
+
+00:35:41.430 --> 00:35:47.777
+Si tengo n bits de entrada se da la
+combinación 2 a la n posibles estados
+
+00:35:47.877 --> 00:35:54.204
+destino distintos para esa entrada, para
+esa combinación de entradas.
+
+00:35:55.285 --> 00:35:56.807
+Y lo otro que me va a interesar saber
+
+00:35:58.488 --> 00:36:01.612
+es cuál va a ser la salida de la máquina,
+porque dijimos la salida va a ser ahí
+
+00:36:01.672 --> 00:36:01.992
+misma
+
+00:36:03.234 --> 00:36:04.455
+y como abstraje
+
+00:36:04.874 --> 00:36:10.240
+En la clase de equivalencia y la salida
+pasa a depender solamente de la clase de
+
+00:36:10.260 --> 00:36:10.801
+equivalencia.
+
+00:36:13.383 --> 00:36:16.086
+Yo me voy moviendo en clase de
+equivalencia, que básicamente es moverme
+
+00:36:16.106 --> 00:36:22.133
+en el punto a partir del cual son
+equivalentes, y voy generando distintas
+
+00:36:22.193 --> 00:36:25.276
+salidas en función de las clases de
+equivalencia que voy recorriendo.
+
+00:36:28.540 --> 00:36:32.164
+Entonces, con esas dos funciones, esas dos
+tablas,
+
+00:36:33.798 --> 00:36:37.303
+voy a poder describir completamente el
+funcionamiento de la máquina.
+
+00:36:39.146 --> 00:36:40.408
+Una tabla que me va a decir
+
+00:36:41.610 --> 00:36:46.618
+cuál es la salida y una tabla que me va a
+decir cuál es el próximo estado.
+
+00:36:48.060 --> 00:36:52.987
+La tabla que me define cuál es la salida
+se llama tabla de salidas o tabla de
+
+00:36:53.087 --> 00:36:56.933
+transferencia o función de salida o
+función de transferencia, como quieran.
+
+00:36:56.953 --> 00:37:00.058
+Se especifica como tabla o se especifica
+como función.
+
+00:37:00.764 --> 00:37:06.312
+Y la que me dice a qué estado voy, cuál es
+el siguiente estado, es la tabla o función
+
+00:37:06.612 --> 00:37:08.455
+de transición, transiciones.
+
+00:37:09.656 --> 00:37:13.722
+Cómo hago la transición de un estado a
+otro.
+
+00:37:14.703 --> 00:37:21.112
+Las máquinas de Millie, sus tablas de
+salidas, o si quieren, las salidas
+
+00:37:21.212 --> 00:37:23.976
+dependen de la entrada y el estado,
+
+00:37:25.438 --> 00:37:29.544
+y las transiciones también dependen de las
+entradas y el estado, mientras que la
+
+00:37:29.624 --> 00:37:30.585
+máquina de Moore...
+
+00:37:32.270 --> 00:37:39.243
+La salida solamente depende del estado y
+la tabla de transiciones es la que depende
+
+00:37:39.264 --> 00:37:39.704
+de ambos.
+
+00:37:44.073 --> 00:37:45.856
+O sea, en las máquinas de Moore,
+
+00:37:48.722 --> 00:37:52.489
+la diferencia con las máquinas de Milley
+radica en que
+
+00:37:52.992 --> 00:37:59.061
+La de Moore, la función de salida no tiene
+como en consideración la entrada.
+
+00:37:59.742 --> 00:38:02.566
+La función de salida está definida
+solamente por el estado.
+
+00:38:04.268 --> 00:38:11.058
+En ambas, la transición, que parece
+lógico, depende de la entrada y del
+
+00:38:11.098 --> 00:38:11.358
+estado.
+
+00:38:16.385 --> 00:38:17.867
+Bien.
+
+00:38:17.887 --> 00:38:20.131
+¿Hasta qué hora se entendió más o menos?
+
+00:38:20.151 --> 00:38:20.451
+¿Sí?
+
+00:38:44.562 --> 00:38:51.752
+Bueno, una herramienta que es muy útil
+
+00:38:53.755 --> 00:38:54.175
+para
+
+00:38:56.078 --> 00:39:03.088
+especificar estas funciones, estas tablas
+de salida y de transiciones, o de
+
+00:39:03.548 --> 00:39:09.296
+transferencia y transiciones, son los
+denominados diagramas
+
+00:39:13.422 --> 00:39:14.063
+de estado.
+
+00:39:21.653 --> 00:39:26.379
+los diagramas de estado son una
+representación gráfica
+
+00:39:29.744 --> 00:39:30.945
+a través de un grafo
+
+00:39:33.589 --> 00:39:35.712
+de la máquina de estados
+
+00:39:37.474 --> 00:39:41.019
+y entonces en estos grafos voy a usar
+
+00:39:43.542 --> 00:39:47.087
+los círculos para representar los estados
+
+00:39:50.493 --> 00:39:56.982
+y los arcos de flecha con flecha para
+representar las transiciones.
+
+00:40:11.203 --> 00:40:19.395
+Y luego las transiciones van a tener
+asociado para las máquinas de Millie,
+
+00:40:19.415 --> 00:40:20.196
+para Millie,
+
+00:40:21.897 --> 00:40:28.687
+van a tener asociado las entradas que
+provocan la transición y las salidas
+
+00:40:29.168 --> 00:40:29.949
+que genera
+
+00:40:31.431 --> 00:40:36.839
+esa transición.
+
+00:40:36.859 --> 00:40:39.643
+Las de Moore van a tener asociado
+
+00:40:43.709 --> 00:40:44.691
+las salidas
+
+00:40:48.917 --> 00:40:49.558
+al estado.
+
+00:40:52.576 --> 00:40:53.818
+O sea, van a estar en ese estado.
+
+00:40:58.845 --> 00:40:59.746
+Y acá en las Moore
+
+00:41:01.589 --> 00:41:03.131
+van a estar solamente las entradas.
+
+00:41:05.955 --> 00:41:08.479
+Si quieren, para tenerlo completo, acá es
+Moore.
+
+00:41:16.711 --> 00:41:17.071
+O sea,
+
+00:41:19.295 --> 00:41:20.997
+asociado a las flechas...
+
+00:41:21.550 --> 00:41:22.311
+de transiciones,
+
+00:41:23.974 --> 00:41:27.899
+en las máquinas de Milley voy a tener que
+colocar el valor de las entradas que
+
+00:41:27.959 --> 00:41:32.426
+provoca la transición y el valor de las
+salidas que se generan.
+
+00:41:34.209 --> 00:41:38.315
+En las máquinas de Moore, en las
+transiciones, es decir, en las flechas, va
+
+00:41:38.355 --> 00:41:44.423
+solamente a las entradas y las salidas
+están asociadas a los círculos, a los
+
+00:41:44.484 --> 00:41:44.824
+estados.
+
+00:41:45.725 --> 00:41:49.751
+De ahí por qué se desprende de la
+definición misma de cada uno de los tipos
+
+00:41:49.771 --> 00:41:50.292
+de máquinas.
+
+00:42:09.155 --> 00:42:10.296
+Veamos con un ejemplo
+
+00:42:12.219 --> 00:42:16.804
+cómo usamos un diagrama de estados para
+representar una máquina de estados.
+
+00:42:19.567 --> 00:42:19.928
+Primero,
+
+00:42:21.149 --> 00:42:22.992
+y antes de continuar, una aclaración.
+
+00:42:23.372 --> 00:42:28.098
+En el curso siempre vamos a usar máquinas
+de mili.
+
+00:42:29.339 --> 00:42:29.640
+O
+
+00:42:30.941 --> 00:42:32.984
+sea, no nos van a preocupar máquinas de
+Moore.
+
+00:42:35.106 --> 00:42:36.748
+Aún en aquellos casos
+
+00:42:37.825 --> 00:42:41.893
+donde una máquina de Moore parezca ser la
+
+00:42:43.355 --> 00:42:47.323
+máquina más apropiada para encarar un
+problema particular que planteemos,
+
+00:42:48.565 --> 00:42:52.292
+nosotros siempre vamos a considerar
+máquinas de 1000.
+
+00:42:53.615 --> 00:42:54.817
+Segunda consideración.
+
+00:42:56.540 --> 00:42:59.225
+¿Se acuerdan que estamos trabajando
+siempre con circuitos secuenciales
+
+00:42:59.265 --> 00:43:00.728
+sincrónicos?
+
+00:43:02.446 --> 00:43:06.571
+La definición de máquina de Millie o
+máquina de Moore son independientes de si
+
+00:43:06.611 --> 00:43:07.793
+son sincrónicas o no.
+
+00:43:08.754 --> 00:43:11.378
+Pero nosotros vamos a trabajar siempre con
+máquinas sincrónicas.
+
+00:43:11.478 --> 00:43:12.179
+Con lo cual,
+
+00:43:13.721 --> 00:43:18.627
+lo que sucede en particular con las
+máquinas de Millie
+
+00:43:19.849 --> 00:43:27.338
+es que las salidas son solamente válidas
+en la transición en el flanco ascendente
+
+00:43:27.399 --> 00:43:27.959
+del reloj.
+
+00:43:29.201 --> 00:43:32.385
+Que es cuando se muestran los valores de
+entradas.
+
+00:43:33.850 --> 00:43:39.740
+¿Se acuerdan que en los circuitos
+sincrónicos las variables en general
+
+00:43:40.521 --> 00:43:45.550
+pueden tener variaciones en función de los
+retratos de propagación y todo lo demás?
+
+00:43:45.570 --> 00:43:50.078
+Bueno, por eso es que se dice que se
+establece un reloj, que se establece un
+
+00:43:50.218 --> 00:43:54.425
+flanco de reloj para sincronizar y por lo
+tanto todas las variables que se
+
+00:43:54.525 --> 00:43:57.951
+consideren son solamente válidas en los
+flancos de reloj.
+
+00:43:59.838 --> 00:44:04.544
+En las máquinas de Moore, como la salida
+depende del estado y el estado, vamos a
+
+00:44:04.564 --> 00:44:07.147
+ver dentro de un rato, se almacena en
+FIFLOPS,
+
+00:44:08.649 --> 00:44:14.576
+como que la salida es estable en todo el
+ciclo del reloj, porque está almacenado en
+
+00:44:14.676 --> 00:44:16.338
+el FIFLOPS.
+
+00:44:16.939 --> 00:44:22.465
+Eso podría permitir aplicarlo, o mejor
+dicho, ser, como decirles, más apropiado
+
+00:44:22.526 --> 00:44:24.067
+para ciertos problemas que vamos a
+plantear.
+
+00:44:24.228 --> 00:44:26.250
+Pero a nosotros no nos va a preocupar eso.
+
+00:44:26.990 --> 00:44:30.214
+vamos a considerar siempre máquinas de
+mili
+
+00:44:31.676 --> 00:44:35.922
+y en todo caso imaginarnos, pero no es
+serlo, pero imaginarnos que si precisamos
+
+00:44:35.942 --> 00:44:42.090
+que queden fijas las salidas en todo el
+ciclo reloj, lacheamos en un free flop
+
+00:44:42.110 --> 00:44:44.813
+adicional las salidas y listo.
+
+00:44:45.554 --> 00:44:51.462
+Y quedan fijas en un free flop tipo D. O
+sea, nos va a preocupar el problema de que
+
+00:44:51.813 --> 00:44:55.917
+La máquina de Milley implica que la salida
+solamente es válida en el franco
+
+00:44:55.957 --> 00:44:56.778
+ascendente del reloj.
+
+00:44:57.158 --> 00:44:58.399
+Nos despreocupamos del tema ese.
+
+00:44:59.600 --> 00:45:02.303
+¿Ok?
+
+00:45:02.323 --> 00:45:02.583
+Bien.
+
+00:45:03.264 --> 00:45:05.866
+Entonces, hagamos un ejemplo.
+
+00:45:08.789 --> 00:45:10.190
+Y vamos a hacer ese ejemplo.
+
+00:45:10.211 --> 00:45:13.894
+Vamos a construir... Vamos a hacer el
+revés.
+
+00:45:13.914 --> 00:45:15.075
+Vamos a construir la máquina
+
+00:45:16.737 --> 00:45:17.598
+que reconoce
+
+00:45:19.619 --> 00:45:20.200
+esta secuencia.
+
+00:45:24.398 --> 00:45:27.104
+No voy a generarla, la voy a reconocer.
+
+00:45:28.548 --> 00:45:30.873
+Voy a determinar si esa secuencia vino o
+no.
+
+00:45:34.361 --> 00:45:38.290
+O sea, voy a construir una máquina cuya
+salida va a ser cero, false,
+
+00:45:40.160 --> 00:45:44.265
+hasta que detecte que llegó la secuencia 0
+1 0 0 1.
+
+00:45:45.146 --> 00:45:49.132
+Y ahí, cuando detecta que vino el 1, el
+último 1 de esa secuencia, o sea, el
+
+00:45:49.152 --> 00:45:54.659
+último de los 5 bits, los 5 valores de
+entrada, ahí va a dar un 1 en la salida
+
+00:45:54.679 --> 00:46:01.528
+diciendo true, reconocí la secuencia.
+
+00:46:01.548 --> 00:46:01.608
+Ok.
+
+00:46:01.628 --> 00:46:04.552
+Bueno, entonces.
+
+00:46:04.572 --> 00:46:06.574
+Arranquemos con un estado, siempre, ¿no?
+
+00:46:06.855 --> 00:46:07.956
+Arrancamos con un estado.
+
+00:46:12.205 --> 00:46:19.154
+Ese primer estado que voy a considerar en
+mi análisis, ¿cuál
+
+00:46:19.254 --> 00:46:20.515
+sería ese primer estado?
+
+00:46:28.085 --> 00:46:32.771
+Es como un estado inicial, es como que
+todavía no arrancó la secuencia, si
+
+00:46:32.811 --> 00:46:37.456
+todavía la secuencia no arrancó, ¿qué es
+lo que yo estoy haciendo en verdad?
+
+00:46:37.476 --> 00:46:39.098
+¿Qué estoy esperando que pase?
+
+00:46:39.118 --> 00:46:40.440
+¿Qué estoy esperando que pase?
+
+00:46:42.783 --> 00:46:43.524
+¿Cuál entrada?
+
+00:46:45.125 --> 00:46:46.486
+El cero.
+
+00:46:46.506 --> 00:46:48.848
+Estoy esperando un cero.
+
+00:46:48.868 --> 00:46:49.729
+Entonces voy a ponerle
+
+00:46:52.712 --> 00:46:53.212
+espero
+
+00:46:56.896 --> 00:46:56.996
+cero.
+
+00:46:57.016 --> 00:46:59.258
+Le pongo el nombre espero cero al estado.
+
+00:46:59.978 --> 00:47:02.020
+Nadie me dijo que no puede usar nombres.
+
+00:47:02.040 --> 00:47:02.801
+Así que voy a usar el nombre.
+
+00:47:03.762 --> 00:47:04.462
+Bien mnemotécnico.
+
+00:47:04.823 --> 00:47:10.308
+El estado se llama espero cero.
+
+00:47:10.328 --> 00:47:10.428
+Bien.
+
+00:47:10.448 --> 00:47:10.748
+Bien.
+
+00:47:13.411 --> 00:47:14.132
+¿Qué pasa
+
+00:47:15.434 --> 00:47:20.361
+si estando en el estado espero cero, que
+es decir, estoy esperando que llegue un
+
+00:47:20.401 --> 00:47:21.703
+cero, llega un uno?
+
+00:47:26.530 --> 00:47:27.651
+Y me quedo ahí.
+
+00:47:27.671 --> 00:47:29.454
+Entonces voy a tener una transición
+
+00:47:31.196 --> 00:47:33.259
+que va del estado espero cero al
+
+00:47:35.162 --> 00:47:37.726
+propio estado espero cero.
+
+00:47:37.746 --> 00:47:40.169
+Esa transición va a ocurrir cuando la
+entrada es uno.
+
+00:47:40.189 --> 00:47:40.229
+¿Y
+
+00:47:41.571 --> 00:47:43.013
+qué salida tengo que dar?
+
+00:47:44.022 --> 00:47:44.423
+Cero.
+
+00:47:44.483 --> 00:47:49.890
+Tengo que dar un false, un falso, porque
+todavía la secuencia ni empezó.
+
+00:47:50.511 --> 00:47:53.916
+O sea, claramente no está la secuencia
+todavía.
+
+00:47:54.737 --> 00:47:55.178
+Perfecto.
+
+00:47:56.459 --> 00:48:00.265
+Bien, ¿qué pasa si estando en el estado de
+despedo cero, llega un cero?
+
+00:48:03.429 --> 00:48:07.936
+Tengo que pasar a un estado distinto,
+porque ahora ya llegó el primer cero de la
+
+00:48:07.956 --> 00:48:08.456
+secuencia.
+
+00:48:08.536 --> 00:48:10.339
+Con lo cual, estoy despegando otra cosa.
+
+00:48:10.419 --> 00:48:11.501
+Estoy despegando que llegue
+
+00:48:12.983 --> 00:48:13.303
+un uno.
+
+00:48:16.422 --> 00:48:20.789
+Lo que pasa es que ahora le cambio el
+nombre porque después se va a complicar,
+
+00:48:20.889 --> 00:48:23.774
+porque siempre va a ser 0 por un 1.
+
+00:48:25.176 --> 00:48:28.401
+Y entonces voy a ponerle, llegó el 0.
+
+00:48:32.387 --> 00:48:32.928
+Perfecto.
+
+00:48:33.729 --> 00:48:35.652
+Y acá estoy con 0.
+
+00:48:35.672 --> 00:48:38.236
+¿Y cuál sería la salida?
+
+00:48:39.779 --> 00:48:39.819
+0.
+
+00:48:39.839 --> 00:48:41.822
+Todavía la secuencia no se completó.
+
+00:48:45.059 --> 00:48:50.124
+Fíjense entonces, acá tenemos distintos
+elementos del diagrama de estado.
+
+00:48:50.304 --> 00:48:52.746
+Tengo los estados con su nombre,
+
+00:48:54.247 --> 00:48:59.953
+representados por círculos, las
+transiciones de estados entre un estado y
+
+00:49:00.073 --> 00:49:02.335
+otro o de un estado a sí mismo,
+
+00:49:04.397 --> 00:49:10.282
+asociados a la entrada que provoca esa
+transición y asociado a la salida que se
+
+00:49:10.302 --> 00:49:12.484
+da en esa transición.
+
+00:49:15.012 --> 00:49:22.043
+Y como analicé, y bueno analicé, me paré
+en ese determinado estado y dije ¿qué
+
+00:49:22.203 --> 00:49:23.746
+pasa si llega
+
+00:49:25.088 --> 00:49:26.249
+uno de los valores posibles?
+
+00:49:26.269 --> 00:49:29.595
+¿Qué pasa si llega el otro de los valores
+posibles?
+
+00:49:30.816 --> 00:49:34.482
+Si tuviera más entradas, si fueran por
+ejemplo dos variables booleanas de
+
+00:49:34.502 --> 00:49:35.063
+entrada,
+
+00:49:35.988 --> 00:49:42.696
+tendría cuatro casos posibles 00, 01, 10,
+11 y tendría que analizar las cuatro
+
+00:49:42.736 --> 00:49:46.380
+combinaciones posibles de valores de
+entradas para determinar qué pasaría en
+
+00:49:46.480 --> 00:49:47.001
+cada caso.
+
+00:49:47.802 --> 00:49:52.567
+Esto que estoy haciendo acá para una
+entrada de un solo bit se puede fácilmente
+
+00:49:53.088 --> 00:49:57.413
+extender a entradas de más bits, de n bits
+en general.
+
+00:49:57.433 --> 00:49:57.813
+Entonces
+
+00:50:00.156 --> 00:50:01.337
+el análisis es
+
+00:50:01.942 --> 00:50:07.468
+tratar en forma exhaustiva todas las
+combinaciones posibles de entradas que se
+
+00:50:07.548 --> 00:50:12.794
+pueden dar en un cierto estado y
+determinar a qué estado se pasa el
+
+00:50:12.894 --> 00:50:18.921
+siguiente tabla o función de transiciones
+y cuál es la salida que tengo que dar en
+
+00:50:19.001 --> 00:50:23.706
+ese caso, tabla de salida o función de
+transferencia.
+
+00:50:23.726 --> 00:50:24.547
+¿Ok?
+
+00:50:25.729 --> 00:50:28.432
+Hagamos lo mismo con el estado llegó cero.
+
+00:50:30.854 --> 00:50:31.375
+Bien.
+
+00:50:32.114 --> 00:50:34.817
+¿Qué pasa si llegó cero?
+
+00:50:34.837 --> 00:50:38.400
+Bueno, si llega cero de vuelta, ¿qué
+sucede?
+
+00:50:42.244 --> 00:50:45.147
+Bien, vuelvo al principio.
+
+00:50:51.673 --> 00:50:52.054
+Ahí
+
+00:50:53.335 --> 00:50:57.980
+las dos respuestas que ustedes dan, vuelvo
+al principio o me quedo esperando,
+
+00:50:59.341 --> 00:51:01.243
+son las dos en principio correctas.
+
+00:51:01.966 --> 00:51:04.329
+O sea, porque en realidad
+
+00:51:08.475 --> 00:51:14.363
+nadie me dijo que si no llegó, a partir de
+un cero que vino, si no llegó el uno
+
+00:51:14.423 --> 00:51:20.471
+enseguida, ese cero que vino no puede ser
+el comienzo de una nueva secuencia válida.
+
+00:51:21.332 --> 00:51:22.093
+Podría serlo.
+
+00:51:23.295 --> 00:51:28.001
+O capaz que mi definición de la máquina
+es, a partir de que yo la aprendo, si
+
+00:51:28.061 --> 00:51:31.185
+cualquier cosa que falle tiene que volver
+al principio y empezar a buscar el primer
+
+00:51:31.205 --> 00:51:31.686
+cero de vuelta.
+
+00:51:32.712 --> 00:51:37.818
+O sea que me como, entre comillas, ese
+cero que vino mal, no lo considero válido
+
+00:51:37.958 --> 00:51:38.359
+y listo.
+
+00:51:42.764 --> 00:51:43.765
+No sé, tomamos cualquiera.
+
+00:51:44.466 --> 00:51:46.649
+Agarremos y aceptemos que ese cero
+
+00:51:48.150 --> 00:51:48.771
+puede ser
+
+00:51:53.156 --> 00:51:55.659
+el inicio de una nueva secuencia válida.
+
+00:51:57.742 --> 00:51:58.703
+Y si viene un 1,
+
+00:52:01.467 --> 00:52:07.215
+Paso a otro estado que es el llegó 01.
+
+00:52:12.623 --> 00:52:15.547
+Bien.
+
+00:52:15.567 --> 00:52:20.514
+Esto ocurre si viene el 1 y la salida
+sigue siendo 0 todavía.
+
+00:52:23.238 --> 00:52:23.919
+¿Cómo seguimos?
+
+00:52:25.241 --> 00:52:28.065
+Bien, estando en llegó 01...
+
+00:52:28.332 --> 00:52:34.100
+También de vuelta, puede ser que llegue un
+0 o que llegue un 1.
+
+00:52:36.083 --> 00:52:38.646
+Lo que estoy esperando que llegue
+realmente es un 0.
+
+00:52:40.549 --> 00:52:47.919
+Entonces vamos a analizar primero el caso
+en que llegó efectivamente 0 1 0
+
+00:52:48.820 --> 00:52:56.030
+y me voy de aquí para acá con 0 y 0 de
+salida porque todavía la secuencia no está
+
+00:52:56.130 --> 00:52:56.871
+reconocida.
+
+00:52:59.045 --> 00:53:00.146
+Y si viene un 1,
+
+00:53:02.949 --> 00:53:07.214
+ahora sí vuelvo al inicio, como dice el
+compañero, porque no.
+
+00:53:08.416 --> 00:53:12.000
+Digamos, ese 1, yo dije que la secuencia
+de Kioro con C empieza en 0.
+
+00:53:13.141 --> 00:53:13.702
+No empieza en 1.
+
+00:53:14.423 --> 00:53:15.624
+Con lo cual ese 1 no es nada.
+
+00:53:15.844 --> 00:53:18.587
+Ese 1 es inválido e invalida lo que estoy
+haciendo.
+
+00:53:19.588 --> 00:53:20.129
+Perfecto.
+
+00:53:20.349 --> 00:53:26.797
+Si llegó un 1 acá, vuelvo al inicio y doy
+salida
+
+00:53:27.678 --> 00:53:27.938
+C.
+
+00:53:32.558 --> 00:53:39.285
+Bien, estando en llegó 0 1 0 puede suceder
+que venga un
+
+00:53:39.846 --> 00:53:40.366
+otro 0.
+
+00:53:40.406 --> 00:53:42.288
+En ese caso ¿qué va a suceder?
+
+00:53:43.770 --> 00:53:45.652
+Voy a avanzar a un nuevo estado
+
+00:53:47.234 --> 00:53:48.295
+que es llegó
+
+00:53:50.757 --> 00:53:54.682
+0 1 0 0 y esto es así
+
+00:53:56.383 --> 00:53:57.925
+con 0 y sigue siendo 0.
+
+00:54:02.883 --> 00:54:08.769
+Y en caso que venga un 1 estando en 0, 1,
+0 ¿qué sucede?
+
+00:54:10.831 --> 00:54:16.177
+También vuelvo al inicio porque eso es una
+secuencia no válida y tampoco puede ser el
+
+00:54:16.277 --> 00:54:22.984
+inicio de una válida.
+
+00:54:23.004 --> 00:54:23.565
+Con lo cual voy al inicio.
+
+00:54:23.605 --> 00:54:26.708
+Ya completé el análisis de llegó 0, 1, 0.
+
+00:54:26.968 --> 00:54:32.434
+Ahora tengo que ir a analizar el estado
+llegó 0, 1, 0, 0.
+
+00:54:33.562 --> 00:54:38.708
+Y ahí supongamos que llegó un 0.
+
+00:54:42.653 --> 00:54:43.935
+Yo estoy esperando que llegue
+
+00:54:45.316 --> 00:54:47.439
+un 1, pero llegó un 0.
+
+00:54:47.459 --> 00:54:54.427
+¿Qué hago?
+
+00:54:54.447 --> 00:54:54.587
+Ahí va.
+
+00:54:54.607 --> 00:54:55.629
+Nosotros dijimos,
+
+00:54:56.850 --> 00:55:00.835
+para ser coherentes con la definición que
+tomamos en el primer caso,
+
+00:55:01.591 --> 00:55:05.677
+Aceptamos que un 0 sea parte de la nueva
+secuencia
+
+00:55:07.480 --> 00:55:07.880
+válida.
+
+00:55:07.940 --> 00:55:09.703
+Con lo cual, si llega un 0,
+
+00:55:12.627 --> 00:55:14.410
+voy para ahí.
+
+00:55:14.430 --> 00:55:16.893
+Con salida 0 porque la secuencia es
+inválida.
+
+00:55:18.436 --> 00:55:24.945
+Y si llega un 1, ¿qué hago?
+
+00:55:24.965 --> 00:55:25.126
+Termina.
+
+00:55:25.146 --> 00:55:26.207
+¿Qué es terminar?
+
+00:55:26.327 --> 00:55:26.788
+Terminar.
+
+00:55:29.215 --> 00:55:33.021
+Vuelvo al principio porque en realidad yo
+quiero una máquina que me reconozca la
+
+00:55:33.061 --> 00:55:35.045
+secuencia en forma infinita.
+
+00:55:35.065 --> 00:55:38.991
+O sea, siempre que aparezca la quiero
+reconocer.
+
+00:55:39.953 --> 00:55:41.575
+No es la quiero reconocer una vez.
+
+00:55:42.016 --> 00:55:49.048
+Quizás faltó especificar en forma
+explícita eso, pero salvo que se
+
+00:55:49.148 --> 00:55:55.017
+diga explícitamente que quiero hacerlo una
+única vez, una sola vez, siempre voy a
+
+00:55:55.057 --> 00:55:55.999
+intentar
+
+00:55:56.367 --> 00:56:01.634
+Construir máquinas que sean cíclicas, o
+sea, hagan siempre lo mismo eternamente.
+
+00:56:03.015 --> 00:56:06.620
+Por lo cual, ¿dónde tengo que ir y qué
+valores tengo que poner en la salida?
+
+00:56:11.446 --> 00:56:15.271
+Voy al estado inicial que se llamaba
+espero cero.
+
+00:56:17.974 --> 00:56:24.062
+Y ahora es uno y doy uno en la salida
+porque reconocí la secuencia.
+
+00:56:45.068 --> 00:56:51.555
+Esto es un problema típico de máquinas de
+estados que se denomina, una máquina
+
+00:56:51.575 --> 00:56:56.580
+típica de máquinas de estado, o si quieren
+una máquina de estado típica, que se
+
+00:56:56.620 --> 00:56:58.442
+denomina reconocedor de secuencia.
+
+00:57:00.624 --> 00:57:04.328
+Porque el objetivo que tiene es reconocer
+una secuencia dada en una secuencia
+
+00:57:04.368 --> 00:57:06.010
+infinita de entradas, ¿no?
+
+00:57:06.030 --> 00:57:06.731
+Un cierto patrón.
+
+00:57:09.073 --> 00:57:09.233
+¿Ok?
+
+00:57:12.176 --> 00:57:13.658
+Y es una característica...
+
+00:57:16.017 --> 00:57:17.679
+De todo reconocer la secuencia,
+
+00:57:21.302 --> 00:57:24.445
+¿cuántos estados preciso para reconocer
+una secuencia?
+
+00:57:30.471 --> 00:57:35.656
+La misma cantidad que los bits del largo
+de la secuencia, los bits que tiene la
+
+00:57:35.696 --> 00:57:38.358
+secuencia.
+
+00:57:38.378 --> 00:57:43.543
+Fíjense en que la secuencia que quise
+reconocer en este caso tenía 5 bits.
+
+00:57:44.350 --> 00:57:46.913
+valores definidos 0 1 0 0 1
+
+00:57:49.275 --> 00:57:50.516
+y precisé 5 estados.
+
+00:57:51.718 --> 00:57:54.781
+Eso no es casual, es
+
+00:57:56.022 --> 00:58:01.548
+porque en definitiva para reconocer una
+secuencia yo tengo que acordarme de qué
+
+00:58:01.628 --> 00:58:02.929
+parte de la secuencia vino antes.
+
+00:58:04.631 --> 00:58:10.357
+Y eso es hasta que venga el último bit y
+tengo que tener un estado para que me
+
+00:58:10.497 --> 00:58:12.139
+quede esperando el primero de la
+secuencia.
+
+00:58:12.399 --> 00:58:13.480
+Entonces siempre tengo
+
+00:58:14.725 --> 00:58:22.575
+la misma cantidad de estados que de bits a
+reconocer en la secuencia.
+
+00:58:26.460 --> 00:58:31.006
+No, a ver, eso es una definición de
+semántica de la máquina.
+
+00:58:31.687 --> 00:58:33.749
+El compañero preguntó si todas
+
+00:58:35.391 --> 00:58:39.597
+las máquinas reconocidas de secuencias
+tienen la característica que pusimos acá,
+
+00:58:39.657 --> 00:58:43.602
+que no vuelven al principio cuando
+encuentran una secuencia inválida.
+
+00:58:43.868 --> 00:58:44.909
+Esa es una definición.
+
+00:58:46.071 --> 00:58:49.995
+Podríamos haber definido que sí, que
+volviera al principio porque entendíamos
+
+00:58:50.156 --> 00:58:55.062
+que cualquier apartamiento de la secuencia
+que estoy buscando significa borrar y
+
+00:58:55.122 --> 00:58:55.783
+empezar de vuelta.
+
+00:58:57.625 --> 00:59:03.993
+Aquí tomamos una definición un poco más
+laxa, que significa que se acepta
+
+00:59:04.834 --> 00:59:09.780
+que el bit que invalida una secuencia
+previa sea el comienzo de una nueva
+
+00:59:09.860 --> 00:59:11.682
+secuencia potencialmente válida.
+
+00:59:12.455 --> 00:59:17.840
+Con lo cual, no vuelvo al principio, sino
+que vuelvo al lugar donde eso, digamos, se
+
+00:59:17.860 --> 00:59:18.000
+da.
+
+00:59:18.020 --> 00:59:24.066
+¿Se entiende?
+
+00:59:24.086 --> 00:59:27.089
+¿Sí?
+
+00:59:27.109 --> 00:59:29.372
+Bien, ¿algunas preguntas de cómo se
+construye esto?
+
+00:59:41.383 --> 00:59:41.443
+Sí.
+
+00:59:41.463 --> 00:59:41.523
+No.
+
+00:59:41.543 --> 00:59:42.124
+No tiene por qué.
+
+00:59:43.049 --> 00:59:46.054
+A ver, acá se dio que justo,
+
+00:59:49.879 --> 00:59:53.906
+digamos, el bit, el valor que te define
+que llegó es distinto del inicial.
+
+00:59:53.946 --> 00:59:56.550
+Si acá fuera, por ejemplo, un 0, ¿no?
+
+00:59:57.451 --> 00:59:59.955
+Yo podría volver al segundo estado con
+salida 1.
+
+01:00:02.399 --> 01:00:02.519
+¿No?
+
+01:00:04.061 --> 01:00:09.850
+O sea, eso depende de cada máquina y no
+hay una regla general para eso, ¿no?
+
+01:00:19.904 --> 01:00:30.159
+Bien.
+
+01:00:30.179 --> 01:00:32.803
+Sí, claro.
+
+01:00:32.863 --> 01:00:33.183
+A ver.
+
+01:00:33.264 --> 01:00:34.445
+Esta es máquina de Millie.
+
+01:00:34.465 --> 01:00:38.311
+En la máquina de Millie la salida es vale
+1 en el flanco de reloj.
+
+01:00:39.353 --> 01:00:40.214
+Cuando hace la transición.
+
+01:00:41.235 --> 01:00:41.436
+¿Ok?
+
+01:00:43.679 --> 01:00:44.460
+Y solamente ahí.
+
+01:00:46.988 --> 01:00:47.829
+¿Por qué?
+
+01:00:47.849 --> 01:00:50.793
+Porque normalmente estamos en circuitos
+sincrónicos y en circuitos sincrónicos
+
+01:00:50.854 --> 01:00:55.460
+aseguran la validez de las variables
+solamente en el momento del flanco.
+
+01:00:57.984 --> 01:00:58.925
+Las máquinas de Moore,
+
+01:01:00.267 --> 01:01:04.253
+como dependen del estado de
+implementación, después vamos a ver, ahora
+
+01:01:04.313 --> 01:01:04.613
+no más,
+
+01:01:06.195 --> 01:01:10.582
+que vamos a usar free flop para eso, el
+free flop mantiene la salida durante todo
+
+01:01:10.622 --> 01:01:10.982
+el ciclo.
+
+01:01:11.843 --> 01:01:15.088
+Con lo cual, si la función de salida está
+hecha solamente sobre el estado...
+
+01:01:16.368 --> 01:01:18.490
+No cambia durante todo el ciclo del reloj.
+
+01:01:20.392 --> 01:01:23.656
+Pero eso, como dijimos hoy, no nos
+preocupa.
+
+01:01:23.676 --> 01:01:24.297
+Nos olvidamos.
+
+01:01:24.357 --> 01:01:34.708
+Esto es así.
+
+01:01:34.728 --> 01:01:36.210
+Tengan en cuenta que acá hicimos
+
+01:01:38.612 --> 01:01:39.734
+una máquina de
+
+01:01:42.116 --> 01:01:43.718
+mili.
+
+01:01:43.738 --> 01:01:45.700
+Esto es una máquina de mili, una máquina
+de Moore.
+
+01:01:46.507 --> 01:01:50.232
+Una máquina de Moore se diseña un poquito
+distinto, ¿no?
+
+01:01:50.252 --> 01:01:52.454
+Porque en la máquina de Moore uno tiene
+que pensar la salida,
+
+01:01:54.176 --> 01:01:54.297
+¿no?
+
+01:01:54.357 --> 01:01:57.420
+Porque el estado hace función de la
+salida, para la salida hace función del
+
+01:01:57.480 --> 01:01:57.781
+estado.
+
+01:01:58.762 --> 01:02:00.845
+Entonces, no podría
+
+01:02:02.947 --> 01:02:04.008
+ir con 1
+
+01:02:05.230 --> 01:02:08.914
+al mismo estado y en este estado tener una
+salida 0 y una salida 1.
+
+01:02:10.436 --> 01:02:12.739
+No, no podría, tendría que pensarlo
+distinto.
+
+01:02:15.583 --> 01:02:15.663
+¿Ok?
+
+01:02:15.683 --> 01:02:15.923
+¿Ok?
+
+01:02:19.598 --> 01:02:23.344
+Pero nuevamente, no se complican las
+máquinas de Moore.
+
+01:02:24.305 --> 01:02:26.789
+Nosotros en el curso máquinas de Milley y
+listo y otra cosa.
+
+01:02:28.572 --> 01:02:37.466
+No, nos olvidamos de eso.
+
+01:02:37.486 --> 01:02:37.827
+Bueno.
+
+01:03:07.810 --> 01:03:09.072
+Podría haberlo usado.
+
+01:03:09.152 --> 01:03:13.639
+Ustedes me dicen después igual.
+
+01:03:13.679 --> 01:03:14.340
+Los uso como
+
+01:03:15.682 --> 01:03:30.884
+banco de memoria.
+
+01:03:30.904 --> 01:03:31.725
+Entonces...
+
+01:03:39.215 --> 01:03:44.082
+dijimos que los circuitos secuenciales
+nosotros vamos a diseñarlos como máquinas
+
+01:03:44.122 --> 01:03:44.583
+de estado
+
+01:03:46.546 --> 01:03:48.409
+y por tanto vamos a pensar
+
+01:03:49.731 --> 01:03:51.994
+cómo implementamos esa máquina de estado
+
+01:03:54.177 --> 01:04:00.326
+y dijimos vamos a usar máquinas de mili y
+entonces la máquina de mili acabamos de
+
+01:04:00.487 --> 01:04:06.335
+definir que establece que la salida es una
+función de la entrada y el estado y
+
+01:04:07.617 --> 01:04:08.158
+que
+
+01:04:08.780 --> 01:04:13.224
+E', siendo E' el siguiente estado, es una
+función
+
+01:04:14.525 --> 01:04:18.969
+también de la entrada y el estado.
+
+01:04:18.989 --> 01:04:19.829
+Si lo llevamos
+
+01:04:22.512 --> 01:04:25.354
+a un modelo de máquina de mili sincrónica,
+
+01:04:26.735 --> 01:04:32.981
+donde entramos a tallar el reloj del
+sistema que sincroniza y los pedidos de
+
+01:04:33.001 --> 01:04:34.182
+reloj, podríamos decir
+
+01:04:36.223 --> 01:04:38.145
+que la salida de instante N...
+
+01:04:38.665 --> 01:04:39.546
+es igual
+
+01:04:42.271 --> 01:04:43.253
+a una función de
+
+01:04:45.476 --> 01:04:52.528
+la entrada en instante n y el estado en
+instante n, y que el estado en n
+
+01:04:52.889 --> 01:04:55.473
+más 1 es una función de
+
+01:04:59.059 --> 01:05:02.445
+la entrada en instante n y el estado en
+instante n.
+
+01:05:10.660 --> 01:05:14.123
+Si nosotros representamos esto como un
+diagrama de bloques
+
+01:05:16.145 --> 01:05:20.630
+tendríamos una caja negra que es la G
+
+01:05:22.071 --> 01:05:24.213
+que me da la Y
+
+01:05:26.896 --> 01:05:27.997
+a partir de la
+
+01:05:29.719 --> 01:05:29.739
+X
+
+01:05:32.241 --> 01:05:32.922
+y a partir
+
+01:05:35.224 --> 01:05:36.145
+del estado
+
+01:05:45.322 --> 01:05:48.766
+y tendríamos una caja negra H
+
+01:05:51.268 --> 01:05:51.849
+que me da
+
+01:06:02.720 --> 01:06:06.063
+el estado N más 1 a partir
+
+01:06:10.228 --> 01:06:12.510
+del mismo estado N
+
+01:06:13.452 --> 01:06:14.533
+y la misma entrada
+
+01:06:22.602 --> 01:06:22.703
+x.
+
+01:06:22.723 --> 01:06:23.343
+Ahora bien,
+
+01:06:26.407 --> 01:06:29.891
+para completar esto yo necesito algo
+
+01:06:32.634 --> 01:06:38.661
+más, porque yo tengo, tengo el estado
+siguiente calculado en función del estado
+
+01:06:38.681 --> 01:06:42.345
+actual, pero el estado siguiente, o sea,
+es el instante n más 1.
+
+01:06:43.574 --> 01:06:48.901
+¿Cómo hago para cuando llegue n más 1
+saber cuánto es el estado que se convirtió
+
+01:06:48.941 --> 01:06:52.245
+ahora en el actual para poder de vuelta
+aplicar las funciones?
+
+01:06:52.265 --> 01:06:56.571
+¿Qué necesito hacer con n más 1?
+
+01:06:57.812 --> 01:07:00.957
+Necesito memorizarlo, almacenarlo.
+
+01:07:00.977 --> 01:07:04.301
+Y por tanto, aquí necesito un bloque de
+memoria
+
+01:07:07.946 --> 01:07:11.370
+que me guarde el en más 1
+
+01:07:12.970 --> 01:07:28.985
+para convertirlo en el EN en la próxima
+vez.
+
+01:07:29.005 --> 01:07:31.568
+Y ahora pensando en términos de circuitos.
+
+01:07:31.588 --> 01:07:39.535
+¿Qué tipo de circuito
+
+01:07:39.886 --> 01:07:45.093
+Me genera una cierta salida en función de
+dos ciertas entradas en un cierto instante
+
+01:07:45.133 --> 01:07:59.771
+del tiempo n. ¿Eh?
+
+01:07:59.791 --> 01:08:00.532
+Flip flop jk.
+
+01:08:00.552 --> 01:08:02.295
+¿Le te parece?
+
+01:08:08.603 --> 01:08:08.723
+A ver.
+
+01:08:08.743 --> 01:08:08.863
+A ver.
+
+01:08:09.350 --> 01:08:10.131
+Esto que está acá.
+
+01:08:10.631 --> 01:08:13.994
+IN igual G de XN EN.
+
+01:08:14.234 --> 01:08:15.595
+¿Qué es esto que está acá?
+
+01:08:19.579 --> 01:08:20.419
+Es una función booleana.
+
+01:08:22.221 --> 01:08:26.785
+Que me dice una salida ahora en función de
+entradas ahora.
+
+01:08:28.206 --> 01:08:28.726
+Ningún problema.
+
+01:08:28.746 --> 01:08:30.288
+El tiempo no está en ningún lado.
+
+01:08:30.368 --> 01:08:31.068
+Está todo bárbaro.
+
+01:08:32.770 --> 01:08:37.314
+Entonces lo hago a través de un circuito
+combinatorio.
+
+01:08:37.934 --> 01:08:38.935
+O sea que esto que está acá.
+
+01:08:40.197 --> 01:08:41.499
+Es un circuito
+
+01:08:43.701 --> 01:08:44.142
+combinatorio.
+
+01:08:49.769 --> 01:08:50.831
+La función H,
+
+01:08:52.573 --> 01:08:54.235
+que me define el nuevo estado,
+
+01:09:00.783 --> 01:09:06.070
+en función del estado actual y la entrada
+actual, tiene la dificultad
+
+01:09:09.053 --> 01:09:15.420
+que lo que tengo a la izquierda es lo
+mismo que tengo en parte a la derecha,
+
+01:09:15.620 --> 01:09:17.862
+pero en un instante de tiempo posterior.
+
+01:09:18.022 --> 01:09:24.910
+Es un problema porque yo no tengo
+fácilmente forma de determinar algo a
+
+01:09:24.990 --> 01:09:26.391
+futuro en función de algo actual.
+
+01:09:29.014 --> 01:09:31.557
+Pero ese mismo problema ya lo tuvimos en
+un momento.
+
+01:09:33.779 --> 01:09:36.782
+Por ejemplo, cuando diseñamos los
+circuitos contadores,
+
+01:09:37.808 --> 01:09:39.290
+Nos enfrentamos a la misma situación.
+
+01:09:39.631 --> 01:09:46.282
+Nosotros teníamos los valores de Q en N
+más 1, o sea, los que queríamos llegar en
+
+01:09:46.382 --> 01:09:47.944
+función de los que teníamos ahora.
+
+01:09:47.964 --> 01:09:54.275
+¿Y qué hicimos para poder vincular esas
+variables que son la misma en momentos del
+
+01:09:54.375 --> 01:09:55.296
+tiempo distintos?
+
+01:10:00.164 --> 01:10:00.685
+¿Qué usamos?
+
+01:10:04.832 --> 01:10:05.132
+Usamos FIFLOPS.
+
+01:10:06.192 --> 01:10:12.360
+en particular usamos el flip-flop tipo D.
+Con lo cual yo voy a poner
+
+01:10:13.361 --> 01:10:17.366
+flip-flops.
+
+01:10:18.868 --> 01:10:23.434
+Puedo usar D, puedo usar MJK, lo mismo, no
+importa.
+
+01:10:23.454 --> 01:10:25.576
+Y esto, H, ¿qué pasa a ser?
+
+01:10:28.039 --> 01:10:30.883
+Pasa a ser un circuito combinatorio
+también.
+
+01:10:38.440 --> 01:10:43.384
+que en realidad no me da el EN más 1, sino
+que me da
+
+01:10:45.526 --> 01:10:50.211
+los valores de D, las entradas de
+afiflops, que necesito ahora para que
+
+01:10:50.351 --> 01:10:51.792
+guarden el próximo estado.
+
+01:10:51.812 --> 01:10:55.035
+¿No?
+
+01:10:55.055 --> 01:10:57.637
+Para que las salidas queden como el
+próximo estado.
+
+01:11:03.082 --> 01:11:06.085
+Entonces, en definitiva,
+
+01:11:09.507 --> 01:11:10.889
+Las máquinas de Mili
+
+01:11:16.075 --> 01:11:19.019
+se pueden implementar mediante Free Flops
+
+01:11:20.501 --> 01:11:21.882
+para almacenar el estado
+
+01:11:28.030 --> 01:11:29.972
+y circuitos combinatorios
+
+01:11:37.321 --> 01:11:38.603
+para implementar
+
+01:11:43.072 --> 01:11:44.314
+las
+
+01:11:45.716 --> 01:11:46.397
+funciones
+
+01:11:48.861 --> 01:11:49.602
+de salida y
+
+01:11:52.046 --> 01:11:52.787
+transiciones.
+
+01:11:56.874 --> 01:11:59.157
+O sea, la G y la H
+
+01:12:00.419 --> 01:12:02.863
+que estamos colocando aquí, en este
+diagrama de bloques.
+
+01:12:07.771 --> 01:12:10.615
+Si yo pongo flip-flops, guardo el estado
+en los flip-flops.
+
+01:12:11.455 --> 01:12:15.080
+Que es donde preciso memoria, donde
+interviene el tiempo.
+
+01:12:15.120 --> 01:12:21.968
+n más 1 y n. Y después las funciones g y h
+las implemento a través de circuitos
+
+01:12:22.008 --> 01:12:22.549
+combinatorios.
+
+01:12:22.609 --> 01:12:24.211
+Y son funciones booleanas.
+
+01:12:25.633 --> 01:12:30.298
+Que van a determinar no el estado
+siguiente, sino lo que tengo que colocar a
+
+01:12:30.318 --> 01:12:32.842
+la entrada de FIFLOC para obtener el
+estado siguiente.
+
+01:12:33.603 --> 01:12:36.666
+El mismo truco que usamos para los
+contadores.
+
+01:12:40.231 --> 01:12:41.192
+Entonces...
+
+01:12:42.421 --> 01:12:46.225
+Esto me va a permitir crear una
+metodología de
+
+01:12:51.870 --> 01:12:55.754
+diseño de circuitos secuenciales basados
+en máquinas de estado.
+
+01:12:58.457 --> 01:13:01.220
+Nosotros la denominamos la metodología del
+curso.
+
+01:13:02.341 --> 01:13:07.986
+Cuando ustedes en un programa de examen
+lean la letra, deberá utilizarse la
+
+01:13:08.026 --> 01:13:09.728
+metodología del curso
+
+01:13:10.298 --> 01:13:14.384
+Quiere decir que tienen que seguir la
+metodología que vamos a describir a
+
+01:13:14.704 --> 01:13:15.245
+continuación.
+
+01:13:18.870 --> 01:13:20.111
+Punto por punto.
+
+01:13:22.475 --> 01:13:30.806
+Y hasta vamos a aclarar qué se pueden
+saltear y qué no.
+
+01:13:30.826 --> 01:13:30.906
+¿Ok?
+
+01:13:30.926 --> 01:13:31.547
+Hay otra, sí.
+
+01:13:33.502 --> 01:13:38.767
+Como dije hoy, hacer diseño de circuitos
+secuenciales por máquina de estado no es
+
+01:13:38.827 --> 01:13:39.888
+la única forma de diseñar.
+
+01:13:40.669 --> 01:13:47.014
+Hay otras formas.
+
+01:13:47.034 --> 01:13:49.136
+Y cuando vas a una máquina de estado, como
+que caes en esto.
+
+01:13:49.356 --> 01:13:54.341
+O sea, capaz que podés hacer una variante,
+pero más o menos vas por acá, porque el
+
+01:13:54.421 --> 01:13:59.346
+primer paso de la metodología es
+especificar la máquina mediante una
+
+01:13:59.406 --> 01:14:02.108
+máquina de estados a través de su diagrama
+de estados.
+
+01:14:03.472 --> 01:14:08.119
+El primer paso del método es hacer el
+diagrama
+
+01:14:21.758 --> 01:14:22.239
+de estado de la máquina.
+
+01:14:22.259 --> 01:14:25.944
+Ustedes en las notas del curso van a leer
+que este paso es opcional.
+
+01:14:27.306 --> 01:14:30.731
+Mentira.
+
+01:14:30.751 --> 01:14:31.572
+Están mal las notas.
+
+01:14:33.661 --> 01:14:36.986
+Este paso no es opcional.
+
+01:14:37.006 --> 01:14:38.528
+¿Y por qué no es opcional?
+
+01:14:39.990 --> 01:14:41.913
+En realidad es un consejo que es opcional.
+
+01:14:44.317 --> 01:14:46.861
+Lo que tienen de bueno siempre los métodos
+gráficos es
+
+01:14:48.683 --> 01:14:55.454
+que son métodos que tienden a reducir los
+errores que uno comete al
+
+01:14:55.834 --> 01:14:56.816
+especificar cosas.
+
+01:14:58.298 --> 01:14:58.638
+¿Por qué?
+
+01:14:58.758 --> 01:15:03.145
+Porque la visualización gráfica en general
+
+01:15:04.154 --> 01:15:08.099
+permite detectar situaciones que es más
+difícil
+
+01:15:09.721 --> 01:15:11.923
+en otras formas de expresión.
+
+01:15:13.846 --> 01:15:16.689
+Porque este diagrama de estados, en
+realidad, si ustedes
+
+01:15:18.692 --> 01:15:19.413
+lo piensan,
+
+01:15:21.675 --> 01:15:28.744
+es equivalente al segundo punto que es
+hacer la llamada tabla de estados.
+
+01:15:33.517 --> 01:15:35.980
+la tabla de estados es una tabla
+
+01:15:37.421 --> 01:15:44.329
+que para cada estado con su nombre y cada
+combinación de entradas me dice cuál es el
+
+01:15:44.429 --> 01:15:46.631
+próximo estado y me dice cuál es la salida
+
+01:15:48.973 --> 01:15:55.721
+es una tabla que tiene todos los estados
+para cada estado tiene todas combinaciones
+
+01:15:55.801 --> 01:15:59.885
+posibles de entrada y para cada
+combinación de estado y entrada
+
+01:16:00.045 --> 01:16:01.667
+combinación de entradas me dice
+
+01:16:02.103 --> 01:16:04.406
+el próximo estado y me dice la salida.
+
+01:16:06.890 --> 01:16:11.015
+Hacer un dibujo, un flujo, un grafo
+
+01:16:12.537 --> 01:16:13.419
+o hacer una tabla
+
+01:16:15.201 --> 01:16:15.722
+es lo mismo.
+
+01:16:17.084 --> 01:16:17.825
+O sea, desde el punto de vista
+
+01:16:19.066 --> 01:16:22.811
+formal de especificación se puede usar
+cualquiera de los dos.
+
+01:16:25.575 --> 01:16:28.299
+Lo que nosotros decimos es que
+
+01:16:29.621 --> 01:16:31.924
+es más fácil cometer errores
+
+01:16:33.473 --> 01:16:36.077
+en la tabla que comete errores
+
+01:16:37.319 --> 01:16:38.180
+en hacer el diagrama.
+
+01:16:38.621 --> 01:16:40.223
+O sea, es más fácil equivocarse.
+
+01:16:42.166 --> 01:16:42.407
+¿Por qué?
+
+01:16:42.447 --> 01:16:42.847
+¿Qué pasa?
+
+01:16:42.907 --> 01:16:48.836
+Cuando uno hace análisis con el diagrama,
+fácilmente detecta las cosas estas.
+
+01:16:49.037 --> 01:16:53.864
+Ah, voy al principio o voy al que estaba
+antes porque es lo mismo, porque yo dije
+
+01:16:53.924 --> 01:16:54.445
+que no sé qué.
+
+01:16:54.906 --> 01:16:57.810
+Si lo pongo en tabla, me empieza a
+perder...
+
+01:16:58.651 --> 01:17:02.395
+y especialmente cuando tengo, no sé,
+siete, ocho estados, ya no sé ni dónde
+
+01:17:02.415 --> 01:17:04.878
+estoy, en qué fila estoy, entonces me
+confundo.
+
+01:17:05.399 --> 01:17:08.843
+Si veo el dibujo, ah, no, acá no, esta
+transición que hice acá, en realidad
+
+01:17:08.883 --> 01:17:09.884
+tendría que haberla hecho para acá.
+
+01:17:11.145 --> 01:17:15.310
+Entonces, es un camino más seguro para no
+cometer errores.
+
+01:17:17.172 --> 01:17:22.058
+Y se los aconsejamos fuertemente a tal
+punto que es obligatorio y listo.
+
+01:17:27.384 --> 01:17:27.564
+Se acabó.
+
+01:17:27.584 --> 01:17:27.684
+Chao.
+
+01:17:27.704 --> 01:17:28.185
+Pero bueno.
+
+01:17:28.587 --> 01:17:30.250
+Lo que viene a continuación, que es
+
+01:17:31.932 --> 01:17:36.119
+los siguientes pasos para llegar a
+construir el circuito, van a ser
+
+01:17:36.179 --> 01:17:37.120
+tabulares.
+
+01:17:38.142 --> 01:17:42.729
+Porque si pensamos en construir circuitos,
+¿en qué estamos pensando en particular?
+
+01:17:43.751 --> 01:17:47.336
+Ustedes para construir un circuito
+combinatorio, ¿qué precisan?
+
+01:17:47.356 --> 01:17:48.057
+La tabla de verdad.
+
+01:17:48.237 --> 01:17:49.239
+O sea, precisan tablas.
+
+01:17:50.180 --> 01:17:56.991
+Entonces, bueno, ahora a partir del punto
+2 de metodología, voy a empezar a...
+
+01:17:58.152 --> 01:17:59.514
+Tratar de aproximarme a
+
+01:18:01.236 --> 01:18:02.037
+las tablas de verdad.
+
+01:18:02.057 --> 01:18:05.382
+O sea, llegar a algo que pueda llegar a un
+circuito, que pueda implementarlo.
+
+01:18:07.164 --> 01:18:13.112
+Entonces, el punto 2 es pasar del grama de
+estados a la tabla de estados, que es
+
+01:18:13.152 --> 01:18:14.294
+absolutamente equivalente.
+
+01:18:14.594 --> 01:18:15.736
+Simplemente hacerlo prolijito.
+
+01:18:16.597 --> 01:18:20.122
+Para cada estado que yo considere, poner
+la tabla, poner la combinación de
+
+01:18:20.142 --> 01:18:24.428
+entradas, hacia dónde fui, a salidas, todo
+baroro, tabulo y listo.
+
+01:18:26.310 --> 01:18:27.552
+El siguiente paso...
+
+01:18:29.776 --> 01:18:31.220
+es codificar
+
+01:18:34.410 --> 01:18:34.992
+estados,
+
+01:18:38.723 --> 01:18:39.305
+entradas
+
+01:18:43.157 --> 01:18:43.819
+y salidas.
+
+01:19:00.252 --> 01:19:05.299
+Y acá, a ver, el ejemplo que hicimos
+recién,
+
+01:19:07.883 --> 01:19:09.686
+nosotros a los estados les pusimos nombre
+y
+
+01:19:11.528 --> 01:19:16.355
+la entrada como era un 0, un 1, no le
+pusimos un nombre, o sea, ni una etiqueta.
+
+01:19:16.495 --> 01:19:21.102
+Dijimos 0 y 1 y listo, y la salida, de
+hecho, ya la codificamos porque dijimos
+
+01:19:21.543 --> 01:19:23.325
+falso o verdadero y ya pusimos 0, 1.
+
+01:19:24.827 --> 01:19:27.631
+Pero ese trabajo hay que hacerlo en forma
+explícita porque yo podría haber hecho el
+
+01:19:27.651 --> 01:19:30.175
+diagrama de estado todo con letras, todo
+con
+
+01:19:30.695 --> 01:19:32.958
+viene un cero,
+
+01:19:34.581 --> 01:19:35.702
+viene un uno,
+
+01:19:37.264 --> 01:19:42.452
+ill, false, doy como salía false, falso, o
+doy como salía verdadero.
+
+01:19:42.632 --> 01:19:43.794
+O de hecho es eso.
+
+01:19:43.814 --> 01:19:49.842
+En el paso tres de metodología, yo tengo
+que codificar, ¿por qué?
+
+01:19:49.862 --> 01:19:53.828
+Bueno, porque voy a construir circuitos,
+voy a construir circuitos que se basan en
+
+01:19:54.449 --> 01:19:56.312
+ceros y unos y por tanto necesito
+
+01:19:58.895 --> 01:19:59.436
+tener
+
+01:20:01.255 --> 01:20:04.261
+códigos binarios que me representen esos
+objetos.
+
+01:20:04.281 --> 01:20:05.604
+¿Qué son cuáles?
+
+01:20:06.145 --> 01:20:09.792
+Los estados, todos los que tengo.
+
+01:20:09.812 --> 01:20:10.613
+Las entradas.
+
+01:20:12.357 --> 01:20:15.483
+Cuando tengo un bit de entrada, parece
+bastante obvio el sistema de codificación.
+
+01:20:15.503 --> 01:20:20.853
+Cuando tengo múltiples, o sea, tengo
+muchos valores de variedades posibles,
+
+01:20:21.294 --> 01:20:23.719
+capaz que se me complique un poco, pero
+siempre es elegir
+
+01:20:24.442 --> 01:20:28.386
+la mínima cantidad de bits que necesito
+para poder representar, para poder
+
+01:20:28.466 --> 01:20:32.991
+codificar todas las posibles entradas que
+tengo y lo mismo para hacer con todas las
+
+01:20:33.071 --> 01:20:36.014
+posibles salidas que tengo.
+
+01:20:36.034 --> 01:20:42.441
+Entonces.
+
+01:20:42.461 --> 01:20:45.344
+Hecho eso, de alguna forma.
+
+01:20:47.746 --> 01:20:48.888
+Queda determinado.
+
+01:20:49.508 --> 01:20:53.993
+Podríamos llamarlo el paso 4, a ver si lo
+pusimos así separado o no.
+
+01:20:55.357 --> 01:20:55.817
+Sí.
+
+01:20:58.120 --> 01:20:58.640
+El paso 4,
+
+01:21:01.203 --> 01:21:03.085
+que es un resultado directo
+
+01:21:04.867 --> 01:21:12.194
+de lo que hice en el paso 3 con los
+estados, es determino
+
+01:21:13.456 --> 01:21:13.936
+número
+
+01:21:16.158 --> 01:21:19.622
+de feedflops.
+
+01:21:19.642 --> 01:21:20.703
+¿Y el número de feedflops
+
+01:21:21.964 --> 01:21:22.765
+cuál va a ser?
+
+01:21:26.440 --> 01:21:30.764
+¿Cuál piensan ustedes que es el número de
+feedflops que yo voy a utilizar en la
+
+01:21:30.844 --> 01:21:31.245
+máquina?
+
+01:21:35.389 --> 01:21:38.352
+¿De dónde se desprende el número de
+feedflops?
+
+01:21:38.372 --> 01:21:42.316
+¿La cantidad de?
+
+01:21:42.336 --> 01:21:42.977
+Efectivamente.
+
+01:21:44.678 --> 01:21:48.562
+La cantidad de bits que necesite para
+codificar
+
+01:21:49.844 --> 01:21:54.068
+todos los estados posibles que me llevó a
+definir la máquina que estoy construyendo.
+
+01:22:00.038 --> 01:22:04.743
+que normalmente aquí vamos a considerar
+sistemas de codificación mínimos.
+
+01:22:04.763 --> 01:22:09.008
+O sea, voy a usar la mínima cantidad de
+bits, no quiero ni redundancia ni nada.
+
+01:22:09.549 --> 01:22:10.270
+Mínima cantidad de bits.
+
+01:22:13.333 --> 01:22:17.858
+Por ejemplo, el ejemplo que vimos hace un
+rato, teníamos ¿cuántos estados?
+
+01:22:20.942 --> 01:22:24.065
+Cinco estados, ¿no?
+
+01:22:24.085 --> 01:22:28.510
+Si tengo cinco estados, ¿cuántos bits
+preciso para codificar cinco estados?
+
+01:22:32.337 --> 01:22:32.537
+¿5?
+
+01:22:32.557 --> 01:22:32.838
+3
+
+01:22:35.442 --> 01:22:38.327
+bits.
+
+01:22:38.347 --> 01:22:38.427
+¿No?
+
+01:22:38.447 --> 01:22:43.535
+Es porque va de 000, 001, 010, 011, 100 y
+101.
+
+01:22:46.560 --> 01:22:46.940
+Lo más normal, ¿no?
+
+01:22:46.960 --> 01:22:47.621
+Perdón, de 0 a 4.
+
+01:22:48.222 --> 01:22:50.185
+El último 0 es 100.
+
+01:22:50.205 --> 01:22:50.566
+¿OK?
+
+01:22:59.020 --> 01:22:59.340
+Bien.
+
+01:23:04.889 --> 01:23:06.431
+El paso 5 es
+
+01:23:08.534 --> 01:23:09.275
+transformar
+
+01:23:15.044 --> 01:23:16.225
+la tabla de estados
+
+01:23:21.453 --> 01:23:22.454
+en lo que llamamos
+
+01:23:25.318 --> 01:23:25.839
+tabla
+
+01:23:27.261 --> 01:23:28.383
+de transiciones y
+
+01:23:32.709 --> 01:23:33.310
+salidas.
+
+01:23:35.720 --> 01:23:43.008
+Esto básicamente es tomar la tabla de
+estados y reemplazar los nombres,
+
+01:23:43.048 --> 01:23:47.452
+las etiquetas que usé para los estados,
+para las entradas y para las salidas, por
+
+01:23:47.512 --> 01:23:49.134
+la codificación binaria que corresponde.
+
+01:23:49.955 --> 01:23:50.235
+Es eso.
+
+01:23:51.336 --> 01:23:56.342
+La tabla de transiciones y salidas no es
+nada más que la transformación de la tabla
+
+01:23:56.382 --> 01:23:57.903
+de estados utilizando la
+
+01:23:59.445 --> 01:24:04.410
+codificación que elegí para los estados,
+las entradas y las salidas.
+
+01:24:10.145 --> 01:24:16.553
+El tema es que esa tabla de transiciones
+de estados va a seguir hablando de próximo
+
+01:24:16.994 --> 01:24:17.474
+estado.
+
+01:24:19.597 --> 01:24:20.218
+Va a tener
+
+01:24:21.740 --> 01:24:25.184
+unas variables que son básicamente
+
+01:24:26.406 --> 01:24:32.533
+donde se almacena el valor del estado y el
+estado está almacenado en un free flop,
+
+01:24:32.553 --> 01:24:36.118
+con lo cual van a ser en definitiva las
+salidas del free flop.
+
+01:24:37.617 --> 01:24:42.105
+van a estar en el instante n y también en
+el instante n más 1.
+
+01:24:45.170 --> 01:24:46.192
+Yo necesito tablas de verdad.
+
+01:24:47.194 --> 01:24:50.299
+Las tablas de verdad no pueden estar en
+instantes del tiempo distintos.
+
+01:24:52.142 --> 01:24:55.909
+¿Qué tengo que hacer que ya hicimos en el
+caso del contador?
+
+01:24:55.929 --> 01:25:01.819
+¿Cómo puedo pasar de tablas que están
+
+01:25:02.491 --> 01:25:08.178
+vinculando variables, la misma variable en
+distintos momentos del tiempo, que en este
+
+01:25:08.258 --> 01:25:13.444
+caso son salidas de un flip-flop, ¿cómo
+puedo hacer para pasar a tablas que estén
+
+01:25:13.504 --> 01:25:15.467
+las variables en el mismo instante de
+tiempo?
+
+01:25:20.152 --> 01:25:22.956
+Utilizo la ecuación de los flip-flops.
+
+01:25:22.976 --> 01:25:24.718
+Entonces, el paso 6...
+
+01:26:01.334 --> 01:26:02.936
+Lo otro que va a pasar aquí,
+
+01:26:09.727 --> 01:26:17.258
+que se puede hacer en este mismo paso,
+
+01:26:17.278 --> 01:26:20.663
+porque si yo utilizo las ecuaciones de
+FIFLOPS para llevar al mismo instante de
+
+01:26:20.743 --> 01:26:25.190
+tiempo, voy a convertir la tabla de
+transiciones y salidas en algo bastante
+
+01:26:25.290 --> 01:26:29.316
+parecido a las tablas de verdad que
+preciso.
+
+01:26:31.237 --> 01:26:36.223
+¿Pero qué puede pasar que de hecho ya nos
+pasó cuando hicimos el contador aquel?
+
+01:26:36.243 --> 01:26:41.689
+¿Qué nos pasó?
+
+01:26:41.709 --> 01:26:47.516
+Bien, si me cuidé la codificación de los
+estados, y acá lo puedo ya, la tabla de
+
+01:26:47.596 --> 01:26:49.418
+transición y salidas, hacerla ya ordenada.
+
+01:26:50.579 --> 01:26:52.862
+Pero lo que sí va a pasar potencialmente
+es
+
+01:26:54.263 --> 01:26:59.269
+que me queden algunas combinaciones de
+entrada o algunas combinaciones...
+
+01:27:00.498 --> 01:27:02.041
+de
+
+01:27:03.384 --> 01:27:08.293
+codificación de estados o de codificación
+de entradas que no se den.
+
+01:27:09.275 --> 01:27:16.048
+O sea que si tengo cinco estados y uso
+tres bits para representar, va a haber
+
+01:27:16.188 --> 01:27:21.098
+tres combinaciones de ceros y unos que
+codifican el estado que no van a
+
+01:27:21.138 --> 01:27:22.641
+representar estados reales.
+
+01:27:23.768 --> 01:27:26.091
+Y algo parecido me podría parecer con las
+entradas.
+
+01:27:26.151 --> 01:27:30.277
+En el ejemplo que vimos hasta ahora no se
+da porque hay una solo bit.
+
+01:27:30.297 --> 01:27:31.059
+No hay chance.
+
+01:27:31.219 --> 01:27:33.322
+Pero después vamos a ver ejemplos donde se
+puede dar eso.
+
+01:27:34.584 --> 01:27:36.386
+Y entonces aquí lo que tengo que hacer es
+
+01:27:38.309 --> 01:27:38.990
+completar
+
+01:27:44.318 --> 01:27:46.120
+con estados o
+
+01:27:48.103 --> 01:27:48.704
+entradas
+
+01:27:51.288 --> 01:27:52.189
+inexistentes.
+
+01:28:03.712 --> 01:28:05.134
+Una cosa importante aquí
+
+01:28:07.176 --> 01:28:07.757
+de señalar
+
+01:28:08.998 --> 01:28:13.063
+es que el concepto de entrada inexistente
+se puede dar por dos motivos.
+
+01:28:14.745 --> 01:28:20.812
+Uno es porque tengo, por ejemplo, tres
+valores posibles de entrada
+
+01:28:22.253 --> 01:28:25.537
+y usé dos bits para codificar los tres
+valores posibles de entrada, con lo cual
+
+01:28:25.877 --> 01:28:29.181
+hay una combinación del código binario que
+no se usa.
+
+01:28:30.683 --> 01:28:32.605
+Pero también puede pasarme
+
+01:28:32.905 --> 01:28:35.308
+que por ciertas restricciones físicas o
+
+01:28:36.849 --> 01:28:39.512
+lógicas de la máquina que estoy
+construyendo,
+
+01:28:41.134 --> 01:28:47.000
+una combinación, un código no se pueda dar
+en un cierto estado y sí se puede dar en
+
+01:28:47.081 --> 01:28:47.641
+otros estados.
+
+01:28:49.864 --> 01:28:53.187
+Esos también se consiguen inexistentes
+porque no van a estar en la tabla de
+
+01:28:53.207 --> 01:28:56.571
+estados y como no van a estar en la tabla
+de estados porque no son físicamente
+
+01:28:56.711 --> 01:28:57.512
+posibles,
+
+01:28:59.618 --> 01:29:02.661
+no van a estar en la tabla de
+transiciones, pero sí tienen que estar
+
+01:29:03.582 --> 01:29:06.284
+cuando transforme eso en las tablas de
+verdad.
+
+01:29:07.685 --> 01:29:25.261
+Todo esto lleva a tener las tablas de
+verdad.
+
+01:29:25.281 --> 01:29:28.444
+Y el objetivo de tener las tablas de
+verdad
+
+01:29:29.690 --> 01:29:30.191
+¿Cuál es?
+
+01:29:30.771 --> 01:29:31.872
+Parece bastante evidente.
+
+01:29:33.434 --> 01:29:37.918
+Hacer diagrama de Carnot para encontrar
+expresiones mínimas.
+
+01:29:40.361 --> 01:29:42.343
+Entonces ahora minimizo
+
+01:29:46.447 --> 01:29:47.128
+por Carnot
+
+01:29:51.853 --> 01:29:56.878
+y tengo expresiones mínimas.
+
+01:30:05.313 --> 01:30:08.678
+Y el último punto de la metodología, ¿cuál
+es?
+
+01:30:10.600 --> 01:30:15.908
+Dibujar el circuito.
+
+01:30:15.928 --> 01:30:19.773
+Si tienen soldado y estaño, la pueden
+también ya implementar.
+
+01:30:28.726 --> 01:30:31.810
+También se puede hacer en protoboard sin
+necesidad de tener que soldar nada.
+
+01:30:45.914 --> 01:30:57.772
+Sí.
+
+01:30:57.792 --> 01:30:58.152
+A ver.
+
+01:31:00.235 --> 01:31:00.976
+Por ejemplo.
+
+01:31:06.304 --> 01:31:10.150
+Suponete que estás...
+
+01:31:12.307 --> 01:31:17.595
+No sé, a ver, haciendo el control de un
+lavarropas.
+
+01:31:19.238 --> 01:31:19.598
+Que
+
+01:31:22.843 --> 01:31:28.492
+estás haciendo un programa para manejar la
+válvula de entrada de agua y que gire el
+
+01:31:28.552 --> 01:31:32.037
+motor y todo lo demás en función de lo que
+eligió la persona, ¿no?
+
+01:31:32.455 --> 01:31:33.376
+Y decís, bueno,
+
+01:31:36.862 --> 01:31:41.208
+por ejemplo, tengo un sensor de
+temperatura para saber si el agua llegó a
+
+01:31:41.609 --> 01:31:42.631
+una temperatura adecuada.
+
+01:31:44.053 --> 01:31:46.777
+Bien, hasta que yo no prenda el
+calefactor, la
+
+01:31:48.339 --> 01:31:51.564
+temperatura en realidad no me importa
+cuánto vale porque no tiene sentido.
+
+01:31:51.765 --> 01:31:52.986
+O sea, cuando estoy entrando el agua
+
+01:31:54.409 --> 01:31:58.615
+y antes que haya llenado el tanque de la
+lavarropa para empezar a calentar el agua,
+
+01:31:59.067 --> 01:32:02.870
+No tiene sentido que yo me pregunte la
+temperatura del agua, ¿para qué la quiero?
+
+01:32:03.511 --> 01:32:04.192
+Me es indiferente.
+
+01:32:05.673 --> 01:32:07.094
+¿Entiende?
+
+01:32:07.114 --> 01:32:14.341
+Entonces, en ese caso vas a tener entradas
+que van a estar en la combinación
+
+01:32:14.561 --> 01:32:14.781
+de
+
+01:32:16.083 --> 01:32:17.143
+códigos posibles
+
+01:32:19.165 --> 01:32:23.269
+que van a valer en un cierto momento, sí,
+o sea, en algún momento te va a importar
+
+01:32:23.449 --> 01:32:26.492
+la entrada temperatura, pero acá no te va
+a importar.
+
+01:32:27.417 --> 01:32:30.701
+Te va a dar lo mismo para cualquier valor
+de entrada de temperatura.
+
+01:32:30.761 --> 01:32:34.025
+Entonces, en realidad, más que inexistente
+es indiferente.
+
+01:32:34.045 --> 01:32:34.465
+Capaz.
+
+01:32:34.485 --> 01:32:35.847
+Capaz que el término me equivoco.
+
+01:32:36.888 --> 01:32:44.276
+Inexistente capaz es medio extremista como
+concepto para el ejemplo de entradas.
+
+01:32:45.178 --> 01:32:47.801
+Son entradas o indiferentes o que no se
+pueden dar.
+
+01:32:48.702 --> 01:32:54.048
+Además de las que por codificación no
+existen.
+
+01:32:54.068 --> 01:32:54.268
+¿Sí?
+
+01:32:59.125 --> 01:32:59.706
+¿Más preguntas?
+
+01:33:00.808 --> 01:33:04.373
+¿Se entendió?
+
+01:33:04.393 --> 01:33:09.140
+Bueno, vamos a intentar aplicar esta
+metodología que acabamos de... Ah, perdón.
+
+01:33:09.821 --> 01:33:11.003
+Faltaba decirles
+
+01:33:12.505 --> 01:33:14.989
+que de todo esto se puede saltear.
+
+01:33:18.634 --> 01:33:24.964
+La tabla que se pueden saltear o el paso
+que se pueden saltear es el 5.
+
+01:33:28.775 --> 01:33:35.003
+El 5, o sea, es relativamente sencillo
+pasar de la tabla de estados a las tablas
+
+01:33:35.063 --> 01:33:35.504
+de verdad.
+
+01:33:37.587 --> 01:33:44.656
+En particular, cuando usamos Free Flops
+tipo D. Cuando
+
+01:33:44.716 --> 01:33:46.699
+usamos Free Flop JK,
+
+01:33:49.542 --> 01:33:53.347
+yo le sugiero no saltearse el paso 5 de
+esta metodología.
+
+01:33:53.828 --> 01:33:57.533
+O sea, no saltearse la construcción de la
+tabla de transiciones y salidas.
+
+01:33:59.588 --> 01:34:04.215
+¿Por qué?
+
+01:34:04.235 --> 01:34:10.183
+Porque imaginarse cómo se codifica y cómo
+logro que esa codificación funcione con el
+
+01:34:10.204 --> 01:34:14.390
+fisiótipo JK para pasar al siguiente
+estado, las dos cosas mentalmente
+
+01:34:15.672 --> 01:34:16.272
+no es fácil.
+
+01:34:17.795 --> 01:34:22.481
+Con el fisiótipo D es un boleto, porque
+básicamente lo que uno tiene que pensar es
+
+01:34:22.522 --> 01:34:23.803
+que el D tiene que valer el Q.
+
+01:34:24.484 --> 01:34:28.330
+O sea, el D es el Q de más uno, o sea que
+pongo el código binario
+
+01:34:29.170 --> 01:34:31.552
+del estado que quiero ir y ya es el D.
+
+01:34:33.374 --> 01:34:39.540
+Pero en el JK eso no, porque yo tengo dos
+entradas JK que van a ser combinaciones de
+
+01:34:39.560 --> 01:34:40.941
+0, 1 y X.
+
+01:34:42.743 --> 01:34:49.689
+Y pensar las dos cosas, qué combinación de
+0, 1 y X en cada J y K me lleva al valor
+
+01:34:49.770 --> 01:34:52.912
+que quiero, depende del valor en que
+vengo.
+
+01:34:53.513 --> 01:34:58.738
+Entonces tengo que pensar de dónde vengo,
+a dónde voy y qué voy a usar
+
+01:34:59.917 --> 01:35:03.702
+Para mí ya son demasiadas cosas para
+hacerlo mental.
+
+01:35:04.744 --> 01:35:14.097
+Se puede, pero la probabilidad que le
+erren sube fuertemente.
+
+01:35:14.117 --> 01:35:19.866
+Entonces, mi consejo, ustedes lo toman o
+lo dejan, porque lo que sí siempre
+
+01:35:19.906 --> 01:35:24.372
+aceptamos es que te podés saltear el paso
+5, eso es una regla.
+
+01:35:25.212 --> 01:35:30.340
+Pero mi consejo es que no lo hagan si
+están trabajando o si les pedimos que
+
+01:35:30.400 --> 01:35:31.121
+trabajen con
+
+01:35:32.483 --> 01:35:40.755
+Fishlops
+
+01:35:40.775 --> 01:35:40.836
+JK.
+
+01:35:40.856 --> 01:35:41.116
+¿Se entiende?
+
+01:35:41.136 --> 01:35:41.216
+¿Sí?
+
+01:35:41.236 --> 01:35:44.661
+Bueno, tratemos de aplicar esta
+metodología, estaba diciendo, al ejemplo
+
+01:35:44.681 --> 01:35:45.803
+que vimos recién.
+
+01:35:56.228 --> 01:35:59.371
+No voy a repetir el diagrama de estados
+porque ya lo hicimos.
+
+01:35:59.471 --> 01:36:04.016
+Si ustedes lo tienen por ahí seguramente
+dibujado.
+
+01:36:05.057 --> 01:36:07.620
+Vamos a arrancar en el punto 2 entonces.
+
+01:36:07.920 --> 01:36:13.425
+Ya suponemos que el diagrama de estados es
+esa máquina que hicimos, ese diagrama con
+
+01:36:13.445 --> 01:36:14.186
+5 estados.
+
+01:36:14.226 --> 01:36:16.589
+Se reconoce de secuencia 0 1 0 0 1.
+
+01:36:18.350 --> 01:36:21.353
+Y entonces ahora voy a armar la tabla de
+estados.
+
+01:36:21.534 --> 01:36:22.194
+Paso 2.
+
+01:36:22.875 --> 01:36:23.856
+Tabla de estados.
+
+01:36:29.337 --> 01:36:30.179
+Entonces,
+
+01:36:35.028 --> 01:36:35.829
+estado actual,
+
+01:36:38.935 --> 01:36:39.496
+entrada,
+
+01:36:42.963 --> 01:36:43.925
+próximo estado,
+
+01:36:49.996 --> 01:36:50.417
+salida.
+
+01:37:05.568 --> 01:37:07.851
+Estado actual dijimos espero
+
+01:37:14.100 --> 01:37:14.140
+0.
+
+01:37:14.160 --> 01:37:17.685
+Las entradas posibles son 0 o 1.
+
+01:37:27.198 --> 01:37:30.923
+Para entrada 0 el próximo estado es
+
+01:37:34.047 --> 01:37:34.528
+llegó 0.
+
+01:37:35.116 --> 01:37:36.518
+Y la salida es cero.
+
+01:37:37.840 --> 01:37:42.126
+Para la entrada uno dijimos que nos
+quedábamos en el mismo estado, ¿verdad?
+
+01:37:42.146 --> 01:37:42.627
+Esperando.
+
+01:37:43.768 --> 01:37:49.396
+Espero cero.
+
+01:37:49.416 --> 01:37:49.737
+Con salida cero.
+
+01:37:49.757 --> 01:37:52.020
+Ahora paso al estado llegó
+
+01:37:54.404 --> 01:37:56.346
+el cero.
+
+01:37:56.366 --> 01:38:01.073
+Nuevamente voy a tener la entrada en cero,
+la entrada en uno.
+
+01:38:04.445 --> 01:38:11.394
+Para la entrada en cero, ¿qué estaba
+esperando en este
+
+01:38:11.454 --> 01:38:12.154
+momento?
+
+01:38:12.174 --> 01:38:14.437
+Llegó el cero y estaba esperando que
+llegara el uno, ¿no?
+
+01:38:14.457 --> 01:38:15.378
+Llegaba el primer uno.
+
+01:38:15.398 --> 01:38:21.606
+Por lo tanto, si llega un cero, dijimos
+que adoptábamos el criterio de quedarnos
+
+01:38:21.626 --> 01:38:26.132
+en el mismo lugar porque asumíamos que ese
+cero podía ser el comienzo de una nueva
+
+01:38:26.192 --> 01:38:26.672
+secuencia.
+
+01:38:27.313 --> 01:38:31.398
+Entonces quedó y llegó cero.
+
+01:38:31.418 --> 01:38:33.000
+Con salida cero.
+
+01:38:33.352 --> 01:38:35.835
+Si viene el 1, voy al estado
+
+01:38:37.197 --> 01:38:40.160
+llegó 01 con salida C.
+
+01:38:42.323 --> 01:38:45.026
+El estado llegó 01.
+
+01:38:48.870 --> 01:38:49.691
+También tiene
+
+01:38:51.774 --> 01:38:53.215
+el 0 y el 1.
+
+01:38:56.079 --> 01:38:59.663
+Si viene un 0, vamos al llegó 01.
+
+01:39:00.925 --> 01:39:08.181
+0 1 0 con salida 0 y si viene un 1 dijimos
+que volvíamos al principio
+
+01:39:08.301 --> 01:39:08.461
+verdad
+
+01:39:10.466 --> 01:39:13.292
+o sea vuelvo a espero 0
+
+01:39:15.938 --> 01:39:16.639
+con 0
+
+01:39:36.768 --> 01:39:40.071
+Vamos entonces a continuar la tabla acá.
+
+01:39:40.792 --> 01:39:43.154
+Y es...
+
+01:39:43.174 --> 01:39:43.594
+Llegó
+
+01:39:45.216 --> 01:39:46.837
+0, 1, 0.
+
+01:39:56.066 --> 01:39:58.068
+Entrada 0, entrada 1.
+
+01:39:58.108 --> 01:40:00.470
+Llegó 0, 1, 0.
+
+01:40:00.610 --> 01:40:01.271
+Entrada 0.
+
+01:40:01.551 --> 01:40:03.973
+Voy al siguiente estado que es...
+
+01:40:04.696 --> 01:40:06.859
+0, 1, 0, 0.
+
+01:40:07.220 --> 01:40:07.660
+Salida 0.
+
+01:40:07.680 --> 01:40:08.802
+Sigue 1.
+
+01:40:09.924 --> 01:40:10.925
+Vamos al principio.
+
+01:40:15.072 --> 01:40:15.773
+Salida 0.
+
+01:40:17.736 --> 01:40:20.900
+Y finalmente si estamos en estado
+
+01:40:22.302 --> 01:40:24.946
+llegó 0, 1, 0, 0.
+
+01:40:33.079 --> 01:40:33.299
+Esto sobró.
+
+01:40:33.319 --> 01:40:33.960
+Vamos a tener
+
+01:40:34.345 --> 01:40:35.568
+La entrada 0
+
+01:40:37.372 --> 01:40:39.095
+me lleva a llego 0
+
+01:40:40.759 --> 01:40:41.721
+con salida 0.
+
+01:40:42.182 --> 01:40:46.652
+Y la entrada 1 me lleva al espero 0 al
+principio
+
+01:40:47.975 --> 01:40:49.097
+con salida 1.
+
+01:41:17.444 --> 01:41:19.046
+¿Acá estamos?
+
+01:41:19.066 --> 01:41:26.174
+¿Sí?
+
+01:41:26.194 --> 01:41:27.055
+¿Cuál era el paso 3?
+
+01:41:34.564 --> 01:41:35.205
+Codificar.
+
+01:41:36.126 --> 01:41:38.829
+Efectivamente, el paso 3 era codificar.
+
+01:41:39.930 --> 01:41:43.414
+Bueno, acá parece que las entradas y las
+salidas tienen una codificación inmediata
+
+01:41:43.514 --> 01:41:45.797
+porque ya las habíamos codificado.
+
+01:41:47.279 --> 01:41:49.942
+La entrada es 0 o 1 y la salida es 0 o 1.
+
+01:41:50.983 --> 01:41:56.929
+Lo único que me queda codificar es el
+estado, los estados.
+
+01:41:56.989 --> 01:42:02.394
+Como dijimos hoy, tenemos 5 estados
+posibles, por lo tanto precisamos 3 bits.
+
+01:42:03.636 --> 01:42:04.396
+Y codificamos
+
+01:42:05.818 --> 01:42:07.900
+lineal nomás, para no complicar.
+
+01:42:10.182 --> 01:42:12.024
+Espero 0 es el 0.
+
+01:42:13.025 --> 01:42:13.866
+0, 0.
+
+01:42:15.628 --> 01:42:16.729
+Llegó 0.
+
+01:42:17.857 --> 01:42:19.639
+Es el 001.
+
+01:42:22.281 --> 01:42:27.226
+Llegó 01 es el 010.
+
+01:42:29.888 --> 01:42:30.289
+Llegó
+
+01:42:32.311 --> 01:42:34.252
+010 es
+
+01:42:35.514 --> 01:42:37.015
+el 011.
+
+01:42:37.415 --> 01:42:38.036
+Y llegó
+
+01:42:40.158 --> 01:42:44.522
+0100 es el 100.
+
+01:42:57.563 --> 01:43:02.129
+Bien.
+
+01:43:02.149 --> 01:43:06.395
+Paso 4, bastante trivial, porque ya lo
+hicimos de alguna forma.
+
+01:43:13.545 --> 01:43:15.488
+Es, hizo 3 freeflops.
+
+01:43:32.613 --> 01:43:34.655
+Y ya que estamos, vamos a complicarlo un
+poquito.
+
+01:43:36.477 --> 01:43:37.899
+Así hacemos todos los pasos.
+
+01:43:39.020 --> 01:43:40.802
+Vamos a usar Free Flop JK.
+
+01:43:43.505 --> 01:43:53.357
+Ya que
+
+01:43:53.377 --> 01:43:53.537
+estamos.
+
+01:43:53.557 --> 01:43:54.939
+Creo que nos vamos a aburrir de sacar,
+¿no?
+
+01:43:54.959 --> 01:43:56.861
+Pero hacemos alguno más y
+
+01:43:59.804 --> 01:44:01.506
+este fin de semana se dedican
+
+01:44:02.060 --> 01:44:05.224
+Como previo al clásico hacer diagrama de
+Carnot, va a estar divertidísimo.
+
+01:44:08.789 --> 01:44:11.273
+Bien.
+
+01:44:11.293 --> 01:44:16.620
+Ahora tenemos que transformar la tabla de
+estados, paso 5, en la tabla de
+
+01:44:16.720 --> 01:44:21.066
+transiciones y salidas, que es aplicar la
+codificación a la
+
+01:44:23.169 --> 01:44:23.930
+tabla de estado.
+
+01:44:28.876 --> 01:44:30.058
+Y entonces...
+
+01:44:32.333 --> 01:44:33.274
+Vamos a poner
+
+01:44:36.720 --> 01:44:41.427
+Q2 en N, Q1 en N,
+
+01:44:42.929 --> 01:44:45.172
+Q0 en N, que es el estado.
+
+01:44:47.936 --> 01:44:50.160
+Voy a poner la entrada E.
+
+01:44:52.443 --> 01:44:58.392
+Voy a poner Q2 en N más 1, Q1 en N más 1.
+
+01:44:58.945 --> 01:45:02.288
+q0n1 que es el próximo estado y
+
+01:45:03.809 --> 01:45:06.512
+voy a poner s que es la salida
+
+01:45:09.174 --> 01:45:12.957
+y entonces acá tengo estado espero cero
+que es
+
+01:45:14.919 --> 01:45:17.501
+habíamos dicho teníamos esto
+
+01:45:19.083 --> 01:45:26.089
+y esto 0 1 acá tengo 0 0 0 acá iba
+
+01:45:26.309 --> 01:45:28.851
+al 0 0
+
+01:45:29.354 --> 01:45:33.221
+1, acá va al 0, 0, 0, 0,
+
+01:45:44.461 --> 01:45:44.501
+0.
+
+01:45:44.521 --> 01:45:49.270
+1, 2, 3, 4, 5.
+
+01:45:55.358 --> 01:45:58.002
+Bien, acá vamos a poner el estado 0, 0, 1.
+
+01:45:58.663 --> 01:46:00.706
+Acá el 0, 1, 0.
+
+01:46:01.447 --> 01:46:02.889
+Acá el 0, 1, 1.
+
+01:46:03.069 --> 01:46:05.854
+Acá el estado 1, 0, 0.
+
+01:46:05.914 --> 01:46:12.003
+Acá siempre va 0, 1, 0, 1, 0, 1, 0, 1.
+
+01:46:12.023 --> 01:46:14.987
+Después, ya tengo medio lejos, pero es...
+
+01:46:15.946 --> 01:46:23.156
+Este llegó 0, si llega otro 0 me quedo en
+el mismo que es 0, 0, 1, salida
+
+01:46:23.296 --> 01:46:23.617
+0.
+
+01:46:24.277 --> 01:46:27.642
+Si llegó al 1 voy al siguiente con salida
+0.
+
+01:46:28.403 --> 01:46:35.833
+Estando en el 0, 1, 0 estoy esperando un
+1, o sea que esto me queda...
+
+01:46:35.853 --> 01:46:37.436
+No, estoy esperando un 0, ¿no?
+
+01:46:40.380 --> 01:46:41.141
+Sí.
+
+01:46:41.181 --> 01:46:44.265
+Entonces si llega al 0 voy al siguiente...
+
+01:46:44.347 --> 01:46:46.330
+Y si no, me voy al principio.
+
+01:46:47.992 --> 01:46:48.874
+Ambos con cero.
+
+01:46:49.775 --> 01:46:52.138
+Este es 0, 0, 0, 1, 1.
+
+01:46:53.520 --> 01:46:58.047
+Si llegó un cero, voy al siguiente.
+
+01:47:02.153 --> 01:47:03.976
+Y si no, me voy al principio.
+
+01:47:06.219 --> 01:47:06.860
+Ambos con cero.
+
+01:47:09.524 --> 01:47:10.405
+Perdón, no.
+
+01:47:13.321 --> 01:47:15.687
+Voy al siguiente o voy al principio.
+
+01:47:15.707 --> 01:47:15.968
+Ese sí.
+
+01:47:17.211 --> 01:47:17.732
+Este sí.
+
+01:47:17.852 --> 01:47:21.662
+Si viene un 0, me voy al segundo, que es
+el 001.
+
+01:47:23.907 --> 01:47:24.429
+Con 0.
+
+01:47:24.669 --> 01:47:28.579
+Y si viene un 1, voy al principio, pero
+con salida 1.
+
+01:48:14.240 --> 01:48:15.401
+Bien, y ahora
+
+01:48:17.945 --> 01:48:20.188
+vamos a generar
+
+01:48:30.521 --> 01:48:31.782
+las tablas de
+
+01:48:33.585 --> 01:48:34.185
+verdad, ¿no?
+
+01:48:34.205 --> 01:48:37.289
+Porque ya pasé por el paso 5, voy al paso
+6.
+
+01:48:40.533 --> 01:48:43.437
+Y el paso 6, el objetivo es generar tabla.
+
+01:48:44.648 --> 01:48:45.249
+q2
+
+01:48:46.911 --> 01:48:50.615
+en n q1 en n q0 en n
+
+01:48:52.917 --> 01:48:54.019
+la entrada en n
+
+01:48:58.043 --> 01:49:01.407
+j2 en n
+
+01:49:03.630 --> 01:49:05.111
+k2 en n
+
+01:49:06.914 --> 01:49:08.535
+j1 en n
+
+01:49:10.017 --> 01:49:11.719
+k1 en n
+
+01:49:13.032 --> 01:49:15.076
+J0 en N.
+
+01:49:16.840 --> 01:49:21.851
+K0 en N. Y la salida en N.
+
+01:49:23.976 --> 01:49:28.105
+O sea, voy a tener algo que está siempre
+en el mismo instante de tiempo N.
+
+01:49:39.695 --> 01:49:47.082
+Y aquí voy a tener 0,
+
+01:49:47.102 --> 01:49:48.824
+0, 0.
+
+01:49:49.104 --> 01:49:52.387
+0, 0, 0, 1.
+
+01:49:52.408 --> 01:49:58.013
+0, 0, 0.
+
+01:49:58.033 --> 01:49:58.273
+Perdón.
+
+01:49:58.894 --> 01:50:00.936
+1, 0.
+
+01:50:00.956 --> 01:50:02.778
+0, 0, 1, 1.
+
+01:50:02.798 --> 01:50:06.141
+0, 1, 0.
+
+01:50:09.344 --> 01:50:10.605
+1 0 0 1
+
+01:50:12.247 --> 01:50:18.954
+1 1 1 0 0 0 1 0 0
+
+01:50:19.375 --> 01:50:26.662
+1 1 0 1 0 1 0 1 0
+
+01:50:26.682 --> 01:50:35.672
+1 1 1 0
+
+01:50:36.344 --> 01:50:43.197
+0, 1, 1, 0, 1, 1, 1,
+
+01:50:44.819 --> 01:50:45.721
+me faltó 1, ¿no?
+
+01:50:52.694 --> 01:50:56.541
+1, 2, 3, 4, 5, 6, ah, sí, me faltó 1.
+
+01:50:56.561 --> 01:50:57.963
+Sí, me faltó acá.
+
+01:50:57.984 --> 01:50:58.825
+Vamos de vuelta.
+
+01:51:01.353 --> 01:51:06.220
+Acá me faltó el 10 y el 010.
+
+01:51:07.602 --> 01:51:13.891
+Acá sí voy al 011, 011, 100, 100, 101,
+101, 101,
+
+01:51:16.114 --> 01:51:25.707
+no.
+
+01:51:26.767 --> 01:51:27.988
+1, 1, 0.
+
+01:51:28.128 --> 01:51:30.070
+1, 1, 0, 0.
+
+01:51:30.090 --> 01:51:34.154
+1, 1, 0, 1.
+
+01:51:34.895 --> 01:51:37.317
+Y ahora sigo el 1, 1, 1, 0.
+
+01:51:38.278 --> 01:51:41.681
+Y 1, 1, 1, 1.
+
+01:51:41.701 --> 01:51:47.186
+1, 2, 3, 4, 5, 6, 7, 8.
+
+01:51:47.447 --> 01:51:47.907
+Perfecto.
+
+01:51:49.188 --> 01:51:53.112
+Tengo entonces todas las combinaciones
+posibles
+
+01:51:54.205 --> 01:51:55.527
+Porque esto ya es tabla de verdad.
+
+01:51:55.867 --> 01:51:58.931
+O sea, tengo que considerar todos los
+códigos binarios posibles, los sentados.
+
+01:51:58.951 --> 01:52:02.955
+Y bueno, en este caso los códigos binarios
+de las entradas son 0, 1, nada más.
+
+01:52:05.899 --> 01:52:11.205
+Bien, y ahora tengo que definir, aplicando
+la ecuación del flip flop JK, tengo que
+
+01:52:11.305 --> 01:52:15.350
+decir qué valores preciso colocar en J y K
+
+01:52:16.832 --> 01:52:18.654
+para lograr el Q2
+
+01:52:20.056 --> 01:52:21.057
+N más 1.
+
+01:52:22.387 --> 01:52:26.272
+el 1 y 1 para el q1 n más 1 y el
+
+01:52:27.915 --> 01:52:29.957
+j0 y el k0 para el
+
+01:52:31.419 --> 01:52:32.962
+q0 n más 1.
+
+01:52:34.323 --> 01:52:36.667
+Y para saber qué valores tengo que poner
+
+01:52:38.209 --> 01:52:43.276
+vamos a pensar un minuto en cómo es la
+ecuación del flip-flop jk y cómo es la
+
+01:52:43.356 --> 01:52:44.738
+tabla de verdad del j y k.
+
+01:52:46.480 --> 01:52:47.141
+Se acuerdan que
+
+01:52:51.247 --> 01:52:51.347
+j y k
+
+01:52:54.044 --> 01:53:00.751
+en n y n más 1 si era 0, 0, 0, 1, 1, 0 y
+1, 1
+
+01:53:01.612 --> 01:53:01.912
+era
+
+01:53:04.395 --> 01:53:04.615
+qn.
+
+01:53:05.897 --> 01:53:10.882
+Este era el 0, este el 1 y este el
+cunegado.
+
+01:53:17.509 --> 01:53:21.874
+No le erré porque yo siempre le erro en la
+mitad acá, en el medio le erro.
+
+01:53:36.569 --> 01:53:36.970
+Bien,
+
+01:53:38.953 --> 01:53:39.674
+entonces
+
+01:53:43.360 --> 01:53:44.122
+fíjense
+
+01:53:46.366 --> 01:53:47.227
+que si yo tengo
+
+01:53:49.711 --> 01:53:49.932
+qn
+
+01:53:52.977 --> 01:53:58.606
+y quiero ir a qn más 1, si yo tengo 0 en
+qn y quiero ir
+
+01:54:00.109 --> 01:54:02.593
+a 0 en qn más 1,
+
+01:54:04.683 --> 01:54:07.146
+¿Qué valores de J y K me sirven?
+
+01:54:15.475 --> 01:54:17.998
+Me sirven 0, 0 porque queda lo mismo.
+
+01:54:18.818 --> 01:54:22.643
+Y me sirven 0, 1 porque me lleva a 0.
+
+01:54:23.884 --> 01:54:31.993
+Entonces, lo que importa, ¿qué es?
+
+01:54:32.013 --> 01:54:33.154
+Que J valga 0, ¿no?
+
+01:54:34.248 --> 01:54:35.269
+Si J vale 0,
+
+01:54:36.511 --> 01:54:41.957
+en realidad no me importa el valor de K y
+yo tengo siempre lo que quiero.
+
+01:54:43.479 --> 01:54:45.561
+Si quiero pasar de 0 a 1,
+
+01:54:47.303 --> 01:54:54.311
+si quiero pasar de Q0 a 1, me sirve 1,
+
+01:54:54.331 --> 01:54:54.751
+0
+
+01:54:56.433 --> 01:54:57.855
+y me sirve 1, 1.
+
+01:54:59.197 --> 01:55:03.141
+Porque 1, 1 me hace cambiar Q por QnE.
+
+01:55:03.577 --> 01:55:10.324
+por q barra con lo cual si estaba en 0
+pasa a 1 entonces me sirve 1
+
+01:55:10.665 --> 01:55:16.751
+a 0 y 1 a 1 con lo cual me sirve que j
+valga 1 y no me importa cuando valga x
+
+01:55:21.336 --> 01:55:26.602
+si estoy en 1 y quiero ir a 0 o si estoy
+en 1 y quiero ir a 1 hago un razonamiento
+
+01:55:26.702 --> 01:55:27.983
+parecido y digo
+
+01:55:29.445 --> 01:55:32.588
+si estoy en 1 y quiero ir a 0 si voy a 0
+
+01:55:32.888 --> 01:55:35.370
+Puedo ir poniendo 0, 0.
+
+01:55:35.791 --> 01:55:37.612
+Perdón, 0, 1.
+
+01:55:37.632 --> 01:55:39.774
+O puedo ir poniendo 1, 1.
+
+01:55:39.875 --> 01:55:43.238
+Porque 1, 1 niega al 1 y lo convierte en
+0.
+
+01:55:43.258 --> 01:55:47.542
+Y 0, 1 pone 0.
+
+01:55:48.863 --> 01:55:50.004
+Entonces son estos dos.
+
+01:55:50.504 --> 01:55:51.726
+El 0, 1 y el 1, 1.
+
+01:55:51.746 --> 01:55:53.007
+¿Qué es lo que importa?
+
+01:55:54.188 --> 01:55:54.308
+Que
+
+01:55:56.010 --> 01:55:56.750
+K valga 1.
+
+01:55:57.091 --> 01:55:59.593
+No me importa el valor de J y que un 1 en
+K.
+
+01:56:01.194 --> 01:56:01.815
+Y para...
+
+01:56:02.150 --> 01:56:08.178
+Ir de 1, o sea, quedarme en 1, en realidad
+me sirve el 0,0 porque queda igual.
+
+01:56:09.080 --> 01:56:11.223
+O me sirve el 1,0 porque
+
+01:56:12.865 --> 01:56:14.007
+va a 1 forzado.
+
+01:56:14.708 --> 01:56:17.211
+Entonces, no me importa cuánto valga j,
+
+01:56:18.753 --> 01:56:22.278
+mientras que cal valga 0, consigo el
+efecto.
+
+01:56:22.298 --> 01:56:27.886
+¿Por qué usé este racionamiento?
+
+01:56:31.752 --> 01:56:32.072
+A ver.
+
+01:56:32.255 --> 01:56:35.979
+Se los pregunto a ustedes, ¿por qué les
+parece que use este razonamiento y arme
+
+01:56:36.019 --> 01:56:38.702
+esa tablita de JK al revés?
+
+01:56:38.722 --> 01:56:38.862
+¿No?
+
+01:56:39.343 --> 01:56:42.406
+Como de dónde quiero, de dónde sale, de
+dónde quiero ir y qué tengo que poner.
+
+01:56:52.778 --> 01:56:53.779
+Para poder convertir la tabla, la tabla de
+tablas.
+
+01:56:53.799 --> 01:56:58.404
+Sí, lo voy a usar ahora para convertir la
+tabla de transición y salidas a las tablas
+
+01:56:58.444 --> 01:56:59.005
+de verdad.
+
+01:57:00.065 --> 01:57:01.047
+¿Pero por qué hice esto?
+
+01:57:01.107 --> 01:57:03.150
+Podría haber usado una sola combinación.
+
+01:57:03.250 --> 01:57:06.496
+Podría haber dicho, bueno, está, yo quiero
+poner un 0, pongo 0, 1.
+
+01:57:06.616 --> 01:57:08.560
+Quiero poner un 1, pongo 1, 0.
+
+01:57:08.620 --> 01:57:08.920
+Listo.
+
+01:57:11.344 --> 01:57:15.191
+¿Por qué?
+
+01:57:15.211 --> 01:57:16.533
+Exacto.
+
+01:57:16.553 --> 01:57:18.597
+De esta manera, como bien dijo el
+compañero,
+
+01:57:19.959 --> 01:57:23.305
+genera una posibilidad de mayor
+minimización porque hago aparecer X.
+
+01:57:24.095 --> 01:57:28.741
+Y se acuerdan que las X tenían la
+propiedad que las puedo considerar 0 o 1 a
+
+01:57:28.841 --> 01:57:29.602
+conveniencia.
+
+01:57:30.263 --> 01:57:35.749
+Con lo cual, en principio, la abundancia
+de X en mis diagramas de Carnot me
+
+01:57:35.830 --> 01:57:42.057
+permiten potencialmente al menos una mejor
+minimización y llegar a una expresión
+
+01:57:42.097 --> 01:57:42.778
+óptima.
+
+01:57:43.980 --> 01:57:46.303
+Más chica que lo que llegaría de otra
+manera.
+
+01:57:48.345 --> 01:57:48.505
+¿Sí?
+
+01:57:49.466 --> 01:57:50.968
+Por eso es que uso este razonamiento.
+
+01:57:51.229 --> 01:57:52.330
+Y lo aplicamos ahora.
+
+01:57:53.508 --> 01:57:54.289
+Entonces,
+
+01:57:56.392 --> 01:57:58.875
+me van a tener que ayudar porque no veo
+mucho de acá.
+
+01:57:59.937 --> 01:58:00.277
+A ver,
+
+01:58:01.860 --> 01:58:05.865
+al primero quiero ir al 001, o sea que
+voy,
+
+01:58:07.287 --> 01:58:10.852
+estoy en el primer caso para los dos
+primeros
+
+01:58:13.636 --> 01:58:14.217
+y estoy
+
+01:58:15.439 --> 01:58:19.044
+en el segundo caso para el último,
+¿verdad?
+
+01:58:19.064 --> 01:58:21.507
+Porque quise ir al 001 sin el resto.
+
+01:58:22.634 --> 01:58:26.318
+Para el segundo caso me quedo en 000, con
+lo cual
+
+01:58:27.679 --> 01:58:29.721
+corresponde de 0 a 0.
+
+01:58:30.262 --> 01:58:31.543
+Entonces siempre es
+
+01:58:38.970 --> 01:58:39.291
+0x, 0x, 0x.
+
+01:58:39.311 --> 01:58:39.991
+Perdón, sí, sí,
+
+01:58:46.778 --> 01:58:47.238
+sí, 1x.
+
+01:58:47.258 --> 01:58:47.639
+Sí, 1x.
+
+01:58:47.659 --> 01:58:50.342
+0x, 0x, 1x, 0x, 0x, 0x.
+
+01:58:50.362 --> 01:58:50.802
+Bien.
+
+01:58:51.828 --> 01:58:58.776
+Vamos a ver, en el segundo caso, en el
+primero me quedo en el mismo
+
+01:59:01.058 --> 01:59:02.640
+y en el segundo voy al 0.10.
+
+01:59:02.960 --> 01:59:10.008
+Me quedo en el mismo, quiere decir que de
+0 voy al 0, 0x,
+
+01:59:10.088 --> 01:59:16.335
+del 0 voy al 0, 0x y del 1 me quedo en 1,
+x0,
+
+01:59:17.876 --> 01:59:18.477
+que es el último.
+
+01:59:19.857 --> 01:59:23.763
+Y después para el 1 voy al 0, 1, 0,
+¿verdad?
+
+01:59:25.806 --> 01:59:27.569
+Voy al 0, 1, 0.
+
+01:59:27.949 --> 01:59:30.193
+O sea, que en el 0 me quedo.
+
+01:59:32.336 --> 01:59:34.139
+El 0 lo cambio por 1.
+
+01:59:35.381 --> 01:59:36.342
+Estoy en el segundo.
+
+01:59:36.362 --> 01:59:39.066
+1, X.
+
+01:59:40.168 --> 01:59:43.173
+Y el tercero, el 1 lo cambio por 0.
+
+01:59:43.393 --> 01:59:44.435
+Estoy en el tercero.
+
+01:59:45.336 --> 01:59:46.017
+X, 1.
+
+01:59:47.532 --> 01:59:48.894
+El siguiente 0 1 0
+
+01:59:51.657 --> 01:59:52.578
+voy al 0 1 1.
+
+01:59:52.598 --> 01:59:56.363
+0 1 0 voy al 0 1 1.
+
+01:59:56.383 --> 01:59:59.247
+El primero me quedo en el mismo.
+
+01:59:59.607 --> 02:00:04.033
+El segundo me quedo en el mismo, pero en
+el 1, que es x0.
+
+02:00:05.495 --> 02:00:09.720
+Y el tercero voy de 0 a 1, ¿verdad?
+
+02:00:09.740 --> 02:00:12.223
+Que es el segundo, 1x.
+
+02:00:13.570 --> 02:00:17.694
+Para el 0, 1, 0, 1 voy al 0, 0, 0.
+
+02:00:18.434 --> 02:00:21.978
+Quiere decir que voy de 0 a 0, es 0x.
+
+02:00:22.618 --> 02:00:25.161
+Voy de 1 a 0, que es x1.
+
+02:00:25.201 --> 02:00:29.785
+Y voy de 0 a 0, que es 0x.
+
+02:00:31.907 --> 02:00:34.569
+El 0, 1, 1 voy al 100.
+
+02:00:36.091 --> 02:00:39.554
+O sea, voy al 100, cambio 0 por 1.
+
+02:00:39.594 --> 02:00:40.295
+Acá cambio todo.
+
+02:00:40.435 --> 02:00:43.037
+0 por 1, 1x.
+
+02:00:44.232 --> 02:00:52.223
+Cambio 1 por 0, que es x1, y cambio 1 por
+0, que es x1.
+
+02:00:52.243 --> 02:00:55.548
+Y con 1, el 0, 1, 1, voy al 0, 0, 0.
+
+02:00:56.469 --> 02:01:00.115
+O sea que el primero queda igual, que es
+0x.
+
+02:01:01.336 --> 02:01:05.222
+El segundo voy del 1 al 0, que es x1.
+
+02:01:05.242 --> 02:01:10.830
+Y el tercero voy del 1 al 0, que es x1 de
+vuelta.
+
+02:01:12.346 --> 02:01:17.234
+Finalmente en el caso 0 voy al 001.
+
+02:01:21.340 --> 02:01:25.407
+Cambio el primero de 1 a 0, es X1.
+
+02:01:29.073 --> 02:01:36.244
+El segundo voy a dejarlo igual.
+
+02:01:36.578 --> 02:01:39.202
+O sea que es de 0 a 0, 0x.
+
+02:01:40.524 --> 02:01:43.308
+Y el tercero que es un 0 pasa a ser un 1,
+¿no?
+
+02:01:43.328 --> 02:01:44.791
+Porque voy al 0, 0, 1.
+
+02:01:45.812 --> 02:01:48.276
+Entonces de 0 a 1 es 1x.
+
+02:01:50.520 --> 02:01:54.806
+Y finalmente de el...
+
+02:01:54.826 --> 02:01:59.213
+No, el R de acá, perdón.
+
+02:01:59.233 --> 02:01:59.854
+Perdón, perdón, perdón, perdón.
+
+02:01:59.874 --> 02:02:01.517
+Esta rayita de acá está mal.
+
+02:02:03.580 --> 02:02:04.982
+Esta rayita es de acá.
+
+02:02:06.667 --> 02:02:09.570
+Y ahora esta de acá.
+
+02:02:09.590 --> 02:02:12.654
+De 1, 0, 0 con 1 voy al 0
+
+02:02:14.316 --> 02:02:14.796
+que es
+
+02:02:16.899 --> 02:02:19.602
+cambio el 1 por 0 que es x1
+
+02:02:21.244 --> 02:02:25.128
+y después mantengo los otros dos ceros que
+es 0x.
+
+02:02:28.172 --> 02:02:35.340
+Todo acá es 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+1.
+
+02:02:37.683 --> 02:02:42.110
+Bien, ¿y qué pasa en los siguientes seis
+casos?
+
+02:02:43.472 --> 02:02:47.558
+Es todo X, porque no me importa dónde
+vaya.
+
+02:02:47.739 --> 02:02:50.784
+X, todo.
+
+02:02:50.804 --> 02:02:54.369
+Incluyendo la salida, porque no está
+determinada, porque no son estados
+
+02:02:54.429 --> 02:02:56.232
+válidos, ni transiciones válidas.
+
+02:03:21.828 --> 02:03:22.309
+Muy bien.
+
+02:03:25.254 --> 02:03:28.519
+Tenemos entonces ahora escritas las tablas
+de verdad
+
+02:03:33.407 --> 02:03:37.474
+correspondientes a esta máquina de
+estados, de este circuito secuencial
+
+02:03:37.514 --> 02:03:41.440
+implementado mediante la metodología de
+máquina de estados.
+
+02:03:41.460 --> 02:03:44.545
+¿Cuál es el siguiente paso?
+
+02:03:46.364 --> 02:03:48.066
+Acercar no de todo eso.
+
+02:03:48.767 --> 02:03:51.311
+No vamos a acercar no de todo esto, ya les
+aviso.
+
+02:03:52.052 --> 02:03:56.017
+Vamos a hacer algunos nomás, además ya son
+bastante tarde.
+
+02:03:56.939 --> 02:03:58.040
+Hagamos algún ejemplo.
+
+02:03:59.502 --> 02:04:01.966
+Vamos a hacer, por ejemplo, J2.
+
+02:04:13.261 --> 02:04:14.683
+Y acá ponemos...
+
+02:04:16.638 --> 02:04:20.683
+Q2, Q1, Q0, E.
+
+02:04:20.703 --> 02:04:24.147
+00, 01, 11, 10.
+
+02:04:24.989 --> 02:04:29.414
+00, 01, 11, 10.
+
+02:04:29.434 --> 02:04:34.881
+A ver, tiene unos... J2 tiene uno en 01,
+10.
+
+02:04:34.901 --> 02:04:37.444
+01, 10.
+
+02:04:37.604 --> 02:04:40.088
+Acá.
+
+02:04:40.108 --> 02:04:42.831
+Y después no tiene más, ¿no?
+
+02:04:44.650 --> 02:04:45.812
+Lo que tiene son X.
+
+02:04:46.353 --> 02:04:49.117
+Tiene X en 1, 0,
+
+02:04:50.640 --> 02:04:50.920
+0.
+
+02:04:52.743 --> 02:04:54.106
+1, 0, 0, 0.
+
+02:04:54.126 --> 02:04:57.431
+1, 0, 0, 0.
+
+02:04:57.491 --> 02:04:59.114
+1, 0, 0, 1.
+
+02:04:59.174 --> 02:05:00.576
+1, 0, 0, 1.
+
+02:05:01.698 --> 02:05:02.560
+Y después tiene
+
+02:05:04.303 --> 02:05:07.388
+en 1, 0, 1, 0.
+
+02:05:07.408 --> 02:05:08.329
+1, 0, 1,
+
+02:05:09.832 --> 02:05:10.573
+1.
+
+02:05:13.405 --> 02:05:14.907
+O sea, acá.
+
+02:05:14.927 --> 02:05:19.492
+Y tiene todas estas.
+
+02:05:19.512 --> 02:05:19.713
+¿Ok?
+
+02:05:22.216 --> 02:05:22.476
+Bueno.
+
+02:05:23.938 --> 02:05:25.199
+¿Cómo utilizamos J2?
+
+02:05:31.747 --> 02:05:36.152
+Tengo un solo uno para cubrir, con lo cual
+no tiene mucho misterio esto, ¿no?
+
+02:05:36.212 --> 02:05:39.396
+Agarro lo mejor que pueda, que lo mejor
+que pueda es esto, ¿no?
+
+02:05:41.722 --> 02:05:43.765
+O sea que J2 es igual
+
+02:05:45.047 --> 02:05:45.287
+a
+
+02:05:47.090 --> 02:05:47.430
+Q1,
+
+02:05:51.116 --> 02:05:51.597
+Q0
+
+02:05:53.980 --> 02:05:59.088
+y negado.
+
+02:06:05.918 --> 02:06:07.560
+Vamos a hacer por ejemplo...
+
+02:06:11.540 --> 02:06:12.128
+Cada uno.
+
+02:06:14.013 --> 02:06:14.580
+Otro ejemplo.
+
+02:06:46.319 --> 02:06:51.504
+A ver, K1 tiene 1 en 0, 1, 0, 1.
+
+02:06:51.524 --> 02:06:54.147
+0, 1, 0, 1.
+
+02:06:56.369 --> 02:06:58.251
+Tiene 1 en 0,
+
+02:06:59.692 --> 02:07:00.853
+1, 1, 0.
+
+02:07:01.033 --> 02:07:03.115
+0, 1, 1, 0.
+
+02:07:03.135 --> 02:07:09.361
+Y tiene 1 en 0, 1, 1, 1, ¿no?
+
+02:07:09.382 --> 02:07:10.443
+0, 1, 1, 1.
+
+02:07:10.463 --> 02:07:12.384
+Y después tiene X en muchos lugares.
+
+02:07:13.546 --> 02:07:15.027
+En 0, 0, 0, 0.
+
+02:07:16.627 --> 02:07:18.569
+tiene en 0 0 0 1,
+
+02:07:19.911 --> 02:07:26.598
+tiene en 0 0 1 0 y 0 0 1 1,
+
+02:07:29.441 --> 02:07:29.761
+tiene
+
+02:07:36.128 --> 02:07:36.268
+x...
+
+02:07:36.288 --> 02:07:43.596
+Si, en realidad el 0 está en 0 1, correcta
+la desvaluación, 0 1 0 0, no el 0.
+
+02:07:44.892 --> 02:07:46.554
+0, 1, 0, 0.
+
+02:07:46.574 --> 02:07:47.555
+0, 1.
+
+02:07:48.236 --> 02:07:48.957
+Acá está de 0.
+
+02:07:49.318 --> 02:07:50.139
+Todo más es X.
+
+02:07:55.205 --> 02:07:59.030
+Acá ustedes están viendo la ventaja de
+usar JK.
+
+02:08:00.131 --> 02:08:03.956
+En realidad están viendo porque todavía no
+hicimos el ejemplo con el D. Pero el JK
+
+02:08:04.357 --> 02:08:06.039
+llena de X
+
+02:08:07.701 --> 02:08:08.302
+los Carnot.
+
+02:08:08.322 --> 02:08:11.325
+Con lo cual generan simplificaciones muy
+notorias.
+
+02:08:11.526 --> 02:08:12.587
+Quedan circuitos muy chiquitos.
+
+02:08:14.002 --> 02:08:17.186
+En escasa hay muchos más, pero te quedan
+circuitos más chiquitos.
+
+02:08:19.049 --> 02:08:20.811
+Entonces, cada uno como queda.
+
+02:08:22.033 --> 02:08:23.815
+Y bueno, a ver, vamos a minimizar.
+
+02:08:23.835 --> 02:08:28.361
+¿Tenemos de 16?
+
+02:08:28.721 --> 02:08:29.562
+No, pues tuvimos arca.
+
+02:08:32.666 --> 02:08:33.367
+¿Tenemos de 8?
+
+02:08:34.449 --> 02:08:35.070
+Sí.
+
+02:08:35.090 --> 02:08:35.490
+¿Cuántos?
+
+02:08:37.653 --> 02:08:39.515
+Tenemos por lo menos este y
+
+02:08:40.997 --> 02:08:43.080
+me queda todavía en uno que lo hago con
+este.
+
+02:08:47.009 --> 02:08:53.078
+No, te quedan, te queda, son seis, ¿no?
+
+02:08:53.098 --> 02:08:55.241
+O sea, precisás dos que serían de cuatro.
+
+02:09:02.492 --> 02:09:06.197
+Bueno, sí, podría ser, pero está.
+
+02:09:06.257 --> 02:09:07.860
+Acá te quedan dos chiquitas y
+
+02:09:09.442 --> 02:09:10.283
+un oro, ¿no?
+
+02:09:10.303 --> 02:09:12.747
+Estoy de acuerdo que con el cero te cae
+uno solo, ¿no?
+
+02:09:14.532 --> 02:09:16.638
+Pero vamos a hacerlo con el clásico, con
+los unos.
+
+02:09:17.259 --> 02:09:19.024
+Este de acá abajo es el
+
+02:09:20.949 --> 02:09:22.112
+básicamente
+
+02:09:24.599 --> 02:09:25.040
+U0, ¿no?
+
+02:09:27.787 --> 02:09:29.993
+Y este del medio es básicamente E.
+
+02:09:42.629 --> 02:09:46.294
+Y para terminar, porque el resto lo van a
+hacer ustedes, que van a estar muy
+
+02:09:46.314 --> 02:09:47.416
+aburridos este fin de semana.
+
+02:09:50.880 --> 02:09:52.302
+Hagamos el S, la salida.
+
+02:10:06.201 --> 02:10:11.529
+Bueno, el S tiene un solo 1, que es en el
+1, 0, 0, 1.
+
+02:10:11.629 --> 02:10:12.450
+¿No?
+
+02:10:13.173 --> 02:10:15.536
+1, 0, 0, 1.
+
+02:10:15.656 --> 02:10:16.137
+Acá está el 1.
+
+02:10:17.158 --> 02:10:21.624
+Y después tiene X en 1, 0, 1, 0.
+
+02:10:21.664 --> 02:10:25.209
+1, 0, 1, 1.
+
+02:10:25.489 --> 02:10:26.410
+Y en todos estos.
+
+02:10:29.775 --> 02:10:35.563
+Por lo tanto, S, minimizando, tomo este de
+acá para cubrir el 1.
+
+02:10:35.583 --> 02:10:35.603
+Y
+
+02:10:36.924 --> 02:10:38.366
+me da Q2,
+
+02:10:40.369 --> 02:10:40.429
+E.
+
+02:10:52.036 --> 02:10:55.341
+Lo que resta para hacer, bueno, son todos
+los demás carnos.
+
+02:10:58.526 --> 02:11:00.669
+Son unos cuantos, pero son simples.
+
+02:11:01.049 --> 02:11:04.935
+O sea, el circuito resultante es simple.
+
+02:11:05.556 --> 02:11:07.078
+Son chiquitos porque hay muchas X.
+
+02:11:08.620 --> 02:11:12.686
+Fíjense que no solamente están las X estas
+que están en todos los carnos, sino que
+
+02:11:12.947 --> 02:11:19.296
+hay muchas X desparramadas, digamos, por
+la propia propiedad que usé para armar los
+
+02:11:19.336 --> 02:11:19.917
+JKs.
+
+02:11:20.842 --> 02:11:25.730
+Que no usé los sets directos, sino que usé
+el truco de aprovechar dos valores
+
+02:11:25.810 --> 02:11:26.291
+posibles.
+
+02:11:26.311 --> 02:11:26.331
+Y
+
+02:11:27.573 --> 02:11:32.441
+uno pasa a ser indiferente y ese lo uso
+como X para que me quede lo más chico
+
+02:11:32.501 --> 02:11:32.821
+posible.
+
+02:11:35.726 --> 02:11:40.153
+Pasado esto, lo que se hace es, se colocan
+los tres feedflops JK.
+
+02:11:41.215 --> 02:11:43.438
+Que dijimos, precisamos para resolver el
+problema.
+
+02:11:44.781 --> 02:11:46.343
+Ponemos las funciones X.
+
+02:11:48.010 --> 02:11:52.535
+Pongo la función de salida en función de
+la entrada y Q2.
+
+02:11:53.656 --> 02:11:54.917
+Me lo digo muy sencillo, es un AND.
+
+02:11:55.698 --> 02:12:02.105
+Y pongo las funciones, las expresiones
+booleanas para las entradas K de cada uno
+
+02:12:02.145 --> 02:12:05.488
+de los flip-flops y con eso ya me queda el
+circuito.
+
+02:12:08.431 --> 02:12:09.732
+Es una tarea que pueden completar.
+
+02:12:09.752 --> 02:12:09.772
+E
+
+02:12:11.194 --> 02:12:12.976
+incluso hasta capaz que le das para ver el
+clásico y todo.
+
+02:12:14.998 --> 02:12:17.140
+Y si son hinchas de Peñarol como yo...
+
+02:12:17.288 --> 02:12:23.416
+Hagamos ejercicios de arquitectura el
+domingo a tres y media porque va a ser la
+
+02:12:23.476 --> 02:12:25.699
+mejor opción.
+
+02:12:25.719 --> 02:12:34.951
+Sí.
+
+02:12:34.971 --> 02:12:35.111
+Perdón.
+
+02:12:35.132 --> 02:12:35.452
+Claro.
+
+02:12:35.893 --> 02:12:37.755
+A la entrada acá tenés que conectar K1.
+
+02:12:38.536 --> 02:12:42.722
+Tenés que conectar un OR entre Q0 y
+
+02:12:45.365 --> 02:12:45.405
+E.
+
+02:12:45.425 --> 02:12:45.866
+¿Alguna otra pregunta?
+
+02:12:45.886 --> 02:12:46.907
+¿Alguna otra pregunta?
+
+02:12:47.731 --> 02:12:48.815
+Nos vemos el lunes.
+

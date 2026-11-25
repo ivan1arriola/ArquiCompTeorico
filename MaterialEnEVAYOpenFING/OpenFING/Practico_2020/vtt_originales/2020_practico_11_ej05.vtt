@@ -1,0 +1,4072 @@
+WEBVTT
+
+00:00:01.516 --> 00:00:02.417
+Buenas a todos.
+
+00:00:03.338 --> 00:00:09.467
+Bienvenidos al práctico número 11 y último
+práctico del curso 2020 de Arquitectura de
+
+00:00:09.527 --> 00:00:10.007
+Computadoras.
+
+00:00:10.067 --> 00:00:14.473
+Este práctico versa de los temas pipeline
+y jerarquía de memoria.
+
+00:00:16.376 --> 00:00:21.723
+Si bien pipeline está relegado a algunas
+preguntas teóricas nomás, también es parte
+
+00:00:21.763 --> 00:00:24.807
+del práctico y también para el parcial
+final.
+
+00:00:25.765 --> 00:00:30.271
+Los ejercicios son de jerarquía de memoria
+y el que vamos a realizar, el ejercicio 5,
+
+00:00:30.311 --> 00:00:32.134
+es de jerarquía de memoria.
+
+00:00:35.278 --> 00:00:36.079
+Paso a leer la letra
+
+00:00:38.783 --> 00:00:41.567
+y explico unas cositas teóricas en el
+medio.
+
+00:00:43.550 --> 00:00:44.171
+Ejercicio 5.
+
+00:00:45.192 --> 00:00:50.039
+Sé un computador de 32 bits y memoria
+direccionable por bytes.
+
+00:00:50.059 --> 00:00:54.405
+Arriba fui anotando los datos relevantes
+del problema.
+
+00:00:56.545 --> 00:01:01.953
+que dispone de una memoria caché de 128
+kbytes y líneas de 32 kbytes, con una
+
+00:01:01.973 --> 00:01:03.475
+organización de correspondencia directa.
+
+00:01:06.059 --> 00:01:07.801
+Considere el siguiente fragmento del
+código.
+
+00:01:08.863 --> 00:01:15.893
+Hay un for de 0 a 512 y otro for anidado,
+que lo que hace es sumar dos matrices, A y
+
+00:01:15.913 --> 00:01:16.093
+B,
+
+00:01:17.295 --> 00:01:18.717
+y colocar el resultado en la matriz T.
+
+00:01:20.399 --> 00:01:25.607
+Donde A, B y C representan matrices
+cuadradas de 512 por 512 números enteros,
+
+00:01:26.752 --> 00:01:28.936
+¿Qué se almacena en memoria en forma
+consecutiva?
+
+00:01:29.476 --> 00:01:30.318
+Eso es muy relevante.
+
+00:01:31.340 --> 00:01:33.563
+Cada matriz, a su vez, se almacena por
+filas.
+
+00:01:34.044 --> 00:01:39.733
+La matriz A comienza en la dirección
+0x001000000.
+
+00:01:40.855 --> 00:01:45.142
+Ese dato no lo escribí, lo vamos a usar un
+poco al final, así que cuando llegue a esa
+
+00:01:45.222 --> 00:01:47.145
+parte lo anoto.
+
+00:01:47.165 --> 00:01:51.292
+Entonces dice, especifique cómo se divide
+la dirección de memoria entre etiqueta,
+
+00:01:51.432 --> 00:01:52.334
+línea y desplazamiento.
+
+00:01:52.434 --> 00:01:52.995
+Justifique.
+
+00:01:55.844 --> 00:01:59.228
+Vamos a arrancar con la parte A, que es
+esa que mencioné.
+
+00:02:02.492 --> 00:02:02.592
+Parte
+
+00:02:05.055 --> 00:02:05.095
+A.
+
+00:02:05.115 --> 00:02:09.721
+Esta parte del ejercicio ya nos da
+bastantes datos porque dice, ya nos dice
+
+00:02:09.761 --> 00:02:13.986
+específico cómo se divide la dirección de
+memoria entre tag, línea y desplazamiento.
+
+00:02:14.767 --> 00:02:17.350
+O tag, línea, byte, que es el nombre que
+voy a usar
+
+00:02:18.872 --> 00:02:18.932
+yo.
+
+00:02:18.952 --> 00:02:22.917
+Normalmente en estas partes no les decimos
+cómo se divide, o sea, cuáles son las
+
+00:02:22.977 --> 00:02:25.260
+secciones de la dirección de memoria.
+
+00:02:25.375 --> 00:02:26.316
+O sea, lo tienen que saber ustedes.
+
+00:02:26.356 --> 00:02:30.540
+En este caso ya se les dice explícitamente
+que como es correspondencia directa, una
+
+00:02:30.580 --> 00:02:33.683
+dirección de memoria se va a interpretar
+como tag, línea y byte.
+
+00:02:34.824 --> 00:02:41.030
+Así que vamos a tener una dirección de
+memoria.
+
+00:02:41.050 --> 00:02:41.070
+Y
+
+00:02:43.352 --> 00:02:47.295
+sabemos que por ser correspondencia
+directa, ahora voy a explicar un poquito
+
+00:02:47.315 --> 00:02:48.456
+más a qué refiere eso,
+
+00:02:50.198 --> 00:02:52.260
+esto se interpreta.
+
+00:02:53.405 --> 00:02:55.347
+como tres campos.
+
+00:02:55.748 --> 00:02:57.550
+Hay los que llamamos tag o etiqueta.
+
+00:03:00.294 --> 00:03:00.654
+Línea.
+
+00:03:02.336 --> 00:03:04.559
+Ahí le voy a poner un número de línea para
+que quede más claro.
+
+00:03:06.041 --> 00:03:08.985
+Y byte.
+
+00:03:09.005 --> 00:03:09.666
+¿Está bien?
+
+00:03:09.686 --> 00:03:09.946
+Porque
+
+00:03:11.328 --> 00:03:15.333
+vamos a explicar un poco qué es lo que se
+pretende hacer con esto.
+
+00:03:16.034 --> 00:03:20.880
+Nosotros sabemos que la CPU opera con la
+memoria RAM.
+
+00:03:21.333 --> 00:03:23.215
+a la cual le pide datos.
+
+00:03:29.380 --> 00:03:35.926
+La memoria RAM por efectos didácticos la
+voy a dibujar así, vertical,
+
+00:03:36.607 --> 00:03:41.051
+para recordar que la accedemos como un
+arreglo, desde la dirección cero hasta la
+
+00:03:41.091 --> 00:03:41.431
+dirección,
+
+00:03:43.033 --> 00:03:48.538
+la última, F, F, F, tantos bits como tenga
+la dirección.
+
+00:03:50.037 --> 00:03:56.506
+Y entonces, cuando la CPU requiere un
+dato, cuando la CPU hace un load para usar
+
+00:03:56.546 --> 00:03:57.107
+la sintaxis
+
+00:03:58.309 --> 00:04:02.475
+del obligatorio, o un mob desde memoria
+para usar la sintaxis de x86, la
+
+00:04:05.800 --> 00:04:08.924
+CPU le pasa una dirección de memoria.
+
+00:04:08.944 --> 00:04:11.388
+En este caso es de 32 bits, ahora explico
+por qué.
+
+00:04:12.750 --> 00:04:16.956
+Entonces, para la memoria devolver la
+dirección número...
+
+00:04:18.505 --> 00:04:21.648
+Esa dirección de memoria que tiene esa
+dirección es bien fácil.
+
+00:04:21.708 --> 00:04:25.391
+Es indizar el arreglo de memoria en esa
+dirección.
+
+00:04:25.571 --> 00:04:31.177
+O sea, devolver el byte, en este caso,
+porque es direccionamiento de byte.
+
+00:04:33.078 --> 00:04:36.061
+El byte que está ubicado en la dirección
+de memoria que tiene esa dirección.
+
+00:04:37.382 --> 00:04:38.623
+O sea, si yo pido la dirección,
+
+00:04:40.065 --> 00:04:44.929
+vamos a usar la que estaba en el ejercicio
+0x001.
+
+00:04:44.949 --> 00:04:48.192
+0x001.
+
+00:04:49.454 --> 00:04:53.899
+La memoria RAM lo que tiene que hacer es
+ir hasta esa dirección, fijarse en el
+
+00:04:53.939 --> 00:04:59.745
+arreglo posición número 0x001000 y
+devolver ese byte.
+
+00:04:59.765 --> 00:05:01.347
+Eso es bien fácil de hacer.
+
+00:05:01.427 --> 00:05:03.750
+Ahora, cuando aparece una calle en el
+medio,
+
+00:05:07.374 --> 00:05:08.555
+la cosa se complica un poquito.
+
+00:05:11.098 --> 00:05:12.920
+Acá va una memoria calle que también por
+efectos
+
+00:05:14.121 --> 00:05:15.763
+didácticos la voy a dibujar más bien
+cuadrada.
+
+00:05:16.864 --> 00:05:18.246
+Esto era la RAM.
+
+00:05:20.167 --> 00:05:21.168
+Y acá voy a poner la calle.
+
+00:05:23.952 --> 00:05:24.813
+Porque ¿cuál es lo que pasa?
+
+00:05:25.574 --> 00:05:27.777
+La calle no se organiza de la manera que
+se organiza la van.
+
+00:05:28.037 --> 00:05:32.323
+No lo concebimos como un arreglo donde
+cada dirección de memoria tiene su
+
+00:05:32.403 --> 00:05:32.823
+posición.
+
+00:05:34.005 --> 00:05:35.467
+La calle para empezar es mucho más chica.
+
+00:05:36.568 --> 00:05:37.349
+¿Por qué es mucho más chica?
+
+00:05:37.429 --> 00:05:39.472
+Bueno, porque es una memoria mucho más
+rápida.
+
+00:05:39.492 --> 00:05:44.018
+Es parte de la idea de la jerarquía de
+memorias que a medida que nos alejamos de
+
+00:05:44.038 --> 00:05:48.604
+la CPU, aumenta el costo, perdón,
+disminuye el costo.
+
+00:05:50.930 --> 00:05:51.651
+Costo por bit.
+
+00:05:54.195 --> 00:05:55.277
+Disminuye la velocidad de
+
+00:05:57.921 --> 00:05:58.282
+acceso.
+
+00:05:58.322 --> 00:06:05.293
+Ese es más o menos el tradeoff.
+
+00:06:05.774 --> 00:06:06.294
+Es más barato,
+
+00:06:09.039 --> 00:06:11.162
+pero más lento a medida que nos alejamos
+del CPU.
+
+00:06:11.843 --> 00:06:14.187
+Entonces la Gagea es una memoria que es
+más rápida.
+
+00:06:14.842 --> 00:06:17.267
+por estar más cerca, pero también es más
+cara.
+
+00:06:17.327 --> 00:06:23.679
+Entonces, como es más cara, no se suelen
+poner de gran tamaño, porque ese es el
+
+00:06:23.739 --> 00:06:24.580
+compromiso que se hace.
+
+00:06:29.309 --> 00:06:32.395
+Entonces, estaba explicando que la
+calle...
+
+00:06:32.543 --> 00:06:34.649
+Es más chica y se organiza distinto.
+
+00:06:34.709 --> 00:06:37.356
+Entonces necesitamos saber cómo ubicar
+
+00:06:39.522 --> 00:06:42.189
+una cierta palabra que se está buscando,
+un cierto byte que se está buscando en
+
+00:06:42.209 --> 00:06:45.879
+memoria dentro de la calle para ver si eso
+que estamos buscando está en la calle o
+
+00:06:45.919 --> 00:06:46.300
+no.
+
+00:06:47.832 --> 00:06:51.015
+Ya aprovecho a repasar un concepto
+teórico.
+
+00:06:51.295 --> 00:06:53.117
+La calle lo que hace es, para respetar
+
+00:06:55.139 --> 00:06:57.902
+los principios de jerarquía, los
+principios de localidad espacial y
+
+00:06:57.962 --> 00:07:05.409
+temporal, cuando la CPU pide algo a la
+RAM, si no está en calle, la
+
+00:07:05.589 --> 00:07:07.931
+memoria de calle guarda porciones de la
+memoria RAM
+
+00:07:09.613 --> 00:07:14.818
+en la calle, en lo que llamamos bloques,
+que suelen ser de tamaño más grande.
+
+00:07:14.933 --> 00:07:15.954
+que es una palabra de memoria.
+
+00:07:16.315 --> 00:07:16.895
+En este caso
+
+00:07:18.117 --> 00:07:20.540
+son de 32 bytes.
+
+00:07:20.560 --> 00:07:24.966
+Y lo guarda dentro de una línea de caché.
+
+00:07:24.986 --> 00:07:29.892
+Entonces, necesitamos un esquema, una
+interpretación de la dirección de memoria
+
+00:07:29.932 --> 00:07:35.759
+que nos permita saber si una dirección
+está o no guardada en la caché.
+
+00:07:35.779 --> 00:07:37.922
+Y ahí es donde aparecen las funciones de
+correspondencia.
+
+00:07:37.942 --> 00:07:39.844
+En este caso es una función de
+correspondencia directa.
+
+00:07:41.727 --> 00:07:44.350
+Voy a agrandar un poquitito la caché.
+
+00:07:46.793 --> 00:07:48.214
+Esto va a ser de vuelta a la calle, ¿no?
+
+00:07:53.079 --> 00:07:54.941
+Y vamos a concebirla.
+
+00:07:55.041 --> 00:07:57.804
+Esto está en el teórico, está un poquito
+distinto el dibujo.
+
+00:07:57.824 --> 00:07:59.386
+A mí me queda más claro así.
+
+00:08:00.346 --> 00:08:04.230
+Imagínenselo como un cuadradito que está
+organizado por filas.
+
+00:08:06.913 --> 00:08:07.594
+Cada fila
+
+00:08:11.097 --> 00:08:12.919
+tiene seguro...
+
+00:08:14.873 --> 00:08:16.936
+unos bits a la izquierda que es lo que
+llamamos el tag
+
+00:08:19.820 --> 00:08:23.665
+y por lo menos unos cuantos bytes para lo
+que es la línea.
+
+00:08:26.569 --> 00:08:26.850
+Está bien?
+
+00:08:26.870 --> 00:08:32.398
+Entonces cuando se quiere guardar algo en
+caché se va a buscar a memoria el bloque
+
+00:08:32.478 --> 00:08:39.408
+correspondiente, se ubica en la línea y se
+coloca el número de tag que identifica esa
+
+00:08:39.488 --> 00:08:42.572
+línea dentro de la memoria.
+
+00:08:42.592 --> 00:08:44.695
+Entonces para el caso de correspondencia
+directa
+
+00:08:45.518 --> 00:08:46.319
+¿Qué significa esto?
+
+00:08:46.700 --> 00:08:47.802
+Una dirección de memoria
+
+00:08:51.207 --> 00:08:51.968
+para ubicarla.
+
+00:08:52.729 --> 00:08:55.353
+Bueno, primero que nada tenemos que saber
+cuántos bits corresponden al tag, cuántos
+
+00:08:55.413 --> 00:08:57.837
+bits corresponden al número de línea y
+cuántos bits corresponden al byte.
+
+00:08:57.857 --> 00:08:59.339
+Eso lo vamos a sacar de todo el problema.
+
+00:09:00.121 --> 00:09:04.908
+Pero lo importante es que primero tomo el
+número de línea y esto me va a decir en
+
+00:09:05.028 --> 00:09:07.492
+cuál de las líneas de la calle busco
+
+00:09:09.094 --> 00:09:10.176
+el dato que estoy buscando.
+
+00:09:10.865 --> 00:09:14.955
+Cuando llego a esa línea, por ejemplo,
+imagínense que acá hubiera 0010, o sea el
+
+00:09:14.995 --> 00:09:15.396
+número 2.
+
+00:09:16.158 --> 00:09:17.441
+Yo vendría a esta línea de acá.
+
+00:09:17.682 --> 00:09:18.945
+Esta es la 0, esta es la 1, esta es la 2.
+
+00:09:20.449 --> 00:09:22.755
+Y compararía el tag
+
+00:09:24.158 --> 00:09:26.865
+del inicio de la dirección con el tag que
+está guardado acá.
+
+00:09:27.368 --> 00:09:29.692
+en esta línea de la calle.
+
+00:09:29.712 --> 00:09:35.260
+Si coinciden, es que lo que yo estoy
+buscando, lo que la CPU quiere en este
+
+00:09:35.320 --> 00:09:39.366
+momento, que es el byte de esta dirección,
+está en esta línea, está efectivamente en
+
+00:09:39.386 --> 00:09:40.128
+la calle.
+
+00:09:40.148 --> 00:09:44.314
+Eso es lo que se llama un hit.
+
+00:09:44.334 --> 00:09:49.883
+Y entonces sé que esta línea, que
+recuerden en este caso es de 32 bytes, los
+
+00:09:49.943 --> 00:09:53.428
+tamaños a veces se pueden confundir un
+poco, porque lo dibujé medio chiquito,
+
+00:09:53.448 --> 00:09:55.992
+pero acá debería ser 32 bytes para este
+ejercicio.
+
+00:09:57.575 --> 00:10:01.159
+Con los bits menos significativos de la
+dirección, lo que voy a hacer es indizar
+
+00:10:01.219 --> 00:10:01.860
+dentro de este
+
+00:10:03.121 --> 00:10:04.282
+pequeño arreglo de 32 bytes
+
+00:10:06.425 --> 00:10:09.468
+para saber cuál de las palabras acá
+efectivamente estoy buscando.
+
+00:10:10.009 --> 00:10:13.172
+Si es la 0, la 1, la 2, la 3, etc.
+
+00:10:16.716 --> 00:10:17.217
+Entonces,
+
+00:10:21.161 --> 00:10:23.143
+la parte 1 del ejercicio pide...
+
+00:10:23.984 --> 00:10:27.091
+sabiendo que la dirección de memoria se
+interpreta de esta manera para buscar en
+
+00:10:27.111 --> 00:10:29.978
+todo el caché, porque es correspondencia
+directa,
+
+00:10:32.042 --> 00:10:36.392
+indicar cuáles son los tamaños de estas
+secciones.
+
+00:10:37.695 --> 00:10:40.602
+Entonces, acá es donde entran los datos
+del problema.
+
+00:10:41.765 --> 00:10:43.208
+Hay varios razonamientos para hacer.
+
+00:10:45.635 --> 00:10:51.163
+El más fácil de todos es cuando nos dicen
+el tamaño de la línea, cuando nos dicen
+
+00:10:51.263 --> 00:10:58.574
+que esta línea tiene 32 bytes,
+
+00:10:58.594 --> 00:11:03.400
+esto está dado por letra, sabemos que el
+campo byte de la dirección va
+
+00:11:05.624 --> 00:11:09.469
+a ocupar 5 bits.
+
+00:11:09.489 --> 00:11:10.090
+Esto no se debe ver desde ahí.
+
+00:11:15.503 --> 00:11:17.566
+5 bits.
+
+00:11:17.586 --> 00:11:18.147
+¿Por qué 5?
+
+00:11:18.748 --> 00:11:20.731
+Porque una vez que yo encontré
+
+00:11:22.554 --> 00:11:25.279
+la línea en la cual está la dirección que
+yo quiero, o sea,
+
+00:11:26.621 --> 00:11:30.908
+la línea con la cual está el dato que yo
+estoy buscando, tengo que tener por lo
+
+00:11:30.948 --> 00:11:35.415
+menos 5 bits para poder identificar cada
+uno de los posibles bytes que hay acá.
+
+00:11:35.495 --> 00:11:36.837
+Recuerden que acá hay 32.
+
+00:11:39.533 --> 00:11:41.135
+Acá hay 32 bytes, del 0 al 31.
+
+00:11:41.937 --> 00:11:48.366
+Para yo poder decirle a la calle, no,
+quiero efectivamente este byte, preciso 5
+
+00:11:48.386 --> 00:11:50.309
+bits para indizar dentro de la línea.
+
+00:11:51.792 --> 00:11:52.513
+¿Está bien?
+
+00:11:52.533 --> 00:11:58.622
+O sea, siempre va a ser logaritmo en base
+2 del tamaño de la línea.
+
+00:12:03.563 --> 00:12:07.528
+Eso es lo primero que se puede deducir.
+
+00:12:07.548 --> 00:12:07.588
+Es
+
+00:12:08.989 --> 00:12:11.512
+de las primeras deducciones que se hacen
+en este tipo de ejercicios porque
+
+00:12:11.572 --> 00:12:13.414
+normalmente les damos el tamaño de la
+línea.
+
+00:12:15.797 --> 00:12:20.963
+A su vez, también decimos cuál es la
+capacidad de la calle de 128 KB.
+
+00:12:21.083 --> 00:12:22.805
+Eso no incluye la parte del tag.
+
+00:12:23.185 --> 00:12:25.588
+Eso es cuánto puede guardar en la zona de
+las líneas.
+
+00:12:26.629 --> 00:12:27.070
+Y eso
+
+00:12:28.271 --> 00:12:29.993
+normalmente lo pueden pensar...
+
+00:12:31.306 --> 00:12:33.369
+Yo lo suelo pensar así en realidad.
+
+00:12:33.790 --> 00:12:34.331
+Como un área.
+
+00:12:35.112 --> 00:12:37.336
+Piensen que la capacidad de la calle es el
+área.
+
+00:12:38.337 --> 00:12:40.260
+Es 128 kbytes en este caso.
+
+00:12:44.827 --> 00:12:45.548
+Y sabemos que
+
+00:12:48.133 --> 00:12:50.997
+el ancho es 32 bytes.
+
+00:12:51.257 --> 00:12:53.521
+Porque es cuántos bytes tiene cada línea.
+
+00:12:54.082 --> 00:12:57.347
+Eso nos permite fácilmente sacar cuántas
+líneas hay en la calle.
+
+00:12:58.762 --> 00:13:02.547
+Porque es 128k bytes sobre 32 bytes.
+
+00:13:02.567 --> 00:13:02.787
+¿Está bien?
+
+00:13:02.807 --> 00:13:05.170
+Esto es un jueguito que pasa en casi todos
+los ejercicios.
+
+00:13:05.330 --> 00:13:10.737
+Tenemos que, dada la calle que tiene una
+capacidad, una altura, entre comillas,
+
+00:13:11.117 --> 00:13:15.142
+para decir la cantidad de líneas, y una
+anchura, entre comillas, para hablar de
+
+00:13:15.542 --> 00:13:19.407
+cuánto ocupa cada línea, siempre les damos
+dos de esos tres datos.
+
+00:13:19.668 --> 00:13:21.490
+Les damos o la cantidad de líneas y
+
+00:13:23.352 --> 00:13:25.815
+el ancho, y tienen que decir la capacidad
+para algo,
+
+00:13:26.318 --> 00:13:29.164
+O les damos la capacidad y el número de
+líneas.
+
+00:13:29.184 --> 00:13:30.407
+O les damos la capacidad y
+
+00:13:32.090 --> 00:13:32.932
+el ancho de la línea.
+
+00:13:33.634 --> 00:13:34.576
+¿Está bien?
+
+00:13:34.596 --> 00:13:36.580
+Entonces en este caso hay que sacar esto
+haciendo una cuentita.
+
+00:13:36.800 --> 00:13:39.566
+Que es bien fácil la cuenta.
+
+00:13:39.586 --> 00:13:42.172
+Vamos a... Lo voy a escribir.
+
+00:13:44.056 --> 00:13:44.597
+También lo voy a poner acá.
+
+00:13:45.539 --> 00:13:48.745
+Esto, en general, estos ejercicios se
+hacen como una serie de razonamientos.
+
+00:13:49.306 --> 00:13:54.896
+Habría que haber escrito, como la línea es
+de 32 bytes, entonces la sección byte
+
+00:13:54.936 --> 00:13:55.637
+ocupa 5 bits.
+
+00:13:56.018 --> 00:13:58.803
+Y ahora vamos a poner, como la calle
+
+00:14:02.550 --> 00:14:05.756
+ocupa 128k bytes
+
+00:14:08.641 --> 00:14:09.623
+y la línea...
+
+00:14:11.206 --> 00:14:16.494
+Ocupa también, bueno, podría poner otra
+palabra, pero ocupa 32 bytes.
+
+00:14:19.298 --> 00:14:26.048
+Entonces, número de líneas es igual a 128k
+
+00:14:26.348 --> 00:14:26.909
+bytes
+
+00:14:29.553 --> 00:14:30.695
+sobre 32 bytes.
+
+00:14:32.457 --> 00:14:33.299
+Se nos van los bytes.
+
+00:14:34.761 --> 00:14:38.226
+Y ahora intento pensar en potencias de 2,
+es la manera más fácil de resolver esto.
+
+00:14:40.197 --> 00:14:45.844
+Porque expresarlo todo como potencias de 2
+facilita bastante las cuentitas.
+
+00:14:45.864 --> 00:14:48.287
+128 es 2 a la 7.
+
+00:14:48.307 --> 00:14:52.472
+Del 2 a la 1, del 2 a la 10, se lo tienen
+que saber más o menos de memoria.
+
+00:14:53.693 --> 00:14:54.995
+K es 2 a la 10.
+
+00:14:55.796 --> 00:14:58.038
+La letra K es una manera de resumir 2 a la
+10.
+
+00:15:00.642 --> 00:15:03.365
+Sobre 2 a la 5, que es 32.
+
+00:15:04.106 --> 00:15:05.107
+Entonces el número de líneas
+
+00:15:08.831 --> 00:15:10.153
+es 2 a la 12.
+
+00:15:12.715 --> 00:15:19.788
+O sea que
+
+00:15:19.848 --> 00:15:20.269
+sabemos que
+
+00:15:22.573 --> 00:15:29.285
+acá hay efectivamente 2 a la 12 igual 4096
+líneas.
+
+00:15:29.626 --> 00:15:31.830
+Bien.
+
+00:15:35.096 --> 00:15:35.196
+Bien.
+
+00:15:35.834 --> 00:15:37.496
+¿Y ese dato por qué es relevante?
+
+00:15:38.177 --> 00:15:39.679
+Porque nos permite sacar esta parte de
+acá.
+
+00:15:40.140 --> 00:15:43.645
+Si yo necesito que este campo me diga
+
+00:15:47.030 --> 00:15:49.874
+en qué línea está ubicado el dato que yo
+quiero,
+
+00:15:51.155 --> 00:15:55.121
+entonces tengo que tener por lo menos una
+cantidad de bits que me permita indizar
+
+00:15:55.381 --> 00:15:56.002
+todas las líneas.
+
+00:15:56.743 --> 00:16:00.769
+En este caso es bien fácil porque como yo
+sé que es 2 a la 12, si acabo de precisar,
+
+00:16:01.210 --> 00:16:05.115
+de vuelta con el logaritmo en base 2, 12
+bits...
+
+00:16:06.682 --> 00:16:07.923
+para indicar la línea.
+
+00:16:13.068 --> 00:16:21.617
+¿Me siguen ahí?
+
+00:16:21.637 --> 00:16:28.123
+Con 12 bits yo puedo generar 2 a la 12
+4096 combinaciones y puedo indizar cada
+
+00:16:28.204 --> 00:16:32.908
+una de las líneas de acá.
+
+00:16:32.928 --> 00:16:34.630
+Y lo último es el tag.
+
+00:16:34.913 --> 00:16:38.657
+que para poder saber cuántos bits ocupa,
+tendrían que saber el largo de la
+
+00:16:38.717 --> 00:16:40.458
+dirección y restar nomás.
+
+00:16:41.619 --> 00:16:44.102
+En este caso nos dicen que la CPU es de 32
+bits.
+
+00:16:47.845 --> 00:16:51.609
+Esto era una pregunta en la sección de
+arquitectura, en el práctico de
+
+00:16:51.649 --> 00:16:56.794
+arquitectura con Newman, hay una pregunta
+teórica que dice, ¿qué se puede saber de
+
+00:16:56.834 --> 00:16:59.056
+la CPU cuando te dicen que es de n bits?
+
+00:16:59.897 --> 00:17:01.258
+En este caso 32.
+
+00:17:02.875 --> 00:17:07.146
+Y la respuesta era, bueno, típicamente es
+el bus de datos, el ancho del bus de
+
+00:17:07.206 --> 00:17:07.627
+datos, el
+
+00:17:09.532 --> 00:17:12.640
+ancho de los registros, el ancho del
+camino de datos de la CPU, que normalmente
+
+00:17:12.680 --> 00:17:16.169
+es el ancho de la palabra con la que
+trabaja la ALU.
+
+00:17:16.670 --> 00:17:19.838
+Pero en ningún lado de esa respuesta está
+la dirección de memoria.
+
+00:17:19.818 --> 00:17:21.321
+De todos modos, en este práctico,
+
+00:17:22.864 --> 00:17:25.449
+hacemos una extensión un poco laxa de esto
+y
+
+00:17:26.732 --> 00:17:28.435
+normalmente pueden asumir que
+
+00:17:30.198 --> 00:17:34.146
+si les decimos que la CPU es de 32 bits,
+bueno, talas direcciones, asuman que
+
+00:17:34.186 --> 00:17:36.190
+también son de 32 bits.
+
+00:17:36.170 --> 00:17:40.534
+por más que no sea técnicamente correcto
+no es algo que se cumpla siempre en las
+
+00:17:40.574 --> 00:17:43.716
+arquitecturas normalmente las
+arquitecturas si son de 32 bits igual
+
+00:17:43.736 --> 00:17:46.899
+pueden tener palabras de hasta 40 para
+direccionar un tera o más
+
+00:17:49.301 --> 00:17:53.765
+o mismo CPUs de 64 bits normalmente no
+tienen unos buses de direcciones tan
+
+00:17:53.805 --> 00:18:00.791
+grandes porque 64 bits podes direccionar
+16 exabytes y eso no hay por ahora
+
+00:18:01.872 --> 00:18:05.535
+no tenemos esa cantidad de memoria RAM
+
+00:18:05.903 --> 00:18:11.449
+Ni de memoria virtual.
+
+00:18:11.469 --> 00:18:14.753
+Entonces, decía que esto va del 0 al 31.
+
+00:18:14.773 --> 00:18:18.156
+¿Está bien?
+
+00:18:18.176 --> 00:18:18.837
+Porque tenemos 32 bits.
+
+00:18:18.917 --> 00:18:22.241
+O sea que el campo byte va del bit 0 al 4.
+
+00:18:22.301 --> 00:18:24.523
+El campo línea va del 5 al 17.
+
+00:18:24.543 --> 00:18:24.603
+No,
+
+00:18:26.185 --> 00:18:28.908
+del 5 al 16, perdón.
+
+00:18:28.928 --> 00:18:29.048
+Y
+
+00:18:30.409 --> 00:18:34.594
+el tag va del 17 al 31, que me deja los 17
+bits más arriba.
+
+00:18:35.620 --> 00:18:36.761
+Si le hice mal las cuentas.
+
+00:18:37.742 --> 00:18:38.303
+32, 20, no.
+
+00:18:43.167 --> 00:18:43.528
+15.
+
+00:18:44.669 --> 00:18:45.570
+Había hecho mal las cuentas.
+
+00:18:47.712 --> 00:18:49.373
+15 más 5, 20, más 12, 32.
+
+00:18:51.916 --> 00:18:54.939
+Bien, esto es la parte A del problema.
+
+00:18:55.019 --> 00:18:57.421
+Porque normalmente estos ejercicios
+empiezan siempre así.
+
+00:18:57.481 --> 00:19:02.746
+Le decimos, bueno, dígame cómo se
+interpreta esta dirección y después vamos
+
+00:19:02.786 --> 00:19:03.687
+a trabajar sobre esto.
+
+00:19:05.067 --> 00:19:11.136
+Entonces, repitiendo un poco, cuando la
+CPU pide una dirección a la memoria caché,
+
+00:19:11.898 --> 00:19:15.623
+la memoria caché lo primero que tiene que
+hacer es determinar si esa dirección, si
+
+00:19:15.684 --> 00:19:19.089
+el dato contenido en esa dirección está
+guardado o no en la caché.
+
+00:19:20.030 --> 00:19:23.195
+Y ese algoritmo se hace de esta manera,
+como explicaba antes.
+
+00:19:23.916 --> 00:19:26.841
+En el caso de correspondencia directa, se
+busca el número de línea
+
+00:19:29.165 --> 00:19:29.585
+en la caché.
+
+00:19:30.066 --> 00:19:32.610
+O sea, básicamente se indiza esto como si
+fuera un arreglo.
+
+00:19:35.442 --> 00:19:40.169
+Me comparo, imagínense que vengo a esta
+línea, comparo lo que hay en el tag
+
+00:19:41.571 --> 00:19:42.712
+contra el tag de la dirección.
+
+00:19:44.194 --> 00:19:48.000
+Si está, si son iguales, es que lo que
+estoy buscando efectivamente está en la
+
+00:19:48.040 --> 00:19:54.549
+calle y puedo usar los bits de byte para
+indizar en este pequeño segundo arreglo y
+
+00:19:54.609 --> 00:19:56.331
+obtener el byte correspondiente.
+
+00:19:56.351 --> 00:20:01.779
+Si no está, significa que lo que está acá
+o bien es nada en el caso de una calle
+
+00:20:01.819 --> 00:20:02.580
+vacía.
+
+00:20:03.488 --> 00:20:06.132
+O es otro bloque de memoria
+
+00:20:08.175 --> 00:20:10.138
+que también se ubicaría dentro de la misma
+línea.
+
+00:20:10.158 --> 00:20:11.520
+¿Eso por qué pasa?
+
+00:20:11.540 --> 00:20:14.785
+De vuelta, porque la calle es más chiquita
+que la memoria RAM.
+
+00:20:15.426 --> 00:20:17.809
+Entonces imagínense que...
+
+00:20:17.829 --> 00:20:19.632
+Esto es un dibujo muy informal.
+
+00:20:20.794 --> 00:20:23.017
+Esta es la RAM y la calle entra varias
+veces.
+
+00:20:24.640 --> 00:20:25.481
+Imagínense como que
+
+00:20:26.763 --> 00:20:29.287
+la calle entra una vez acá, otra vez, otra
+vez, otra vez.
+
+00:20:29.907 --> 00:20:32.972
+Entonces si pegaran la calle una vez
+arriba de la otra de la RAM...
+
+00:20:33.661 --> 00:20:42.409
+habría varias direcciones que caerían en
+la misma línea de la calle.
+
+00:20:42.429 --> 00:20:44.231
+Si esto les pareció raro, ignórenlo.
+
+00:20:45.312 --> 00:20:47.434
+Puede ser un truquito visual para algunos.
+
+00:20:48.214 --> 00:20:49.936
+No es fundamental que hayan entendido eso
+que dije.
+
+00:20:55.721 --> 00:20:55.842
+Bueno.
+
+00:20:55.862 --> 00:20:58.264
+Parte B.
+
+00:20:58.284 --> 00:20:59.805
+A ver si no tenía nada más para comentar
+de esto.
+
+00:21:01.267 --> 00:21:01.727
+No.
+
+00:21:01.825 --> 00:21:05.791
+Parte B. Calcule la tasa de aciertos que
+se produce en la memoria caché para el
+
+00:21:05.851 --> 00:21:09.436
+fragmento del código anterior, suponiendo
+que la caché está inicialmente vacía.
+
+00:21:09.476 --> 00:21:10.578
+O sea, te preguntan.
+
+00:21:11.138 --> 00:21:12.060
+Se ejecuta esta cosa
+
+00:21:13.562 --> 00:21:13.702
+de acá.
+
+00:21:13.722 --> 00:21:18.749
+¿Cuántas veces, de las veces que se accede
+a la memoria, ocurre hit y cuántas ocurre
+
+00:21:18.909 --> 00:21:19.150
+miss?
+
+00:21:19.931 --> 00:21:22.535
+Recuerden que hit era cuando yo voy a
+buscar algo y efectivamente está en la
+
+00:21:22.575 --> 00:21:22.895
+caché.
+
+00:21:22.935 --> 00:21:26.280
+Y miss es cuando voy a buscar algo y no
+está en la caché.
+
+00:21:27.323 --> 00:21:34.092
+y bueno de ahí se puede sacar lo que es el
+hit rate vamos a la parte B
+
+00:21:35.434 --> 00:21:37.977
+esto si creo que me va a entrar acá
+
+00:21:41.041 --> 00:21:42.163
+vamos a poner primero hit rate
+
+00:21:45.407 --> 00:21:52.817
+o tasa de aciertos es el número de
+aciertos sobre
+
+00:21:53.157 --> 00:21:55.120
+el número de accesos totales
+
+00:21:59.825 --> 00:22:04.873
+O sea, esto claramente es un número entre
+0 y 1, porque todos los hits, si hay un
+
+00:22:04.893 --> 00:22:05.774
+hit es porque hubo un acceso.
+
+00:22:06.696 --> 00:22:10.261
+Y después hay, en realidad, es número de
+accesos igual número de hits más número de
+
+00:22:10.322 --> 00:22:10.602
+misses.
+
+00:22:12.805 --> 00:22:14.909
+Esto es claramente una tasa, va entre 0 y
+1.
+
+00:22:18.715 --> 00:22:21.720
+Bueno, entonces, para hacer esto, ¿qué hay
+que hacer?
+
+00:22:21.740 --> 00:22:25.225
+Cuando se ejecute todo esto, cuando se
+ejecute este algoritmo,
+
+00:22:25.677 --> 00:22:28.100
+van a haber muchos accesos a memoria.
+
+00:22:29.041 --> 00:22:32.045
+O sea, en particular cada vez que se
+ejecuta esta sentencia,
+
+00:22:33.467 --> 00:22:39.694
+tenemos en este orden, primero un acceso a
+subij, para leerlo, después un acceso a b
+
+00:22:39.874 --> 00:22:44.860
+subij, también para leerlo, y después un
+acceso a c subij para escribirlo, con la
+
+00:22:44.920 --> 00:22:45.161
+suma.
+
+00:22:46.202 --> 00:22:50.267
+O sea que son 512 por 512 por 3 la
+cantidad de accesos,
+
+00:22:51.462 --> 00:22:56.149
+Y eso es un número enorme, lo cual
+rápidamente les tiene que dar la idea de
+
+00:22:56.230 --> 00:23:00.056
+que no vamos a calcular este número
+exacto, o por lo menos no vamos a calcular
+
+00:23:02.319 --> 00:23:03.701
+este número contando.
+
+00:23:03.882 --> 00:23:07.568
+Vamos a calcular ese número haciendo
+algunos razonamientos.
+
+00:23:08.209 --> 00:23:09.992
+Pero la manera normal de empezar esto es
+
+00:23:11.314 --> 00:23:14.719
+ver los primeros accesos y tratar de sacar
+alguna conclusión.
+
+00:23:16.555 --> 00:23:19.528
+Vamos a empezar con el primero.
+
+00:23:20.131 --> 00:23:21.477
+A ver, vamos a ver el primer acceso.
+
+00:23:21.577 --> 00:23:22.521
+Lo primero que pasa
+
+00:23:24.530 --> 00:23:26.278
+es que iba al estero.
+
+00:23:26.528 --> 00:23:29.211
+j vale 0, se ejecuta esta sentencia,
+
+00:23:31.494 --> 00:23:36.641
+y después se va a ejecutar esto que yo les
+decía, cuando se compila este tipo
+
+00:23:38.063 --> 00:23:40.365
+de sentencias, primero
+
+00:23:41.587 --> 00:23:44.891
+se realiza la búsqueda del primer
+operando, después la búsqueda del segundo
+
+00:23:44.931 --> 00:23:50.678
+operando, así de izquierda a derecha, y
+después se hace el add, y al final se va a
+
+00:23:50.718 --> 00:23:52.601
+hacer el save en memoria.
+
+00:23:53.782 --> 00:23:55.945
+Imaginen cómo compilarían esto en 8086.
+
+00:23:58.051 --> 00:24:00.113
+Entonces lo primero que se va a acceder es
+
+00:24:02.336 --> 00:24:04.178
+la dirección A sub
+
+00:24:08.542 --> 00:24:08.642
+0, 0.
+
+00:24:08.662 --> 00:24:13.027
+Y para poder interpretar cualquier cosa en
+esto, para poder seguir el análisis,
+
+00:24:13.127 --> 00:24:15.790
+tenemos que ver qué dirección de memoria
+es eso.
+
+00:24:15.810 --> 00:24:17.452
+Entonces para eso es que viene el dato de
+la parte
+
+00:24:18.673 --> 00:24:19.174
+de la letra.
+
+00:24:19.754 --> 00:24:25.180
+Que te dice que las matrices se ubican en
+memoria de forma contigua.
+
+00:24:26.101 --> 00:24:27.923
+Creo que dice que están por filas.
+
+00:24:28.156 --> 00:24:28.797
+Sí.
+
+00:24:28.817 --> 00:24:32.943
+Cada matriz a su vez se almacena por filas
+y la matriz A comienza en la dirección bla
+
+00:24:33.243 --> 00:24:34.985
+bla bla 0x001 00000.
+
+00:24:35.646 --> 00:24:38.630
+Entonces vamos a hacer un dibujo.
+
+00:24:40.513 --> 00:24:42.155
+Acá de la RAM.
+
+00:24:43.617 --> 00:24:49.525
+Voy a hacerlo lo más prolijo posible que
+no es mucho porque no soy muy prolijo en
+
+00:24:49.585 --> 00:24:49.946
+general.
+
+00:24:54.352 --> 00:24:55.193
+Y por acá...
+
+00:24:57.485 --> 00:25:03.853
+Vamos a poner la dirección 0x00100000.
+
+00:25:04.654 --> 00:25:11.543
+Está bien, es una hexadecimal de 8
+nibbles, 8 por 4, 32 bits.
+
+00:25:14.146 --> 00:25:18.892
+Y en esta dirección se encuentra A sub 0,
+
+00:25:20.114 --> 00:25:20.454
+0.
+
+00:25:21.515 --> 00:25:25.180
+Luego, en la siguiente dirección de
+memoria, perdón, en la siguiente...
+
+00:25:25.987 --> 00:25:28.311
+flechita que voy a hacer está
+
+00:25:30.235 --> 00:25:32.239
+a sub 0 1 y
+
+00:25:35.405 --> 00:25:36.928
+espero que se vea bien desde ahí no
+
+00:25:39.212 --> 00:25:44.622
+tengo manera de darme cuenta pero hice la
+flechita al inicio del bloquecito porque
+
+00:25:44.642 --> 00:25:48.670
+en realidad esto ocupa más de un byte el a
+sub 0 0 es un entero
+
+00:25:49.780 --> 00:25:50.922
+y el A01 también.
+
+00:25:51.723 --> 00:25:58.792
+Son todos enteros los componentes de esta
+matriz y por lo tanto ocupan más de
+
+00:25:58.852 --> 00:25:59.273
+un byte.
+
+00:25:59.333 --> 00:25:59.633
+¿Por qué?
+
+00:26:00.795 --> 00:26:03.578
+Acordémonos de representación interna de
+datos.
+
+00:26:05.521 --> 00:26:09.046
+Un entero se representa normalmente con
+más de 8 bits
+
+00:26:10.267 --> 00:26:14.673
+y con cuántos bits depende un poco del
+lenguaje de programación, un poco
+
+00:26:17.097 --> 00:26:18.218
+de la arquitectura.
+
+00:26:19.615 --> 00:26:26.305
+Lo normal es que para las arquitecturas de
+32 o más bits, el int tenga 4 bytes.
+
+00:26:26.325 --> 00:26:27.146
+O sea, vamos a poner acá,
+
+00:26:28.628 --> 00:26:34.557
+arquitectura de 32 bits.
+
+00:26:34.577 --> 00:26:40.425
+Vamos a poner int de 32 bits.
+
+00:26:40.445 --> 00:26:42.048
+También, o sea, 4 bytes.
+
+00:26:43.430 --> 00:26:47.175
+En 8086, que es una arquitectura de 16
+bits,
+
+00:26:47.527 --> 00:26:51.653
+Si ustedes ven los ejercicios, van a ver
+que, esto lo debe haber dicho Gustavo en
+
+00:26:51.673 --> 00:26:54.717
+los prácticos pasados, van a ver que los
+enteros se compilan a 16.
+
+00:26:55.198 --> 00:26:59.824
+Igual para facilitarles, normalmente
+ponemos short en esos ejercicios, porque
+
+00:26:59.904 --> 00:27:01.246
+les queda bien claro que son de 16.
+
+00:27:02.007 --> 00:27:05.432
+Pero en 8086 los ints también se compilan
+a 16.
+
+00:27:06.333 --> 00:27:11.660
+En este caso, como estamos en una
+arquitectura 32, esto se compila a 32
+
+00:27:11.901 --> 00:27:14.104
+bits, o sea, a 4 bytes cada uno.
+
+00:27:14.124 --> 00:27:16.487
+O sea que el siguiente...
+
+00:27:16.788 --> 00:27:20.133
+entero de la matriz va a estar en la
+dirección 0004
+
+00:27:22.156 --> 00:27:25.200
+porque 4?
+
+00:27:25.941 --> 00:27:26.342
+porque
+
+00:27:28.325 --> 00:27:31.870
+recuerden que esto es una arquitectura que
+direcciona de bytes
+
+00:27:33.132 --> 00:27:36.557
+o sea que cada byte de memoria tiene una
+dirección distinta y
+
+00:27:38.139 --> 00:27:43.447
+por tanto para pasar de un entero al
+siguiente tengo que atravesar 4 bytes de
+
+00:27:43.507 --> 00:27:44.128
+memoria
+
+00:27:44.767 --> 00:27:46.570
+Y, por tanto,
+
+00:27:48.152 --> 00:27:50.476
+la siguiente dirección con enteros es
+0004.
+
+00:27:51.557 --> 00:27:57.807
+Y la siguiente va a ser 8, y la siguiente
+C, y la siguiente 1, 0, etc.
+
+00:28:00.991 --> 00:28:06.259
+Acá se va a guardar de la A000 a la... Voy
+a dejar poco espacio porque tengo que
+
+00:28:06.279 --> 00:28:07.201
+escribir bastante para abajo.
+
+00:28:08.683 --> 00:28:13.390
+Hacia la A0511...
+
+00:28:16.137 --> 00:28:22.064
+Y después del A0511 viene el A150.
+
+00:28:22.084 --> 00:28:29.693
+¿Esto por qué?
+
+00:28:29.713 --> 00:28:32.176
+Porque dice que la matriz está almacenada
+por filas.
+
+00:28:34.118 --> 00:28:39.885
+Podría calcular las direcciones acá,
+pero... ¿Para qué?
+
+00:28:39.905 --> 00:28:41.807
+Después si las precisamos las calculo.
+
+00:28:41.956 --> 00:28:45.762
+Pero con esto quería mostrar que va
+primero el 0, 0, después el 0, 1, bla,
+
+00:28:45.782 --> 00:28:47.464
+bla, bla, bla, hasta el 0, 511.
+
+00:28:47.484 --> 00:28:51.971
+Y después empieza la segunda fila de la
+matriz, la 1, 0.
+
+00:28:51.991 --> 00:28:59.782
+O sea, imagínense así, si la matriz es
+así.
+
+00:28:59.802 --> 00:29:06.932
+Y este es el 0, 0, este es el 0, 1, 0, 0,
+0, 1, 0, 2, bla, bla, bla, bla, 0,
+
+00:29:06.952 --> 00:29:08.014
+511.
+
+00:29:09.715 --> 00:29:11.618
+después empieza este, o sea se guarda
+
+00:29:12.999 --> 00:29:13.280
+así
+
+00:29:19.989 --> 00:29:21.571
+esta vueltita puede confundir un poco
+
+00:29:22.913 --> 00:29:30.042
+se guarda primero toda esta fila después
+la segunda fila así hasta que llegamos
+
+00:29:30.102 --> 00:29:31.144
+a las 512 filas o
+
+00:29:33.246 --> 00:29:38.153
+sea que por acá abajo va a estar
+obviamente estos puntitos suspensivos
+
+00:29:38.892 --> 00:29:41.777
+No se corresponden con tamaños reales ni
+cerca.
+
+00:29:42.539 --> 00:29:48.108
+Porque acá tenemos el A511, 511.
+
+00:29:51.054 --> 00:29:53.598
+Y inmediatamente después empieza el B00.
+
+00:29:58.828 --> 00:30:03.516
+Porque dice que las matrices se almacenan
+de forma contigua.
+
+00:30:07.867 --> 00:30:11.833
+Y eventualmente, si seguimos para abajo,
+esto va a guardar toda la matriz B.
+
+00:30:12.494 --> 00:30:14.518
+Eventualmente va a arrancar la matriz C00.
+
+00:30:14.538 --> 00:30:22.210
+¿Está bien?
+
+00:30:22.230 --> 00:30:25.715
+Pero entonces, volviendo a esta parte de
+acá, ahora vamos a seguir trabajando un
+
+00:30:25.755 --> 00:30:26.437
+poco en esta parte.
+
+00:30:26.557 --> 00:30:32.406
+Pero para lo que nos interesaba de esta...
+
+00:30:33.196 --> 00:30:35.439
+que era saber dónde empezaba el A00, ya
+está.
+
+00:30:35.459 --> 00:30:40.705
+El A00 empieza en la dirección 0x001 00000
+y lo vamos a escribir acá.
+
+00:30:41.346 --> 00:30:48.715
+Es la dirección 0x001 00000 y la vamos a
+poner en binario
+
+00:30:48.835 --> 00:30:53.220
+porque necesitamos ver a qué línea va, a
+qué byte va y cuál es el tag.
+
+00:30:54.162 --> 00:30:57.786
+Esto en binario es el 0000
+
+00:30:59.605 --> 00:31:01.267
+0, 0, 0, 0.
+
+00:31:01.388 --> 00:31:02.509
+0, 0, 0, 1.
+
+00:31:02.529 --> 00:31:05.614
+0, 0, 0, 0.
+
+00:31:05.634 --> 00:31:10.381
+Vamos a dejar un poquito más de lugar acá.
+
+00:31:10.401 --> 00:31:12.044
+0, 0, 0, 0.
+
+00:31:12.064 --> 00:31:13.866
+0, 0, 0, 0.
+
+00:31:13.886 --> 00:31:14.768
+0, 0, 0, 0.
+
+00:31:14.788 --> 00:31:15.489
+Y adivinen qué.
+
+00:31:15.849 --> 00:31:18.553
+0, 0, 0, 0.
+
+00:31:18.573 --> 00:31:25.303
+Ya sé que para el siguiente me quedo
+corto.
+
+00:31:25.323 --> 00:31:25.444
+¿Bien?
+
+00:31:25.464 --> 00:31:27.807
+Entonces lo que hay que hacer ahora es
+interpretar esa dirección de memoria.
+
+00:31:29.170 --> 00:31:34.277
+Sé que los 5 bits menos significativos
+corresponden al campo byte, porque esto
+
+00:31:34.337 --> 00:31:34.818
+ocupa 5.
+
+00:31:35.699 --> 00:31:38.022
+Los siguientes 12 corresponden al campo de
+línea.
+
+00:31:38.042 --> 00:31:42.848
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12,
+hasta acá.
+
+00:31:43.569 --> 00:31:50.138
+Y los bits más significativos son tag, o
+sea que esto es...
+
+00:31:50.158 --> 00:31:50.799
+No se debe ver, voy a poner así.
+
+00:31:50.819 --> 00:31:51.159
+Tag
+
+00:31:53.583 --> 00:31:59.110
+igual 1, 0, 0, 0, o sea que el 8, decimal
+8...
+
+00:32:00.288 --> 00:32:09.360
+línea 0 y byte 0
+
+00:32:09.440 --> 00:32:14.226
+eso lo vamos a usar después de todos modos
+sin saber nada yo podría haber dicho que
+
+00:32:14.246 --> 00:32:21.355
+esto iba a resultar en un miss por calle
+vacía
+
+00:32:25.200 --> 00:32:25.941
+es decir
+
+00:32:26.377 --> 00:32:30.321
+Cuando yo ejecute esto, la calle va a ir a
+la línea cero.
+
+00:32:32.503 --> 00:32:36.687
+Va a comparar el tag que está acá con el
+tag este y le va a dar
+
+00:32:39.930 --> 00:32:41.031
+que esta línea está en desuso.
+
+00:32:41.892 --> 00:32:45.575
+En realidad ahí obviamente me estoy
+ahorrando un poco de explicación.
+
+00:32:45.595 --> 00:32:51.481
+En realidad hay unos bits adicionales acá
+en la calle que dan un poquito más de
+
+00:32:51.541 --> 00:32:52.782
+información sobre la
+
+00:32:54.403 --> 00:32:55.084
+línea.
+
+00:32:56.566 --> 00:33:00.272
+En particular si alguna vez fue usada o
+no, si está libre o no,
+
+00:33:01.735 --> 00:33:02.716
+y si está escrita o no.
+
+00:33:02.796 --> 00:33:05.281
+Ese es el dirty bit, que bueno, después lo
+podemos hablar un poquito.
+
+00:33:06.743 --> 00:33:12.132
+Pero entonces al principio cuando decimos
+que la calle está vacía, los bits que
+
+00:33:12.192 --> 00:33:16.920
+dicen que la línea es válida o que está
+usada, van a estar todos en cero.
+
+00:33:19.043 --> 00:33:23.949
+Entonces cuando yo trate de acceder a la
+dirección 0 por primera vez, ese bit va a
+
+00:33:23.969 --> 00:33:26.733
+estar en 0, entonces va a haber un miss.
+
+00:33:26.753 --> 00:33:32.040
+Ya sabemos que lo que está acá lo podemos
+ignorar porque son datos basura.
+
+00:33:38.048 --> 00:33:38.849
+Lo siguiente
+
+00:33:40.671 --> 00:33:46.519
+va a ser acceder a la dirección B, 0, 0.
+
+00:33:48.490 --> 00:33:55.297
+B00 va a la dirección... Bueno, esto es
+algo que tenemos que averiguar, ¿no?
+
+00:33:55.317 --> 00:33:56.978
+¿En qué dirección cae el B00?
+
+00:33:56.998 --> 00:34:03.945
+O sea, este de acá.
+
+00:34:03.965 --> 00:34:06.408
+Para saberlo, tenemos que saber cuánto
+ocupa toda la matriz A, ¿no?
+
+00:34:06.468 --> 00:34:10.692
+Porque va a ser de la dirección 0X001, 0,
+0, 0, 0, 0,
+
+00:34:12.514 --> 00:34:14.095
+más lo que ocupe la matriz A.
+
+00:34:14.115 --> 00:34:16.318
+¿Cuánto ocupa la matriz?
+
+00:34:16.338 --> 00:34:17.839
+Voy a borrar esta parte de acá abajo.
+
+00:34:20.097 --> 00:34:21.178
+es bastante fácil la cuenta
+
+00:34:25.564 --> 00:34:27.106
+porque el tamaño de la matriz es
+
+00:34:31.192 --> 00:34:31.512
+512
+
+00:34:33.335 --> 00:34:33.815
+por 512
+
+00:34:39.823 --> 00:34:42.206
+por 4
+
+00:34:44.009 --> 00:34:44.890
+y esto es bytes
+
+00:34:48.160 --> 00:34:54.167
+512 por 512 porque es la cantidad de
+enteros en la matriz y 4 porque cada
+
+00:34:54.227 --> 00:35:01.055
+entero ocupa 4 bytes esto da en total lo
+pueden hacer así 2 a la 9 por 2 a la 9 512
+
+00:35:01.916 --> 00:35:04.279
+por 2 a la 9 por 2 a la 2 y
+
+00:35:05.680 --> 00:35:10.185
+usando esta hermosa expresión de
+impotencias es fácil darse cuenta que esto
+
+00:35:10.646 --> 00:35:16.733
+da 18 más 220 o sea que es 2 a la 20 bytes
+acá me comí la B en todos lados
+
+00:35:17.371 --> 00:35:24.041
+Esto es un megabyte.
+
+00:35:24.061 --> 00:35:24.281
+¿Está bien?
+
+00:35:24.301 --> 00:35:25.803
+Acuérdense que 2 a la 20 es un m.
+
+00:35:27.165 --> 00:35:28.648
+Me gustaría poner algún lado esto.
+
+00:35:30.130 --> 00:35:31.612
+Lo puedo poner bien acá arriba.
+
+00:35:31.792 --> 00:35:34.596
+Esto es una cosa que se tiene que acordar
+para los ejercicios.
+
+00:35:34.616 --> 00:35:34.697
+k es
+
+00:35:36.780 --> 00:35:38.082
+igual a 2 a la 10.
+
+00:35:39.964 --> 00:35:42.148
+m es igual a 2 a la 20.
+
+00:35:43.690 --> 00:35:47.175
+g giga es igual a 2 a la 30.
+
+00:35:48.337 --> 00:35:51.140
+T tera es igual a 2 a la 40.
+
+00:35:52.641 --> 00:35:56.205
+Después pueden seguir P, Peta, E, H, Hexa.
+
+00:35:57.766 --> 00:36:00.409
+Pero no, eso no lo vamos a usar.
+
+00:36:00.429 --> 00:36:03.672
+Sí vamos a usar las potencias negativas
+para
+
+00:36:05.253 --> 00:36:08.757
+las frecuencias y eso, pero eso va a
+quedar para otro video.
+
+00:36:11.459 --> 00:36:14.462
+Entonces...
+
+00:36:15.539 --> 00:36:18.964
+La matriz está, o sea, cada una 1
+megabyte.
+
+00:36:18.984 --> 00:36:21.708
+O sea, que son 20 bits de direcciones.
+
+00:36:22.529 --> 00:36:27.697
+O sea, si son 2 a la 20 bytes, precisás 20
+bits de direcciones completo
+
+00:36:28.919 --> 00:36:30.461
+para accederla toda.
+
+00:36:30.481 --> 00:36:32.704
+O sea, tenés 2 a la 20 bytes.
+
+00:36:36.228 --> 00:36:42.157
+O sea que desde una matriz, desde un byte
+de la matriz hacia el correspondiente en
+
+00:36:42.197 --> 00:36:45.822
+la siguiente, o sea que desde el primer
+byte de la matriz A hasta el primer byte
+
+00:36:45.842 --> 00:36:50.329
+de la matriz B, va a haber el bit
+veinteavo modificado.
+
+00:36:50.409 --> 00:36:51.530
+Y el bit veinteavo
+
+00:36:52.792 --> 00:36:53.253
+es este.
+
+00:36:54.955 --> 00:36:59.722
+O sea que esta dirección de memoria es
+0x002 00000.
+
+00:37:00.343 --> 00:37:00.563
+Lo
+
+00:37:02.366 --> 00:37:05.070
+podemos ver en...
+
+00:37:06.232 --> 00:37:09.497
+en binario, que me parece que queda más
+claro.
+
+00:37:09.898 --> 00:37:14.185
+Si tenemos que la dirección, que la matriz
+A comienza en esto, que es esta que está
+
+00:37:14.205 --> 00:37:15.307
+acá arriba, pero la voy a hacer de vuelta.
+
+00:37:15.327 --> 00:37:18.812
+0, 0, 0, 0, 0, 0, 0, 1.
+
+00:37:18.952 --> 00:37:20.856
+0, 0, 0, 0.
+
+00:37:20.996 --> 00:37:28.127
+De vuelta no me entra.
+
+00:37:28.147 --> 00:37:28.368
+Soy malazo.
+
+00:37:28.388 --> 00:37:31.092
+Tenemos esto y le sumamos otro megabyte.
+
+00:37:31.730 --> 00:37:33.192
+O sea, cuentan, ¿no?
+
+00:37:33.212 --> 00:37:34.214
+Este es el bit.
+
+00:37:34.234 --> 00:37:36.677
+4, 8, 12, 16, 20.
+
+00:37:37.058 --> 00:37:37.519
+A ver
+
+00:37:39.422 --> 00:37:41.144
+si le sumo otro 1, 0, 0, 0.
+
+00:37:47.975 --> 00:37:50.138
+Bla, bla, bla, bla, bla, bla, bla, bla.
+
+00:37:50.158 --> 00:37:52.381
+Esto va a dar, hasta acá todos ceros
+igual.
+
+00:37:56.367 --> 00:37:57.409
+Ya sin ganas de estos ceros.
+
+00:37:58.471 --> 00:38:00.133
+Y acá es 1, 0.
+
+00:38:01.345 --> 00:38:04.129
+O sea que esto da efectivamente 0x 002
+00000.
+
+00:38:08.295 --> 00:38:12.421
+Pensar que Sergio Lesmachnau en el
+práctico 1 hizo una división binaria con
+
+00:38:12.441 --> 00:38:16.586
+10 veces y 10 bits.
+
+00:38:16.606 --> 00:38:18.830
+Pero bueno.
+
+00:38:18.850 --> 00:38:21.714
+A mí no me pagan para eso.
+
+00:38:21.914 --> 00:38:22.935
+0x 002 00000.
+
+00:38:23.276 --> 00:38:24.197
+Está bien, eso es lo que va acá.
+
+00:38:31.602 --> 00:38:37.850
+Entonces, para esta parte del ejercicio,
+el B00 arranca en 0x00200000.
+
+00:38:37.870 --> 00:38:43.477
+¿Y por qué me hago esto a mí mismo?
+
+00:38:43.537 --> 00:38:46.021
+Voy a tener que dibujar esto, voy a tener
+que escribir esto en binario otra vez.
+
+00:38:46.041 --> 00:38:55.753
+000000010000000.
+
+00:38:57.117 --> 00:38:58.799
+1, 2,
+
+00:39:00.200 --> 00:39:01.962
+3, 4.
+
+00:39:03.623 --> 00:39:05.165
+Y ahora tenemos que partir de vuelta, ¿no?
+
+00:39:05.185 --> 00:39:06.766
+Esto es el byte, byte igual 0.
+
+00:39:06.786 --> 00:39:06.906
+1, 2,
+
+00:39:09.829 --> 00:39:13.332
+3, 4, 5, 6, 7, 8, 9, 10, 11, 12.
+
+00:39:13.753 --> 00:39:14.233
+Hasta acá.
+
+00:39:15.334 --> 00:39:16.876
+Línea también es 0.
+
+00:39:16.896 --> 00:39:16.916
+Y
+
+00:39:18.577 --> 00:39:18.998
+tag,
+
+00:39:20.679 --> 00:39:23.161
+fíjense que es el 1, 0, 0, 0, 0.
+
+00:39:23.181 --> 00:39:24.863
+O sea que es...
+
+00:39:26.277 --> 00:39:27.900
+O sea, es el tag 16.
+
+00:39:27.920 --> 00:39:34.430
+¿Bien?
+
+00:39:34.450 --> 00:39:35.251
+Entonces, ¿qué pasa acá?
+
+00:39:37.775 --> 00:39:44.246
+Yo busqué el A00, medio mix cayó vacía,
+cargué todo el bloque que tenía estos bits
+
+00:39:44.266 --> 00:39:46.830
+menos significativos, los puse en la línea
+0.
+
+00:39:48.773 --> 00:39:49.835
+Esto es después del paso 1, ¿no?
+
+00:39:50.355 --> 00:39:51.998
+Y puse tag igual 8 acá.
+
+00:39:53.227 --> 00:39:55.311
+Y llené la línea correspondiente.
+
+00:39:55.331 --> 00:39:58.317
+Esto es después de haber ejecutado el paso
+I.
+
+00:39:58.337 --> 00:40:02.084
+Luego hago el load de lo que está en la
+dirección B00 en esto.
+
+00:40:02.104 --> 00:40:03.767
+¿Y qué pasa?
+
+00:40:03.868 --> 00:40:06.994
+Voy a la calle, le digo quiero esta
+dirección de memoria.
+
+00:40:07.795 --> 00:40:10.500
+La calle dice, ah, mirá, esto debería ir
+en la línea 0.
+
+00:40:10.721 --> 00:40:14.408
+Porque fíjate que tiene todos los bits 0
+en el campo de línea.
+
+00:40:15.164 --> 00:40:17.067
+Viene acá y compara.
+
+00:40:17.087 --> 00:40:18.489
+¿Es 8 igual a 16?
+
+00:40:19.731 --> 00:40:21.874
+La respuesta a eso es no.
+
+00:40:21.894 --> 00:40:22.815
+Entonces, ¿qué significa?
+
+00:40:22.876 --> 00:40:23.797
+Que hubo otro miss.
+
+00:40:25.640 --> 00:40:27.483
+Es decir, lo que estamos buscando no está
+en la calle.
+
+00:40:30.207 --> 00:40:31.689
+Y en este caso por conflicto.
+
+00:40:31.709 --> 00:40:36.356
+¿Qué quiere decir esto?
+
+00:40:36.436 --> 00:40:37.638
+Que estábamos buscando algo
+
+00:40:39.240 --> 00:40:40.742
+en la calle y no estaba.
+
+00:40:40.782 --> 00:40:43.146
+Había otra cosa y la línea estaba ocupada.
+
+00:40:48.307 --> 00:40:51.534
+Es algo que en realidad era previsible, si
+se lo piensan.
+
+00:40:51.574 --> 00:40:56.424
+Porque cuando vos vas a buscar algo a
+calle, el principio de localidad espacial
+
+00:40:56.524 --> 00:41:00.653
+te dice que si vos buscas algo en la
+dirección A00, de una cierta dirección de
+
+00:41:00.713 --> 00:41:05.303
+memoria, es normal que busques cosas
+cerquita después.
+
+00:41:06.076 --> 00:41:10.484
+Entonces la calle se aprovecha de eso
+trayendo un bloque de memoria cercano a la
+
+00:41:10.524 --> 00:41:10.864
+dirección 00.
+
+00:41:11.906 --> 00:41:16.093
+Pero si el siguiente acceso es en la
+dirección 0x002, 00000,
+
+00:41:18.818 --> 00:41:21.703
+que en términos de memoria RAM es
+
+00:41:23.045 --> 00:41:27.493
+lejos, por no decir otra cosa, es lejos.
+
+00:41:27.608 --> 00:41:29.571
+Es claro que no va a estar en calle.
+
+00:41:30.132 --> 00:41:31.214
+¿Se entiende?
+
+00:41:31.234 --> 00:41:33.097
+Yo traje cositas que estaban cerca del
+A00.
+
+00:41:33.517 --> 00:41:36.362
+Esto no va a estar en calle porque no
+busqué nunca nada que estuviera acá
+
+00:41:36.382 --> 00:41:36.742
+cerquita.
+
+00:41:38.625 --> 00:41:40.248
+Entonces era previsible que esto diera
+miss.
+
+00:41:41.009 --> 00:41:42.431
+Pero lo que es problemático de esto,
+
+00:41:43.794 --> 00:41:44.214
+y lo que es
+
+00:41:45.937 --> 00:41:50.083
+lo que vuelve interesante al ejercicio, es
+que esto... ¿Qué me enjunje de colores que
+
+00:41:50.103 --> 00:41:50.584
+estoy haciendo?
+
+00:41:51.145 --> 00:41:52.367
+Esto reemplaza...
+
+00:41:57.072 --> 00:41:57.252
+la
+
+00:42:00.575 --> 00:42:00.776
+línea 0.
+
+00:42:00.796 --> 00:42:01.216
+Y acá aparece
+
+00:42:03.138 --> 00:42:04.579
+un concepto nuevo que es el de reemplazo.
+
+00:42:05.320 --> 00:42:10.425
+Cuando yo accedo a algo acá y esa línea
+está ocupada, yo lo que tengo que hacer
+
+00:42:10.445 --> 00:42:11.486
+es, dependiendo
+
+00:42:13.147 --> 00:42:16.030
+de la función de correspondencia, pero en
+este caso como es correspondencia directa,
+
+00:42:16.431 --> 00:42:18.473
+lo que hago es tirar lo que había acá.
+
+00:42:19.374 --> 00:42:20.735
+O sea, esto pasa a ser una víctima.
+
+00:42:20.895 --> 00:42:24.058
+La línea de tag 8 pasa a ser una víctima.
+
+00:42:25.102 --> 00:42:30.035
+se saca de la calle y se carga con lo que
+estoy buscando ahora.
+
+00:42:30.476 --> 00:42:34.367
+En realidad lo que pasa al ejecutar esto
+es que se borra la línea
+
+00:42:35.710 --> 00:42:40.242
+que estaba en la calle y se sustituye por
+la línea de tag 16.
+
+00:42:44.356 --> 00:42:45.157
+¿Está bien?
+
+00:42:45.177 --> 00:42:46.939
+Eso, en términos de
+
+00:42:48.241 --> 00:42:49.222
+eficiencia, es un bajón.
+
+00:42:49.903 --> 00:42:51.805
+Porque fíjense que estaba toda la calle
+libre.
+
+00:42:52.326 --> 00:42:55.590
+La calle tiene 128 kbytes.
+
+00:42:55.610 --> 00:42:59.395
+Los otros 120 montonazos de bytes estaban
+
+00:43:00.637 --> 00:43:00.977
+libres.
+
+00:43:01.658 --> 00:43:07.766
+Pero justo como accedí con este patrón de
+ir al 001, bla, bla, bla, y después al
+
+00:43:07.806 --> 00:43:12.692
+002, 00, 00, 00, como cayeron los dos en
+la misma línea, se sustituyen.
+
+00:43:15.153 --> 00:43:16.595
+¿Está bien?
+
+00:43:16.615 --> 00:43:16.996
+Hasta acá un bajón.
+
+00:43:17.016 --> 00:43:17.797
+La verdad, este ejercicio
+
+00:43:19.580 --> 00:43:19.820
+es un bajón.
+
+00:43:19.840 --> 00:43:25.929
+Seguimos.
+
+00:43:25.949 --> 00:43:25.989
+3.
+
+00:43:26.009 --> 00:43:28.773
+Ya obtuvimos de memoria el A00 y el B00.
+
+00:43:28.814 --> 00:43:32.098
+Ahora tenemos que guardar el resultado de
+la suma en C00.
+
+00:43:32.759 --> 00:43:34.622
+O sea que el siguiente acceso es a la
+dirección
+
+00:43:36.044 --> 00:43:37.787
+C, a la posición de memoria donde está
+
+00:43:39.950 --> 00:43:42.154
+la componente 00 de la matriz C.
+
+00:43:43.756 --> 00:43:44.417
+Y...
+
+00:43:44.937 --> 00:43:47.642
+¿En qué dirección es eso?
+
+00:43:47.662 --> 00:43:51.889
+Bueno, siguiendo exactamente el mismo
+razonamiento anterior, es un megabyte
+
+00:43:52.030 --> 00:44:01.587
+después del 0x002, 00000, o sea que...
+
+00:44:01.607 --> 00:44:03.771
+Les estoy dando un tiempo para hacerlo a
+ustedes.
+
+00:44:03.791 --> 00:44:04.452
+003, 0, 0,
+
+00:44:08.760 --> 00:44:08.920
+0, 0, 0.
+
+00:44:09.777 --> 00:44:12.081
+Súper fácil, ¿no?
+
+00:44:12.101 --> 00:44:16.369
+0x003000000.
+
+00:44:26.827 --> 00:44:29.131
+Y... Vamos a escribir esto en binario,
+porque nos encanta.
+
+00:44:30.092 --> 00:44:32.697
+0x0000000...
+
+00:44:33.132 --> 00:44:40.024
+0 0 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0
+
+00:44:40.224 --> 00:44:48.017
+0 0 0 0 0
+
+00:44:48.037 --> 00:44:51.162
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+00:44:51.182 --> 00:44:52.845
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+00:44:52.865 --> 00:44:55.970
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+00:44:55.990 --> 00:44:57.653
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+
+00:44:57.673 --> 00:44:58.735
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 0 0 0 0 0
+
+00:44:59.542 --> 00:45:03.206
+1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12.
+
+00:45:05.608 --> 00:45:07.650
+Los siguientes 12 bits también son 0.
+
+00:45:08.931 --> 00:45:12.154
+Con los cuales la línea también vale 0.
+
+00:45:12.174 --> 00:45:15.838
+Y el tag en este caso es...
+
+00:45:15.858 --> 00:45:16.358
+Muchos ceros.
+
+00:45:16.378 --> 00:45:17.960
+1, 1, 0, 0, 0.
+
+00:45:18.581 --> 00:45:20.562
+Que da 24.
+
+00:45:23.185 --> 00:45:26.388
+Entonces es 16 más 8, 24.
+
+00:45:26.869 --> 00:45:28.350
+Esto lo estoy poniendo en decimal.
+
+00:45:28.972 --> 00:45:32.136
+Entonces, a ver si esta historia les suena
+familiar.
+
+00:45:32.156 --> 00:45:34.038
+¿Qué pasa con la calle?
+
+00:45:35.640 --> 00:45:41.587
+La CPU le dice, quiero hacer un save a la
+dirección 0x003, 00000.
+
+00:45:42.968 --> 00:45:49.296
+Y eso, lo que hace la calle es, bueno,
+tomar esto e interpretarlo
+
+00:45:50.397 --> 00:45:51.058
+como se debe.
+
+00:45:51.618 --> 00:45:54.642
+Dice, esto iría en la dirección 0, en la
+línea 0.
+
+00:45:55.702 --> 00:46:00.050
+Viene acá, se fija, el tag que tengo
+guardado es 16 y yo quiero el 24.
+
+00:46:00.090 --> 00:46:02.414
+Entonces claramente eso es un miss de
+nuevo.
+
+00:46:02.434 --> 00:46:02.454
+Y
+
+00:46:04.458 --> 00:46:09.727
+se va a reemplazar esta línea con lo que
+venga desde caché.
+
+00:46:09.747 --> 00:46:10.649
+Con lo que venga desde RAM.
+
+00:46:13.354 --> 00:46:14.416
+Entonces se va a ir a buscar
+
+00:46:15.899 --> 00:46:17.301
+el bloque correspondiente.
+
+00:46:18.483 --> 00:46:19.465
+Memoria RAM.
+
+00:46:20.288 --> 00:46:21.872
+Mejor dicho, se va a ir a buscar esta
+dirección.
+
+00:46:21.892 --> 00:46:21.912
+Y
+
+00:46:24.017 --> 00:46:28.047
+todo lo que esté cerquita conformando el
+bloque y guardándolo acá.
+
+00:46:31.154 --> 00:46:32.838
+Y de vuelta vamos a notar que esto es un
+miss.
+
+00:46:35.003 --> 00:46:36.246
+Nuevamente por conflicto.
+
+00:46:36.286 --> 00:46:37.369
+Conflicto.
+
+00:46:47.137 --> 00:46:48.539
+Bien, ¿me siguen hasta ahí?
+
+00:46:49.560 --> 00:46:55.288
+O sea que hasta ahora que tuvimos que hay
+acceso al 00, al B00, al C00, los tres
+
+00:46:55.308 --> 00:46:56.290
+cayeron en la misma línea y
+
+00:46:58.393 --> 00:47:01.016
+por tanto dio triple miss.
+
+00:47:02.839 --> 00:47:07.786
+Ahora, vamos a pisar un poquito el
+acelerador con esto.
+
+00:47:09.448 --> 00:47:13.734
+Vamos a ver que las siguientes
+direcciones, los siguientes accesos serían
+
+00:47:14.074 --> 00:47:14.595
+a...
+
+00:47:15.841 --> 00:47:17.083
+0 1
+
+00:47:18.425 --> 00:47:20.468
+a b
+
+00:47:21.970 --> 00:47:28.300
+0 1 y a c 0 1
+
+00:47:32.206 --> 00:47:32.787
+las direcciones
+
+00:47:35.290 --> 00:47:42.181
+de esto son 0 x 0 0 1 0 0 0 0 4 está
+
+00:47:42.742 --> 00:47:43.603
+allá arriba
+
+00:47:44.174 --> 00:47:50.781
+La dirección del B01 es 0x002, 00004.
+
+00:47:51.481 --> 00:47:55.906
+Y las direcciones del C es 0x003, 00004.
+
+00:47:56.766 --> 00:48:01.932
+Entonces acá no voy a escribir todo en
+binario de vuelta y calcular
+
+00:48:05.635 --> 00:48:05.755
+las
+
+00:48:07.958 --> 00:48:09.439
+partecitas de la dirección.
+
+00:48:10.533 --> 00:48:15.520
+porque ya creo que vamos a ir sacando una
+conclusión que es que en cada iteración
+
+00:48:15.560 --> 00:48:18.243
+del for yo voy a hacer siempre tres
+
+00:48:20.166 --> 00:48:20.686
+accesos
+
+00:48:23.030 --> 00:48:25.873
+y van a quedar siempre la misma línea
+porque están siempre alineados.
+
+00:48:26.815 --> 00:48:31.621
+Siempre van a estar, va a ser la misma
+parte final de la dirección y va a variar
+
+00:48:31.641 --> 00:48:36.988
+el inicio que es 001 para la matriz A, 002
+para la matriz B y 003 para la matriz C.
+
+00:48:37.709 --> 00:48:38.430
+Entonces
+
+00:48:39.423 --> 00:48:44.270
+Cuando se haga el acceso para la matriz A,
+la línea que estoy buscando va a tener los
+
+00:48:44.290 --> 00:48:49.378
+datos de la matriz C. Cuando yo haga el
+acceso para buscar lo que quiero de la
+
+00:48:49.418 --> 00:48:54.185
+matriz B, la línea correspondiente del
+calle en realidad tiene lo que venía de la
+
+00:48:54.245 --> 00:48:54.786
+matriz A.
+
+00:48:55.707 --> 00:48:59.973
+Cuando yo quiero acceder a la matriz C, la
+línea de la calle tiene lo que venía de la
+
+00:49:00.014 --> 00:49:00.514
+matriz B.
+
+00:49:01.816 --> 00:49:03.218
+Y así sucesivamente.
+
+00:49:06.804 --> 00:49:07.084
+Con lo cual...
+
+00:49:07.874 --> 00:49:09.937
+se puede inferir fácilmente
+
+00:49:11.519 --> 00:49:18.209
+que el resultado de la parte B es que yo
+voy a hacer 512 por 512 por 3 accesos o
+
+00:49:18.229 --> 00:49:19.150
+sea el número de accesos va a
+
+00:49:20.773 --> 00:49:24.037
+ser muy grande acá abajo va a ser 512
+
+00:49:28.143 --> 00:49:28.724
+por 512
+
+00:49:30.467 --> 00:49:30.967
+por 3
+
+00:49:32.450 --> 00:49:34.152
+y el número de hits va a ser 0
+
+00:49:37.068 --> 00:49:43.136
+porque yo como vida siempre mis mis mis
+mis mis mis mis o sea que el hit rate en
+
+00:49:43.196 --> 00:49:43.817
+esto es cero
+
+00:49:46.581 --> 00:49:50.526
+porque porque tuvimos mucha mala suerte en
+como el justo en los tamaños de las
+
+00:49:50.546 --> 00:49:54.472
+matrices en cómo está dispuesta en nuestra
+función de correspondencia y
+
+00:49:55.834 --> 00:49:58.317
+por lo tanto
+
+00:50:01.098 --> 00:50:03.140
+Tenemos este problema, ¿está bien?
+
+00:50:03.160 --> 00:50:12.151
+Se acceden las cosas de forma desalineada,
+siempre generando mis, mis, mis, mis, mis.
+
+00:50:12.171 --> 00:50:14.794
+Hay un concepto en diseño gráfico, es el
+de jerarquía visual.
+
+00:50:16.095 --> 00:50:17.417
+Y yo no lo domino todavía.
+
+00:50:18.118 --> 00:50:19.039
+Pero bueno, ya lo voy a dominar.
+
+00:50:20.180 --> 00:50:21.822
+O sea, poner títulos, esas cosas.
+
+00:50:22.143 --> 00:50:28.730
+Que no mires el pizarrón después y digas,
+¡pah!
+
+00:50:28.750 --> 00:50:29.451
+Parte...
+
+00:50:32.637 --> 00:50:33.017
+C.
+
+00:50:35.400 --> 00:50:39.525
+Se propone un cambio en el algoritmo que
+recorra primero las columnas y luego las
+
+00:50:39.666 --> 00:50:40.567
+filas de las matrices.
+
+00:50:40.587 --> 00:50:42.369
+¿Esto mejoraría la tasa de aciertos?
+
+00:50:42.389 --> 00:50:45.433
+Y almacenando las matrices por columnas,
+justifica.
+
+00:50:46.173 --> 00:50:47.976
+O sea, lo que se propone es
+
+00:50:50.419 --> 00:50:52.081
+intercambiar estos for
+
+00:50:53.542 --> 00:50:53.743
+o
+
+00:50:55.104 --> 00:50:59.410
+acceder a a sub ji en lugar a y b sub ji
+en lugar del ij.
+
+00:51:00.271 --> 00:51:01.412
+Cualquiera de las dos hace lo mismo.
+
+00:51:03.839 --> 00:51:06.843
+La pregunta es si eso mejora los aciertos.
+
+00:51:07.404 --> 00:51:09.687
+Vamos a ver un poquito qué pasa
+
+00:51:12.911 --> 00:51:13.471
+rápidamente
+
+00:51:14.873 --> 00:51:16.135
+con los accesos en este caso.
+
+00:51:17.417 --> 00:51:19.479
+Vamos a ver que si accedemos a
+
+00:51:23.344 --> 00:51:30.474
+parte C. Si usamos este
+
+00:51:30.534 --> 00:51:31.635
+tipo de...
+
+00:51:35.345 --> 00:51:40.232
+Si se accede primero a las columnas y
+luego a las filas, los accesos son...
+
+00:51:40.252 --> 00:51:41.815
+Vamos a hacerlos más o menos así, accesos.
+
+00:51:47.062 --> 00:51:48.665
+Bueno, el primer acceso va a seguir siendo
+A00.
+
+00:51:52.430 --> 00:51:53.852
+Después vamos a ir a B00.
+
+00:51:56.376 --> 00:51:57.578
+Después a C00.
+
+00:51:59.601 --> 00:52:00.162
+Esto es igual.
+
+00:52:00.242 --> 00:52:03.867
+Después accedemos a A10.
+
+00:52:04.673 --> 00:52:06.819
+Después accedemos a B10.
+
+00:52:09.024 --> 00:52:11.290
+Después accedemos a C10.
+
+00:52:13.476 --> 00:52:14.920
+Después a A10.
+
+00:52:15.102 --> 00:52:16.645
+2, 0, etc.
+
+00:52:19.329 --> 00:52:25.520
+Esto sabemos que está en la dirección
+0x001, 0, 0, 0, 0, 0.
+
+00:52:26.181 --> 00:52:30.368
+Esto sabemos que es la dirección 0x002, 0,
+0, 0, 0, 0.
+
+00:52:30.989 --> 00:52:35.417
+Esto sabemos que es la dirección 0x003, 0,
+0, 0, 0, 0.
+
+00:52:36.659 --> 00:52:39.844
+Esta no sabemos bien cuándo es, porque
+esta no la calculé.
+
+00:52:41.647 --> 00:52:42.708
+Esta no la calcule.
+
+00:52:43.869 --> 00:52:45.110
+Esto sería 512 por 4.
+
+00:52:50.135 --> 00:52:53.719
+Me va a dar mal si lo trato de hacer
+ahora.
+
+00:52:54.199 --> 00:52:54.460
+001.
+
+00:52:57.182 --> 00:52:58.984
+512 por 4.
+
+00:53:00.245 --> 00:53:02.568
+Es 2 a la 9 por 2 a la 2.
+
+00:53:02.608 --> 00:53:04.149
+Igual 2 a la 11.
+
+00:53:05.530 --> 00:53:07.492
+O sea que me varía el bit
+
+00:53:09.374 --> 00:53:10.135
+doceavo.
+
+00:53:11.650 --> 00:53:13.112
+me varía el bit doceavo
+
+00:53:15.074 --> 00:53:17.177
+que vendría a ser este
+
+00:53:19.900 --> 00:53:21.722
+puede estar mal pero vamos a suponer que
+está acá
+
+00:53:24.346 --> 00:53:31.374
+es este o más menos uno no viene mucho al
+caso 0 1 0
+
+00:53:31.775 --> 00:53:33.777
+0 0
+
+00:53:39.258 --> 00:53:46.268
+No, no,
+
+00:53:47.069 --> 00:53:47.349
+no.
+
+00:53:47.970 --> 00:53:49.813
+Debe ser el...
+
+00:53:49.833 --> 00:53:50.173
+No, me equivoqué.
+
+00:53:50.193 --> 00:53:50.794
+Es 0, 8.
+
+00:53:50.814 --> 00:53:50.994
+0, 0, 0.
+
+00:53:51.014 --> 00:53:51.134
+0, 0.
+
+00:53:51.154 --> 00:53:51.835
+Viene del medio.
+
+00:53:52.997 --> 00:53:57.904
+También porque el pin 12A es este, el de
+acá.
+
+00:53:57.924 --> 00:53:58.144
+No importa.
+
+00:54:00.638 --> 00:54:04.082
+Esto no importa mucho porque en realidad
+lo que yo quiero mostrar es que esto en
+
+00:54:04.102 --> 00:54:04.782
+realidad no importa.
+
+00:54:05.543 --> 00:54:09.868
+Esta dirección es 0x00100800.
+
+00:54:10.248 --> 00:54:18.817
+Esta es 0x00200800.
+
+00:54:19.137 --> 00:54:22.901
+Esta es 0x00200... Lo
+
+00:54:25.044 --> 00:54:26.325
+he hecho bien la primera vez, eh.
+
+00:54:32.043 --> 00:54:33.044
+Disculpen por improvisar.
+
+00:54:33.785 --> 00:54:34.906
+1, 0, 0, 0.
+
+00:54:34.926 --> 00:54:37.609
+1, 0, 0, 0.
+
+00:54:37.629 --> 00:54:42.996
+1, 0, 0, 0.
+
+00:54:45.538 --> 00:54:45.939
+Esta es
+
+00:54:48.021 --> 00:54:48.542
+la que viene después.
+
+00:54:48.562 --> 00:54:49.123
+No importa.
+
+00:54:49.143 --> 00:54:49.823
+Lo que quiero mostrar
+
+00:54:52.246 --> 00:54:56.511
+es que lo que habíamos visto en la parte
+anterior es que se sigue dando.
+
+00:54:56.671 --> 00:54:57.512
+¿Está bien?
+
+00:54:57.532 --> 00:54:58.153
+Sigue habiendo
+
+00:54:59.374 --> 00:55:00.936
+una diferencia de...
+
+00:55:01.658 --> 00:55:02.579
+une un Mega
+
+00:55:05.904 --> 00:55:09.528
+entre un acceso y otro dentro del mismo...
+
+00:55:10.950 --> 00:55:11.691
+iteración del loop.
+
+00:55:11.711 --> 00:55:13.113
+Esto es una iteración, esto es otra
+iteración.
+
+00:55:16.838 --> 00:55:20.943
+Y por lo que vimos, si la distancia es un
+Mega, cae todo dentro de la misma línea.
+
+00:55:21.504 --> 00:55:24.588
+Capaz que entre iteración e iteración
+varía el número de línea, que
+
+00:55:24.628 --> 00:55:26.130
+efectivamente acá pasa.
+
+00:55:26.313 --> 00:55:30.540
+Pero cuando yo quiero acceder, el primero
+siempre da miss porque la calle está
+
+00:55:30.580 --> 00:55:30.900
+vacía.
+
+00:55:30.920 --> 00:55:32.964
+Y después lo siguiente es por conflict.
+
+00:55:33.424 --> 00:55:35.828
+Entonces, esto sigue dando
+
+00:55:37.271 --> 00:55:37.872
+no mejora
+
+00:55:47.547 --> 00:55:47.727
+hit rate.
+
+00:55:47.747 --> 00:55:49.691
+Y propone otra mejora que da lo mismo.
+
+00:55:49.711 --> 00:55:52.455
+Dice, y almacenando las matrices por
+columnas,
+
+00:55:52.604 --> 00:55:56.089
+O sea, almacenando las matrices distinto,
+se puede ver fácilmente que es
+
+00:55:56.109 --> 00:55:56.750
+equivalente.
+
+00:55:57.511 --> 00:56:02.839
+Este problema, por la manera que accedes,
+si vos cambias las matrices por columna,
+
+00:56:02.959 --> 00:56:03.500
+te da lo mismo.
+
+00:56:04.842 --> 00:56:09.409
+Es lo mismo que cambiar el orden de los
+force.
+
+00:56:09.469 --> 00:56:11.151
+Esta parte la salté un poco porque
+
+00:56:12.573 --> 00:56:17.160
+lo interesante de esto es la parte D.
+Propongo un diseño de memoria caché
+
+00:56:17.242 --> 00:56:20.948
+que mejore la tasa de aciertos para el
+algoritmo sin que ello suponga un
+
+00:56:21.148 --> 00:56:24.334
+incremento excesivo en el tiempo de
+búsqueda en la misma calle.
+
+00:56:24.935 --> 00:56:26.658
+Calcule la tasa de aciertos para este
+diseño.
+
+00:56:27.699 --> 00:56:32.507
+Entonces, vamos a la parte D, que te pide
+
+00:56:34.871 --> 00:56:36.233
+hacer un nuevo diseño.
+
+00:56:36.254 --> 00:56:40.060
+La pregunta es, ¿qué se puede diseñar
+dentro de la calle?
+
+00:56:40.080 --> 00:56:43.806
+¿Qué parámetros tenemos acceso?
+
+00:56:45.254 --> 00:56:47.277
+Si les pedimos esto, no les vamos a dar.
+
+00:56:47.297 --> 00:56:51.864
+Una solución no puede ser, ah, hago una
+caché tan grande como la RAM.
+
+00:56:52.885 --> 00:56:54.067
+Mirá que bueno mi diseño.
+
+00:56:54.127 --> 00:56:56.751
+No, porque eso ya sabemos que sale
+carísimo.
+
+00:56:56.791 --> 00:56:58.614
+Y no es la idea.
+
+00:56:59.555 --> 00:57:03.041
+Con lo que sí podemos jugar es con la
+función de correspondencia.
+
+00:57:03.702 --> 00:57:07.207
+Perdón, podríamos jugar un poco con el
+ancho y el largo de la caché.
+
+00:57:07.227 --> 00:57:13.236
+O sea, mientras yo mantenga que la caché
+tiene 2 a la 12 bytes de capacidad.
+
+00:57:15.173 --> 00:57:20.239
+Podría decir, bueno, hago una calle mucho
+más chatita y con líneas mucho más largas.
+
+00:57:20.279 --> 00:57:22.943
+Eso sería razonable.
+
+00:57:23.403 --> 00:57:25.265
+Se lo podrían hacer.
+
+00:57:25.286 --> 00:57:28.590
+Es decir, tengo una línea, imagínense, muy
+grande, pero eso me reduce el número de
+
+00:57:28.630 --> 00:57:28.870
+líneas.
+
+00:57:29.070 --> 00:57:30.552
+Si eso mejora el ejercicio, lo pueden
+hacer.
+
+00:57:32.655 --> 00:57:34.497
+Y también puede jugar con la función de
+correspondencia.
+
+00:57:34.517 --> 00:57:37.020
+¿Está bien?
+
+00:57:37.040 --> 00:57:39.443
+Hasta ahora veníamos trabajando con
+correspondencia directa.
+
+00:57:42.258 --> 00:57:44.060
+que tenía esa manera
+
+00:57:46.122 --> 00:57:50.407
+de dividir la dirección entre tag, línea y
+byte.
+
+00:57:53.290 --> 00:57:57.535
+Pero sabemos que en realidad hay otros
+tipos de función de correspondencia.
+
+00:57:57.595 --> 00:57:59.477
+Tienes la correspondencia totalmente
+asociativa,
+
+00:58:02.761 --> 00:58:03.542
+que lo que hace es
+
+00:58:05.444 --> 00:58:08.467
+decir, bueno, cualquier bloque puede ir a
+cualquier línea del caché,
+
+00:58:10.149 --> 00:58:11.691
+por eso el totalmente,
+
+00:58:17.645 --> 00:58:21.251
+O asociativa por conjuntos de n vías.
+
+00:58:25.558 --> 00:58:26.199
+Asociativa
+
+00:58:27.562 --> 00:58:28.383
+por conjuntos
+
+00:58:32.350 --> 00:58:33.612
+de n vías.
+
+00:58:37.135 --> 00:58:40.620
+En la correspondencia totalmente
+asociativa significa que cualquier bloque
+
+00:58:40.981 --> 00:58:42.923
+puede ir a cualquier línea de la calle.
+
+00:58:42.943 --> 00:58:47.130
+Entonces, si yo quiero buscar algo en
+calle, lo que tengo que hacer es buscar en
+
+00:58:47.250 --> 00:58:52.117
+todos los tags de la calle a ver si me
+encuentro con el tag que tiene la
+
+00:58:52.177 --> 00:58:53.118
+dirección que estoy buscando.
+
+00:58:54.400 --> 00:58:57.565
+Si en alguna de las direcciones está, eso
+da
+
+00:58:58.907 --> 00:58:59.768
+un hit.
+
+00:59:00.777 --> 00:59:04.930
+No es como correspondencia directa que la
+dirección tenía una línea fija.
+
+00:59:06.053 --> 00:59:09.604
+Dado los bits de la parte de línea, yo
+sabía a qué
+
+00:59:10.909 --> 00:59:12.694
+línea de la calle ir a buscar.
+
+00:59:14.092 --> 00:59:21.080
+De todos modos, esto lo podemos descartar
+porque dice, o sea, cuando te dice sin
+
+00:59:21.240 --> 00:59:25.305
+que esto suponga un incremento excesivo en
+el tiempo de búsqueda en la memoria KGS,
+
+00:59:25.385 --> 00:59:26.546
+efectivamente para sacar esto.
+
+00:59:27.147 --> 00:59:32.173
+Porque la tontoma asociativa, si bien está
+explicado en teórico que se usan memorias
+
+00:59:32.193 --> 00:59:34.195
+asociativas, no se hace algorítmicamente.
+
+00:59:34.215 --> 00:59:36.618
+Esto no es me fijo acá, me fijo acá, me
+fijo acá.
+
+00:59:36.638 --> 00:59:37.379
+Se hace por hardware.
+
+00:59:38.039 --> 00:59:40.302
+Las comparaciones se hacen todas en
+paralelo.
+
+00:59:40.602 --> 00:59:42.865
+Pero igual te agrega niveles,
+
+00:59:46.170 --> 00:59:51.737
+cantidades de compuertas en serie que se
+tiene que propagar para obtener un hit o
+
+00:59:51.757 --> 00:59:52.058
+un miss.
+
+00:59:53.379 --> 00:59:57.385
+Y eso es lo que se llama incremento
+excesivo de tiempo.
+
+00:59:59.608 --> 01:00:01.851
+La asociativa por conjuntos de N vías...
+
+01:00:02.506 --> 01:00:05.729
+Es en realidad un caso bastante genérico.
+
+01:00:05.749 --> 01:00:06.510
+La idea es que
+
+01:00:08.171 --> 01:00:14.637
+las líneas de la calle se agrupan, voy a
+hacer unas cuantas más, se agrupan
+
+01:00:16.238 --> 01:00:16.879
+en conjuntos.
+
+01:00:16.899 --> 01:00:18.220
+¿Sabes qué?
+
+01:00:19.020 --> 01:00:19.701
+Estos primeros dos
+
+01:00:22.744 --> 01:00:23.925
+van a ser el conjunto cero.
+
+01:00:27.368 --> 01:00:28.249
+Acá hay ese conjunto.
+
+01:00:29.590 --> 01:00:32.192
+Las siguientes dos van a ser el conjunto
+uno.
+
+01:00:36.340 --> 01:00:38.303
+las siguientes dos van a ser el conjunto 2
+
+01:00:43.673 --> 01:00:50.244
+etcétera etcétera etcétera y entonces en
+este caso la dirección ya no se ya no se
+
+01:00:50.284 --> 01:00:51.486
+clasifica como tag
+
+01:00:52.688 --> 01:00:56.154
+línea y byte sino que se pone tag conjunto
+
+01:00:59.400 --> 01:01:01.403
+número de conjunto y byte
+
+01:01:02.868 --> 01:01:03.249
+¿Está bien?
+
+01:01:03.889 --> 01:01:07.475
+En este caso, lo que se hace es para
+buscar una dirección de memoria en la
+
+01:01:07.515 --> 01:01:10.098
+calle, nos fijamos en el número de
+conjunto,
+
+01:01:11.721 --> 01:01:13.243
+vamos al conjunto correspondiente y
+
+01:01:16.127 --> 01:01:18.891
+nos fijamos en todas las líneas del
+conjunto a ver si está el tag
+
+01:01:20.754 --> 01:01:22.216
+que yo quiero.
+
+01:01:22.236 --> 01:01:24.479
+O sea, si acá dijera conjunto número 2,
+
+01:01:25.701 --> 01:01:27.964
+yo vendría el conjunto número 2 acá.
+
+01:01:29.480 --> 01:01:33.446
+Y me fijaría si este tag o este tag
+coinciden con este.
+
+01:01:33.466 --> 01:01:41.799
+Si uno de los dos tags están presentes en
+el conjunto, entonces
+
+01:01:42.359 --> 01:01:46.285
+es un hit y lo que yo estoy buscando está
+en una de estas dos líneas, en la línea
+
+01:01:46.786 --> 01:01:47.607
+que coincidió al tag.
+
+01:01:48.349 --> 01:01:48.669
+¿Está bien?
+
+01:01:48.689 --> 01:01:54.077
+En realidad es como un punto medio entre
+lo que es totalmente asociativa y
+
+01:01:55.239 --> 01:01:56.601
+correspondencia directa.
+
+01:01:57.121 --> 01:01:58.102
+Porque lo pueden pensar así.
+
+01:01:58.302 --> 01:02:01.145
+Correspondencia directa es como tener
+conjuntos con una sola línea.
+
+01:02:01.205 --> 01:02:03.487
+Es lo mismo, es equivalente.
+
+01:02:04.408 --> 01:02:08.332
+Y correspondencia totalmente asociativa es
+tener un solo conjunto con todas las
+
+01:02:08.372 --> 01:02:10.875
+líneas de la calle.
+
+01:02:10.895 --> 01:02:11.556
+¿Está bien?
+
+01:02:11.576 --> 01:02:16.080
+Esto que yo hice acá es asociatividad dos
+conjuntos de dos vías.
+
+01:02:16.140 --> 01:02:17.962
+Cada conjunto tiene dos líneas.
+
+01:02:20.565 --> 01:02:23.888
+Y el ejercicio apunta a que hagamos un
+diseño de este tipo.
+
+01:02:24.543 --> 01:02:29.210
+Dice, bueno, nosotros
+
+01:02:32.155 --> 01:02:33.077
+tenemos esta situación.
+
+01:02:33.097 --> 01:02:37.343
+¿Qué podemos hacer para mejorarla
+cambiando el diseño de la calle?
+
+01:02:38.024 --> 01:02:45.036
+Entonces, acá podemos pensar, bueno, vamos
+a poner un conjunto de 2 vías, de 4
+
+01:02:45.096 --> 01:02:46.558
+vías, de 8 vías, de 16 vías.
+
+01:02:47.159 --> 01:02:52.187
+Pero si lo piensan un poquito es medio
+fácil de darse cuenta que con 4...
+
+01:02:53.922 --> 01:02:55.225
+O sea, en realidad con tres.
+
+01:02:55.606 --> 01:03:00.477
+Lo que necesitamos hacer es que cuando
+estas tres direcciones vayan a la calle,
+
+01:03:01.179 --> 01:03:02.181
+todas queden guardadas.
+
+01:03:04.607 --> 01:03:09.197
+Volvamos al caso donde se accedía por
+filas.
+
+01:03:13.480 --> 01:03:20.969
+o sea esto después del 003 0000 venía el
+001 00004
+
+01:03:21.250 --> 01:03:24.714
+después del 00008 no perdón 4 también
+
+01:03:25.935 --> 01:03:28.879
+y después del 003 00004
+
+01:03:32.063 --> 01:03:36.689
+lo que yo quiero es que cuando acceda acá
+la primera vez va a dar miss por la calle
+
+01:03:36.709 --> 01:03:37.129
+vacía
+
+01:03:38.451 --> 01:03:41.715
+que esto de miss también porque estoy
+buscando algo que está lejos
+
+01:03:43.214 --> 01:03:48.519
+y esto también pero cuando yo acceda acá a
+uno cero que esto estaba cerca de la
+
+01:03:48.620 --> 01:03:50.542
+dirección anterior de hit
+
+01:03:51.743 --> 01:03:52.604
+entonces vamos a
+
+01:03:54.806 --> 01:03:55.387
+vamos a verlo
+
+01:03:56.728 --> 01:03:57.349
+que si hacemos
+
+01:03:59.531 --> 01:04:01.032
+conjuntos de cuatro vías
+
+01:04:05.017 --> 01:04:05.737
+vamos a estar bien
+
+01:04:07.359 --> 01:04:08.720
+vamos a parte de
+
+01:04:10.122 --> 01:04:11.263
+vamos a poner
+
+01:04:12.273 --> 01:04:13.114
+conjuntos de
+
+01:04:18.159 --> 01:04:19.961
+cuatro vías.
+
+01:04:20.962 --> 01:04:24.065
+Entonces ahora tenemos que ver cómo se
+interpreta nuevamente la dirección de
+
+01:04:24.125 --> 01:04:24.466
+memoria.
+
+01:04:26.608 --> 01:04:28.990
+Esta parte del principio va a quedar
+igual.
+
+01:04:29.170 --> 01:04:33.435
+Está bien, el byte, como la línea sigue
+siendo 32 bytes, el byte van a seguir
+
+01:04:33.535 --> 01:04:35.297
+siendo 5 bits.
+
+01:04:35.317 --> 01:04:38.740
+Va a seguir yendo de la dirección del byte
+0, del bit 0 al 4.
+
+01:04:39.621 --> 01:04:41.503
+Ahora, el número de conjuntos es un poco
+más
+
+01:04:42.361 --> 01:04:48.550
+poquitito más difícil de calcular que el
+número de líneas si teníamos todavía esto
+
+01:04:48.610 --> 01:04:52.535
+sigue siendo igual si teníamos 4096
+
+01:04:54.898 --> 01:04:55.359
+líneas y
+
+01:05:00.386 --> 01:05:04.331
+hay cuatro líneas y cuatro líneas
+
+01:05:05.753 --> 01:05:07.035
+por conjunto
+
+01:05:10.255 --> 01:05:12.758
+Entonces, ¿qué podemos inferir?
+
+01:05:13.679 --> 01:05:17.104
+Que hay 4096 sobre 4 conjuntos.
+
+01:05:28.138 --> 01:05:33.365
+Van a ver en los otros ejercicios que le
+llamamos set también, del inglés.
+
+01:05:33.385 --> 01:05:33.706
+¿Está bien?
+
+01:05:33.726 --> 01:05:35.588
+4096 sobre 4 da 1024 conjuntos.
+
+01:05:37.660 --> 01:05:42.068
+Y vamos a anotar acá también entonces 1024
+
+01:05:44.211 --> 01:05:44.872
+conjuntos.
+
+01:05:44.912 --> 01:05:52.045
+Entonces ahora para indicarlo ya no
+preciso 12 bits sino que con 10.
+
+01:05:56.072 --> 01:05:59.057
+Porque el logaritmo en base 2 de 1024 es
+10.
+
+01:05:59.077 --> 01:06:02.082
+O mejor dicho 2 a la 10 es igual a 1024.
+
+01:06:07.124 --> 01:06:09.327
+Con 10 bits me da para direccionar el
+conjunto.
+
+01:06:10.089 --> 01:06:12.252
+Y entonces ahora sí, el tag
+
+01:06:13.474 --> 01:06:14.395
+me queda 17 bits.
+
+01:06:14.475 --> 01:06:20.324
+10 más 17, 27, más 5, 32.
+
+01:06:24.551 --> 01:06:29.318
+Entonces, no voy a pasar todo a binario,
+pero vamos a hacer esto rápido.
+
+01:06:31.205 --> 01:06:36.092
+Pueden apoyarse en los, si lo tienen
+escrito, si no van a tener que saltar de
+
+01:06:36.132 --> 01:06:37.233
+atrás para adelante en el video,
+
+01:06:39.677 --> 01:06:41.920
+para ver las siguientes partes.
+
+01:06:42.521 --> 01:06:48.489
+Pero es, si la línea era cero, eso
+significa que los 12 bits de la línea eran
+
+01:06:48.509 --> 01:06:53.516
+cero, si ahora miren los 10 bits menos
+significativos, van a ver que el conjunto
+
+01:06:53.576 --> 01:06:54.277
+sigue siendo cero.
+
+01:06:54.317 --> 01:06:58.984
+O sea que esto va al conjunto cero, esto
+sigue siendo tag.
+
+01:06:59.791 --> 01:07:00.973
+igual 8
+
+01:07:02.495 --> 01:07:08.983
+conjunto igual 0 byte igual 0
+
+01:07:11.026 --> 01:07:12.187
+esto es lo mismo tag
+
+01:07:13.709 --> 01:07:14.791
+igual 16
+
+01:07:16.493 --> 01:07:22.821
+conjunto igual 0 byte igual 0
+
+01:07:24.824 --> 01:07:25.224
+tag
+
+01:07:26.566 --> 01:07:28.228
+igual 24
+
+01:07:28.816 --> 01:07:29.797
+conjunto
+
+01:07:31.820 --> 01:07:32.581
+igual 0
+
+01:07:33.782 --> 01:07:38.649
+byte igual 0 sigo esto vuelve a ser tag
+igual 8
+
+01:07:42.213 --> 01:07:42.894
+conjunto
+
+01:07:48.221 --> 01:07:53.748
+igual 0 también byte
+
+01:07:55.170 --> 01:07:56.612
+igual 4
+
+01:07:57.773 --> 01:07:59.857
+tag igual 16,
+
+01:08:01.079 --> 01:08:08.271
+conjunto igual 0, byte igual 4 y hago solo
+
+01:08:08.311 --> 01:08:17.047
+este paro, prometo, tag igual 24, conjunto
+igual
+
+01:08:17.067 --> 01:08:19.190
+0, byte igual 4.
+
+01:08:20.493 --> 01:08:22.937
+Entonces vamos a
+
+01:08:24.115 --> 01:08:27.461
+Estoy haciendo esto más rápido porque,
+bueno, ya el análisis
+
+01:08:28.964 --> 01:08:33.051
+minucioso y delicado lo hicimos ya para la
+parte B.
+
+01:08:34.013 --> 01:08:34.454
+¿Está bien?
+
+01:08:34.514 --> 01:08:41.567
+Esto sería la parte D. Este va a dar
+
+01:08:41.627 --> 01:08:41.827
+miss
+
+01:08:44.712 --> 01:08:45.634
+porque la calle está vacía.
+
+01:08:47.217 --> 01:08:52.382
+Pero lo que va a resultar es que vamos,
+como estoy yendo al conjunto 0, se va a
+
+01:08:52.442 --> 01:08:53.844
+buscar en memoria el
+
+01:08:55.165 --> 01:08:58.749
+bloque correspondiente y se va a poner en
+alguna línea del conjunto 0.
+
+01:08:59.409 --> 01:09:00.150
+Vamos a ponerla
+
+01:09:05.275 --> 01:09:05.535
+acá, en el 0.
+
+01:09:05.555 --> 01:09:05.876
+No importa, ¿no?
+
+01:09:05.896 --> 01:09:10.781
+Va a quedar cargada la línea de tag 8.
+
+01:09:10.801 --> 01:09:11.101
+Ahora,
+
+01:09:12.302 --> 01:09:13.123
+vengo acá.
+
+01:09:13.525 --> 01:09:18.531
+segunda y digo quiero buscar en el
+conjunto 0 la línea de tag 16.
+
+01:09:19.672 --> 01:09:25.019
+Viene, busco 8, no, esta no está usada,
+esta no está usada, esta no está usada, o
+
+01:09:25.039 --> 01:09:26.401
+sea que da miss nuevamente.
+
+01:09:29.885 --> 01:09:32.448
+Toda la primera iteración va a dar miss.
+
+01:09:32.468 --> 01:09:36.613
+Y se va a venir y se va a colocar el tag
+de número 16, el tag 16.
+
+01:09:39.715 --> 01:09:41.237
+en la siguiente línea del conjunto.
+
+01:09:41.257 --> 01:09:48.508
+Recuerden que esto no tiene por qué ir en
+este orden, pero es lo mismo.
+
+01:09:48.528 --> 01:09:49.309
+El tercer acceso
+
+01:09:51.252 --> 01:09:53.115
+va a ser el conjunto 0 y tag 24.
+
+01:09:55.419 --> 01:09:58.964
+Venimos al conjunto 0, buscamos en las
+cuatro líneas, este no es 24, este no es
+
+01:09:58.984 --> 01:09:59.505
+24.
+
+01:10:01.728 --> 01:10:04.272
+Esto no está usado, esto no está usado, o
+sea que vuelve a dar miss.
+
+01:10:09.449 --> 01:10:10.270
+y se coloca
+
+01:10:11.673 --> 01:10:12.374
+en la tercer
+
+01:10:14.056 --> 01:10:15.378
+fila del conjunto cero,
+
+01:10:17.001 --> 01:10:18.523
+en la línea del tag 24.
+
+01:10:21.849 --> 01:10:22.369
+Pero ahora,
+
+01:10:24.973 --> 01:10:25.594
+cuando vamos a
+
+01:10:27.217 --> 01:10:34.268
+buscar el A01, recuerden que volví a la
+versión
+
+01:10:34.689 --> 01:10:35.490
+por filas,
+
+01:10:40.769 --> 01:10:47.858
+Voy a buscar ahora sí el byte número 4
+
+01:10:48.058 --> 01:10:50.501
+del conjunto 0 con tag 8.
+
+01:10:51.142 --> 01:10:54.406
+Vengo al conjunto 0, busco el tag 8 y lo
+encontré.
+
+01:10:55.127 --> 01:10:58.451
+O sea, por primera vez en este ejercicio,
+en esta hora y media que voy haciendo
+
+01:10:58.491 --> 01:11:01.816
+esto, creo que no sé cuánto va, pero la
+calle sirve para algo.
+
+01:11:02.777 --> 01:11:07.603
+Está guardando algo que yo estoy buscando
+algo que efectivamente estaba en la calle.
+
+01:11:08.984 --> 01:11:12.609
+Solo que ahora en vez de haber ido a
+buscar el byte 0 como fui a buscar acá,
+
+01:11:12.629 --> 01:11:14.132
+estoy yendo a buscar el byte número 4.
+
+01:11:18.358 --> 01:11:23.245
+En realidad estoy buscando los 4 bytes a
+partir de ahí.
+
+01:11:23.265 --> 01:11:25.148
+Es un load que te trae 4 bytes.
+
+01:11:25.749 --> 01:11:30.576
+Y esto por fin da un hit.
+
+01:11:30.596 --> 01:11:36.625
+Y el segundo acceso de la segunda
+iteración es el conjunto 0, tag 16, que
+
+01:11:36.705 --> 01:11:38.147
+también está acá.
+
+01:11:38.330 --> 01:11:39.091
+vuelve a dar hit
+
+01:11:47.905 --> 01:11:52.112
+y en el tercer exceso estoy buscando el
+conjunto 0 tag 24 que también está acá y
+
+01:11:52.152 --> 01:11:52.773
+vuelve a dar hit
+
+01:11:55.056 --> 01:11:57.520
+o sea que
+
+01:11:59.356 --> 01:12:05.222
+si en este hit accedía a los 4 bits menos
+a estos siguientes 4 bytes acá accedía a
+
+01:12:05.282 --> 01:12:13.430
+los 4 bytes de este b también y acá
+accedía a los 4 bytes del c en
+
+01:12:13.470 --> 01:12:20.957
+la siguiente iteración vamos a hacer una
+más que es a la dirección 0x001 00008
+
+01:12:23.039 --> 01:12:29.025
+esto vuelve a ser tag igual 8 conjunto
+
+01:12:30.659 --> 01:12:31.440
+igual 0
+
+01:12:33.443 --> 01:12:35.807
+y byte igual 8
+
+01:12:40.715 --> 01:12:43.640
+conjunto 0 byte tag 8 esta aca osea que
+vuelve a dar hit
+
+01:12:49.449 --> 01:12:50.811
+y estoy accediendo a estos bytes de aca
+
+01:12:53.155 --> 01:12:54.357
+esta bien?
+
+01:12:54.377 --> 01:12:55.198
+entonces
+
+01:12:56.005 --> 01:12:59.649
+Acá, por ahora, lo que es seguro, esto es
+mejor que lo que teníamos antes.
+
+01:12:59.789 --> 01:13:02.692
+Esto ya no apesta tanto.
+
+01:13:02.712 --> 01:13:04.794
+La pregunta es, ¿cuál es el hit rate?
+
+01:13:06.696 --> 01:13:11.140
+Bueno, entonces, lo que pueden deducir, lo
+que se puede deducir es que yo accedo, en
+
+01:13:11.160 --> 01:13:12.341
+realidad, accedo a toda la matriz.
+
+01:13:14.143 --> 01:13:15.224
+Y estoy accediendo en orden.
+
+01:13:15.324 --> 01:13:18.047
+Estoy accediendo al 0, 0, 0.
+
+01:13:18.427 --> 01:13:21.450
+O sea, cuando yo...
+
+01:13:21.470 --> 01:13:24.493
+Perdón, lo que tengo que hacer ahora es
+mostrar qué tiene esta línea.
+
+01:13:27.022 --> 01:13:29.264
+mostrar qué tiene la primera línea que yo
+traigo
+
+01:13:30.666 --> 01:13:31.387
+al caché.
+
+01:13:31.427 --> 01:13:34.170
+Cuando yo hago este miss y me traigo esta
+línea,
+
+01:13:36.873 --> 01:13:41.858
+yo sé que los bloques de memoria son de...
+¿Cuánto eran?
+
+01:13:42.078 --> 01:13:42.899
+De 32 bytes.
+
+01:13:43.520 --> 01:13:44.881
+O sea que traigo desde acá,
+
+01:13:46.443 --> 01:13:50.488
+desde la dirección esta, porque esta línea
+comienza...
+
+01:13:50.508 --> 01:13:51.529
+Perdón, estoy afuera de la cámara.
+
+01:13:52.049 --> 01:13:54.632
+Esta línea comienza en un conjunto
+
+01:13:55.422 --> 01:13:59.708
+en un bloque perdón porque tiene todos los
+bits menos significativos en cero voy a ir
+
+01:13:59.728 --> 01:14:02.352
+de acá 32 bits para abajo
+
+01:14:07.179 --> 01:14:08.141
+32 bytes perdón voy a traer todo esto
+
+01:14:10.324 --> 01:14:10.965
+que incluye
+
+01:14:12.527 --> 01:14:14.029
+como cada byte entero ocupa 8
+
+01:14:15.852 --> 01:14:20.799
+bytes pero como cada entero ocupa 4 bytes
+me permite traer 8 enteros o sea que esta
+
+01:14:20.880 --> 01:14:24.585
+línea de acá cuando yo la cargue en el
+primer acceso voy a tener
+
+01:14:24.987 --> 01:14:27.551
+A sub 0, 0.
+
+01:14:30.936 --> 01:14:31.137
+A,
+
+01:14:32.539 --> 01:14:34.482
+obviamente no me va a entrar, pero voy a
+dejar puntitos suspensivos.
+
+01:14:34.502 --> 01:14:35.483
+A sub 0, 1.
+
+01:14:37.386 --> 01:14:38.488
+Puntitos suspensivos.
+
+01:14:38.508 --> 01:14:44.257
+A sub 0, 7.
+
+01:14:47.182 --> 01:14:49.505
+O sea que, ¿qué fue lo primero que pasó?
+
+01:14:49.525 --> 01:14:50.607
+Yo traje...
+
+01:14:51.076 --> 01:14:54.681
+Quise buscar el ASUM 00 en la primera
+sentencia del programa y me dio MIS.
+
+01:14:55.462 --> 01:14:57.965
+Pero al hacerlo, me traje todo este
+bloque.
+
+01:14:59.527 --> 01:15:00.509
+¿Me siguen?
+
+01:15:00.529 --> 01:15:01.410
+Me traje todo este bloque.
+
+01:15:01.831 --> 01:15:10.642
+O sea que los siguientes accesos a A01,
+A02, A03, A04, A05, A06 y A07, como
+
+01:15:10.682 --> 01:15:15.669
+nadie me reemplazó esta línea, que es lo
+que pasaba en la parte B, voy a tener 7
+
+01:15:15.749 --> 01:15:16.230
+hits más.
+
+01:15:16.250 --> 01:15:17.792
+O sea, por cada MIS...
+
+01:15:18.532 --> 01:15:21.195
+tengo 7 hits en la calle.
+
+01:15:21.215 --> 01:15:22.356
+Porque lo mismo pasa en B.
+
+01:15:22.376 --> 01:15:26.961
+Acá tenemos el B00, el B01, el B07 y C00,
+C01, C07.
+
+01:15:27.201 --> 01:15:28.303
+Entonces,
+
+01:15:34.950 --> 01:15:39.495
+lo que se puede incluir esto es que, es lo
+que decía ahí, por cada acceso, por cada
+
+01:15:39.715 --> 01:15:45.501
+miss, se carga un bloque.
+
+01:15:50.324 --> 01:15:58.172
+con 8 enteros, con 8 voy
+
+01:15:58.192 --> 01:16:04.679
+a poner ints propiciando 7 hits
+posteriores
+
+01:16:10.325 --> 01:16:18.053
+y me quedé sin este espacio para el animal
+que es poner acá en total hit rate
+
+01:16:22.589 --> 01:16:24.772
+Es 7 octavos.
+
+01:16:27.336 --> 01:16:28.058
+¿Por qué 7 octavos?
+
+01:16:28.078 --> 01:16:28.939
+Por lo que decía allá arriba.
+
+01:16:30.101 --> 01:16:35.549
+De cada 8 accesos que hago, el primero es
+miss y los siguientes 7 son hits.
+
+01:16:35.569 --> 01:16:35.850
+¿Está bien?
+
+01:16:35.870 --> 01:16:38.614
+Es bastante mejor que lo que teníamos
+antes.
+
+01:16:39.255 --> 01:16:40.838
+Esto es 87,5.
+
+01:16:40.858 --> 01:16:41.018
+0,875.
+
+01:16:41.038 --> 01:16:41.599
+Es un buen
+
+01:16:44.243 --> 01:16:47.348
+hit rate.
+
+01:16:47.368 --> 01:16:49.491
+¿Está bien?
+
+01:16:51.918 --> 01:16:53.341
+A ver si me faltó algo de este ejercicio.
+
+01:16:53.361 --> 01:16:55.445
+Me parece que no.
+
+01:16:55.465 --> 01:16:56.788
+Traten de pensar un poquito esta parte.
+
+01:16:57.630 --> 01:16:59.734
+Hay que considerar, bueno,
+
+01:17:02.460 --> 01:17:06.729
+hagan el ejercicio de ver que accesa A00,
+después accesa A07, B07 y C07.
+
+01:17:06.749 --> 01:17:06.769
+Y
+
+01:17:08.352 --> 01:17:12.120
+cuando accedes a A08...
+
+01:17:12.961 --> 01:17:18.413
+cargas otros bloques acá.
+
+01:17:18.814 --> 01:17:22.341
+Y no sé si caen en el conjunto 0 ni en el
+conjunto 1, pero no importa.
+
+01:17:22.381 --> 01:17:28.274
+Porque una vez que accediste a la 0.7, que
+te reemplacen esta línea, ya no importa.
+
+01:17:28.294 --> 01:17:29.637
+Porque...
+
+01:17:32.502 --> 01:17:33.504
+Porque ya no lo vas a usar más.
+
+01:17:34.064 --> 01:17:35.867
+Esto se accede secuencialmente a toda la
+matriz.
+
+01:17:35.947 --> 01:17:38.532
+Se accede a toda la matriz una sola vez.
+
+01:17:39.473 --> 01:17:42.338
+O sea que una vez que yo me traje esta
+línea y accedí a todas sus componentes.
+
+01:17:42.358 --> 01:17:44.161
+Se puede reemplazar sin problemas.
+
+01:17:44.181 --> 01:17:45.463
+¿Está bien?
+
+01:17:45.483 --> 01:17:48.347
+Repasen.
+
+01:17:48.367 --> 01:17:50.631
+Y nos vemos en el parcial.
+
+01:17:51.052 --> 01:17:52.153
+Que cae el 12 de diciembre.
+
+01:17:52.193 --> 01:17:53.856
+Año 2020.
+
+01:17:53.896 --> 01:17:55.118
+Si ven esto en años futuros.
+
+01:17:55.138 --> 01:17:57.582
+No sé cuándo cae.
+
+01:17:57.602 --> 01:17:58.223
+Hasta luego.
+

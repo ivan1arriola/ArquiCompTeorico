@@ -1,0 +1,1341 @@
+WEBVTT
+
+00:00:00.892 --> 00:00:07.560
+Buenos días, ahora vamos a hacer el
+ejercicio 8 del práctico 8, que
+
+00:00:09.202 --> 00:00:09.882
+dice lo siguiente.
+
+00:00:10.784 --> 00:00:15.849
+Considere la tarea de determinar si un
+string es parte de un texto, retornando la
+
+00:00:15.970 --> 00:00:20.755
+posición de comienzo de la primera
+ocurrencia o el valor menos 1 si el string
+
+00:00:20.955 --> 00:00:21.656
+no se encuentra.
+
+00:00:22.677 --> 00:00:27.723
+El largo de ambos es variable, siendo el
+del string buscado menor o igual que el
+
+00:00:27.783 --> 00:00:28.384
+del texto.
+
+00:00:29.545 --> 00:00:34.414
+El caracter especial null marca el fin del
+string buscado y el final del texto.
+
+00:00:35.095 --> 00:00:38.863
+O sea que son textos ASCII Z terminan en
+un barra cero.
+
+00:00:40.686 --> 00:00:46.537
+Entonces la parte A nos pide implementar
+en un lenguaje de alto nivel la función
+
+00:00:47.278 --> 00:00:49.242
+short suv str
+
+00:00:50.487 --> 00:00:56.254
+que recibe un puntero a texto y un puntero
+a buscado, o sea un puntero al comienzo
+
+00:00:56.294 --> 00:00:58.797
+del texto y un puntero al comienzo del
+
+00:01:00.138 --> 00:01:05.224
+substring a buscar, que realice la tarea
+descripta previamente.
+
+00:01:05.645 --> 00:01:08.789
+Entonces vamos a resolver primero esta
+parte y después seguimos leyendo las otras
+
+00:01:08.849 --> 00:01:09.129
+partes.
+
+00:01:10.330 --> 00:01:12.613
+Entonces lo que tenemos que hacer es,
+tenemos
+
+00:01:13.943 --> 00:01:20.993
+En la memoria un string que arranca a
+partir del puntero a texto
+
+00:01:21.033 --> 00:01:21.053
+y
+
+00:01:23.376 --> 00:01:24.818
+un substring que queremos buscar.
+
+00:01:25.479 --> 00:01:30.226
+Entonces el algoritmo, hay varias maneras
+de implementar esto, pero un algoritmo
+
+00:01:30.286 --> 00:01:33.851
+podría ser ir llevando dos punteros.
+
+00:01:37.136 --> 00:01:38.618
+Uno que arranca por aquí.
+
+00:01:40.842 --> 00:01:47.524
+y otro puntero en rojo que voy a utilizar
+para ir comparando.
+
+00:01:47.564 --> 00:01:51.898
+Entonces, arranco en el primer carácter
+del texto.
+
+00:01:52.064 --> 00:01:55.109
+y en el primer carácter del texto buscado.
+
+00:01:56.331 --> 00:02:02.580
+Si el elemento del texto es barra cero es
+porque terminé y no encontré
+
+00:02:03.441 --> 00:02:04.082
+el substring.
+
+00:02:04.723 --> 00:02:05.404
+Si no es
+
+00:02:06.686 --> 00:02:12.435
+el fin de string entonces arranco a
+comparar con el texto buscado.
+
+00:02:12.976 --> 00:02:17.703
+Si estos caracteres son distintos es
+porque no arranca el substring acá.
+
+00:02:18.705 --> 00:02:19.506
+Entonces
+
+00:02:20.752 --> 00:02:23.214
+Pasaría a la siguiente posición.
+
+00:02:23.695 --> 00:02:26.457
+Arranco con la S. La S no es barra cero.
+
+00:02:27.238 --> 00:02:31.141
+La S no es T. Así que tampoco me sirve.
+
+00:02:31.161 --> 00:02:31.982
+Paso al siguiente.
+
+00:02:34.304 --> 00:02:36.986
+La T no es barra cero, así que sigo
+buscando.
+
+00:02:37.026 --> 00:02:43.832
+Y la T es igual a la T. Entonces ahora
+empiezo a mover momentáneamente este
+
+00:02:43.912 --> 00:02:49.077
+puntero.
+
+00:02:49.097 --> 00:02:50.218
+Para ver si...
+
+00:02:51.194 --> 00:02:52.615
+El siguiente carácter coincide.
+
+00:02:52.655 --> 00:02:54.978
+La E es igual a la E.
+
+00:02:55.158 --> 00:02:55.918
+Así que coincide.
+
+00:02:55.979 --> 00:02:56.859
+Por ahora sigo bien.
+
+00:02:57.120 --> 00:02:59.422
+Muevo un lugar más este puntero.
+
+00:03:02.905 --> 00:03:05.568
+Y hay otra E. Faltaría un espacio tal vez.
+
+00:03:05.868 --> 00:03:08.050
+Pero bueno, supóngase que el texto está
+así sin espacios.
+
+00:03:09.471 --> 00:03:11.693
+Hay otra E.
+
+00:03:11.713 --> 00:03:14.016
+Que la comparo con la X y son distintos.
+
+00:03:14.316 --> 00:03:17.899
+Por lo tanto no es un substring que
+arranca aquí.
+
+00:03:18.880 --> 00:03:20.762
+Entonces tengo que ir para atrás.
+
+00:03:22.312 --> 00:03:24.456
+Y volver a empezar,
+
+00:03:26.059 --> 00:03:29.626
+no era este, así que empiezo a buscar
+ahora acá, por esta E.
+
+00:03:30.267 --> 00:03:33.874
+Esta E no es igual a esta T, así que me
+muevo y me voy moviendo así
+
+00:03:36.459 --> 00:03:36.960
+hasta que
+
+00:03:41.468 --> 00:03:44.995
+llego a esta posición, comparo esta T
+
+00:03:46.004 --> 00:03:47.386
+con esta t son iguales.
+
+00:03:47.686 --> 00:03:51.551
+Entonces empiezo a moverme para ir viendo
+si realmente es el substring.
+
+00:03:51.591 --> 00:03:54.234
+Comparo la e con la e y son iguales.
+
+00:03:54.274 --> 00:03:57.538
+Comparo la x con la x y son iguales.
+
+00:03:58.059 --> 00:04:02.965
+Cuando vengo acá, este es barra cero y por
+lo tanto terminó la comparación.
+
+00:04:02.985 --> 00:04:04.727
+Así que encontré el texto a
+
+00:04:05.988 --> 00:04:06.970
+partir de esta posición.
+
+00:04:07.750 --> 00:04:13.357
+Si el texto no estuviera, en vez de ser
+text fuera otra cosa y que no ocurra acá,
+
+00:04:13.377 --> 00:04:14.779
+seguiría moviéndome
+
+00:04:16.160 --> 00:04:22.573
+Por aquí, hasta que llego al barra cero y
+ahí determino que no fue encontrado.
+
+00:04:24.056 --> 00:04:32.212
+Y por lo tanto, en ese caso, la letra me
+dice que tengo que retornar menos uno.
+
+00:04:32.233 --> 00:04:35.940
+Bien, entonces vamos a implementar esa
+idea del algoritmo.
+
+00:04:44.273 --> 00:04:45.114
+entonces para eso
+
+00:04:46.796 --> 00:04:47.337
+hago un bucle
+
+00:04:50.662 --> 00:04:50.922
+for
+
+00:04:53.426 --> 00:04:54.627
+short pos
+
+00:04:56.229 --> 00:04:56.950
+es igual a cero
+
+00:05:00.996 --> 00:05:01.657
+mientras que
+
+00:05:06.383 --> 00:05:06.764
+texto
+
+00:05:09.668 --> 00:05:11.310
+de pos
+
+00:05:11.797 --> 00:05:14.461
+sea distinto de nulo
+
+00:05:20.890 --> 00:05:24.476
+y cuando no lo voy encontrando tengo que
+ir moviendo la posición
+
+00:05:25.818 --> 00:05:26.118
+pos
+
+00:05:27.360 --> 00:05:27.741
+más más
+
+00:05:32.668 --> 00:05:39.298
+Entonces ahora implementaría el segundo
+bucle que empieza a comparar buscado
+
+00:05:40.700 --> 00:05:41.601
+contra
+
+00:05:42.222 --> 00:05:42.883
+el texto.
+
+00:05:44.586 --> 00:05:47.730
+Y recuerden esto que comenté de que yo voy
+a ir moviendo
+
+00:05:49.273 --> 00:05:51.556
+la posición, le voy a ir moviendo
+
+00:05:53.018 --> 00:05:54.921
+comparando con cada uno de los ítems.
+
+00:05:55.742 --> 00:06:02.132
+Entonces para eso probablemente me
+convenga tener una variable temporal donde
+
+00:06:02.312 --> 00:06:06.498
+copio el valor con el que estoy en pos en
+este momento.
+
+00:06:06.518 --> 00:06:07.740
+A ese le podemos llamar
+
+00:06:14.302 --> 00:06:17.165
+Esta es una posición 3.
+
+00:06:19.927 --> 00:06:20.608
+Es igual a pos.
+
+00:06:20.768 --> 00:06:24.791
+Esto es para no perder pos cuando lo vaya
+moviendo uno a uno.
+
+00:06:27.354 --> 00:06:27.814
+Y ahora
+
+00:06:30.076 --> 00:06:31.177
+voy a ir comparando
+
+00:06:34.260 --> 00:06:34.480
+con
+
+00:06:36.242 --> 00:06:37.343
+otro bucle interno.
+
+00:06:37.363 --> 00:06:43.228
+For short pos 2 es igual a 0.
+
+00:06:44.913 --> 00:06:45.694
+mientras que
+
+00:06:49.881 --> 00:06:50.382
+buscado
+
+00:06:58.355 --> 00:07:00.840
+de pos2 no sea nulo
+
+00:07:05.167 --> 00:07:05.267
+y ahí
+
+00:07:08.926 --> 00:07:10.108
+y a
+
+00:07:11.830 --> 00:07:16.536
+medida que me voy a ir moviendo voy a
+querer ir actualizando esta posición
+
+00:07:16.636 --> 00:07:18.759
+también, que es la que voy comparando.
+
+00:07:19.079 --> 00:07:21.262
+Así que también movemos
+
+00:07:28.852 --> 00:07:31.776
+Ahora lo que tengo que hacer es comparar
+
+00:07:33.538 --> 00:07:36.402
+texto en la posición
+
+00:07:37.023 --> 00:07:39.568
+pos3, que arranca en pos, con
+
+00:07:41.031 --> 00:07:44.118
+buscado en la posición pos2, que arranca
+en cero.
+
+00:07:45.441 --> 00:07:51.654
+Si son distintos es porque no lo encontré
+
+00:07:52.556 --> 00:07:53.899
+y tengo que salir del bucle.
+
+00:07:54.660 --> 00:07:57.867
+Y si son iguales es porque
+
+00:07:59.247 --> 00:08:03.192
+termine... porque tengo que seguir
+comparando.
+
+00:08:03.212 --> 00:08:05.955
+O sea, que están siendo iguales.
+
+00:08:06.776 --> 00:08:12.162
+Así que ahí...
+
+00:08:12.182 --> 00:08:15.146
+Digo, sí.
+
+00:08:15.166 --> 00:08:18.069
+Buscado...
+
+00:08:18.089 --> 00:08:24.937
+Perdón, texto.
+
+00:08:24.957 --> 00:08:27.561
+De... POS3.
+
+00:08:27.581 --> 00:08:28.782
+No es igual...
+
+00:08:30.162 --> 00:08:43.882
+ha buscado depósito 2.
+
+00:08:43.902 --> 00:08:47.007
+En este caso salgo de este bucle porque no
+lo encontré.
+
+00:08:54.800 --> 00:08:58.426
+Y acá en realidad ya puedo poner la
+condición de
+
+00:08:59.928 --> 00:09:00.148
+fin.
+
+00:09:00.369 --> 00:09:01.531
+No necesito ponerla acá.
+
+00:09:02.011 --> 00:09:04.455
+La puedo poner directamente acá y ya
+retornar.
+
+00:09:05.577 --> 00:09:06.478
+Así me ahorro.
+
+00:09:07.240 --> 00:09:11.005
+Ya puedo preguntar acá mismo.
+
+00:09:14.952 --> 00:09:15.493
+Buscado
+
+00:09:17.436 --> 00:09:18.377
+de POS2.
+
+00:09:20.281 --> 00:09:22.925
+Si es igual, igual a null.
+
+00:09:22.945 --> 00:09:24.327
+Ahí ya puedo
+
+00:09:25.668 --> 00:09:26.189
+retornar.
+
+00:09:27.351 --> 00:09:28.212
+Vamos a correr con esto.
+
+00:09:28.232 --> 00:09:29.013
+Ya lo puedo retornar.
+
+00:09:32.558 --> 00:09:37.184
+Tengo que retornar la posición donde
+arrancó a ser compatible.
+
+00:09:37.585 --> 00:09:38.526
+Así que pos.
+
+00:09:41.392 --> 00:09:45.096
+Entonces como voy a hacer eso, ni siquiera
+necesito poner esta condición acá porque
+
+00:09:45.156 --> 00:09:47.880
+la puse para aquí y ya retorno pos y
+
+00:09:49.161 --> 00:09:51.123
+ahora sí acá puedo preguntar if
+
+00:09:52.365 --> 00:09:52.846
+buscado
+
+00:10:00.895 --> 00:10:03.818
+de pos2 es distinto de texto
+
+00:10:05.981 --> 00:10:06.842
+de pos3
+
+00:10:12.053 --> 00:10:26.828
+Ahí hacemos el break.
+
+00:10:26.848 --> 00:10:29.351
+Si llegué al final de texto y
+
+00:10:31.893 --> 00:10:32.594
+no encontré
+
+00:10:34.075 --> 00:10:36.778
+el substring, entonces tengo que retornar
+"-1".
+
+00:10:38.564 --> 00:10:39.865
+Así que acá ponemos return
+
+00:10:41.206 --> 00:10:41.587
+.
+
+00:10:42.508 --> 00:10:49.474
+Así que esto lo dejamos un poquito más
+prolijo.
+
+00:10:49.494 --> 00:10:53.598
+Y acá pongo pos
+
+00:10:55.860 --> 00:10:57.021
+y pos .
+
+00:11:01.385 --> 00:11:03.347
+Bien.
+
+00:11:03.367 --> 00:11:05.248
+Entonces ahora pasamos a la parte B,
+
+00:11:06.910 --> 00:11:08.031
+que dice lo siguiente.
+
+00:11:09.209 --> 00:11:13.114
+Compilar la rutina de la parte A en
+Assembler de 8086,
+
+00:11:15.197 --> 00:11:18.821
+considerando que DSDI apunta a
+
+00:11:21.124 --> 00:11:22.065
+la base del texto, o
+
+00:11:23.447 --> 00:11:25.650
+sea, a donde comienza texto, y
+
+00:11:28.854 --> 00:11:29.575
+DSDI a
+
+00:11:31.458 --> 00:11:35.723
+la base de buscado, el substring a buscar.
+
+00:11:36.952 --> 00:11:40.077
+Y que el resultado se tiene que retornar
+en
+
+00:11:47.489 --> 00:11:50.133
+AX.
+
+00:11:50.153 --> 00:11:52.156
+Eso es lo que nos dice.
+
+00:11:52.176 --> 00:11:52.557
+Así que
+
+00:11:55.041 --> 00:11:56.343
+empezamos a compilar esto.
+
+00:11:56.363 --> 00:11:57.886
+Creamos una subrutina.
+
+00:11:57.926 --> 00:12:03.735
+Substrproc.
+
+00:12:10.060 --> 00:12:13.404
+y tengo
+
+00:12:15.126 --> 00:12:22.896
+un bucle que se compila colocando la
+inicialización, luego la condición del
+
+00:12:22.956 --> 00:12:23.257
+bucle,
+
+00:12:24.498 --> 00:12:31.707
+el código del bucle y antes de retornar se
+compila la poscondición que es posmasmas
+
+00:12:31.747 --> 00:12:32.268
+en este caso.
+
+00:12:33.109 --> 00:12:36.113
+Así que voy a tener que asignarle alguna
+variable
+
+00:12:37.354 --> 00:12:37.975
+a pos.
+
+00:12:39.760 --> 00:12:43.426
+me conviene utilizar algún registro que
+pueda direccionar memoria.
+
+00:12:43.446 --> 00:12:45.629
+¿Por qué?
+
+00:12:45.709 --> 00:12:47.131
+Porque yo voy a estar leyendo en
+
+00:12:48.413 --> 00:12:52.720
+la memoria a partir de DSSI.
+
+00:12:53.761 --> 00:12:56.906
+Esa es la base del texto y le tengo que ir
+sumando la
+
+00:12:59.129 --> 00:13:00.531
+posición donde estoy.
+
+00:13:01.633 --> 00:13:04.317
+Cada elemento de texto es un carácter que
+ocupa un byte.
+
+00:13:05.478 --> 00:13:08.802
+y puedo usar, por ejemplo, BX para
+direccionar el
+
+00:13:10.123 --> 00:13:10.824
+desplazamiento.
+
+00:13:11.324 --> 00:13:17.571
+Si bien usualmente BX es el que se usa
+como base y SI o DI como desplazamiento,
+
+00:13:17.952 --> 00:13:23.578
+como índice, en este caso la base ya me
+están diciendo que es DSSI, así que voy a
+
+00:13:23.618 --> 00:13:24.939
+usar BX como índice.
+
+00:13:25.940 --> 00:13:26.781
+Así que voy a poner
+
+00:13:28.583 --> 00:13:28.803
+XOR
+
+00:13:32.147 --> 00:13:32.748
+BX,
+
+00:13:34.770 --> 00:13:34.810
+BX
+
+00:13:36.140 --> 00:13:36.781
+Y esto es
+
+00:13:38.363 --> 00:13:39.204
+pos igual cero.
+
+00:13:43.610 --> 00:13:43.911
+Ahora
+
+00:13:46.334 --> 00:13:46.935
+tendríamos que
+
+00:13:49.398 --> 00:13:54.245
+preguntar si texto de pos es distinto de
+nulo.
+
+00:13:54.265 --> 00:13:54.605
+Así que
+
+00:13:56.768 --> 00:14:00.173
+acá vamos a ponerle for uno porque tenemos
+dos bucles.
+
+00:14:00.440 --> 00:14:04.005
+Le vamos a poner distinto nombre de
+etiqueta a cada uno de los bucles.
+
+00:14:04.686 --> 00:14:05.947
+A este le vamos a poner for1.
+
+00:14:05.967 --> 00:14:05.987
+Y
+
+00:14:07.489 --> 00:14:15.480
+aquí lo que tenemos que comparar es si el
+contenido de el byte apuntado por texto,
+
+00:14:15.520 --> 00:14:21.087
+que es de ese SI indizado por pos, si eso
+es distinto de nulo.
+
+00:14:21.287 --> 00:14:22.309
+Así que comparamos.
+
+00:14:22.329 --> 00:14:22.349
+Y
+
+00:14:26.334 --> 00:14:26.634
+acá
+
+00:14:28.577 --> 00:14:30.379
+es importante no olvidarse
+
+00:14:32.047 --> 00:14:48.823
+de indicar el tamaño de la comparación.
+
+00:14:50.407 --> 00:14:54.992
+¿Por qué tengo que indicar que es byteptr?
+
+00:14:55.012 --> 00:14:59.817
+Porque estoy comparando con una constante,
+con un inmediato, y hay dos variantes de
+
+00:14:59.877 --> 00:15:00.838
+la instrucción que compara.
+
+00:15:00.938 --> 00:15:03.541
+Una que compara byte y una que compara
+palabra.
+
+00:15:04.602 --> 00:15:11.148
+Entonces le digo en el código assembler
+que la variante que quiero usar es la que
+
+00:15:11.229 --> 00:15:12.330
+compara el byte.
+
+00:15:12.810 --> 00:15:15.693
+Porque los caracteres ocupan un byte cada
+uno.
+
+00:15:15.713 --> 00:15:18.456
+Entonces, nulo, que es cero.
+
+00:15:19.702 --> 00:15:21.424
+Comparo BytePtr con cero.
+
+00:15:25.810 --> 00:15:31.537
+Si no es cero,
+
+00:15:36.964 --> 00:15:38.146
+JumpNotZero, voy a
+
+00:15:39.407 --> 00:15:42.571
+una etiqueta que voy a inventar ahora que
+se llama sigo, que quiere decir que
+
+00:15:43.873 --> 00:15:45.355
+no salgo del bucle.
+
+00:15:49.216 --> 00:15:54.162
+Y si sí es cero es porque terminé y por lo
+tanto tengo que retornar "-1".
+
+00:15:54.403 --> 00:15:54.423
+Y
+
+00:15:55.684 --> 00:15:57.046
+lo tengo que retornar en ax.
+
+00:15:58.228 --> 00:16:00.831
+Así que en ese caso puedo poner
+
+00:16:03.375 --> 00:16:03.755
+mov ax, "-1",
+
+00:16:05.658 --> 00:16:06.058
+y ret.
+
+00:16:08.641 --> 00:16:11.966
+Así que cuando texto de pos sea nulo
+
+00:16:13.588 --> 00:16:16.692
+no va a saltar acá porque va a ser
+distinto de cero esta comparación.
+
+00:16:18.005 --> 00:16:22.860
+Va a cargar a x con menos 1 y va a
+retornar de la rutina.
+
+00:16:23.763 --> 00:16:25.207
+Si no, es porque estoy en sigo.
+
+00:16:28.838 --> 00:16:30.343
+Y quiere decir que entré acá adentro.
+
+00:16:32.804 --> 00:16:37.389
+Entonces acá tengo esta variable temporal
+que le llamé pos3, que se tiene que cargar
+
+00:16:37.569 --> 00:16:39.892
+con pos, que es bx.
+
+00:16:40.372 --> 00:16:42.935
+Y acá tengo dos maneras para guardar la
+posición.
+
+00:16:43.375 --> 00:16:50.283
+Podría usar el stack, hacer push y guardar
+pos, porque acá adentro no se usa pos,
+
+00:16:50.844 --> 00:16:54.267
+solo se usa...
+
+00:16:54.287 --> 00:16:54.808
+Acá es pos2.
+
+00:16:59.633 --> 00:17:01.495
+No se usa pos.
+
+00:17:04.765 --> 00:17:11.693
+O puedo cargarlo en un registro que no
+esté usando y después recuperarlo ahí.
+
+00:17:15.797 --> 00:17:17.920
+Por ejemplo, lo puedo copiar a CX.
+
+00:17:19.481 --> 00:17:19.822
+Así que
+
+00:17:24.167 --> 00:17:26.369
+acá MOV CX, BX.
+
+00:17:29.432 --> 00:17:30.013
+Acá respaldo
+
+00:17:33.958 --> 00:17:34.418
+POS.
+
+00:17:36.777 --> 00:17:37.398
+¿Por qué hago esto?
+
+00:17:37.438 --> 00:17:38.339
+Porque cuando
+
+00:17:40.141 --> 00:17:43.005
+quiera, ahora es como que voy a hacer un
+renombre de los registros.
+
+00:17:43.265 --> 00:17:48.152
+O sea, ahora CX en realidad tiene POS y
+ahora BX lo voy a resignificar.
+
+00:17:48.412 --> 00:17:52.838
+Porque ahora BX lo voy a usar como POS3,
+que es el que voy a usar para acceder a
+
+00:17:52.918 --> 00:17:53.278
+memoria.
+
+00:17:54.400 --> 00:17:59.366
+Recuerden que yo no puedo, si digo que CX,
+por ejemplo, sea POS3, después no puedo
+
+00:17:59.426 --> 00:18:00.928
+acceder a memoria a través de él.
+
+00:18:05.245 --> 00:18:08.752
+Así que ahora empiezo a compilar el for2,
+que lo que hace es
+
+00:18:10.456 --> 00:18:14.866
+inicializar esta variable con 0, el
+segundo for.
+
+00:18:15.667 --> 00:18:17.611
+¿Y qué registro me va a servir?
+
+00:18:18.393 --> 00:18:24.486
+Uno similar, con similares características
+al que usamos para direccionar texto.
+
+00:18:25.580 --> 00:18:26.822
+que viene a ser BP.
+
+00:18:28.284 --> 00:18:34.674
+Recuerden otra vez, mirando la cartilla,
+miren la cartilla que acá se explica, cómo
+
+00:18:34.755 --> 00:18:37.239
+se puede direccionar memoria, está abajo
+en la cartilla.
+
+00:18:38.220 --> 00:18:43.228
+Ustedes pueden usar BX o BP más SI o DI
+más un inmediato.
+
+00:18:43.929 --> 00:18:50.119
+Entonces yo uso BX y SI para direccionar
+texto.
+
+00:18:50.572 --> 00:18:54.199
+Y voy a usar BP más DI para direccionar
+buscado.
+
+00:18:54.700 --> 00:18:56.182
+Así que BP
+
+00:19:03.095 --> 00:19:04.598
+va a ser POS2.
+
+00:19:15.412 --> 00:19:19.897
+Acá no puse ninguna condición en el for,
+así que simplemente voy a poner la segunda
+
+00:19:19.958 --> 00:19:20.338
+etiqueta.
+
+00:19:23.061 --> 00:19:24.503
+For dos.
+
+00:19:24.523 --> 00:19:26.566
+Y empiezo a compilar este if.
+
+00:19:26.586 --> 00:19:29.689
+Si buscado de pos dos es igual a nulo.
+
+00:19:30.430 --> 00:19:32.933
+Eso es parecido a esta condición.
+
+00:19:33.174 --> 00:19:36.217
+Pero en vez de contexto de pos, es con
+buscado de pos dos.
+
+00:19:37.319 --> 00:19:39.802
+Así que nuevamente tengo que hacer una
+comparación.
+
+00:19:39.842 --> 00:19:44.187
+Usando byte ptr.
+
+00:19:46.377 --> 00:19:49.441
+porque quiero comparar un byte y no una
+palabra.
+
+00:19:49.461 --> 00:19:49.481
+Y
+
+00:19:52.144 --> 00:19:59.112
+ahora uso BP, que es POS2, que es el
+índice, más DI,
+
+00:20:00.513 --> 00:20:02.896
+que es la base de buscado.
+
+00:20:05.379 --> 00:20:08.082
+Y eso lo comparo con nulo, que es cero.
+
+00:20:14.862 --> 00:20:16.103
+Si
+
+00:20:18.166 --> 00:20:21.109
+esto da cero es porque terminé
+
+00:20:24.693 --> 00:20:27.276
+y tengo que retornar pos.
+
+00:20:29.439 --> 00:20:35.646
+Así que acá puedo hacer un jz, si es cero,
+a
+
+00:20:36.667 --> 00:20:40.531
+salir del bucle, irse por acá y retornar,
+salir fuera del bucle.
+
+00:20:41.753 --> 00:20:43.755
+Lo podemos llamar una etiqueta fina, por
+ejemplo.
+
+00:20:45.642 --> 00:20:46.003
+Bien.
+
+00:20:48.467 --> 00:20:49.429
+En esa etiqueta FIN
+
+00:20:51.213 --> 00:20:55.681
+voy a tener que retornar el valor que
+tenía guardado en CX.
+
+00:20:59.429 --> 00:21:00.090
+Si no,
+
+00:21:00.695 --> 00:21:06.261
+Tengo que preguntar si buscado de POS2 es
+distinto de POS3.
+
+00:21:06.622 --> 00:21:09.425
+Para que en ese caso hacer el break.
+
+00:21:09.445 --> 00:21:11.968
+Pero no puedo comparar memoria a memoria.
+
+00:21:12.008 --> 00:21:13.770
+Esa es una de las restricciones de 8086.
+
+00:21:13.810 --> 00:21:14.470
+Así que
+
+00:21:15.912 --> 00:21:19.035
+tengo que cargarlo en algún registro
+auxiliar primero.
+
+00:21:19.456 --> 00:21:24.101
+Así que voy a hacer un mod.
+
+00:21:24.121 --> 00:21:24.902
+Registro que no estoy usando.
+
+00:21:24.922 --> 00:21:25.322
+Por ejemplo, DL
+
+00:21:28.105 --> 00:21:28.326
+con
+
+00:21:29.707 --> 00:21:30.448
+BP.
+
+00:21:33.905 --> 00:21:35.647
+más DI.
+
+00:21:35.667 --> 00:21:42.134
+Y acá no tengo que indicarle el byte PTR
+porque DL ya es un registro de 8 bits.
+
+00:21:43.696 --> 00:21:48.501
+Así que no hay ninguna ambigüedad y el
+ensamblador ya sabe que tiene que usar la
+
+00:21:48.561 --> 00:21:53.247
+variante de la instrucción que accede a
+byte y no a palabra.
+
+00:21:54.868 --> 00:21:55.209
+Así que
+
+00:21:56.871 --> 00:21:57.752
+cargo en DL
+
+00:22:00.635 --> 00:22:02.697
+buscado DPOS2
+
+00:22:03.149 --> 00:22:04.150
+y lo puedo comparar
+
+00:22:09.697 --> 00:22:09.937
+con
+
+00:22:16.084 --> 00:22:18.206
+texto de POS3.
+
+00:22:21.190 --> 00:22:27.697
+Esto lo está comparando con texto de... es
+la parte que dice if
+
+00:22:28.999 --> 00:22:30.000
+buscado
+
+00:22:32.900 --> 00:22:33.681
+de pos2
+
+00:22:35.663 --> 00:22:37.225
+es distinto de texto
+
+00:22:39.568 --> 00:22:40.129
+de pos3.
+
+00:22:44.895 --> 00:22:48.839
+Acá de vuelta no le pongo el byte ptr
+porque estoy comparando con tl.
+
+00:22:50.261 --> 00:22:53.365
+Si son iguales tengo que hacer un break.
+
+00:22:59.032 --> 00:22:59.953
+Que el break
+
+00:23:04.253 --> 00:23:06.377
+lo que va a tener que hacer es salir de
+este for y
+
+00:23:07.819 --> 00:23:08.440
+volver para aquí.
+
+00:23:12.568 --> 00:23:17.757
+Así que si no son iguales, jump not equal,
+puedo poner una etiqueta que se llame
+
+00:23:17.877 --> 00:23:18.398
+break.
+
+00:23:24.267 --> 00:23:27.531
+Si son iguales entonces
+
+00:23:28.772 --> 00:23:33.597
+vuelve para acá que lo que tiene que hacer
+es incrementar pos2 e incrementar pos3.
+
+00:23:33.918 --> 00:23:35.079
+Para incrementar pos2
+
+00:23:36.480 --> 00:23:40.144
+estoy usando BP, así que sería INC BP.
+
+00:23:43.027 --> 00:23:44.349
+Para incrementar
+
+00:23:46.872 --> 00:23:53.599
+pos3 estoy usando BX, así que sería INC
+BX.
+
+00:23:55.908 --> 00:23:57.370
+Y una vez que estoy ahí, tengo que saltar
+
+00:23:58.651 --> 00:24:03.477
+al comienzo de este bucle que vuelve a
+comparar ahora con la nueva posición.
+
+00:24:05.259 --> 00:24:07.902
+Así que hago un salto
+
+00:24:09.484 --> 00:24:10.265
+a for 2.
+
+00:24:18.815 --> 00:24:24.181
+Ahora sigo acá porque se me quedó chico el
+pizarrón, pero ahora acá lo que viene
+
+00:24:24.441 --> 00:24:25.122
+es...
+
+00:24:25.557 --> 00:24:26.719
+el break.
+
+00:24:26.739 --> 00:24:27.119
+¿Qué hago
+
+00:24:34.770 --> 00:24:35.611
+cuando no son iguales?
+
+00:24:36.051 --> 00:24:38.295
+Cuando no son iguales tengo que
+
+00:24:41.739 --> 00:24:42.340
+recuperar bx.
+
+00:24:45.625 --> 00:24:47.707
+Porque yo acá empecé a usar bx
+
+00:24:49.250 --> 00:24:55.378
+como pos3 y dejé en cx el valor que tenía
+pos y lo tengo que volver a su lugar.
+
+00:24:56.472 --> 00:25:03.703
+Así que ahí hacemos mov, el opuesto,
+bx,cx.
+
+00:25:06.887 --> 00:25:08.470
+Esto es recupero.
+
+00:25:16.261 --> 00:25:20.227
+Ahora coloco la poscondición, que es inc,
+
+00:25:23.051 --> 00:25:23.552
+bx,
+
+00:25:24.774 --> 00:25:25.635
+y salto.
+
+00:25:28.737 --> 00:25:39.012
+a por uno.
+
+00:25:39.032 --> 00:25:45.742
+Bien.
+
+00:25:45.762 --> 00:25:47.324
+Lo que me queda para terminar es
+
+00:25:50.228 --> 00:25:50.629
+cuando
+
+00:25:52.652 --> 00:25:55.656
+termino, o sea, cuando estoy adentro de
+este bucle
+
+00:25:56.075 --> 00:25:56.976
+del bucle interno y
+
+00:25:58.598 --> 00:26:00.800
+llegó a que buscado de POS era nulo.
+
+00:26:01.481 --> 00:26:02.983
+Que eso lo estaba compilando acá.
+
+00:26:04.104 --> 00:26:06.567
+Comparé byte PTR, BP más DI con cero.
+
+00:26:06.587 --> 00:26:09.911
+Eso comparaba buscado de POS 2 con nulo.
+
+00:26:10.391 --> 00:26:14.576
+Y si son iguales lo mandé a saltar a una
+etiqueta que se llama FIN.
+
+00:26:15.577 --> 00:26:19.602
+Y en ese caso tengo que retornar POS.
+
+00:26:20.459 --> 00:26:25.747
+Pero en este punto pos está en cx, porque
+lo había respaldado acá.
+
+00:26:25.767 --> 00:26:27.710
+Así que tengo que poner mov
+
+00:26:35.021 --> 00:26:35.081
+bx.
+
+00:26:35.101 --> 00:26:38.786
+Bueno, está en cx, pero de hecho tengo que
+retornarlo en ax, porque la letra me pide
+
+00:26:38.826 --> 00:26:39.868
+que lo retorne en ax.
+
+00:26:40.008 --> 00:26:41.070
+Así que puedo hacer mov
+
+00:26:42.272 --> 00:26:45.977
+ax, cx, recto.
+
+00:26:50.547 --> 00:27:00.623
+Y ahora hago sub str endp.
+
+00:27:00.643 --> 00:27:01.685
+Bien.
+
+00:27:01.705 --> 00:27:05.652
+Una vez que hice esto, yo acá hice una
+compilación bastante directa.
+
+00:27:06.233 --> 00:27:09.217
+Después pueden ver algún detallecito y
+mejorarlo un poco.
+
+00:27:09.298 --> 00:27:11.261
+Por ejemplo, yo usé
+
+00:27:12.923 --> 00:27:16.369
+acá cx para respaldar pos.
+
+00:27:19.268 --> 00:27:22.412
+Y en realidad el resultado lo tengo que
+retornar en AX.
+
+00:27:23.032 --> 00:27:26.677
+Así que si me doy cuenta de eso, ¿qué es
+lo que dice acá?
+
+00:27:27.077 --> 00:27:31.322
+Tuve que cargar el valor que tenía
+respaldado en AX para poder retornar.
+
+00:27:31.402 --> 00:27:34.326
+Porque la letra me dice que lo retorne en
+AX.
+
+00:27:34.566 --> 00:27:36.489
+Y en realidad yo AX no lo usé en ningún
+otro lado.
+
+00:27:36.509 --> 00:27:37.470
+Así que acá
+
+00:27:38.831 --> 00:27:44.398
+yo puedo agarrar y en vez de respaldar a
+pos en CX, lo respaldo en AX directo.
+
+00:27:45.880 --> 00:27:52.589
+Y entonces acá sí tengo que poner ax, pero
+acá esta instrucción me
+
+00:27:53.009 --> 00:27:53.650
+la puedo evitar.
+
+00:27:54.852 --> 00:27:58.657
+Porque ya está en ax el valor de pos.
+
+00:27:59.638 --> 00:28:00.920
+Porque era donde lo había respaldado.
+
+00:28:01.360 --> 00:28:02.442
+De ahí me ahorré esa instrucción.
+
+00:28:04.725 --> 00:28:09.150
+Bien.
+
+00:28:09.170 --> 00:28:11.213
+Bueno, entonces nos queda la parte c.
+
+00:28:12.965 --> 00:28:20.013
+que nos dice discutir si podría aumentarse
+la velocidad del algoritmo en assembler
+
+00:28:20.774 --> 00:28:23.737
+en caso de que se conocieran los largos de
+ambos strings.
+
+00:28:25.780 --> 00:28:29.344
+Esta pregunta depende mucho de cuál es el
+algoritmo que yo haya usado.
+
+00:28:30.465 --> 00:28:31.887
+Para este algoritmo que yo usé
+
+00:28:33.589 --> 00:28:36.532
+se me ocurre que podemos mejorar un
+poquito
+
+00:28:38.494 --> 00:28:39.115
+el algoritmo
+
+00:28:40.797 --> 00:28:42.499
+en vez de buscar
+
+00:28:44.588 --> 00:28:50.496
+desde acá hasta que llego al nulo en
+realidad basta con que corte la búsqueda
+
+00:28:50.536 --> 00:28:52.619
+cuando el índice
+
+00:28:54.302 --> 00:29:00.010
+está quedan menos caracteres digamos para
+recorrer acá del largo buscado porque eso
+
+00:29:00.070 --> 00:29:05.277
+quiere decir de que no lo voy a encontrar
+o sea que podría optimizarlo un poquito si
+
+00:29:05.318 --> 00:29:06.880
+yo conociera el largo
+
+00:29:08.983 --> 00:29:12.688
+del texto y el largo de buscado para
+
+00:29:12.753 --> 00:29:19.966
+cambiar esta condición para que pos tiene
+que ser menor que el largo del texto
+
+00:29:19.986 --> 00:29:21.869
+menos el largo buscado.
+
+00:29:22.330 --> 00:29:28.201
+Podría tomar esa pequeña optimización que
+funcionaría para el caso en el que el
+
+00:29:28.281 --> 00:29:32.989
+texto buscado no está, corto antes la
+búsqueda.
+

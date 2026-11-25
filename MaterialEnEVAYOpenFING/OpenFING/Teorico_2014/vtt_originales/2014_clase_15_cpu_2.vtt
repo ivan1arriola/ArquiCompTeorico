@@ -1,0 +1,6288 @@
+WEBVTT
+
+00:00:16.923 --> 00:00:20.649
+Un par de comentarios antes de empezar la
+clase.
+
+00:00:21.811 --> 00:00:23.033
+El plan de hoy es el siguiente.
+
+00:00:23.233 --> 00:00:27.120
+Sergio está de viaje, así que le toca
+trabajar conmigo.
+
+00:00:28.342 --> 00:00:30.125
+Vamos a terminar la organización del CPU.
+
+00:00:30.926 --> 00:00:32.429
+Que tengo entendido que ya vieron una
+parte.
+
+00:00:32.789 --> 00:00:33.731
+Vamos a terminar eso.
+
+00:00:34.091 --> 00:00:38.238
+Después de eso vamos a hacer una
+demostración del software que van a usar.
+
+00:00:38.739 --> 00:00:41.243
+Que es el Altera MaxMas Plus 2.
+
+00:00:41.864 --> 00:00:42.465
+que
+
+00:00:44.669 --> 00:00:50.360
+para que tengan un puntapié inicial y
+puedan empezar a trabajar, porque es un
+
+00:00:50.380 --> 00:00:52.483
+software bastante crudo para arrancar.
+
+00:00:52.764 --> 00:00:56.511
+O sea, tienen una curva de aprendizaje
+así, no así, peor.
+
+00:00:58.134 --> 00:00:59.957
+Y después vamos a leer la letra del
+laboratorio.
+
+00:01:00.646 --> 00:01:04.291
+Les pedimos disculpas de que habíamos
+prometido que el miércoles iba a estar la
+
+00:01:04.352 --> 00:01:05.673
+letra pronta, pero
+
+00:01:06.875 --> 00:01:09.880
+el EVA nos jugó una mala pasada y no
+teníamos manera de
+
+00:01:11.102 --> 00:01:11.903
+actualizar el EVA.
+
+00:01:11.963 --> 00:01:15.528
+No podíamos agregar contenido ni nada
+porque estaba fallando el sistema.
+
+00:01:15.568 --> 00:01:20.415
+Recién se pudo subir hoy de mañana la
+letra al laboratorio.
+
+00:01:20.475 --> 00:01:22.518
+No sé si tuvieron acceso ya a todo el
+mundo.
+
+00:01:24.201 --> 00:01:27.406
+No cambia mucho haberla tenido hace dos
+días o tenerla hoy.
+
+00:01:27.526 --> 00:01:28.948
+De hecho, no cambia nada.
+
+00:01:31.527 --> 00:01:35.475
+Y después la parte, toda la parte que
+hablemos laboratorio, esa arranca cuando
+
+00:01:35.515 --> 00:01:37.379
+hablemos del laboratorio.
+
+00:01:39.122 --> 00:01:43.431
+Así que vamos primero a arrancar con el
+tema que nos quedaba de teórico para
+
+00:01:43.511 --> 00:01:44.132
+terminar hoy.
+
+00:01:48.601 --> 00:01:50.886
+Que es organización del CPU.
+
+00:02:05.834 --> 00:02:10.260
+Bueno, por lo que tengo entendido, ya
+habían arrancado con ese tema.
+
+00:02:10.300 --> 00:02:17.230
+Habían visto el diagrama de bloques de la
+organización del CPU que constaba de
+
+00:02:17.670 --> 00:02:19.092
+tres grandes componentes.
+
+00:02:19.113 --> 00:02:20.074
+Uno...
+
+00:02:28.245 --> 00:02:29.066
+Que era la ALU.
+
+00:02:33.072 --> 00:02:33.833
+Otro que era...
+
+00:02:35.838 --> 00:02:37.261
+El banco de registros.
+
+00:02:55.420 --> 00:02:55.500
+Y...
+
+00:02:55.733 --> 00:03:00.958
+lo que llamábamos la unidad de control,
+que era un circuito secuencial, que era el
+
+00:03:01.018 --> 00:03:04.642
+encargado de ejecutar el ciclo de
+instrucción.
+
+00:03:04.722 --> 00:03:05.303
+¿Se acuerdan?
+
+00:03:06.083 --> 00:03:09.727
+Y el ciclo de instrucción típicamente
+constaba de cinco etapas.
+
+00:03:09.747 --> 00:03:11.028
+¿Se acuerdan?
+
+00:03:11.629 --> 00:03:13.231
+Una primera etapa,
+
+00:03:18.316 --> 00:03:18.436
+Fetch.
+
+00:03:20.018 --> 00:03:22.500
+Una segunda etapa que le llamábamos The
+Code.
+
+00:03:24.708 --> 00:03:27.393
+Una tercera etapa que era read.
+
+00:03:29.556 --> 00:03:33.003
+Una cuarta etapa que era execute.
+
+00:03:36.769 --> 00:03:38.833
+Y una quinta etapa que era
+
+00:03:42.760 --> 00:03:43.120
+write.
+
+00:03:43.140 --> 00:03:43.942
+¿Se acuerdan de eso?
+
+00:03:44.503 --> 00:03:48.430
+Entonces, típicamente, la unidad de
+control es un circuito secuencial que es
+
+00:03:48.510 --> 00:03:49.872
+encargado de...
+
+00:03:49.953 --> 00:03:51.836
+implementar el ciclo de instrucción.
+
+00:03:51.876 --> 00:03:56.724
+En estas cinco etapas, la primera etapa
+Fetch, lo que hacía era traer la próxima
+
+00:03:56.784 --> 00:03:59.389
+instrucción que tiene que ejecutar el CPU.
+
+00:04:00.090 --> 00:04:05.338
+La etapa de Decode es la que analiza la
+instrucción que se acaba de leer de
+
+00:04:05.719 --> 00:04:06.200
+memoria.
+
+00:04:06.220 --> 00:04:08.964
+Se lee de memoria y se coloca en un
+registro
+
+00:04:10.707 --> 00:04:14.273
+del banco de registros o en algún registro
+particular que va a utilizar la unidad de
+
+00:04:14.353 --> 00:04:14.914
+control.
+
+00:04:15.687 --> 00:04:19.753
+La etapa de decode entonces tiene que
+interpretar cuál es la instrucción que se
+
+00:04:19.873 --> 00:04:20.814
+quiere ejecutar.
+
+00:04:23.337 --> 00:04:29.185
+La etapa 3 es la que trae, una vez que sé
+que instrucción voy a ejecutar, la etapa 3
+
+00:04:29.746 --> 00:04:33.371
+trae de memoria los operandos y así lo
+requiere la instrucción.
+
+00:04:33.411 --> 00:04:37.277
+Esta etapa es opcional en el sentido de
+que hay instrucciones que no tienen
+
+00:04:37.317 --> 00:04:39.079
+operandos de memoria.
+
+00:04:39.886 --> 00:04:44.410
+Una etapa de execute que típicamente
+involucra a la ALU y es la que realiza la
+
+00:04:44.470 --> 00:04:47.173
+operación que la instrucción está pidiendo
+hacer.
+
+00:04:49.515 --> 00:04:56.181
+Y una quinta etapa de write que lo que
+hace es guardar el resultado de la
+
+00:04:56.241 --> 00:05:01.226
+operación en memoria si es que la
+instrucción así lo requiera.
+
+00:05:01.786 --> 00:05:06.791
+Si la instrucción trabaja solamente, por
+ejemplo, sobre registros internos, tal vez
+
+00:05:06.811 --> 00:05:09.353
+esta etapa tampoco es necesaria ejecutarla
+
+00:05:09.333 --> 00:05:10.555
+En todos los casos, ¿sí?
+
+00:05:10.795 --> 00:05:14.441
+Solamente cuando es necesario se ejecutan
+esta y esta.
+
+00:05:14.461 --> 00:05:19.048
+Y depende de la implementación, a veces sí
+están las cinco etapas, lo van a ver más
+
+00:05:19.108 --> 00:05:23.114
+adelante, aunque estas no hagan nada
+porque no hay operandos que vayan a
+
+00:05:23.154 --> 00:05:25.478
+memoria ni el resultado se quiera
+almacenar en memoria.
+
+00:05:25.938 --> 00:05:26.159
+¿Bien?
+
+00:05:28.122 --> 00:05:32.048
+Por otro lado, lo que habían visto del
+banco de registros es simplemente un
+
+00:05:32.108 --> 00:05:34.952
+conjunto de registros rápidos, ¿sí?
+
+00:05:35.776 --> 00:05:40.152
+O sea, una memoria que va a ser rápida en
+varios registros y de los cuales los
+
+00:05:40.192 --> 00:05:41.457
+dividíamos en tres tipos.
+
+00:05:42.100 --> 00:05:45.432
+Estaban los registros visibles.
+
+00:05:50.305 --> 00:05:56.314
+que son los registros que son accesibles
+por el programador de bajo nivel.
+
+00:05:56.614 --> 00:06:01.422
+El que está programando la CPU tiene
+acceso a los registros visibles.
+
+00:06:01.983 --> 00:06:02.644
+Por ejemplo,
+
+00:06:03.905 --> 00:06:09.193
+si es un RISC, tiene acceso a todos los
+registros de propósito general que tenga
+
+00:06:09.314 --> 00:06:09.954
+la CPU.
+
+00:06:10.475 --> 00:06:14.882
+Si es un SISC, tendrá también acceso a los
+registros, no sé, si son personalizados,
+
+00:06:14.902 --> 00:06:17.646
+al acumulador, al stack pointer.
+
+00:06:17.626 --> 00:06:20.937
+a registros para temporales, etc.
+
+00:06:22.823 --> 00:06:27.017
+Es decir, son registros que el programador
+de bajo nivel, el que escribe el programa,
+
+00:06:28.121 --> 00:06:29.425
+en la instrucción puede
+
+00:06:30.147 --> 00:06:35.213
+referenciarlos si ustedes ya vieron con el
+práctico en el taller probablemente vieron
+
+00:06:35.233 --> 00:06:39.858
+algún ejemplito de alguna arquitectura de
+ejemplo que ponemos en la cual es bueno
+
+00:06:39.898 --> 00:06:46.967
+decimos el programador tiene acceso a ocho
+registros r0 r1 r2 r3 r4 hasta r7
+
+00:06:46.987 --> 00:06:50.811
+bueno esos serían registros visibles
+después teníamos los registros
+
+00:06:52.393 --> 00:06:53.995
+parcialmente visibles
+
+00:07:01.619 --> 00:07:06.366
+Estos serán registros que el programador
+no tiene acceso directo, sino que es
+
+00:07:06.406 --> 00:07:07.408
+acceso indirecto.
+
+00:07:07.428 --> 00:07:11.314
+A veces puede observar el resultado de
+ellos, pero no modificarlo directamente,
+
+00:07:11.434 --> 00:07:12.796
+sino a través de alguna instrucción.
+
+00:07:13.297 --> 00:07:19.566
+A veces puede modificar el contenido, pero
+no directamente, sino, por ejemplo,
+
+00:07:19.767 --> 00:07:20.588
+haciendo un salto.
+
+00:07:20.648 --> 00:07:21.229
+Por ejemplo,
+
+00:07:22.451 --> 00:07:27.238
+un registro como el Program Counter o el
+Instruction Pointer, que es el que indica
+
+00:07:27.218 --> 00:07:30.903
+en qué dirección de memoria se encuentra
+la instrucción actual o la próxima
+
+00:07:30.963 --> 00:07:34.509
+instrucción, dependiendo de la
+arquitectura, es un registro parcialmente
+
+00:07:34.629 --> 00:07:35.109
+visible.
+
+00:07:35.129 --> 00:07:37.393
+¿Por qué?
+
+00:07:37.413 --> 00:07:41.499
+Porque yo puedo alterar su contenido a
+través de instrucciones especializadas,
+
+00:07:41.599 --> 00:07:44.523
+las de salto, una que haga un call, etc.
+
+00:07:45.845 --> 00:07:47.387
+Pero no los accedo directamente.
+
+00:07:47.487 --> 00:07:48.108
+Yo no hago
+
+00:07:49.350 --> 00:07:52.174
+registro general A igual program counter.
+
+00:07:52.194 --> 00:07:54.998
+Eso, en general, no voy a tener esa
+instrucción.
+
+00:07:56.412 --> 00:08:02.683
+Y por último tenemos los registros
+internos, que
+
+00:08:03.464 --> 00:08:07.291
+no son visibles en absoluto por el
+programador de bajo nivel.
+
+00:08:07.311 --> 00:08:11.218
+O sea, el que escribe un programa para
+esta arquitectura, para esta CPU, no los
+
+00:08:11.238 --> 00:08:11.398
+ve.
+
+00:08:11.819 --> 00:08:15.626
+Simplemente son de uso interno de la
+unidad de control.
+
+00:08:15.666 --> 00:08:19.733
+La unidad de control para poder ejecutar
+el ciclo de instrucción va a precisar
+
+00:08:19.773 --> 00:08:21.576
+algunos registros temporales,
+
+00:08:22.214 --> 00:08:25.919
+Va a aparecer, por ejemplo, un registro
+que normalmente se llama IR, que es el
+
+00:08:26.299 --> 00:08:31.325
+Instruction Register, que tiene el
+contenido de la instrucción que va a
+
+00:08:31.425 --> 00:08:31.946
+ejecutar.
+
+00:08:32.367 --> 00:08:36.231
+En la etapa de fetch se trae el contenido
+de memoria y se coloca en un registro
+
+00:08:36.311 --> 00:08:38.094
+interno que normalmente se llama IR.
+
+00:08:38.654 --> 00:08:42.499
+Ese registro es invisible para el
+programador de bajo nivel.
+
+00:08:42.659 --> 00:08:47.966
+Lo usa la unidad de control para poder
+luego decodificar y ejecutar la
+
+00:08:48.006 --> 00:08:48.947
+instrucción.
+
+00:08:51.070 --> 00:08:54.194
+Y además puede haber algunos otros
+registros temporales que también son de
+
+00:08:54.314 --> 00:08:58.620
+uso interno de la CPU, digamos, de la
+organización de la CPU, pero no el
+
+00:08:59.261 --> 00:09:05.550
+programador de bajo nivel, que está
+programando en código máquina, digamos, no
+
+00:09:05.610 --> 00:09:06.551
+tiene acceso a ellos.
+
+00:09:06.932 --> 00:09:09.235
+Bien.
+
+00:09:09.255 --> 00:09:11.378
+Entonces ahí pasaron a ver
+
+00:09:16.765 --> 00:09:19.609
+un poquito que era la unidad de control.
+
+00:09:20.197 --> 00:09:26.444
+La unidad de control entonces era el
+circuito secuencial que es capaz de
+
+00:09:26.704 --> 00:09:28.746
+ejecutar el ciclo de instrucción.
+
+00:09:28.766 --> 00:09:32.891
+Y por lo que tengo entendido, llegaron
+hasta ver que hay dos caminos posibles
+
+00:09:33.031 --> 00:09:35.834
+para implementar esta cajita, la unidad de
+control.
+
+00:09:37.155 --> 00:09:42.421
+Una que es con lógica cableada y otra que
+era con lógica microprogramada.
+
+00:09:42.701 --> 00:09:43.302
+¿Correcto?
+
+00:09:44.193 --> 00:09:48.278
+La implementación de la unidad de control,
+con lógica, en todos los casos lo que hace
+
+00:09:48.318 --> 00:09:54.787
+la unidad de control es acceder a los
+buses que acceden al banco de registros,
+
+00:09:54.807 --> 00:09:59.913
+que acceden a las señales para activar o
+desactivar la lectura o escritura de
+
+00:09:59.993 --> 00:10:03.979
+memoria, que colocan la dirección en el
+bus de direcciones, etc. O sea, es el
+
+00:10:04.019 --> 00:10:08.865
+encargado de manejar todas las señales
+internas que hacen que se pueda ejecutar
+
+00:10:08.925 --> 00:10:10.887
+el ciclo de instrucción.
+
+00:10:10.908 --> 00:10:12.850
+En el caso de...
+
+00:10:13.268 --> 00:10:19.667
+Una unidad de control con lógica cableada
+es un circuito del estilo de los que
+
+00:10:19.768 --> 00:10:20.590
+venimos viendo
+
+00:10:22.115 --> 00:10:23.960
+implementando, utilizando la metodología
+del curso.
+
+00:10:24.221 --> 00:10:27.531
+O sea, es una máquina de estados que
+implementa
+
+00:10:29.047 --> 00:10:30.611
+todo el ciclo de instrucción.
+
+00:10:30.712 --> 00:10:34.341
+Una parte que va y dice, bueno, para el
+caso de Fetch, primero tengo que
+
+00:10:35.565 --> 00:10:36.126
+obtener
+
+00:10:37.470 --> 00:10:42.564
+del banco de registros el registro, bueno,
+ya lo borré, el registro interno del
+
+00:10:42.584 --> 00:10:44.068
+program counter.
+
+00:10:44.048 --> 00:10:47.432
+bueno, que es parcialmente visible en
+realidad, del program counter, colocarlo
+
+00:10:47.492 --> 00:10:53.460
+en el bus de direcciones, mandar a leer el
+dato de memoria para saber cuál es la
+
+00:10:53.500 --> 00:10:54.121
+instrucción.
+
+00:10:54.141 --> 00:10:58.306
+Una vez que esté pronto ese dato,
+colocarlo en el
+
+00:10:59.748 --> 00:11:03.613
+registro de instrucción, luego
+decodificarlo, etcétera, etcétera.
+
+00:11:03.633 --> 00:11:07.137
+Bueno, eso puede ser una máquina de
+estados, por ejemplo, de mili.
+
+00:11:07.741 --> 00:11:14.772
+Minimizo todo eso y me queda un circuito
+ahí que implementa la unidad de
+
+00:11:14.872 --> 00:11:15.253
+control.
+
+00:11:17.216 --> 00:11:20.862
+La otra opción es utilizar lógica
+microprogramada.
+
+00:11:21.623 --> 00:11:26.390
+La idea de la lógica microprogramada es
+implementar acá adentro una pequeña
+
+00:11:26.450 --> 00:11:30.036
+máquina de estados, un mini intérprete,
+
+00:11:30.961 --> 00:11:36.650
+sea una máquina más sencilla y que obtenga
+las acciones que debe hacer a partir de
+
+00:11:36.690 --> 00:11:41.998
+alguna memoria, típicamente es una ROM, de
+la cual le va a ir diciendo qué señales ir
+
+00:11:42.058 --> 00:11:43.340
+activando en cada momento.
+
+00:11:43.560 --> 00:11:48.227
+Entonces esa máquina de estados más
+compacta simplemente extrae
+
+00:11:48.207 --> 00:11:54.622
+de esa ROM, el siguiente paso a hacer, y
+es una máquina mucho más compacta que va
+
+00:11:54.662 --> 00:11:57.990
+diciendo, bueno, para ejecutar el fetch,
+primero hace esto, después hace esto,
+
+00:11:58.010 --> 00:12:01.177
+después hace esto, después hace esto,
+etcétera, etcétera.
+
+00:12:01.778 --> 00:12:02.921
+Esos son los dos caminos.
+
+00:12:05.367 --> 00:12:06.790
+Históricamente,
+
+00:12:07.310 --> 00:12:11.836
+se usaba lógica microprogramada.
+
+00:12:11.856 --> 00:12:12.858
+¿Por qué?
+
+00:12:12.878 --> 00:12:18.085
+Porque era máquina CISC que tenía muchas
+instrucciones y entonces hacer toda la
+
+00:12:18.185 --> 00:12:21.089
+parte de la ejecución podía ser
+complicada.
+
+00:12:22.051 --> 00:12:25.395
+Porque si yo tenía una instrucción
+compleja, que lo que hacía era algo
+
+00:12:25.455 --> 00:12:31.584
+complejo y lo tengo que hacer con lógica
+cableada, tengo que hacer una máquina de
+
+00:12:31.604 --> 00:12:35.670
+estados que tiene muchos estados y
+bastante compleja y por lo tanto era
+
+00:12:35.730 --> 00:12:36.591
+difícil de hacer.
+
+00:12:37.904 --> 00:12:43.151
+Y la otra desventaja es que si cualquier
+optimización que le quiera hacer a la CPU,
+
+00:12:43.531 --> 00:12:49.059
+tengo que rehacer o modificar toda la
+máquina de estado y volver a minimizar y
+
+00:12:49.159 --> 00:12:54.205
+volver a armar de vuelta el circuito que
+implementa con lógica cableada toda la
+
+00:12:54.266 --> 00:12:55.307
+unidad de control.
+
+00:12:55.367 --> 00:12:58.411
+Por lo tanto, es costosa en tiempo de
+desarrollo.
+
+00:12:58.651 --> 00:13:02.356
+Al final, termina siendo bastante
+eficiente.
+
+00:13:02.376 --> 00:13:03.297
+¿Por qué?
+
+00:13:03.317 --> 00:13:07.523
+Porque la metodología para armar máquinas
+de ese estilo es bastante buena.
+
+00:13:09.325 --> 00:13:16.312
+A partir de los 80 y con el advenimiento
+de los RISC, que tienen un conjunto
+
+00:13:16.332 --> 00:13:20.676
+de instrucción mucho más acotado y que no
+tiene en general instrucciones muy
+
+00:13:20.757 --> 00:13:22.598
+complejas, se
+
+00:13:25.121 --> 00:13:25.281
+trató...
+
+00:13:25.301 --> 00:13:27.043
+Perdón, eso era para la... ¿Qué dije?
+
+00:13:27.063 --> 00:13:31.347
+SISC es para la microprogramada.
+
+00:13:31.367 --> 00:13:33.109
+No la cableada, dije al revés.
+
+00:13:33.129 --> 00:13:38.134
+O sea, en las RISC, que es en las que
+normalmente se hacía lógica...
+
+00:13:38.924 --> 00:13:44.012
+cableada y en la CISC es en la que se hace
+lógica microprogramada.
+
+00:13:44.032 --> 00:13:50.001
+Como eran programas muy complejos,
+convenía entonces tenerlo en un
+
+00:13:50.041 --> 00:13:54.828
+microprograma que puedo modificarlo
+fácilmente y es como programar adentro la
+
+00:13:54.888 --> 00:14:00.156
+propia CPU y me facilita desde el punto de
+vista del desarrollo.
+
+00:14:01.537 --> 00:14:06.183
+Las RISC, en cambio, fueron por el otro
+camino, hacer la lógica cableada, en la
+
+00:14:06.283 --> 00:14:06.563
+cual
+
+00:14:07.785 --> 00:14:11.049
+si hago la máquina de estado, minimizo,
+etcétera, es un circuito más pequeño que
+
+00:14:11.189 --> 00:14:13.131
+lo puedo minimizar y lo puedo hacer
+eficiente.
+
+00:14:13.151 --> 00:14:14.092
+Y por lo tanto,
+
+00:14:15.334 --> 00:14:16.535
+en general, termina
+
+00:14:17.917 --> 00:14:20.400
+teniendo una CPU que es más performante.
+
+00:14:21.101 --> 00:14:25.446
+Además de eso, para los RISC, y lo vamos a
+ver más adelante, van a ver que se pueden
+
+00:14:25.546 --> 00:14:29.491
+implementar otro tipo de optimizaciones
+que hace que realmente las CPUs hoy en día
+
+00:14:29.551 --> 00:14:31.273
+estén yendo todas para el camino de los
+RISC.
+
+00:14:32.502 --> 00:14:37.549
+Entonces, por el lado de tener la unidad
+de control como lógica cableada, no hay
+
+00:14:37.609 --> 00:14:39.892
+mucho misterio porque es lo que ya
+vinieron viendo.
+
+00:14:39.912 --> 00:14:45.100
+Hago la máquina de estados y simplemente
+después la convierto en un circuito, la
+
+00:14:45.120 --> 00:14:47.663
+sintetizo en un circuito.
+
+00:14:47.683 --> 00:14:51.208
+Por el lado de la lógica microprogramada,
+tenemos que ver ahora sí, que creo que esa
+
+00:14:51.288 --> 00:14:56.215
+onda habían cortado, es cómo voy a hacer
+para implementar
+
+00:14:57.292 --> 00:15:02.539
+toda la ejecución del ciclo de instrucción
+a partir de lo que se llama un
+
+00:15:02.719 --> 00:15:03.640
+microcódigo.
+
+00:15:04.441 --> 00:15:08.687
+Y ahí ya tengo un par de PPTs porque hay
+algunos dibujitos y probablemente sea
+
+00:15:08.727 --> 00:15:10.229
+mejor mirarlo, irlo mirando.
+
+00:15:23.507 --> 00:15:23.687
+Aplicate.
+
+00:15:33.758 --> 00:15:53.438
+Ahí.
+
+00:16:09.348 --> 00:16:11.230
+Ahí está.
+
+00:16:11.250 --> 00:16:13.593
+Esto más o menos creo que ya lo vieron en
+realidad
+
+00:16:14.954 --> 00:16:15.896
+la clase pasada,
+
+00:16:17.978 --> 00:16:24.565
+que era el ejemplito que vemos en el curso
+sencillo, que era el del MIC 1.
+
+00:16:26.127 --> 00:16:30.192
+Acá en realidad está planteada la CPU y le
+está faltando justamente la unidad de
+
+00:16:30.272 --> 00:16:32.014
+control que es lo que vamos a ver.
+
+00:16:32.652 --> 00:16:37.018
+Y lo que habían visto de Mikuno era que
+era una CPU muy sencilla,
+
+00:16:38.800 --> 00:16:43.707
+que básicamente está hecha para luego
+implementar arriba una macroarquitectura
+
+00:16:43.747 --> 00:16:46.310
+que se llama Makuno, que vamos a comentar
+un poquito al final.
+
+00:16:46.330 --> 00:16:48.433
+Y que su
+
+00:16:50.596 --> 00:16:56.263
+banco de registros consistía de 16
+registros de 16 bits.
+
+00:16:56.530 --> 00:17:02.027
+de los cuales teníamos el Program Counter,
+un acumulador, un Stack Pointer, el
+
+00:17:02.087 --> 00:17:04.776
+Instruction Register, que es el que les
+comentaba hoy que va a contener la
+
+00:17:05.759 --> 00:17:07.063
+instrucción de ejecutar,
+
+00:17:07.634 --> 00:17:09.797
+Esta es una copia del instruction pointer.
+
+00:17:10.658 --> 00:17:14.124
+Algunas constantes, 0, más 1 y menos 1 en
+complemento a 2.
+
+00:17:14.504 --> 00:17:19.051
+Esto en realidad son registros que adentro
+lo precargaron con esas constantes.
+
+00:17:19.271 --> 00:17:24.559
+Pero en principio, si uno, ahora cuando lo
+veamos, si uno podría microprogramar esta
+
+00:17:24.579 --> 00:17:26.822
+CPU para que esto acá tuviera otros
+valores.
+
+00:17:28.505 --> 00:17:29.907
+A más, que son
+
+00:17:31.269 --> 00:17:33.052
+unas máscaras con unas constantes también.
+
+00:17:33.072 --> 00:17:35.295
+Y...
+
+00:17:35.950 --> 00:17:42.319
+6 registros de uso interno de la unidad de
+control.
+
+00:17:43.020 --> 00:17:48.909
+O sea que de hecho en este ejemplito el
+único registro visible es el acumulador.
+
+00:17:48.949 --> 00:17:53.455
+Luego tenemos algunos registros
+parcialmente visibles como el Program
+
+00:17:53.495 --> 00:17:55.478
+Counter y el Stack Pointer.
+
+00:17:56.369 --> 00:17:58.272
+Y los demás serían todos internos.
+
+00:17:59.213 --> 00:18:01.156
+O sea, que desde el punto de vista del
+programador de bajo nivel que va a
+
+00:18:01.176 --> 00:18:06.023
+utilizar la Mac 1, que es la CPU, que va a
+terminar ejecutando los programas que yo
+
+00:18:06.043 --> 00:18:09.187
+quiera, eso sería mi registro.
+
+00:18:09.207 --> 00:18:15.056
+Y luego contaba con una ALU muy, pero muy
+sencilla, que tenía solo cuatro
+
+00:18:15.096 --> 00:18:15.616
+operaciones.
+
+00:18:15.636 --> 00:18:15.656
+Y
+
+00:18:17.599 --> 00:18:21.244
+un shifter que estaba separado de la ALU
+por un tema de que a Tannenbaum
+
+00:18:22.646 --> 00:18:24.469
+le servía tenerlo separado.
+
+00:18:25.765 --> 00:18:28.007
+Y luego teníamos un par de registros
+extras.
+
+00:18:28.068 --> 00:18:34.154
+El MAR, que contiene la dirección donde
+almaceno la dirección que quiero leer o
+
+00:18:34.214 --> 00:18:35.355
+escribir de memoria.
+
+00:18:35.375 --> 00:18:41.742
+Y el MBR, que es un registro de buffer que
+contiene el dato que leo o escribo de la
+
+00:18:41.803 --> 00:18:42.183
+memoria.
+
+00:18:42.944 --> 00:18:47.409
+Y por este lado está el acceso hacia la
+memoria, la interfaz con el mundo externo.
+
+00:18:49.171 --> 00:18:50.892
+Y no hay mucho más.
+
+00:18:52.494 --> 00:18:53.275
+Entonces.
+
+00:19:00.140 --> 00:19:05.645
+Ahora sí vemos un bloquecito que nos está
+mostrando cómo sería una unidad de control
+
+00:19:05.705 --> 00:19:06.926
+microprogramada.
+
+00:19:07.567 --> 00:19:12.391
+Y luego vamos a diferenciarlo entre
+microprogramación horizontal y vertical.
+
+00:19:12.411 --> 00:19:14.233
+Pero en principio el bloque es el mismo.
+
+00:19:14.653 --> 00:19:19.618
+Lo que tenemos siempre es una memoria que
+va a contener el microprograma.
+
+00:19:20.278 --> 00:19:22.380
+O sea, va a ser una ROM que va a tener
+
+00:19:24.622 --> 00:19:29.607
+cierta cantidad de filas con palabras que
+van a tener cada una del microprograma.
+
+00:19:30.802 --> 00:19:34.572
+donde cada una de esas palabras lo
+
+00:19:35.875 --> 00:19:37.660
+que tiene es lo que llamo una micro
+instrucción.
+
+00:19:37.941 --> 00:19:41.430
+Una micro instrucción tiene que tener toda
+la información necesaria para poder
+
+00:19:41.911 --> 00:19:43.556
+activar todas las señales
+
+00:19:44.839 --> 00:19:46.363
+que hacen que funcione
+
+00:19:47.508 --> 00:19:47.688
+CPU.
+
+00:19:47.829 --> 00:19:49.995
+Ah, no tengo el dibujito.
+
+00:19:50.015 --> 00:19:50.937
+Sí, acá tengo el dibujito.
+
+00:19:50.957 --> 00:19:57.093
+O sea, voy a tener que poder activar las
+señales X0, M1, M2, M3,
+
+00:19:58.697 --> 00:20:01.585
+M0, S0, S1.
+
+00:20:02.341 --> 00:20:07.594
+Ahí no se ve, pero hay A0, A1, A2, A3, B0,
+B1, B2, B3, C0, C1, C2, C3.
+
+00:20:08.236 --> 00:20:08.777
+Y ENC,
+
+00:20:10.021 --> 00:20:15.274
+que eso creo que calculó que era una clase
+pasada en la arquitectura de la MIC1, que
+
+00:20:15.314 --> 00:20:18.763
+es para poder direccionar los registros.
+
+00:20:18.743 --> 00:20:25.315
+Los A y los B están codificados en 4 bits,
+eligen uno entre los 16 registros posibles
+
+00:20:25.756 --> 00:20:27.059
+y es lo que colocan el bus A.
+
+00:20:27.840 --> 00:20:33.310
+El B es lo que colocan el bus B y el C es
+lo que se coloca como entrada, o sea que
+
+00:20:33.350 --> 00:20:37.037
+estos son registros obviamente con dos
+puertos, en este caso en realidad el banco
+
+00:20:37.057 --> 00:20:40.965
+de registros tiene tres puertos, dos de
+salida, uno para A, otro para B y uno de
+
+00:20:40.985 --> 00:20:42.287
+entrada que es C.
+
+00:20:42.402 --> 00:20:48.910
+Y luego una señal ENC que habilita o no la
+escritura del registro
+
+00:20:49.771 --> 00:20:52.133
+seleccionado por el bus C.
+
+00:20:56.398 --> 00:20:56.959
+Entonces,
+
+00:20:58.241 --> 00:20:59.001
+cuando yo tengo
+
+00:21:00.263 --> 00:21:04.428
+la unidad de control microprogramada, voy
+a tener en memoria las palabras que van a
+
+00:21:04.508 --> 00:21:10.415
+poder justamente indicar qué tiene que
+tener cada una de las señales esas que
+
+00:21:10.475 --> 00:21:12.257
+mencioné recién en cada momento.
+
+00:21:12.862 --> 00:21:14.764
+Y para eso voy a tener que tener alguna
+cosita más.
+
+00:21:14.885 --> 00:21:15.665
+Voy a tener que tener
+
+00:21:18.809 --> 00:21:22.714
+cierta lógica de codificación que cuando
+viene la instrucción que quiero
+
+00:21:22.774 --> 00:21:23.315
+interpretar,
+
+00:21:25.017 --> 00:21:28.662
+va a poder decodificarla para poder
+empezar a ejecutar el ciclo de
+
+00:21:28.842 --> 00:21:29.403
+instrucción.
+
+00:21:30.144 --> 00:21:33.408
+El fetch, etcétera, execute, todo.
+
+00:21:33.428 --> 00:21:38.294
+Luego, cierta lógica de secuenciación que
+es la que hace que me vaya moviendo dentro
+
+00:21:38.314 --> 00:21:39.375
+del microprograma.
+
+00:21:39.811 --> 00:21:42.898
+Para ello voy a precisar tener
+
+00:21:44.282 --> 00:21:48.371
+un registro que me indica en qué dirección
+del microprograma estoy actualmente.
+
+00:21:48.391 --> 00:21:51.238
+O sea que voy a tener como dos punteros.
+
+00:21:51.860 --> 00:21:55.285
+En la arquitectura voy a tener un program
+counter que es del programa que realmente
+
+00:21:55.325 --> 00:22:00.632
+estoy ejecutando y adentro un micro
+program counter que es el que me indica en
+
+00:22:01.593 --> 00:22:04.597
+qué paso del microprograma, en qué
+dirección del microprograma estoy
+
+00:22:04.638 --> 00:22:06.260
+actualmente ejecutando.
+
+00:22:06.821 --> 00:22:09.825
+Luego de eso, una vez que se lee la
+memoria, se carga en un registro de micro
+
+00:22:09.845 --> 00:22:14.751
+instrucción y tiene cierta también lógica
+de decodificación para ver qué señales
+
+00:22:15.292 --> 00:22:17.395
+tengo que activar en cada momento.
+
+00:22:18.860 --> 00:22:21.707
+Esta lógica, y bueno, y esto es un ciclo,
+¿sí?
+
+00:22:21.888 --> 00:22:26.119
+Vuelve así, vuelve a ejecutar y tiene que
+ir ejecutando todo el ciclo de instrucción
+
+00:22:26.419 --> 00:22:30.690
+y cuando termina salta otra vez al
+comienzo para volver a ejecutar la
+
+00:22:30.751 --> 00:22:31.533
+siguiente instrucción.
+
+00:22:32.134 --> 00:22:32.515
+¿Bien?
+
+00:22:33.457 --> 00:22:39.445
+Ahora, ¿por qué tenemos una lógica de
+decodificación para indicar las señales
+
+00:22:39.485 --> 00:22:42.208
+del control interno de la CPU o de la
+memoria?
+
+00:22:42.789 --> 00:22:45.793
+Porque yo puedo tener microprogramas que
+sean
+
+00:22:47.315 --> 00:22:48.636
+horizontal y vertical.
+
+00:22:49.177 --> 00:22:56.747
+En el caso de la programación vertical, el
+contenido de cada microinstrucción está
+
+00:22:56.807 --> 00:22:57.468
+codificado.
+
+00:22:57.728 --> 00:22:59.430
+Está codificado de tal manera de que
+
+00:23:00.102 --> 00:23:05.981
+Cuando yo le aplico la decodificación,
+activo solamente las partecitas del
+
+00:23:06.121 --> 00:23:07.225
+circuito que yo quiero.
+
+00:23:07.486 --> 00:23:10.315
+Ustedes justamente vieron eso en la clase
+pasada.
+
+00:23:12.961 --> 00:23:18.547
+Para elegir los buses A y B, los valores
+de los buses A y B, yo elegía, estaban
+
+00:23:18.587 --> 00:23:20.589
+codificados en 4 bits cada uno.
+
+00:23:21.129 --> 00:23:25.734
+Yo con 4 bits pude elegir uno de los 16
+registros para el bus A, otro para los de
+
+00:23:25.754 --> 00:23:26.094
+bus B.
+
+00:23:26.375 --> 00:23:30.799
+Bueno, si yo hago lo mismo, además con
+todas las otras señales del sistema, tengo
+
+00:23:30.839 --> 00:23:35.103
+un sistema que es completamente, con micro
+programación, completamente vertical.
+
+00:23:36.385 --> 00:23:39.728
+Yo estoy diciendo, tengo que decodificar
+cuál es,
+
+00:23:40.417 --> 00:23:44.563
+el contenido de la palabra de la micro
+instrucción y con eso me da cuáles son las
+
+00:23:44.603 --> 00:23:46.105
+señales que tengo que encender.
+
+00:23:47.187 --> 00:23:51.533
+La micro programación horizontal, en vez
+de hacer eso, lo que hace es le destina un
+
+00:23:51.593 --> 00:23:53.656
+bit para cada una de las señales posibles.
+
+00:23:54.176 --> 00:24:00.125
+O sea que si yo tengo, por ejemplo, 16
+registros, para el bus A podría tener 16
+
+00:24:00.145 --> 00:24:01.767
+señales todas distintas.
+
+00:24:02.118 --> 00:24:06.122
+Lo mismo para el bus B, lo mismo para el
+bus C y lo mismo para todas las
+
+00:24:06.202 --> 00:24:06.943
+operaciones de la ALU.
+
+00:24:07.143 --> 00:24:10.847
+Si hay cuatro operaciones tendría cuatro
+bits, por ejemplo, y así sucesivamente
+
+00:24:10.907 --> 00:24:12.269
+podría tener para todas las señales.
+
+00:24:12.809 --> 00:24:15.812
+En ese caso tengo micro programación
+horizontal.
+
+00:24:16.974 --> 00:24:19.957
+La gran ventaja de la micro programación
+horizontal son dos.
+
+00:24:19.977 --> 00:24:23.721
+La primera que no necesito la
+decodificación de este paso que estaba
+
+00:24:23.741 --> 00:24:23.901
+acá.
+
+00:24:24.822 --> 00:24:27.805
+No tiene que hacer nada porque ya está
+todo decodificado.
+
+00:24:29.523 --> 00:24:33.512
+Y la otra ventaja es que puedo acceder a
+muchos recursos a la vez, porque puedo
+
+00:24:33.552 --> 00:24:38.323
+estar direccionando varios registros a la
+vez y eventualmente más una operación a la
+
+00:24:38.383 --> 00:24:38.563
+vez.
+
+00:24:38.603 --> 00:24:39.566
+Si tengo replicada
+
+00:24:40.969 --> 00:24:43.635
+la componente de la ALU, por ejemplo,
+podría estar haciendo dos operaciones a la
+
+00:24:43.655 --> 00:24:44.316
+vez, etc.
+
+00:24:44.938 --> 00:24:46.401
+El problema de esto, ¿cuál es?
+
+00:24:48.068 --> 00:24:51.374
+la cantidad de bits que preciso para
+representar cada microinstrucción.
+
+00:24:51.635 --> 00:24:57.166
+Porque si yo lo tengo completamente
+horizontal, necesito un bit por cada señal
+
+00:24:57.286 --> 00:25:00.011
+posible que tiene mi circuito.
+
+00:25:00.332 --> 00:25:02.256
+Y por lo tanto, me quedan palabras muy
+grandes.
+
+00:25:03.338 --> 00:25:05.622
+Entonces, en el caso de mi cuno,
+
+00:25:05.602 --> 00:25:07.044
+Se opta por un balance.
+
+00:25:07.385 --> 00:25:11.250
+Es mayormente vertical en el sentido de
+que está casi todo codificado.
+
+00:25:11.350 --> 00:25:14.515
+Por ejemplo, el bus A está codificado, el
+bus B está codificado, el bus C está
+
+00:25:14.595 --> 00:25:15.176
+codificado.
+
+00:25:15.757 --> 00:25:18.461
+La operación del ALU está codificado, el
+SHIFT también.
+
+00:25:19.082 --> 00:25:20.864
+Pero tiene algunas otras señales que
+
+00:25:22.086 --> 00:25:23.168
+están particularmente.
+
+00:25:23.248 --> 00:25:28.135
+Por ejemplo, tiene el READ y el WRITE,
+están separadas y no están codificadas.
+
+00:25:28.175 --> 00:25:32.261
+Por ejemplo, el MAR, el MBR, el ENC, el
+AMUX, etc.
+
+00:25:32.301 --> 00:25:33.583
+Están todas separadas.
+
+00:25:33.563 --> 00:25:36.849
+horizontales, en vez de tenerlas todas
+codificadas.
+
+00:25:38.451 --> 00:25:41.256
+Bien.
+
+00:25:41.276 --> 00:25:46.505
+Entonces, antes de pasar a eso, lo que
+estamos viendo acá es justamente el
+
+00:25:46.525 --> 00:25:49.050
+ejemplito para la MICUNO.
+
+00:25:49.070 --> 00:25:50.673
+¿Cuál es
+
+00:25:52.816 --> 00:25:55.521
+la palabra, la microinstrucción de la
+MICUNO?
+
+00:25:56.277 --> 00:25:57.639
+es la que estamos viendo allá arriba.
+
+00:25:58.520 --> 00:26:05.269
+Yo preciso poder direccionar el bus A, el
+bus B, el bus C. Preciso saber qué
+
+00:26:05.329 --> 00:26:06.811
+operación de la ALU voy a hacer.
+
+00:26:08.553 --> 00:26:15.042
+Preciso saber si estoy almacenando algo en
+el MAR, si estoy
+
+00:26:16.083 --> 00:26:19.888
+almacenando algo en el MBR, el AMUX.
+
+00:26:21.742 --> 00:26:24.227
+Lo veíamos en la PPT anterior.
+
+00:26:24.788 --> 00:26:29.397
+El AMUX era una señal que me decía de
+dónde sacar para la operación de la ALUS y
+
+00:26:29.457 --> 00:26:32.442
+saco el dato del MBR o de lo que viene del
+BUSA.
+
+00:26:32.763 --> 00:26:34.065
+Es otra señal que necesito saber.
+
+00:26:36.109 --> 00:26:38.113
+Y las operaciones de los SHIFT, por
+ejemplo.
+
+00:26:43.747 --> 00:26:49.416
+Lo que me está faltando para todo esto, en
+esta microinstrucción me están sobrando un
+
+00:26:49.477 --> 00:26:50.659
+par de cosas que no las comenté.
+
+00:26:50.779 --> 00:26:56.348
+Una es esta que dice acá COND y esta que
+dice acá ADDR.
+
+00:26:56.729 --> 00:26:56.909
+Y
+
+00:26:58.432 --> 00:27:03.400
+falta en la microinstrucción que indique
+dos señales que en el circuito original
+
+00:27:03.440 --> 00:27:04.101
+estaban.
+
+00:27:05.802 --> 00:27:10.868
+y que no las estoy poniendo a la micro
+instrucción, que son L0 y L1.
+
+00:27:11.168 --> 00:27:13.791
+No sé si Sergio lo comentó, pero esto
+
+00:27:15.113 --> 00:27:19.498
+lo que hacían era activar dos latches A y
+B para cargar el
+
+00:27:20.819 --> 00:27:22.381
+contenido de la salida de estos buses.
+
+00:27:22.481 --> 00:27:28.148
+Y esto es un tema de por qué Tanenbaum, el
+que hizo la MIG-1, no utilizaba flip-flops
+
+00:27:28.208 --> 00:27:30.050
+por flanco, sino flip-flops por nivel.
+
+00:27:30.230 --> 00:27:33.654
+Entonces, necesitaba tener esto.
+
+00:27:33.674 --> 00:27:35.016
+Estas dos señales...
+
+00:27:35.587 --> 00:27:39.613
+No está en el microprograma, la
+microinstrucción, porque
+
+00:27:41.837 --> 00:27:45.543
+ya la lógica de por acá adentro, que no la
+mostré, la vamos a mostrar ahora después,
+
+00:27:45.603 --> 00:27:51.152
+la va a manejar por sí sola porque siempre
+se precisa activar en un momento
+
+00:27:51.192 --> 00:27:53.516
+específico y por lo tanto no necesito
+codificarla.
+
+00:27:53.536 --> 00:27:55.819
+¿Bien?
+
+00:27:55.839 --> 00:28:02.310
+Entonces...
+
+00:28:02.330 --> 00:28:03.231
+Ahora vemos...
+
+00:28:04.527 --> 00:28:07.552
+Ustedes van a tener después disponible
+algo muy parecido a esto,
+
+00:28:08.975 --> 00:28:13.042
+que es la unidad de control del MIC 1,
+porque hay muchos problemas en los cuales
+
+00:28:13.082 --> 00:28:17.130
+les pedimos que trabajen, que escriban
+microcódigos.
+
+00:28:17.150 --> 00:28:24.282
+O sea, coloquen un programa dentro de la
+ROM, que es lo que se llama el Control
+
+00:28:24.362 --> 00:28:26.546
+Store, que es el que contiene todo el
+microprograma.
+
+00:28:27.007 --> 00:28:29.151
+Entonces...
+
+00:28:31.004 --> 00:28:35.832
+El MIR, que hoy le dije que era la
+microinstrucción, el registro que tiene,
+
+00:28:35.872 --> 00:28:40.058
+el contenido de la microinstrucción
+actual, tiene todas las banderitas y las
+
+00:28:40.078 --> 00:28:42.021
+señales que comenté hoy y tenía dos más.
+
+00:28:42.262 --> 00:28:45.427
+Una que llamaba CONT y una que llamaba
+ADBR y que me sobraban.
+
+00:28:46.148 --> 00:28:49.833
+Si ustedes suman la cantidad de bits que
+preciso para cada una de estas cosas,
+
+00:28:50.174 --> 00:28:52.838
+necesito 4, 4, 4,
+
+00:28:54.401 --> 00:28:57.265
+1, 1, 1, 1, 1, 2, 2...
+
+00:28:58.342 --> 00:29:01.107
+Y si suman todo eso da 22.
+
+00:29:02.930 --> 00:29:07.358
+Y yo estoy diciendo que el control store,
+la ROM que va a contener el microprograma,
+
+00:29:07.699 --> 00:29:10.243
+va a tener 256 palabras de 32 bits.
+
+00:29:10.303 --> 00:29:13.129
+Por lo tanto, me están sobrando 10 bits.
+
+00:29:13.149 --> 00:29:16.755
+Esos 10 bits por palabra los voy a usar
+para...
+
+00:29:17.613 --> 00:29:21.098
+la secuenciación dentro del microprograma.
+
+00:29:21.118 --> 00:29:24.824
+O sea, para saber, una vez que ejecute una
+microinstrucción, ¿a dónde voy?
+
+00:29:24.904 --> 00:29:29.150
+Si ejecuto la siguiente microinstrucción o
+hago un salto a otra parte del
+
+00:29:29.190 --> 00:29:29.831
+microprograma.
+
+00:29:30.833 --> 00:29:37.623
+Para eso se usa dos bits de cond, que
+están acá, y ocho bits
+
+00:29:37.964 --> 00:29:41.629
+en ADDR, que ocho
+
+00:29:42.453 --> 00:29:44.656
+Con 8 bits, ¿cuántas direcciones puedo
+generar?
+
+00:29:44.676 --> 00:29:50.463
+256, que es justamente la cantidad de
+direcciones que contiene el microprograma.
+
+00:29:51.164 --> 00:29:53.166
+El control store tiene 256 palabras.
+
+00:29:53.226 --> 00:29:58.993
+Por lo tanto, en la arquitectura de Mic 1,
+yo voy a poder armar un microcódigo de 256
+
+00:29:59.453 --> 00:29:59.854
+palabras.
+
+00:29:59.974 --> 00:30:03.098
+No son muchas, así que tengo que ser
+bastante eficiente cuando hago el
+
+00:30:03.118 --> 00:30:04.039
+microprograma.
+
+00:30:04.019 --> 00:30:10.047
+No me puedo pasar de 256 instrucciones
+para poder generar el ciclo de instrucción
+
+00:30:10.628 --> 00:30:13.992
+de todas las instrucciones que quiera mi
+macro arquitectura.
+
+00:30:16.396 --> 00:30:16.496
+Bien.
+
+00:30:16.516 --> 00:30:18.859
+El encargado entonces de saber, dado
+
+00:30:20.701 --> 00:30:24.026
+el micro program counter, o sea, el
+contador de programa del micro código
+
+00:30:24.066 --> 00:30:30.394
+actual, qué hacer si seguir para adelante
+una dirección más o hacer un salto, es lo
+
+00:30:30.414 --> 00:30:33.098
+que se llama la micro sequential logic.
+
+00:30:33.213 --> 00:30:35.877
+Es un pequeño circuito que analiza
+
+00:30:38.101 --> 00:30:42.188
+estas dos banderitas que están dentro de
+la microinstrucción a ver qué hacer.
+
+00:30:42.729 --> 00:30:48.699
+Si tiene que simplemente continuar con la
+siguiente instrucción, eso lo hace un
+
+00:30:49.119 --> 00:30:52.545
+pequeño circuito que incrementa a uno el
+contador
+
+00:30:53.747 --> 00:30:54.508
+de microcódigo.
+
+00:30:54.528 --> 00:30:56.452
+Elige entre ese
+
+00:30:58.034 --> 00:30:58.495
+o ese.
+
+00:30:59.251 --> 00:31:05.983
+si va a saltar a la dirección apuntada
+aquí, en ADDR, que es de 8 bits.
+
+00:31:06.003 --> 00:31:11.292
+Y eso lo hace a partir de estas dos, el
+valor de las dos banderas que tiene la ALU
+
+00:31:11.312 --> 00:31:14.458
+de MIC1 y el valor de COND.
+
+00:31:14.911 --> 00:31:19.597
+Por ejemplo, CONT puede decir, seguí
+siempre para adelante, no mires nada las
+
+00:31:19.637 --> 00:31:20.018
+banderas.
+
+00:31:20.118 --> 00:31:25.405
+O puede decir, salta a donde diga ADDR, no
+importa el valor de las banderas.
+
+00:31:25.425 --> 00:31:31.713
+O puede decir, salta a ADDR si la bandera
+de negativo está en 1.
+
+00:31:32.334 --> 00:31:33.415
+O salta
+
+00:31:34.817 --> 00:31:38.722
+a ADDR si la bandera de Z está en 1 en
+este momento.
+
+00:31:38.742 --> 00:31:39.944
+¿Sí se entiende?
+
+00:31:40.264 --> 00:31:43.028
+De esa manera, dentro de mi microprograma,
+
+00:31:43.312 --> 00:31:47.356
+En el microcódigo yo puedo tener un
+control de flujo sobre qué es lo que tengo
+
+00:31:47.396 --> 00:31:47.716
+que hacer.
+
+00:31:50.339 --> 00:31:51.079
+Después de acá,
+
+00:31:54.463 --> 00:31:55.343
+hay un detalle más.
+
+00:31:56.244 --> 00:31:58.386
+Que esto también es particular de Mikuno.
+
+00:31:59.127 --> 00:32:04.452
+Y es que si bien todas las CPUs van a
+tener que trabajar sincronizadas a partir
+
+00:32:04.472 --> 00:32:04.973
+de un reloj.
+
+00:32:05.573 --> 00:32:10.618
+En el caso de Mikuno, a su vez, el reloj
+es subdividido en cuatro partes.
+
+00:32:11.003 --> 00:32:17.710
+relojes independientes pero que cada uno
+de ellos está desfasado 90 grados uno del
+
+00:32:17.790 --> 00:32:24.918
+otro y eso es lo que se ve acá se tiene la
+señal de reloj y luego se tiene una salida
+
+00:32:24.958 --> 00:32:31.045
+que es la señal de reloj como llega otra
+salida que tiene un pequeño retardo si uno
+
+00:32:31.125 --> 00:32:37.872
+mira el reloj como si fuera una fase de
+360 grados está desfasado 90 grados
+
+00:32:39.083 --> 00:32:41.067
+Este, desfasado 90 grados.
+
+00:32:41.567 --> 00:32:46.857
+Otra que tiene otro retardo más y por lo
+tanto desfasa un poquito más la señal de
+
+00:32:46.937 --> 00:32:47.678
+reloj.
+
+00:32:47.698 --> 00:32:53.088
+Y uno más con un retardo un poco más
+grande todavía que hace que tenga dentro
+
+00:32:53.148 --> 00:32:56.334
+de un único ciclo de reloj cuatro
+subciclos.
+
+00:32:56.895 --> 00:33:01.142
+Cuatro momentos distintos donde esta señal
+vale uno.
+
+00:33:02.320 --> 00:33:08.493
+Y dado que MIQ1 trabaja con latches a
+nivel de nivel en vez de por flanco, que
+
+00:33:08.954 --> 00:33:12.922
+no son los que en realidad venimos
+trabajando, son donde realmente está
+
+00:33:12.942 --> 00:33:17.832
+activando los flip-flops internos que esté
+trabajando.
+
+00:33:18.622 --> 00:33:23.869
+Este generador de reloj es ese dibujito
+que yo puse ahí, que genera cuatro
+
+00:33:23.889 --> 00:33:29.115
+señales, a partir de un único reloj,
+genera cuatro señales de reloj de fasadas,
+
+00:33:29.135 --> 00:33:33.080
+un poquito cada una, un poquito de retardo
+de fasaje cada una.
+
+00:33:34.022 --> 00:33:38.307
+De tal manera que en un ciclo puedo
+generar cuatro subciclos y se van
+
+00:33:38.487 --> 00:33:44.555
+activando distintas partes del circuito a
+partir del valor de la salida de este
+
+00:33:45.016 --> 00:33:46.097
+generador de reloj.
+
+00:33:46.465 --> 00:33:47.066
+¿Se entiende?
+
+00:33:47.106 --> 00:33:52.275
+Entonces, por ejemplo, los latches que yo
+hoy les comenté que habían dos señales que
+
+00:33:52.816 --> 00:33:53.818
+no las había incluido
+
+00:33:55.240 --> 00:33:59.247
+en el microcódigo, en el microprograma, en
+cada microinstrucción, es porque están
+
+00:33:59.327 --> 00:34:01.551
+directamente conectados con
+
+00:34:03.414 --> 00:34:03.815
+T2.
+
+00:34:04.516 --> 00:34:09.064
+Así que en T2 estos latches se activan y
+lo que hayan los buses se carga acá.
+
+00:34:10.293 --> 00:34:12.275
+Y después se mantiene por todo un ciclo
+completo.
+
+00:34:12.695 --> 00:34:16.279
+Hasta que de vuelta T2 valga 1 y vuelva a
+recargar lo que hayan los laches.
+
+00:34:17.560 --> 00:34:20.363
+Y si siguen el dibujito, la idea es que lo
+vayan siguiendo.
+
+00:34:20.603 --> 00:34:24.107
+Bueno, en T1 se activa el MIR, se carga el
+MIR.
+
+00:34:24.687 --> 00:34:27.050
+O sea, la instrucción actual se activa en
+T1.
+
+00:34:27.510 --> 00:34:28.952
+En T2 se activan los laches.
+
+00:34:29.072 --> 00:34:31.294
+En T3, siguen el dibujito,
+
+00:34:32.896 --> 00:34:34.878
+eventualmente se activa la carga del mar.
+
+00:34:34.898 --> 00:34:34.918
+Y
+
+00:34:36.479 --> 00:34:37.380
+en T4...
+
+00:34:39.132 --> 00:34:42.406
+Se decodifica por acá y se manda acá.
+
+00:34:42.426 --> 00:34:46.242
+Se cambia de vuelta para poder grabar
+otro, por ejemplo, el resultado de los
+
+00:34:46.302 --> 00:34:47.387
+registros, etc.
+
+00:34:47.975 --> 00:34:54.385
+Y vean que en la MIC1 estaba separado el
+shifter de la ALU, que en general
+
+00:34:56.188 --> 00:34:58.732
+las operaciones de shift están incluidas
+dentro de la ALU.
+
+00:34:59.233 --> 00:35:01.817
+Esto tiene un efecto que es el siguiente.
+
+00:35:01.998 --> 00:35:07.827
+Vean que las banderas de negativo y de
+cero se calculan a partir de la operación
+
+00:35:07.887 --> 00:35:11.653
+de la ALU y no toman en cuenta lo que yo
+haga con el shifter.
+
+00:35:12.089 --> 00:35:14.835
+O sea que el resultado de si es negativo o
+es cero,
+
+00:35:16.118 --> 00:35:20.107
+es a partir de lo que haya computado la
+ALU en ese momento.
+
+00:35:21.069 --> 00:35:24.477
+La del cero no importa, porque si es cero,
+bueno, en realidad también importa.
+
+00:35:24.617 --> 00:35:28.005
+Si había, por ejemplo, el resultado de la
+presión de la ALU daba 1,
+
+00:35:27.985 --> 00:35:33.774
+Y luego hago un shift a la derecha, el
+resultado final final acá es cero, pero en
+
+00:35:33.835 --> 00:35:38.222
+la flag no queda, porque en el momento de
+hacer la operación de la ALU no era cero
+
+00:35:38.282 --> 00:35:38.682
+todavía.
+
+00:35:39.804 --> 00:35:44.211
+Y de esto hace uso justamente Tanenbaum
+para poder implementar su microprograma.
+
+00:35:49.300 --> 00:35:50.742
+Bueno, esto ya en realidad lo vimos.
+
+00:35:52.625 --> 00:35:53.166
+Lo paso.
+
+00:35:53.973 --> 00:35:58.559
+Ahora, yo si quiero implementar todo el
+ciclo de instrucción, tengo que
+
+00:35:58.980 --> 00:36:00.081
+implementar justamente el
+
+00:36:03.005 --> 00:36:04.688
+contenido de esta ROM.
+
+00:36:04.708 --> 00:36:08.673
+El contenido de esta ROM es una serie de
+palabras, en este caso 256 palabras, 32
+
+00:36:08.753 --> 00:36:09.755
+bits cada una.
+
+00:36:10.295 --> 00:36:14.862
+Lo puedo hacer a mano poniendo los bits,
+qué valor tiene que tener cada bit en cada
+
+00:36:14.962 --> 00:36:18.006
+momento y cargar esa ROM de esa manera.
+
+00:36:18.273 --> 00:36:19.396
+¿Cuál es el problema con eso?
+
+00:36:20.518 --> 00:36:21.861
+Que no lo entiende nadie.
+
+00:36:21.881 --> 00:36:25.870
+Ni el que lo escribe, ni después, aunque
+el que lo escribió en su momento capaz que
+
+00:36:25.890 --> 00:36:30.761
+lo entendió, después, si tiene que hacer
+alguna modificación, es muy difícil
+
+00:36:30.801 --> 00:36:33.067
+interpretar una tira de vista así nomás.
+
+00:36:33.267 --> 00:36:35.472
+Entonces, lo que se hace...
+
+00:36:37.612 --> 00:36:42.825
+es tratar de trabajar en un nivel un
+poquito mayor, que es trabajar en un nivel
+
+00:36:42.865 --> 00:36:43.486
+de ensamblador.
+
+00:36:43.567 --> 00:36:47.697
+Esto va a pasar lo mismo cuando trabajen
+no a nivel de microcódigo, sino a nivel de
+
+00:36:47.817 --> 00:36:51.486
+la arquitectura de cualquier PC, de
+cualquier ordenador, digamos.
+
+00:36:51.938 --> 00:36:57.687
+Veamos, 8086, van a ver que vamos a
+trabajar con, no vamos a escribir en
+
+00:36:57.747 --> 00:37:01.132
+binario cada una de las instrucciones con
+el contenido, sino que vamos a escribirlo
+
+00:37:01.172 --> 00:37:07.201
+en un lenguaje assembler que hace un mapeo
+uno a uno entre el código binario de cada
+
+00:37:07.241 --> 00:37:11.166
+instrucción y algo que es entendible por
+un humano.
+
+00:37:12.108 --> 00:37:15.773
+Acá es lo mismo, pero a nivel de
+microcódigo.
+
+00:37:16.094 --> 00:37:18.317
+Entonces se llama microensamblador.
+
+00:37:19.478 --> 00:37:24.266
+Y el lenguaje, entonces, es el micro
+assembly language, que las siglas en
+
+00:37:24.286 --> 00:37:25.528
+inglés son mal,
+
+00:37:26.930 --> 00:37:28.012
+por más que bien no venga.
+
+00:37:29.094 --> 00:37:35.685
+Entonces, supongamos que yo tengo en este
+ejemplito cuatro instrucciones, cuatro
+
+00:37:35.905 --> 00:37:36.767
+micro instrucciones.
+
+00:37:37.227 --> 00:37:37.588
+¿Sí?
+
+00:37:38.665 --> 00:37:45.273
+De hecho, yo ya sé por qué cada posición
+dentro de la palabra de microcódigo me
+
+00:37:45.293 --> 00:37:48.918
+está diciendo, me está dando información
+sobre qué es lo que estoy haciendo.
+
+00:37:48.998 --> 00:37:53.884
+Por ejemplo, en este dibujito acá sé que
+en la ALU elegí la operación 1-0.
+
+00:37:53.904 --> 00:37:55.626
+Y la operación 1-0
+
+00:37:57.528 --> 00:38:03.576
+en la ALU, ahí está, 1-0 que es 2, viene a
+ser 1.
+
+00:38:05.024 --> 00:38:06.566
+A, o sea, la identidad.
+
+00:38:06.886 --> 00:38:09.169
+No hagas nada, sino que pasa el dato como
+viene.
+
+00:38:13.413 --> 00:38:17.017
+Y después, por ejemplo, veo que el mar
+está en 1.
+
+00:38:17.037 --> 00:38:23.665
+O sea, que yo sé que voy a estar grabando
+en el mar el resultado de lo que haya
+
+00:38:23.725 --> 00:38:25.166
+hecho en la instrucción.
+
+00:38:27.089 --> 00:38:33.115
+Sé que tengo activado una banderita RD,
+que quiere decir que voy a estar tratando
+
+00:38:33.135 --> 00:38:34.677
+de leer algún dato de memoria.
+
+00:38:36.378 --> 00:38:40.465
+Tengo apagado WBR, que quiere decir que no
+estoy tratando de escribir.
+
+00:38:40.505 --> 00:38:43.971
+Obviamente, no puedo tratar de leer y
+escribir a la vez en memoria.
+
+00:38:44.652 --> 00:38:49.781
+Porque sería algún cortocircuito ahí, ¿no?
+
+00:38:49.801 --> 00:38:51.364
+Tengo apagado el ENC.
+
+00:38:51.524 --> 00:38:55.531
+Por lo tanto, sé que lo que haga esta
+instrucción no va a guardar el resultado
+
+00:38:55.551 --> 00:38:57.414
+en ningún registro del banco de registros.
+
+00:38:57.754 --> 00:38:59.297
+Porque está apagado ENC.
+
+00:39:00.712 --> 00:39:04.397
+Y vean que seleccionó 0, 0 y 0 acá.
+
+00:39:04.958 --> 00:39:07.261
+O sea que el primer registro era el
+program counter.
+
+00:39:08.082 --> 00:39:10.485
+Por lo tanto, está seleccionando en todos
+los buses el program counter.
+
+00:39:10.826 --> 00:39:14.451
+El DC no importa qué es lo que esté
+seleccionando, de hecho, porque está en 0.
+
+00:39:15.292 --> 00:39:21.921
+Y ADDR vale 0, pero no me va a importar lo
+que tenga en ese momento ADDR, porque los
+
+00:39:22.001 --> 00:39:24.925
+dos bits de cont valen los dos 0.
+
+00:39:24.945 --> 00:39:26.888
+Y en ese caso, esa codificación...
+
+00:39:29.129 --> 00:39:31.031
+Quiere decir, no saltes.
+
+00:39:31.472 --> 00:39:33.494
+O sea, seguí a la siguiente.
+
+00:39:33.514 --> 00:39:36.558
+Después de ejecutar esta microinstrucción,
+ejecutá la siguiente.
+
+00:39:37.499 --> 00:39:38.721
+No hay ningún salto en ese caso.
+
+00:39:39.942 --> 00:39:42.465
+Entonces, uno podría escribir así el
+programa.
+
+00:39:44.107 --> 00:39:45.489
+O mismo leerlo, un programa.
+
+00:39:45.589 --> 00:39:48.833
+Sí, veo la tira de bici y trato de
+entender qué fue lo que quise hacer.
+
+00:39:48.913 --> 00:39:51.797
+Acá veo las señales, pero qué fue lo que
+quise hacer realmente.
+
+00:39:52.418 --> 00:39:56.082
+No estoy muy seguro leyendo esto, qué fue
+lo que quiso hacer el que programó esto.
+
+00:39:56.602 --> 00:39:57.343
+se me complica.
+
+00:39:57.623 --> 00:40:00.426
+Entonces, en vez de eso, lo que trato de
+hacer es levantar un poquito el nivel de
+
+00:40:00.446 --> 00:40:05.992
+abstracción y escribirlo en
+microensamblador, en el mal.
+
+00:40:06.232 --> 00:40:11.477
+En ese caso, cada línea de mal lo que
+tiene que hacer es determinar
+
+00:40:11.517 --> 00:40:13.719
+completamente una de estas palabras.
+
+00:40:14.500 --> 00:40:19.285
+Porque lo que estoy haciendo en cada
+instrucción mal es decir cuál es la
+
+00:40:19.365 --> 00:40:21.487
+microinstrucción que estoy codificando en
+ese momento.
+
+00:40:21.507 --> 00:40:24.010
+O sea que cada línea de mal tiene que
+
+00:40:25.441 --> 00:40:27.063
+codificar esto completamente.
+
+00:40:27.824 --> 00:40:30.488
+¿Bien?
+
+00:40:30.508 --> 00:40:33.352
+Y la idea es que sea entendible por una
+persona.
+
+00:40:33.672 --> 00:40:37.277
+Por lo tanto, está escrito de tal manera
+de que uno puede escribir y codificar
+
+00:40:37.337 --> 00:40:37.798
+estas cosas.
+
+00:40:37.818 --> 00:40:43.645
+En vez de tener que poner 1, 0, que era la
+identidad, puedo ponerlo directamente con
+
+00:40:43.705 --> 00:40:45.087
+el formato Z igual X.
+
+00:40:45.107 --> 00:40:50.414
+O sea, por ejemplo, no sé, registro A
+igual A.
+
+00:40:50.434 --> 00:40:50.875
+No sé.
+
+00:40:51.884 --> 00:40:54.308
+O sea, una asignación que la ALU no hace
+nada.
+
+00:40:54.849 --> 00:40:58.114
+Si quiero hacer una suma, puedo poner algo
+más otra cosa.
+
+00:40:58.214 --> 00:41:03.542
+Si quiero hacer un AND, que era otra de
+las operaciones de la ALU, digo BAND y los
+
+00:41:03.622 --> 00:41:04.404
+dos operandos.
+
+00:41:05.225 --> 00:41:09.211
+En cada uno de los dos operandos lo que
+tengo que elegir es qué es lo que tengo
+
+00:41:09.251 --> 00:41:11.134
+que poner en los buses A y B.
+
+00:41:12.256 --> 00:41:13.538
+Entonces, por ejemplo...
+
+00:41:15.880 --> 00:41:23.176
+Si yo quiero hacer B, el registro este, el
+acumulador AND del SP, escribo
+
+00:41:27.165 --> 00:41:29.470
+B AND entre paréntesis AC, SP.
+
+00:41:29.671 --> 00:41:33.940
+Y de esa manera yo sé que lo que tengo que
+hacer es codificar para el bus A,
+
+00:41:34.578 --> 00:41:37.422
+el código 1, para el bus B el código 2.
+
+00:41:38.263 --> 00:41:42.148
+El resultado, supónganse que lo quiero
+guardar en F, entonces para el bus C tengo
+
+00:41:42.168 --> 00:41:45.552
+que codificar 1111, que es 15.
+
+00:41:46.253 --> 00:41:49.718
+Y si quiero guardar ese resultado,
+entonces tengo que poner que enc vale 1.
+
+00:41:50.138 --> 00:41:52.962
+O sea que una vez que lo escribo en alto
+nivel,
+
+00:41:54.344 --> 00:41:59.190
+en algo entendible por mí, pero eso
+después se puede codificar como una cadena
+
+00:41:59.270 --> 00:41:59.691
+de bits.
+
+00:42:00.059 --> 00:42:03.303
+Entonces las cuatro operaciones de la ALU
+tienen que estar contempladas, que es la
+
+00:42:03.404 --> 00:42:05.707
+suma, el AND, el NOT
+
+00:42:06.948 --> 00:42:08.170
+y dejar pasar como está todo.
+
+00:42:08.190 --> 00:42:15.260
+Los desplazamientos, LSHIFT, es correr a
+la izquierda un lugar, el contenido
+
+00:42:15.280 --> 00:42:15.760
+que haya acá.
+
+00:42:15.780 --> 00:42:21.308
+Y RSHIFT, mover a la derecha un lugar, el
+contenido que haya acá.
+
+00:42:21.440 --> 00:42:26.756
+Tengan en cuenta que como la ALU está
+separada del shift, de hecho el shifter
+
+00:42:26.797 --> 00:42:31.672
+está después de la ALU, eso quiere decir
+que yo puedo hacer un shift de, entre
+
+00:42:31.692 --> 00:42:34.420
+paréntesis, una operación de la ALU.
+
+00:42:34.973 --> 00:42:39.561
+Porque el shifter toma como entrada el
+resultado de la operación de la ALU que
+
+00:42:39.581 --> 00:42:40.082
+haya puesto.
+
+00:42:40.322 --> 00:42:45.231
+Entonces, en micro assembly yo puedo poner
+lshift de PC
+
+00:42:46.714 --> 00:42:48.317
+más SP, por ejemplo.
+
+00:42:48.837 --> 00:42:52.003
+Que eran dos registros y eso es
+perfectamente válido.
+
+00:42:54.143 --> 00:42:55.805
+¿Qué otra cosa tengo que poder determinar?
+
+00:42:56.086 --> 00:42:57.468
+Bueno, estas banderitas.
+
+00:42:57.488 --> 00:42:58.069
+Read y write.
+
+00:42:58.089 --> 00:42:59.932
+Para eso no hay mucha ciencia.
+
+00:42:59.952 --> 00:43:03.116
+En realidad simplemente le llaman RD y WR.
+
+00:43:03.136 --> 00:43:06.001
+RD está diciendo que quiero estar trayendo
+un dato de memoria y WR
+
+00:43:07.242 --> 00:43:08.985
+que quiero escribir un dato hacia la
+memoria.
+
+00:43:10.748 --> 00:43:14.553
+Y para la parte de la microsecuenciación,
+que era lo que vimos hoy, que eran los
+
+00:43:14.613 --> 00:43:15.595
+campitos COND
+
+00:43:17.197 --> 00:43:19.881
+y ADDR, usa...
+
+00:43:20.165 --> 00:43:23.770
+un estilo básico, pascal, el control de
+flujo.
+
+00:43:23.790 --> 00:43:29.798
+Yo puedo poner go to una dirección de 8
+bits y eso lo que haría es poner en
+
+00:43:29.878 --> 00:43:33.383
+condición salta siempre, que creo que era
+1, 1, y
+
+00:43:34.604 --> 00:43:37.188
+en el campo ADR la dirección que haya
+puesto acá.
+
+00:43:38.269 --> 00:43:44.097
+O puedo poner si negativo, entonces salta
+a tal dirección.
+
+00:43:44.465 --> 00:43:50.042
+O puedo poner si Z entonces salta a tal
+dirección.
+
+00:43:50.443 --> 00:43:54.114
+Entonces, con este conjunto de cosas,
+básicamente yo ya puedo codificar todo
+
+00:43:54.215 --> 00:43:54.435
+esto.
+
+00:43:54.937 --> 00:43:55.318
+Ahora.
+
+00:44:00.361 --> 00:44:05.350
+Como cada línea tiene que determinar
+completamente la micro instrucción, hay
+
+00:44:05.410 --> 00:44:09.337
+cosas que se pueden hacer en paralelo,
+porque hay señales que están en paralelo.
+
+00:44:10.399 --> 00:44:15.207
+Entonces, cuando tengo que indicarle más
+de una cosa a la vez, lo hago en una misma
+
+00:44:15.287 --> 00:44:16.850
+línea separándolo con punto y coma.
+
+00:44:16.950 --> 00:44:18.994
+Por ejemplo, yo puedo estar queriendo
+
+00:44:20.307 --> 00:44:25.133
+Traer un dato de memoria y además colocar
+un dato, como acá el ejemplito, en el mar,
+
+00:44:25.213 --> 00:44:30.961
+colocar algo, el contenido de un registro,
+y además encender el bit de lectura.
+
+00:44:30.981 --> 00:44:34.606
+¿Qué es lo que hace?
+
+00:44:34.626 --> 00:44:35.487
+La primera instrucción.
+
+00:44:35.507 --> 00:44:39.171
+Era lo que habíamos visto, creo.
+
+00:44:39.191 --> 00:44:41.635
+Elige el PC, que es lo que estaba en A,
+
+00:44:43.357 --> 00:44:48.103
+lo guarda el resultado en el mar, porque
+está prendiendo el mar,
+
+00:44:49.113 --> 00:44:50.334
+Entonces, mar igual a PC.
+
+00:44:50.815 --> 00:44:53.418
+Y además, estoy mandando a leer.
+
+00:44:54.399 --> 00:44:58.203
+Y eso lo pongo en una sola línea con punto
+y coma, separando las cosas que puedo
+
+00:44:58.343 --> 00:44:58.603
+poner.
+
+00:44:58.984 --> 00:45:04.430
+Además de esto, podría poner if, por
+ejemplo, if z, entonces ir a la dirección
+
+00:45:04.590 --> 00:45:04.930
+tanto.
+
+00:45:05.731 --> 00:45:07.993
+Porque eso también es independiente de
+todo esto.
+
+00:45:08.574 --> 00:45:11.758
+Yo puedo hacer esto, esto y además control
+de flujo.
+
+00:45:12.258 --> 00:45:14.040
+Esas tres cosas las puedo hacer a la vez.
+
+00:45:17.513 --> 00:45:19.255
+Bueno, el resto de las operaciones ya lo
+comenté.
+
+00:45:19.475 --> 00:45:24.859
+Y, además, tenemos un registro virtual en
+el micro SEMILANGUAGE que se llama ALU,
+
+00:45:25.360 --> 00:45:27.682
+que lo que hace es deshabilitar el ENC.
+
+00:45:27.982 --> 00:45:31.645
+Que es cuando yo lo que quiero hacer es,
+por ejemplo, hacer un salto a partir de
+
+00:45:31.765 --> 00:45:34.608
+cierta operación, pero no quiero guardar
+el resultado en ningún lado.
+
+00:45:35.349 --> 00:45:39.192
+No lo quiero guardar ni en el MAR, ni en
+el MBR, ni en ningún registro.
+
+00:45:39.752 --> 00:45:45.738
+Entonces, lo que hago es uso el registro,
+entre comillas, especial ALU, que lo que
+
+00:45:45.778 --> 00:45:47.419
+hace es deshabilitar ENC.
+
+00:45:48.378 --> 00:45:50.065
+Y obviamente tampoco va a habilitar estos.
+
+00:45:50.426 --> 00:45:53.338
+Entonces, por lo tanto, lo que no va a
+habilitar el MBR es para lectura.
+
+00:45:53.358 --> 00:45:54.784
+No va a habilitar tampoco el MAR.
+
+00:45:54.825 --> 00:45:55.447
+Tampoco va a estar.
+
+00:45:55.568 --> 00:45:58.118
+Entonces, puedo hacer, por ejemplo,
+
+00:45:59.718 --> 00:46:04.744
+saltar si la suma de el PC
+
+00:46:06.185 --> 00:46:11.391
+shifteado a la izquierda más 1, si eso es
+negativo, entonces salta a tal dirección.
+
+00:46:11.732 --> 00:46:14.034
+Pero el resultado no me interesa guardarlo
+en ningún lado.
+
+00:46:14.455 --> 00:46:19.140
+Simplemente lo quiero para ver si tengo
+que saltar o no para el control de flujo
+
+00:46:19.200 --> 00:46:19.721
+del programa.
+
+00:46:20.702 --> 00:46:23.825
+Entonces, las cuatro instrucciones que
+habíamos visto, la primera era esta.
+
+00:46:24.887 --> 00:46:27.970
+La segunda se puede traducir simplemente
+como RD.
+
+00:46:28.642 --> 00:46:32.850
+Para la ALU no importa lo que haga porque
+tiene apagado el ENC, tiene apagado el
+
+00:46:32.930 --> 00:46:37.499
+MAR, no está guardando el resultado en
+ningún lado y tiene prendido el READ.
+
+00:46:38.380 --> 00:46:40.063
+O sea que lo que está haciendo es
+simplemente un READ.
+
+00:46:41.506 --> 00:46:46.796
+Y lo que, en efecto, estas dos
+instrucciones están haciendo es poner en
+
+00:46:46.836 --> 00:46:51.645
+el registro de dirección el valor actual
+del program counter
+
+00:46:52.537 --> 00:46:58.385
+mandar hacer una lectura, pero por cómo
+está hecha la arquitectura de la MIC 1,
+
+00:46:58.405 --> 00:47:02.992
+para hacer una lectura se requieren dos
+ciclos de reloj y por lo tanto necesita
+
+00:47:03.012 --> 00:47:04.134
+hacer un segundo read.
+
+00:47:04.815 --> 00:47:08.079
+O sea que dos micro instrucciones tienen
+que hacer el read para que realmente se
+
+00:47:08.180 --> 00:47:09.041
+complete la lectura.
+
+00:47:09.181 --> 00:47:11.745
+Eso es un tema particular de esta micro
+arquitectura.
+
+00:47:13.387 --> 00:47:15.911
+Así que la segunda instrucción lo que está
+haciendo es un read.
+
+00:47:17.373 --> 00:47:18.915
+La tercera instrucción
+
+00:47:19.317 --> 00:47:22.281
+dice que es IR igual a MBR
+
+00:47:23.583 --> 00:47:25.285
+entonces si miramos a ver si lo entendemos
+
+00:47:26.567 --> 00:47:32.836
+lo que está haciendo esto es tiene que
+seleccionar en C el registro
+
+00:47:32.936 --> 00:47:36.982
+correspondiente al IR en C eligió el 3 si
+miramos
+
+00:47:38.504 --> 00:47:45.394
+en el diagrama que tenía los registros el
+IR si lo ven ahí es el 3 porque este es el
+
+00:47:45.414 --> 00:47:48.919
+0, el 1, el 2, el 3 o sea que en C elige 3
+
+00:47:51.515 --> 00:47:51.975
+Luego
+
+00:47:55.438 --> 00:48:01.944
+tiene que seleccionar en AMUX 1
+
+00:48:02.565 --> 00:48:07.149
+para que lo que pasa por el bus C,
+volvemos otra vez al dibujito para
+
+00:48:07.209 --> 00:48:09.291
+entender todo, en AMUX
+
+00:48:10.552 --> 00:48:13.194
+tiene que seleccionar que lo que va por
+acá
+
+00:48:14.555 --> 00:48:19.219
+es lo que está en el MBR, o sea que es el
+dato que acabo de leer y no lo que venga
+
+00:48:19.299 --> 00:48:20.020
+por el bus A.
+
+00:48:21.080 --> 00:48:24.064
+Luego tengo que seleccionar la ALU, que lo
+que quiero es la identidad para que
+
+00:48:24.144 --> 00:48:25.565
+simplemente pase por acá.
+
+00:48:25.585 --> 00:48:28.249
+O sea, lo que está haciendo es haciendo
+este camino por acá.
+
+00:48:28.649 --> 00:48:32.974
+Y luego tiene que indicar simplemente
+habilitar ENC para que se grabe realmente
+
+00:48:32.994 --> 00:48:35.437
+en IR el contenido del MBR.
+
+00:48:36.639 --> 00:48:41.144
+Entonces, esa tercera instrucción lo que
+está haciendo es cargando el contenido de
+
+00:48:43.006 --> 00:48:45.749
+la dirección apuntada por PC.
+
+00:48:45.769 --> 00:48:50.395
+O sea, que estoy ejecutando la etapa de
+Fetch del ciclo de instrucción.
+
+00:48:51.185 --> 00:48:58.499
+Primero pongo en el mar el PC, mando hacer
+una lectura, en el IR coloco el dato leído
+
+00:48:58.579 --> 00:49:03.769
+de la memoria apuntada por PC y luego
+incremento el Program Counter en 1.
+
+00:49:04.049 --> 00:49:08.257
+Eso es lo que hace la cuarta
+microinstrucción, que lo que tiene que
+
+00:49:08.277 --> 00:49:12.265
+hacer es en la ALU seleccionar la suma,
+que era 0,0,
+
+00:49:12.616 --> 00:49:16.823
+En el registro A tiene que elegir 00, que
+es PC.
+
+00:49:17.324 --> 00:49:23.674
+En el registro B tiene que elegir el
+registro que tenía la constante 1, que es
+
+00:49:23.694 --> 00:49:23.994
+6.
+
+00:49:25.096 --> 00:49:28.361
+Y en C lo quiero guardar en PC, por lo
+tanto, otra vez es 00.
+
+00:49:28.381 --> 00:49:29.824
+¿Se entiende?
+
+00:49:31.667 --> 00:49:33.389
+Y así es como van codificando.
+
+00:49:33.510 --> 00:49:34.712
+Pueden ir para los dos lados.
+
+00:49:34.872 --> 00:49:38.117
+Pueden escribir un programa
+microassembler,
+
+00:49:38.367 --> 00:49:41.010
+Y después pasarlo a la tira de bits que
+corresponde.
+
+00:49:41.530 --> 00:49:44.953
+O pueden tratar de codificar una tira y
+ver cómo escribirlo acá.
+
+00:49:45.334 --> 00:49:47.796
+Eso es un poquito más complicado, pero se
+puede hacer.
+
+00:49:47.876 --> 00:49:51.500
+O sea, leer esto, el contenido, y tratar
+de escribirlo en microassemble.
+
+00:49:52.201 --> 00:49:54.603
+Normalmente lo que le vamos a pedir es que
+hagan el microassemble ustedes, el
+
+00:49:54.643 --> 00:49:56.084
+microprograma que haga tal cosa.
+
+00:49:56.285 --> 00:49:57.306
+Y ustedes lo van a escribir así.
+
+00:49:57.686 --> 00:50:01.750
+Y después le podemos pedir, bueno,
+compílelo, páselo a la tira de bits
+
+00:50:01.830 --> 00:50:03.732
+correspondientes a cada una de las
+instrucciones.
+
+00:50:04.433 --> 00:50:04.813
+¿Bien?
+
+00:50:10.598 --> 00:50:14.763
+Bueno, entonces, ¿qué hago con todo este
+MIC 1?
+
+00:50:14.784 --> 00:50:16.265
+Hago el MAC 1.
+
+00:50:16.926 --> 00:50:17.968
+Eso es lo que hizo Tannenbaum.
+
+00:50:18.528 --> 00:50:22.193
+Era la macroarquitectura, era la que
+realmente el programador iba a programar.
+
+00:50:22.253 --> 00:50:28.281
+El MIC 1 es la microarquitectura que se
+programa con microcódigo y el MAC 1 es las
+
+00:50:28.341 --> 00:50:32.126
+instrucciones que yo realmente le estoy
+exponiendo a la CPU, que le estoy
+
+00:50:32.206 --> 00:50:35.951
+exponiendo al programador, que tiene
+cierto conjunto de instrucciones.
+
+00:50:36.953 --> 00:50:40.217
+Un set de instrucciones que habíamos visto
+algunas particularidades, por ejemplo, que
+
+00:50:40.636 --> 00:50:45.224
+En realidad el único registro visible para
+el programador era el AC.
+
+00:50:45.825 --> 00:50:49.691
+Entonces tengo algunas instrucciones que
+suman y trabajan con AC o que cargan
+
+00:50:50.292 --> 00:50:51.274
+alguna constante.
+
+00:50:52.476 --> 00:50:54.539
+Loco, que carga una constante en AC.
+
+00:50:55.961 --> 00:50:56.923
+Y así sucesivamente.
+
+00:50:57.364 --> 00:50:59.387
+Tengo algunas instrucciones de salto.
+
+00:50:59.603 --> 00:51:03.389
+La ALU era media particular y solo tenía
+dos banderas, la de negativo y cero, así
+
+00:51:03.429 --> 00:51:07.455
+que es lógico que solo tenga instrucciones
+que chequeen por este tipo de cosas.
+
+00:51:07.956 --> 00:51:11.501
+Si es negativo, cero o no cero, pero no
+preguntan por carry, por ejemplo.
+
+00:51:13.484 --> 00:51:17.410
+Y luego, preciso para esta
+macroarquitectura,
+
+00:51:18.655 --> 00:51:20.117
+codificar las instrucciones.
+
+00:51:21.138 --> 00:51:26.746
+Y lo que va a tener que hacer el
+microprograma es tomar como entrada lo que
+
+00:51:26.826 --> 00:51:28.468
+vimos primero fue la etapa de fecha.
+
+00:51:28.788 --> 00:51:31.091
+Esa es igual para todas las instrucciones,
+básicamente.
+
+00:51:31.132 --> 00:51:32.794
+Extrae la próxima instrucción a ejecutar.
+
+00:51:33.234 --> 00:51:34.676
+La colocó en el registro interno IR.
+
+00:51:35.818 --> 00:51:40.404
+Ahora lo que tiene que hacer es la etapa
+de decodificación, que era la segunda
+
+00:51:40.464 --> 00:51:42.807
+etapa, tiene que analizar
+
+00:51:42.787 --> 00:51:48.098
+el código binario que acaba de leer y que
+puso en el IR para saber realmente qué
+
+00:51:48.258 --> 00:51:49.420
+instrucción tiene que ejecutar.
+
+00:51:50.663 --> 00:51:53.528
+Y para eso vean que se eligió una
+codificación medio extraña.
+
+00:51:54.650 --> 00:51:59.380
+Nosotros normalmente utilizamos para
+codificar las operaciones un tamaño
+
+00:51:59.420 --> 00:52:02.125
+bastante, en general, medio fijo para
+indicar el código de operación.
+
+00:52:02.165 --> 00:52:05.031
+Stanenbaum usó un mecanismo un poquito
+distinto.
+
+00:52:05.635 --> 00:52:09.699
+que es que tiene para algunas
+instrucciones y las codificó con 4 bits,
+
+00:52:10.499 --> 00:52:16.285
+pero después empezó a enganchar todos
+unos, cada vez tiene más, para indicar
+
+00:52:16.365 --> 00:52:20.288
+todos unos y un cero, para indicar que es
+otra instrucción.
+
+00:52:21.609 --> 00:52:28.916
+Y esto es así porque, como tiene muy poca
+hardware, la MIC1, la ALU es muy limitada,
+
+00:52:28.956 --> 00:52:33.280
+solo tenía SUMA, AND y SHIFT, después el
+SHIFTER,
+
+00:52:33.395 --> 00:52:38.202
+hace uso de eso para ir viendo a partir de
+los bits más significativos, mirando desde
+
+00:52:38.222 --> 00:52:41.808
+el más significativo para acá, a ver si
+puede decodificar la instrucción.
+
+00:52:42.369 --> 00:52:43.430
+Lo va haciendo mirando.
+
+00:52:44.652 --> 00:52:49.640
+Si la instrucción es negativa, el
+contenido de la instrucción es negativo,
+
+00:52:49.740 --> 00:52:53.065
+cuando pasa por la value la identidad es
+negativo, es porque el bit más
+
+00:52:53.105 --> 00:52:54.628
+significativo es 1.
+
+00:52:55.309 --> 00:52:56.811
+Y si es positivo es porque era 0.
+
+00:52:57.392 --> 00:53:00.617
+Después de hacer eso, lo mueve a la
+izquierda un lugar.
+
+00:53:01.171 --> 00:53:04.155
+a la palabra de instrucción, al IR, lo
+mueve a la izquierda de un lugar.
+
+00:53:04.195 --> 00:53:05.718
+Entonces puede mirar el segundo bit.
+
+00:53:06.298 --> 00:53:08.702
+De vuelta mira si es negativo o si es
+positivo.
+
+00:53:08.722 --> 00:53:13.449
+Y ahí va detectando los bits para saber
+qué instrucción es la que tiene que
+
+00:53:13.469 --> 00:53:13.929
+ejecutar.
+
+00:53:14.911 --> 00:53:19.498
+Entonces, a partir de estas instrucciones
+tendríamos que ver cómo escribo el
+
+00:53:19.898 --> 00:53:20.719
+microprograma que
+
+00:53:22.822 --> 00:53:25.306
+no solo hace el fetch, que fue lo que
+vimos recién, que eran esas cuatro
+
+00:53:25.386 --> 00:53:29.692
+instrucciones, sino que hace la
+decodificación, el read, el execute y el
+
+00:53:29.893 --> 00:53:30.233
+write.
+
+00:53:31.462 --> 00:53:32.864
+Y ahí hay un par de ejemplitos.
+
+00:53:32.904 --> 00:53:33.765
+Eso están las notas.
+
+00:53:33.805 --> 00:53:34.787
+Ahí no se va a leer nada.
+
+00:53:35.248 --> 00:53:37.811
+Yo puse alguno acá para ir viendo, pero
+
+00:53:40.355 --> 00:53:43.119
+básicamente, en realidad, está todo el
+microcódigo.
+
+00:53:43.219 --> 00:53:43.960
+Es bastante chico.
+
+00:53:44.020 --> 00:53:47.245
+Para la Mac 1 son unas 80 o 80 y algo
+
+00:53:48.587 --> 00:53:49.488
+de microinstrucciones.
+
+00:53:49.508 --> 00:53:54.756
+81 microinstrucciones implementan la
+arquitectura Mac 1, la macroarquitectura.
+
+00:53:55.197 --> 00:53:57.841
+O sea, están todas las instrucciones
+implementadas en esto.
+
+00:53:57.861 --> 00:53:58.161
+¿Sí?
+
+00:53:58.732 --> 00:54:03.639
+A base de vuelta, el costo más grande en
+este caso es el de la decodificación,
+
+00:54:03.659 --> 00:54:07.885
+porque tiene que ir analizando bit por
+bit, desde el más significativo hacia
+
+00:54:07.945 --> 00:54:12.211
+adelante, para ir viendo qué instrucción
+es la que tiene que ejecutar.
+
+00:54:12.271 --> 00:54:16.337
+Y luego, las instrucciones en sí eran muy
+sencillas, porque
+
+00:54:17.579 --> 00:54:20.403
+la macroarquitectura de esto solo tiene un
+registro, que es el acumulador, y
+
+00:54:20.964 --> 00:54:25.651
+básicamente tiene saltos, cargar y un
+stack, que es lo único interesante.
+
+00:54:26.271 --> 00:54:28.114
+Pueden ver cómo fue que lo codificó.
+
+00:54:29.360 --> 00:54:34.712
+Pero, por ejemplo, en este caso, luego de
+cargar,
+
+00:54:35.941 --> 00:54:40.466
+ya pregunta, carga en el MVR, ya lo carga
+en el IR y a la vez ya pregunta si es
+
+00:54:40.506 --> 00:54:40.946
+negativo.
+
+00:54:41.006 --> 00:54:46.352
+Entonces, si es negativo, ya sabe que el
+bit más significativo de la instrucción
+
+00:54:46.372 --> 00:54:48.354
+actual que tiene que ejecutar es un 1.
+
+00:54:48.854 --> 00:54:52.819
+Entonces, en ese caso, salta a la línea
+28, que no la tengo.
+
+00:54:53.299 --> 00:54:54.340
+Así que voy a seguir por esta.
+
+00:54:54.460 --> 00:54:57.524
+Entonces, quiere decir que el bit era,
+vamos a suponer que era 0 el más
+
+00:54:57.544 --> 00:54:58.164
+significativo.
+
+00:54:58.304 --> 00:54:59.065
+Entonces, ¿qué hace?
+
+00:54:59.666 --> 00:55:02.809
+Usa este otro registro para el temporal,
+el TIR, que...
+
+00:55:03.380 --> 00:55:07.568
+le hace un left shift de el IR más el IR.
+
+00:55:08.209 --> 00:55:11.776
+IR más IR es lo mismo que hacer un shift a
+la izquierda también de un bit.
+
+00:55:14.120 --> 00:55:16.525
+Y además hace si negativo saltar a tal
+lugar.
+
+00:55:16.605 --> 00:55:18.368
+Entonces, en el fondo, ¿qué está haciendo?
+
+00:55:19.934 --> 00:55:24.362
+Cuando suma IR más IR está corriendo IR un
+lugar a la izquierda, está tirando el bit
+
+00:55:24.402 --> 00:55:29.231
+más significativo y ahora el segundo bit
+más significativo pasa a ser el más
+
+00:55:29.251 --> 00:55:35.984
+significativo y ese es el que se considera
+para la consulta de si es negativo o no.
+
+00:55:36.164 --> 00:55:41.875
+Hace eso y ahí si era negativo salta a la
+línea 19 y si no sigue para abajo.
+
+00:55:42.277 --> 00:55:47.382
+Y a su vez corre un lugar más el bit,
+porque ahora que ya vio el segundo bit si
+
+00:55:47.402 --> 00:55:51.026
+era positivo o negativo, además lo corre
+otro más.
+
+00:55:51.267 --> 00:55:53.189
+Este no es considerado para el salto.
+
+00:55:53.809 --> 00:55:58.294
+Y así sucesivamente hace la decodificación
+hasta que eventualmente llega una, por
+
+00:55:58.354 --> 00:56:03.800
+ejemplo acá, cuando llega acá, si hace
+esto tres veces más, lo hizo una vez acá,
+
+00:56:04.340 --> 00:56:08.785
+negativo le dio que no, lo hizo otra vez,
+negativo le dio que no, le hizo otra vez,
+
+00:56:08.805 --> 00:56:10.647
+negativo le dio que no, lo hizo otra vez,
+
+00:56:11.909 --> 00:56:13.791
+negativo le dio que no, entonces
+
+00:56:14.992 --> 00:56:24.203
+los cuatro mismos significativos eran 0000
+y por lo tanto la instrucción era LODDD
+
+00:56:24.223 --> 00:56:30.870
+que es esto LODDD que lo que supuestamente
+hace es cargar directo y lo que hace es
+
+00:56:31.030 --> 00:56:34.795
+cargar en el acumulador el contenido de
+memoria apuntado por
+
+00:56:36.717 --> 00:56:39.520
+los siguientes bits de la instrucción
+
+00:56:39.702 --> 00:56:43.426
+Y para eso hace uso de otro de los
+registros que tenía el banco de registros,
+
+00:56:43.486 --> 00:56:45.128
+que era el AMASC.
+
+00:56:45.148 --> 00:56:45.649
+¿Se acuerdan?
+
+00:56:46.129 --> 00:56:47.371
+Que tenía una constante.
+
+00:56:53.778 --> 00:56:53.898
+AMASC.
+
+00:56:53.918 --> 00:56:56.641
+Que era la constante 0, 0, 0, 0 y después
+todos unos.
+
+00:56:57.582 --> 00:57:01.426
+Entonces, cuando le haga el AND a eso, lo
+que va a hacer es va a extraer la
+
+00:57:01.486 --> 00:57:05.811
+dirección de memoria que tiene que ir a
+buscar y cargar en el acumulador.
+
+00:57:12.068 --> 00:57:13.131
+Vamos a ver si hace eso.
+
+00:57:16.759 --> 00:57:17.521
+Estoy en load.
+
+00:57:17.541 --> 00:57:19.666
+En mar hace carga del IR.
+
+00:57:19.726 --> 00:57:22.212
+En este caso no necesita aplicar la
+máscara porque los cuatro B más
+
+00:57:22.252 --> 00:57:23.455
+significativos ya eran cero.
+
+00:57:24.578 --> 00:57:28.828
+Manda hacer una lectura que precisa dos
+ciclos para completarse.
+
+00:57:29.298 --> 00:57:34.766
+Y luego en el acumulador guarda el MVR,
+que es el dato que obtuvo de memoria.
+
+00:57:34.946 --> 00:57:39.232
+Entonces, efectivamente, lo que hizo fue
+cargar en el acumulador el contenido
+
+00:57:39.252 --> 00:57:43.057
+apuntado por los 12 bits menos
+significativos de la instrucción.
+
+00:57:44.138 --> 00:57:46.361
+Y además hace un salto incondicional a
+cero.
+
+00:57:46.382 --> 00:57:47.723
+¿Y cero qué hacía?
+
+00:57:50.127 --> 00:57:51.989
+A partir del cero lo que yo tenía era el
+fetch.
+
+00:57:52.490 --> 00:57:55.474
+Por lo tanto, vuelvo a hacer el fetch de
+la siguiente instrucción.
+
+00:57:56.011 --> 00:57:59.155
+El PC ya le había sumado uno acá, por lo
+tanto ahora ejecutaría la siguiente
+
+00:57:59.175 --> 00:58:00.697
+instrucción y así sucesivamente.
+
+00:58:01.758 --> 00:58:02.259
+¿Se entendió?
+
+00:58:03.881 --> 00:58:08.927
+Bien, van a tener que hacer programas de
+este estilo después.
+
+00:58:08.947 --> 00:58:11.831
+Bueno, entonces con esto terminamos
+organización del CPU.
+
+00:58:17.218 --> 00:58:23.166
+Vamos a ver ahora del laboratorio.
+
+00:58:23.186 --> 00:58:24.347
+Para el laboratorio...
+
+00:58:28.580 --> 00:58:30.002
+Vamos a usar este programita.
+
+00:58:31.264 --> 00:58:33.968
+Altera MaxMass Plus 2.
+
+00:58:35.350 --> 00:58:35.571
+Bien.
+
+00:58:38.014 --> 00:58:40.077
+Este programa solo corre en Windows.
+
+00:58:42.761 --> 00:58:45.405
+Así que los que tienen Linux pueden correr
+con una máquina virtual.
+
+00:58:46.868 --> 00:58:48.710
+Si no, están las máquinas de acá para
+correrlo.
+
+00:58:48.991 --> 00:58:51.094
+Van a utilizar la versión 10.2.
+
+00:58:51.833 --> 00:58:56.358
+En realidad este programa después siguió,
+este programa tiene ya más de 10 años,
+
+00:58:57.199 --> 00:58:57.420
+pero
+
+00:58:59.122 --> 00:59:02.766
+el programa en sí no es solo para armar
+circuitos de juguete como lo vamos a hacer
+
+00:59:02.826 --> 00:59:08.973
+nosotros, sino que realmente sirve para
+plasmar eso en un chip, en lo que llamo un
+
+00:59:08.993 --> 00:59:12.578
+FPGA, que es un chip al cual yo le puedo
+programar un circuito.
+
+00:59:13.679 --> 00:59:16.342
+O sea, puedo hacer un dibujito de un
+circuito y programarlo en ese chip y ese
+
+00:59:16.402 --> 00:59:20.847
+chip después lo pongo en cualquier lado y
+hace, no sé, maneja las luces del auto, yo
+
+00:59:20.867 --> 00:59:21.368
+qué sé.
+
+00:59:21.584 --> 00:59:24.669
+O sea que el software en realidad es un
+software posta de producción.
+
+00:59:24.709 --> 00:59:29.637
+Nosotros vamos a usar la parte más de
+juguete, que es hacer un circuito y poder
+
+00:59:29.697 --> 00:59:35.066
+simularlo y ver cómo funcionaría el
+circuito, suponiendo condiciones muy
+
+00:59:35.126 --> 00:59:35.727
+favorables.
+
+00:59:36.328 --> 00:59:39.313
+Porque vamos a hacer lo que llamo una
+simulación funcional de circuito.
+
+00:59:39.833 --> 00:59:40.875
+En la vida real...
+
+00:59:42.205 --> 00:59:46.009
+Los circuitos que hagamos acá
+probablemente no van a andar bien, van a
+
+00:59:46.029 --> 00:59:46.590
+andar mal.
+
+00:59:47.090 --> 00:59:49.954
+Pero nosotros vamos a hacer lo que
+llamamos una simulación funcional del
+
+00:59:49.994 --> 00:59:54.018
+circuito, que es suponiendo las mejores
+condiciones del sistema.
+
+00:59:54.038 --> 00:59:58.683
+Si ahí funciona bien, bueno, nosotros
+vamos a aceptar como que eso va a ser un
+
+00:59:58.723 --> 01:00:01.086
+circuito aceptable a efectos de,
+obviamente,
+
+01:00:02.347 --> 01:00:04.189
+una asignatura de ingeniería en
+computación.
+
+01:00:06.772 --> 01:00:09.075
+Entonces, lo primero que vamos a hacer es
+un poquito cómo funciona este programa,
+
+01:00:09.135 --> 01:00:11.858
+porque tiene una curva de aprendizaje
+realmente alta.
+
+01:00:12.547 --> 01:00:14.215
+Tienen que instalárselo y probar.
+
+01:00:14.516 --> 01:00:15.843
+Primero prueben un par de días.
+
+01:00:16.084 --> 01:00:18.254
+Hay un tutorial publicado que le van a
+tener que hacer.
+
+01:00:18.957 --> 01:00:20.143
+Esa es mi sugerencia.
+
+01:00:21.389 --> 01:00:26.015
+Y vamos a ir mostrando un par de
+ejemplitos para ver cómo es el
+
+01:00:26.055 --> 01:00:26.696
+funcionamiento.
+
+01:00:26.756 --> 01:00:31.882
+Porque hay un par de baches que si no se
+van a topar con ellos y no les van a andar
+
+01:00:31.922 --> 01:00:33.624
+los circuitos y no van a saber por qué.
+
+01:00:34.125 --> 01:00:38.911
+En particular, lo que yo les comentaba, si
+ustedes hacen el circuito y se olvidan de
+
+01:00:38.951 --> 01:00:42.756
+avisarle al programa que quieren hacer una
+simulación funcional...
+
+01:00:43.006 --> 01:00:46.153
+las salidas probablemente no sean las
+correctas.
+
+01:00:46.735 --> 01:00:51.646
+Porque va a asumir que es un circuito real
+y ahí, en condiciones no óptimas, el
+
+01:00:51.967 --> 01:00:54.453
+circuito capaz que no funciona bien.
+
+01:00:55.194 --> 01:00:57.640
+Entonces, una vez que abrimos el
+programa...
+
+01:00:59.341 --> 01:01:04.828
+Obviamente con esta hojita elegimos que
+queremos hacer un archivo nuevo de tipo
+
+01:01:05.168 --> 01:01:05.949
+editor gráfico.
+
+01:01:06.550 --> 01:01:12.337
+Nosotros vamos a trabajar solamente con
+circuitos dibujados, o sea, como los que
+
+01:01:12.417 --> 01:01:13.098
+venimos viendo.
+
+01:01:14.079 --> 01:01:15.882
+En la vida real los circuitos
+
+01:01:17.123 --> 01:01:19.085
+no se hacen hoy en día haciendo los
+dibujitos.
+
+01:01:19.226 --> 01:01:22.750
+Piensen que una CPU de hoy en día tiene,
+no sé,
+
+01:01:24.164 --> 01:01:28.375
+Si lo decidieran escribir con compuertas,
+serían millones de compuertas, digamos, no
+
+01:01:28.435 --> 01:01:32.446
+podrían hacerlo dibujando a mano, sino que
+se programan en un lenguaje de
+
+01:01:32.466 --> 01:01:33.790
+especificación de hardware.
+
+01:01:34.512 --> 01:01:37.600
+Nosotros vamos a hacer circuitos
+dibujados.
+
+01:01:37.917 --> 01:01:43.882
+Entonces van a crear una hojita nueva de
+dibujo en la cual es justamente como si
+
+01:01:43.902 --> 01:01:46.404
+ustedes estuvieran con un papel y lápiz
+para escribir un dibujito.
+
+01:01:46.424 --> 01:01:51.429
+Entonces van a ir a insertar las
+compuertas que implementen el circuito que
+
+01:01:51.449 --> 01:01:54.792
+ustedes quieran dibujar con ciertas
+entradas y ciertas salidas.
+
+01:01:55.593 --> 01:01:57.414
+El ejemplo canónico que
+
+01:01:59.456 --> 01:02:00.076
+es el inicial es hacer
+
+01:02:02.519 --> 01:02:03.359
+un circuito muy sencillo
+
+01:02:05.962 --> 01:02:06.422
+como el que tenemos.
+
+01:02:08.798 --> 01:02:09.579
+El carry in,
+
+01:02:11.741 --> 01:02:14.204
+un dato A, un dato B, no sé qué.
+
+01:02:14.824 --> 01:02:16.366
+Y teníamos, ¿cómo era esto?
+
+01:02:17.026 --> 01:02:18.007
+Un XOR por acá.
+
+01:02:18.027 --> 01:02:19.289
+¿Estos se acuerdan?
+
+01:02:19.329 --> 01:02:22.312
+La salida, otro XOR por acá.
+
+01:02:24.454 --> 01:02:25.875
+Esta es la suma.
+
+01:02:25.895 --> 01:02:25.915
+Y
+
+01:02:27.297 --> 01:02:29.980
+después le aplicábamos el AND entre estos
+dos.
+
+01:02:35.025 --> 01:02:37.287
+Y el AND entre...
+
+01:02:38.093 --> 01:02:40.716
+carry in y la suma esta y la semisuma
+esta.
+
+01:02:41.397 --> 01:02:44.161
+Hacía dos semisumas, le aplicaba anda a
+las dos
+
+01:02:45.502 --> 01:02:47.565
+y con eso calculaba el carry out.
+
+01:02:47.585 --> 01:02:48.666
+¿Se acuerdan de este circuito?
+
+01:02:48.706 --> 01:02:51.149
+Este es el circuito sumador completo de
+
+01:02:52.631 --> 01:02:52.991
+un bit.
+
+01:02:54.233 --> 01:02:58.298
+Hacía las dos semisumas y calculaba el
+carry out con ella.
+
+01:02:58.719 --> 01:03:01.342
+Entonces vamos a suponer que queremos
+empezar haciendo esto.
+
+01:03:02.543 --> 01:03:06.328
+Entonces lo que tenemos que hacer
+simplemente es abrir una hojita nueva,
+
+01:03:07.895 --> 01:03:09.457
+Le digo que es el programa actual.
+
+01:03:10.718 --> 01:03:12.620
+Así que voy a donde dice File, Project,
+
+01:03:13.841 --> 01:03:15.303
+Set Project to Current File.
+
+01:03:15.363 --> 01:03:20.068
+Como es el primero, le pongo Sumador 1.
+
+01:03:21.990 --> 01:03:23.532
+Y ahora tengo la hojita para dibujar.
+
+01:03:23.932 --> 01:03:28.738
+Para insertar una compuerta básica o una
+entrada o una salida, hago doble clic en
+
+01:03:28.798 --> 01:03:30.640
+cualquier lugar de la hojita.
+
+01:03:32.021 --> 01:03:35.505
+Y luego tengo para elegir donde dice Prim.
+
+01:03:35.620 --> 01:03:38.704
+Las primitivas básicas, que son las que
+todos conocen.
+
+01:03:38.744 --> 01:03:43.150
+AND, OR, EXOR, etc. Y unas cuantas más que
+no van a usar.
+
+01:03:43.170 --> 01:03:46.014
+Y después les vamos a decir cuáles pueden
+usar y cuáles no.
+
+01:03:47.736 --> 01:03:52.062
+O si no, directamente escriben acá el
+símbolo que quieren poner.
+
+01:03:52.162 --> 01:03:56.188
+Por ejemplo, si quiero agregar una
+entrada, le pongo INPUT.
+
+01:03:56.208 --> 01:03:57.109
+Y ahí genera una entrada.
+
+01:03:57.770 --> 01:03:59.692
+Luego voy y pongo otra.
+
+01:03:59.712 --> 01:04:00.113
+INPUT.
+
+01:04:02.236 --> 01:04:03.077
+Sí, está muy lindo.
+
+01:04:03.097 --> 01:04:04.619
+¿Vean acá arriba esto?
+
+01:04:04.639 --> 01:04:04.699
+Sí.
+
+01:04:05.320 --> 01:04:06.042
+Ven esto, ¿no?
+
+01:04:07.748 --> 01:04:09.594
+Ah, no se ve.
+
+01:04:09.614 --> 01:04:10.256
+Pará, pará, pará, pará.
+
+01:04:10.276 --> 01:04:10.497
+Lo bajo
+
+01:04:12.765 --> 01:04:12.825
+yo.
+
+01:04:12.845 --> 01:04:13.025
+Ahí está.
+
+01:04:13.045 --> 01:04:13.828
+¿Ven esto?
+
+01:04:14.517 --> 01:04:17.541
+Vean el menú que tengo estas opciones,
+¿bien?
+
+01:04:17.561 --> 01:04:22.426
+Bueno, van a ver que dependiendo de dónde
+esté yo, si estoy en el editor gráfico, si
+
+01:04:22.466 --> 01:04:26.571
+estoy en el compilador o si estoy tratando
+de simular, ese menú de arriba va a ir
+
+01:04:26.651 --> 01:04:31.317
+cambiando de cosas y algunas cosas las
+tengo que poner estando en el editor
+
+01:04:31.417 --> 01:04:35.462
+gráfico, otras en el simulador, otras en
+el compilador y así sucesivamente.
+
+01:04:35.602 --> 01:04:36.323
+Por ejemplo...
+
+01:04:36.303 --> 01:04:39.846
+Lo que yo les dije hoy de que iban a tener
+que decir que la simulación es funcional,
+
+01:04:40.186 --> 01:04:43.509
+no la pueden poner si estoy en esta parte
+que estoy editando el dibujo.
+
+01:04:43.590 --> 01:04:45.071
+No tengo esa opción para elegirlo.
+
+01:04:45.211 --> 01:04:47.673
+Lo voy a tener que hacer en otro momento
+que ahora después lo voy a comentar.
+
+01:04:48.754 --> 01:04:53.759
+Entonces pongo los pines estos, puedo
+copiar y pegar y en general eso funciona
+
+01:04:53.819 --> 01:04:54.199
+muy bien.
+
+01:04:54.499 --> 01:04:57.222
+A veces se cae, así que como siempre,
+control save a cada rato.
+
+01:04:58.523 --> 01:04:59.604
+Y pongo mis entradas.
+
+01:04:59.824 --> 01:05:00.425
+Carry
+
+01:05:04.748 --> 01:05:04.808
+in.
+
+01:05:04.828 --> 01:05:05.449
+Carry in a...
+
+01:05:05.615 --> 01:05:08.618
+Ahora lo que tenía que hacer son dos XOR.
+
+01:05:08.758 --> 01:05:09.819
+Entonces pongo XOR.
+
+01:05:12.742 --> 01:05:14.023
+Y hoy era otro XOR.
+
+01:05:15.825 --> 01:05:21.730
+Puedo arrastrar desde una puntita del
+dibujito a la entrada del otro y con
+
+01:05:21.931 --> 01:05:22.371
+eso...
+
+01:05:24.593 --> 01:05:25.694
+¿Estoy haciendo el mismo dibujo?
+
+01:05:25.714 --> 01:05:25.774
+Sí.
+
+01:05:27.216 --> 01:05:28.937
+La salida de este es la del otro, perdón.
+
+01:05:28.957 --> 01:05:32.341
+Entonces ahora acá vamos a hacer el mismo
+dibujo que dibujé ahí recién.
+
+01:05:32.361 --> 01:05:34.963
+Quiero ahora hacer acá, lo saco de por
+aquí...
+
+01:05:37.390 --> 01:05:41.014
+Y lo coloco.
+
+01:05:41.034 --> 01:05:41.134
+Bien.
+
+01:05:41.154 --> 01:05:45.098
+Y ahora esta salida la conecto por acá.
+
+01:05:46.099 --> 01:05:47.100
+Y esto ya era
+
+01:05:48.562 --> 01:05:48.982
+la suma.
+
+01:05:49.082 --> 01:05:50.704
+Así que ahora pongo un output.
+
+01:05:51.425 --> 01:05:52.566
+En inglés quiere decir salida.
+
+01:05:55.229 --> 01:05:56.690
+Y esta es la salida.
+
+01:05:57.992 --> 01:05:59.353
+Lo edito y le digo salida.
+
+01:05:59.413 --> 01:06:01.175
+Y solo me falta ahora agregar dos AND.
+
+01:06:02.196 --> 01:06:05.980
+Vuelvo a poner acá el cosito este para
+poder elegir.
+
+01:06:07.158 --> 01:06:08.682
+Ese se ve, está medio corrido.
+
+01:06:08.742 --> 01:06:11.008
+Lo voy a achicar más todavía para este
+lado entonces.
+
+01:06:19.290 --> 01:06:20.273
+Ahora sí se ve bien.
+
+01:06:21.620 --> 01:06:22.641
+Tengo que poner los AND.
+
+01:06:22.661 --> 01:06:24.824
+Ahora los AND puede ser de más de dos
+entradas.
+
+01:06:24.864 --> 01:06:26.947
+El XOR solo tiene dos entradas siempre.
+
+01:06:26.987 --> 01:06:32.253
+Pero los AND, tengo AND de 2, AND de 3,
+AND de 4 y así sucesivamente.
+
+01:06:32.273 --> 01:06:36.038
+Para este laboratorio ustedes van a poder
+usar cualquier cantidad de entradas de AND
+
+01:06:36.178 --> 01:06:37.019
+entre 2 y 4.
+
+01:06:37.039 --> 01:06:38.341
+O sea, 2, 3 y 4.
+
+01:06:38.861 --> 01:06:39.743
+Lo mismo para el OR.
+
+01:06:43.607 --> 01:06:48.133
+Así que en el caso del AND estoy haciendo
+AND de 2, así que pongo AND 2.
+
+01:06:52.653 --> 01:06:56.097
+Entonces, si miro mi dibujito, el primer
+AND era entre A y B.
+
+01:07:00.242 --> 01:07:01.183
+Entre A y B.
+
+01:07:01.503 --> 01:07:06.870
+Y el segundo AND.
+
+01:07:06.890 --> 01:07:08.011
+Acá ya me quedó mal este.
+
+01:07:14.899 --> 01:07:16.220
+Y el segundo AND estaba por acá.
+
+01:07:17.122 --> 01:07:20.145
+Segundo AND era entre la salida del primer
+AND.
+
+01:07:21.003 --> 01:07:21.784
+No, perdón.
+
+01:07:21.804 --> 01:07:25.069
+Era entre la salida, entre el carry in y
+la salida del XOR.
+
+01:07:26.352 --> 01:07:28.094
+Esto es bien como si lo estuviera
+dibujando
+
+01:07:29.837 --> 01:07:30.258
+en papel.
+
+01:07:30.678 --> 01:07:31.720
+Y ahora pongo un OR.
+
+01:07:31.880 --> 01:07:34.064
+De vuelta al OR puede ser 2, 3 o 4.
+
+01:07:34.104 --> 01:07:35.466
+En este caso es un OR de 2.
+
+01:07:35.486 --> 01:07:35.506
+Y
+
+01:07:38.631 --> 01:07:40.414
+vengo por acá, lo conecto.
+
+01:07:45.422 --> 01:07:48.006
+Y ahora puedo tener la siguiente salida,
+output output.
+
+01:07:50.028 --> 01:07:53.089
+Vean que ahí le puso de vuelta S, que es
+cualquier cosa, porque no puedo tener dos
+
+01:07:53.149 --> 01:07:55.988
+salidas distintas acá, así que tengo que
+ponerle carry out.
+
+01:07:56.609 --> 01:07:57.510
+Bueno, muy bien.
+
+01:07:57.530 --> 01:07:58.111
+Guardo el circuito.
+
+01:07:58.131 --> 01:08:00.113
+Ahora, esto yo lo tengo que compilar.
+
+01:08:01.294 --> 01:08:02.676
+Recuerden, tengo un circuito.
+
+01:08:02.996 --> 01:08:05.439
+Al compilarlo, va a tratar de ver si el
+circuito está bien.
+
+01:08:05.499 --> 01:08:07.581
+Por ejemplo, que no haya conexiones mal
+puestas.
+
+01:08:08.202 --> 01:08:12.826
+Por ejemplo, un AND no puede faltarle que
+una entrada no esté conectada a nada,
+
+01:08:13.047 --> 01:08:13.908
+porque no tiene sentido.
+
+01:08:14.368 --> 01:08:18.232
+La salida sí podría no estar conectada a
+nada, pero la entrada del AND, las dos
+
+01:08:18.272 --> 01:08:19.414
+tienen que estar conectadas a algo.
+
+01:08:19.434 --> 01:08:21.916
+Eso el programa lo va a estar chequeando,
+por suerte, muy bien.
+
+01:08:22.437 --> 01:08:24.439
+Para ello, voy al compilador.
+
+01:08:24.993 --> 01:08:29.580
+Recuerden tener acá arriba dice cuál es el
+nombre del proyecto actual.
+
+01:08:29.901 --> 01:08:33.767
+Porque una vez que yo haga algo, después
+voy a hacer cajitas, así como hacen cuando
+
+01:08:33.787 --> 01:08:37.233
+hacen los ejercicios, y van a poder reusar
+un circuito que hicieron en un circuito
+
+01:08:37.293 --> 01:08:37.774
+más grande.
+
+01:08:39.657 --> 01:08:41.680
+En este caso estoy probando el sumador de
+un bit.
+
+01:08:42.722 --> 01:08:43.883
+Voy al compilador.
+
+01:08:43.903 --> 01:08:43.924
+Y
+
+01:08:45.847 --> 01:08:49.212
+vean acá que el compilador tiene un montón
+de fases.
+
+01:08:49.512 --> 01:08:52.655
+Ven ahí, 1, 2, 3, 4, 5, 6, 7 fases.
+
+01:08:52.735 --> 01:08:53.776
+Si ven eso, están mal.
+
+01:08:54.337 --> 01:08:55.959
+No queremos que tenga 7 fases.
+
+01:08:56.199 --> 01:08:56.860
+Esto es para
+
+01:08:58.241 --> 01:09:00.403
+hacer el circuito y meterlo en un chip
+real.
+
+01:09:00.964 --> 01:09:03.086
+Nosotros lo que queremos es una simulación
+funcional.
+
+01:09:03.126 --> 01:09:05.909
+Entonces, ahora sí, vean que el menú de
+acá arriba cambió.
+
+01:09:07.010 --> 01:09:10.474
+Y ahora sí tengo un submenú que se llama
+Processing.
+
+01:09:10.974 --> 01:09:15.539
+Y en ese tengo que tener marcado
+Functional SNF Extractor.
+
+01:09:15.779 --> 01:09:17.241
+Sí o sí recuerden eso.
+
+01:09:17.390 --> 01:09:19.973
+Y ahí el compilador va a cambiar y va a
+tener tres puntitos.
+
+01:09:20.934 --> 01:09:26.121
+Cuando hagan un circuito medio complicado,
+si no está con esos tres así y compilen,
+
+01:09:26.181 --> 01:09:30.866
+les va a dar un montón de warnings,
+errores y cosas raras, porque en la vida
+
+01:09:30.966 --> 01:09:33.349
+real las cosas no son tan sencillas como
+las vemos acá.
+
+01:09:34.651 --> 01:09:37.174
+Entonces, ahora ya estoy pronto para
+compilar.
+
+01:09:38.095 --> 01:09:41.339
+Le doy Start y compila, sin errores.
+
+01:09:42.180 --> 01:09:42.741
+Bueno, muy bien.
+
+01:09:42.761 --> 01:09:44.663
+¿Cómo sé si este circuito funciona bien?
+
+01:09:45.908 --> 01:09:49.052
+Bueno, yo sé que funciona bien porque es
+el que vimos en el teórico y sé que esto
+
+01:09:49.192 --> 01:09:50.154
+anda y es un sumador.
+
+01:09:50.354 --> 01:09:53.979
+Pero en realidad ustedes van a tener que
+testear los circuitos que hagan.
+
+01:09:54.139 --> 01:09:55.941
+Hacer una simulación, probar,
+
+01:09:57.283 --> 01:10:02.130
+ir combinando las entradas relevantes, los
+valores de las entradas relevantes y ver
+
+01:10:02.210 --> 01:10:05.434
+la salida que produce y ver si eso era lo
+que ustedes estaban esperando.
+
+01:10:06.195 --> 01:10:11.722
+Para hacer eso van a usar el editor de
+formas de onda que se llama Waveform
+
+01:10:11.923 --> 01:10:13.365
+Editor.
+
+01:10:13.385 --> 01:10:15.207
+Entonces en el editor de formas de onda...
+
+01:10:16.486 --> 01:10:19.529
+Ustedes cuando lo abren ya lo graban para
+que les cree el nombre SCF.
+
+01:10:19.549 --> 01:10:19.569
+Y
+
+01:10:21.671 --> 01:10:25.974
+tienen que elegir cuáles son las entradas
+y las salidas que quieren ver del
+
+01:10:26.034 --> 01:10:26.535
+circuito.
+
+01:10:26.775 --> 01:10:31.579
+Entonces vienen, botón derecho y eligen
+Enter Node from SNF.
+
+01:10:32.260 --> 01:10:32.820
+Los listan.
+
+01:10:34.061 --> 01:10:37.945
+Tienen acá donde dice tipo que pueden
+elegir entradas, salidas, valores
+
+01:10:38.065 --> 01:10:38.926
+intermedios, etc.
+
+01:10:40.847 --> 01:10:45.231
+En este caso me interesa ver todo, tanto
+las entradas como las salidas, así que voy
+
+01:10:45.271 --> 01:10:46.172
+a elegir todo.
+
+01:10:46.844 --> 01:10:49.548
+Lo mando todo para la derecha, le doy OK.
+
+01:10:50.089 --> 01:10:50.850
+Entonces ahora
+
+01:10:52.072 --> 01:10:56.519
+tenemos un dibujito con el diagrama de
+ondas de este circuito.
+
+01:10:56.940 --> 01:11:01.847
+Vean que las salidas están con X porque
+nunca simulé y no se sabe cuál es la
+
+01:11:01.907 --> 01:11:04.011
+salida esperada para esto si todavía nunca
+lo simulé.
+
+01:11:04.391 --> 01:11:08.017
+Entonces ahora lo que tengo que hacer es
+darle valores a las entradas y ver si las
+
+01:11:08.057 --> 01:11:10.641
+salidas son lo que yo esperaba que fueran.
+
+01:11:11.060 --> 01:11:15.506
+Entonces para hacer eso van a ir probando,
+pero pueden por ejemplo elegir una parte,
+
+01:11:15.526 --> 01:11:18.750
+darle un valor, 0 o 1 en este caso porque
+son bits.
+
+01:11:19.291 --> 01:11:26.321
+O puedo elegir este, por ejemplo hago el
+carry, el A, le digo que sea de tipo
+
+01:11:26.561 --> 01:11:26.942
+reloj.
+
+01:11:29.966 --> 01:11:31.488
+Para que vaya haciendo subir y bajar.
+
+01:11:32.229 --> 01:11:36.835
+Si quiero probar todas las combinaciones,
+B podría ser un tipo reloj, pero
+
+01:11:37.796 --> 01:11:39.058
+multiplicado por 2.
+
+01:11:40.827 --> 01:11:42.889
+Entonces, se mueve de a dos.
+
+01:11:43.389 --> 01:11:47.273
+Y el carrying, si quiero, para probar
+todas las combinaciones, ¿qué tendría que
+
+01:11:47.333 --> 01:11:47.594
+poner?
+
+01:11:47.654 --> 01:11:49.295
+Un reloj multiplicado por
+
+01:11:51.177 --> 01:11:51.617
+cuatro.
+
+01:11:51.798 --> 01:11:52.198
+Muy bien.
+
+01:11:52.879 --> 01:11:55.501
+Entonces, ahora sí, ya estoy pronto para
+simular esto.
+
+01:11:55.861 --> 01:11:57.223
+Para simular esto, ¿cómo hago?
+
+01:11:57.683 --> 01:12:02.508
+Voy de vuelta a este editor, a este menú
+de acá, y elijo el simulador.
+
+01:12:02.748 --> 01:12:03.329
+Simulator.
+
+01:12:04.029 --> 01:12:07.813
+Y ahí le doy simular, start, pack.
+
+01:12:09.025 --> 01:12:12.789
+Y ahora sí puedo analizar las salidas y
+ver si eran correctas.
+
+01:12:13.290 --> 01:12:14.130
+Entonces, por ejemplo,
+
+01:12:15.532 --> 01:12:17.734
+voy a arrancar acá.
+
+01:12:17.754 --> 01:12:21.618
+0 más 0 más 0, la salida es 0, el carryout
+es 0.
+
+01:12:21.638 --> 01:12:24.021
+0 más 0 más 1, la salida es 1, el carryout
+es 0.
+
+01:12:24.061 --> 01:12:24.742
+Está perfecto.
+
+01:12:24.762 --> 01:12:29.246
+0 más 1 más 0, la salida es 1, el carryout
+es 0.
+
+01:12:30.267 --> 01:12:33.891
+0 más 1 más 1, la salida es 0, el carryout
+es 1.
+
+01:12:33.911 --> 01:12:35.073
+Y así sucesivamente.
+
+01:12:35.133 --> 01:12:37.395
+Por ejemplo, 1 más 1 más 1.
+
+01:12:37.915 --> 01:12:40.879
+la salida 1 y carry out 1.
+
+01:12:42.041 --> 01:12:42.702
+Muy bien.
+
+01:12:42.722 --> 01:12:48.790
+Entonces, ahora que tengo esto, quiero
+continuar y usar esta cajita para hacer
+
+01:12:48.890 --> 01:12:49.170
+algo.
+
+01:12:49.591 --> 01:12:52.134
+Es lo que ustedes van a tener que hacer,
+porque si no, cuando les pidamos en el
+
+01:12:52.174 --> 01:12:55.519
+laboratorio, va a quedar un dibujo
+demasiado grande y no se va a entender.
+
+01:12:56.621 --> 01:13:02.809
+Para hacer eso, tienen que ir al editor
+gráfico y van a donde dice File,
+
+01:13:03.278 --> 01:13:06.422
+Y ahí van a donde dice Create Default
+Symbol.
+
+01:13:06.903 --> 01:13:08.485
+Eso crea un símbolo especial.
+
+01:13:09.927 --> 01:13:11.590
+Una cajita para poder usar.
+
+01:13:11.610 --> 01:13:16.216
+Si después de que lo crearon, ustedes
+modifican alguna de las entradas o las
+
+01:13:16.276 --> 01:13:16.757
+salidas,
+
+01:13:18.740 --> 01:13:19.361
+no importa eso.
+
+01:13:19.381 --> 01:13:20.783
+En realidad es cuando lo vayan a usar.
+
+01:13:21.864 --> 01:13:26.291
+Vamos a suponer ahora que quiero crear un
+sumador de 4 bits.
+
+01:13:27.572 --> 01:13:29.455
+Entonces, tengo acá sumador 4.
+
+01:13:31.342 --> 01:13:31.762
+4.
+
+01:13:31.923 --> 01:13:36.247
+Ahora, además de tener las compuertas
+básicas que decía hoy, miren acá, tengo
+
+01:13:38.329 --> 01:13:40.591
+el sumador 1, que es la cajita que acabo
+de hacer.
+
+01:13:40.791 --> 01:13:45.055
+Así que ahora la puedo elegir y ya tengo
+un sumador de 1 bit acá para usar.
+
+01:13:46.076 --> 01:13:48.618
+Entonces, si yo quiero hacer un sumador de
+4 bits, ¿qué tengo que hacer?
+
+01:13:49.039 --> 01:13:50.640
+Ponerlos en cascadas, ¿se acuerdan?
+
+01:13:51.701 --> 01:13:53.062
+Bien.
+
+01:13:53.082 --> 01:13:54.203
+Los pongo en cascada.
+
+01:13:58.888 --> 01:13:59.188
+Y...
+
+01:14:00.788 --> 01:14:07.897
+Ahora podría sumar, tendría que meter un
+carrín, 4 bits para la entrada A, A3,
+
+01:14:08.038 --> 01:14:15.247
+A2, A1, A0, 4 bits para B, B3, B2, B1, B0
+y la salida serían 4 bits.
+
+01:14:15.327 --> 01:14:19.793
+Ahora, si yo trabajo todo a nivel de bits,
+señales de un bit...
+
+01:14:20.920 --> 01:14:23.924
+cuando tenga entradas de muchos bits, se
+me va a complicar.
+
+01:14:23.964 --> 01:14:29.031
+Por ejemplo, si tengo números, quiero
+representar números de 0 a 65,535,
+
+01:14:29.151 --> 01:14:34.177
+necesitaría 16 líneas y 16 entradas
+distintas.
+
+01:14:34.458 --> 01:14:36.721
+Y eso no se entendería para nada.
+
+01:14:36.781 --> 01:14:39.064
+Entonces, lo que se hace es que se trabaja
+con lo que llaman buses.
+
+01:14:39.885 --> 01:14:42.488
+Un bus es un conjunto de líneas.
+
+01:14:42.708 --> 01:14:43.650
+No es nada más que eso.
+
+01:14:43.670 --> 01:14:50.218
+Entonces, si yo tengo cuatro entradas como
+esa, yo puedo o bien nombrarlas,
+
+01:14:50.350 --> 01:14:56.058
+A3, A2, A1, A0 y tendría cuatro entradas.
+
+01:14:56.098 --> 01:15:01.325
+O puedo hacer una línea un poco más gruesa
+y decir esto es A
+
+01:15:02.586 --> 01:15:03.107
+de 3
+
+01:15:04.369 --> 01:15:04.850
+a 0.
+
+01:15:04.870 --> 01:15:07.012
+Y con eso formo un bus.
+
+01:15:07.032 --> 01:15:11.899
+Entonces en este ejemplito yo podría acá
+poner como entrada
+
+01:15:16.926 --> 01:15:20.070
+un A de 3 a 0.
+
+01:15:20.641 --> 01:15:25.167
+Y un B
+
+01:15:27.730 --> 01:15:29.092
+también de 3 a 0.
+
+01:15:34.138 --> 01:15:37.041
+Y obviamente en este ejemplito también
+tendría el carry in.
+
+01:15:39.765 --> 01:15:41.447
+Vamos a ponerlo por acá porque si no se me
+mezcla.
+
+01:15:42.008 --> 01:15:43.189
+También tendría el carry in.
+
+01:15:44.570 --> 01:15:49.397
+Y entonces ahora, la gracia de todo esto
+es que además puedo hacer, nombrar
+
+01:15:49.417 --> 01:15:53.223
+inalámbricamente, o sea, conectar,
+interconectar componentes
+
+01:15:53.263 --> 01:15:54.204
+inalámbricamente.
+
+01:15:54.264 --> 01:15:56.788
+O sea, sin que haya realmente un cable que
+los conecte.
+
+01:15:57.188 --> 01:16:01.535
+Porque como yo le estoy dando nombre a las
+cosas, puedo directamente nombrarlas donde
+
+01:16:01.575 --> 01:16:04.739
+las quiero usar y no conectarlas
+físicamente a todas.
+
+01:16:05.120 --> 01:16:10.227
+Porque en este caso, el primer sumador
+tiene que tomar el carry in, eso sí, de
+
+01:16:10.267 --> 01:16:13.412
+entrada, pero ¿qué tiene que tomar de A y
+B?
+
+01:16:15.080 --> 01:16:17.183
+Tiene que tomar A0 y B0.
+
+01:16:17.404 --> 01:16:23.553
+Entonces, acá lo que yo hago es
+simplemente pongo que quiero poner A de 0
+
+01:16:25.756 --> 01:16:27.098
+y B de 0.
+
+01:16:28.440 --> 01:16:28.761
+Bien.
+
+01:16:29.462 --> 01:16:30.243
+Y la salida,
+
+01:16:31.465 --> 01:16:36.773
+yo voy a tener una salida ahora acá,
+output, que ahora esta salida es de 4
+
+01:16:36.893 --> 01:16:39.717
+bits.
+
+01:16:39.737 --> 01:16:42.722
+O sea que va a ser S de 3 a 0.
+
+01:16:42.742 --> 01:16:42.842
+Bien.
+
+01:16:44.763 --> 01:16:45.644
+Y la salida
+
+01:16:50.272 --> 01:16:52.155
+es S0.
+
+01:16:56.883 --> 01:16:57.004
+¿Bien?
+
+01:16:57.024 --> 01:16:58.546
+Bueno, esto en realidad se pone en
+cascada.
+
+01:16:58.606 --> 01:17:02.332
+Entonces, ahora sí, por ejemplo, para el
+carriado probablemente me convenga poner
+
+01:17:02.413 --> 01:17:05.638
+esto directamente, conectarlo con el
+cablecito porque se entiende más.
+
+01:17:06.700 --> 01:17:10.246
+Pero, de vuelta, para A y B haría eso N
+veces.
+
+01:17:10.266 --> 01:17:11.007
+¿Sí?
+
+01:17:11.324 --> 01:17:13.047
+Ahora, un comentario.
+
+01:17:13.127 --> 01:17:17.654
+Si yo hubiera modificado este circuito
+otra vez y creo otra vez el símbolo, le
+
+01:17:17.734 --> 01:17:21.720
+cambio entradas o salidas, no si cambio el
+circuito de adentro, sino si cambio la
+
+01:17:21.780 --> 01:17:23.843
+interfaz, las entradas o las salidas,
+
+01:17:25.646 --> 01:17:30.854
+y quiero ahora actualizar estas cajitas
+para crearlas, ¿se acuerdan que iba a
+
+01:17:31.155 --> 01:17:33.038
+File, Create Default Symbol?
+
+01:17:33.478 --> 01:17:39.087
+Si las quiero actualizar, tengo que ir a
+Symbol, Update Symbol, que es otra cosa.
+
+01:17:39.353 --> 01:17:42.340
+Está en ese otro lugar, recuérdenlo,
+porque si cambia la interfaz, si no,
+
+01:17:42.380 --> 01:17:44.905
+después no le va a compilar nada.
+
+01:17:44.925 --> 01:17:48.092
+Entonces, en el ejemplito este, yo ahora
+lo abro al ejemplito ya abierto.
+
+01:17:52.221 --> 01:17:57.052
+Tengo entonces el sumador de 4 bits, que
+hice esto mismo que estaba hablando, pero
+
+01:17:57.132 --> 01:17:58.054
+lo completé.
+
+01:17:59.350 --> 01:18:04.175
+Y la gracia es que ahora vengo por acá, lo
+pongo, este botoncito acá en el medio es
+
+01:18:04.196 --> 01:18:08.240
+lo mismo que haber puesto el proyecto en
+ese nombre, se ve acá sumador de 4, lo
+
+01:18:08.320 --> 01:18:09.502
+tengo que volver a compilar.
+
+01:18:09.542 --> 01:18:16.249
+Sí, graba todo bien.
+
+01:18:16.269 --> 01:18:19.813
+Voy al SCF, el editor de formas de onda.
+
+01:18:21.295 --> 01:18:23.598
+Este no era el que yo quería porque quiero
+el de 4.
+
+01:18:23.618 --> 01:18:25.780
+Está acá el de 4.
+
+01:18:27.127 --> 01:18:32.344
+Y ahora vean que en las entradas también
+puedo poner buses.
+
+01:18:32.678 --> 01:18:37.885
+Vean el dibujito que ahora acá la entrada
+de un bit está puesta como una línea nomás
+
+01:18:37.905 --> 01:18:40.549
+y esta tiene como una línea atrás de la
+otra.
+
+01:18:40.569 --> 01:18:40.910
+¿Lo ven?
+
+01:18:41.530 --> 01:18:42.091
+Eso es un bus.
+
+01:18:42.151 --> 01:18:46.477
+Entonces en las señales, cuando quiero
+hacer un sumador, no me interesa en
+
+01:18:46.497 --> 01:18:50.443
+realidad ver todas las combinaciones
+vistas como bits porque tendría que yo,
+
+01:18:50.763 --> 01:18:54.689
+para analizar si está bien la simulación,
+tendría que interpretar los bits, lo que
+
+01:18:54.729 --> 01:18:56.411
+hoy valen, para ver qué número están
+mostrando.
+
+01:18:56.571 --> 01:18:58.875
+Sino que me gustaría verlo como está acá
+con buses.
+
+01:18:59.455 --> 01:19:01.318
+Y de esa manera yo puedo poner...
+
+01:19:02.277 --> 01:19:03.979
+Elegir una parte y poner grupo.
+
+01:19:03.999 --> 01:19:04.019
+Y
+
+01:19:05.240 --> 01:19:07.262
+elegir un número en decimal, por ejemplo.
+
+01:19:07.662 --> 01:19:08.062
+Cuatro.
+
+01:19:08.643 --> 01:19:09.564
+Que es más entendible.
+
+01:19:10.044 --> 01:19:10.404
+¿Por qué?
+
+01:19:10.424 --> 01:19:12.206
+Porque la salida también va a estar en
+decimal.
+
+01:19:12.226 --> 01:19:13.848
+Entonces yo ahora elegí cuatro más.
+
+01:19:14.949 --> 01:19:17.511
+Y ahora acá elijo un contador, por
+ejemplo.
+
+01:19:17.531 --> 01:19:20.013
+Pongo acá, elijo esto y le digo C de
+contador.
+
+01:19:20.033 --> 01:19:22.996
+Empieza en cero, incrementado por uno.
+
+01:19:23.016 --> 01:19:24.678
+Y es un contador de tipo binario.
+
+01:19:24.698 --> 01:19:26.479
+La otra opción es contador tipo grey.
+
+01:19:28.341 --> 01:19:30.563
+Y ahora sí, puedo simularlo.
+
+01:19:31.522 --> 01:19:35.085
+Voy acá al simulador, simulo y debería de
+
+01:19:36.426 --> 01:19:38.628
+mostrarme en las salidas la suma correcta.
+
+01:19:38.748 --> 01:19:41.531
+Por ejemplo, 4 más 6 da 10, es correcto.
+
+01:19:41.551 --> 01:19:44.694
+4 más 9 da 13, así sucesivamente.
+
+01:19:44.714 --> 01:19:46.515
+O sea que eso funciona bien.
+
+01:19:47.056 --> 01:19:50.399
+Tenía que probar que ese circuito funciona
+bien.
+
+01:19:50.419 --> 01:19:51.640
+Lo otro que puedo hacer
+
+01:19:53.942 --> 01:19:54.642
+es lo siguiente.
+
+01:19:55.043 --> 01:19:55.803
+Supónganse
+
+01:19:58.406 --> 01:20:00.988
+que quiero hacer un multiplexor
+
+01:20:02.588 --> 01:20:03.850
+Ya tengo acá los dibujitos.
+
+01:20:03.930 --> 01:20:11.663
+Supónganse que yo hubiera hecho, perdón,
+primero acá un multiplexor de un bit,
+
+01:20:11.683 --> 01:20:16.191
+pero que elige 16 bits de entrada.
+
+01:20:16.211 --> 01:20:21.039
+O sea, lo que quiero elegir es, tengo dos
+buses de 16 bits y quiero poner como
+
+01:20:21.159 --> 01:20:21.880
+salida...
+
+01:20:22.771 --> 01:20:24.494
+el bus A o el bus B.
+
+01:20:25.495 --> 01:20:31.324
+Ese es un multiplexor de 2x1, pero con
+entradas de 16 bits cada uno.
+
+01:20:31.344 --> 01:20:32.746
+Entonces, eso es lo que me permite hacer.
+
+01:20:32.967 --> 01:20:34.268
+¿Cómo hago para manejar los buses?
+
+01:20:34.469 --> 01:20:36.552
+Bueno, conecto la entrada esta
+
+01:20:38.154 --> 01:20:44.043
+a un AND con el NOT de la entrada de
+selección, por ejemplo.
+
+01:20:44.063 --> 01:20:49.472
+Entonces, vean que esta compuerta es un
+AND de un bit contra un bus.
+
+01:20:50.493 --> 01:20:51.715
+Eso en realidad...
+
+01:20:51.998 --> 01:20:57.204
+El programa este lo va a interpretar como
+si yo tuviera 16 ANDs uno atrás del otro.
+
+01:20:57.364 --> 01:21:04.692
+Entonces va a ser el NOT de CEL con A0,
+con A1, con A2, con A3, con A4
+
+01:21:04.732 --> 01:21:06.574
+y así sucesivamente como si tuviera 16.
+
+01:21:07.075 --> 01:21:11.880
+No tengo que escribir los 16 ANDs, sino
+que pongo uno solo con una línea y un BUS.
+
+01:21:12.320 --> 01:21:14.363
+Y el resultado es un BUS.
+
+01:21:14.443 --> 01:21:19.288
+Ahora el programa me obliga a que yo le
+diga que un BUS es un BUS.
+
+01:21:19.522 --> 01:21:23.247
+O sea, cuando yo pongo las liñitas,
+normalmente son estas finas.
+
+01:21:23.507 --> 01:21:28.333
+Si yo quiero que sea un bus, tengo que
+poner el botón derecho, tipo de línea y
+
+01:21:28.513 --> 01:21:31.117
+tengo que elegir o línea o bus.
+
+01:21:31.137 --> 01:21:33.219
+En este caso es un bus y por eso estaba
+así.
+
+01:21:34.301 --> 01:21:36.524
+Y la salida era un bus.
+
+01:21:37.225 --> 01:21:37.465
+Bien.
+
+01:21:38.466 --> 01:21:42.812
+Del otro lado era parecido, solo que la
+entrada de selección va conectada directa
+
+01:21:42.832 --> 01:21:43.573
+en vez de negada.
+
+01:21:44.153 --> 01:21:46.276
+Es una entrada de un bit contra un bus.
+
+01:21:46.476 --> 01:21:47.858
+La salida es un bus.
+
+01:21:48.378 --> 01:21:53.744
+Ahora acá vean que en este caso lo que
+puse es un OR de 2 entre dos buses de 16
+
+01:21:53.844 --> 01:21:54.345
+bits.
+
+01:21:55.867 --> 01:22:00.593
+Eso es lo que produce, es como que se
+hubiera puesto 16 ORs uno atrás del otro,
+
+01:22:01.153 --> 01:22:06.560
+pero haciendo el OR entre el bit menos
+significativo de este con el menos de
+
+01:22:06.620 --> 01:22:10.144
+este, el siguiente con el siguiente y así
+sucesivamente.
+
+01:22:10.164 --> 01:22:14.229
+Y eso me produce una salida también de 16
+bits en este caso.
+
+01:22:14.309 --> 01:22:16.191
+Obviamente la cantidad de bits la elijo
+yo.
+
+01:22:16.610 --> 01:22:21.877
+Lo importante es que en este caso, cuando
+es contra dos buses, el tamaño de los
+
+01:22:21.937 --> 01:22:23.118
+buses tiene que coincidir.
+
+01:22:23.179 --> 01:22:29.226
+No puedo poner un bus de 16 bits contra un
+bus de 8 bits, porque ahí el programa no
+
+01:22:29.246 --> 01:22:29.907
+sabría qué hacer.
+
+01:22:30.388 --> 01:22:32.971
+Ahí cuando es bus con bus, tiene que ser
+de la misma cantidad.
+
+01:22:32.991 --> 01:22:42.484
+Y la salida en ese caso también es un bus
+de, en este caso, 16 bits.
+
+01:22:42.504 --> 01:22:44.186
+Bien.
+
+01:22:44.206 --> 01:22:44.406
+Y luego...
+
+01:22:45.128 --> 01:22:49.273
+A ver si tenemos acá otro ejemplito.
+
+01:22:49.293 --> 01:22:50.695
+Este ejemplito no importa.
+
+01:22:50.715 --> 01:22:55.422
+El otro detalle cuando trabajen con
+memorias es que van a tener que muy
+
+01:22:55.502 --> 01:22:57.184
+posiblemente asignar un chip.
+
+01:22:58.105 --> 01:23:00.428
+Eso se hace desde este menú que dice
+Assign.
+
+01:23:01.469 --> 01:23:03.532
+Le tienen que decir cuál es el
+dispositivo.
+
+01:23:04.914 --> 01:23:08.579
+En realidad nosotros, de vuelta, esto es
+cuando lo quiero programar realmente en un
+
+01:23:08.639 --> 01:23:14.106
+chip, pero a efectos de este curso tienen
+que elegir de la familia esta, Flex 10K.
+
+01:23:14.508 --> 01:23:17.713
+Si hay cualquier otra cosa elegida, elijan
+Flex 10K.
+
+01:23:17.733 --> 01:23:19.456
+¿Bien?
+
+01:23:19.476 --> 01:23:24.824
+Porque a veces las memorias o los
+flip-flops dependen de qué familia de
+
+01:23:24.844 --> 01:23:26.466
+dispositivo yo haya puesto ahí como
+
+01:23:28.109 --> 01:23:32.055
+que quiero realmente usar.
+
+01:23:32.075 --> 01:23:32.796
+Bien.
+
+01:23:32.816 --> 01:23:39.065
+Y para terminar esta demo y ahora sí
+leerles la letra del laboratorio, de
+
+01:23:39.105 --> 01:23:40.127
+vuelta les recomiendo
+
+01:23:41.491 --> 01:23:44.754
+Les recomiendo que prueben bastante este
+programa, que lo instalen.
+
+01:23:44.895 --> 01:23:46.376
+Se lo pueden bajar de la web.
+
+01:23:46.556 --> 01:23:47.497
+Les va a pedir un código
+
+01:23:49.299 --> 01:23:51.922
+para instalarlo, que es el número de serie
+del disco.
+
+01:23:51.982 --> 01:23:53.584
+Se lo pasan por mail.
+
+01:23:53.604 --> 01:23:54.485
+Creo que lo pasan.
+
+01:23:54.585 --> 01:23:56.887
+Lo ponen por la web y por mail les
+devuelven un código.
+
+01:23:57.488 --> 01:24:00.131
+Ponen eso y ahí el programa lo pueden
+usar.
+
+01:24:00.571 --> 01:24:02.534
+Si no, va a estar disponible en las
+máquinas de acá.
+
+01:24:04.015 --> 01:24:07.178
+Lo importante es que corran las máquinas
+de acá.
+
+01:24:07.339 --> 01:24:10.502
+Porque después nosotros lo vamos a testear
+en las máquinas de acá.
+
+01:24:11.022 --> 01:24:14.949
+que tiene la versión 10.2 de este
+programa, y las defensas que ustedes van a
+
+01:24:15.029 --> 01:24:18.775
+tener al final, van a ser también en las
+máquinas de acá, corriendo con el programa
+
+01:24:18.815 --> 01:24:20.818
+de acá.
+
+01:24:20.838 --> 01:24:24.284
+Recuerden, ustedes para probar la
+simulación de cualquier circuito, tienen
+
+01:24:24.324 --> 01:24:26.588
+que probar las combinaciones interesantes.
+
+01:24:26.608 --> 01:24:30.154
+No siempre pueden probar todas las
+combinaciones posibles, porque si yo tengo
+
+01:24:30.194 --> 01:24:31.116
+muchas entradas, una
+
+01:24:33.520 --> 01:24:36.625
+suma de dos números de 16 bits,
+
+01:24:36.740 --> 01:24:40.846
+tendría 2 a la 32 combinaciones posibles
+que no las voy a probar y no me interesa.
+
+01:24:41.026 --> 01:24:42.808
+Elijo las que me interesa para probar.
+
+01:24:43.870 --> 01:24:50.739
+Y como comentario final, vean que, por
+ejemplo, cuando yo simulo, tengo acá, no
+
+01:24:50.799 --> 01:24:54.344
+sé, por defecto, un milisegundo.
+
+01:24:55.546 --> 01:25:01.134
+Si quiero cambiar el cuánto es el tiempo
+de simulación, voy a File, End Time y le
+
+01:25:01.234 --> 01:25:04.418
+cambio, era un microsegundo, le puedo
+poner otro tiempo.
+
+01:25:04.752 --> 01:25:11.798
+O si no, puedo agrandar o achicar esta
+grilla yendo a, obviamente, otro lugar
+
+01:25:11.818 --> 01:25:13.740
+que es Option, Grid Size.
+
+01:25:14.240 --> 01:25:15.661
+Y ahí cambian el Grid Size.
+
+01:25:16.142 --> 01:25:20.165
+O sea, van a tener que jugar bastante para
+ver bien cada opción dónde está y eso.
+
+01:25:20.405 --> 01:25:22.627
+Sigan el tutorial porque si no se van a
+marear.
+
+01:25:24.469 --> 01:25:29.393
+Y ahora sí, vamos a, después de esta
+pequeña introducción, hay otro tutorial
+
+01:25:29.413 --> 01:25:32.756
+que es el de ROMs y RAMs para el
+laboratorio.
+
+01:25:32.816 --> 01:25:34.337
+Van a tener que precisarlo.
+
+01:25:35.296 --> 01:25:37.219
+Léanlo y háganlo.
+
+01:25:37.239 --> 01:25:42.367
+Y un comentario muy importante cuando
+trabajen con memorias es el siguiente.
+
+01:25:42.407 --> 01:25:45.973
+Una de las memorias, en este caso van a
+trabajar con una ROM.
+
+01:25:45.993 --> 01:25:48.918
+A una ROM le tienen que dar el contenido,
+¿correcto?
+
+01:25:49.218 --> 01:25:49.419
+Bien.
+
+01:25:49.839 --> 01:25:54.587
+En este programa el contenido se lo dan
+con un archivo que tiene extensión .mif.
+
+01:25:55.040 --> 01:25:59.413
+En el tutorial se explica bien cómo se
+escribe ese contenido.
+
+01:26:00.216 --> 01:26:04.669
+El problema de eso es que además permite
+poner comentarios y ustedes generalmente
+
+01:26:04.830 --> 01:26:05.893
+ponen comentarios.
+
+01:26:06.211 --> 01:26:11.299
+Y ponen comentarios, obviamente muy bien,
+en español con eñes y tildes.
+
+01:26:11.319 --> 01:26:15.606
+Pero este programa no le gustan las eñes y
+los tildes y hace que el programa explote,
+
+01:26:15.646 --> 01:26:15.986
+de hecho.
+
+01:26:16.006 --> 01:26:19.131
+O sea, no tienen ni idea y el programa se
+cancela, explota, no sé.
+
+01:26:19.612 --> 01:26:23.878
+Así que cuando hagan una carga de una ROM,
+porque después lo vemos que dicen, ay, no
+
+01:26:23.918 --> 01:26:25.701
+me anda, el programa anda mal porque se
+rompe.
+
+01:26:25.721 --> 01:26:28.926
+Sí, en realidad el programa está mal
+porque no está pensado para que escribamos
+
+01:26:28.986 --> 01:26:29.447
+en español.
+
+01:26:30.208 --> 01:26:34.615
+Si ponen comentarios y eso, por favor, no
+pongan ni tildes ni eñes.
+
+01:26:35.067 --> 01:26:38.752
+Incluso a veces si le erran en alguna cosa
+en cómo está escrita la ROM también se
+
+01:26:38.832 --> 01:26:39.633
+tranca el programa.
+
+01:26:40.434 --> 01:26:41.996
+Pero bueno, son cosas de la vida.
+
+01:26:43.499 --> 01:26:45.702
+Entonces pasamos ahora a leer el
+laboratorio.
+
+01:26:47.204 --> 01:26:48.585
+Muy bien.
+
+01:26:48.605 --> 01:26:49.467
+Vamos a ver si de ahí se ve.
+
+01:26:51.349 --> 01:26:57.117
+El laboratorio de este año consiste en
+realizar una máquina de estados universal.
+
+01:26:57.918 --> 01:27:01.463
+Un circuito secuencial que implementa una
+máquina de estados universal.
+
+01:27:02.152 --> 01:27:05.318
+El objetivo entonces es ejercitar
+conceptos vistos en el curso sobre diseño
+
+01:27:05.338 --> 01:27:07.141
+de circuitos digitales y máquinas de
+estado.
+
+01:27:07.522 --> 01:27:08.483
+Porque van a estar usando,
+
+01:27:10.487 --> 01:27:10.848
+van a tener que
+
+01:27:12.531 --> 01:27:14.434
+revisar un poco todo lo que hemos visto
+hasta ahora.
+
+01:27:14.594 --> 01:27:17.339
+Sobre circuitos combinatorios y
+secuenciales.
+
+01:27:18.561 --> 01:27:23.991
+La máquina de estado es universal, cuyo
+acrónimo va a ser MEU, o sea yo.
+
+01:27:24.865 --> 01:27:28.731
+Es, se decide realizar una máquina de
+estado genérica que permita modelar el
+
+01:27:28.811 --> 01:27:31.975
+comportamiento de distintas
+implementaciones de máquinas de estado
+
+01:27:32.096 --> 01:27:32.656
+concretas.
+
+01:27:33.317 --> 01:27:38.645
+O sea, quiero hacer una máquina de estado
+que, de alguna manera, voy a cargarle cuál
+
+01:27:38.685 --> 01:27:42.010
+es la máquina que realmente quiero
+implementar ahí.
+
+01:27:42.511 --> 01:27:45.455
+O sea, es una pseudomáquina, como quien
+dice.
+
+01:27:45.475 --> 01:27:46.837
+Es una metamáquina.
+
+01:27:47.338 --> 01:27:49.641
+Esa máquina implementa máquinas de estado
+a su vez.
+
+01:27:53.570 --> 01:27:56.794
+El ejemplo, un ejemplo de máquina de
+estados concretas son las máquinas de
+
+01:27:56.814 --> 01:27:58.716
+estado de Millie que hemos estado viendo.
+
+01:27:58.816 --> 01:28:01.439
+Por ejemplo, tengo esta máquina de estados
+con cuatro estados.
+
+01:28:01.479 --> 01:28:04.263
+Cada uno le tengo que dar cierta
+codificación.
+
+01:28:04.283 --> 01:28:09.128
+A este le di 0000, 0001, 0011 y 0010.
+
+01:28:09.369 --> 01:28:12.753
+Y luego ciertas transiciones que tiene la
+máquina de estados.
+
+01:28:12.933 --> 01:28:14.234
+Esto es una máquina de estado de Millie.
+
+01:28:14.975 --> 01:28:17.999
+Lo que acá no dice, esta máquina de
+estados viene de Millie, pero no está
+
+01:28:18.079 --> 01:28:18.519
+completa.
+
+01:28:18.599 --> 01:28:23.425
+Porque no dice todas las... Para cada
+estado no dice a dónde va...
+
+01:28:23.860 --> 01:28:25.465
+para todas las entradas posibles.
+
+01:28:26.870 --> 01:28:28.595
+Eso noten que va a ser importante.
+
+01:28:28.696 --> 01:28:31.986
+Cuando ustedes estaban haciendo, usando la
+metodología del curso para máquinas de
+
+01:28:32.066 --> 01:28:32.588
+Mili,
+
+01:28:33.108 --> 01:28:38.517
+Dado un estado, yo tenía que saber
+exactamente qué hacer para cada una de las
+
+01:28:38.597 --> 01:28:39.378
+entradas posibles.
+
+01:28:40.640 --> 01:28:44.847
+Porque si no, si había una entrada que se
+daba y no sé a dónde voy, no sé, el
+
+01:28:44.887 --> 01:28:46.569
+circuito ese parece que no sé qué va a
+pasar.
+
+01:28:46.609 --> 01:28:47.631
+En realidad es un error.
+
+01:28:48.052 --> 01:28:52.198
+Bueno, eso van a ver que eso está
+contemplado en este laboratorio, ese hecho
+
+01:28:52.299 --> 01:28:52.799
+justamente.
+
+01:28:52.819 --> 01:28:57.567
+Está por gusto el dibujito ese donde para
+cada estado no están todas las entradas
+
+01:28:57.647 --> 01:28:58.288
+posibles.
+
+01:28:59.635 --> 01:29:02.077
+Ese ejemplito se puede escribir con esta
+tablita.
+
+01:29:02.177 --> 01:29:08.023
+Estando en este estado, con 00 voy al
+estado 1 con salida 11, que es lo que se
+
+01:29:08.043 --> 01:29:08.443
+ve ahí.
+
+01:29:08.983 --> 01:29:10.525
+Desde 1 con 00 voy a 11
+
+01:29:11.866 --> 01:29:12.987
+con la salida 01.
+
+01:29:13.748 --> 01:29:15.930
+Desde 10 con la entrada 01
+
+01:29:19.193 --> 01:29:22.255
+voy a 00 con salida 01.
+
+01:29:22.275 --> 01:29:22.796
+Desde 11
+
+01:29:24.037 --> 01:29:27.280
+con entrada 11 voy a 10.
+
+01:29:28.373 --> 01:29:30.778
+con salida 1, 0 y desde 1, 0
+
+01:29:32.361 --> 01:29:34.385
+con entrada 1, 0 voy a
+
+01:29:36.129 --> 01:29:39.095
+el estado 0, 0, 1 con salida 0, 1.
+
+01:29:39.115 --> 01:29:43.243
+Y noten, importante, vean que esto ni
+siquiera está ordenado.
+
+01:29:44.557 --> 01:29:48.204
+Normalmente cuando hacemos la metodología
+ordenamos todo y queda todo ordenadito.
+
+01:29:48.264 --> 01:29:53.854
+Pero acá, por ejemplo, el 0010 está acá,
+este estado con esta entrada, y después
+
+01:29:53.954 --> 01:29:57.241
+hay otro estado distinto, y después vuelve
+a estar el mismo estado que había acá
+
+01:29:57.261 --> 01:29:59.805
+arriba, con otra entrada distinta que va
+para otro lado.
+
+01:30:00.386 --> 01:30:03.192
+Eso va a ser importante también en este
+laboratorio.
+
+01:30:04.454 --> 01:30:06.077
+Entonces, la máquina de estados universal,
+
+01:30:07.279 --> 01:30:07.780
+la MEU,
+
+01:30:09.025 --> 01:30:11.693
+que se debe implementar tiene las
+siguientes características.
+
+01:30:11.793 --> 01:30:16.707
+Va a tener una entrada de datos de 2 bits,
+que es la entrada de datos de la máquina
+
+01:30:16.727 --> 01:30:17.770
+de estados universal.
+
+01:30:18.442 --> 01:30:23.568
+va a tener una entrada de datos válido,
+que es un bit, que es una señal que indica
+
+01:30:23.588 --> 01:30:28.533
+que la entrada esta de datos está estable
+y por lo tanto puede ser leída.
+
+01:30:28.573 --> 01:30:33.559
+O sea, el que va a usar la máquina de
+estados universal va a ponerle datos a la
+
+01:30:33.599 --> 01:30:37.884
+entrada de datos cuando haga la
+simulación, pero eventualmente va a ir
+
+01:30:37.944 --> 01:30:41.028
+cambiando esos valores hasta que en un
+momento dice, bueno, esta es la entrada
+
+01:30:41.108 --> 01:30:45.593
+que realmente quiero y en ese momento
+tiene que levantar la entrada de datos
+
+01:30:45.673 --> 01:30:47.655
+válido, ponerla en uno para indicar
+
+01:30:47.635 --> 01:30:50.258
+La entrada de datos ahora es estable.
+
+01:30:50.978 --> 01:30:51.158
+Y
+
+01:30:52.500 --> 01:30:57.905
+se va a mantener estable mientras que no
+se haya producido la salida resultante de
+
+01:30:58.145 --> 01:31:01.769
+la transición que haya que hacer en ese
+estado para esa entrada.
+
+01:31:02.529 --> 01:31:07.094
+Luego va a tener, como todo circuito
+secuencial, una entrada de reloj.
+
+01:31:07.114 --> 01:31:10.998
+Una entrada de reset que tiene que llevar
+la máquina de estados universal a un
+
+01:31:11.058 --> 01:31:15.482
+estado consistente inicial, que en este
+caso es el estado cero.
+
+01:31:16.255 --> 01:31:19.680
+predefinido por nosotros, el estado
+inicial de la máquina universal
+
+01:31:21.082 --> 01:31:22.364
+va a ser el estado cero.
+
+01:31:22.424 --> 01:31:24.487
+Cuando lo reseteo, tengo que irme al
+estado cero.
+
+01:31:25.409 --> 01:31:26.430
+Y ciertas salidas.
+
+01:31:27.051 --> 01:31:30.536
+Voy a tener una salida que me indica cuál
+es el estado actual de la máquina.
+
+01:31:31.117 --> 01:31:32.479
+Es de 4 bits.
+
+01:31:32.499 --> 01:31:34.602
+Indica el estado actual de la máquina de
+estados universal.
+
+01:31:35.183 --> 01:31:39.610
+Una salida de datos de la máquina de
+estados, que son 2 bits, que tiene una
+
+01:31:39.690 --> 01:31:43.916
+salida que son los 2 bits que está
+generando para el estado actual con esa
+
+01:31:43.976 --> 01:31:44.457
+entrada.
+
+01:31:45.010 --> 01:31:47.453
+Bueno, cuál es la salida que va a generar,
+digamos.
+
+01:31:48.895 --> 01:31:55.382
+Una salida de listo de un bit que cuando
+se pone en uno indica que la salida,
+
+01:31:55.603 --> 01:31:58.626
+estado actual y salida de datos son
+estables.
+
+01:31:58.726 --> 01:31:59.688
+O sea, son correctas.
+
+01:31:59.728 --> 01:32:05.755
+O sea, ustedes van a tener que hacer
+cierto procesamiento para ver cuál es.
+
+01:32:06.836 --> 01:32:11.001
+Estoy en tal estado y me dicen, tengo tal
+entrada y me ponen
+
+01:32:11.960 --> 01:32:15.786
+dato válido, entonces ustedes van a tener
+que hacer cierta computación para ver a
+
+01:32:15.866 --> 01:32:18.229
+dónde voy y con qué salida.
+
+01:32:18.250 --> 01:32:22.376
+Mientras que no sepan a dónde voy y con
+qué salida, la salida de listo tiene que
+
+01:32:22.396 --> 01:32:24.880
+estar en cero para indicar que todavía no
+está pronta la salida.
+
+01:32:25.000 --> 01:32:29.126
+Cuando sí está estable y ya saben cuál es
+la salida y el próximo estado, recién ahí
+
+01:32:29.286 --> 01:32:30.508
+ponen en uno ese bit.
+
+01:32:32.176 --> 01:32:38.546
+Una salida de error, que también es de un
+bit, cuyo valor va a valer 1 si no se
+
+01:32:38.586 --> 01:32:43.132
+encuentra el estado siguiente en la
+máquina de estados universal o no se
+
+01:32:43.172 --> 01:32:44.414
+encuentra el estado inicial.
+
+01:32:44.815 --> 01:32:50.103
+O sea, si la máquina de estado universal
+que estoy implementando, la concreta, no
+
+01:32:50.143 --> 01:32:54.009
+tiene el estado 0, cuando reseteo el
+sistema que me debería llevar al estado 0
+
+01:32:54.329 --> 01:32:57.394
+y no existe estado 0, activaría la salida
+de error.
+
+01:32:58.055 --> 01:33:01.660
+O si estoy en un estado particular, como
+en el ejemplito,
+
+01:33:02.095 --> 01:33:09.118
+todo bien, 0001 y me viene 11 como
+entrada, no tengo a dónde
+
+01:33:09.258 --> 01:33:11.084
+ir, tengo que decir que hay un error.
+
+01:33:11.104 --> 01:33:12.308
+¿Bien?
+
+01:33:20.270 --> 01:33:24.196
+Y bueno, por último, voy a tener que tener
+la tabla de transiciones almacenada en
+
+01:33:24.236 --> 01:33:25.017
+alguna memoria.
+
+01:33:25.478 --> 01:33:29.243
+O sea, la tabla de transiciones de la
+máquina de estados concreta tiene que
+
+01:33:29.263 --> 01:33:31.847
+estar almacenada en algún lado, en
+particular va a estar almacenada en una
+
+01:33:31.887 --> 01:33:32.288
+memoria.
+
+01:33:33.390 --> 01:33:35.533
+El funcionamiento, entonces, va a ser el
+siguiente.
+
+01:33:37.736 --> 01:33:42.002
+La máquina de estados universal tiene que
+tener previamente cargada en memoria la
+
+01:33:42.082 --> 01:33:45.147
+tabla de transiciones, que consiste en...
+
+01:33:46.308 --> 01:33:53.016
+un conjunto de palabras que tienen el
+estado actual, 4 bits, la entrada, 2 bits,
+
+01:33:53.036 --> 01:33:54.117
+el estado al que voy,
+
+01:33:55.539 --> 01:33:59.984
+desde ese estado y con esa entrada, y la
+salida que produjo.
+
+01:34:01.726 --> 01:34:04.730
+Nota, las palabras en memoria pueden estar
+almacenadas en cualquier orden.
+
+01:34:04.850 --> 01:34:10.356
+O sea que no es que necesariamente, si en
+el estado actual hay una palabra que tiene
+
+01:34:10.376 --> 01:34:11.758
+0000,
+
+01:34:12.481 --> 01:34:16.426
+Después puede ser que tenga otra
+transición con 0010, pero después por acá
+
+01:34:16.546 --> 01:34:18.568
+más abajo capaz que tenga otra que tiene
+de vuelta 0000.
+
+01:34:18.588 --> 01:34:23.594
+O sea, pueden estar almacenadas en
+cualquier orden.
+
+01:34:23.614 --> 01:34:29.021
+Y la frecuencia de reloj de la máquina de
+estado universal debe ser un submúltiplo
+
+01:34:29.081 --> 01:34:30.082
+de la entrada de reloj.
+
+01:34:30.102 --> 01:34:31.424
+¿Eso qué quiere decir?
+
+01:34:31.924 --> 01:34:34.327
+Yo tengo una entrada de reloj del sistema
+general.
+
+01:34:34.928 --> 01:34:39.433
+Ustedes van a implementar un circuito
+secuencial que obviamente va a tener que
+
+01:34:40.612 --> 01:34:44.636
+investigar en la ROM a ver si encuentra la
+transición que estoy buscando.
+
+01:34:45.216 --> 01:34:49.480
+Eso no se puede hacer en un solo ciclo de
+reloj, porque en cada ciclo de reloj a lo
+
+01:34:49.520 --> 01:34:51.602
+sumo puedo leer una dirección de la ROM.
+
+01:34:52.143 --> 01:34:56.186
+Y eventualmente ustedes van a tener que
+escanear muchas direcciones de la ROM.
+
+01:34:56.807 --> 01:34:59.189
+Entonces, ustedes van a generar,
+
+01:35:00.410 --> 01:35:04.994
+como quien dice, otro reloj, que es el
+reloj de la máquina concreta.
+
+01:35:05.014 --> 01:35:08.998
+Y, bueno, obviamente va a ser un
+submúltiplo de la entrada de reloj.
+
+01:35:09.569 --> 01:35:15.097
+La entrada de reloj original te va a tener
+otro, que es el reloj de la máquina por la
+
+01:35:15.137 --> 01:35:16.899
+que realmente se van a ir moviendo.
+
+01:35:16.920 --> 01:35:21.546
+Teniendo en cuenta, obviamente, que para
+poder trabajar con esto y analizar la ROM,
+
+01:35:21.646 --> 01:35:23.669
+no se puede analizar toda una ROM en un
+ciclo.
+
+01:35:23.769 --> 01:35:26.533
+Por ciclos, a lo sumo, puedo leer una
+dirección.
+
+01:35:27.895 --> 01:35:28.937
+Este es el funcionamiento.
+
+01:35:29.057 --> 01:35:33.363
+Cuando la entrada de dato válido está en 1
+y se da un flanco ascendente del reloj del
+
+01:35:33.443 --> 01:35:36.167
+clock meu, de clock este...
+
+01:35:37.109 --> 01:35:39.992
+que ustedes están haciendo, la máquina de
+estados debe pasar al estado
+
+01:35:40.072 --> 01:35:43.676
+correspondiente, según la tabla
+almacenada, y presentar las salidas
+
+01:35:43.716 --> 01:35:45.258
+adecuadas también según la tabla.
+
+01:35:45.798 --> 01:35:49.262
+Una vez que la salida sea estable, deberá
+indicar que el proceso ha terminado con
+
+01:35:49.282 --> 01:35:50.723
+uno en el bit de la salida listo.
+
+01:35:50.743 --> 01:35:55.488
+O sea, si pude hacer la transición, tengo
+que indicar con uno que lo pude hacer.
+
+01:35:55.508 --> 01:36:01.755
+En caso de que yo me barro toda la ROM, la
+busco desde donde estoy, no puedo ir al
+
+01:36:01.775 --> 01:36:04.618
+siguiente estado porque no existe esa
+transición, en
+
+01:36:05.054 --> 01:36:09.008
+en mi tablita de estados, entonces tengo
+que encender el LED de que hay un error.
+
+01:36:11.718 --> 01:36:16.816
+O si lo reseteo y no hay estado inicial,
+ahí también decíamos que tenía que dar
+
+01:36:16.857 --> 01:36:17.258
+error.
+
+01:36:17.626 --> 01:36:20.931
+La máquina cuenta además con una entrada
+RC que llega a su estado inicial, el
+
+01:36:20.971 --> 01:36:24.677
+estado 0 según la tabla, y que no tiene
+por qué corresponder con la dirección 0 de
+
+01:36:24.717 --> 01:36:25.218
+la memoria.
+
+01:36:25.278 --> 01:36:29.945
+O sea, capaz que en la dirección 0 de la
+memoria está hablando sobre el estado
+
+01:36:29.965 --> 01:36:31.708
+0100, por ejemplo.
+
+01:36:31.728 --> 01:36:32.228
+No sabemos.
+
+01:36:32.569 --> 01:36:36.515
+Ustedes van a tener que investigar a ver
+si hay algún estado 0
+
+01:36:37.737 --> 01:36:40.121
+posible desde donde ahí pueda hacer algo.
+
+01:36:40.141 --> 01:36:40.461
+¿Bien?
+
+01:36:44.187 --> 01:36:48.252
+Entonces, bueno, ejemplo de carga de la
+memoria en la tabla de transiciones.
+
+01:36:49.073 --> 01:36:51.175
+Entonces, hay un ejemplito ahí.
+
+01:36:51.195 --> 01:36:55.420
+Y bueno, tengo para cierto estado, con
+ciertas entradas, el estado siguiente y
+
+01:36:55.460 --> 01:36:56.101
+las salidas.
+
+01:36:56.822 --> 01:36:58.224
+Y ahí estarán las válidas y no.
+
+01:36:59.245 --> 01:37:01.087
+Hay algunas transiciones que no se
+pueden...
+
+01:37:01.107 --> 01:37:03.650
+En este ejemplito hay estados que no
+existen.
+
+01:37:03.690 --> 01:37:05.993
+Por ejemplo, el estado 1001 existe.
+
+01:37:06.260 --> 01:37:11.907
+En el estado 0 solo tengo dos opciones, o
+me viene 1-0 o me viene 1-1.
+
+01:37:11.967 --> 01:37:13.830
+En ese caso sí voy al estado 1-1-1.
+
+01:37:14.911 --> 01:37:19.437
+Pero si estando en el estado 0-0-0-0 me
+llega a la entrada 0-0,
+
+01:37:20.979 --> 01:37:25.384
+voy a tener que dar error porque no tengo
+a dónde ir a partir de ese estado con la
+
+01:37:25.424 --> 01:37:26.225
+entrada 0-0.
+
+01:37:28.448 --> 01:37:29.770
+Después hay otro ejemplito.
+
+01:37:37.951 --> 01:37:39.915
+Estado actual 0010.
+
+01:37:39.935 --> 01:37:42.279
+Bueno, de 0010 voy a 0010.
+
+01:37:44.223 --> 01:37:45.765
+Estado siguiente no existe.
+
+01:37:45.785 --> 01:37:48.230
+Acá va del 0100.
+
+01:37:48.250 --> 01:37:48.591
+0100
+
+01:37:53.259 --> 01:37:55.303
+va al 0111.
+
+01:37:55.423 --> 01:37:56.786
+El estado siguiente no existe.
+
+01:37:58.288 --> 01:38:00.212
+Voy a estar en problemas también.
+
+01:38:00.783 --> 01:38:03.226
+Porque es una máquina como que no termina,
+va a un lado que no existe.
+
+01:38:03.286 --> 01:38:06.690
+No puedo ir a un lugar que no existe.
+
+01:38:07.931 --> 01:38:11.095
+Traten de hacer este dibujito y vean que
+esta máquina no está bien.
+
+01:38:14.579 --> 01:38:14.699
+¿Bien?
+
+01:38:14.719 --> 01:38:15.961
+Bueno, sobre el software a utilizar.
+
+01:38:16.001 --> 01:38:19.745
+El trabajo de laboratorio va a usar, acá
+dice la versión 10.1 o 10.2.
+
+01:38:19.845 --> 01:38:24.090
+De hecho, es la 10.2 la que van a poder
+usar, porque es la que pueden descargar
+
+01:38:24.170 --> 01:38:24.431
+nomás.
+
+01:38:24.451 --> 01:38:26.092
+La 10.1 no la van a poder descargar.
+
+01:38:26.713 --> 01:38:29.997
+Del Max Plus 2, que es el programita que
+estuvimos viendo al principio.
+
+01:38:30.955 --> 01:38:35.361
+Este programa está en las PCs con máquinas
+Windows de acá y
+
+01:38:37.164 --> 01:38:39.627
+tiene las licencias todo puesto como para
+que lo puedan usar.
+
+01:38:40.789 --> 01:38:45.375
+Si no, si tienen un notebook con Windows,
+se lo bajan de acá.
+
+01:38:45.395 --> 01:38:49.741
+Si tienen un notebook con Linux, pero
+tienen una máquina virtual de Windows,
+
+01:38:50.963 --> 01:38:53.166
+también se lo pueden bajar e instalar en
+la máquina virtual.
+
+01:38:54.530 --> 01:39:00.539
+Y en la página del EVA hay un link donde
+dice laboratorio, que están los
+
+01:39:00.559 --> 01:39:05.286
+tutoriales, hay un par de tutoriales, y
+los links estos para bajar, con la letra
+
+01:39:05.346 --> 01:39:05.646
+también.
+
+01:39:07.249 --> 01:39:10.594
+Después, para la resolución del
+laboratorio.
+
+01:39:10.754 --> 01:39:16.162
+Únicamente van a poder utilizar con
+puertas básicas, que son ANDS, OR, EXORS,
+
+01:39:16.342 --> 01:39:20.368
+NORS, NANDS, NOTS, de hasta cuatro
+entradas.
+
+01:39:22.238 --> 01:39:26.527
+GND, que es tierra, es la constante 0, la
+constante lógica 0.
+
+01:39:27.008 --> 01:39:29.733
+BCC, que es la constante lógica 1.
+
+01:39:29.753 --> 01:39:30.936
+Wire, que es
+
+01:39:32.258 --> 01:39:35.786
+ir cable en inglés, que sirve para
+renombrar señales.
+
+01:39:36.126 --> 01:39:39.533
+Vieron que yo le daba nombre a entradas y
+salidas.
+
+01:39:39.553 --> 01:39:43.842
+Bueno, si quiero en un momento renombrar
+una entrada y darle otro nombre...
+
+01:39:43.822 --> 01:39:45.364
+simplemente puedo darle
+
+01:39:46.626 --> 01:39:53.096
+poner un wire en el medio y decirle A
+ahora se llama B o si era un bit de bus A
+
+01:39:53.136 --> 01:40:00.126
+de 5 ahora es B de 4 por ejemplo y con eso
+y digo A de 4 es B de 3 A de
+
+01:40:00.146 --> 01:40:04.572
+3 es B de 2 si hago eso sucesivamente lo
+que estoy haciendo es como si hiciera un
+
+01:40:04.632 --> 01:40:11.863
+corrimiento del bus A en el bus B porque
+estoy asignando señales uno más arriba al
+
+01:40:12.243 --> 01:40:13.305
+siguiente que es uno más abajo
+
+01:40:14.078 --> 01:40:21.156
+Después van a poder usar flip flops tipo
+D. Son los DFF, que no tienen entrada de
+
+01:40:21.357 --> 01:40:22.560
+enable, de habilitación.
+
+01:40:22.600 --> 01:40:24.605
+Si quieren hacer eso, se lo tienen que
+construir ustedes.
+
+01:40:24.625 --> 01:40:27.633
+Los que pueden usar son los DFF, flip flop
+tipo D.
+
+01:40:28.936 --> 01:40:30.400
+Una memoria ROM.
+
+01:40:30.498 --> 01:40:35.165
+Que el nombre en el programita este de
+Altera es, vieron que yo le daba doble
+
+01:40:35.205 --> 01:40:37.249
+clic y escribía input, output.
+
+01:40:37.269 --> 01:40:43.118
+Bueno, puedo poner LPM ROM y me pone una
+cajita con una ROM, que es la que van a
+
+01:40:43.158 --> 01:40:43.558
+poder usar.
+
+01:40:44.340 --> 01:40:51.611
+Y dispositivos de tercer estado, para
+apagar o no señales, que se llaman TRI.
+
+01:40:51.751 --> 01:40:54.936
+O sea, ponen TRI y eso es un dispositivo
+de tercer estado.
+
+01:40:55.169 --> 01:40:58.113
+Cualquier otro componente que se precise,
+por ejemplo, multiplexores,
+
+01:40:58.173 --> 01:41:00.696
+decodificadores, etc., debe ser creado por
+el grupo.
+
+01:41:00.976 --> 01:41:06.062
+Si ustedes necesitan hacer un multiplexor,
+hacen un circuito multiplexor, crean la
+
+01:41:06.122 --> 01:41:10.007
+cajita, create default symbol, no sé qué,
+tienen la cajita y ahora la pueden usar
+
+01:41:10.047 --> 01:41:10.828
+sin ningún problema.
+
+01:41:12.130 --> 01:41:13.932
+Un decodificador, lo que sea, también.
+
+01:41:15.354 --> 01:41:18.978
+La forma de entrega, van a tener que
+entregar un único archivo,
+
+01:41:19.038 --> 01:41:23.724
+laboratorio.zip, que va a tener que tener
+el proyecto pedido, obviamente, que
+
+01:41:23.824 --> 01:41:24.585
+funcione.
+
+01:41:25.291 --> 01:41:30.138
+Y también algo que juego de datos en el
+editor de forma de onda que pruebe que el
+
+01:41:30.198 --> 01:41:31.720
+circuito funciona bien.
+
+01:41:32.261 --> 01:41:33.122
+Eso es importante.
+
+01:41:33.202 --> 01:41:36.547
+Ustedes, de vuelta, tienen que probar que
+el circuito funciona bien.
+
+01:41:37.428 --> 01:41:41.875
+Probar eso quiere decir no probar todas
+las combinaciones de todas las máquinas de
+
+01:41:41.895 --> 01:41:44.719
+estado concretas que pueda hacer con todas
+las combinaciones de entrada y salida que
+
+01:41:44.759 --> 01:41:49.606
+pueda hacer, sino elegir un conjunto
+razonable de datos para hacer las pruebas.
+
+01:41:49.626 --> 01:41:50.607
+¿Sí?
+
+01:41:51.548 --> 01:41:54.672
+Y tienen que hacer una documentación
+escrita en PDF que describa la
+
+01:41:54.732 --> 01:41:57.616
+implementación y comente los resultados
+del circuito para el juego de datos de
+
+01:41:57.676 --> 01:41:58.817
+prueba que entregaron.
+
+01:41:58.897 --> 01:42:02.983
+Pueden entregar más de un juego de datos
+de prueba y los comentan, etc.
+
+01:42:03.644 --> 01:42:08.410
+La entrega, en principio, es a través del
+sitio EVA, salvo que siga funcionando mal.
+
+01:42:08.710 --> 01:42:12.535
+Parecería ser que se arregló, así que
+probablemente funcione bien.
+
+01:42:14.477 --> 01:42:20.425
+Y en principio y en final también, la
+entrega es el 24 de octubre.
+
+01:42:21.400 --> 01:42:27.860
+O sea que tienen algo así como cerca de
+tres semanas para realizarlo sin contar
+
+01:42:27.900 --> 01:42:28.923
+los parciales.
+
+01:42:29.384 --> 01:42:33.958
+Capaz que un día más, día menos.
+
+01:42:35.491 --> 01:42:36.813
+Y no se van a aceptar nada.
+
+01:42:36.834 --> 01:42:39.499
+Una vez que cerremos la entrega, no se
+acepta más nada.
+
+01:42:40.460 --> 01:42:42.063
+Van a poder entregar N copias.
+
+01:42:42.103 --> 01:42:46.472
+Lo importante es que una vez que ustedes
+tienen una entrega preparada como para
+
+01:42:46.572 --> 01:42:53.044
+subir, prueben descomprimir ese archivo
+laboratorio.zip en una carpeta aparte.
+
+01:42:53.632 --> 01:42:57.435
+y recompilar el proyecto ahí, a ver si eso
+compila y funciona ahí.
+
+01:42:57.515 --> 01:43:02.400
+Porque nos ha pasado en otros años que se
+olvidan de una cajita, que justo es una
+
+01:43:02.440 --> 01:43:06.043
+cajita muy importante, y después no anda
+el circuito y no sabemos qué pasa.
+
+01:43:07.804 --> 01:43:11.788
+Lo otro muy importante es que se va a
+realizar una defensa del trabajo de
+
+01:43:11.808 --> 01:43:13.329
+laboratorio luego de su entrega.
+
+01:43:14.210 --> 01:43:19.234
+O sea, ustedes van a entregar el 24,
+nosotros ahí vamos a tratar de que en la
+
+01:43:19.314 --> 01:43:22.677
+semana del 3 de noviembre, que comienza
+algún 3 de noviembre...
+
+01:43:23.737 --> 01:43:27.300
+Vamos a hacer todo lo posible para tener
+corregido todos los laboratorios y poder
+
+01:43:27.640 --> 01:43:29.522
+tomar la defensa esa semana.
+
+01:43:31.624 --> 01:43:35.567
+No es seguro que podamos hacerlo porque
+son muchos grupos y nosotros no somos
+
+01:43:35.667 --> 01:43:38.790
+tantos para corregir, hay que corregir
+todos los laboratorios para ver que
+
+01:43:38.850 --> 01:43:39.451
+funcionen bien.
+
+01:43:40.352 --> 01:43:45.216
+Y ahí va a haber una defensa, que van a
+venir los grupos y van a pasar
+
+01:43:45.256 --> 01:43:46.417
+individualmente.
+
+01:43:47.318 --> 01:43:53.423
+En general sorteamos entre los cuatro
+integrantes un par de estudiantes para...
+
+01:43:53.757 --> 01:43:58.302
+defender, depende del año, es cuántos
+sorteamos o si pasan todos.
+
+01:43:58.342 --> 01:44:01.685
+Si la tarea no anda muy bien, van a pasar
+todos y así sucesivamente.
+
+01:44:02.306 --> 01:44:06.871
+Y recuerden que si pierden el laboratorio,
+pierden el curso.
+
+01:44:07.892 --> 01:44:08.913
+O sea, es importante que
+
+01:44:10.735 --> 01:44:15.920
+trabajen en este laboratorio porque les
+implica que si no salvan, perderían el
+
+01:44:16.020 --> 01:44:16.341
+curso.
+
+01:44:17.862 --> 01:44:19.064
+Antes de que se me vayan,
+
+01:44:20.825 --> 01:44:23.308
+sobre clase de consulta del laboratorio.
+
+01:44:23.913 --> 01:44:28.760
+Nosotros vamos a poner clases de consulta,
+la semana que viene son parciales, en la
+
+01:44:28.840 --> 01:44:32.946
+otra semana y a partir de la siguiente
+semana vamos a agregar algunas clases de
+
+01:44:33.026 --> 01:44:37.272
+consulta del laboratorio, que
+probablemente sean en alguna de estas
+
+01:44:37.332 --> 01:44:40.336
+salas Windows, normalmente lo hacemos en
+el salón 115 o a
+
+01:44:41.658 --> 01:44:47.527
+veces en el 108, en el piso 1 donde están
+las máquinas Windows, ahí vamos a poner
+
+01:44:47.547 --> 01:44:50.511
+algunos horarios donde van a poder venir a
+consultarnos dudas.
+
+01:44:51.487 --> 01:44:56.393
+Probablemente la última semana, o sea la
+semana que termina en el 24 de octubre,
+
+01:44:56.433 --> 01:44:58.015
+algunas clases
+
+01:44:59.517 --> 01:45:04.803
+que tienen talleres o prácticos las vamos
+a cambiar por consulta de laboratorio.
+
+01:45:05.063 --> 01:45:09.168
+Porque típicamente la última semana es
+donde le meten más fuerte al laburo y
+
+01:45:09.208 --> 01:45:10.930
+tienen más dudas.
+
+01:45:11.371 --> 01:45:16.617
+Entonces probablemente esa semana hagamos
+algún intercambio y reemplacemos clases
+
+01:45:17.440 --> 01:45:22.647
+que son de práctico de laboratorio o de
+taller por consulta de laboratorio.
+
+01:45:23.929 --> 01:45:25.571
+Y lo otro es que muy probablemente
+
+01:45:27.153 --> 01:45:30.558
+vamos a tratar de poner una clase de
+consulta la semana que viene, que es de
+
+01:45:30.618 --> 01:45:31.198
+parciales.
+
+01:45:31.939 --> 01:45:33.962
+Que vienen si quieren.
+
+01:45:34.222 --> 01:45:37.827
+Si tienen una idea más o menos de cómo
+armar el problema y quieren consultarnos,
+
+01:45:37.847 --> 01:45:42.794
+bueno, nosotros sabemos que el miércoles
+tienen programación 3, el parcial de
+
+01:45:42.814 --> 01:45:44.036
+programación 3, ¿correcto?
+
+01:45:44.056 --> 01:45:47.380
+Y la mayoría de la gente es el único
+parcial que tiene.
+
+01:45:47.596 --> 01:45:48.597
+Después no tienen nada.
+
+01:45:48.617 --> 01:45:52.703
+Entonces capaz que el jueves o el viernes
+ponemos una clase de consulta de
+
+01:45:53.925 --> 01:45:55.948
+la semana que viene, digamos, de la semana
+de parciales.
+
+01:45:57.149 --> 01:46:01.395
+Digamos, los que no puedan ir o no quieran
+ir, digamos, ninguna clase es obligatoria.
+
+01:46:01.455 --> 01:46:04.880
+Pero si quieren, pueden aprovechar para ir
+adelantando trabajo.
+
+01:46:05.621 --> 01:46:08.946
+Y además en el foro vamos a consultar
+dudas, obviamente.
+
+01:46:09.820 --> 01:46:10.921
+Ahora voy contigo.
+
+01:46:10.941 --> 01:46:14.286
+Tengan en cuenta que las dudas del foro a
+veces es difícil contestar.
+
+01:46:14.426 --> 01:46:18.671
+Si es sobre un circuito, a veces no es muy
+fácil contestar por ni hacer la pregunta
+
+01:46:18.772 --> 01:46:23.197
+ni hacer la respuesta a través del foro,
+sino que es mucho más productivo una
+
+01:46:24.239 --> 01:46:27.803
+consulta presencial y mismo a veces
+mostrarnos el circuito que están haciendo
+
+01:46:27.843 --> 01:46:30.046
+para ver qué es lo que están dando bien o
+están dando mal.
+
+01:46:30.547 --> 01:46:33.010
+Por eso las clases de consulta del
+laboratorio...
+
+01:46:33.901 --> 01:46:39.550
+Puede que sea interesante para ustedes ir
+y no solo mandar por correo ahí por el
+
+01:46:39.650 --> 01:46:40.692
+foro las consultas.
+
+01:46:41.273 --> 01:46:42.354
+El compañero tenía una duda.
+
+01:46:49.345 --> 01:46:50.087
+Dos bits de salida.
+
+01:46:50.547 --> 01:46:57.639
+Sí.
+
+01:46:57.659 --> 01:46:59.602
+Cuando hay error no va a importar la
+salida.
+
+01:47:01.044 --> 01:47:01.765
+Si hay error...
+
+01:47:03.263 --> 01:47:09.177
+No importa la salida de estado de la
+salida, no va a importar.
+
+01:47:09.197 --> 01:47:12.645
+No lo dice la letra, pero sí pongan cero,
+yo qué sé.
+
+01:47:12.665 --> 01:47:15.231
+Porque mientras que cuando está en error
+es porque
+
+01:47:16.594 --> 01:47:19.942
+la máquina está inconsistente y estoy
+tratando de hacer algo que no se puede
+
+01:47:19.982 --> 01:47:20.323
+hacer.
+
+01:47:20.403 --> 01:47:21.947
+Así que esa salida no va a importar.
+
+01:47:24.188 --> 01:47:28.374
+Lo mismo cuando no está listo, porque
+cuando no está listo, en principio estoy
+
+01:47:28.455 --> 01:47:30.398
+precalculando la próxima salida.
+
+01:47:30.498 --> 01:47:35.125
+Por lo tanto, normalmente tendrías que
+sacar la salida anterior, pero lo que
+
+01:47:35.185 --> 01:47:36.908
+hubiera en el estado anterior.
+
+01:47:37.508 --> 01:47:41.294
+Eso después lo vemos bien y mandamos por
+el foro a ver, aclaramos esas dudas.
+
+01:47:42.496 --> 01:47:45.621
+Para que todo el mundo haga lo mismo,
+vamos a mandar un mensaje en el foro
+
+01:47:45.721 --> 01:47:46.382
+comentando eso.
+
+01:47:50.564 --> 01:47:54.228
+Cuando reseteo, voy al estado cero y por
+eso la salida ahí tampoco.
+
+01:47:54.248 --> 01:47:57.933
+En principio, capaz que por eso mandamos
+un mensaje para que todo el mundo haga lo
+
+01:47:57.973 --> 01:48:00.576
+mismo y, por ejemplo, que la salida sea
+cero.
+
+01:48:01.417 --> 01:48:02.458
+Sería lo más razonable.
+
+01:48:04.521 --> 01:48:06.243
+Pero no importa mucho.
+
+01:48:06.283 --> 01:48:09.106
+Después mandamos un mensaje con esas
+aclaraciones que están muy bien las del
+
+01:48:09.146 --> 01:48:09.507
+compañero.
+
+01:48:09.827 --> 01:48:15.314
+Y lo otro, tienen tiempo hasta el domingo
+para... ¿Todo el mundo conformó grupo?
+
+01:48:15.334 --> 01:48:18.057
+O hay gente que todavía está sin grupo.
+
+01:48:18.357 --> 01:48:22.821
+Los que estén sin grupo, todo el mundo acá
+se ve que tiene grupo, pero bueno, así que
+
+01:48:22.841 --> 01:48:24.383
+no importa el comentario.
+
+01:48:24.883 --> 01:48:28.287
+El domingo era el fin para armar los
+grupos.
+
+01:48:28.307 --> 01:48:34.032
+Y si hay alguien sin grupo armado o hay
+algún grupo que no sea de cuatro
+
+01:48:34.092 --> 01:48:38.276
+integrantes, nosotros a Prepo vamos a
+poder desarmar y rearmar los grupos que no
+
+01:48:38.356 --> 01:48:40.759
+sean exactamente de cuatro integrantes.
+
+01:48:40.819 --> 01:48:45.143
+Eso ya lo saben, tenganlo presente.
+
+01:48:45.163 --> 01:48:46.204
+Bueno, muy bien, es todo por hoy.
+

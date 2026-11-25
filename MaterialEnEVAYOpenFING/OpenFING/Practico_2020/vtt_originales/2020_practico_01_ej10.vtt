@@ -1,0 +1,2031 @@
+WEBVTT
+
+00:00:00.976 --> 00:00:05.756
+Bien, este es el video correspondiente al
+práctico 2 del curso de arquitectura de
+
+00:00:05.856 --> 00:00:11.560
+computadoras, correspondiente a ejercicios
+de representación de punto flotante.
+
+00:00:13.582 --> 00:00:18.168
+El ejercicio que vamos a resolver en el
+pizarrón es el ejercicio 1 del práctico 2.
+
+00:00:19.050 --> 00:00:22.014
+El enunciado está en el pizarrón y lo
+tienen también en los apuntes.
+
+00:00:22.895 --> 00:00:27.782
+Se pide representar 67 por 2 a la menos 7
+y 37 por 2 a la 7
+
+00:00:29.224 --> 00:00:34.632
+en una representación de punto flotante de
+16 bits, en donde hay un bit para el
+
+00:00:34.692 --> 00:00:38.898
+signo, 5 bits para el exponente y 10 bits
+para la mantiza.
+
+00:00:38.918 --> 00:00:42.863
+Y luego hay que operar con los números
+sumándolos y dividiendo el primero entre
+
+00:00:42.903 --> 00:00:43.504
+el segundo.
+
+00:00:44.530 --> 00:00:46.112
+Vamos a empezar con la primera parte.
+
+00:00:47.333 --> 00:00:51.878
+La primera parte pide representar los dos
+números en una representación concreta.
+
+00:00:53.179 --> 00:00:57.244
+En estos ejercicios, bueno, siempre es muy
+importante leer la letra, pero en estos
+
+00:00:57.324 --> 00:00:59.286
+casos es muy relevante porque
+
+00:01:00.748 --> 00:01:06.334
+el contenido de la letra nos brinda la
+posibilidad de saber con cuántos bits
+
+00:01:06.374 --> 00:01:09.938
+vamos a contar para la representación y
+eso será relevante para la presentación
+
+00:01:09.978 --> 00:01:11.179
+del resultado.
+
+00:01:11.277 --> 00:01:15.363
+En este caso nos indican que la
+representación de puntos flotantes es de
+
+00:01:15.383 --> 00:01:21.973
+16 bits, que hay 5 bits reservados para el
+exponente y 10 bits reservados para la
+
+00:01:22.033 --> 00:01:22.474
+mantiza.
+
+00:01:23.295 --> 00:01:26.019
+Y eso lo vamos a tener en cuenta para la
+expresión de los números que vamos a
+
+00:01:26.079 --> 00:01:26.540
+transformar.
+
+00:01:29.284 --> 00:01:33.370
+La representación de estos números en
+puntos flotantes es este.
+
+00:01:34.312 --> 00:01:38.136
+Algo simple, bueno primero porque son
+números pequeños y segundo porque ya están
+
+00:01:38.176 --> 00:01:39.958
+expresados como potencias de 2.
+
+00:01:40.679 --> 00:01:43.402
+Entonces vamos a utilizar esa
+representación del
+
+00:01:44.663 --> 00:01:50.910
+número en la letra para construir la
+representación de cada uno de esos números
+
+00:01:51.230 --> 00:01:52.772
+en el sistema de puntos flotantes
+indicado.
+
+00:01:53.632 --> 00:02:01.961
+Entonces vamos a representar
+
+00:02:02.041 --> 00:02:02.682
+67
+
+00:02:04.214 --> 00:02:05.556
+por 2 a la menos 7.
+
+00:02:07.458 --> 00:02:11.844
+Recuerden que la representación de un
+número en un sistema de punto flotante
+
+00:02:11.904 --> 00:02:15.770
+tiene esta forma menos 1
+
+00:02:17.252 --> 00:02:22.259
+elevado al signo por
+
+00:02:23.540 --> 00:02:24.021
+la base 2
+
+00:02:25.803 --> 00:02:28.467
+elevado al exponente por
+
+00:02:31.872 --> 00:02:35.095
+un número de la forma punto 1 punto m
+
+00:02:36.837 --> 00:02:43.925
+en donde el 1 es por la expresión
+normalizada por
+
+00:02:43.965 --> 00:02:44.806
+aquí para que quede
+
+00:02:46.287 --> 00:02:48.309
+diferente de el punto decimal
+
+00:02:50.752 --> 00:02:55.757
+la representación del número está en
+representación normalizada en donde m es
+
+00:02:55.777 --> 00:02:56.298
+la mantis
+
+00:02:58.120 --> 00:03:00.462
+el número expresado en forma de 1 punto
+
+00:03:01.285 --> 00:03:04.048
+y elementiza.
+
+00:03:04.068 --> 00:03:08.612
+Entonces, bueno, vamos a proceder a
+representar el número 67 por 2 a la menos
+
+00:03:08.632 --> 00:03:08.672
+7.
+
+00:03:09.753 --> 00:03:12.495
+Lo primero que voy a hacer es tomar el
+número 67,
+
+00:03:14.397 --> 00:03:15.358
+que está en base 10, y
+
+00:03:16.679 --> 00:03:17.500
+pasarlo a base 2.
+
+00:03:20.202 --> 00:03:20.803
+Este número
+
+00:03:22.605 --> 00:03:25.788
+se puede transformar de forma simple
+porque está muy cerca de una potencia de
+
+00:03:25.808 --> 00:03:27.389
+2, que es 64.
+
+00:03:27.950 --> 00:03:29.571
+Entonces vamos a aplicar
+
+00:03:30.057 --> 00:03:33.822
+de manera rápida, el método del polinomio
+característico que vimos en el práctico 0.
+
+00:03:34.503 --> 00:03:37.868
+Vamos a descomponer el 67 en sumas de
+potencias de 2.
+
+00:03:38.189 --> 00:03:44.618
+Entonces esto va a ser 64, el 32 no lo
+incluyo, el 16 no lo incluyo,
+
+00:03:45.580 --> 00:03:50.166
+el 8 no lo incluyo, el 4 tampoco lo
+incluyo, porque me pasaría,
+
+00:03:51.568 --> 00:03:53.651
+si incluyo el 2 y si incluyo el 1.
+
+00:03:54.553 --> 00:03:57.617
+Yo voy a anotar aquí, recuerden, esto es
+64...
+
+00:03:59.150 --> 00:04:01.373
+Esto es 2 y esto es 1.
+
+00:04:02.274 --> 00:04:06.239
+Cuando se suma esto con el polinomio
+característico da 67.
+
+00:04:08.762 --> 00:04:12.086
+Lo hago así porque es el primero y los
+otros ya los voy a hacer automáticamente.
+
+00:04:13.428 --> 00:04:18.434
+Entonces ahí ya tengo la representación
+del número 67 en un sistema de
+
+00:04:18.494 --> 00:04:19.475
+representación binario.
+
+00:04:21.538 --> 00:04:25.883
+Que es parte de lo que necesito para
+realizar la...
+
+00:04:27.230 --> 00:04:31.456
+la representación de la mantiza.
+
+00:04:31.477 --> 00:04:37.886
+Para expresarlo en la forma normalizada
+necesito realizar una transformación que
+
+00:04:38.868 --> 00:04:42.133
+consiste en mover el exponente
+
+00:04:43.555 --> 00:04:47.060
+tantos lugares como sea necesario para que
+el punto decimal me quede aquí.
+
+00:04:48.122 --> 00:04:48.583
+Entonces
+
+00:04:50.045 --> 00:04:54.672
+67 en base 10 por 2
+
+00:04:55.073 --> 00:05:02.381
+a la menos 7 es igual 1, 0, 0, 0, 0,
+
+00:05:02.401 --> 00:05:04.763
+1, 1 en base 2
+
+00:05:06.305 --> 00:05:08.627
+por 2 a la menos 7
+
+00:05:09.869 --> 00:05:11.290
+y voy a mover
+
+00:05:13.152 --> 00:05:19.399
+el exponente como les dije hoy 1, 2, 3, 4,
+5, 6 lugares
+
+00:05:20.460 --> 00:05:23.443
+por lo cual el punto decimal va a quedar
+aquí
+
+00:05:24.858 --> 00:05:26.721
+Y lo que hice fue
+
+00:05:28.465 --> 00:05:28.905
+dividir
+
+00:05:33.574 --> 00:05:35.017
+el número.
+
+00:05:35.417 --> 00:05:38.202
+Por lo tanto, para que se mantenga
+
+00:05:39.906 --> 00:05:40.707
+la...
+
+00:05:44.804 --> 00:05:51.731
+La representación voy a tener que
+multiplicar esto por 2 a la 6, que son los
+
+00:05:51.751 --> 00:05:55.215
+6 lugares que corrí la cifra decimal para
+la derecha.
+
+00:05:56.516 --> 00:05:57.597
+Entonces aquí ya tengo
+
+00:05:59.880 --> 00:06:06.186
+la expresión normalizada del número para
+poder incluir en la representación de
+
+00:06:06.226 --> 00:06:06.947
+punto flotante.
+
+00:06:08.068 --> 00:06:11.672
+No lo mencioné, pero este número es
+positivo, así que el signo va a ser 0.
+
+00:06:12.293 --> 00:06:14.776
+Así cuando elevé menos 1 a la 0 me queda
+1.
+
+00:06:15.818 --> 00:06:19.202
+Y por último tengo que representar el
+exponente.
+
+00:06:20.985 --> 00:06:29.617
+Recuerden que el exponente
+
+00:06:29.637 --> 00:06:30.418
+se representa
+
+00:06:31.800 --> 00:06:32.901
+en desplazamiento.
+
+00:06:39.428 --> 00:06:42.012
+Y el valor utilizado para el
+desplazamiento es
+
+00:06:44.195 --> 00:06:49.502
+D igual 2 a la n-1 menos 1.
+
+00:06:51.205 --> 00:06:51.906
+Siendo n
+
+00:06:54.109 --> 00:07:01.079
+el número de dígitos para el exponente en
+la
+
+00:07:01.139 --> 00:07:01.800
+representación.
+
+00:07:03.402 --> 00:07:07.528
+En este caso tengo 5 bits para el
+exponente así que n igual 5.
+
+00:07:08.757 --> 00:07:14.246
+N igual 5, entonces D es 2
+
+00:07:15.448 --> 00:07:18.432
+a la 5 menos 1, menos 1.
+
+00:07:18.452 --> 00:07:21.978
+2 a la 4 que es 16, menos 1, 15.
+
+00:07:21.998 --> 00:07:26.445
+¿Sí?
+
+00:07:26.746 --> 00:07:32.134
+Y entonces, como en toda representación de
+desplazamiento, lo que tengo que expresar
+
+00:07:32.154 --> 00:07:33.556
+es un valor e
+
+00:07:34.898 --> 00:07:40.046
+representación del exponente como el valor
+real más el desplazamiento.
+
+00:07:42.649 --> 00:07:55.008
+Este va a ser el valor que va a estar en
+la representación.
+
+00:07:55.028 --> 00:07:56.550
+Bueno, entonces...
+
+00:07:57.239 --> 00:07:58.521
+cuando había hecho esta cuenta puedo
+
+00:07:59.823 --> 00:08:05.530
+juntar estos valores aquí y esto me queda
+igual a 2 a la menos 7 por 2 a la 6
+
+00:08:06.051 --> 00:08:10.958
+producto de potencia igual base se suman
+los exponentes me queda 2 a la menos 1
+
+00:08:14.042 --> 00:08:18.668
+y ese es el valor del exponente
+
+00:08:21.392 --> 00:08:24.276
+originalmente el valor era menos 7
+
+00:08:25.150 --> 00:08:30.779
+Pero como tuve que desplazar 6 lugares
+para
+
+00:08:33.123 --> 00:08:39.333
+que quedara 1 punto de la mantiza en forma
+normalizada, me quedó al final menos 1
+
+00:08:39.373 --> 00:08:40.855
+como exponente.
+
+00:08:40.875 --> 00:08:43.059
+Entonces lo que tengo aquí es que E
+
+00:08:44.561 --> 00:08:46.444
+es menos 1
+
+00:08:48.227 --> 00:08:48.888
+más 15
+
+00:08:51.011 --> 00:08:52.153
+igual 14.
+
+00:08:54.682 --> 00:08:56.725
+Obviamente este 14 está en base 10,
+
+00:08:58.148 --> 00:09:04.317
+lo debo expresar en sistema binario para
+poder incluirlo en la representación.
+
+00:09:05.820 --> 00:09:09.425
+Y bueno, de nuevo hago el método del
+polinomio característico, 14 es 8... 14 es
+
+00:09:09.446 --> 00:09:21.685
+8...
+
+00:09:23.504 --> 00:09:26.269
+y 4, 12, y 2, 14, y
+
+00:09:27.772 --> 00:09:30.176
+en las unidades 0, en base 2.
+
+00:09:32.380 --> 00:09:37.430
+Y ahí ya tengo expresado el signo, que
+como les dije es 0,
+
+00:09:39.634 --> 00:09:40.014
+el
+
+00:09:43.000 --> 00:09:46.947
+coeficiente que multiplica a la base y el
+exponente.
+
+00:09:47.753 --> 00:09:50.756
+Lo que sí tengo que tener en cuenta es lo
+que hablé al principio.
+
+00:09:50.776 --> 00:09:55.282
+La representación tiene 16 bits, por lo
+cual la representación de este número
+
+00:09:55.842 --> 00:09:57.564
+tendrá 1 bit para el signo,
+
+00:09:58.766 --> 00:09:59.487
+que será 0.
+
+00:10:00.348 --> 00:10:05.814
+Luego 5 bits para el exponente, quiere
+decir que tengo que completar este número
+
+00:10:05.834 --> 00:10:08.777
+que tengo aquí a 5 bits.
+
+00:10:08.797 --> 00:10:09.598
+Me queda 0,
+
+00:10:11.220 --> 00:10:12.401
+1, 1,
+
+00:10:14.144 --> 00:10:15.065
+1, 0.
+
+00:10:16.246 --> 00:10:16.326
+¿Sí?
+
+00:10:18.162 --> 00:10:18.903
+Este es el signo.
+
+00:10:21.327 --> 00:10:22.188
+Este es el exponente.
+
+00:10:26.374 --> 00:10:27.595
+Y luego viene la mantiza.
+
+00:10:29.899 --> 00:10:30.680
+Que es esta que está aquí.
+
+00:10:30.700 --> 00:10:32.603
+0, 0, 0, 0, 1, 1.
+
+00:10:32.623 --> 00:10:33.203
+4
+
+00:10:36.488 --> 00:10:37.169
+ceros.
+
+00:10:37.189 --> 00:10:39.012
+1, 1.
+
+00:10:39.052 --> 00:10:42.857
+Y también la tengo que completar a los 10
+bits correspondientes.
+
+00:10:42.977 --> 00:10:46.262
+Acá tengo 6 así que incluyo 4.
+
+00:10:52.267 --> 00:10:58.855
+Y esta es la representación del número 67
+por 2 a la menos 7.
+
+00:11:05.163 --> 00:11:09.128
+Mantiza.
+
+00:11:09.148 --> 00:11:12.212
+Bueno, la hice un poco detallada por ser
+la primera.
+
+00:11:12.232 --> 00:11:14.735
+Ahora el segundo lo voy a hacer más
+rápido.
+
+00:11:16.437 --> 00:11:18.780
+Tengo que aplicar exactamente el mismo
+procedimiento.
+
+00:11:19.341 --> 00:11:20.502
+Tengo 37...
+
+00:11:22.439 --> 00:11:23.400
+Por 2 a la 7,
+
+00:11:24.682 --> 00:11:25.824
+bueno, tomo el 37 en
+
+00:11:28.107 --> 00:11:28.708
+base 10,
+
+00:11:30.030 --> 00:11:38.323
+que es 32, el 16 no lo sumo, el
+
+00:11:38.343 --> 00:11:40.526
+8 no lo sumo, porque me estaría pasando,
+
+00:11:42.409 --> 00:11:47.176
+el 4 sí lo sumo, el 2 no lo sumo y el 1 sí
+lo sumo.
+
+00:11:47.596 --> 00:11:49.459
+32...
+
+00:11:52.274 --> 00:11:57.941
+más 4, más 1.
+
+00:11:57.961 --> 00:12:00.544
+El método de polinomio característico que
+vimos en el práctico 0.
+
+00:12:01.165 --> 00:12:02.787
+Y esta es la expresión binaria del 37.
+
+00:12:03.628 --> 00:12:06.412
+Obviamente que podría ser el método de las
+divisiones sucesivas, y en
+
+00:12:07.713 --> 00:12:12.039
+caso de números grandes lo tengo que
+hacer, pero en este caso, que son números
+
+00:12:12.119 --> 00:12:15.123
+pequeños y están cercanos a la potencia de
+2, puedo hacer bastante
+
+00:12:16.324 --> 00:12:19.668
+eficientemente, mentalmente, la
+representación aplicando el método del
+
+00:12:19.708 --> 00:12:21.150
+polinomio característico.
+
+00:12:21.772 --> 00:12:22.874
+Bueno, ahora vamos a pasar a
+
+00:12:24.316 --> 00:12:31.707
+realizar la normalización necesaria para
+que el número quede en su expresión en el
+
+00:12:31.767 --> 00:12:33.509
+sistema de representación de punto
+flotante.
+
+00:12:34.130 --> 00:12:37.034
+Básicamente es el mismo procedimiento que
+vimos anteriormente.
+
+00:12:37.956 --> 00:12:40.139
+Tengo que modificar
+
+00:12:41.361 --> 00:12:41.701
+la
+
+00:12:47.290 --> 00:12:47.610
+37 por 2 a la 7.
+
+00:12:48.350 --> 00:12:52.716
+es este valor que tengo aquí 1, 0, 0, 1,
+0, 1
+
+00:12:54.539 --> 00:12:55.560
+por 2 a la 7 y
+
+00:12:56.802 --> 00:13:01.208
+tengo que correr 1, 2, 3, 4, 5 lugares
+
+00:13:03.211 --> 00:13:08.839
+para que me quede la expresión normalizada
+por lo cual aquí tengo que multiplicar por
+
+00:13:08.899 --> 00:13:09.660
+2 a la 5
+
+00:13:12.384 --> 00:13:13.706
+el mismo procedimiento que hice aquí
+
+00:13:16.049 --> 00:13:17.952
+ya puedo sacar de aquí el exponente
+
+00:13:18.455 --> 00:13:23.182
+producto de potencias de igual base, esto
+resulta ser 2 a la 12.
+
+00:13:25.786 --> 00:13:31.414
+Entonces tengo la expresión del 37, el
+exponente es 12,
+
+00:13:32.656 --> 00:13:37.043
+por lo cual tengo que aplicar lo mismo que
+está aquí, la representación del exponente
+
+00:13:37.123 --> 00:13:43.372
+en representación de desplazamiento va a
+ser e más d igual
+
+00:13:45.215 --> 00:13:46.437
+12 más 15,
+
+00:13:48.256 --> 00:13:49.297
+Que es 27.
+
+00:13:52.921 --> 00:13:57.325
+¿Sí?
+
+00:13:57.345 --> 00:13:58.146
+Bueno, 27
+
+00:14:00.308 --> 00:14:01.069
+en base 10.
+
+00:14:02.450 --> 00:14:10.638
+De nuevo puedo hacer rápidamente la
+conversión porque es 16 más 8, 24.
+
+00:14:10.658 --> 00:14:10.698
+El
+
+00:14:12.780 --> 00:14:17.605
+4 no lo sumo, el 2 sí lo sumo y el 1 sí lo
+sumo.
+
+00:14:17.652 --> 00:14:21.657
+16 más 8, 24, más 2, 26, más 1, 27.
+
+00:14:22.838 --> 00:14:24.721
+Esa es la representación del exponente en
+
+00:14:26.082 --> 00:14:28.926
+un sistema de desplazamiento con este
+sistema de puntos flotantes.
+
+00:14:30.007 --> 00:14:34.072
+Este número también es positivo, así que
+su signo también es 0, por lo cual ya
+
+00:14:34.112 --> 00:14:37.897
+puedo proceder a la representación del
+número, que es 0.
+
+00:14:38.498 --> 00:14:41.682
+En este caso el exponente ya tiene los 5
+dígitos, así que no tengo que completar
+
+00:14:41.782 --> 00:14:42.002
+nada.
+
+00:14:42.042 --> 00:14:45.246
+Simplemente lo pongo...
+
+00:14:45.766 --> 00:14:53.654
+Y luego tengo la mantiza que es 0, 0, 1,
+0,
+
+00:14:53.674 --> 00:15:02.263
+1 y tengo que completar con los 10 lugares
+indicados para la mantiza.
+
+00:15:02.283 --> 00:15:05.166
+Y del mismo modo que hicimos allá arriba
+tengo signo,
+
+00:15:09.070 --> 00:15:09.630
+exponente
+
+00:15:12.453 --> 00:15:13.174
+y mantiza.
+
+00:15:26.114 --> 00:15:31.581
+Y con eso completo la primera parte de la
+representación en el sistema que me
+
+00:15:31.721 --> 00:15:32.922
+indicaron.
+
+00:15:32.942 --> 00:15:39.470
+Recuerden que siempre es importante leer
+la letra para saber cuántos dígitos tengo
+
+00:15:39.510 --> 00:15:40.892
+que utilizar para la representación.
+
+00:15:42.434 --> 00:15:48.021
+La segunda parte del ejercicio solicita
+sumar ambos números.
+
+00:15:48.762 --> 00:15:50.143
+Entonces vamos a proceder
+
+00:15:52.386 --> 00:15:52.846
+a sumar
+
+00:15:55.089 --> 00:15:55.750
+ambos números.
+
+00:16:02.750 --> 00:16:06.634
+Para poder operar con los números, lo que
+tengo que hacer es el procedimiento
+
+00:16:06.654 --> 00:16:07.515
+aritmético habitual.
+
+00:16:08.056 --> 00:16:10.799
+Tengo que llevar ambos números a una base
+común.
+
+00:16:11.560 --> 00:16:12.941
+Perdón, a un exponente común.
+
+00:16:12.961 --> 00:16:13.942
+A una base común ya están.
+
+00:16:17.526 --> 00:16:18.747
+Llevar ambos números
+
+00:16:25.354 --> 00:16:25.655
+a un
+
+00:16:27.136 --> 00:16:27.817
+exponente
+
+00:16:31.781 --> 00:16:32.402
+común.
+
+00:16:33.901 --> 00:16:38.305
+Una vez que estén ambos números expresados
+en el mismo exponente simplemente debo
+
+00:16:38.425 --> 00:16:38.785
+operar
+
+00:16:40.147 --> 00:16:44.791
+con la parte correspondiente a la matiza
+tomando en cuenta la normalización.
+
+00:16:45.692 --> 00:16:50.416
+Para llevar un número al exponente del
+otro tengo dos opciones o llevo el más
+
+00:16:50.476 --> 00:16:55.361
+pequeño al exponente del más grande o el
+más grande al exponente del más pequeño.
+
+00:16:57.383 --> 00:16:59.945
+La opción más conveniente es llevar
+
+00:17:02.087 --> 00:17:03.368
+al exponente
+
+00:17:06.267 --> 00:17:06.948
+mayor
+
+00:17:11.115 --> 00:17:15.963
+porque el número ya me quedará normalizado
+va a ser de la forma 1 punto
+
+00:17:19.308 --> 00:17:23.014
+bueno entonces tengo que llevar este
+número que es el que tiene exponente menor
+
+00:17:23.835 --> 00:17:27.381
+a este número segundo que es el que tiene
+el exponente mayor
+
+00:17:28.694 --> 00:17:30.597
+Para eso tengo que analizar los
+exponentes.
+
+00:17:30.637 --> 00:17:34.923
+El exponente de este número es menos 1
+cuando ya lo tengo en su expresión
+
+00:17:35.023 --> 00:17:39.350
+normalizada y el exponente de este número
+es 12 cuando ya lo tengo también en su
+
+00:17:39.390 --> 00:17:40.331
+expresión normalizada.
+
+00:17:40.872 --> 00:17:41.212
+Entonces
+
+00:17:42.955 --> 00:17:43.455
+implica
+
+00:17:49.204 --> 00:17:51.227
+realizar un shift,
+
+00:17:52.549 --> 00:17:53.350
+un corrimiento,
+
+00:17:55.193 --> 00:17:56.895
+multiplicar por la base que es lo mismo,
+
+00:18:00.115 --> 00:18:03.920
+de tantas posiciones como la
+
+00:18:05.642 --> 00:18:09.788
+diferencia entre el exponente del número 1
+
+00:18:11.049 --> 00:18:12.331
+y el exponente del número 2.
+
+00:18:14.173 --> 00:18:22.524
+La diferencia, la distancia que hay entre
+los dos exponentes.
+
+00:18:22.544 --> 00:18:26.049
+La distancia esta entre E1 y E2 es
+
+00:18:28.472 --> 00:18:29.413
+la distancia
+
+00:18:30.946 --> 00:18:33.489
+entre menos 1 y 12
+
+00:18:34.811 --> 00:18:36.252
+y esto es 13.
+
+00:18:38.054 --> 00:18:41.779
+Esto significa que tengo que tomar el
+número de exponente menor y
+
+00:18:43.381 --> 00:18:48.947
+hacer un corrimiento de su mantiza, con
+este shift, 13 lugares.
+
+00:18:54.514 --> 00:18:56.937
+Shift de la mantiza.
+
+00:19:01.793 --> 00:19:02.815
+del primer número
+
+00:19:09.525 --> 00:19:11.268
+13 lugares
+
+00:19:15.315 --> 00:19:16.176
+a la derecha.
+
+00:19:21.705 --> 00:19:24.409
+Y aquí ya vemos que tenemos un problema
+
+00:19:24.608 --> 00:19:29.216
+porque la representación de punto flotante
+que estamos utilizando no me permite
+
+00:19:29.256 --> 00:19:36.327
+realizar este shift de 13 lugares dado que
+solamente 10 bits están destinados
+
+00:19:36.367 --> 00:19:37.810
+para la representación de la mantiza.
+
+00:19:39.452 --> 00:19:41.476
+Entonces lo que va a pasar es que cuando
+
+00:19:42.718 --> 00:19:44.220
+se empiece a hacer el shift
+
+00:19:44.690 --> 00:19:49.875
+Voy a ir perdiendo los dígitos, en este
+caso del primer número, aquí arriba, los
+
+00:19:49.935 --> 00:19:52.318
+dígitos que tienen un determinado valor.
+
+00:19:52.959 --> 00:19:54.100
+Cuando empiece a hacer el shift,
+
+00:19:55.321 --> 00:19:57.924
+esto va a quedar todo cero.
+
+00:19:57.944 --> 00:20:03.390
+Entonces voy a terminar sumando el segundo
+número con otro número cuya mantiza va a
+
+00:20:03.410 --> 00:20:03.970
+ser cero.
+
+00:20:07.994 --> 00:20:13.380
+Lo que va a suceder es que la
+representación de punto flotante
+
+00:20:14.525 --> 00:20:15.907
+de el número 1
+
+00:20:17.969 --> 00:20:23.035
+más el número 2 queda igual a la
+representación de punto flotante del
+
+00:20:23.115 --> 00:20:23.796
+número 2.
+
+00:20:25.437 --> 00:20:29.322
+Y esto es un fenómeno que se conoce, un
+fenómeno numérico, cuando se utiliza este
+
+00:20:29.382 --> 00:20:32.425
+tipo de representaciones, que se conoce
+como shift out.
+
+00:20:35.969 --> 00:20:40.815
+El shift out lo que plantea es justamente
+eso, la representación de punto flotante
+
+00:20:41.296 --> 00:20:42.557
+de x más y
+
+00:20:43.769 --> 00:20:49.999
+es igual a la representación de punto
+flotante de X siempre que X sea mucho
+
+00:20:50.039 --> 00:20:50.660
+menor que Y.
+
+00:20:51.181 --> 00:20:52.283
+O sea, en ciertos casos.
+
+00:20:54.006 --> 00:20:58.473
+Formalizando, bueno, esto no forma parte
+del curso, pero lo deben saber del curso
+
+00:20:58.493 --> 00:21:01.739
+de métodos numéricos, lo que sucede es que
+yo puedo expresar la representación de
+
+00:21:01.859 --> 00:21:10.152
+punto flotante de esta suma como X por 1
+
+00:21:10.172 --> 00:21:10.453
+más Y sobre X.
+
+00:21:10.473 --> 00:21:10.553
+¿Sí?
+
+00:21:11.427 --> 00:21:18.217
+Y esto es igual a la representación de
+punto flotante de X si este número que
+
+00:21:18.237 --> 00:21:18.637
+está aquí,
+
+00:21:19.999 --> 00:21:23.444
+Y sobre X, es menor o igual
+
+00:21:24.726 --> 00:21:28.011
+que un cierto valor que depende del
+sistema de representación de punto
+
+00:21:28.051 --> 00:21:31.917
+flotante, que es lo que se conoce como el
+epsilon de la máquina.
+
+00:21:31.997 --> 00:21:36.984
+Para formalizar un poco más y no quedarnos
+con esta desigualdad que no es muy
+
+00:21:37.044 --> 00:21:39.207
+estricta, no es muy precisa.
+
+00:21:41.060 --> 00:21:46.045
+Entonces lo que está pasando es que estoy
+sumando un número muy grande con un número
+
+00:21:46.145 --> 00:21:46.926
+muy pequeño
+
+00:21:49.229 --> 00:21:53.874
+que me implicaría realizar una operación
+que queda por fuera de la precisión del
+
+00:21:54.514 --> 00:21:57.578
+sistema de representación de punto
+flotante que estoy utilizando.
+
+00:21:58.939 --> 00:22:04.645
+Así que el resultado de la suma es
+exactamente el resultado del número más
+
+00:22:04.685 --> 00:22:06.207
+grande, en este caso el N2.
+
+00:22:09.072 --> 00:22:13.877
+Bueno, la última parte del ejercicio
+solicita una nueva operación que es
+
+00:22:14.077 --> 00:22:16.239
+dividir el primer número entre el segundo.
+
+00:22:17.300 --> 00:22:22.145
+Aquí lo que vamos a hacer es aplicar de
+nuevo las reglas de la dinmética para, en
+
+00:22:22.185 --> 00:22:26.009
+este caso, producto o división de
+potencias de igual base.
+
+00:22:26.850 --> 00:22:29.913
+Entonces, recuerden, voy a tener n1
+
+00:22:31.415 --> 00:22:35.118
+como menos 1 al signo de 1
+
+00:22:36.620 --> 00:22:38.742
+por 2 al exponente de 1
+
+00:22:39.869 --> 00:22:45.295
+por 1 punto de la mantiza de 1 y
+
+00:22:46.877 --> 00:22:47.678
+el n2
+
+00:22:49.760 --> 00:22:50.861
+como menos 1 a
+
+00:22:52.163 --> 00:22:52.984
+la s2
+
+00:22:54.565 --> 00:22:55.166
+por 2
+
+00:22:56.948 --> 00:23:01.834
+a la exponente de 2 por 1 punto
+
+00:23:03.295 --> 00:23:06.619
+m2
+
+00:23:09.198 --> 00:23:10.379
+Bueno, el producto N1
+
+00:23:13.683 --> 00:23:14.564
+por N2.
+
+00:23:15.885 --> 00:23:18.748
+Y cuando digo producto también me refiero
+a la división.
+
+00:23:18.768 --> 00:23:21.711
+Así que voy a poner producto o división.
+
+00:23:21.731 --> 00:23:22.752
+Voy a arreglar.
+
+00:23:22.972 --> 00:23:25.995
+El producto o la división por...
+
+00:23:27.477 --> 00:23:29.499
+Perdón.
+
+00:23:29.519 --> 00:23:32.061
+Por... O división por
+
+00:23:33.623 --> 00:23:37.487
+N2 es igual.
+
+00:23:37.507 --> 00:23:38.428
+Menos 1...
+
+00:23:40.872 --> 00:23:41.293
+a la
+
+00:23:42.514 --> 00:23:44.778
+S1 sobre S2
+
+00:23:46.641 --> 00:23:46.981
+por
+
+00:23:50.046 --> 00:23:53.732
+producto de potencias de igual base se
+suman los exponentes.
+
+00:23:54.673 --> 00:23:58.439
+División de potencias de igual base se
+restan los exponentes.
+
+00:23:58.659 --> 00:24:00.181
+Entonces me queda E1
+
+00:24:01.503 --> 00:24:03.186
+más menos E2.
+
+00:24:04.067 --> 00:24:07.272
+Más si es una multiplicación, menos si es
+una división.
+
+00:24:09.335 --> 00:24:09.816
+Por
+
+00:24:10.893 --> 00:24:16.780
+Y luego tengo que operar con estos
+números, este 1.m1
+
+00:24:18.642 --> 00:24:22.226
+por o dividido 1.m2.
+
+00:24:22.887 --> 00:24:29.334
+Esto es simplemente una regla aritmética
+de cómo se opera con números con esa
+
+00:24:29.394 --> 00:24:29.634
+forma.
+
+00:24:30.495 --> 00:24:32.538
+No depende de la representación que
+estamos utilizando.
+
+00:24:33.279 --> 00:24:34.200
+Y es lo que voy a hacer aquí.
+
+00:24:34.600 --> 00:24:35.221
+Voy a tomar los
+
+00:24:36.662 --> 00:24:39.786
+números que tengo que dividir.
+
+00:24:41.285 --> 00:24:47.831
+Bueno, ambos números, primero y segundo,
+eran positivos, por lo cual el signo del
+
+00:24:47.891 --> 00:24:48.412
+producto
+
+00:24:50.493 --> 00:24:55.038
+de la división, signo positivo.
+
+00:24:55.078 --> 00:25:08.490
+Cero.
+
+00:25:11.508 --> 00:25:12.109
+Tengo que
+
+00:25:13.731 --> 00:25:20.740
+exponente...
+
+00:25:20.760 --> 00:25:27.309
+Tengo que, como habíamos visto
+anteriormente, restar los exponentes.
+
+00:25:29.652 --> 00:25:33.958
+Menos 1, menos 12.
+
+00:25:35.520 --> 00:25:40.587
+Eran los exponentes de los números n1 y
+n2, por lo cual me queda...
+
+00:25:40.735 --> 00:25:44.680
+Recuerden que esto está en base 10,
+
+00:25:47.644 --> 00:25:52.651
+por lo cual tengo que pasarlo a la
+representación de desplazamiento.
+
+00:25:53.933 --> 00:25:54.013
+E
+
+00:25:57.357 --> 00:25:58.579
+es
+
+00:26:01.122 --> 00:26:01.443
+igual
+
+00:26:03.085 --> 00:26:04.026
+a E más 15...
+
+00:26:08.815 --> 00:26:11.039
+E es igual
+
+00:26:12.863 --> 00:26:14.205
+a menos 13 más 15,
+
+00:26:19.495 --> 00:26:21.619
+igual 2 en base 10.
+
+00:26:23.082 --> 00:26:26.368
+Bueno y el último paso que nos queda es
+operar.
+
+00:26:26.534 --> 00:26:28.597
+con las partes que tienen las mantizas.
+
+00:26:28.917 --> 00:26:32.683
+Por lo cual, lo voy a copiar aquí, ustedes
+lo tienen en la parte anterior del video,
+
+00:26:32.783 --> 00:26:34.385
+yo ahora borré el pizarrón, pero lo tengo
+aquí.
+
+00:26:35.046 --> 00:26:37.029
+Lo que tengo que realizar es
+
+00:26:38.951 --> 00:26:39.953
+1.0011
+
+00:26:49.506 --> 00:26:50.027
+dividido...
+
+00:26:51.644 --> 00:26:52.625
+1.001010.
+
+00:26:54.468 --> 00:27:09.628
+El
+
+00:27:09.688 --> 00:27:14.935
+1.m1 era esto y el 1.m2 era esto.
+
+00:27:16.771 --> 00:27:23.837
+Bueno, vamos a hacer esta división, son
+números binarios, hay que arremangarse
+
+00:27:23.857 --> 00:27:26.480
+y hacer la división en binario.
+
+00:27:27.120 --> 00:27:34.127
+Lo primero que voy a hacer es multiplicar
+arriba y abajo por 2 a la 6,
+
+00:27:34.647 --> 00:27:42.154
+o sea mover 6 lugares la coma, y eso me va
+a llevar a que esto quede 1, 0,
+
+00:27:42.174 --> 00:27:45.597
+0...
+
+00:27:46.319 --> 00:27:48.201
+0 0 1 1
+
+00:27:50.244 --> 00:27:57.232
+sobre 1 0 0 1 0 1 0 y
+
+00:27:57.292 --> 00:27:59.454
+esta es la división que voy a hacer aquí
+en binario
+
+00:28:00.655 --> 00:28:01.757
+entonces vamos a plantear 1 4
+
+00:28:05.962 --> 00:28:08.084
+ceros y 2 unos
+
+00:28:09.946 --> 00:28:10.707
+dividido
+
+00:28:12.577 --> 00:28:19.326
+1, 0, 0, 1, 0, 1, 0.
+
+00:28:19.346 --> 00:28:20.787
+Bueno, y aquí hay que hacer la división.
+
+00:28:20.807 --> 00:28:24.712
+Vamos a hacerlo con el método largo, como
+nos enseñaron en la escuela, porque es la
+
+00:28:24.752 --> 00:28:28.717
+primera división compleja del sistema
+binario que vamos a hacer en estos videos.
+
+00:28:28.778 --> 00:28:35.666
+Y además porque tengo que calcular tantos
+dígitos binarios como son necesarios
+
+00:28:35.887 --> 00:28:36.387
+por parte
+
+00:28:37.649 --> 00:28:39.411
+del sistema de representación.
+
+00:28:39.982 --> 00:28:44.254
+Voy a tener que calcular 10 dígitos para
+poder poner en la mantiza.
+
+00:28:44.636 --> 00:28:50.152
+Entonces esta operación la voy a tener que
+realizar hasta obtener 10 dígitos
+
+00:28:52.057 --> 00:28:53.080
+en el resultado.
+
+00:28:54.899 --> 00:28:59.827
+Bueno aquí cuando divido en el sistema
+binario algo que es fácil es que los
+
+00:28:59.887 --> 00:29:02.331
+posibles dígitos son o 0 o 1.
+
+00:29:02.872 --> 00:29:08.320
+Si el número que divido es más grande que
+el número del divisor el resultado es 1 y
+
+00:29:08.381 --> 00:29:09.582
+si el número es menor es 0.
+
+00:29:10.163 --> 00:29:14.731
+En este caso yo puedo ver que este número
+es menor que este otro porque este tiene
+
+00:29:14.751 --> 00:29:15.933
+un 0 aquí y este tiene un 1 aquí.
+
+00:29:15.973 --> 00:29:20.620
+Así que el resultado de la división entera
+es 0, 0 puntos.
+
+00:29:22.135 --> 00:29:26.399
+Y para proceder con el primer dígito
+después del punto, hago como en la
+
+00:29:26.419 --> 00:29:28.261
+escuela, pongo un 0.
+
+00:29:30.063 --> 00:29:33.286
+Y ahora, bueno, este número me quedó de 8
+dígitos, por lo cual
+
+00:29:35.348 --> 00:29:37.410
+es divisible por este, queda 1.
+
+00:29:37.691 --> 00:29:39.753
+Y ahora el método largo que habíamos
+hablado.
+
+00:29:39.773 --> 00:29:47.120
+1, 0, 0, 1, 0, 1,
+
+00:29:47.140 --> 00:29:49.122
+0 y resto.
+
+00:29:52.662 --> 00:29:54.184
+0, menos 0, 0.
+
+00:29:54.204 --> 00:29:57.709
+1, menos 1, 0.
+
+00:29:57.729 --> 00:30:00.452
+1, menos 0, 1.
+
+00:30:00.472 --> 00:30:04.798
+0, menos 1, 1.
+
+00:30:05.259 --> 00:30:10.666
+Pero le tuve que pedir al de la izquierda,
+que como no tiene le va a pedir a este, y
+
+00:30:10.706 --> 00:30:17.675
+como no tiene le va a pedir a este, por lo
+cual me quedan unos hasta acá.
+
+00:30:17.695 --> 00:30:17.775
+¿Sí?
+
+00:30:19.325 --> 00:30:23.429
+Una manera fácil de verificar la
+operación, sobre todo al principio cuando
+
+00:30:23.489 --> 00:30:27.854
+no estén muy prácticos, es sumar el
+resultado con el número que se restó y
+
+00:30:27.934 --> 00:30:28.815
+tiene que dar el primero.
+
+00:30:28.835 --> 00:30:31.838
+Entonces 0 más 0, 0.
+
+00:30:31.858 --> 00:30:33.960
+0 más 1, 1.
+
+00:30:33.980 --> 00:30:34.901
+1 más 0, 1.
+
+00:30:35.682 --> 00:30:37.523
+1 más 1, 0 y me llevo 1.
+
+00:30:37.944 --> 00:30:41.127
+1 más 1 que me llevaba, 0 y me llevo 1.
+
+00:30:41.147 --> 00:30:44.050
+1 más 1 que me llevaba, 0 y me llevo 1.
+
+00:30:44.924 --> 00:30:45.485
+¿Sí?
+
+00:30:45.505 --> 00:30:49.652
+1 que me llevaba más este 1, 0, y me llevo
+1, me queda aquí.
+
+00:30:49.672 --> 00:30:50.994
+Así que el resultado es correcto.
+
+00:30:52.437 --> 00:30:57.686
+Para proceder con la siguiente cifra, de
+nuevo bajo un 0 y divido este número entre
+
+00:30:57.766 --> 00:30:58.728
+este.
+
+00:30:58.748 --> 00:31:02.114
+Este número es mayor que este, por lo cual
+me queda un 1.
+
+00:31:03.095 --> 00:31:05.179
+Y vuelvo a realizar
+
+00:31:06.802 --> 00:31:10.408
+la resta del número 1, 0, 1, 0.
+
+00:31:12.295 --> 00:31:14.579
+0 menos 0, 0.
+
+00:31:14.599 --> 00:31:15.681
+0 menos 1, 1.
+
+00:31:16.222 --> 00:31:18.006
+Este le pidió al otro, queda 1.
+
+00:31:19.148 --> 00:31:21.212
+Este de acá quedó en
+
+00:31:22.474 --> 00:31:25.440
+0, queda 1.
+
+00:31:26.402 --> 00:31:29.027
+Este de acá prestó, quedó en 0, queda 0.
+
+00:31:29.047 --> 00:31:30.910
+1 menos 0, 1.
+
+00:31:31.191 --> 00:31:33.375
+Y 1 menos 1, 0.
+
+00:31:34.013 --> 00:31:36.717
+Hacemos la verificación de nuevo, después
+no lo vamos a hacer en todos los casos.
+
+00:31:36.737 --> 00:31:39.380
+0 más 0, 0.
+
+00:31:39.401 --> 00:31:41.003
+1 más 1, 0 y me llevo 1.
+
+00:31:41.463 --> 00:31:42.685
+1 y 1 que me llevaba, 0.
+
+00:31:43.426 --> 00:31:43.967
+Me llevo 1.
+
+00:31:44.708 --> 00:31:48.273
+1 más 1, 0 más 1 que me llevaba, 1 y me
+llevo 1.
+
+00:31:48.814 --> 00:31:50.436
+0 más 1 que me llevaba, 1.
+
+00:31:51.077 --> 00:31:53.500
+Y 1 más 0, 1.
+
+00:31:54.161 --> 00:31:55.643
+Y 0 más 1, 1.
+
+00:31:55.904 --> 00:31:57.085
+Así que la operación es correcta.
+
+00:31:58.567 --> 00:31:59.869
+Bueno, ahora bajo otro 0.
+
+00:32:01.553 --> 00:32:02.735
+¿Sí?
+
+00:32:02.755 --> 00:32:08.065
+Y veo que este número sigue siendo mayor
+que aquel, así que me queda un 1 más.
+
+00:32:09.167 --> 00:32:14.597
+Y de nuevo pongo el número 1, 0, 0, 1, 0,
+1, 0.
+
+00:32:16.060 --> 00:32:16.521
+Y resto.
+
+00:32:17.864 --> 00:32:19.887
+0 menos 0, 0.
+
+00:32:19.907 --> 00:32:20.949
+0 menos 1, 1.
+
+00:32:21.350 --> 00:32:23.494
+Este le prestó al otro, así que queda en
+0.
+
+00:32:24.773 --> 00:32:26.915
+1 menos 1, 0.
+
+00:32:26.935 --> 00:32:29.598
+1 menos 0, 1.
+
+00:32:29.618 --> 00:32:31.100
+0 menos 0, 0.
+
+00:32:31.120 --> 00:32:32.662
+1 menos 1, 0.
+
+00:32:32.682 --> 00:32:33.423
+Este es el resultado.
+
+00:32:35.165 --> 00:32:37.267
+Para la siguiente cifra bajo un 0.
+
+00:32:38.668 --> 00:32:44.615
+Y aquí veo que este número, que es 1, 0,
+0, 1, 0, 0, es menor que aquel número que
+
+00:32:44.635 --> 00:32:46.317
+está allá.
+
+00:32:46.337 --> 00:32:48.740
+Entonces me queda un 0.
+
+00:32:50.341 --> 00:32:53.645
+Aquí no tengo que hacer la resta,
+simplemente paso al siguiente número
+
+00:32:53.705 --> 00:32:54.426
+decimal.
+
+00:32:55.874 --> 00:32:56.555
+Pongo un 0.
+
+00:32:56.575 --> 00:33:00.720
+1, 0, 0, 1, 0, 0, 0.
+
+00:33:01.281 --> 00:33:01.861
+Es menor
+
+00:33:03.243 --> 00:33:05.906
+que el divisor, por lo cual va otro 0.
+
+00:33:08.810 --> 00:33:09.871
+Bajo otro 0
+
+00:33:11.413 --> 00:33:12.414
+para la siguiente cifra.
+
+00:33:14.096 --> 00:33:19.462
+Bueno, ahora sí tengo un número de 8
+dígitos acá y allá son solamente 7, así
+
+00:33:19.522 --> 00:33:22.025
+que aquí va un 1.
+
+00:33:22.045 --> 00:33:25.830
+Y ahora tengo que hacer sí la resta porque
+multipliqué.
+
+00:33:26.485 --> 00:33:30.850
+1, 0, 0, 1, 0, 1, 0.
+
+00:33:32.893 --> 00:33:33.333
+Y resto.
+
+00:33:34.475 --> 00:33:37.098
+0 menos 0, 0.
+
+00:33:37.118 --> 00:33:38.439
+0 menos 1, 1.
+
+00:33:38.820 --> 00:33:40.542
+Este pidió al otro, queda 1.
+
+00:33:41.263 --> 00:33:45.388
+Este pidió al otro, quedaba 1, pero como
+le resta queda 0.
+
+00:33:46.850 --> 00:33:48.952
+Este queda 0 porque le prestó a los
+anteriores.
+
+00:33:48.972 --> 00:33:48.992
+0
+
+00:33:50.214 --> 00:33:51.215
+menos 0, 0.
+
+00:33:52.757 --> 00:33:54.118
+0 menos 1, 1.
+
+00:33:54.539 --> 00:33:55.480
+Y este prestó a los anteriores.
+
+00:33:56.624 --> 00:34:03.292
+Bueno, para la siguiente cifra decimal,
+vuelvo a bajar un 0,
+
+00:34:03.733 --> 00:34:06.216
+veo que este número es más grande, así que
+queda un 1.
+
+00:34:07.297 --> 00:34:08.378
+Y vuelvo a hacer la cuenta.
+
+00:34:08.899 --> 00:34:09.319
+100,
+
+00:34:12.623 --> 00:34:19.071
+10, 0, menos 0, 0, 0, menos 1, 1, 0.
+
+00:34:20.300 --> 00:34:25.267
+Le tuve que pedir al de al lado, así que
+aquí me queda 0, 1 menos 1, 0, 0 menos 0,
+
+00:34:25.407 --> 00:34:28.792
+0, 0 menos 0, 0, 0 menos 1, 1.
+
+00:34:32.377 --> 00:34:33.499
+Nueva cifra decimal,
+
+00:34:34.861 --> 00:34:35.141
+0.
+
+00:34:37.905 --> 00:34:40.729
+Este número entra allá, así que va otro 1.
+
+00:34:41.651 --> 00:34:48.180
+Y aquí queda 1, 0, 0, 1, 0, 1, 0.
+
+00:34:51.839 --> 00:34:53.142
+0 menos 0, 0.
+
+00:34:53.162 --> 00:34:55.347
+0 menos 1, 1.
+
+00:34:56.068 --> 00:34:57.772
+Este le prestó al otro, así que queda 0.
+
+00:34:57.792 --> 00:35:00.538
+0 menos 1, 1.
+
+00:35:01.680 --> 00:35:03.705
+Este pidió, así que se quedó con 1.
+
+00:35:04.627 --> 00:35:06.110
+Este quedó con 1.
+
+00:35:09.357 --> 00:35:11.822
+Y este prestó para allá, así que quedó en
+0.
+
+00:35:13.945 --> 00:35:19.754
+Voy a seguir trabajando porque recuerden
+que necesito tantos dígitos aquí como sean
+
+00:35:19.814 --> 00:35:21.476
+necesarios para completar la mantiza.
+
+00:35:21.496 --> 00:35:22.978
+Y aquí recién tengo 8
+
+00:35:25.041 --> 00:35:26.784
+dígitos, así que tengo que continuar.
+
+00:35:27.425 --> 00:35:27.926
+Pongo un 0.
+
+00:35:27.946 --> 00:35:28.086
+1, 1,
+
+00:35:31.411 --> 00:35:34.395
+1, 0, 1, 0, 0 es mayor que aquel número,
+así que va otro 1.
+
+00:35:35.777 --> 00:35:35.918
+¿Sí?
+
+00:35:36.378 --> 00:35:37.460
+Y vuelvo a hacer la cuenta.
+
+00:35:37.480 --> 00:35:38.041
+1,
+
+00:35:40.124 --> 00:35:40.324
+perdón, 0.
+
+00:35:42.818 --> 00:35:48.827
+1, 0, 0, 1, 0, 1, 0.
+
+00:35:48.847 --> 00:35:52.813
+0 menos 0, 0.
+
+00:35:52.833 --> 00:35:54.675
+0 menos 1, 1.
+
+00:35:55.416 --> 00:35:57.359
+Este le presto al otro, así que queda en
+0.
+
+00:35:57.379 --> 00:35:59.943
+0 menos 1, 1.
+
+00:36:00.924 --> 00:36:02.607
+Este le presto al otro, así que queda en
+0.
+
+00:36:02.627 --> 00:36:04.550
+1 menos 0, 1.
+
+00:36:04.570 --> 00:36:06.953
+¿Sí?
+
+00:36:09.751 --> 00:36:11.074
+Y 1 menos 1, 0 no lo pongo.
+
+00:36:11.675 --> 00:36:12.556
+Una nueva cifra.
+
+00:36:12.917 --> 00:36:17.486
+Bajo el 0 y veo que este número es mayor
+que este.
+
+00:36:17.706 --> 00:36:19.149
+Así que va nuevamente un 1.
+
+00:36:20.271 --> 00:36:22.015
+Y planteo de nuevo la resta.
+
+00:36:22.195 --> 00:36:23.197
+1, 0, 0.
+
+00:36:23.217 --> 00:36:25.462
+1, 0.
+
+00:36:25.482 --> 00:36:26.764
+1, 0.
+
+00:36:29.512 --> 00:36:30.954
+0 menos 0, 0.
+
+00:36:30.974 --> 00:36:33.257
+0 menos 1, 1.
+
+00:36:33.898 --> 00:36:35.561
+Este le prestó al otro así que quedó en 0.
+
+00:36:35.581 --> 00:36:37.444
+0 menos 1, 1.
+
+00:36:38.105 --> 00:36:39.707
+Este le prestó al otro así que quedó en 0.
+
+00:36:39.727 --> 00:36:41.590
+0 menos 0, 0.
+
+00:36:41.610 --> 00:36:42.871
+1 menos 1, 0.
+
+00:36:42.892 --> 00:36:46.717
+0, 1, 0, 1.
+
+00:36:47.318 --> 00:36:48.279
+Una nueva cifra.
+
+00:36:48.299 --> 00:36:49.862
+0.
+
+00:36:51.664 --> 00:36:52.445
+Este número de aquí
+
+00:36:56.211 --> 00:36:58.995
+es menor que el divisor así que aquí
+aparece un 0.
+
+00:37:00.730 --> 00:37:06.960
+Y aquí ya completé 1, 2, 3, 4, 5, 6, 7, 8,
+9, 10
+
+00:37:08.542 --> 00:37:14.171
+y una más porque voy a necesitar, porque
+este número lo voy a tener que normalizar.
+
+00:37:14.191 --> 00:37:20.621
+Entonces cuando multiplique por la base,
+menos 1, este punto va a pasar para aquí y
+
+00:37:20.641 --> 00:37:25.168
+yo me voy a quedar con las 10 cifras
+correspondientes para la mantiza.
+
+00:37:26.566 --> 00:37:27.788
+¿Se aclaró?
+
+00:37:27.808 --> 00:37:29.090
+Ese es el criterio de parada.
+
+00:37:29.190 --> 00:37:32.214
+¿Se acuerdan cuando en el práctico cero
+vimos que cuando había que hacer una
+
+00:37:32.274 --> 00:37:37.001
+conversión, una operación, era relevante
+analizar los datos del problema o de la
+
+00:37:37.082 --> 00:37:39.024
+letra para saber cuándo detenerse?
+
+00:37:39.245 --> 00:37:44.693
+Bueno, aquí la detención se realiza cuando
+tengo todos los dígitos correspondientes
+
+00:37:45.294 --> 00:37:47.317
+para la representación en la mantiza.
+
+00:37:47.637 --> 00:37:49.119
+Entonces,
+
+00:37:50.501 --> 00:37:56.370
+este resultado que está aquí es 0.13.
+
+00:37:56.907 --> 00:37:59.330
+1, 1, 2 ceros.
+
+00:37:59.350 --> 00:37:59.390
+1,
+
+00:38:01.253 --> 00:38:03.916
+1, 1, 1,
+
+00:38:05.218 --> 00:38:07.601
+1, 0.
+
+00:38:11.626 --> 00:38:14.049
+Terminé la parte operativa, pero veo que
+
+00:38:16.292 --> 00:38:18.915
+este número, como les dije, no está
+normalizado.
+
+00:38:19.368 --> 00:38:25.057
+Por lo cual, para normalizarlo, tengo que
+multiplicarlo, o sea, correrlo 1 para la
+
+00:38:25.117 --> 00:38:27.721
+izquierda, por lo cual es multiplicarlo
+por menos 1.
+
+00:38:27.781 --> 00:38:40.340
+Esto es lo mismo que 1.110011110
+
+00:38:41.662 --> 00:38:43.485
+por 2 a la menos 1.
+
+00:38:45.355 --> 00:38:49.640
+Hice un shift hacia la izquierda,
+multiplicar por 2 a la menos tantos
+
+00:38:49.700 --> 00:38:52.184
+lugares que haya movido el número.
+
+00:38:54.126 --> 00:38:58.291
+Entonces el exponente que acá me había
+quedado menos 13, en realidad tengo que
+
+00:38:58.371 --> 00:39:02.737
+considerar este resultado de la
+
+00:39:04.439 --> 00:39:05.160
+normalización.
+
+00:39:05.820 --> 00:39:10.266
+Por lo cual si yo tenía como exponente el
+2 en base 10, al normalizar...
+
+00:39:18.262 --> 00:39:18.923
+Resulta
+
+00:39:21.266 --> 00:39:21.727
+que E
+
+00:39:24.190 --> 00:39:24.351
+es
+
+00:39:25.652 --> 00:39:25.913
+2
+
+00:39:27.134 --> 00:39:31.901
+en base 10 menos el exponente que está
+acá.
+
+00:39:32.242 --> 00:39:32.702
+Menos 1.
+
+00:39:33.083 --> 00:39:33.964
+Todo esto en base 10.
+
+00:39:35.406 --> 00:39:37.309
+Que es 1 en base 10.
+
+00:39:38.250 --> 00:39:43.257
+Que es la representación que yo tenía con
+5 dígitos en el exponente.
+
+00:39:43.405 --> 00:39:50.432
+0, 0, 0, 0, 1 en base 2.
+
+00:39:53.195 --> 00:39:59.481
+Espero que se haya entendido bien esto,
+que es que el exponente surgió de la
+
+00:39:59.561 --> 00:40:04.546
+operación aritmética, pero resulta que
+luego, al operar con las partes de las
+
+00:40:04.606 --> 00:40:09.531
+mantizas, resultó que el número quedó en
+una forma no normalizada.
+
+00:40:09.781 --> 00:40:13.745
+Entonces para normalizarlo tengo que hacer
+un corrimiento, eso implica la
+
+00:40:13.805 --> 00:40:14.546
+multiplicación
+
+00:40:16.107 --> 00:40:19.311
+por la base a un determinado exponente y
+lo tengo que tener en cuenta en la
+
+00:40:19.371 --> 00:40:20.352
+representación del número.
+
+00:40:21.513 --> 00:40:22.954
+Por lo cual el resultado,
+
+00:40:24.356 --> 00:40:29.501
+para finalizar el ejercicio, es el signo
+era positivo, por lo cual es 0,
+
+00:40:30.982 --> 00:40:36.708
+el exponente es 1, 0, 0, 0, 0, 1
+
+00:40:37.989 --> 00:40:39.771
+y la mantiza es la que empieza aquí.
+
+00:40:40.915 --> 00:40:41.576
+Dos unos,
+
+00:40:44.340 --> 00:40:45.000
+dos ceros,
+
+00:40:48.125 --> 00:40:49.006
+cinco unos y
+
+00:40:52.010 --> 00:41:06.109
+un cero.
+
+00:41:06.129 --> 00:41:06.209
+¿Sí?
+
+00:41:06.229 --> 00:41:06.990
+Este signo.
+
+00:41:10.042 --> 00:41:10.423
+Exponente.
+
+00:41:14.328 --> 00:41:19.976
+Y por último la mantiza.
+
+00:41:19.996 --> 00:41:24.302
+Y esa es la representación del resultado
+de la división del primer número sobre el
+
+00:41:24.363 --> 00:41:27.988
+segundo en el sistema de representación de
+punto flotante que nos proponía el
+
+00:41:28.028 --> 00:41:28.448
+ejercicio.
+
+00:41:28.909 --> 00:41:35.839
+Con un bit para el signo, cinco bit para
+el exponente y diez bit para la mantiza.
+
+00:41:35.879 --> 00:41:37.281
+Con esto terminamos el ejercicio.
+

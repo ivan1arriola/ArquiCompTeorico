@@ -1,0 +1,1895 @@
+WEBVTT
+
+00:00:00.925 --> 00:00:01.506
+Buenos días.
+
+00:00:02.287 --> 00:00:07.334
+Hoy vamos a ver el ejercicio 4 del
+práctico 9,
+
+00:00:09.477 --> 00:00:10.919
+que es lo siguiente.
+
+00:00:10.939 --> 00:00:15.025
+Se considera un árbol binario cuyo nodo es
+definido de la siguiente manera.
+
+00:00:16.286 --> 00:00:20.873
+Es una estructura de nodo que tiene un
+puntero a nodo izquierdo, un puntero a
+
+00:00:20.913 --> 00:00:21.634
+nodo derecho y un
+
+00:00:22.896 --> 00:00:24.638
+short con el número.
+
+00:00:26.491 --> 00:00:31.957
+donde izquierdo y derecho son los punteros
+a los dos subárboles del nodo.
+
+00:00:33.259 --> 00:00:35.461
+El árbol no tiene por qué estar
+balanceado.
+
+00:00:35.501 --> 00:00:41.868
+El valor nul en cualquiera de los nodos
+izquierdo o derecho
+
+00:00:43.150 --> 00:00:49.037
+indica que el nodo no tiene un sucesor por
+la correspondiente rama del árbol.
+
+00:00:49.177 --> 00:00:51.199
+Entonces, por ejemplo, en este ejemplito
+
+00:00:51.449 --> 00:00:56.837
+Si este es el nodo raíz, el nodo derecho
+tendría el valor nulo porque no hay.
+
+00:00:57.218 --> 00:00:59.181
+El nodo izquierdo apuntaría a este nodo.
+
+00:00:59.842 --> 00:01:02.286
+Ahora parado en este nodo, el nodo
+izquierdo apunta a este.
+
+00:01:02.306 --> 00:01:02.326
+Y
+
+00:01:04.730 --> 00:01:10.058
+en este nodo, tanto el nodo izquierdo como
+el derecho, ambos apuntan a nulo.
+
+00:01:11.800 --> 00:01:12.962
+Y así sucesivamente.
+
+00:01:16.688 --> 00:01:18.030
+La parte A.
+
+00:01:18.112 --> 00:01:19.674
+Nos pide lo siguiente.
+
+00:01:19.694 --> 00:01:24.861
+Escribir en un lenguaje de alto nivel una
+función recursiva que calcula la
+
+00:01:25.121 --> 00:01:29.006
+profundidad del árbol.
+
+00:01:29.047 --> 00:01:34.474
+La profundidad del árbol es el largo
+máximo de caminos entre la raíz y el nodo.
+
+00:01:34.494 --> 00:01:40.041
+O sea, un árbol que solo tiene una raíz
+
+00:01:41.523 --> 00:01:42.504
+tiene una profundidad
+
+00:01:43.846 --> 00:01:44.507
+cero.
+
+00:01:46.225 --> 00:01:47.927
+Un árbol que tiene
+
+00:01:49.650 --> 00:01:53.836
+dos niveles, como si fuera hasta acá
+cortado, tendría profundidad 1.
+
+00:01:54.116 --> 00:01:57.882
+Uno que tiene tres niveles tendría 3.
+
+00:01:58.042 --> 00:02:01.206
+Y este ejemplito tendría 2.
+
+00:02:01.387 --> 00:02:03.930
+Y este tendría 0 estar acá.
+
+00:02:04.411 --> 00:02:06.113
+1, 2, 3.
+
+00:02:06.614 --> 00:02:10.399
+O sea que la profundidad de este ejemplito
+sería 3.
+
+00:02:11.561 --> 00:02:12.182
+¿Bien?
+
+00:02:17.107 --> 00:02:18.910
+Bueno, así que la parte A nos pide
+
+00:02:20.532 --> 00:02:27.303
+eso.
+
+00:02:27.323 --> 00:02:29.867
+Así que me puedo definir una variable
+
+00:02:36.718 --> 00:02:40.764
+profundidad que me va a calcular donde voy
+a mantener la profundidad que haya
+
+00:02:40.784 --> 00:02:41.245
+calculado.
+
+00:02:41.325 --> 00:02:44.650
+Fíjense que el algoritmo lo que tengo que
+hacer básicamente es
+
+00:02:45.406 --> 00:02:50.773
+fijarme si estoy en un nodo válido,
+calcular la profundidad del nodo
+
+00:02:50.813 --> 00:02:55.158
+izquierdo, de la subrama izquierda y
+calcular la profundidad de la subrama
+
+00:02:55.238 --> 00:03:02.327
+derecha, tomar la mayor de las dos y a eso
+sumarle uno y ahí
+
+00:03:02.387 --> 00:03:04.069
+tendría la profundidad del árbol.
+
+00:03:04.129 --> 00:03:07.093
+Ese sería el algoritmo que voy a tratar de
+implementar.
+
+00:03:09.976 --> 00:03:14.041
+Entonces, para esta implementación voy a
+preguntar si el nodo en el cual estoy
+
+00:03:14.122 --> 00:03:15.223
+parado es nulo.
+
+00:03:15.243 --> 00:03:20.871
+Y si es nulo, voy a retornar como que
+fuera una profundidad menos uno.
+
+00:03:20.891 --> 00:03:23.634
+Y si no, voy a ir calculando
+
+00:03:25.297 --> 00:03:26.538
+recursivamente las profundidades.
+
+00:03:26.739 --> 00:03:29.442
+Así que voy a preguntar if
+
+00:03:31.465 --> 00:03:38.835
+árbol es igual... Bueno, en realidad sí es
+distinto de nulo...
+
+00:03:46.730 --> 00:03:47.871
+Si es distinto de nulo
+
+00:03:51.554 --> 00:03:55.458
+puedo asignar a esta variable prof la
+profundidad del nodo izquierdo
+
+00:04:01.983 --> 00:04:02.844
+de árbol
+
+00:04:06.527 --> 00:04:15.475
+en la rama izquierda.
+
+00:04:15.495 --> 00:04:15.775
+Puedo calcular
+
+00:04:17.408 --> 00:04:19.674
+la profundidad de la rama derecha
+
+00:04:31.205 --> 00:04:33.291
+árbol derecha
+
+00:04:36.663 --> 00:04:44.021
+Y si la profundidad derecha es mayor que
+
+00:04:44.101 --> 00:04:50.838
+la profundidad izquierda, que la tengo
+cargada en prof, en ese caso prof
+
+00:04:53.605 --> 00:04:54.587
+es igual a derecha.
+
+00:05:02.330 --> 00:05:06.055
+Y lo que dije del algoritmo es que una vez
+que calculo la profundidad de las dos
+
+00:05:06.135 --> 00:05:08.960
+subramas me quedo con el mayor y a eso le
+voy a sumar uno.
+
+00:05:09.240 --> 00:05:10.201
+Así que prof
+
+00:05:11.944 --> 00:05:12.344
+más más.
+
+00:05:14.648 --> 00:05:16.210
+Y eso es lo que retornaría.
+
+00:05:19.335 --> 00:05:23.480
+Si el árbol es nulo le doy un valor que me
+va a convenir.
+
+00:05:26.124 --> 00:05:28.708
+Que es darle el valor menos uno.
+
+00:05:34.443 --> 00:05:40.549
+y acá returnProf.
+
+00:05:40.569 --> 00:05:45.573
+Entonces veamos primero con este ejemplito
+a ver si este algoritmo está haciendo lo
+
+00:05:45.593 --> 00:05:46.094
+que yo quiero.
+
+00:05:47.515 --> 00:05:50.438
+Con este ejemplito que puse acá.
+
+00:05:50.458 --> 00:05:51.178
+Llama a la rutina
+
+00:05:52.740 --> 00:05:53.821
+pasándole la raíz.
+
+00:05:54.761 --> 00:05:55.662
+La raíz no es nula.
+
+00:05:56.703 --> 00:05:57.944
+Entonces entro por aquí,
+
+00:05:59.846 --> 00:06:00.106
+llama
+
+00:06:01.848 --> 00:06:03.049
+por la rama izquierda,
+
+00:06:06.083 --> 00:06:09.729
+Entro en la recursión, estoy otra vez
+ahora acá parado,
+
+00:06:12.393 --> 00:06:15.158
+no es nulo, llamo por la rama izquierda.
+
+00:06:18.503 --> 00:06:20.606
+Entro en la recursión, no es nulo,
+
+00:06:21.808 --> 00:06:23.311
+llamo por la rama izquierda,
+
+00:06:26.195 --> 00:06:26.696
+que es nulo,
+
+00:06:28.559 --> 00:06:30.943
+por lo tanto devuelve menos 1.
+
+00:06:33.117 --> 00:06:37.304
+Así que prof queda en esta llamada, prof
+queda con menos 1.
+
+00:06:38.486 --> 00:06:43.736
+Ahora llamo para la rama derecha que
+también es nulo, por lo tanto devuelve
+
+00:06:43.816 --> 00:06:44.277
+menos 1.
+
+00:06:45.939 --> 00:06:53.413
+Le suma 1 porque hace prof++, así que
+menos 1 más 1 me queda en 0, retorno 0.
+
+00:06:53.433 --> 00:06:54.294
+Así que acá
+
+00:06:55.576 --> 00:06:58.281
+calculo como que por acá viene con 0.
+
+00:06:59.341 --> 00:07:05.367
+sube de la recursión y prof en este punto
+de la recursión está con cero
+
+00:07:10.391 --> 00:07:13.374
+pero tiene que irse por esta rama así que
+va por la rama derecha a
+
+00:07:15.797 --> 00:07:21.002
+calcular la profundidad cuando llega en la
+rama derecha no es nulo va por la
+
+00:07:21.062 --> 00:07:25.686
+izquierda que si es nula así que acá le
+devuelve menos uno
+
+00:07:29.176 --> 00:07:32.341
+Va por la derecha, que no
+
+00:07:33.864 --> 00:07:36.188
+es nula, así que intenta nuevamente.
+
+00:07:36.268 --> 00:07:37.931
+Va por la izquierda, le da menos 1.
+
+00:07:41.136 --> 00:07:44.682
+Va por la derecha y le da también menos 1.
+
+00:07:46.224 --> 00:07:48.067
+Así que se queda con menos 1, pero le suma
+1
+
+00:07:49.269 --> 00:07:52.635
+más 1, así que prof de este le da 0
+también.
+
+00:07:54.353 --> 00:08:01.400
+retorna cero así que DER en esta llamada
+quedó con cero cero es mayor
+
+00:08:01.420 --> 00:08:08.207
+que menos uno así que PROF es igual a DER
+así que PROF queda con cero pero como hace
+
+00:08:08.307 --> 00:08:10.229
+PROF más más PROF queda con uno o
+
+00:08:11.710 --> 00:08:14.693
+sea que acá profundidad calculó como que
+tenía profundidad uno
+
+00:08:15.994 --> 00:08:19.778
+lo cual es cierto visto desde este punto
+como una raíz la profundidad acá es uno
+
+00:08:21.039 --> 00:08:23.702
+va para arriba queda DER
+
+00:08:24.762 --> 00:08:31.484
+Con 1, DER es mayor que PROF, así que PROF
+es igual a DER,
+
+00:08:31.986 --> 00:08:33.631
+así que PROF queda con 1.
+
+00:08:34.715 --> 00:08:37.303
+Pero como le suma 1, PROF queda con 2.
+
+00:08:39.916 --> 00:08:45.988
+En este punto, ahora sube para acá y queda
+prof igual a 2.
+
+00:08:46.008 --> 00:08:47.612
+Me falta calcular la rama derecha.
+
+00:08:47.632 --> 00:08:52.662
+Cuando va por la rama derecha está nulo,
+así que le devuelve menos 1.
+
+00:08:53.463 --> 00:08:54.766
+Así que esta va prof con 2,
+
+00:08:56.149 --> 00:09:00.658
+hace prof más más y le queda 3, que es el
+valor de la profundidad.
+
+00:09:01.820 --> 00:09:04.746
+Bien, así que el algoritmo parecería que
+está funcionando bien.
+
+00:09:05.507 --> 00:09:07.671
+Ahora, por lo menos en este ejemplito,
+probamos que anduvo bien.
+
+00:09:08.553 --> 00:09:10.537
+Vamos a pasar a la parte B.
+
+00:09:11.539 --> 00:09:13.843
+La parte B dice lo siguiente.
+
+00:09:15.065 --> 00:09:17.710
+Compilar la rutina en a Selmer de 8086.
+
+00:09:17.911 --> 00:09:21.718
+El programa llamador hace la siguiente
+invocación.
+
+00:09:22.424 --> 00:09:24.046
+Puyea el segmento del árbol.
+
+00:09:24.807 --> 00:09:26.328
+Puyea el desplazamiento del árbol.
+
+00:09:26.368 --> 00:09:29.112
+Esto está puesto entre comillas porque
+constantes no se pueden puyear.
+
+00:09:29.192 --> 00:09:33.156
+Pero vamos a suponer que de alguna manera
+se puyea el segmento y el desplazamiento.
+
+00:09:33.176 --> 00:09:34.898
+Se llama profundidad.
+
+00:09:34.918 --> 00:09:34.938
+Y
+
+00:09:36.320 --> 00:09:40.865
+luego se retira el parámetro de resultado
+del stack.
+
+00:09:42.146 --> 00:09:46.111
+O sea que el resultado se devuelve en el
+stack y los argumentos se deben retirar
+
+00:09:46.191 --> 00:09:46.692
+del stack.
+
+00:09:47.873 --> 00:09:50.676
+Se deben conservar todos los registros.
+
+00:09:51.685 --> 00:09:57.552
+Bien, entonces el primer detalle que en el
+alto nivel no lo vemos, pero ahora cuando
+
+00:09:57.612 --> 00:10:03.558
+empezamos a compilar lo estamos viendo, es
+que los nodos estos pueden estar en
+
+00:10:03.639 --> 00:10:04.720
+cualquier lugar de la memoria.
+
+00:10:04.780 --> 00:10:07.543
+No están confinados a un segmento en
+particular.
+
+00:10:08.064 --> 00:10:13.710
+Por lo tanto, un puntero a uno de estos
+nodos requiere dos palabras, 4 bytes.
+
+00:10:13.994 --> 00:10:20.503
+Dos bytes para el segmento y dos bytes
+para el desplazamiento.
+
+00:10:21.865 --> 00:10:23.547
+O sea que en el bajo nivel,
+
+00:10:25.890 --> 00:10:30.596
+este puntero a nodo izquierdo se compone
+de un offset
+
+00:10:36.104 --> 00:10:38.087
+y de un segmento.
+
+00:10:41.371 --> 00:10:42.853
+Y lo mismo este nodo.
+
+00:10:51.119 --> 00:10:53.202
+Así que en la estructura de memoria
+
+00:10:54.604 --> 00:10:55.245
+para un nodo,
+
+00:10:59.250 --> 00:11:01.774
+esta es la memoria y por acá están las
+direcciones altas y
+
+00:11:03.336 --> 00:11:04.557
+por acá las direcciones bajas.
+
+00:11:04.597 --> 00:11:07.341
+Si tengo un nodo por acá,
+
+00:11:10.165 --> 00:11:12.408
+lo primero que va a estar es el
+desplazamiento del
+
+00:11:17.956 --> 00:11:19.658
+subnodo izquierdo.
+
+00:11:19.874 --> 00:11:21.176
+luego va el segmento
+
+00:11:24.840 --> 00:11:31.528
+izquierdo luego va el desplazamiento
+derecho
+
+00:11:33.090 --> 00:11:39.878
+y luego va el segmento derecho y recién
+después va
+
+00:11:40.479 --> 00:11:41.300
+el dato
+
+00:11:44.904 --> 00:11:47.147
+y todo esto es un nodo
+
+00:11:50.080 --> 00:11:52.224
+¿Bien?
+
+00:11:52.244 --> 00:11:56.553
+Así que yo voy a tomar esta convención que
+en memoria el nodo va primero el
+
+00:11:56.593 --> 00:12:00.601
+desplazamiento del nodo izquierdo, luego
+el segmento, desplazamiento del nodo
+
+00:12:00.721 --> 00:12:05.030
+derecho, segmento del nodo derecho y
+recién después va el número que no lo voy
+
+00:12:05.050 --> 00:12:05.871
+a usar en este problema.
+
+00:12:07.074 --> 00:12:11.262
+Y bueno, lo otro importante para esta
+rutina, profundidad...
+
+00:12:19.139 --> 00:12:25.887
+es que me piden que mantenga todos los...
+conservar todos los registros.
+
+00:12:27.850 --> 00:12:34.678
+Entonces no puedo sobrescribir ningún
+registro sin antes respaldarlo en algún
+
+00:12:34.718 --> 00:12:34.939
+lugar.
+
+00:12:34.959 --> 00:12:40.686
+Y como es una rutina recursiva, el lugar
+más adecuado para respaldar los registros
+
+00:12:40.706 --> 00:12:42.989
+que estoy trabajando es el stack.
+
+00:12:43.730 --> 00:12:46.233
+Bien.
+
+00:12:46.253 --> 00:12:48.876
+Y entonces para eso voy a usar BP.
+
+00:12:48.974 --> 00:12:56.004
+para poder pinchar una ubicación del stack
+y a partir de ahí poder acceder
+
+00:12:56.024 --> 00:12:56.945
+a los datos que están
+
+00:12:58.407 --> 00:13:00.090
+en el stack, a los parámetros que quiero.
+
+00:13:00.751 --> 00:13:04.376
+Entonces, de vuelta, si yo tengo acá mi
+mapita de memoria,
+
+00:13:06.659 --> 00:13:08.061
+con las direcciones altas por acá,
+
+00:13:10.244 --> 00:13:11.326
+las direcciones bajas por acá,
+
+00:13:13.449 --> 00:13:17.935
+por algún lugar está el stack, por acá
+vamos a suponer,
+
+00:13:18.927 --> 00:13:19.748
+Cuando me llaman
+
+00:13:22.152 --> 00:13:23.995
+colocan primero el segmento.
+
+00:13:24.015 --> 00:13:29.524
+Luego
+
+00:13:30.947 --> 00:13:32.329
+hacen push del desplazamiento.
+
+00:13:32.349 --> 00:13:32.369
+Y
+
+00:13:36.195 --> 00:13:36.936
+luego hacen el call.
+
+00:13:37.257 --> 00:13:40.362
+Así que por acá queda la dirección de
+retorno.
+
+00:13:47.952 --> 00:13:49.796
+Bien, entonces
+
+00:13:51.219 --> 00:13:53.964
+la gracia es usar BP
+
+00:13:55.407 --> 00:13:57.011
+que con él yo puedo
+
+00:13:58.734 --> 00:14:05.248
+pinchar una ubicación del stack y acceder
+a los parámetros sin perder el valor de
+
+00:14:05.288 --> 00:14:07.412
+los registros porque los voy a respaldar.
+
+00:14:09.502 --> 00:14:14.308
+Entonces, lo que hacemos, lo primero que
+tenemos que hacer para poder preservar
+
+00:14:14.428 --> 00:14:19.334
+todo y de todas maneras poder acceder a
+estos datos, es preservar justamente BP,
+
+00:14:19.894 --> 00:14:20.835
+que lo voy a modificar.
+
+00:14:21.576 --> 00:14:26.962
+Así que hago push BP.
+
+00:14:27.944 --> 00:14:28.544
+Así que por acá.
+
+00:14:35.953 --> 00:14:36.734
+Pusheo a BP.
+
+00:14:37.355 --> 00:14:39.357
+En ese momento, el stack pointer...
+
+00:14:39.944 --> 00:14:40.966
+está apuntando a
+
+00:14:43.069 --> 00:14:44.791
+el contenido de
+
+00:14:46.153 --> 00:14:46.434
+BP.
+
+00:14:47.696 --> 00:14:50.059
+¿Sí?
+
+00:14:50.079 --> 00:14:51.121
+Que no me interesa cuál es.
+
+00:14:51.501 --> 00:14:52.763
+Yo lo guardé acá para preservarlo.
+
+00:14:52.843 --> 00:14:56.529
+Lo que quiero hacer ahora es sobreescribir
+BP para, justamente,
+
+00:14:58.452 --> 00:15:01.957
+quiero que BP quede pinchado en este lugar
+del stack.
+
+00:15:02.197 --> 00:15:05.382
+Así tengo un lugar conocido de donde puedo
+tener los datos.
+
+00:15:06.424 --> 00:15:06.944
+Entonces hago mov
+
+00:15:08.887 --> 00:15:09.428
+BP
+
+00:15:10.572 --> 00:15:16.726
+o sea cargo el contenido del stack pointer
+en el base pointer y ahora
+
+00:15:17.829 --> 00:15:21.898
+primero lo había respaldado y ahora lo
+sobre escribo con el valor de SP entonces
+
+00:15:21.938 --> 00:15:28.513
+ahora yo sé que si accedo a la posición de
+memoria apuntada por BP el stack segment
+
+00:15:29.033 --> 00:15:33.619
+apuntando al desplazamiento BP, eso me da
+el contenido del viejo BP.
+
+00:15:34.380 --> 00:15:38.165
+Si lo hago BP más 2, me da la dirección de
+retorno.
+
+00:15:38.625 --> 00:15:39.947
+El contenido es la dirección de retorno.
+
+00:15:40.328 --> 00:15:46.055
+BP más 4 es el desplazamiento del árbol y
+BP más 6 es el segmento.
+
+00:15:46.936 --> 00:15:47.617
+Entonces ahora,
+
+00:15:49.259 --> 00:15:50.301
+por acá dejo un espacio
+
+00:15:51.602 --> 00:15:52.223
+para...
+
+00:15:55.797 --> 00:15:58.640
+hacer todos los push que vaya requiriendo
+hacer.
+
+00:15:58.741 --> 00:16:02.365
+O sea, cada vez que modifica algún
+registro, antes tengo que asegurarme de
+
+00:16:02.425 --> 00:16:08.973
+haberlo guardado en el stack para poder
+recuperarlo y que no se sobrescriban los
+
+00:16:09.053 --> 00:16:10.515
+registros, que es lo que me pide la letra.
+
+00:16:13.358 --> 00:16:17.423
+Así que por acá dejo eso y vamos viendo,
+dependiendo de cuál es uso, cuáles voy
+
+00:16:17.443 --> 00:16:17.843
+agregando.
+
+00:16:17.883 --> 00:16:20.927
+A medida que vaya usando registros, voy a
+ir haciendo push acá.
+
+00:16:23.776 --> 00:16:24.837
+bien entonces
+
+00:16:26.579 --> 00:16:33.528
+puedo ir cargando lo primero que hacer es
+ver si árbol no es nulo y
+
+00:16:33.608 --> 00:16:37.493
+árbol me lo pasaron por parámetro así que
+en BP
+
+00:16:39.896 --> 00:16:41.798
+más 4 está el desplazamiento y BP
+
+00:16:43.240 --> 00:16:46.324
+más 6 está el segmento cargo
+
+00:16:49.426 --> 00:16:53.591
+En uno de los registros que después puedo
+direccionar a memoria, como BP ya lo estoy
+
+00:16:53.611 --> 00:16:58.518
+usando para direccionar al stack, el otro
+base que me sirve en general usar va a ser
+
+00:16:58.558 --> 00:16:59.039
+BX.
+
+00:17:00.901 --> 00:17:05.667
+Así que en BX cargo el contenido de BP
+
+00:17:07.009 --> 00:17:07.930
+más 4.
+
+00:17:11.054 --> 00:17:16.902
+Así que BX tiene el desplazamiento del
+árbol, del nodo donde estoy parado.
+
+00:17:17.894 --> 00:17:29.392
+Ahora
+
+00:17:29.452 --> 00:17:30.053
+tendría que
+
+00:17:31.295 --> 00:17:32.597
+cargar el segmento.
+
+00:17:33.379 --> 00:17:39.709
+Entonces por ahora lo voy a cargar a un
+registro temporal a X.
+
+00:17:40.290 --> 00:17:45.538
+Ahí voy a cargar el contenido de BP más 6,
+que es el segmento.
+
+00:17:47.003 --> 00:17:52.571
+y lo cargo en AX, porque yo tengo que
+preguntar si el árbol no es nulo, porque
+
+00:17:52.632 --> 00:17:56.357
+si es nulo tengo que poner profundidad
+menos 1 y retornar.
+
+00:17:58.941 --> 00:18:00.163
+Ahora, nulo
+
+00:18:02.927 --> 00:18:08.956
+en este caso, como cada nodo tengo que
+darle segmento y desplazamiento, nulo es
+
+00:18:09.097 --> 00:18:10.699
+que tanto
+
+00:18:11.067 --> 00:18:15.533
+El desplazamiento como el segmento que me
+pasaron sean los dos nulos.
+
+00:18:15.854 --> 00:18:19.579
+Los dos tienen que valer cero para que yo
+considere que el nodo es nulo.
+
+00:18:20.140 --> 00:18:23.905
+Entonces eso, por ejemplo, lo puedo hacer
+con un
+
+00:18:26.830 --> 00:18:27.030
+OR.
+
+00:18:28.031 --> 00:18:28.853
+Voy a cargar primero
+
+00:18:33.419 --> 00:18:34.861
+el... Ya lo cargo para tenerlo.
+
+00:18:34.881 --> 00:18:36.163
+MOVDS...
+
+00:18:37.831 --> 00:18:43.238
+con AX, así que en DS voy a usarlo para
+poder direccionar el árbol.
+
+00:18:43.258 --> 00:18:46.663
+Es el segmento del árbol.
+
+00:18:52.231 --> 00:18:54.474
+Así que por ahora voy usando
+
+00:18:56.096 --> 00:18:57.778
+AX, BX y DS.
+
+00:18:57.979 --> 00:18:59.721
+Esos los tendría que pushear acá.
+
+00:19:03.903 --> 00:19:08.948
+Entonces ahora si quiero saber que tanto
+AX como BX sean los dos nulos puedo hacer
+
+00:19:09.048 --> 00:19:12.192
+un OR por AX, BX
+
+00:19:14.974 --> 00:19:21.161
+y esto me va a prender la flag de Z si los
+dos son nulos.
+
+00:19:21.761 --> 00:19:22.582
+Bien?
+
+00:19:22.602 --> 00:19:23.583
+Si los dos valen cero.
+
+00:19:25.666 --> 00:19:31.952
+Así que lo que puedo hacer es hacer por
+acá un SHAMP Z al fin
+
+00:19:33.957 --> 00:19:38.001
+Que el fin lo que va a hacer es recuperar,
+guardar todo
+
+00:19:39.642 --> 00:19:42.965
+el resultado final, el "-1", ponerlo en el
+stack,
+
+00:19:44.166 --> 00:19:45.827
+recuperar todo el contexto y terminar.
+
+00:19:46.768 --> 00:19:49.290
+Ahora, ¿cómo sé cuál va a ser el "-1"?
+
+00:19:49.851 --> 00:19:53.894
+Porque le voy a cargar el valor, voy a
+decir que en AX voy a ir guardando la
+
+00:19:54.075 --> 00:19:54.575
+profundidad.
+
+00:19:55.216 --> 00:19:57.378
+O sea que shortProf va a ser AX.
+
+00:19:58.078 --> 00:20:02.462
+Entonces puedo poner acá, mod AX, "-1".
+
+00:20:03.927 --> 00:20:06.089
+Y es importante acá notar que
+
+00:20:07.310 --> 00:20:10.854
+OR modifica las flags, pero MOV no
+modifica las flags.
+
+00:20:11.054 --> 00:20:16.620
+Así que este salto condicional en realidad
+está testeando la condición que se calculó
+
+00:20:16.640 --> 00:20:17.420
+en este OR.
+
+00:20:18.001 --> 00:20:19.062
+O sea que va a saltar a
+
+00:20:20.363 --> 00:20:25.789
+fin si tanto AX como BX en este momento
+valían los dos cero.
+
+00:20:26.609 --> 00:20:30.633
+Y no importa que yo acá en el medio haya
+cargado AX con menos uno.
+
+00:20:31.915 --> 00:20:33.276
+¿Bien?
+
+00:20:34.471 --> 00:20:39.035
+Bueno, si no estoy ahí, en el fin, o sea
+que esto básicamente compiló.
+
+00:20:39.716 --> 00:20:43.299
+Si el árbol es nulo, prof vale menos uno.
+
+00:20:44.340 --> 00:20:45.300
+AX es igual a prof.
+
+00:20:51.326 --> 00:20:54.709
+Y el fin es algo que tengo que escribir al
+final.
+
+00:20:56.350 --> 00:20:56.670
+Si no,
+
+00:20:58.152 --> 00:21:01.515
+tengo que hacer la primera llamada
+recursiva.
+
+00:21:01.935 --> 00:21:04.157
+La primera llamada recursiva tiene que
+
+00:21:05.335 --> 00:21:05.876
+llamar a
+
+00:21:07.217 --> 00:21:09.740
+profundidad del nodo izquierdo del árbol.
+
+00:21:10.161 --> 00:21:10.321
+Y
+
+00:21:12.624 --> 00:21:14.626
+la forma de llamar es la que habíamos
+visto acá.
+
+00:21:14.666 --> 00:21:18.130
+Primero tengo que pujar el segmento, luego
+el desplazamiento y después llamar a
+
+00:21:18.230 --> 00:21:18.691
+profundidad.
+
+00:21:19.892 --> 00:21:20.292
+Así que
+
+00:21:21.814 --> 00:21:24.578
+yo ya tengo ahora en DS2.bx el
+
+00:21:27.261 --> 00:21:28.202
+comienzo del nodo.
+
+00:21:28.482 --> 00:21:29.603
+Acá.
+
+00:21:29.623 --> 00:21:31.005
+Del nodo donde estoy parado.
+
+00:21:32.150 --> 00:21:35.214
+así que si tengo que pushear primero el
+segmento de
+
+00:21:36.496 --> 00:21:37.617
+izquierdo sería
+
+00:21:39.339 --> 00:21:39.660
+push
+
+00:21:43.705 --> 00:21:43.845
+de
+
+00:21:45.447 --> 00:21:45.487
+bx
+
+00:21:50.213 --> 00:21:52.537
+más 2
+
+00:21:55.821 --> 00:21:56.522
+o sea voy
+
+00:21:57.743 --> 00:21:59.085
+al contenido
+
+00:21:59.605 --> 00:22:06.793
+apuntado por DS dos puntos BX más dos eso
+me da el segmento del sub árbol izquierdo
+
+00:22:06.813 --> 00:22:08.695
+y eso es lo que pusheo y
+
+00:22:13.139 --> 00:22:17.704
+lo mando al stack y ahora pusheo el
+desplazamiento push
+
+00:22:19.526 --> 00:22:20.007
+BX
+
+00:22:21.388 --> 00:22:22.569
+y hago la llamada recursiva
+
+00:22:23.931 --> 00:22:24.151
+col
+
+00:22:27.174 --> 00:22:27.975
+profundidad
+
+00:22:36.376 --> 00:22:42.804
+A la vuelta de esa llamada recursiva, en
+el stack voy a tener el resultado de la
+
+00:22:42.864 --> 00:22:44.346
+profundidad del subárbol izquierdo.
+
+00:22:45.047 --> 00:22:48.311
+Y mi código lo que desee es dejarlo en la
+variable prof.
+
+00:22:48.531 --> 00:22:52.336
+Y yo comenté por acá arriba que voy a usar
+ax para prof.
+
+00:22:52.356 --> 00:22:53.337
+Así que hago pop
+
+00:22:55.720 --> 00:22:56.221
+ax.
+
+00:22:59.825 --> 00:23:04.611
+Y ahora, entonces, esto ax es igual a...
+
+00:23:05.249 --> 00:23:12.279
+y profundidad árbol izquierdo.
+
+00:23:12.299 --> 00:23:17.086
+Profundidad de árbol izquierdo.
+
+00:23:19.790 --> 00:23:25.338
+Ahora tengo que hacer la llamada, la
+segunda llamada recursiva, la que va por
+
+00:23:25.398 --> 00:23:29.704
+el subárbol derecho, que es muy parecido a
+esto, solo que ahora
+
+00:23:30.848 --> 00:23:36.578
+tengo que apuntar acá y acá, perdón,
+pushear el segmento y el desplazamiento
+
+00:23:36.618 --> 00:23:39.143
+del nodo derecho.
+
+00:23:39.163 --> 00:23:40.024
+Así que
+
+00:23:41.788 --> 00:23:42.429
+hago push
+
+00:23:45.274 --> 00:23:47.558
+bx más 6
+
+00:23:47.774 --> 00:23:55.023
+porque DS2.bx es acá, DS2.bx más 2 era el
+segmento,
+
+00:23:55.063 --> 00:23:59.929
+más 4 es el desplazamiento derecho, más 6
+es el segmento derecho.
+
+00:24:00.570 --> 00:24:03.574
+Así que puyeo el segmento derecho,
+
+00:24:06.758 --> 00:24:09.441
+puyeo el desplazamiento derecho y
+
+00:24:12.826 --> 00:24:14.608
+hago la segunda llamada recursiva.
+
+00:24:18.233 --> 00:24:27.130
+con profundidad.
+
+00:24:30.957 --> 00:24:32.420
+Ahora el programa sigue por acá.
+
+00:24:34.484 --> 00:24:37.409
+A la vuelta de la segunda llamada
+recursiva tengo que cargarlo en una
+
+00:24:37.489 --> 00:24:39.533
+variable derecha.
+
+00:24:42.854 --> 00:24:48.642
+Y ya no voy a usar más el nodo donde
+estaba parado, así que puedo usar BX para
+
+00:24:48.702 --> 00:24:48.903
+eso.
+
+00:24:49.904 --> 00:24:50.245
+Así que
+
+00:24:51.827 --> 00:24:52.288
+puedo hacer
+
+00:24:53.850 --> 00:24:54.110
+POP
+
+00:24:56.093 --> 00:24:56.574
+BX.
+
+00:24:56.854 --> 00:24:57.255
+Y esto
+
+00:24:58.577 --> 00:24:58.717
+es
+
+00:25:00.720 --> 00:25:01.922
+BX es igual a
+
+00:25:04.605 --> 00:25:05.727
+profundidad
+
+00:25:08.010 --> 00:25:09.132
+de árbol derecho.
+
+00:25:14.360 --> 00:25:16.542
+Bien, ahora puedo comparar
+
+00:25:22.869 --> 00:25:29.396
+BX con AX y eso está ahí comparando
+derecho con profundidad, con izquierdo.
+
+00:25:31.739 --> 00:25:31.839
+Y
+
+00:25:34.762 --> 00:25:37.925
+si es menor o igual,
+
+00:25:39.467 --> 00:25:43.371
+less or equal JLE a ELSE.
+
+00:25:52.683 --> 00:25:58.372
+Y acá, si no, es porque tengo que cargar
+profundidad, que lo tengo en AX, con el
+
+00:25:58.412 --> 00:26:01.076
+valor que tiene derecho, que es BX.
+
+00:26:01.297 --> 00:26:01.657
+Así que
+
+00:26:08.047 --> 00:26:08.288
+MOV AX, BX.
+
+00:26:08.308 --> 00:26:11.433
+Acá tendría ELSE.
+
+00:26:11.453 --> 00:26:15.900
+Pero en realidad...
+
+00:26:15.920 --> 00:26:17.863
+Ahora acá, en esta etiqueta ELSE...
+
+00:26:19.143 --> 00:26:25.292
+tanto se tome como no se tome, tengo que
+sumarle uno a profundidad, o sea, INC a X.
+
+00:26:30.120 --> 00:26:32.804
+Y esto está compilando la parte que dice
+PROF
+
+00:26:35.107 --> 00:26:38.092
+más más.
+
+00:26:38.112 --> 00:26:38.232
+¿Bien?
+
+00:26:38.252 --> 00:26:40.275
+Así que ahora tendría que retornar PROF.
+
+00:26:41.738 --> 00:26:46.585
+Tanto el paso base, que es este,
+
+00:26:47.510 --> 00:26:51.537
+que pone prof en ax con el valor menos 1
+va a fin
+
+00:26:52.740 --> 00:26:58.791
+como el paso recursivo que una vez que
+termina la recursión tiene en ax prof
+
+00:27:00.394 --> 00:27:01.396
+es lo que tengo que ahora que
+
+00:27:02.778 --> 00:27:03.700
+poner en el stack
+
+00:27:05.002 --> 00:27:08.168
+así que acá viene fin entonces ahora
+volvemos
+
+00:27:09.059 --> 00:27:14.246
+a ver cuántos parámetros me pasaron cuando
+me llamaron y cuántos tengo que devolver,
+
+00:27:14.487 --> 00:27:19.153
+porque me piden que retire los parámetros
+del stack, pero que guarde el resultado
+
+00:27:19.193 --> 00:27:20.455
+también en el stack.
+
+00:27:20.956 --> 00:27:24.341
+A mí me pasaron dos parámetros por stack,
+el segmento y el desplazamiento.
+
+00:27:25.382 --> 00:27:25.482
+Y
+
+00:27:27.726 --> 00:27:31.571
+cuando retorno voy a devolver un único
+parámetro, que es la profundidad.
+
+00:27:32.993 --> 00:27:34.696
+O sea que lo que yo quiero
+
+00:27:36.779 --> 00:27:37.800
+que ocurra
+
+00:27:43.923 --> 00:27:45.825
+es que acá quede la profundidad
+
+00:27:50.911 --> 00:27:52.913
+que acá quede la dirección de retorno y
+
+00:27:57.859 --> 00:28:01.283
+que el stack pointer quede acá para que
+cuando haga ret
+
+00:28:03.706 --> 00:28:08.912
+se retorne de la llamada recursiva y quede
+solamente en el stack la profundidad.
+
+00:28:09.593 --> 00:28:10.213
+Bien.
+
+00:28:10.233 --> 00:28:11.635
+Entonces para hacer eso
+
+00:28:12.374 --> 00:28:16.340
+Lo que tengo que hacer primero es colocar
+el resultado acá.
+
+00:28:17.302 --> 00:28:21.468
+Que es donde estaba el segmento tengo que
+poner la profundidad.
+
+00:28:21.508 --> 00:28:26.737
+El segmento estaba en BP más 6 y la
+profundidad la tengo en AX.
+
+00:28:27.017 --> 00:28:33.808
+Así que si yo pongo MOV BP
+
+00:28:34.950 --> 00:28:38.415
+más 6 coma AX estoy...
+
+00:28:39.425 --> 00:28:44.169
+poniendo a la profundidad el resultado en
+el stack, en el lugar correcto del stack.
+
+00:28:44.810 --> 00:28:48.513
+Ahora lo que tengo que hacer es mover la
+dirección de retorno.
+
+00:28:48.553 --> 00:28:53.477
+La dirección de retorno,
+
+00:28:54.998 --> 00:29:01.004
+que está acá, la quiero llevar, está en BP
+más 2, la quiero llevar a BP más 4.
+
+00:29:02.185 --> 00:29:04.266
+Entonces para eso uso dos instrucciones.
+
+00:29:06.508 --> 00:29:08.470
+MOV AX, coma,
+
+00:29:09.952 --> 00:29:14.677
+bp más 4 con eso en ax tengo la dirección
+de retorno
+
+00:29:16.538 --> 00:29:17.739
+ax es igual a dir
+
+00:29:19.801 --> 00:29:23.125
+ret y ahora muevo eso
+
+00:29:26.047 --> 00:29:27.929
+perdón, bp más 2
+
+00:29:30.852 --> 00:29:37.578
+muevo ax, bp más 2 carga la dirección de
+retorno que está en bp más 2 y la
+
+00:29:39.140 --> 00:29:39.300
+ponen ax
+
+00:29:39.449 --> 00:29:41.452
+Y esto lo guardo en BP más 4.
+
+00:29:41.472 --> 00:29:46.178
+O sea, donde estaba el desplazamiento, que
+ya no lo preciso, voy a poner la dirección
+
+00:29:46.218 --> 00:29:46.759
+de retorno.
+
+00:29:46.839 --> 00:29:52.407
+Entonces voy a poner acá BP más 4 coma AX.
+
+00:29:56.372 --> 00:29:57.173
+Bien.
+
+00:29:57.193 --> 00:29:57.634
+Y ahora,
+
+00:29:59.036 --> 00:30:01.079
+ya casi casi que terminé.
+
+00:30:01.099 --> 00:30:03.482
+Me falta acomodar el stack.
+
+00:30:03.817 --> 00:30:07.461
+y toda la parte del contexto, que todavía
+no lo guardé, dije que acá dejaba el
+
+00:30:07.501 --> 00:30:10.644
+espacio y que lo tendría que recuperar al
+final.
+
+00:30:10.664 --> 00:30:13.046
+Entonces tengo que verificar ahora qué
+registros usé.
+
+00:30:13.567 --> 00:30:14.408
+Y en esta rutina,
+
+00:30:16.470 --> 00:30:18.992
+bueno, usé BP, pero que ya lo pushé acá al
+principio.
+
+00:30:20.534 --> 00:30:24.218
+Después usé BX, AX y DS.
+
+00:30:25.359 --> 00:30:26.040
+Y ninguno más.
+
+00:30:26.921 --> 00:30:28.062
+Después siempre usé los mismos.
+
+00:30:28.863 --> 00:30:29.283
+Así que,
+
+00:30:33.107 --> 00:30:33.267
+push AX,
+
+00:30:35.930 --> 00:30:42.879
+push bx push bs son los tres registros que
+
+00:30:42.959 --> 00:30:43.440
+modifique
+
+00:30:49.027 --> 00:30:55.375
+así que completando esto cuando yo entraba
+en la rutina después de pushear bp al
+
+00:30:55.435 --> 00:31:01.703
+final lo que terminé haciendo fue
+respaldando ax respaldando bx y
+
+00:31:01.763 --> 00:31:03.085
+respaldando bs
+
+00:31:05.377 --> 00:31:13.648
+Y el stack pointer está acá.
+
+00:31:13.668 --> 00:31:15.230
+Así que lo que hago ahora es ir para
+atrás.
+
+00:31:15.450 --> 00:31:19.135
+Empiezo a recuperar el contexto que fui
+respaldando.
+
+00:31:19.195 --> 00:31:20.457
+Así que hago pop
+
+00:31:21.698 --> 00:31:22.159
+ds
+
+00:31:25.243 --> 00:31:28.427
+y ahora el stack pointer apunta acá.
+
+00:31:28.447 --> 00:31:30.089
+pop bx
+
+00:31:31.871 --> 00:31:34.275
+y ahora el stack pointer apunta acá.
+
+00:31:34.295 --> 00:31:34.675
+pop
+
+00:31:36.528 --> 00:31:40.253
+ax y ahora el stack pointer apunta acá
+
+00:31:41.615 --> 00:31:41.875
+pop
+
+00:31:44.819 --> 00:31:45.099
+bp
+
+00:31:47.242 --> 00:31:53.430
+y ahí recuperé todo el contexto que había
+modificado y ahora el stack pointer me
+
+00:31:53.510 --> 00:31:54.492
+quedó apuntando acá
+
+00:31:57.115 --> 00:32:00.940
+pero lo que yo quería al final no era que
+me quede apuntando ahí sino que me quede
+
+00:32:00.980 --> 00:32:04.645
+apuntando acá entonces para eso
+
+00:32:05.333 --> 00:32:06.855
+Simplemente hago ADD
+
+00:32:08.698 --> 00:32:15.589
+SP,2, le sumo dos lugares al SP, que
+estaba acá, y lo dejo apuntando arriba.
+
+00:32:16.550 --> 00:32:20.737
+Y ahora sí, SP está apuntando a la
+dirección de retorno, que era lo que
+
+00:32:20.777 --> 00:32:21.097
+quería.
+
+00:32:22.179 --> 00:32:25.384
+Así que estoy en condiciones de hacer RET
+y terminar.
+
+00:32:25.925 --> 00:32:29.911
+Y lo único que dejo en el stack es la
+profundidad que calculé.
+
+00:32:30.873 --> 00:32:33.737
+Así que acá termino el programa
+poniendo...
+
+00:32:35.050 --> 00:32:43.380
+profundidad en P.
+
+00:32:43.400 --> 00:32:45.482
+Bien.
+
+00:32:45.502 --> 00:32:48.165
+Y con esto terminé de compilar esta
+rutina.
+
+00:32:49.206 --> 00:32:53.111
+Ahora vamos a la parte C, que dice lo
+siguiente.
+
+00:32:54.312 --> 00:33:00.540
+Calcular el tamaño del stack necesario en
+el peor caso para un árbol con N nodos.
+
+00:33:01.501 --> 00:33:02.562
+Bien.
+
+00:33:02.582 --> 00:33:03.403
+Entonces,
+
+00:33:04.345 --> 00:33:11.002
+Para calcular el consumo de stack de las
+rutinas recursivas
+
+00:33:12.927 --> 00:33:14.170
+tengo que hacer dos cosas.
+
+00:33:16.883 --> 00:33:19.926
+Tengo que, primero, saber cómo es la
+topología, en
+
+00:33:21.348 --> 00:33:24.731
+este caso del árbol, que hace que consuma
+más stack
+
+00:33:27.134 --> 00:33:27.695
+este programa.
+
+00:33:27.735 --> 00:33:34.142
+Y después calcular cuánto consumo en cada
+paso recursivo y cuánto consumo en el paso
+
+00:33:34.162 --> 00:33:34.582
+base.
+
+00:33:36.024 --> 00:33:42.851
+Sobre la topología, en este caso, no nos
+piden demostrarlo, pero se ve que
+
+00:33:43.812 --> 00:33:45.574
+si yo tengo n nodos,
+
+00:33:46.111 --> 00:33:52.444
+En realidad a mí voy a tener más
+recursiones si siempre tengo un solo hijo
+
+00:33:53.366 --> 00:33:54.588
+en cada uno de los nodos.
+
+00:33:54.769 --> 00:34:02.284
+O sea, este arbolito que tengo acá no
+sería un peor caso para 1, 2, 3, 4, 5
+
+00:34:02.304 --> 00:34:02.805
+nodos.
+
+00:34:03.406 --> 00:34:06.853
+Un peor caso para 5 nodos sería algo que
+siempre tiene...
+
+00:34:09.483 --> 00:34:12.686
+un solo hijo en cada uno de los nodos.
+
+00:34:13.267 --> 00:34:14.268
+Uno, dos, tres, cuatro, cinco.
+
+00:34:14.689 --> 00:34:16.070
+O sea que generan una lista.
+
+00:34:17.211 --> 00:34:20.375
+Puede ser una lista por izquierda, una
+lista por derecha o una lista que va y
+
+00:34:20.415 --> 00:34:25.040
+viene en este caso porque por cómo hice el
+ejercicio no depende en este caso del
+
+00:34:25.120 --> 00:34:25.961
+camino que tome.
+
+00:34:27.242 --> 00:34:31.747
+Lo que sí depende es de cuántas
+recursiones hago entonces que generen una
+
+00:34:31.807 --> 00:34:32.127
+lista.
+
+00:34:33.449 --> 00:34:36.452
+Para calcular el paso base
+
+00:34:37.107 --> 00:34:44.164
+Lo que tengo que hacer es suponer que
+justamente estoy en el caso donde el nodo
+
+00:34:44.445 --> 00:34:46.309
+era nulo, que era el paso base, y
+
+00:34:47.773 --> 00:34:49.517
+calcular cuánto consumo de stack tengo.
+
+00:34:49.998 --> 00:34:52.905
+Entonces, tengo...
+
+00:35:01.053 --> 00:35:08.441
+que pusheo el segmento del árbol, que
+pusheo el desplazamiento,
+
+00:35:08.481 --> 00:35:14.427
+tengo la dirección de retorno porque
+guardo la profundidad y empiezo a correr
+
+00:35:14.487 --> 00:35:17.891
+mi programa y voy a suponer que estoy en
+un paso base.
+
+00:35:19.332 --> 00:35:21.995
+Así que hago estos tres push, AX, BX y DS.
+
+00:35:24.057 --> 00:35:25.779
+BP, AX, BX y DS.
+
+00:35:25.839 --> 00:35:29.423
+Así que pusheo BP, AX, BX y DS.
+
+00:35:29.605 --> 00:35:34.191
+Hago estas operaciones y cuando hago este
+OR los dos eran nulos, BX y AX eran nulos,
+
+00:35:34.231 --> 00:35:37.756
+por lo tanto estoy en el paso base y salto
+a fin.
+
+00:35:37.796 --> 00:35:44.405
+Acá no consumo más stack, acá a fin,
+simplemente acomodo y recupero.
+
+00:35:44.726 --> 00:35:51.635
+Por lo tanto, el consumo del paso base son
+4 bytes
+
+00:35:52.757 --> 00:35:55.140
+por los dos parámetros que se pasan,
+
+00:35:58.411 --> 00:36:06.879
+así que vamos a poner acá paso base 4
+
+00:36:07.219 --> 00:36:09.101
+bytes de parámetros
+
+00:36:15.868 --> 00:36:23.675
+2 bytes de la dirección de retorno y 2,
+
+00:36:25.757 --> 00:36:27.979
+4, 6, 8
+
+00:36:30.895 --> 00:36:31.596
+8 bytes
+
+00:36:33.339 --> 00:36:33.980
+de contexto.
+
+00:36:38.108 --> 00:36:40.151
+Ese es el consumo del paso base.
+
+00:36:40.832 --> 00:36:43.297
+Así que son 10, 14 bytes.
+
+00:36:47.484 --> 00:36:48.145
+Cuando estoy
+
+00:36:50.169 --> 00:36:51.291
+en el paso recursivo,
+
+00:36:53.715 --> 00:36:56.059
+voy a tener, paso recursivo,
+
+00:37:01.928 --> 00:37:03.069
+Tengo dos pasos recursivos.
+
+00:37:03.150 --> 00:37:04.612
+Cuando voy por la izquierda y por la
+derecha.
+
+00:37:04.672 --> 00:37:06.955
+Debería calcular los dos y quedarme con el
+peor caso.
+
+00:37:09.258 --> 00:37:13.203
+Pero en realidad los dos, por cómo lo
+programé, los dos van a consumir lo mismo.
+
+00:37:13.243 --> 00:37:15.826
+Porque lo que hago, desde que estoy acá
+
+00:37:17.789 --> 00:37:19.791
+hasta acá, no guardé nada más en el stack.
+
+00:37:20.232 --> 00:37:20.652
+Entonces,
+
+00:37:21.874 --> 00:37:25.639
+cuando voy a arrancar el paso recursivo
+por la izquierda, el contexto que guardo
+
+00:37:25.699 --> 00:37:25.819
+es
+
+00:37:27.121 --> 00:37:29.404
+el segmento del subárbol izquierdo.
+
+00:37:29.464 --> 00:37:31.767
+El desplazamiento del subárbol izquierdo
+
+00:37:32.236 --> 00:37:36.221
+son 4 bytes de parámetros hago el call que
+es la dirección de
+
+00:37:38.124 --> 00:37:41.328
+retorno y los parámetros que tenía
+
+00:37:43.231 --> 00:37:47.877
+el contexto que había guardado que es el
+mismo que tenía para el paso base porque
+
+00:37:48.097 --> 00:37:53.545
+para llegar a este punto lo único que
+guardé fue bp ax dx y ds así que de vuelta
+
+00:37:53.565 --> 00:37:57.690
+en el paso recursivo para este caso para
+el primer call tengo
+
+00:37:59.553 --> 00:38:01.315
+4 bytes de parámetros
+
+00:38:07.252 --> 00:38:08.033
+2 bytes
+
+00:38:11.158 --> 00:38:16.286
+de dirección de retorno y 8 bytes
+
+00:38:18.710 --> 00:38:19.371
+de contexto.
+
+00:38:24.900 --> 00:38:28.365
+Cuando vuelvo de la recursión por la
+izquierda,
+
+00:38:30.387 --> 00:38:34.234
+Había un dato que quedó, pero como
+devuelve menos, o sea, está consumiendo,
+
+00:38:34.354 --> 00:38:41.246
+cuando volví, está consumiendo menos stack
+de que consumía cuando se hizo la llamada,
+
+00:38:41.667 --> 00:38:45.834
+porque hay un parámetro, o sea, pasé dos
+parámetros y me devuelve un solo
+
+00:38:46.115 --> 00:38:48.719
+resultado, que además lo quito del stack.
+
+00:38:49.922 --> 00:38:53.929
+Así que cuando voy a la segunda llamada
+recursiva, no agregué nada más en el
+
+00:38:54.009 --> 00:38:54.690
+stack.
+
+00:38:54.923 --> 00:39:00.431
+porque estos dos push corresponden a los
+parámetros de la llamada recursiva para el
+
+00:39:00.451 --> 00:39:01.373
+subárbol derecho.
+
+00:39:02.474 --> 00:39:08.623
+Así que la recursión del subárbol derecho
+también consume 4 bytes de parámetros, 2
+
+00:39:08.663 --> 00:39:13.210
+bytes de la dirección de retorno y los 8
+bytes de contexto que había preservado
+
+00:39:13.290 --> 00:39:13.831
+para llegar ahí.
+
+00:39:14.612 --> 00:39:17.276
+Por lo tanto, tengo de vuelta
+
+00:39:19.379 --> 00:39:20.381
+el mismo caso.
+
+00:39:21.102 --> 00:39:23.445
+Y esto me da 14 bytes.
+
+00:39:25.653 --> 00:39:30.799
+No es que tengo que sumar los 14 y los 14
+de cada rama, porque lo que tengo que
+
+00:39:30.819 --> 00:39:31.961
+hacer es quedarme con el peor caso.
+
+00:39:31.981 --> 00:39:37.588
+El peor caso es que vaya por la izquierda
+o por la derecha en cada recursión.
+
+00:39:37.768 --> 00:39:38.930
+No importa por cuál tome.
+
+00:39:40.552 --> 00:39:43.716
+Entonces, el consumo de stack para n
+
+00:39:45.077 --> 00:39:45.498
+nodos
+
+00:39:46.839 --> 00:39:49.242
+termina siendo de 14 bytes
+
+00:39:53.027 --> 00:39:54.529
+multiplicado por...
+
+00:39:55.690 --> 00:39:59.376
+n pasos
+
+00:40:03.322 --> 00:40:03.923
+recursivos
+
+00:40:08.451 --> 00:40:09.412
+más un paso base,
+
+00:40:12.477 --> 00:40:16.203
+o sea 14 por
+
+00:40:17.846 --> 00:40:19.048
+n más 1.
+
+00:40:22.387 --> 00:40:26.893
+me dio 14 por n más 1 porque mi programa
+
+00:40:28.835 --> 00:40:30.658
+tiene un paso base que es
+
+00:40:32.220 --> 00:40:33.782
+cuando se mete y el nodo es nulo.
+
+00:40:34.202 --> 00:40:38.187
+Si hubiesen hecho una implementación
+distinta en la cual primero preguntan por
+
+00:40:38.207 --> 00:40:44.655
+si el nodo al cual quiero ir existe o no
+para recién ahí llamarlo, ahí les daría un
+
+00:40:44.695 --> 00:40:46.358
+poquito distinto el cálculo del stack.
+
+00:40:47.379 --> 00:40:49.862
+Bien, pero en este programa que hicimos
+nosotros
+
+00:40:50.298 --> 00:40:51.360
+Estamos consumiendo 14
+
+00:40:52.683 --> 00:40:58.076
+bytes, tanto para cada paso recursivo como
+para el paso base que es extra, que es
+
+00:40:58.096 --> 00:41:04.129
+para cuando la llamada se hace con nulo en
+los parámetros de segmento y
+
+00:41:04.510 --> 00:41:05.252
+desplazamiento.
+

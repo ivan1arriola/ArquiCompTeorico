@@ -1,0 +1,5922 @@
+WEBVTT
+
+00:00:01.752 --> 00:00:04.616
+Voy a empezar con una aclaración, una
+pregunta que me hizo mi compañero cuando
+
+00:00:04.657 --> 00:00:08.122
+entraba, que creo que además está
+vinculado porque hay un poco de confusión
+
+00:00:08.162 --> 00:00:12.469
+en el foro sobre qué es lo que va y todo
+más.
+
+00:00:12.489 --> 00:00:17.356
+Tengan cuidado porque este año estamos
+cambiando el orden en que se dictan las
+
+00:00:17.476 --> 00:00:17.797
+cosas
+
+00:00:19.079 --> 00:00:23.025
+para hacer más lugar, para tener más
+tiempo para el laboratorio.
+
+00:00:24.207 --> 00:00:29.515
+Con lo cual el calendario no coincide con
+el temario.
+
+00:00:30.997 --> 00:00:37.807
+y además el tema 8086 que vamos a empezar
+a ver en el teórico antes del parcial y
+
+00:00:37.927 --> 00:00:40.832
+por tanto va la parte teórica del parcial,
+
+00:00:43.335 --> 00:00:48.303
+la parte teórico práctica no va porque se
+va a dar en la segunda parte del curso
+
+00:00:48.363 --> 00:00:50.426
+después del parcial.
+
+00:00:50.446 --> 00:00:52.249
+Entonces después
+
+00:00:53.931 --> 00:00:58.037
+para evitar confusión vamos a publicar una
+lista completa de todo lo que va para un
+
+00:00:58.077 --> 00:00:59.299
+parcial y para el otro pero
+
+00:00:59.887 --> 00:01:02.070
+Quería dejarles la aclaración de que no
+
+00:01:03.632 --> 00:01:09.400
+tomen el temario como equivalente al
+calendario, porque este año no va a ser
+
+00:01:09.820 --> 00:01:10.181
+así.
+
+00:01:10.201 --> 00:01:13.185
+Otros años sí lo seguíamos casi a pie de
+letra,
+
+00:01:15.207 --> 00:01:20.354
+pero el año pasado nos quedó un poco
+apretado el laboratorio y entonces
+
+00:01:20.414 --> 00:01:23.278
+decidimos este año hacer un...
+
+00:01:23.562 --> 00:01:29.973
+un enroque para tener más tiempo para el
+laboratorio.
+
+00:01:31.296 --> 00:01:35.423
+Para no llegar tan sobre el fin del curso
+la entrega.
+
+00:01:35.443 --> 00:01:35.704
+¿Ok?
+
+00:01:37.246 --> 00:01:43.618
+Bueno, ¿alguna consulta, alguna duda sobre
+lo que hemos venido dando de circuitos
+
+00:01:43.698 --> 00:01:45.902
+combinatorios y circuitos secuenciales?
+
+00:01:45.922 --> 00:01:47.865
+O sea, en general de circuitos.
+
+00:01:51.423 --> 00:01:53.306
+¿Hasta ahora todo se entiende?
+
+00:01:53.326 --> 00:01:53.746
+Bueno, porque
+
+00:01:55.308 --> 00:01:58.793
+hoy vamos a cambiar de tema y vamos a
+
+00:02:02.058 --> 00:02:08.427
+llegar a lo que queríamos llegar cuando
+empezamos con el tema de este de analizar
+
+00:02:08.447 --> 00:02:14.395
+los bloques constructivos para tratar de
+llegar a definir lo que es una
+
+00:02:14.415 --> 00:02:16.738
+computadora, cosa que
+
+00:02:17.225 --> 00:02:18.887
+pretendemos hacer el día de hoy.
+
+00:02:19.168 --> 00:02:24.495
+Hoy vamos a llegar a definir, en
+definitiva, lo que es una computadora.
+
+00:02:26.158 --> 00:02:28.321
+Y para eso vamos a ver
+
+00:02:29.983 --> 00:02:44.965
+el concepto de máquina lógica general.
+
+00:02:44.985 --> 00:02:46.607
+Una máquina lógica general
+
+00:02:47.684 --> 00:02:54.755
+En definitiva, es aquella máquina que es
+capaz de resolver cualquier
+
+00:02:55.095 --> 00:03:00.724
+problema computable, cualquier problema
+que se pueda resolver a través de una
+
+00:03:00.784 --> 00:03:01.164
+máquina.
+
+00:03:04.549 --> 00:03:08.375
+Acá estamos haciendo varias
+simplificaciones del problema.
+
+00:03:09.617 --> 00:03:12.882
+Como dijimos ya, cuando vimos máquinas de
+estados, el tema de...
+
+00:03:13.334 --> 00:03:17.900
+El problema de la computabilidad de un
+problema de redundancia.
+
+00:03:17.920 --> 00:03:22.585
+Y esos aspectos ustedes los van a ver en
+las asignaturas de teoría.
+
+00:03:22.605 --> 00:03:30.355
+Nosotros acá simplemente postulamos la
+existencia de esos autómatas
+
+00:03:30.375 --> 00:03:34.140
+finitos deterministas que son capaces de
+resolver problemas computables.
+
+00:03:36.663 --> 00:03:41.489
+Y la máquina esta, este concepto de
+máquina lógica general, es aquella que
+
+00:03:41.589 --> 00:03:42.430
+pueda...
+
+00:03:42.612 --> 00:03:45.856
+resolver cualquier clase de problemas.
+
+00:03:47.178 --> 00:03:54.047
+Y aquí vamos a hacer otra simplificación
+que le vamos a plantear como postulado,
+
+00:03:54.187 --> 00:03:58.813
+pero que también ustedes lo van a estudiar
+más a fondo a nivel teórico en otras
+
+00:03:58.893 --> 00:04:01.076
+asignaturas, que es decir,
+
+00:04:02.618 --> 00:04:03.659
+todo problema
+
+00:04:05.381 --> 00:04:06.623
+se puede reducir a
+
+00:04:08.806 --> 00:04:11.269
+dos tipos de problemas.
+
+00:04:12.194 --> 00:04:14.678
+Y no más que dos.
+
+00:04:14.698 --> 00:04:17.502
+Uno es la conversión de símbolos.
+
+00:04:25.373 --> 00:04:27.616
+Y otro es el reconocimiento
+
+00:04:32.863 --> 00:04:33.004
+de
+
+00:04:38.351 --> 00:04:38.571
+secuencias.
+
+00:04:38.591 --> 00:04:39.012
+Es decir,
+
+00:04:40.443 --> 00:04:45.808
+Lo que estamos postulando es que dado un
+problema que sea computable, sea un
+
+00:04:45.828 --> 00:04:49.132
+problema resoluble.
+
+00:04:49.152 --> 00:04:51.995
+En el fondo, ese problema se puede
+descomponer o
+
+00:04:53.296 --> 00:04:58.841
+puede catalogarse, digamos, o puede entrar
+en una de estas dos categorías.
+
+00:04:59.462 --> 00:05:03.726
+O es un problema de conversión de símbolos
+o es un problema de reconocimiento de
+
+00:05:03.806 --> 00:05:04.307
+secuencias.
+
+00:05:05.888 --> 00:05:09.572
+Cuando hablo de conversión de símbolos, me
+refiero a
+
+00:05:10.092 --> 00:05:16.841
+tomar teoplas de un cierto universo, ¿no?,
+de objetos, y
+
+00:05:18.783 --> 00:05:22.548
+convertirlo, objetos o símbolos, puede ser
+el nombre de conversión de símbolos, y
+
+00:05:23.169 --> 00:05:28.576
+convertirlo a otro símbolo u otro objeto
+de ese universo.
+
+00:05:28.596 --> 00:05:32.401
+Es decir, una aplicación que va de un
+espacio
+
+00:05:34.163 --> 00:05:38.108
+de n-dimensional a un espacio
+m-dimensional, ¿no?,
+
+00:05:38.594 --> 00:05:41.877
+de objetos que denomino símbolos.
+
+00:05:43.099 --> 00:05:46.602
+Y el reconocimiento de secuencias es lo
+que más o menos estamos viendo, o sea,
+
+00:05:48.284 --> 00:05:55.050
+reconocer patrones de símbolos en una
+cierta historia de
+
+00:05:56.752 --> 00:05:58.894
+instancias de esos símbolos.
+
+00:06:00.136 --> 00:06:06.542
+Entonces, todo problema computable se
+puede reducir a esto.
+
+00:06:08.378 --> 00:06:14.026
+Está medio difícil de entender cómo es que
+todo programa computable se lleva a esto.
+
+00:06:15.148 --> 00:06:17.651
+Por ejemplo, uno podría apuntarse de
+palabra
+
+00:06:19.073 --> 00:06:21.737
+y la suma, yo quiero sumar.
+
+00:06:22.618 --> 00:06:23.760
+¿Dónde entra la suma?
+
+00:06:24.000 --> 00:06:25.863
+La suma es algo típico para hacer.
+
+00:06:26.403 --> 00:06:29.668
+La computadora se dedica, entre otras
+cosas, nosotros ya lo sabemos porque
+
+00:06:29.708 --> 00:06:34.555
+conocemos ya al asesino, ya lo vimos, la
+película está vista.
+
+00:06:34.973 --> 00:06:38.176
+Sabemos que suma, que resta, multiplica,
+divide.
+
+00:06:38.196 --> 00:06:40.618
+¿Y dónde está eso ahí?
+
+00:06:43.441 --> 00:06:45.202
+¿Dónde está la suma?
+
+00:06:47.744 --> 00:06:48.605
+Conversión de símbolos.
+
+00:06:49.045 --> 00:06:49.566
+Exactamente.
+
+00:06:50.607 --> 00:06:51.928
+Porque en definitiva, ¿la suma qué hace?
+
+00:06:52.368 --> 00:06:54.811
+Es tomar dos símbolos, ¿no?
+
+00:06:54.831 --> 00:06:59.034
+Dos números a sumar y asociarle un tercer
+símbolo que es la suma.
+
+00:07:00.055 --> 00:07:03.158
+Estoy convirtiendo el símbolo formado por
+la suma
+
+00:07:03.762 --> 00:07:08.968
+Yo esta posición de los dos operandos al
+símbolo lo convierto en el símbolo
+
+00:07:09.128 --> 00:07:09.569
+resultado.
+
+00:07:15.016 --> 00:07:18.860
+Lo mismo con la multiplicación, lo mismo
+en definitiva con cualquier aplicación que
+
+00:07:18.880 --> 00:07:18.920
+yo
+
+00:07:20.122 --> 00:07:25.348
+vaya de un conjunto de objetos a otro
+conjunto de objetos.
+
+00:07:30.323 --> 00:07:34.709
+Y después, los otros tipos de problemas
+que tenemos, básicamente, tienen que ver
+
+00:07:34.749 --> 00:07:35.350
+con la historia.
+
+00:07:35.771 --> 00:07:38.194
+O sea, yo tengo que tomar decisiones.
+
+00:07:38.255 --> 00:07:42.060
+Por ejemplo, lo que, no sé,
+
+00:07:43.402 --> 00:07:50.512
+decir en un semáforo, luego de un minuto y
+medio de estar
+
+00:07:50.532 --> 00:07:55.219
+la luz verde, tiene que prender la luz
+amarilla y a los 10 segundos prender la
+
+00:07:55.279 --> 00:07:55.900
+luz roja.
+
+00:07:57.683 --> 00:07:57.883
+¿No?
+
+00:07:58.758 --> 00:08:03.846
+Eso no es conversión de símbolos, porque
+hay un factor que estás sumando que es el
+
+00:08:03.947 --> 00:08:04.307
+tiempo.
+
+00:08:05.329 --> 00:08:08.174
+Ocurren cosas en el tiempo.
+
+00:08:09.716 --> 00:08:11.179
+Pero eso, ¿cómo lo soluciono?
+
+00:08:11.199 --> 00:08:14.424
+¿Cómo lo llevo a una de estas
+clasificaciones?
+
+00:08:14.444 --> 00:08:16.648
+Termina siendo un reconocimiento de
+secuencia.
+
+00:08:16.928 --> 00:08:18.871
+O sea, termina siendo
+
+00:08:20.073 --> 00:08:24.681
+un problema donde yo tengo que ver la
+secuencia en el tiempo
+
+00:08:25.994 --> 00:08:32.464
+de la presencia del objeto del símbolo
+rojo y la presencia después del símbolo
+
+00:08:32.484 --> 00:08:39.414
+amarillo y la presencia del símbolo rojo,
+o verde, amarillo y rojo.
+
+00:08:39.434 --> 00:08:40.455
+Entonces nuevamente
+
+00:08:42.759 --> 00:08:45.723
+vemos que los problemas que me puedo
+plantear
+
+00:08:46.985 --> 00:08:50.230
+terminan siendo de estas dos categorías.
+
+00:08:53.247 --> 00:08:58.373
+Sería más o menos, esto es un concepto que
+no vamos ni a demostrar, ni nada por el
+
+00:08:58.393 --> 00:08:58.553
+estilo.
+
+00:08:58.593 --> 00:08:59.694
+Esto lo estábamos planteando
+
+00:09:01.616 --> 00:09:06.722
+medio como un axioma, pero tratando de ver
+con ejemplos
+
+00:09:08.124 --> 00:09:10.066
+que más o menos, sí, bien, está bien.
+
+00:09:10.266 --> 00:09:12.929
+Más o menos cualquier problema termina
+siendo una cosa de estas.
+
+00:09:14.771 --> 00:09:16.333
+¿Se entiende más o menos cómo es?
+
+00:09:16.353 --> 00:09:18.055
+¿Sí?
+
+00:09:18.075 --> 00:09:18.135
+Sí.
+
+00:09:18.155 --> 00:09:21.719
+Bien.
+
+00:09:21.739 --> 00:09:22.360
+Y pregunta.
+
+00:09:24.466 --> 00:09:31.578
+De lo que hemos estado viendo, ¿qué tipo
+de máquinas o qué tipo
+
+00:09:31.638 --> 00:09:36.747
+de circuitos, en definitiva tengo una
+máquina, la construyo a partir de
+
+00:09:36.787 --> 00:09:37.227
+circuitos,
+
+00:09:38.490 --> 00:09:42.316
+qué tipo de máquinas resuelven el primer
+tipo de problemas y qué tipo de máquinas
+
+00:09:42.376 --> 00:09:43.538
+resuelven el segundo?
+
+00:09:57.423 --> 00:09:59.306
+La máquina combinatoria, ¿cuál resuelve?
+
+00:10:03.573 --> 00:10:05.576
+No, reconocimiento de secuencias, no.
+
+00:10:07.779 --> 00:10:13.508
+Justamente, si es combinatoria, no es
+secuencia, no es secuencial.
+
+00:10:15.211 --> 00:10:16.673
+Pero los circuitos combinatorios, ¿qué
+hacían?
+
+00:10:17.734 --> 00:10:20.038
+Dado un símbolo de entrada,
+
+00:10:21.065 --> 00:10:22.748
+devolvían un símbolo de salida.
+
+00:10:23.028 --> 00:10:27.394
+Dado un conjunto de bits de entrada, me
+devolvían un conjunto de bits de salida
+
+00:10:27.414 --> 00:10:31.961
+que correspondían a una función booleana,
+a una función lógica aplicada a la bits de
+
+00:10:31.981 --> 00:10:33.504
+entrada para integrar la salida.
+
+00:10:33.544 --> 00:10:35.527
+Por lo cual, esto que está acá
+
+00:10:37.289 --> 00:10:39.833
+se resuelve mediante circuitos
+combinatorios.
+
+00:10:50.309 --> 00:10:51.791
+Y el reconocimiento de secuencias
+
+00:10:54.313 --> 00:10:56.796
+son los circuitos secuenciales que fueron
+los últimos que vimos.
+
+00:10:57.397 --> 00:10:58.458
+Estos son secuenciales.
+
+00:11:03.964 --> 00:11:08.048
+Que nosotros en particular los vimos como
+máquinas de estado.
+
+00:11:08.068 --> 00:11:12.493
+¿Verdad?
+
+00:11:12.513 --> 00:11:15.796
+O sea, nosotros dijimos los circuitos
+secuenciales para nosotros son máquinas de
+
+00:11:15.816 --> 00:11:16.317
+estado.
+
+00:11:21.140 --> 00:11:22.081
+¿Se acuerdan
+
+00:11:23.624 --> 00:11:28.571
+cuando planteamos en forma relativamente
+alto nivel, abstracto,
+
+00:11:29.853 --> 00:11:31.115
+los diagramas de bloques?
+
+00:11:31.135 --> 00:11:33.939
+O sea, ¿qué es lo que sucedía en un
+circuito secuencial?
+
+00:11:33.959 --> 00:11:38.606
+¿Qué funciones habían y qué se calculaba
+en definitiva en cada momento?
+
+00:11:38.626 --> 00:11:43.513
+Que fue parte de lo que usamos para hacer
+la metodología de diseño, la metodología
+
+00:11:43.573 --> 00:11:44.214
+de síntesis.
+
+00:11:47.899 --> 00:11:48.480
+O sea...
+
+00:11:49.675 --> 00:11:52.939
+Yo tenía que la salida era que
+
+00:11:55.522 --> 00:11:56.403
+una función g
+
+00:11:57.965 --> 00:12:00.088
+de la entrada y el estado
+
+00:12:02.130 --> 00:12:06.996
+y que el nuevo estado que anotamos e' era
+otra función h de
+
+00:12:09.079 --> 00:12:09.519
+x y e.
+
+00:12:10.661 --> 00:12:11.802
+Aquí estoy tomando
+
+00:12:17.283 --> 00:12:19.426
+El caso de las máquinas de Millie.
+
+00:12:19.787 --> 00:12:23.893
+Estoy tomando las funciones de la
+especificación asociada a una máquina de
+
+00:12:23.953 --> 00:12:24.194
+Millie.
+
+00:12:25.976 --> 00:12:33.168
+Esas son las dos funciones que definen una
+máquina secuencial, un circuito
+
+00:12:33.188 --> 00:12:33.768
+secuencial,
+
+00:12:36.372 --> 00:12:38.215
+concebido como máquina de estados.
+
+00:12:41.460 --> 00:12:44.505
+Ahora fíjense en el detalle interesante.
+
+00:12:49.143 --> 00:12:49.824
+¿Qué pasa
+
+00:12:51.707 --> 00:12:57.414
+si yo consigo una máquina secuencial sin
+estados o con un estado permanente,
+
+00:12:57.514 --> 00:12:57.975
+digamos?
+
+00:13:01.820 --> 00:13:04.284
+¿En qué se convierten esas dos funciones?
+
+00:13:10.712 --> 00:13:16.120
+La función queda y igual g de x, porque el
+estado no existe o es el mismo, entonces
+
+00:13:16.140 --> 00:13:17.682
+es independiente, ¿no?
+
+00:13:18.387 --> 00:13:20.529
+Y la segunda no tiene sentido porque no
+hay un nuevo estado.
+
+00:13:20.729 --> 00:13:23.412
+El nuevo estado siempre es el mismo, por
+lo cual no tiene sentido.
+
+00:13:24.353 --> 00:13:25.635
+Entonces, en realidad,
+
+00:13:27.156 --> 00:13:28.498
+si yo considero
+
+00:13:30.740 --> 00:13:36.486
+las máquinas de Millie y si considero, o
+sea, considero el modelo de máquinas de
+
+00:13:36.586 --> 00:13:41.711
+Millie para implementar circuitos
+secuenciales, termina siendo que los
+
+00:13:41.772 --> 00:13:44.554
+circuitos combinatorios son un caso
+particular
+
+00:13:45.856 --> 00:13:46.977
+de un circuito secuencial.
+
+00:13:52.677 --> 00:13:59.463
+Por eso a una máquina que responde a estas
+dos ecuaciones se
+
+00:14:00.424 --> 00:14:08.772
+la llama máquina lógica general.
+
+00:14:08.792 --> 00:14:12.255
+La máquina lógica general es en definitiva
+
+00:14:14.056 --> 00:14:18.600
+una máquina que se puede comportar como un
+circuito secuencial o se puede comportar
+
+00:14:18.640 --> 00:14:20.322
+como un circuito combinatorio.
+
+00:14:20.707 --> 00:14:22.969
+Y por tanto, ¿qué propiedad tiene?
+
+00:14:24.471 --> 00:14:29.256
+Puede resolver cualquiera de las dos
+categorías de problemas que dijimos son
+
+00:14:31.538 --> 00:14:34.020
+los componentes de cualquier problema
+computable.
+
+00:14:35.842 --> 00:14:41.768
+Entonces, la máquina lógica general, en
+definitiva, puede resolver cualquier
+
+00:14:42.069 --> 00:14:43.730
+problema que sea resoluble.
+
+00:14:48.015 --> 00:14:50.477
+Entonces, si se acuerdan, nosotros le
+dimos un...
+
+00:14:51.031 --> 00:14:53.013
+diagrama de esto que dijimos
+
+00:14:55.917 --> 00:14:56.778
+acá teníamos
+
+00:15:07.029 --> 00:15:09.552
+la entrada x acá teníamos
+
+00:15:14.238 --> 00:15:14.959
+el estado
+
+00:15:18.262 --> 00:15:20.565
+acá teníamos el e'
+
+00:15:21.068 --> 00:15:27.358
+Estos se acuerdan que dijimos, bueno, esto
+es una caja que implementa las funciones G
+
+00:15:28.660 --> 00:15:29.261
+y H.
+
+00:15:31.885 --> 00:15:36.171
+Pero no me acuerdo si habíamos ya visto
+juntas o separadas, pero es lo mismo.
+
+00:15:36.332 --> 00:15:41.760
+Si quieren, primero las escribimos
+separadas y después las juntamos.
+
+00:15:51.713 --> 00:15:54.136
+Esto es la G y entonces el E
+
+00:15:55.398 --> 00:15:56.159
+también va aquí.
+
+00:15:57.341 --> 00:16:03.028
+Y esto es la H y entonces el X también va
+aquí.
+
+00:16:05.772 --> 00:16:07.354
+Y esto es un registro.
+
+00:16:14.304 --> 00:16:14.704
+O sea,
+
+00:16:16.186 --> 00:16:20.252
+tengo una caja que implementa la
+máquina...
+
+00:16:21.700 --> 00:16:27.266
+Combinatoria que me da la expresión de la
+salida en función del estado y la entrada.
+
+00:16:27.987 --> 00:16:28.748
+La máquina G
+
+00:16:30.950 --> 00:16:35.896
+que me da la salida y tengo la máquina H
+que me da el nuevo estado.
+
+00:16:35.936 --> 00:16:42.943
+Tanto a G como a H entra la entrada X de
+la máquina global y
+
+00:16:43.704 --> 00:16:49.350
+el estado E.
+
+00:16:49.370 --> 00:16:49.851
+Por acá.
+
+00:16:52.463 --> 00:16:55.467
+Si quieren, lo que está adentro del
+apunteado
+
+00:17:00.614 --> 00:17:01.555
+es en definitiva
+
+00:17:03.198 --> 00:17:05.200
+la máquina que estoy construyendo.
+
+00:17:06.222 --> 00:17:06.482
+O sea,
+
+00:17:07.804 --> 00:17:13.352
+la máquina lógica general es una caja
+negra a la cual le entra una entrada y
+
+00:17:13.512 --> 00:17:14.633
+otorga una salida.
+
+00:17:16.696 --> 00:17:21.643
+Esa salida está descripta en función de
+esta función.
+
+00:17:22.687 --> 00:17:27.432
+que a su vez, como contiene el estado,
+implica la existencia de esta otra función
+
+00:17:27.612 --> 00:17:31.816
+para calcular el nuevo estado.
+
+00:17:31.836 --> 00:17:35.380
+Y aquí hay una memoria, que lo pongo como
+un registro.
+
+00:17:35.400 --> 00:17:39.123
+¿Qué hacíamos con el estado?
+
+00:17:39.143 --> 00:17:40.144
+¿Dónde lo guardábamos?
+
+00:17:42.587 --> 00:17:44.389
+Lo guardábamos en un conjunto de FIFLOPS.
+
+00:17:44.709 --> 00:17:48.393
+Cuando hicimos el diseño por la
+metodología del curso, hicimos el diseño
+
+00:17:48.413 --> 00:17:52.677
+de circuitos secuenciales, guardábamos el
+estado en un conjunto de FIFLOPS.
+
+00:17:53.298 --> 00:18:00.030
+¿Se acuerdan que cuando vimos memoria
+dijimos que ese arreglo particular de un
+
+00:18:00.110 --> 00:18:04.177
+conjunto de FIFLOPS con entradas y salidas
+independientes se llamaba registro?
+
+00:18:10.488 --> 00:18:11.450
+Pero este diagrama
+
+00:18:13.413 --> 00:18:16.318
+se puede convertir en este diagrama
+
+00:18:23.116 --> 00:18:24.338
+Que tengamos la función
+
+00:18:26.702 --> 00:18:28.484
+G y H en la misma caja.
+
+00:18:30.547 --> 00:18:31.709
+Porque en definitiva es lo mismo.
+
+00:18:31.769 --> 00:18:37.999
+No me cambia conceptualmente si uso dos
+cajas, dos bloques de circuito para
+
+00:18:38.039 --> 00:18:39.561
+implementar cada uno en forma
+independiente.
+
+00:18:39.581 --> 00:18:41.985
+O uso uno solo que implementa las dos.
+
+00:18:54.183 --> 00:19:11.163
+y de vuelta esta es la máquina.
+
+00:19:11.183 --> 00:19:12.945
+Y si lo pienso en términos
+
+00:19:14.567 --> 00:19:19.013
+de memorias, como recién mencionó el
+compañero,
+
+00:19:21.055 --> 00:19:22.637
+este esquema
+
+00:19:23.613 --> 00:19:26.046
+puedo decir que lo hago de esta manera.
+
+00:19:52.958 --> 00:19:56.883
+La máquina lógica general se construye
+
+00:19:58.324 --> 00:19:59.946
+a través de una ROM
+
+00:20:01.188 --> 00:20:05.533
+y una RAM, así en sentido más abstracto.
+
+00:20:06.153 --> 00:20:06.674
+La RAM
+
+00:20:07.875 --> 00:20:10.598
+almacena el estado, la ROM
+
+00:20:12.040 --> 00:20:16.565
+implementa las funciones booleanas G y H.
+¿Se acuerdan que entre las cosas que
+
+00:20:16.665 --> 00:20:17.186
+dijimos es
+
+00:20:18.447 --> 00:20:21.531
+que una ROM puede implementar cualquier
+función booleana
+
+00:20:22.726 --> 00:20:27.817
+Si tiene el tamaño suficiente, o sea, la
+cantidad de entradas y salidas apropiadas
+
+00:20:27.877 --> 00:20:32.186
+para implementar la función booleana, con
+lo cual las funciones G y H las voy a
+
+00:20:32.226 --> 00:20:33.969
+implementar a través de una ROM y
+
+00:20:35.472 --> 00:20:38.659
+la función y el estado lo voy a guardar en
+una RAM.
+
+00:20:54.063 --> 00:20:56.085
+Ahora bien, esta máquina
+
+00:20:58.567 --> 00:20:59.689
+tiene la propiedad
+
+00:21:02.071 --> 00:21:03.052
+de que da un problema.
+
+00:21:08.617 --> 00:21:08.998
+Yo lo
+
+00:21:10.599 --> 00:21:14.603
+analizo y lo separo en las partes de
+conversión de símbolos, las partes de
+
+00:21:14.623 --> 00:21:16.225
+reconocimiento de secuencia y todo eso.
+
+00:21:17.086 --> 00:21:22.211
+Aplico las metodologías de diseño que
+estudiamos para circuitos combinatorios y
+
+00:21:22.231 --> 00:21:23.412
+circuitos secuenciales.
+
+00:21:24.218 --> 00:21:26.503
+construyo esta ROM,
+
+00:21:27.965 --> 00:21:32.535
+construyo esta RAM, o sea, o compro
+suficientes FIFLOPS como para guardar el
+
+00:21:32.555 --> 00:21:37.224
+estado, que resulte de mi análisis, de mi
+diseño, de mi máquina de estado y todo
+
+00:21:37.304 --> 00:21:37.565
+eso, y
+
+00:21:38.867 --> 00:21:43.797
+dado un cierto problema, construí
+físicamente una máquina que lo resuelve.
+
+00:21:49.075 --> 00:21:51.078
+Pero esto es una limitante de cierta
+manera, ¿no?
+
+00:21:51.098 --> 00:21:56.607
+Porque cada vez que se me plantea un
+problema nuevo, tengo que tirar la ROM que
+
+00:21:56.667 --> 00:22:02.997
+tenía, poner una ROM nueva y la RAM me
+podrá servir o no.
+
+00:22:03.017 --> 00:22:05.621
+Con lo cual, no es
+
+00:22:08.025 --> 00:22:13.713
+una propuesta muy flexible para construir
+esta máquina lógica general.
+
+00:22:14.515 --> 00:22:15.977
+Sí me permite...
+
+00:22:16.801 --> 00:22:19.985
+Decir que siempre puedo construir una
+máquina para resolver un problema dado.
+
+00:22:20.485 --> 00:22:22.067
+Lo puedo hacer.
+
+00:22:22.087 --> 00:22:24.991
+El problema es que una vez que la hice,
+resolví el problema, vienen y me dicen,
+
+00:22:25.011 --> 00:22:30.517
+no, vean, ahora tenés que cambiar tal cosa
+y tengo que tirar y empezar de nuevo.
+
+00:22:30.537 --> 00:22:31.158
+Entonces,
+
+00:22:32.840 --> 00:22:33.821
+surge la idea
+
+00:22:45.355 --> 00:22:45.795
+de hacer la máquina...
+
+00:22:48.492 --> 00:22:49.293
+lógica
+
+00:22:51.756 --> 00:22:58.483
+general programable.
+
+00:23:05.291 --> 00:23:11.878
+Que consiste básicamente en decir, tomo
+ese diagrama, tomo esa estructura y
+
+00:23:12.479 --> 00:23:13.480
+acá pongo RAM
+
+00:23:17.284 --> 00:23:18.145
+y acá pongo
+
+00:23:18.344 --> 00:23:33.358
+Entonces
+
+00:23:33.438 --> 00:23:36.861
+ahora pongo RAM también donde antes había
+una ROM.
+
+00:23:38.582 --> 00:23:39.683
+¿Qué me permite eso?
+
+00:23:39.863 --> 00:23:46.890
+Me permite que dado un cierto problema,
+siempre y cuando el tamaño de
+
+00:23:46.950 --> 00:23:48.351
+la RAM que yo tengo,
+
+00:23:49.360 --> 00:23:53.625
+lo permita tanto para almacenar los
+estados como para almacenar las funciones,
+
+00:23:53.645 --> 00:23:56.068
+me deje grabar, escribir la
+
+00:23:57.810 --> 00:24:03.717
+función booleana, digamos el contenido de
+esa ROM que ahora es RAM para que se
+
+00:24:03.837 --> 00:24:10.686
+comporte según la función booleana G y H
+que yo tengo que tener para lograr que esa
+
+00:24:10.786 --> 00:24:13.829
+máquina se comporte para resolver el
+problema específico.
+
+00:24:14.911 --> 00:24:16.853
+Mientras tenga esa
+
+00:24:17.002 --> 00:24:23.671
+capacidad de tener RAM suficiente tanto
+aquí como aquí, esa máquina puede resolver
+
+00:24:26.154 --> 00:24:28.877
+una cantidad enorme de problemas.
+
+00:24:30.720 --> 00:24:31.501
+Todos aquellos
+
+00:24:33.003 --> 00:24:40.072
+cuyas funciones G y H y sus estados puedan
+ser almacenados en la memoria
+
+00:24:40.212 --> 00:24:40.933
+RAM disponible.
+
+00:24:43.242 --> 00:24:46.507
+es programable porque yo puedo cambiarla.
+
+00:24:47.709 --> 00:24:54.120
+Yo puedo, con el mismo hardware, cargando
+contenidos distintos, puedo hacer que esa
+
+00:24:54.200 --> 00:24:56.203
+máquina resuelva problemas distintos.
+
+00:24:56.223 --> 00:25:02.013
+¿Se entendió esto?
+
+00:25:02.994 --> 00:25:03.174
+¿Sí?
+
+00:25:03.996 --> 00:25:06.600
+¿Se entiende la diferencia entre la
+máquina lógica general
+
+00:25:07.880 --> 00:25:11.264
+que resuelve cualquier problema, pero un
+problema por vez.
+
+00:25:11.324 --> 00:25:14.067
+O sea, la construyo para resolver un
+problema y resuelve ese problema.
+
+00:25:15.328 --> 00:25:16.790
+Mientras que la lógica universal
+
+00:25:18.172 --> 00:25:20.094
+programable, la lógica general
+programable,
+
+00:25:21.876 --> 00:25:25.280
+yo puedo cambiar el problema que resuelve.
+
+00:25:26.561 --> 00:25:30.486
+Y también puedo resolver cualquier
+problema, obviamente, con la restricción
+
+00:25:30.526 --> 00:25:35.271
+de que me alcance el hardware, que me
+alcance, en este caso, la RAM que puse
+
+00:25:36.044 --> 00:25:43.252
+para contener las funciones lógicas g y h
+y para contener y almacenar los estados
+
+00:25:43.632 --> 00:25:49.458
+o el estado.
+
+00:25:49.478 --> 00:26:00.630
+¿Preguntas?
+
+00:26:00.650 --> 00:26:02.372
+El compañero acá dice bueno
+
+00:26:03.466 --> 00:26:08.151
+¿No era que existen las memorias ROM
+reprogramables?
+
+00:26:09.052 --> 00:26:10.714
+Y entonces, ¿por qué no usar
+reprogramables?
+
+00:26:11.515 --> 00:26:12.716
+Sí, tenés razón.
+
+00:26:12.736 --> 00:26:14.498
+Existe eso.
+
+00:26:14.518 --> 00:26:18.722
+Lo que pasa es que, en realidad, a los
+efectos a donde vamos,
+
+00:26:20.124 --> 00:26:21.425
+es indiferente que sea
+
+00:26:22.947 --> 00:26:23.747
+reprogramable o no.
+
+00:26:24.068 --> 00:26:28.913
+Porque ahora vamos a dar el paso
+sustancioso en todo esto.
+
+00:26:30.615 --> 00:26:31.836
+Porque, en definitiva,
+
+00:26:32.710 --> 00:26:37.455
+En este sencillo pero emotivo acto queda
+presentada para todos ustedes la
+
+00:26:37.475 --> 00:26:41.379
+computadora.
+
+00:26:41.399 --> 00:26:49.268
+Eso que está allí, en el pizarrón de la
+derecha, es una computadora.
+
+00:26:49.288 --> 00:26:50.068
+O dicho de otra manera,
+
+00:26:51.930 --> 00:26:56.355
+una computadora es una máquina lógica
+general programable.
+
+00:27:00.487 --> 00:27:05.613
+Y eso es lo, digamos, es la definición de
+mayor nivel de abstracción que podemos
+
+00:27:05.633 --> 00:27:06.834
+tener en la computadora.
+
+00:27:06.854 --> 00:27:11.779
+La computadora en definitiva es eso.
+
+00:27:11.799 --> 00:27:14.262
+Sí, ya sé.
+
+00:27:14.282 --> 00:27:19.087
+Ustedes miran ese diagrama y se preguntan,
+¿y dónde está el teclado, el monitor, la
+
+00:27:19.107 --> 00:27:20.048
+CPU, los
+
+00:27:21.690 --> 00:27:24.553
+gigahertz, los gigabytes?
+
+00:27:24.573 --> 00:27:26.495
+Bueno, los gigabytes van a estar por ahí,
+RAM, capaz que están.
+
+00:27:27.296 --> 00:27:28.317
+¿Dónde está todo eso?
+
+00:27:29.630 --> 00:27:33.354
+Yo la que tengo en casa no se parece en
+nada a eso que está en el pizarrón.
+
+00:27:41.142 --> 00:27:42.083
+Sí, está bien.
+
+00:27:42.103 --> 00:27:43.084
+Hay un detallecito ahí
+
+00:27:44.426 --> 00:27:47.509
+que ahora lo vamos a arreglar.
+
+00:27:47.529 --> 00:27:55.417
+Pero en definitiva, a lo que voy es, una
+computadora es esto.
+
+00:27:55.437 --> 00:27:55.638
+¿Está?
+
+00:27:55.658 --> 00:27:55.958
+El...
+
+00:27:58.098 --> 00:28:04.907
+El compañero tiene razón que señaló de que
+todo es RAM y cuando yo enciendo una RAM,
+
+00:28:04.927 --> 00:28:07.230
+cuando la alimento, porque una vez una RAM
+no tiene nada.
+
+00:28:08.131 --> 00:28:11.556
+Entonces esa computadora muy bonita, pero
+no haría nada de entrada.
+
+00:28:12.777 --> 00:28:17.263
+Lo cual en principio no estaría mal, pero
+sería un trabajo bastante importante,
+
+00:28:17.324 --> 00:28:20.247
+porque cada vez que encendías tu
+computadora tendrías que cargarle todos
+
+00:28:20.328 --> 00:28:25.995
+los programas, tendrías que escribir a
+mano su memoria, cosas por el estilo.
+
+00:28:26.330 --> 00:28:30.095
+Y sería bastante tedioso de trabajar con
+una computadora de ese estilo, ¿no?
+
+00:28:31.017 --> 00:28:34.441
+Por lo que, en realidad, la computadora
+real,
+
+00:28:35.743 --> 00:28:42.192
+un modelo un poquito más acertado, es que
+acá tiene un pedacito de ROM todavía.
+
+00:28:43.494 --> 00:28:44.736
+Ese pedacito de ROM
+
+00:28:47.019 --> 00:28:51.686
+contiene una máquina básica que te permite
+ingresar fácilmente el resto de la
+
+00:28:51.786 --> 00:28:52.607
+configuración.
+
+00:28:54.292 --> 00:28:56.836
+O sea, te dejaría hacer eso.
+
+00:28:58.678 --> 00:28:59.720
+Lo que pasa es que en realidad
+
+00:29:01.382 --> 00:29:02.624
+todo esto que estamos viendo
+
+00:29:04.326 --> 00:29:09.373
+se aleja mucho de lo que nosotros
+conocemos, de lo que nosotros sabemos, de
+
+00:29:09.413 --> 00:29:12.598
+lo que hemos trabajado hasta ahora en
+computadoras y demás,
+
+00:29:14.220 --> 00:29:21.210
+porque en realidad este modelo teórico que
+está muy bonito y está muy bien porque...
+
+00:29:21.832 --> 00:29:26.278
+Bárbaro, sí, resuelve cualquier problema
+computable, la máquina en general, la
+
+00:29:26.318 --> 00:29:28.281
+puedo cambiar, la puedo programar, todo
+bárbaro.
+
+00:29:31.325 --> 00:29:32.266
+Pero en la práctica
+
+00:29:34.148 --> 00:29:34.769
+no se puede usar.
+
+00:29:36.471 --> 00:29:40.116
+Y no es porque le falta el teclado y el
+mouse y algunas otras cosas que se arregla
+
+00:29:40.176 --> 00:29:44.582
+fácil, sino que hay otro problema más
+sustancioso.
+
+00:29:48.258 --> 00:29:51.844
+El problema más sustancioso que hay aquí
+es el siguiente.
+
+00:29:52.044 --> 00:29:56.932
+Pensemos por un momento esa operación
+simple que dijimos.
+
+00:29:56.952 --> 00:29:58.575
+Pensemos en sumar números.
+
+00:30:00.458 --> 00:30:02.201
+Y solamente voy a sumar números.
+
+00:30:04.144 --> 00:30:05.446
+Pensemos que
+
+00:30:10.114 --> 00:30:15.362
+es un sumador de 32 bits el que quiero
+construir.
+
+00:30:16.540 --> 00:30:20.590
+Sin carry, sin nada, solamente dos
+operando a 32 bits.
+
+00:30:22.775 --> 00:30:29.993
+Para construir mi máquina lógica general,
+¿qué tamaño de memoria precisaría para
+
+00:30:30.614 --> 00:30:33.942
+tener un sumador de 32 bits?
+
+00:30:50.105 --> 00:30:50.666
+Exacto.
+
+00:30:51.206 --> 00:30:55.551
+Tendríamos una memoria cuyos bits de
+dirección, digamos la entrada de los bits
+
+00:30:55.571 --> 00:30:56.332
+de dirección serían 64.
+
+00:30:56.352 --> 00:31:01.578
+¿Y bits de salida?
+
+00:31:01.598 --> 00:31:03.260
+32, porque no consigo cargos ni nada.
+
+00:31:04.281 --> 00:31:06.804
+Ok, son 4 bytes de salida.
+
+00:31:07.705 --> 00:31:10.889
+Cada posición de esa memoria tiene 4
+bytes.
+
+00:31:10.909 --> 00:31:12.130
+¿Cuántas posiciones son?
+
+00:31:21.847 --> 00:31:27.014
+Si tiene 64 de bidirección, 2 a la 64.
+
+00:31:27.034 --> 00:31:32.601
+¿Y cuánto es 2 a la 64, más o menos?
+
+00:31:37.027 --> 00:31:38.749
+Es mucho.
+
+00:31:40.952 --> 00:31:43.014
+Para tener una idea, a ver, 2
+
+00:31:45.337 --> 00:31:45.718
+a la
+
+00:31:48.441 --> 00:31:49.643
+10...
+
+00:31:50.450 --> 00:31:52.393
+es kilo.
+
+00:31:52.413 --> 00:32:00.385
+2
+
+00:32:00.405 --> 00:32:03.209
+a la 10 es kilo, 2 a la 20
+
+00:32:04.451 --> 00:32:12.943
+es mega, 2 a la 30 es giga, 2
+
+00:32:13.544 --> 00:32:14.365
+a la
+
+00:32:15.121 --> 00:32:22.836
+40 es tera, 2 a la 50 es el siguiente que
+es
+
+00:32:22.856 --> 00:32:23.377
+peta, ¿no?
+
+00:32:23.457 --> 00:32:26.263
+Es peta o hexa, nunca me acuerdo.
+
+00:32:26.884 --> 00:32:33.838
+O sea, son una montaña de gigas, pero de
+teras en realidad, unos millones de teras.
+
+00:32:37.598 --> 00:32:40.562
+Bien.
+
+00:32:40.582 --> 00:32:45.609
+Yo les desafío a ustedes que vayan a un
+fabricante de chip y le pidan, trae una
+
+00:32:45.670 --> 00:32:49.074
+memoria de 300 megateras.
+
+00:32:51.758 --> 00:32:56.325
+Y le van a decir, justo hoy se acabaron.
+
+00:32:56.345 --> 00:33:01.412
+Y la próxima partida sale dentro de 50
+años.
+
+00:33:02.911 --> 00:33:06.157
+Un problema que no parece ser tan
+complicado, porque tampoco estamos
+
+00:33:06.197 --> 00:33:07.579
+haciendo números tan grandes, ¿no?
+
+00:33:07.599 --> 00:33:12.007
+32 bits son 4 mil millones, o sea, como
+máximo, ¿no?
+
+00:33:12.027 --> 00:33:12.628
+Que representan.
+
+00:33:12.788 --> 00:33:16.475
+Tampoco estamos haciendo una cosa, es un
+sumador, capaz que un poquito pretencioso,
+
+00:33:16.555 --> 00:33:17.877
+pero tampoco demasiado.
+
+00:33:18.999 --> 00:33:22.465
+Y sabemos que rápidamente nos fuimos de
+rango, ¿no?
+
+00:33:22.545 --> 00:33:23.046
+O sea...
+
+00:33:25.338 --> 00:33:29.863
+Esto termina siendo de que si yo quiero
+hacerlo así todo genérico con funciones
+
+00:33:30.263 --> 00:33:33.287
+combinatorias, así todo, digamos, al
+guapo.
+
+00:33:34.989 --> 00:33:37.952
+Voy a terminar en cosas que no son
+practicables.
+
+00:33:41.656 --> 00:33:48.683
+O sea, este modelo como modelo teórico
+está muy bien porque me dice eso que está
+
+00:33:48.784 --> 00:33:51.987
+ahí efectivamente.
+
+00:33:53.502 --> 00:33:59.129
+Permite resolver cualquier problema y
+permite adaptarse, ser programada para
+
+00:33:59.169 --> 00:34:02.493
+resolver cualquier problema dentro, por
+supuesto, de los límites del hardware
+
+00:34:02.513 --> 00:34:03.014
+disponible.
+
+00:34:04.816 --> 00:34:06.218
+Pero no me resuelve el problema práctico.
+
+00:34:08.120 --> 00:34:12.065
+Porque me conduce a cosas que no puedo
+construir en la práctica.
+
+00:34:13.607 --> 00:34:16.230
+Por limitantes tecnológicas, ¿no?
+
+00:34:16.250 --> 00:34:22.098
+No tengo memorias del tamaño suficiente de
+las que precisaría para lograr el objetivo
+
+00:34:22.638 --> 00:34:23.239
+de hacer eso.
+
+00:34:24.451 --> 00:34:30.317
+Se entendió esto?
+
+00:34:30.337 --> 00:34:35.102
+Se entendió el concepto de máquina lógica
+general y cómo termina siendo, en
+
+00:34:35.142 --> 00:34:36.564
+definitiva, una computadora?
+
+00:34:38.586 --> 00:34:41.529
+Bueno, y ahora vamos a
+
+00:34:47.235 --> 00:34:51.319
+entrar al tema central de este curso, en
+definitiva, al que da el nombre
+
+00:34:54.472 --> 00:34:55.274
+a este curso
+
+00:34:56.757 --> 00:34:58.280
+porque vamos a hablar
+
+00:35:05.254 --> 00:35:05.615
+de la
+
+00:35:08.201 --> 00:35:09.303
+arquitectura
+
+00:35:13.912 --> 00:35:15.636
+von Neumann.
+
+00:35:23.767 --> 00:35:26.390
+Nunca me acuerdo las...
+
+00:35:26.410 --> 00:35:30.195
+No, siempre las digo al revés.
+
+00:35:30.215 --> 00:35:50.041
+Una M, dos
+
+00:35:50.061 --> 00:35:51.563
+N. ¿De qué se trata esto?
+
+00:35:53.956 --> 00:35:58.884
+La arquitectura de computadoras, nombre de
+esta asignatura,
+
+00:36:00.426 --> 00:36:01.027
+se trata
+
+00:36:03.151 --> 00:36:05.534
+de establecer técnicas
+
+00:36:06.796 --> 00:36:09.220
+que permitan construir en la práctica
+
+00:36:10.422 --> 00:36:12.506
+una máquina lógica general programable.
+
+00:36:14.929 --> 00:36:21.600
+Dado que eso, así como está, no se puede
+construir, la arquitectura consiste
+
+00:36:22.424 --> 00:36:27.231
+O sea, la disciplina de arquitectura
+consiste en encontrar formas de hacerlo.
+
+00:36:30.736 --> 00:36:32.158
+Y la forma de hacerlo
+
+00:36:33.641 --> 00:36:34.362
+conocida y
+
+00:36:35.784 --> 00:36:42.353
+utilizada hasta el presente nació allá por
+los años 50 del siglo pasado a
+
+00:36:44.356 --> 00:36:50.946
+raíz de los trabajos del señor John von
+Neumann, un matemático
+
+00:36:53.305 --> 00:36:55.128
+alemán que vivía en Estados Unidos, que
+
+00:36:56.931 --> 00:37:02.420
+trabajó a partir de los trabajos que se
+realizaban en la ENIAC.
+
+00:37:02.440 --> 00:37:07.789
+¿Se acuerdan que la ENIAC fue la primera
+gran calculadora o computadora
+
+00:37:07.849 --> 00:37:08.571
+electrónica?
+
+00:37:08.591 --> 00:37:08.611
+Y
+
+00:37:09.973 --> 00:37:13.018
+después Paul Newman trabajó en la EDVAC.
+
+00:37:21.200 --> 00:37:25.484
+y propuso una forma de construir la
+computadora EDVAC.
+
+00:37:25.504 --> 00:37:32.070
+¿Se acuerdan que la ENIAC, no sé si se
+acuerdan las fotos que vimos y no
+
+00:37:32.510 --> 00:37:39.136
+sé si llegaron a ver después el video que
+está por ahí en YouTube, la ENIAC se
+
+00:37:39.236 --> 00:37:46.563
+programaba con cables y con llaves que
+establecían las funciones lógicas, digamos
+
+00:37:47.164 --> 00:37:50.987
+que eran decimales en realidad, y las
+tablas de transformación
+
+00:37:51.473 --> 00:37:56.618
+para implementar el programa, entre
+comillas.
+
+00:37:59.081 --> 00:38:00.542
+Pero no eran estrictamente
+
+00:38:02.504 --> 00:38:06.408
+máquinas que siguieran la idea de Von
+Neumann.
+
+00:38:06.928 --> 00:38:09.671
+Von Neumann toma ese diseño, pero le
+agrega
+
+00:38:11.172 --> 00:38:12.113
+conceptos nuevos.
+
+00:38:12.153 --> 00:38:18.780
+Y el gran concepto que introduce Von
+Neumann
+
+00:38:20.549 --> 00:38:24.735
+es el viejo y querido del divide y
+conquistarás,
+
+00:38:26.979 --> 00:38:27.439
+que es
+
+00:38:29.482 --> 00:38:36.012
+un problema complejo se puede resolver
+como una sucesión de
+
+00:38:38.055 --> 00:38:41.901
+problemas más simples hechos en una cierta
+secuencia lógica.
+
+00:38:45.106 --> 00:38:47.890
+Entonces, en vez de hacer un sumador
+complejo,
+
+00:38:49.355 --> 00:38:53.881
+Combinatorio, como está hecho allá y que
+no puedo hacerlo, podría hacerlo
+
+00:38:55.323 --> 00:38:56.465
+como me enseñaron en la escuela.
+
+00:38:56.485 --> 00:38:59.489
+¿No?
+
+00:38:59.509 --> 00:39:02.994
+Sumando cosas más simples, sumando de a
+dos dígitos.
+
+00:39:03.014 --> 00:39:05.097
+Eso sí se puede hacer muy fácil en
+hardware.
+
+00:39:05.998 --> 00:39:10.685
+Y si yo encadeno sucesivamente eso en un
+algoritmo,
+
+00:39:12.467 --> 00:39:15.311
+entonces logro resolver problemas.
+
+00:39:15.772 --> 00:39:16.813
+En definitiva...
+
+00:39:19.932 --> 00:39:22.775
+La arquitectura de Von Neumann
+
+00:39:24.457 --> 00:39:31.826
+parte de la idea de implementar una
+máquina que sepa cómo ejecutar algoritmos.
+
+00:39:33.768 --> 00:39:34.749
+¿Qué es un algoritmo?
+
+00:39:35.991 --> 00:39:38.714
+Es una secuencia ordenada de
+
+00:39:40.516 --> 00:39:46.463
+instrucciones, de operaciones que se
+realizan
+
+00:39:47.945 --> 00:39:51.771
+y que dan como resultado una operación más
+compleja que
+
+00:39:53.553 --> 00:39:59.802
+no podría haber hecho de otra forma o que
+me es más económico hacerlo a través de
+
+00:39:59.862 --> 00:40:02.386
+ese algoritmo.
+
+00:40:03.107 --> 00:40:09.396
+La diferencia que mencionábamos entre
+concebir la suma como
+
+00:40:09.562 --> 00:40:14.627
+una combinación, como una aplicación
+combinatoria entre dos operandos y el
+
+00:40:15.188 --> 00:40:20.733
+resultado, a concebirla como un algoritmo
+tal como nos enseñaron las maestras en la
+
+00:40:20.793 --> 00:40:21.094
+escuela.
+
+00:40:26.219 --> 00:40:29.062
+Capaz que el ejemplo más claro
+
+00:40:31.484 --> 00:40:34.667
+es aún el de... Bueno, ya con la suma
+
+00:40:36.529 --> 00:40:37.510
+está claro que
+
+00:40:39.582 --> 00:40:41.344
+Que en la escuela, ¿qué nos hicieron
+hacer?
+
+00:40:42.585 --> 00:40:43.806
+Nos hicieron memorizar
+
+00:40:45.448 --> 00:40:47.810
+algunas sumas básicas, la suma de los
+dígitos.
+
+00:40:47.850 --> 00:40:53.015
+Sabemos que 1 más 2 es 3, sabemos que 9
+más 1 es 10, ese tipo de cosas, las
+
+00:40:53.055 --> 00:40:53.436
+sabemos.
+
+00:40:55.258 --> 00:40:59.322
+Pero lo único que memorizamos son las
+combinaciones de un dígito.
+
+00:41:00.743 --> 00:41:04.567
+Después memorizamos o sabemos cómo hacer
+el algoritmo.
+
+00:41:05.648 --> 00:41:07.750
+Entonces necesitamos muy poca cosa.
+
+00:41:08.675 --> 00:41:14.601
+O sea, nuestro circuito combinatorio
+cerebral necesita muy poco para poder
+
+00:41:15.122 --> 00:41:16.203
+hacer cualquier suma.
+
+00:41:17.844 --> 00:41:21.608
+No me importa que tan larga sea, yo con
+ese algoritmo puedo hacerlo.
+
+00:41:23.530 --> 00:41:24.551
+No importa si
+
+00:41:26.153 --> 00:41:29.897
+el número a sumar se representa en 8 bits
+o en 128.
+
+00:41:29.917 --> 00:41:30.117
+Yo
+
+00:41:31.598 --> 00:41:33.020
+lo voy a hacer.
+
+00:41:33.060 --> 00:41:35.222
+Me llevará más tiempo o menos tiempo, pero
+voy a poder hacerlo.
+
+00:41:39.235 --> 00:41:45.743
+Entonces la idea de Von Neumann esencial
+es construir
+
+00:41:47.025 --> 00:41:50.168
+una máquina que sea capaz de
+
+00:41:51.530 --> 00:41:53.052
+ejecutar algoritmos y
+
+00:41:54.253 --> 00:41:57.698
+ahí surge la idea de las instrucciones que
+
+00:41:59.260 --> 00:41:59.460
+le
+
+00:42:00.942 --> 00:42:05.327
+voy a dar a determinadas unidades
+especializadas de hardware
+
+00:42:05.830 --> 00:42:09.576
+que esas sí van a estar construidas en
+base a circuitos secuenciales y circuitos
+
+00:42:09.636 --> 00:42:15.866
+combinatorios, y van a ser esas unidades
+especializadas las que van
+
+00:42:16.807 --> 00:42:18.530
+a generar,
+
+00:42:20.773 --> 00:42:27.303
+digamos, las que van a realizar la
+ejecución de esas tareas más pequeñas para
+
+00:42:27.404 --> 00:42:28.986
+lograr la tarea más grande.
+
+00:42:30.417 --> 00:42:37.047
+Y en realidad, usando siempre el mismo
+hardware y cambiando la secuencia ordenada
+
+00:42:37.087 --> 00:42:44.198
+de instrucciones que le voy a dar a ese
+hardware es que logro el mismo efecto que
+
+00:42:44.398 --> 00:42:44.879
+cambiar
+
+00:42:46.401 --> 00:42:50.387
+el contenido de la RAM de arriba para que
+
+00:42:51.929 --> 00:42:55.615
+pudiera adaptarse a los distintos
+problemas.
+
+00:42:56.337 --> 00:43:01.164
+En la arquitectura de Walt Newman,
+adaptarme a los distintos problemas
+
+00:43:01.324 --> 00:43:06.631
+también es hacer un programa, pero ese
+programa se llama programa almacenado.
+
+00:43:14.462 --> 00:43:16.945
+Donde ese conjunto de instrucciones
+
+00:43:18.663 --> 00:43:24.931
+Va a estar en una memoria y va a ser leído
+de esa memoria por otras unidades
+
+00:43:24.971 --> 00:43:26.974
+especializadas de esta arquitectura.
+
+00:43:27.955 --> 00:43:33.683
+Entonces tenemos que la propuesta de Von
+Neumann tiene que ver
+
+00:43:35.745 --> 00:43:42.434
+con poder hacer en forma práctica algo
+
+00:43:42.755 --> 00:43:43.135
+que
+
+00:43:44.397 --> 00:43:50.804
+teóricamente está muy bien, pero que no
+tiene forma sencilla de llevarse a la
+
+00:43:50.844 --> 00:43:51.224
+práctica.
+
+00:43:58.712 --> 00:43:59.172
+Notemos
+
+00:44:01.495 --> 00:44:01.715
+que
+
+00:44:04.018 --> 00:44:08.262
+una arquitectura es una aproximación a
+resolver el problema en la práctica.
+
+00:44:09.085 --> 00:44:14.112
+no es una consecuencia directa, o sea, de
+aquello, de aquella definición teórica, no
+
+00:44:14.152 --> 00:44:17.637
+se desprende que haya que hacerlo así.
+
+00:44:17.657 --> 00:44:23.064
+O sea, Von Neumann eligió un camino, un
+camino muy exitoso, tan exitoso
+
+00:44:24.446 --> 00:44:25.408
+que hasta el día de hoy
+
+00:44:27.150 --> 00:44:29.874
+las computadoras son de la misma
+arquitectura,
+
+00:44:31.316 --> 00:44:35.902
+con mucho más parafernalia, mucho más
+adornos, mucha más cosas alrededor, pero
+
+00:44:35.942 --> 00:44:37.945
+en el fondo, si uno rasca,
+
+00:44:38.768 --> 00:44:40.070
+Son máquinas von Neumann.
+
+00:44:43.334 --> 00:44:45.237
+Han habido algunos otros intentos
+
+00:44:47.079 --> 00:44:48.441
+y de hecho hoy hay
+
+00:44:49.923 --> 00:44:54.389
+algunas implementaciones que escapan a
+esta lógica para resolver determinado tipo
+
+00:44:54.769 --> 00:44:59.276
+de problemas, en particular vinculados a
+redes neuronales, inteligencia artificial,
+
+00:44:59.296 --> 00:44:59.896
+ese tipo de cosas.
+
+00:45:02.700 --> 00:45:07.847
+Porque, de vuelta, no piensen que von
+Neumann es la única arquitectura posible.
+
+00:45:09.667 --> 00:45:16.034
+Por ejemplo, en la década del 80, en el
+siglo pasado, hubo un par de intentos de
+
+00:45:16.054 --> 00:45:18.296
+escaparse del mundo von Neumann.
+
+00:45:19.978 --> 00:45:27.046
+Que fueron las máquinas lógicas, porque
+estaban diseñadas para ejecutar
+
+00:45:27.066 --> 00:45:30.610
+lenguajes de programación funcionales o
+lógicos.
+
+00:45:30.650 --> 00:45:30.670
+Y
+
+00:45:32.832 --> 00:45:35.775
+estaban las llamadas data flow, que eran
+máquinas
+
+00:45:37.337 --> 00:45:37.497
+pensadas
+
+00:45:39.113 --> 00:45:41.356
+no en base a secuencia de
+
+00:45:42.779 --> 00:45:47.205
+sentencias, por decirlo así, sino a flujo
+de datos a través de ellas.
+
+00:45:47.225 --> 00:45:51.452
+O sea, los datos fluían a través de
+determinadas piezas, determinadas
+
+00:45:51.552 --> 00:45:53.435
+componentes y se lograba el mismo efecto.
+
+00:45:55.197 --> 00:45:57.561
+Ninguna de esas características tuvieron
+demasiado éxito.
+
+00:45:57.581 --> 00:46:02.689
+De hecho, las implementaciones que había
+estaban simuladas sobre máquinas von
+
+00:46:02.709 --> 00:46:03.109
+Neumann.
+
+00:46:03.129 --> 00:46:03.630
+O sea, porque
+
+00:46:05.213 --> 00:46:06.775
+ustedes piensan siempre que
+
+00:46:07.801 --> 00:46:12.926
+El mundo este, en particular cuando se
+convierte en un mundo industrial,
+
+00:46:14.387 --> 00:46:15.108
+no siempre
+
+00:46:17.910 --> 00:46:22.475
+las mejores ideas son las que se imponen
+en el mercado, en la industria, porque hay
+
+00:46:22.535 --> 00:46:27.819
+otros factores, hay otros elementos que
+juegan y de hecho si uno revisa la
+
+00:46:27.860 --> 00:46:34.646
+historia de la informática o de la
+electrónica de consumo, va a darse cuenta
+
+00:46:34.686 --> 00:46:37.048
+de que muchas veces
+
+00:46:37.568 --> 00:46:42.113
+no triunfó la mejor tecnología, sino que
+triunfó la tecnología que
+
+00:46:43.355 --> 00:46:45.137
+mejor se adaptó a la economía.
+
+00:46:45.157 --> 00:46:52.326
+O sea que, por ejemplo, para citar un
+ejemplo que está por fuera del mundo
+
+00:46:52.366 --> 00:46:54.729
+de la informática,
+
+00:46:56.010 --> 00:47:00.115
+cuando salieron las videocaseteras
+hogareñas, las famosas, capaz que ustedes
+
+00:47:00.195 --> 00:47:00.536
+vieron
+
+00:47:02.118 --> 00:47:05.702
+en una casa de ustedes, los cassettes VHS,
+
+00:47:06.813 --> 00:47:09.356
+Al mismo tiempo se propusieron dos
+tecnologías.
+
+00:47:09.396 --> 00:47:12.400
+Estaba la VHS y la Betamax.
+
+00:47:13.362 --> 00:47:18.148
+La Betamax era muchísimo mejor
+técnicamente hablando, tenía mucho mejor
+
+00:47:18.188 --> 00:47:20.992
+calidad de imagen, tenía todo mejor.
+
+00:47:22.353 --> 00:47:23.094
+Ganó VHS.
+
+00:47:23.114 --> 00:47:23.875
+¿Por qué?
+
+00:47:24.576 --> 00:47:26.018
+Y bueno, porque lograron
+
+00:47:27.360 --> 00:47:32.587
+conseguir de alguna forma acuerdos para
+poder copiar películas antes y salir al
+
+00:47:32.607 --> 00:47:34.930
+mercado antes y ganar en un momento.
+
+00:47:35.281 --> 00:47:38.545
+Y como a la gente en realidad lo que le
+importaba en sus casas era mirar las
+
+00:47:38.605 --> 00:47:44.171
+películas en la casetera, terminó
+triunfando una tecnología que era
+
+00:47:45.533 --> 00:47:45.793
+peor.
+
+00:47:48.336 --> 00:47:52.962
+Sin entrar en consideraciones y
+
+00:47:54.303 --> 00:47:55.124
+ponernos muy,
+
+00:47:56.546 --> 00:47:59.229
+digamos, venir al mundo nuestro, en
+
+00:48:01.031 --> 00:48:02.453
+la década del 80...
+
+00:48:03.513 --> 00:48:07.658
+Windows no era el mejor sistema operativo
+disponible,
+
+00:48:09.821 --> 00:48:10.422
+ni de lejos.
+
+00:48:11.403 --> 00:48:13.886
+Sin embargo, fue el que se impuso y
+
+00:48:15.248 --> 00:48:21.035
+que dominó el mercado del desktop durante
+toda la década del 90 y los principios de
+
+00:48:21.095 --> 00:48:21.455
+este siglo.
+
+00:48:21.475 --> 00:48:28.344
+O sea, recién ahora, hace poco, empezaron
+a aparecer algunos otros sistemas
+
+00:48:28.364 --> 00:48:31.528
+operativos que lograron desafiarle ese
+predominio.
+
+00:48:32.555 --> 00:48:34.618
+Y nuevamente, ¿por qué fue eso?
+
+00:48:34.799 --> 00:48:40.187
+Y bueno, no fue porque era el mejor, fue
+porque la combinación de condiciones de
+
+00:48:40.247 --> 00:48:40.688
+mercado
+
+00:48:42.391 --> 00:48:49.302
+hizo que fuera el preferido por la gente
+que paga por ello.
+
+00:48:49.322 --> 00:48:58.657
+Y bueno, cuando la economía manda, la
+tecnología acata.
+
+00:48:58.677 --> 00:48:59.659
+Bien, entonces...
+
+00:49:00.770 --> 00:49:03.454
+Von Neumann, idea básica, el algoritmo.
+
+00:49:03.474 --> 00:49:06.159
+Hacer algo que ejecute algoritmos.
+
+00:49:06.860 --> 00:49:07.902
+Y para eso propone
+
+00:49:09.184 --> 00:49:14.593
+una arquitectura, un sistema
+
+00:49:16.236 --> 00:49:18.620
+compuesto por tres subsistemas básicos.
+
+00:49:22.045 --> 00:49:24.129
+Un subsistema llamado CPU
+
+00:49:25.872 --> 00:49:27.334
+o UCP en español.
+
+00:49:29.710 --> 00:49:31.012
+un sistema memoria
+
+00:49:35.517 --> 00:49:37.880
+y un sistema entrada-salida.
+
+00:49:52.498 --> 00:49:58.165
+CPU significa Central Processing Unit o
+unidad central de proceso.
+
+00:50:01.975 --> 00:50:04.478
+La memoria es la memoria, no tiene mucho
+misterio.
+
+00:50:04.618 --> 00:50:09.684
+Y entrada-salida se refiere a aquellos
+dispositivos que van a permitir
+
+00:50:09.704 --> 00:50:12.888
+interactuar a la computadora con el mundo
+exterior.
+
+00:50:13.869 --> 00:50:17.513
+En particular con los humanos, con los
+operadores, los usuarios que van a
+
+00:50:17.553 --> 00:50:18.615
+trabajar con la computadora.
+
+00:50:22.139 --> 00:50:28.206
+Estos son los tres bloques constitutivos
+de la arquitectura de Von Neumann, los
+
+00:50:28.266 --> 00:50:31.510
+cuales están interconectados por estas
+
+00:50:32.452 --> 00:50:37.980
+estos canales de comunicación que reciben
+el nombre de buses.
+
+00:50:43.328 --> 00:50:45.811
+Esas flechas gordas que están ahí
+
+00:50:52.361 --> 00:50:57.388
+son vías de comunicación para que la
+unidad central de proceso pueda acceder a
+
+00:50:57.408 --> 00:50:58.510
+la memoria
+
+00:50:58.709 --> 00:51:02.353
+y a la entrada-salida y a su vez la
+entrada-salida también puede acceder a la
+
+00:51:02.413 --> 00:51:03.995
+memoria, comunicarse con la CPU.
+
+00:51:04.035 --> 00:51:07.599
+O sea, son vías de comunicación.
+
+00:51:20.993 --> 00:51:22.094
+La CPU a su vez
+
+00:51:24.797 --> 00:51:26.539
+está conformada por
+
+00:51:27.683 --> 00:51:30.026
+Tres subsistemas internos,
+
+00:51:31.368 --> 00:51:33.732
+que vamos a ver más en detalle en la clase
+que viene.
+
+00:51:34.874 --> 00:51:37.017
+Hoy solamente alcanza con mencionarlos.
+
+00:51:40.122 --> 00:51:40.803
+La ALU,
+
+00:51:42.044 --> 00:51:45.169
+la unidad de control y el banco de
+registros.
+
+00:51:56.422 --> 00:52:03.914
+ALU significa
+
+00:52:04.315 --> 00:52:09.123
+Aritmetic Logic Unit, unidad aritmética
+lógica.
+
+00:52:10.626 --> 00:52:14.031
+La ALU es un circuito combinatorio,
+
+00:52:16.595 --> 00:52:20.983
+y esto vamos a entrar más en detalle, pero
+para dar una breve descripción, es un
+
+00:52:21.023 --> 00:52:22.345
+circuito combinatorio
+
+00:52:22.932 --> 00:52:28.697
+que implementa las operaciones que la CPU
+soporta.
+
+00:52:28.977 --> 00:52:32.781
+O sea, las operaciones básicas, por
+ejemplo, suma
+
+00:52:34.102 --> 00:52:34.923
+en complemento a dos
+
+00:52:37.084 --> 00:52:43.290
+operadores lógicos tipo AND, ORBIT a BIT,
+los desplazamientos a derecha e izquierda.
+
+00:52:44.151 --> 00:52:46.092
+Algunas CPUs tienen multiplicación.
+
+00:52:46.152 --> 00:52:51.437
+Algunas otras operaciones que vamos a ver
+en algún ejemplo.
+
+00:52:52.463 --> 00:52:58.771
+Pero es un circuito combinatorio que
+tiene, digamos, el hardware
+
+00:52:59.853 --> 00:53:04.639
+para realizar ciertas operaciones,
+típicamente operaciones simples.
+
+00:53:05.140 --> 00:53:10.527
+Justamente la gracia de esto es, usemos el
+concepto de algoritmo para encadenar
+
+00:53:10.547 --> 00:53:14.632
+operaciones simples para conseguir las
+operaciones complejas.
+
+00:53:16.975 --> 00:53:19.098
+Vamos a saltarnos al banco de registros.
+
+00:53:19.218 --> 00:53:22.082
+El banco de registros, después vamos a
+ver...
+
+00:53:23.075 --> 00:53:25.498
+no es en sentido estricto
+
+00:53:28.241 --> 00:53:32.525
+un requisito o un elemento esencial de la
+arquitectura de Von Neumann.
+
+00:53:33.647 --> 00:53:39.653
+Tiene que ver con aspectos más bien
+tecnológicos y consiste básicamente en un
+
+00:53:39.733 --> 00:53:42.756
+conjunto privilegiado de posiciones de
+memoria.
+
+00:53:44.719 --> 00:53:48.663
+El nombre registro es porque se implementa
+como registros, ¿no?
+
+00:53:48.683 --> 00:53:49.844
+Directamente, ¿no?
+
+00:53:49.864 --> 00:53:52.407
+En el formato aquel que vimos cuando vimos
+las memorias.
+
+00:53:53.348 --> 00:53:57.273
+Y tienen la propiedad de, como están
+dentro de la CPU,
+
+00:53:59.055 --> 00:54:00.417
+tienen mejor
+
+00:54:01.658 --> 00:54:07.506
+velocidad de ser accedidos, de ser leídos,
+escritos, que si estuvieran afuera.
+
+00:54:07.526 --> 00:54:11.471
+Y ahora vamos a también conversar un
+poquito ahí al respecto.
+
+00:54:13.073 --> 00:54:14.935
+La UC es la unidad de control.
+
+00:54:15.656 --> 00:54:19.761
+La unidad de control es un circuito
+secuencial, una máquina de estados,
+
+00:54:22.340 --> 00:54:24.002
+que se encarga de
+
+00:54:25.343 --> 00:54:26.444
+ejecutar los programas.
+
+00:54:28.166 --> 00:54:28.786
+Y para eso
+
+00:54:30.308 --> 00:54:35.493
+comienza por encargarse de ejecutar cada
+una de las instrucciones que
+
+00:54:36.874 --> 00:54:38.315
+el programa,
+
+00:54:41.358 --> 00:54:41.839
+que está aquí,
+
+00:54:43.160 --> 00:54:43.660
+contiene.
+
+00:54:46.083 --> 00:54:50.507
+Un programa en una arquitectura Wall
+Newman es un conjunto de instrucciones.
+
+00:54:51.584 --> 00:54:52.746
+Las instrucciones
+
+00:54:54.288 --> 00:55:00.176
+tienen definido la operación que tienen
+que realizar y tienen definido los
+
+00:55:00.496 --> 00:55:05.603
+operandos sobre los cuales tiene que
+operar y realizar la operación y tiene
+
+00:55:05.683 --> 00:55:08.347
+definido dónde debe almacenar el
+resultado.
+
+00:55:11.090 --> 00:55:14.795
+Esta memoria también contiene operandos
+
+00:55:18.260 --> 00:55:19.161
+y resultados.
+
+00:55:25.739 --> 00:55:27.321
+Esto es
+
+00:55:34.211 --> 00:55:37.816
+porque en definitiva en ese lugar yo voy a
+poder tener
+
+00:55:39.598 --> 00:55:44.485
+tanto operandos para instrucciones como
+resultados que en realidad podríamos decir
+
+00:55:45.587 --> 00:55:50.133
+son todo lo mismo porque los resultados
+pueden ser operandos de nuevas
+
+00:55:50.213 --> 00:55:50.694
+instrucciones.
+
+00:55:50.734 --> 00:55:50.754
+O
+
+00:55:52.436 --> 00:55:55.240
+sea, justamente la gracia de poder
+encadenar
+
+00:55:56.131 --> 00:56:01.039
+en secuencia un conjunto de instrucciones
+es que yo puedo ir utilizando los
+
+00:56:01.099 --> 00:56:07.169
+resultados intermedios que voy obteniendo
+como operandos de nuevas instrucciones que
+
+00:56:07.349 --> 00:56:15.603
+voy a ejecutar.
+
+00:56:15.623 --> 00:56:15.743
+Bueno.
+
+00:56:25.443 --> 00:56:27.885
+Ahora vamos a detenernos por un minuto
+
+00:56:30.728 --> 00:56:32.169
+y tratar de asociar
+
+00:56:33.811 --> 00:56:37.394
+esta propuesta arquitectónica de Von
+Neumann con
+
+00:56:38.615 --> 00:56:41.578
+nuestra máquina lógica general
+programable, o sea, tratar de identificar
+
+00:56:41.618 --> 00:56:42.719
+dónde están las cosas.
+
+00:56:47.523 --> 00:56:54.690
+No es tan trivial, no es tan sencillo
+identificarlas, porque de alguna forma
+
+00:57:04.238 --> 00:57:11.588
+Esta RAM queda confundida en una sola, en
+realidad
+
+00:57:11.608 --> 00:57:12.830
+en dos memorias.
+
+00:57:14.832 --> 00:57:15.794
+En esta memoria
+
+00:57:17.076 --> 00:57:18.658
+más esta memoria.
+
+00:57:18.998 --> 00:57:21.201
+El banco de registros también es una
+memoria.
+
+00:57:24.325 --> 00:57:25.787
+Lo que pasa es que allí
+
+00:57:28.071 --> 00:57:32.777
+hay que distinguir la parte de esa memoria
+que constituye...
+
+00:57:33.382 --> 00:57:37.588
+lo que podríamos llamar las funciones G y
+H, que las funciones G y H están
+
+00:57:37.668 --> 00:57:45.499
+constituidas en realidad con una
+combinación del programa, ese
+
+00:57:45.579 --> 00:57:48.323
+conjunto de instrucciones, y a su vez la
+ALU,
+
+00:57:49.785 --> 00:57:52.849
+que es una especie de funciones
+
+00:57:54.571 --> 00:57:59.918
+G y H, G minúscula, H minúscula, que están
+fijas, que son ese pedacito de ROM que
+
+00:57:59.999 --> 00:58:01.060
+dije que estaba por ahí,
+
+00:58:01.613 --> 00:58:04.577
+son parte en realidad de ese pedacito de
+ROM.
+
+00:58:04.597 --> 00:58:08.722
+Entonces las funciones G y H están entre
+la memoria en la parte del programa y
+
+00:58:13.408 --> 00:58:13.869
+la ALU.
+
+00:58:14.690 --> 00:58:15.952
+Y a su vez el estado,
+
+00:58:18.034 --> 00:58:19.777
+el estado es una combinación de
+
+00:58:24.863 --> 00:58:27.807
+los resultados intermedios que voy
+teniendo
+
+00:58:28.664 --> 00:58:32.509
+Y algunos registros que contienen
+efectivamente lo que se llama el estado de
+
+00:58:32.529 --> 00:58:37.395
+la CPU, que es parte del estado porque
+significa básicamente, bueno, cuál es la
+
+00:58:37.455 --> 00:58:39.998
+próxima instrucción que tengo que
+ejecutar, o sea, qué tengo que hacer
+
+00:58:40.058 --> 00:58:47.066
+después, cuál fue la bandera, cuál fue el
+resultado de carry o overflow de la última
+
+00:58:47.106 --> 00:58:48.208
+operación que realicé.
+
+00:58:49.089 --> 00:58:50.250
+Todo eso
+
+00:58:50.585 --> 00:58:54.871
+está desparramado entre el banco de
+registros y la memoria, donde se guardan
+
+00:58:54.891 --> 00:58:59.537
+los resultados, eso sería más o menos lo
+que es la memoria de estado.
+
+00:59:02.040 --> 00:59:09.109
+Entonces, se puede identificar, no es tan
+directo, pero podemos ver que en una
+
+00:59:09.129 --> 00:59:12.694
+foto, en un cierto momento, la computadora
+está en un cierto estado.
+
+00:59:13.334 --> 00:59:15.377
+Y ese cierto estado
+
+00:59:15.509 --> 00:59:20.996
+es el que está contenido en los registros
+de la CPU más la parte de memoria que
+
+00:59:21.817 --> 00:59:24.281
+contiene todos los resultados intermedios
+que se calcularon.
+
+00:59:26.003 --> 00:59:27.765
+¿Ok?
+
+00:59:27.785 --> 00:59:29.368
+Y la parte de
+
+00:59:31.250 --> 00:59:34.755
+el programa, digamos, la parte
+programable, lo que es la función de G y
+
+00:59:34.775 --> 00:59:40.983
+H, está no solo en las instrucciones
+almacenadas en la memoria, sino que
+
+00:59:41.023 --> 00:59:44.588
+también está en la ALU, que contiene de
+alguna forma
+
+00:59:45.462 --> 00:59:51.350
+esas funciones básicas para ser utilizadas
+en las instrucciones.
+
+00:59:51.370 --> 00:59:58.459
+¿Se entiende esto?
+
+00:59:58.479 --> 01:00:01.283
+Sí.
+
+01:00:01.303 --> 01:00:06.049
+Bueno, lo que vamos a ver a continuación
+tiene que ver con
+
+01:00:10.335 --> 01:00:14.440
+las distintas, a su vez, implementaciones
+
+01:00:15.803 --> 01:00:19.047
+que puede tener una arquitectura Vol
+Newman.
+
+01:00:20.289 --> 01:00:27.278
+Porque Vol Newman lo que propone es esto,
+dice bueno la CPU tiene una ALU, tiene
+
+01:00:27.318 --> 01:00:33.426
+unidad de control, tiene registros, tiene
+instrucciones, tiene la memoria para
+
+01:00:33.486 --> 01:00:35.488
+guardar el programa que son instrucciones,
+
+01:00:36.930 --> 01:00:39.494
+pero no dice más nada que eso
+conceptualmente.
+
+01:00:41.837 --> 01:00:42.958
+Yo luego puedo
+
+01:00:43.715 --> 01:00:49.602
+diseñar máquinas, todas von Neumann, que
+tengan un conjunto diferente de registros,
+
+01:00:49.622 --> 01:00:51.725
+o sea, que el banco de registros sea
+diferente,
+
+01:00:53.547 --> 01:00:58.674
+que la ALU sea diferente, o sea, que tenga
+operaciones distintas y, por tanto, las
+
+01:00:58.754 --> 01:01:01.637
+instrucciones posibles que yo puedo hacer
+son distintas.
+
+01:01:02.939 --> 01:01:03.360
+Porque si
+
+01:01:04.661 --> 01:01:08.846
+mi ALU, no es lo mismo que la ALU tenga la
+multiplicación o que tenga que
+
+01:01:08.886 --> 01:01:12.591
+implementarla por algoritmo, en base a la
+suma o algún otro tipo de algoritmo.
+
+01:01:13.853 --> 01:01:15.635
+Entonces,
+
+01:01:18.017 --> 01:01:21.500
+puede haber distintas implementaciones de
+
+01:01:23.562 --> 01:01:30.249
+un mismo concepto arquitectónico y de
+hecho por eso en el mundo existen hoy
+
+01:01:30.409 --> 01:01:36.835
+diversos procesadores que responden todos
+a la arquitectura de Von Neumann, pero que
+
+01:01:38.296 --> 01:01:40.278
+unos no corren los programas de otros.
+
+01:01:40.779 --> 01:01:42.240
+Por ejemplo, si yo tengo
+
+01:01:42.625 --> 01:01:46.769
+una arquitectura ARM como la que se usa en
+los teléfonos celulares y
+
+01:01:49.992 --> 01:01:53.415
+tengo un programa escrito para la
+arquitectura ARM,
+
+01:01:54.836 --> 01:02:03.224
+ese programa no va a poder ejecutarse así
+como está en una arquitectura Intel
+
+01:02:03.244 --> 01:02:10.050
+x86, por ejemplo, en un Core i7, porque
+son distintos.
+
+01:02:10.975 --> 01:02:14.141
+Tiene distintos registros, tiene distintos
+set de instrucciones, tiene una cantidad
+
+01:02:14.161 --> 01:02:15.403
+de cosas que son distintas.
+
+01:02:16.805 --> 01:02:22.675
+Entonces ahora vamos a ver justamente cómo
+vamos a caracterizar
+
+01:02:26.823 --> 01:02:27.043
+una
+
+01:02:28.285 --> 01:02:29.247
+implementación de
+
+01:02:33.414 --> 01:02:33.895
+Von Neumann.
+
+01:02:40.456 --> 01:02:47.123
+Vamos a ver los elementos que me permiten,
+o mejor dicho, los que tengo que mirar
+
+01:02:48.704 --> 01:02:54.810
+para diferenciar una arquitectura von
+Neumann de otra.
+
+01:02:54.830 --> 01:02:57.413
+O una implementación, si quieren, de otra
+implementación.
+
+01:02:59.235 --> 01:03:06.081
+Y esta caracterización se hace apuntando a
+lo que ve el programador de bajo nivel, el
+
+01:03:06.121 --> 01:03:07.763
+que va a escribir programas
+
+01:03:09.228 --> 01:03:12.431
+directamente en las llamadas instrucciones
+de máquina.
+
+01:03:12.832 --> 01:03:18.958
+Las instrucciones de máquina son aquellas
+que el hardware interpreta, o sea, que la
+
+01:03:19.038 --> 01:03:20.680
+CPU es capaz de ejecutar.
+
+01:03:24.544 --> 01:03:29.009
+Vamos entonces a mirar algunas
+características, un conjunto de
+
+01:03:29.049 --> 01:03:29.950
+características que
+
+01:03:31.572 --> 01:03:35.596
+van a marcar la diferencia entre una
+arquitectura, entre una implementación de
+
+01:03:35.636 --> 01:03:37.598
+una arquitectura von Neumann y otra.
+
+01:03:37.831 --> 01:03:42.278
+O sea, por ejemplo, lo que tiene de
+diferente ARM de x86.
+
+01:03:44.462 --> 01:03:48.749
+Y lo vamos a hacer entonces desde la
+visión del programador de bajo nivel.
+
+01:03:49.050 --> 01:03:56.602
+Desde la visión del programador a nivel de
+lo que se llama lenguaje de máquina.
+
+01:03:56.622 --> 01:03:58.485
+El primer elemento característico
+
+01:03:59.788 --> 01:04:02.472
+es el set de instrucciones.
+
+01:04:08.830 --> 01:04:14.298
+El set de instrucciones, en definitiva, es
+el conjunto
+
+01:04:15.600 --> 01:04:21.888
+de instrucciones que dispone esa
+implementación particular.
+
+01:04:22.469 --> 01:04:25.974
+Está muy relacionado con las capacidades
+de la ALU
+
+01:04:27.757 --> 01:04:31.182
+y está muy relacionado también con una
+cierta filosofía de diseño.
+
+01:04:34.006 --> 01:04:35.007
+Básicamente
+
+01:04:36.691 --> 01:04:39.614
+es el conjunto, es decir, la lista de
+
+01:04:41.336 --> 01:04:43.058
+instrucciones que puedo usar en mis
+programas.
+
+01:04:43.458 --> 01:04:47.162
+Cuando estoy escribiendo un programa en
+lenguaje de máquina, que es el lenguaje
+
+01:04:47.622 --> 01:04:53.729
+más básico que dialoga directamente con el
+hardware.
+
+01:04:53.749 --> 01:05:00.936
+Y cuando me refiero a las filosofías de
+diseño que afecta fuertemente el diseño
+
+01:05:00.996 --> 01:05:02.017
+del set de instrucciones,
+
+01:05:03.539 --> 01:05:04.740
+me estoy refiriendo
+
+01:05:06.610 --> 01:05:15.660
+a
+
+01:05:15.680 --> 01:05:15.921
+RISC y SICS.
+
+01:05:15.941 --> 01:05:23.329
+Estas dos siglas definen dos filosofías,
+dos orientaciones distintas
+
+01:05:23.349 --> 01:05:27.214
+de cómo diseñar un set de instrucciones.
+
+01:05:30.317 --> 01:05:35.503
+RISC significa Reduced Instruction Set
+Computer.
+
+01:05:36.192 --> 01:05:39.636
+computadora con conjunto de instrucciones
+reducido.
+
+01:05:39.656 --> 01:05:39.676
+Y
+
+01:05:41.418 --> 01:05:48.265
+CISC significa Complex Instruction Set
+Computer, computadora
+
+01:05:48.445 --> 01:05:51.268
+con conjunto de instrucciones complejo.
+
+01:05:53.350 --> 01:06:00.818
+En realidad, hasta 1980 no existía esta
+separación.
+
+01:06:01.439 --> 01:06:04.242
+De hecho, no se hablaba ni de CISC ni de
+RISC.
+
+01:06:05.993 --> 01:06:11.340
+Aunque conceptualmente las arquitecturas
+que se habían diseñado hasta ese momento
+
+01:06:11.380 --> 01:06:12.902
+eran SISC.
+
+01:06:14.204 --> 01:06:19.812
+Y podríamos decir que, mejor dicho, estoy
+cometiendo un pequeño error ahí.
+
+01:06:21.334 --> 01:06:25.339
+Las arquitecturas habían evolucionado a
+SISC.
+
+01:06:26.281 --> 01:06:32.209
+De hecho, las primeras arquitecturas, por
+ejemplo, la IBM 360, se podría definir
+
+01:06:33.110 --> 01:06:35.393
+conceptualmente hoy como una máquina RISC.
+
+01:06:36.740 --> 01:06:41.847
+Pero rápidamente la filosofía había ido a
+CISC.
+
+01:06:41.867 --> 01:06:44.150
+¿Por qué?
+
+01:06:44.170 --> 01:06:49.036
+Porque los diseñadores de hardware, los
+diseñadores de CPUs, se habían
+
+01:06:49.096 --> 01:06:52.961
+entusiasmado y cada vez hacían hardware
+más complejo.
+
+01:06:53.662 --> 01:06:58.669
+A medida que la electrónica iba avanzando,
+que la famosa ley de Gordon Moore,
+
+01:07:00.130 --> 01:07:05.037
+uno de los fundadores de Intel, se cumplía
+y se duplicaba la densidad de los
+
+01:07:05.077 --> 01:07:06.679
+circuitos integrados, etc.,
+
+01:07:07.908 --> 01:07:11.453
+Y los diseñadores de hardware le decían
+vamos arriba y hacían ALU cada vez más
+
+01:07:11.493 --> 01:07:15.779
+complejas, instrucciones cada vez más
+complejas, que hacían cosas fantásticas.
+
+01:07:17.362 --> 01:07:19.565
+Por ejemplo, para tener
+
+01:07:21.568 --> 01:07:28.718
+una idea, el 8086, incluso el original,
+tiene instrucciones
+
+01:07:28.738 --> 01:07:32.324
+que comparan strings.
+
+01:07:32.604 --> 01:07:36.109
+Instrucciones que parecen de bastante alto
+nivel, de cosas que están...
+
+01:07:37.034 --> 01:07:41.181
+digamos que hasta son funciones de
+biblioteca en los lenguajes, que no son
+
+01:07:41.221 --> 01:07:42.322
+nativos a lenguajes de alto nivel.
+
+01:07:44.566 --> 01:07:51.697
+Era común, por ejemplo, la arquitectura
+Bax 1180, una arquitectura
+
+01:07:52.719 --> 01:07:59.870
+famosa, histórica, porque, por ejemplo,
+era la máquina
+
+01:07:59.910 --> 01:08:02.755
+por excelencia de las universidades, ¿no?
+
+01:08:03.646 --> 01:08:08.131
+para la PDP-11, que fue su antecesora, la
+de 16 bits.
+
+01:08:08.151 --> 01:08:12.596
+Se escribió el lenguaje C y se escribió el
+sistema operativo UNIX por primera vez.
+
+01:08:13.958 --> 01:08:18.463
+Y la VAX 11780 era tan famosa que todo el
+mundo suponía que esa máquina es la que
+
+01:08:18.523 --> 01:08:20.084
+ejecutaba un millón de instrucciones por
+segundo.
+
+01:08:20.765 --> 01:08:23.709
+Era como el metro patrón, ¿no?
+
+01:08:23.729 --> 01:08:28.013
+Se decía que poco menos que poner una VAX
+en el... ¿Cómo es?
+
+01:08:28.113 --> 01:08:31.257
+Allá en París, donde está la oficina de...
+
+01:08:31.692 --> 01:08:35.817
+de piezas y medidas, que tenía el metro
+patrón hasta que se cambió el criterio y
+
+01:08:35.937 --> 01:08:42.346
+dejó de ser una barra de no sé qué metal a
+qué temperatura y pasó a ser una porción
+
+01:08:42.406 --> 01:08:44.148
+de longitud de onda de una radiación.
+
+01:08:46.271 --> 01:08:51.017
+Creo que es mucho más romántico tener la
+barra de metal en la oficina de París,
+
+01:08:51.057 --> 01:08:54.561
+pero bueno, más uno aprovechaba para
+visitar París.
+
+01:08:55.705 --> 01:08:59.790
+Yo te quiero ver midiendo la longitud de
+onda de no sé qué radiación para
+
+01:09:00.610 --> 01:09:04.315
+certificar que tu metro, efectivamente,
+que te vendieron, mide un metro.
+
+01:09:06.117 --> 01:09:09.981
+Bueno, pero hasta ese momento, hasta 1980,
+los criterios eran esos.
+
+01:09:11.863 --> 01:09:15.927
+O sea, tenemos transistores, tenemos
+hardware, vamos para arriba, le agregamos,
+
+01:09:16.768 --> 01:09:23.035
+le hacemos fácil la vida al programador,
+al programador de bajo nivel y todo demás,
+
+01:09:23.055 --> 01:09:24.277
+y vamos arriba.
+
+01:09:24.297 --> 01:09:24.497
+Bien.
+
+01:09:26.536 --> 01:09:27.997
+En 1980, en
+
+01:09:29.218 --> 01:09:33.862
+la Universidad de Berkeley, en California,
+en el famoso Valle de Siricio, en el
+
+01:09:33.922 --> 01:09:34.663
+Silicon Valley.
+
+01:09:36.405 --> 01:09:40.108
+Silicon Valley es una zona de Estados
+Unidos de California que está entre la
+
+01:09:40.789 --> 01:09:43.911
+ciudad de San José y la ciudad de San
+Francisco.
+
+01:09:44.732 --> 01:09:48.275
+Y ahí, cerca de San José, en realidad en
+la ciudad de Palo Alto, está la
+
+01:09:48.315 --> 01:09:51.858
+Universidad de Stanford, de donde nació,
+por ejemplo, Hewlett Packard.
+
+01:09:52.679 --> 01:09:55.041
+Y en Berkeley está...
+
+01:09:55.072 --> 01:09:59.758
+la otra universidad, la Universidad de
+Berkeley, dos universidades muy famosas.
+
+01:10:00.259 --> 01:10:08.090
+Por ejemplo, de Berkeley nace, por
+ejemplo, Sun Microsystems,
+
+01:10:08.110 --> 01:10:10.393
+que es una empresa muy famosa en su
+momento.
+
+01:10:11.594 --> 01:10:15.820
+La creadora de Java, para que tengan una
+idea.
+
+01:10:15.840 --> 01:10:21.788
+Bueno, nace un grupo de investigación
+formado por algunos...
+
+01:10:22.612 --> 01:10:24.834
+algunos profesores y un grupo de
+estudiantes y
+
+01:10:27.256 --> 01:10:28.177
+se puede analizar
+
+01:10:30.079 --> 01:10:33.782
+qué estaba sucediendo en el mundo de los
+procesadores en ese momento y
+
+01:10:35.003 --> 01:10:41.829
+a cuestionarse esa estrategia de cada vez
+hacer más complicado el hardware.
+
+01:10:41.849 --> 01:10:44.652
+Y ahí se dio en cuenta de dos cosas
+importantes.
+
+01:10:46.633 --> 01:10:50.977
+Se dio en cuenta que los diseñadores
+estaban realmente volviendo muy complejo
+
+01:10:51.057 --> 01:10:51.758
+el hardware
+
+01:10:52.396 --> 01:10:54.518
+Y eso estaba afectando la performance.
+
+01:10:55.499 --> 01:11:01.506
+O sea, por tener muchas instrucciones,
+estamos hablando de 300, 400
+
+01:11:01.546 --> 01:11:02.026
+instrucciones,
+
+01:11:03.628 --> 01:11:05.470
+se pagaba una penalidad que era
+
+01:11:06.771 --> 01:11:11.156
+para ejecutar una instrucción demoraba
+muchos ciclos de reloj.
+
+01:11:12.477 --> 01:11:15.300
+Entonces, me llevaba mucho tiempo ejecutar
+cada instrucción.
+
+01:11:15.320 --> 01:11:17.703
+Las instrucciones eran muy potentes, pero
+me llevaba mucho tiempo.
+
+01:11:19.905 --> 01:11:20.766
+Y lo otro
+
+01:11:21.353 --> 01:11:22.435
+que analizaron fue,
+
+01:11:24.417 --> 01:11:25.479
+bueno, vamos a estudiar
+
+01:11:27.322 --> 01:11:32.289
+los programas escritos en lenguajes de
+alto nivel y compilados, ¿qué
+
+01:11:32.329 --> 01:11:34.252
+instrucciones usan?
+
+01:11:34.272 --> 01:11:40.040
+Porque hay una realidad, ya en 1980 casi
+nadie escribía programas en lenguaje de
+
+01:11:40.080 --> 01:11:40.401
+máquina.
+
+01:11:41.442 --> 01:11:43.105
+Era muy difícil, era muy complejo.
+
+01:11:44.266 --> 01:11:46.469
+Solamente se reservaba para pequeñas
+rutinas muy
+
+01:11:47.691 --> 01:11:48.913
+sensibles al tiempo.
+
+01:11:49.636 --> 01:11:53.401
+Si no, se escribía todo en lenguajes como
+C o para arriba.
+
+01:11:55.765 --> 01:11:57.207
+Y descubrieron algo interesante.
+
+01:11:59.730 --> 01:12:02.194
+Los programas escritos en lenguajes de
+alto nivel,
+
+01:12:03.676 --> 01:12:08.042
+el 80% del tiempo usaban el 20% de las
+instrucciones.
+
+01:12:09.344 --> 01:12:11.848
+O sea, cumplían la famosa regla de Pareto.
+
+01:12:12.709 --> 01:12:14.952
+Es una regla, digamos...
+
+01:12:15.893 --> 01:12:22.944
+empírica que establece que normalmente en
+ciertas situaciones el 20% de
+
+01:12:22.984 --> 01:12:25.808
+algo es responsable del 80% de resultados
+o al revés.
+
+01:12:25.829 --> 01:12:26.770
+Siempre hay un 80-20, ¿no?
+
+01:12:28.513 --> 01:12:33.240
+Que también se aplicaba, en este caso, a
+las instrucciones utilizadas por los
+
+01:12:33.280 --> 01:12:34.522
+lenguajes de alto nivel.
+
+01:12:37.988 --> 01:12:42.154
+Para que tengan una idea, yo les comenté
+recién que Intel
+
+01:12:42.961 --> 01:12:49.389
+había diseñado su CPU 8086 con la
+instrucción de máquina que usaba,
+
+01:12:50.290 --> 01:12:52.432
+que comparaba strings.
+
+01:12:52.452 --> 01:12:58.660
+El compilador C que vendía Intel,
+implementaba la función de biblioteca de
+
+01:12:59.260 --> 01:13:02.064
+comparación de strings por algoritmo.
+
+01:13:02.905 --> 01:13:03.766
+No usaba la instrucción.
+
+01:13:07.310 --> 01:13:11.335
+¿Y la razón de eso en qué estaba?
+
+01:13:11.355 --> 01:13:12.276
+Una razón de mercado.
+
+01:13:16.272 --> 01:13:21.320
+Habían aparecido muchos procesadores,
+había infinidad de procesadores, porque
+
+01:13:21.340 --> 01:13:26.487
+estaban los de Intel, los de Motorola, los
+de Texas, los de Hewlett Packard, los de
+
+01:13:26.588 --> 01:13:27.709
+IBM.
+
+01:13:27.729 --> 01:13:30.614
+Había, no sé, decenas de procesadores en
+esa época.
+
+01:13:32.276 --> 01:13:37.624
+Y había fabricantes de compiladores que se
+especializaban en fabricar compiladores de
+
+01:13:37.744 --> 01:13:41.470
+ciertos lenguajes para distintas máquinas.
+
+01:13:42.395 --> 01:13:43.676
+Entonces, ¿qué había sucedido?
+
+01:13:43.696 --> 01:13:49.242
+Los fabricantes de compiladores habían
+optimizado su trabajo.
+
+01:13:50.323 --> 01:13:54.266
+Habían agarrado todas las sedes de
+instrucciones de todas las CPUs que iban a
+
+01:13:54.687 --> 01:13:58.831
+crear, portar su compilador para poder
+generar programas para esas máquinas.
+
+01:13:59.571 --> 01:14:01.673
+Se habían fijado las instrucciones
+comunes.
+
+01:14:03.735 --> 01:14:06.158
+Y sus compiladores solamente usaban esas
+instrucciones.
+
+01:14:08.380 --> 01:14:08.520
+¿No?
+
+01:14:09.817 --> 01:14:13.522
+Y por lo tanto, las instrucciones
+especializadas que cada fabricante haya
+
+01:14:13.682 --> 01:14:18.829
+puesto para diferenciarse y para hacer
+mejor su hardware,
+
+01:14:20.230 --> 01:14:21.512
+los compiladores no las usaban.
+
+01:14:22.914 --> 01:14:26.018
+Y como, por ejemplo, Intel no fabricaba su
+compilador, se lo compraba otro.
+
+01:14:27.620 --> 01:14:32.426
+Se da una paradójica situación que su
+propio compilador no usaba su instrucción
+
+01:14:32.466 --> 01:14:33.968
+específica para strings.
+
+01:14:37.694 --> 01:14:42.562
+Bueno, entonces publicado en un paper la
+gente de ese equipo de investigación de la
+
+01:14:42.602 --> 01:14:48.753
+Universidad de Berkeley, que se llamaba
+RISC, y proponían la arquitectura RISC,
+
+01:14:49.174 --> 01:14:55.124
+una Reducing Instruction Set Computer, que
+tenía por objetivo implementar una
+
+01:14:55.164 --> 01:15:00.734
+arquitectura Wall-Newman que tuviera pocas
+instrucciones del orden de 60, que era el
+
+01:15:00.774 --> 01:15:01.575
+diseño original,
+
+01:15:02.652 --> 01:15:07.036
+que fueran capaces de ejecutar en un ciclo
+de reloj, o sea, una distribución por
+
+01:15:07.116 --> 01:15:11.720
+ciclo de reloj, cosa que las otras
+máquinas era imposible que lo hicieran por
+
+01:15:11.760 --> 01:15:12.320
+la complejidad.
+
+01:15:15.003 --> 01:15:15.723
+Y se armó un lío
+
+01:15:17.305 --> 01:15:17.845
+brutal.
+
+01:15:18.766 --> 01:15:25.552
+Hubo ríos de tinta criticando por parte de
+los diseñadores de CISC, porque a partir
+
+01:15:25.572 --> 01:15:27.694
+de ese momento, además, se creó el otro
+término.
+
+01:15:28.875 --> 01:15:31.377
+Claro, si éstos proponían el RISC, ¿qué
+eran las otras?
+
+01:15:32.251 --> 01:15:37.198
+Y bueno, alguien dijo, bueno, son las
+complex, para que fuera SIGS y quedó más o
+
+01:15:37.218 --> 01:15:38.239
+menos así.
+
+01:15:38.259 --> 01:15:39.581
+¿No se acuerdan de las siglas?
+
+01:15:39.822 --> 01:15:42.646
+A la industria esta le encantan las
+siglas.
+
+01:15:43.707 --> 01:15:48.814
+Y entonces empezó la lucha a nivel
+académico y a nivel de congresos y a nivel
+
+01:15:48.854 --> 01:15:52.479
+de todo, de los RISC versus los SISC.
+
+01:15:53.621 --> 01:15:56.485
+Y por ahí se teorizaba, porque en realidad
+el primer trabajo que hicieron fue
+
+01:15:56.565 --> 01:15:57.887
+teórico, fue decir...
+
+01:15:58.627 --> 01:16:02.412
+Hicieron análisis estadístico de los
+programas, hicieron de los compiladores,
+
+01:16:02.452 --> 01:16:07.179
+hicieron una propuesta arquitectónica que
+cumpliría con el objetivo de una
+
+01:16:07.199 --> 01:16:10.103
+instrucción por ciclo de máquina, por
+ciclo de reloj.
+
+01:16:11.785 --> 01:16:12.747
+Pero después esa teoría.
+
+01:16:14.269 --> 01:16:19.556
+Bueno, toda esa discusión se terminó
+cuando creo que fue en el año 83, 84.
+
+01:16:21.879 --> 01:16:25.544
+Un grupo de estudiantes en su tesis de
+proyecto, digamos, en su proyecto de
+
+01:16:25.584 --> 01:16:26.085
+grado,
+
+01:16:27.483 --> 01:16:31.308
+construye una máquina RISC usando lo que
+se llama
+
+01:16:33.070 --> 01:16:37.716
+un FPGA, que es un Field Programable
+Gateway, es un conjunto de compuertas
+
+01:16:37.736 --> 01:16:43.403
+programable en campo, o sea, es un inmenso
+conjunto de compuertas que se pueden
+
+01:16:43.443 --> 01:16:47.788
+interconectar a voluntad del programador
+de hardware.
+
+01:16:49.430 --> 01:16:51.853
+Y demostraron que la arquitectura RISC
+
+01:16:53.200 --> 01:16:59.047
+a igualdad de velocidad de reloj, era
+entre 2 o 4 veces más rápido que cualquier
+
+01:16:59.067 --> 01:17:02.952
+arquitectura SISC que hubiera en ese
+momento disponible en el mercado.
+
+01:17:08.780 --> 01:17:15.468
+Ahora bien, salieron los primeros RISC,
+IBM adoptó el RISC,
+
+01:17:15.808 --> 01:17:20.134
+SymicroSystems adoptó el RISC, Hewlett
+Packard adoptó el RISC,
+
+01:17:21.736 --> 01:17:22.617
+IBM tuvo un
+
+01:17:22.951 --> 01:17:28.098
+Un amague, pero en realidad siguió con
+Intel, que es claramente el paradigma de
+
+01:17:28.138 --> 01:17:31.222
+la máquina CISC.
+
+01:17:31.242 --> 01:17:32.323
+Y en el mercado, ¿quién ganó?
+
+01:17:34.126 --> 01:17:34.726
+Ganó CISC.
+
+01:17:36.729 --> 01:17:41.455
+Porque permaneció como el líder
+indiscutido, tanto a nivel de desktop como
+
+01:17:41.475 --> 01:17:41.816
+a nivel
+
+01:17:43.538 --> 01:17:44.519
+de servidores.
+
+01:17:45.841 --> 01:17:47.843
+Aunque, aunque,
+
+01:17:49.045 --> 01:17:52.890
+sin aceptarlo y sin decirlo
+explícitamente,
+
+01:17:54.659 --> 01:18:00.546
+Hice algunas concesiones y de hecho los
+procesadores a partir de la línea Pentium,
+
+01:18:01.647 --> 01:18:03.529
+o sea lo que siguió el 486, los Pentium
+
+01:18:06.252 --> 01:18:09.356
+y después todos los Core, los Dual Core y
+los y
+
+01:18:10.697 --> 01:18:14.181
+tanto y todo más, todos nuevos ahora, en
+realidad
+
+01:18:15.623 --> 01:18:19.628
+adentro son una máquina RISC que ejecuta
+
+01:18:20.889 --> 01:18:23.552
+o emula una máquina CISC.
+
+01:18:26.131 --> 01:18:27.574
+Entonces, en definitiva,
+
+01:18:29.778 --> 01:18:31.701
+los actuales CISC tienen
+
+01:18:33.545 --> 01:18:37.412
+un corazoncito RISC ahí adentro que los
+hace andar.
+
+01:18:38.373 --> 01:18:44.224
+Y también se dio la revancha más directa
+que es la ARM, la arquitectura ARM.
+
+01:18:44.879 --> 01:18:47.643
+ARM significa Advanced Risk Machine.
+
+01:18:47.844 --> 01:18:52.431
+O sea, efectivamente es una criptografía
+de riesgo y que ha ganado claramente el
+
+01:18:52.471 --> 01:18:58.921
+teléfono móvil y lo que es en general los
+dispositivos móviles, las tablets.
+
+01:18:58.941 --> 01:18:59.542
+Y ojo,
+
+01:19:01.025 --> 01:19:07.855
+porque creo que fue a principios de este
+año, Apple anunció su
+
+01:19:08.697 --> 01:19:12.102
+primer máquina de escritorio, su primer
+laptop,
+
+01:19:13.212 --> 01:19:15.695
+con procesador ARM, el M1.
+
+01:19:17.898 --> 01:19:23.386
+Entonces, ahora ya no es solamente el
+iPhone o el iPad y no solamente los
+
+01:19:23.406 --> 01:19:28.873
+teléfonos o las tabletas, sino que tenemos
+laptops que tienen procesadores ARM,
+
+01:19:29.955 --> 01:19:30.856
+procesadores RISC.
+
+01:19:31.978 --> 01:19:34.501
+Y ustedes saben que Apple siempre ha sido
+
+01:19:36.063 --> 01:19:40.249
+un poco vanguardia en la industria y
+muchos después han salido a copiarlo.
+
+01:19:41.157 --> 01:19:45.802
+Yo diría que Intel debería estar poniendo
+sus babas en remojo porque se le viene
+
+01:19:46.743 --> 01:19:48.285
+encima una competencia fuerte.
+
+01:19:50.227 --> 01:19:53.651
+Bueno, entonces a niveles de instrucciones
+tenemos estas dos variantes.
+
+01:19:57.035 --> 01:20:01.360
+Otra característica, otro elemento que
+tenemos que mirar
+
+01:20:09.729 --> 01:20:10.270
+es el formato... Formato...
+
+01:20:12.494 --> 01:20:20.183
+de instrucción.
+
+01:20:20.203 --> 01:20:27.671
+Las instrucciones, como todo objeto que va
+a ser manejado por una computadora,
+
+01:20:27.691 --> 01:20:30.634
+¿qué tenemos que hacer?
+
+01:20:32.176 --> 01:20:35.700
+¿Qué tenemos que considerar cuando yo
+quiero manipular algo en una computadora?
+
+01:20:38.532 --> 01:20:39.593
+Codificar.
+
+01:20:39.613 --> 01:20:42.517
+Tenemos que representarlo a través de un
+código binario.
+
+01:20:42.537 --> 01:20:47.402
+¿Se acuerdan cuando vimos la
+representación interna de datos?
+
+01:20:47.442 --> 01:20:51.587
+Dijimos, las computadoras solamente saben
+ceros y unos.
+
+01:20:52.228 --> 01:20:54.130
+Ustedes ya tienen una idea más acabada de
+por qué.
+
+01:20:55.031 --> 01:20:57.434
+Porque en definitiva las computadoras
+están construidas por circuitos
+
+01:20:57.474 --> 01:21:00.837
+secuenciales o combinatorios.
+
+01:21:00.858 --> 01:21:03.881
+O sea, son máquinas que trabajan con ceros
+o unos.
+
+01:21:04.962 --> 01:21:07.425
+Con falso o verdadero, nada más.
+
+01:21:07.979 --> 01:21:12.645
+Entonces, todo lo que yo vaya a hacer en
+la computadora tiene que estar codificado,
+
+01:21:12.705 --> 01:21:19.194
+tiene que estar representado, como dijo el
+compañero, en códigos binarios.
+
+01:21:19.955 --> 01:21:23.620
+El formato de instrucción define
+
+01:21:24.822 --> 01:21:25.583
+esa codificación.
+
+01:21:30.009 --> 01:21:30.790
+Yo podría tener
+
+01:21:32.232 --> 01:21:32.432
+dos
+
+01:21:33.714 --> 01:21:37.058
+máquinas von Neumann que tuvieran
+
+01:21:38.033 --> 01:21:43.960
+el mismo set de instrucciones, tuvieran el
+mismo conjunto de registros y tuvieran las
+
+01:21:44.020 --> 01:21:48.646
+demás características que vamos a ver
+después todas iguales, pero si la
+
+01:21:48.766 --> 01:21:53.292
+codificación de instrucciones es distinta,
+los programas escritos para una máquina no
+
+01:21:53.332 --> 01:21:55.054
+se pueden correr en la otra.
+
+01:21:57.937 --> 01:22:03.484
+Porque cuando hablo de escribir un
+programa, es escribir los códigos binarios
+
+01:22:04.730 --> 01:22:10.878
+que van a ser decodificados como
+instrucciones, que van a ser algo.
+
+01:22:10.898 --> 01:22:13.722
+Entonces un formato de instrucción
+típicamente
+
+01:22:15.184 --> 01:22:18.689
+tiene un campo para definir la operación,
+tiene
+
+01:22:20.872 --> 01:22:23.416
+un campo para definir operandos
+
+01:22:25.759 --> 01:22:28.603
+y tiene campos para definir modos
+
+01:22:29.865 --> 01:22:32.408
+que vamos a ver más adelante.
+
+01:22:37.771 --> 01:22:42.199
+Por ejemplo, de esa forma, un formato de
+instrucción tiene que definir, bueno,
+
+01:22:43.040 --> 01:22:48.450
+cuántos bits voy a dedicarle a especificar
+cuál es la operación que va a ser esta
+
+01:22:48.510 --> 01:22:48.931
+instrucción.
+
+01:22:50.414 --> 01:22:54.801
+Cuántos bits voy a dedicar y cuántos
+operandos voy a tener.
+
+01:22:56.525 --> 01:23:02.395
+Voy a referenciar, los operandos son los
+que van a participar de las
+
+01:23:03.286 --> 01:23:07.852
+instrucciones sobre los cuales se va a
+operar y después una serie de modos que
+
+01:23:07.892 --> 01:23:12.899
+vamos a ver a continuación que también
+determinan la forma en donde están
+
+01:23:13.881 --> 01:23:18.207
+guardados y donde están almacenados esos
+operandos.
+
+01:23:23.033 --> 01:23:24.736
+A nivel de formato de instrucción,
+
+01:23:27.279 --> 01:23:31.605
+también las máquinas RISC se diferencian
+de las máquinas CISC.
+
+01:23:32.716 --> 01:23:38.243
+Y posiblemente la razón de su eficiencia
+esté mucho más vinculado al formato de
+
+01:23:38.303 --> 01:23:40.886
+instrucción que a la cantidad de
+instrucciones.
+
+01:23:43.630 --> 01:23:49.176
+El formato de instrucción de las máquinas
+RISC es de largo fijo.
+
+01:23:57.206 --> 01:24:01.812
+Mientras que las máquinas CISC típicamente
+tienen largo variable.
+
+01:24:06.837 --> 01:24:13.664
+Las máquinas RISC tienen un formato de
+instrucción que siempre es... Cada
+
+01:24:13.744 --> 01:24:17.688
+instrucción siempre ocupa la misma
+cantidad de bytes o de bits.
+
+01:24:17.708 --> 01:24:19.249
+Por ejemplo, son todos de 32 bits.
+
+01:24:19.269 --> 01:24:19.790
+¿Ok?
+
+01:24:21.351 --> 01:24:24.374
+4 bytes.
+
+01:24:24.394 --> 01:24:30.901
+Mientras que las máquinas RISC tienen
+instrucciones de 2 bytes, de 4 bytes, de 6
+
+01:24:30.921 --> 01:24:32.322
+bytes, de 8 bytes, de 10 bytes.
+
+01:24:35.997 --> 01:24:41.205
+O sea, tienen una codificación de largo
+variable.
+
+01:24:41.225 --> 01:24:42.327
+Eso, cuando veamos
+
+01:24:43.649 --> 01:24:50.059
+en la última parte del curso algunas
+técnicas para mejorar el rendimiento,
+
+01:24:50.099 --> 01:24:52.402
+mejorar la velocidad de los procesadores,
+
+01:24:53.845 --> 01:24:59.013
+vamos a ver que el tener largo variable
+impacta negativamente en la posibilidad de
+
+01:24:59.774 --> 01:25:03.760
+acelerar el funcionamiento de la CPU.
+
+01:25:06.203 --> 01:25:11.629
+O sea, no es gratuito que yo tenga un
+largo variable de formato de instrucción.
+
+01:25:11.809 --> 01:25:16.034
+O sea, que las instrucciones tengan una
+codificación de largo variable.
+
+01:25:16.054 --> 01:25:20.559
+Puede ser mucho más flexible y capaz que
+en el momento en que se diseñaron estos
+
+01:25:20.619 --> 01:25:26.486
+conceptos, la memoria era algo muy costoso
+y muy escaso.
+
+01:25:27.306 --> 01:25:28.968
+Y entonces optimizar eso
+
+01:25:31.091 --> 01:25:34.995
+a través de una codificación de largo
+variable podría haber tenido sentido.
+
+01:25:36.292 --> 01:25:48.225
+Pero bueno, fue a costa de la capacidad de
+tener una buena performance.
+
+01:25:48.646 --> 01:25:50.588
+La otra que los formatos de instrucción
+tienen
+
+01:25:52.590 --> 01:25:52.871
+son
+
+01:25:55.173 --> 01:26:00.519
+los operandos.
+
+01:26:00.539 --> 01:26:04.864
+Se habla de arquitecturas de dos o de tres
+operandos.
+
+01:26:11.780 --> 01:26:17.868
+Y acá no estamos refiriendo estrictamente
+a las operaciones aritméticas o lógicas
+
+01:26:17.908 --> 01:26:19.230
+sobre dos operandos.
+
+01:26:19.250 --> 01:26:21.152
+O sea, por ejemplo, la suma.
+
+01:26:23.215 --> 01:26:25.038
+Las arquitecturas de dos operandos,
+
+01:26:27.541 --> 01:26:31.566
+el destino, o sea, el resultado de la
+operación se guarda en uno de ellos.
+
+01:26:33.309 --> 01:26:37.795
+Las arquitecturas de tres operandos, el
+resultado se guarda en un tercero
+
+01:26:38.055 --> 01:26:38.656
+independiente.
+
+01:26:39.317 --> 01:26:41.179
+Que puede ser el mismo o puede ser
+distinto.
+
+01:26:44.500 --> 01:26:51.270
+Nuevamente, las arquitecturas RISC son
+todas arquitecturas de tres operandos.
+
+01:26:52.612 --> 01:26:55.916
+Y las ISC dependen.
+
+01:26:56.137 --> 01:26:58.720
+Por ejemplo, la ISC por excelencia,
+
+01:27:00.282 --> 01:27:02.946
+que es la 8086, es de dos operandos.
+
+01:27:04.989 --> 01:27:06.952
+¿Cuál es el costo de tener eso?
+
+01:27:06.972 --> 01:27:11.318
+Es que cuando yo hago una operación, estoy
+destruyendo uno de mis operandos.
+
+01:27:12.361 --> 01:27:15.365
+Si yo vuelvo a precisar más adelante, no
+lo tengo más.
+
+01:27:16.146 --> 01:27:19.631
+Tengo que cuidarme de copiarlo primero en
+otro lugar.
+
+01:27:20.673 --> 01:27:25.720
+En cambio, en la RISC, no tengo que hacer
+esa operación de copiar para guardar el
+
+01:27:25.780 --> 01:27:28.063
+operando, para preservar el operando
+original.
+
+01:27:29.325 --> 01:27:31.048
+No me importa porque tengo tres operandos.
+
+01:27:31.128 --> 01:27:35.414
+Puedo guardar el resultado en uno que es
+distinto y que no haya sido utilizado
+
+01:27:37.257 --> 01:27:39.600
+o que no fue usado como operando su
+origen.
+
+01:27:44.373 --> 01:27:45.215
+Bien, ¿preguntas?
+
+01:27:45.235 --> 01:27:46.016
+¿Está aquí?
+
+01:27:46.838 --> 01:28:03.769
+¿Se entiende?
+
+01:28:03.789 --> 01:28:05.352
+Estamos de hora...
+
+01:28:35.285 --> 01:28:35.685
+Bien.
+
+01:28:41.170 --> 01:28:44.353
+El siguiente elemento que vamos a
+considerar para caracterizar
+
+01:28:46.035 --> 01:28:49.918
+una arquitectura particular de Bohemian es
+el set de registros.
+
+01:28:57.985 --> 01:29:02.970
+El set de registros es el conjunto de
+registros que está aquí, que está en la
+
+01:29:03.951 --> 01:29:04.431
+CPU.
+
+01:29:05.947 --> 01:29:07.629
+en la unidad central de proceso.
+
+01:29:11.192 --> 01:29:14.556
+Y aquí conviene volver un poco sobre el
+tema que mencionamos.
+
+01:29:16.558 --> 01:29:16.858
+Primero,
+
+01:29:18.820 --> 01:29:24.245
+dar un poco de historia y entender por qué
+se llama unidad central de proceso.
+
+01:29:27.248 --> 01:29:32.173
+Se llama unidad central de proceso porque
+el hardware
+
+01:29:33.655 --> 01:29:39.163
+de la ALU, la unidad de control y el banco
+de registros, en las computadoras
+
+01:29:39.203 --> 01:29:45.813
+originales, en la EDVAC o en ese tipo de
+máquinas, que ocupaban salas enteras,
+
+01:29:45.874 --> 01:29:51.061
+normalmente estaba en la mitad de la sala.
+
+01:29:52.083 --> 01:30:00.476
+Estaban en el centro y por eso se llama
+unidad central.
+
+01:30:00.496 --> 01:30:01.317
+Por ejemplo,
+
+01:30:01.870 --> 01:30:03.833
+Esto que está acá, la entrada-salida,
+
+01:30:05.255 --> 01:30:09.502
+que son los teclados, las terminales, las
+impresoras, se
+
+01:30:11.245 --> 01:30:12.226
+llama periféricos.
+
+01:30:12.246 --> 01:30:15.732
+¿Por qué se llama periféricos?
+
+01:30:16.773 --> 01:30:20.840
+Porque típicamente en esa organización de
+las primeras computadoras estaban en la
+
+01:30:21.000 --> 01:30:23.524
+periferia de la computadora.
+
+01:30:23.724 --> 01:30:25.627
+Estaban alejados del centro.
+
+01:30:27.290 --> 01:30:27.490
+¿No?
+
+01:30:33.562 --> 01:30:35.424
+¿Por qué existen los registros?
+
+01:30:35.444 --> 01:30:40.750
+¿Por qué a Von Neumann se le ocurre poner
+dentro de su CPU, dentro de
+
+01:30:42.432 --> 01:30:46.837
+esas heladeras grandotas que había, que se
+ponían esos racks llenos de circuitos y
+
+01:30:46.877 --> 01:30:50.261
+llenos de componentes, que se ponían en el
+centro de la sala?
+
+01:30:52.604 --> 01:30:58.471
+La razón por la cual se ponían en el
+centro de la sala tiene que ver con la
+
+01:30:58.551 --> 01:31:02.235
+distancia de los cables a los demás
+subsistemas.
+
+01:31:03.076 --> 01:31:06.621
+Tanto a la memoria como a los periféricos.
+
+01:31:07.642 --> 01:31:14.290
+Si yo pongo la CPU en el centro de la
+sala, la distancia de los cables es la
+
+01:31:14.370 --> 01:31:17.414
+menor posible hacia los demás componentes.
+
+01:31:18.275 --> 01:31:21.960
+Si yo lo pusiera en el extremo, tendría
+cables más largos en algún caso.
+
+01:31:24.043 --> 01:31:25.645
+¿Y qué tiene que ver el largo de los
+cables?
+
+01:31:25.705 --> 01:31:26.566
+Se preguntarán ustedes.
+
+01:31:26.586 --> 01:31:32.053
+¿Y por qué está asociado con que tengamos
+una memoria?
+
+01:31:32.133 --> 01:31:32.914
+Porque esto es más...
+
+01:31:33.265 --> 01:31:33.866
+Es una memoria.
+
+01:31:35.449 --> 01:31:37.914
+Una memoria en el centro, en vez de estar
+
+01:31:39.397 --> 01:31:40.880
+separada de la CPU.
+
+01:31:46.271 --> 01:31:46.973
+Exactamente.
+
+01:31:46.993 --> 01:31:53.867
+¿Y por qué el largo de los cables afecta,
+como dice el compañero, en la rapidez de
+
+01:31:53.927 --> 01:31:54.548
+acceder?
+
+01:32:03.860 --> 01:32:08.404
+¿Alguien oyó hablar de la luz y en
+particular de la velocidad de la luz?
+
+01:32:08.424 --> 01:32:14.730
+¿A qué velocidad viajan las señales
+eléctricas en un cable?
+
+01:32:24.399 --> 01:32:26.901
+Bueno, primero ya sabemos que es menor que
+la velocidad de la luz, porque la
+
+01:32:26.921 --> 01:32:30.345
+velocidad de la luz es la máxima velocidad
+posible que alcanza cualquier elemento
+
+01:32:31.005 --> 01:32:31.926
+físico, por lo menos
+
+01:32:32.767 --> 01:32:35.871
+que se conoce hasta ahora.
+
+01:32:35.891 --> 01:32:40.998
+La velocidad de propagación de las señales
+eléctricas en un cable anda en el orden de
+
+01:32:41.739 --> 01:32:44.663
+un 60 y pico, 66% más o menos de velocidad
+de luz.
+
+01:32:44.683 --> 01:32:49.329
+¿Ok?
+
+01:32:49.349 --> 01:32:50.511
+Eso es muy rápido.
+
+01:32:50.531 --> 01:32:53.695
+Sí, sí, sí, te acuerdo que es muy rápido.
+
+01:32:53.715 --> 01:32:54.516
+Pero no es instantáneo.
+
+01:32:56.599 --> 01:32:58.161
+O sea, demora un cierto tiempo.
+
+01:32:59.443 --> 01:33:02.487
+Y cuanto más largo sea el trayecto a
+recorrer...
+
+01:33:02.753 --> 01:33:04.314
+va a demorar más tiempo.
+
+01:33:06.977 --> 01:33:09.179
+Entonces, tener algo al lado
+
+01:33:11.140 --> 01:33:16.064
+de la ALU donde se van a hacer las
+operaciones y poder guardar operandos en
+
+01:33:16.125 --> 01:33:19.808
+ese algo, significa tengo un cable cortito
+y
+
+01:33:21.709 --> 01:33:23.271
+como tengo ese cable cortito,
+
+01:33:24.492 --> 01:33:30.517
+voy a tener un tiempo de acceso a esa
+información mucho menor que si lo tengo
+
+01:33:30.557 --> 01:33:31.798
+lejos.
+
+01:33:47.354 --> 01:33:48.395
+ya que estamos con eso.
+
+01:33:50.517 --> 01:33:54.802
+Mencionando longitudes y velocidades de la
+luz y demás.
+
+01:34:04.452 --> 01:34:09.998
+Eso afecta también al diseño de las CPUs,
+o mejor dicho, los microprocesadores.
+
+01:34:10.779 --> 01:34:12.581
+Hoy todo se hace como microprocesador.
+
+01:34:12.681 --> 01:34:14.323
+Hablábamos que teníamos
+
+01:34:15.299 --> 01:34:19.086
+Miles de millones de transistores, todos
+metidos en una pastillita y demás.
+
+01:34:21.632 --> 01:34:22.393
+¿Pero qué pasa?
+
+01:34:29.146 --> 01:34:33.335
+Debido a la velocidad de transmisión,
+
+01:34:35.459 --> 01:34:37.543
+debido a que si yo...
+
+01:34:38.637 --> 01:34:40.479
+Ustedes han visto, ¿no?
+
+01:34:40.639 --> 01:34:44.484
+Como cuando muevo el extremo de una
+cuerda, la onda va viajando.
+
+01:34:44.524 --> 01:34:47.828
+Bueno, eso a la velocidad de la luz
+también pasa lo mismo.
+
+01:34:47.968 --> 01:34:49.110
+La onda va viajando.
+
+01:34:49.811 --> 01:34:55.918
+Entonces, cuando yo subo la cuerda acá, va
+a demorar un cierto tiempo en llegar la
+
+01:34:56.038 --> 01:35:01.085
+cuerda, la subida esa de llegar a donde
+está el compañero allá en la última fila.
+
+01:35:01.105 --> 01:35:02.146
+¿Ok?
+
+01:35:02.947 --> 01:35:06.471
+Eso en los circuitos electrónicos pasa
+exactamente igual con las señales
+
+01:35:06.511 --> 01:35:07.092
+eléctricas.
+
+01:35:07.915 --> 01:35:12.981
+Cuando yo paso de 0 a 1 la señal en un
+cierto punto del circuito, va a demorar un
+
+01:35:13.021 --> 01:35:18.928
+cierto tiempo en llegar hasta otro cierto
+punto.
+
+01:35:18.948 --> 01:35:23.153
+¿Cuál es el problema?
+
+01:35:23.173 --> 01:35:25.036
+El problema es que
+
+01:35:26.277 --> 01:35:28.480
+si yo cambio muy rápido en
+
+01:35:29.902 --> 01:35:30.683
+un cierto punto,
+
+01:35:33.346 --> 01:35:36.910
+ese punto que supuestamente debería ser
+igual a este,
+
+01:35:37.970 --> 01:35:44.679
+no es igual, porque en ese instante del
+tiempo, este ya lo subí a 1, lo bajé a 0
+
+01:35:44.799 --> 01:35:49.385
+de vuelta, pero este sigue, por ejemplo,
+en 0 como estaba antes, o en 1 como estaba
+
+01:35:49.425 --> 01:35:49.805
+antes.
+
+01:35:51.548 --> 01:35:55.653
+La onda, ese cambio, no llegó todavía a
+este punto.
+
+01:35:57.576 --> 01:36:04.725
+Y entonces, ahí tengo un problema, porque
+todo el diseño de circuitos lógicos, todo
+
+01:36:04.765 --> 01:36:07.048
+el diseño de compuertas y todo eso,
+
+01:36:08.277 --> 01:36:15.408
+parten de la base de que se usan las leyes
+de la electricidad clásica,
+
+01:36:15.528 --> 01:36:19.595
+que son la ley de Ohm, la ley de
+Kirchhoff, las corrientes, todo eso, para
+
+01:36:20.036 --> 01:36:25.664
+decir, ok, como acá tengo 5 volts, acá
+tengo 5 volts, entonces pasa esto y pasa
+
+01:36:25.684 --> 01:36:28.268
+lo otro.
+
+01:36:28.289 --> 01:36:29.430
+Si eso no ocurre,
+
+01:36:31.033 --> 01:36:34.318
+yo dejo de diseñar con...
+
+01:36:34.450 --> 01:36:40.035
+ecuaciones algebraicas comunes como son la
+ley de Ohm o como son la ley de Kirchhoff.
+
+01:36:41.557 --> 01:36:46.182
+Y paso a tener que diseñar con las
+ecuaciones diferenciales del
+
+01:36:46.302 --> 01:36:49.064
+electromagnetismo general.
+
+01:36:49.084 --> 01:36:52.748
+Y ahí los quiero ver, diseñar una CPU con,
+
+01:36:54.510 --> 01:36:59.995
+no sé, mil millones de transistores usando
+ecuaciones diferenciales.
+
+01:37:01.837 --> 01:37:02.938
+Va a estar divertido eso.
+
+01:37:05.062 --> 01:37:07.165
+El problema es que
+
+01:37:08.486 --> 01:37:13.392
+lo que se asume es que para que un
+circuito electrónico
+
+01:37:14.614 --> 01:37:22.183
+sea posible especificarlo usando las leyes
+clásicas, las leyes lineales, o sea,
+
+01:37:22.203 --> 01:37:25.207
+ley de Ohm, ley de Kirchhoff y demás, se
+debe cumplir
+
+01:37:26.609 --> 01:37:29.432
+que el tamaño del circuito
+
+01:37:30.188 --> 01:37:35.134
+sea mucho menor que la longitud de onda de
+la frecuencia de cambio.
+
+01:37:36.515 --> 01:37:37.176
+¿Se acuerdan que
+
+01:37:38.898 --> 01:37:40.480
+una onda, suponiendo una onda
+
+01:37:42.322 --> 01:37:47.227
+así, se llama longitud de onda a la
+distancia que
+
+01:37:48.849 --> 01:37:49.130
+hay
+
+01:37:50.952 --> 01:37:54.956
+entre dos subidas, entre el arranque y la
+subida hasta acá.
+
+01:37:55.657 --> 01:37:56.618
+Esto es en
+
+01:37:57.796 --> 01:38:04.406
+O sea, la onda vista en la cuerda, la
+longitud de onda, y la longitud de onda
+
+01:38:04.446 --> 01:38:08.392
+está referenciada con la frecuencia.
+
+01:38:10.435 --> 01:38:15.543
+Y en realidad, suponiendo que es el vacío,
+para hacerlo más simple, la relación está
+
+01:38:15.603 --> 01:38:18.307
+dada por la velocidad de la luz.
+
+01:38:21.713 --> 01:38:23.555
+Entonces, para que
+
+01:38:24.777 --> 01:38:25.879
+un circuito
+
+01:38:27.800 --> 01:38:31.366
+piensen que está todo más o menos en el
+mismo lugar, se considera
+
+01:38:32.588 --> 01:38:37.215
+que tiene que ser lambda sobre 10 como
+máximo.
+
+01:38:37.235 --> 01:38:41.181
+Si el circuito tiene mayor tamaño de
+lambda sobre 10, estamos en un problema.
+
+01:38:45.809 --> 01:38:50.777
+Les dejo para ejercicio domiciliario, un
+buen fin de semana frío y demás para hacer
+
+01:38:50.797 --> 01:38:51.478
+ejercicio.
+
+01:38:52.910 --> 01:38:57.275
+Piensen ustedes cuál es el tamaño máximo
+que puede tener un circuito electrónico
+
+01:38:58.096 --> 01:38:59.578
+trabajando a 5 GHz.
+
+01:39:03.202 --> 01:39:03.662
+Y van a ver
+
+01:39:04.984 --> 01:39:05.905
+que no es tanto más
+
+01:39:08.087 --> 01:39:10.670
+chico o más grande que lo que actualmente
+se usa
+
+01:39:12.112 --> 01:39:13.393
+en una pastilla de silicio.
+
+01:39:15.095 --> 01:39:20.301
+Bien, esto es una disresión física.
+
+01:39:22.357 --> 01:39:24.520
+Vayamos entonces al set de registros.
+
+01:39:25.121 --> 01:39:32.451
+Ese conjunto de memorias que se colocan
+dentro de la CPU para ser más rápido,
+
+01:39:32.531 --> 01:39:35.516
+para ser más fácilmente accesible, más
+rápidamente accedidas,
+
+01:39:37.939 --> 01:39:44.889
+se llama set de registros y su cantidad y
+calidad definen parte de lo
+
+01:39:44.969 --> 01:39:50.457
+que caracteriza la arquitectura Volnium en
+particular que esté considerando.
+
+01:39:51.584 --> 01:39:55.109
+Y el seg del registro me va a interesar la
+cantidad,
+
+01:39:58.994 --> 01:40:01.737
+o sea, lo básico.
+
+01:40:02.719 --> 01:40:05.662
+Cuántos, por supuesto, cuanto más tenga
+mejor.
+
+01:40:07.304 --> 01:40:12.311
+Puede ser propiedad de que son más
+rápidos.
+
+01:40:12.331 --> 01:40:16.917
+Y me va a preocupar, llamémosle la
+cualidad.
+
+01:40:20.930 --> 01:40:23.973
+si son de uso general
+
+01:40:26.396 --> 01:40:28.058
+o personalizados.
+
+01:40:40.251 --> 01:40:46.498
+Históricamente, las arquitecturas que se
+inspiraron en el diseño original de
+
+01:40:47.778 --> 01:40:53.824
+de Von Neumann, siguieron más o menos la
+filosofía que había propuesto Von Neumann,
+
+01:40:55.025 --> 01:40:55.965
+que es la segunda.
+
+01:40:56.786 --> 01:40:59.909
+Los registros de Von Neumann eran
+personalizados.
+
+01:41:01.270 --> 01:41:01.711
+Tenía
+
+01:41:03.833 --> 01:41:04.653
+un registro
+
+01:41:07.376 --> 01:41:08.117
+acumulador,
+
+01:41:13.161 --> 01:41:15.203
+tenía un registro base,
+
+01:41:16.583 --> 01:41:17.745
+este era para
+
+01:41:19.847 --> 01:41:21.289
+contener direcciones que
+
+01:41:22.571 --> 01:41:28.479
+apuntaban a la memoria para acceder a
+operandos y tenía un contador
+
+01:41:31.502 --> 01:41:35.347
+que era para hacer estructuras repetitivas
+tipo for y demás
+
+01:41:39.893 --> 01:41:43.418
+de hecho la arquitectura x86
+
+01:41:43.786 --> 01:41:48.951
+rinde homenaje al diseño original de Von
+Neumann con el nombre que le dieron a sus
+
+01:41:48.991 --> 01:41:49.412
+registros.
+
+01:41:50.673 --> 01:41:53.896
+El 8080, el primer pesador de 8 bits que
+lanzó Intel,
+
+01:41:55.338 --> 01:42:02.385
+sus registros se llaman A, B, C, D. Y si
+
+01:42:02.485 --> 01:42:05.768
+bien no cumplen una función tan
+
+01:42:07.170 --> 01:42:11.194
+limitada o restringida como Von Neumann
+tenía con sus registros,
+
+01:42:11.782 --> 01:42:18.790
+El A es un registro general para acumular,
+para guardar, participa en las sumas,
+
+01:42:18.810 --> 01:42:19.932
+en las multiplicaciones.
+
+01:42:19.972 --> 01:42:20.012
+El
+
+01:42:21.273 --> 01:42:26.900
+registro B efectivamente se usa como, se
+puede usar para direccionar, también se
+
+01:42:26.960 --> 01:42:27.661
+usa para otra cosa.
+
+01:42:28.402 --> 01:42:32.687
+El registro C se puede usar para otra
+cosa, pero se usa para ciertas
+
+01:42:32.767 --> 01:42:33.728
+instrucciones que cuentan.
+
+01:42:35.029 --> 01:42:39.695
+Le agregan el registro D, que es uno de
+datos general, y otra serie de registros
+
+01:42:39.735 --> 01:42:41.417
+que vamos a ver cuando veamos 8086.
+
+01:42:43.827 --> 01:42:44.949
+¿Pero qué quiere decir esto?
+
+01:42:45.029 --> 01:42:48.193
+Quiere decir que los registros, de alguna
+forma,
+
+01:42:49.535 --> 01:42:52.559
+no se pueden usar todos para cualquier
+cosa.
+
+01:42:52.800 --> 01:42:54.242
+Tienen su personalidad.
+
+01:42:56.625 --> 01:43:01.532
+El que se puede usar para contener
+direcciones de memoria,
+
+01:43:02.137 --> 01:43:03.658
+No son todos, son algunos.
+
+01:43:03.678 --> 01:43:09.704
+El que se puede usar para contar cosas en
+instrucciones específicas es otro distinto
+
+01:43:09.724 --> 01:43:11.926
+y no puede ser cualquiera.
+
+01:43:12.427 --> 01:43:19.574
+O sea, los registros personalizados
+cumplen ciertas funciones y no todas
+
+01:43:19.594 --> 01:43:21.496
+en las instrucciones.
+
+01:43:22.657 --> 01:43:30.304
+En cambio, la filosofía de registros de
+uso general es aquella que
+
+01:43:30.453 --> 01:43:34.899
+Todos los registros del set de registros,
+del conjunto de registros, se usan para
+
+01:43:34.959 --> 01:43:35.540
+cualquier cosa.
+
+01:43:35.560 --> 01:43:44.252
+¿Ok?
+
+01:43:44.272 --> 01:43:46.254
+La arquitectura RISC
+
+01:43:47.636 --> 01:43:53.584
+propone un diseño basado en la filosofía
+de los registros son de uso general.
+
+01:43:55.166 --> 01:43:58.671
+Y por tanto, todas las arquitecturas RISC
+conocidas...
+
+01:43:59.680 --> 01:44:04.608
+Tienen registros que se pueden usar para
+cualquier cosa menos uno específico, que
+
+01:44:04.648 --> 01:44:05.589
+es el registro cero.
+
+01:44:06.591 --> 01:44:08.714
+El registro cero contiene siempre cero.
+
+01:44:09.675 --> 01:44:10.637
+No importa qué haga.
+
+01:44:11.999 --> 01:44:14.263
+Si lo escribo, él sigue en cero.
+
+01:44:15.384 --> 01:44:17.548
+Pero es el único registro que es distinto
+de los demás.
+
+01:44:17.888 --> 01:44:19.771
+Todos los demás se pueden usar para
+cualquier cosa.
+
+01:44:25.901 --> 01:44:25.961
+Sí.
+
+01:44:25.981 --> 01:44:27.163
+¿En qué puede afectar?
+
+01:44:27.183 --> 01:44:27.443
+Bien.
+
+01:44:27.777 --> 01:44:32.911
+El compañero pregunta en qué puede afectar
+la filosofía que se use de personalizados
+
+01:44:32.931 --> 01:44:36.040
+o de uso general.
+
+01:44:36.060 --> 01:44:37.264
+Lo que puede afectar es que
+
+01:44:38.547 --> 01:44:43.120
+el conjunto de registros es un conjunto
+acotado de recursos
+
+01:44:44.213 --> 01:44:47.856
+que son codiciados porque son
+performantes, o sea, te ayudan a tener
+
+01:44:47.916 --> 01:44:48.637
+buena performance.
+
+01:44:49.298 --> 01:44:55.303
+Entonces, lo que sucede es que las
+arquitecturas como las RISC, que tienen un
+
+01:44:55.363 --> 01:45:01.849
+conjunto de registros de uso general,
+alocan más fácilmente esos registros para
+
+01:45:01.869 --> 01:45:04.372
+determinadas operaciones, determinadas
+instrucciones.
+
+01:45:05.813 --> 01:45:12.499
+Las CISC, que en general tienen registros
+personalizados, en particular la Intel,
+
+01:45:13.728 --> 01:45:20.696
+digamos, no son tan flexibles porque si
+vos tenés que, no sé, por ejemplo,
+
+01:45:21.297 --> 01:45:26.203
+tenés que usar una instrucción que cuenta
+cosas, solamente puedes usar el CX.
+
+01:45:27.304 --> 01:45:31.689
+Y si tenés ocupado con otra cosa, tenés
+que mover eso para poner la cuenta.
+
+01:45:32.470 --> 01:45:38.257
+Por ejemplo, vamos a ver más en detalle,
+pero registros para direccionar solamente
+
+01:45:38.937 --> 01:45:40.820
+son cuatro de los doce disponibles.
+
+01:45:42.241 --> 01:45:42.942
+O sea,
+
+01:45:43.377 --> 01:45:45.560
+no puedes direccionar con cualquier
+registro.
+
+01:45:45.921 --> 01:45:48.505
+Y a su vez las combinaciones que puedes
+hacer son limitadas.
+
+01:45:48.745 --> 01:45:49.045
+O sea,
+
+01:45:50.588 --> 01:45:52.831
+hay muy poca flexibilidad.
+
+01:45:53.111 --> 01:45:59.000
+Hay mucho menos flexibilidad cuando yo
+puedo elegir un registro en un caso que en
+
+01:45:59.040 --> 01:45:59.240
+otro.
+
+01:46:00.262 --> 01:46:01.343
+¿Se entiende?
+
+01:46:01.363 --> 01:46:07.232
+Y eso que... ¿Puedo un tema histórico?
+
+01:46:07.252 --> 01:46:09.315
+O sea, los primeros diseños salen así.
+
+01:46:09.335 --> 01:46:10.617
+De hecho, si vos mirás...
+
+01:46:11.491 --> 01:46:15.195
+Los últimos diseños de Intel, o sea, a
+partir de los diseños de
+
+01:46:17.077 --> 01:46:21.321
+la familia Pentium y en particular todas
+las series de iCore.
+
+01:46:23.203 --> 01:46:29.589
+Hoy por hoy, la mayoría de los registros
+de la arquitectura 8086 o x86 en realidad,
+
+01:46:30.450 --> 01:46:33.914
+son de uso general.
+
+01:46:33.934 --> 01:46:35.095
+Los de 8086 no lo era.
+
+01:46:36.176 --> 01:46:40.941
+Pero los nuevos, digamos, los extendidos a
+64 bits, por ejemplo,
+
+01:46:41.360 --> 01:46:44.024
+Sí lo son.
+
+01:46:44.044 --> 01:46:44.464
+¿No?
+
+01:46:44.484 --> 01:46:51.334
+Porque nuevamente, otra vez más, Intel
+toma ideas de RISC
+
+01:46:51.894 --> 01:46:57.001
+para mejorar su diseño.
+
+01:46:57.021 --> 01:47:08.277
+Bien, ¿preguntas?
+
+01:47:08.297 --> 01:47:08.357
+Sí.
+
+01:47:08.377 --> 01:47:10.540
+La pregunta del compañero decía, me dé...
+
+01:47:10.790 --> 01:47:11.892
+usa CISC o RISC.
+
+01:47:12.613 --> 01:47:15.837
+AMD básicamente, bueno, ya sabemos,
+
+01:47:17.980 --> 01:47:19.743
+lo que hace es muy parecido a lo que hace
+Intel.
+
+01:47:20.764 --> 01:47:28.936
+O sea, la filosofía es CISC en lo que ve
+el programador y adentro
+
+01:47:29.377 --> 01:47:34.444
+normalmente tienen un diseño más RISC para
+ser performantes.
+
+01:47:35.966 --> 01:47:38.029
+O sea, terminan siendo como que yo decía,
+
+01:47:38.228 --> 01:47:44.714
+máquinas, micromáquinas RISC que ejecutan
+la arquitectura CISC de X86.
+
+01:47:45.375 --> 01:47:47.738
+Y esto
+
+01:47:49.679 --> 01:47:54.584
+tiene mucho que ver con lo que vamos a ver
+al final del curso del pipeline y algunas
+
+01:47:54.865 --> 01:48:00.911
+otras técnicas de optimización que
+necesitan que son mucho más eficientes con
+
+01:48:00.951 --> 01:48:02.893
+diseños RISC que CISC.
+
+01:48:04.474 --> 01:48:05.215
+Entonces,
+
+01:48:06.832 --> 01:48:08.914
+Porque hay una cosa que capaz que no
+
+01:48:11.117 --> 01:48:11.858
+explicité.
+
+01:48:13.319 --> 01:48:19.026
+Los creadores de RISC, parte de lo que
+promovían o parte de lo que postulaban es
+
+01:48:20.227 --> 01:48:26.554
+hagamos un hardware muy eficiente en
+ejecutar lo que todos ejecutan y lo demás
+
+01:48:26.574 --> 01:48:29.758
+se hace por software.
+
+01:48:29.778 --> 01:48:33.202
+O sea, no nos preocupemos en hacer por
+hardware lo que después nadie va a usar y
+
+01:48:33.222 --> 01:48:36.045
+por eso penalizar las que sí se usan.
+
+01:48:37.392 --> 01:48:43.181
+Hagamos que ejecuten rapidísimo las que sí
+se usan y el resto hacemos por software.
+
+01:48:43.201 --> 01:48:48.689
+Entonces, si vos llegás a esa filosofía,
+yo hago una micromáquina allá abajo que es
+
+01:48:48.709 --> 01:48:51.393
+RISC y simulo todo además.
+
+01:48:51.653 --> 01:48:53.616
+Simulo toda la arquitectura en una máquina
+RISC.
+
+01:48:53.756 --> 01:48:54.337
+No tengo ningún problema.
+
+01:48:55.279 --> 01:49:00.547
+Y eso puede resultar más eficiente que
+implementar un hardware que lo haga de por
+
+01:49:00.607 --> 01:49:00.767
+sí.
+
+01:49:01.969 --> 01:49:03.150
+Por la complejidad del hardware.
+
+01:49:03.251 --> 01:49:06.075
+Porque voy a tener que tener muchas
+condicionantes, muchas cosas y es mucho
+
+01:49:06.115 --> 01:49:06.876
+más fácil hacer por software.
+
+01:49:13.859 --> 01:49:15.501
+Bien.
+
+01:49:15.521 --> 01:49:16.422
+¿Más preguntas hasta acá?
+
+01:49:30.081 --> 01:49:30.201
+Bueno.
+
+01:49:30.221 --> 01:49:35.788
+Lo siguiente que vamos a mencionar como
+elementos que caracterizan a una
+
+01:49:35.828 --> 01:49:37.150
+arquitectura de Von Neumann
+
+01:49:52.030 --> 01:49:52.471
+son
+
+01:49:57.058 --> 01:50:06.093
+los modos de direccionamiento.
+
+01:50:06.113 --> 01:50:06.954
+Esto se refiere
+
+01:50:09.118 --> 01:50:15.388
+a cómo se identifican los operandos en las
+instrucciones.
+
+01:50:17.663 --> 01:50:26.172
+y donde pueden estar almacenados los
+operandos de una instrucción.
+
+01:50:26.192 --> 01:50:26.933
+Hay tres
+
+01:50:28.735 --> 01:50:32.439
+clases o tres modos de enseñamiento
+posibles.
+
+01:50:34.322 --> 01:50:34.682
+Está
+
+01:50:41.029 --> 01:50:42.531
+el llamado inmediato
+
+01:50:46.735 --> 01:50:47.316
+en donde
+
+01:50:48.578 --> 01:50:49.500
+El operando
+
+01:50:50.883 --> 01:50:51.825
+viene en la instrucción.
+
+01:50:51.845 --> 01:50:55.894
+O sea, el operando está codificado como
+parte de la instrucción.
+
+01:50:56.956 --> 01:50:59.361
+Ese es el modo de diseñamiento inmediato.
+
+01:51:03.630 --> 01:51:05.615
+El segundo modo de diseñamiento
+
+01:51:07.779 --> 01:51:09.102
+se llama directo.
+
+01:51:13.503 --> 01:51:20.853
+Y en este caso, lo que viene en la
+instrucción es la dirección donde está
+
+01:51:21.134 --> 01:51:21.714
+el operando.
+
+01:51:23.216 --> 01:51:27.663
+En el primero, en el inmediato, el
+operando, o sea, el valor del operando,
+
+01:51:28.504 --> 01:51:29.846
+viene en la propia instrucción.
+
+01:51:31.648 --> 01:51:37.156
+En el directo, lo que viene en la
+instrucción codificado es la dirección de
+
+01:51:38.017 --> 01:51:40.320
+donde está el operando.
+
+01:51:41.785 --> 01:51:48.817
+Y a su vez tiene dos variantes este modo.
+
+01:51:48.837 --> 01:51:50.800
+Directo a registro
+
+01:51:53.545 --> 01:51:56.590
+o directo a memoria.
+
+01:52:02.159 --> 01:52:07.067
+El directo a registro significa que lo que
+viene en la instrucción es directo.
+
+01:52:07.503 --> 01:52:13.629
+La identificación, el identificador del
+registro, es el número de registro donde
+
+01:52:13.669 --> 01:52:14.290
+está el operando.
+
+01:52:17.874 --> 01:52:19.695
+Cuando es directo a memoria, lo
+
+01:52:20.937 --> 01:52:27.744
+que viene en la instrucción es una
+dirección de memoria donde está el
+
+01:52:27.784 --> 01:52:28.184
+operando.
+
+01:52:30.006 --> 01:52:32.008
+Es la dirección de memoria donde está el
+operando.
+
+01:52:34.672 --> 01:52:38.398
+O sea, en el directo siempre viene la
+dirección, entre comillas.
+
+01:52:38.619 --> 01:52:43.246
+Solamente que si es en un registro viene
+el ID del registro, digamos.
+
+01:52:44.188 --> 01:52:46.572
+Y si es en la memoria, efectivamente viene
+una dirección.
+
+01:52:47.814 --> 01:52:50.779
+Podríamos hablar de la dirección del
+registro y la dirección de memoria.
+
+01:52:52.542 --> 01:52:59.093
+Y finalmente, tenemos el indirecto.
+
+01:53:03.578 --> 01:53:09.548
+En el modo de direccionamiento indirecto,
+lo que viene en la instrucción es
+
+01:53:16.298 --> 01:53:17.240
+la dirección de
+
+01:53:18.462 --> 01:53:21.807
+donde está la dirección del operando.
+
+01:53:26.225 --> 01:53:32.693
+Repito, en el indirecto, en la instrucción
+viene la dirección de donde está la
+
+01:53:32.954 --> 01:53:37.299
+dirección del operando.
+
+01:53:37.319 --> 01:53:43.507
+Y a su vez tiene dos variantes parecidas a
+las de arriba, por registro
+
+01:53:48.334 --> 01:53:49.515
+y por memoria.
+
+01:53:55.553 --> 01:54:00.098
+El modo de encendimiento indirecto por
+registro lo que viene en la instrucción es
+
+01:54:00.499 --> 01:54:07.186
+el identificador del registro donde está
+la dirección del operando en memoria.
+
+01:54:10.990 --> 01:54:15.015
+En este caso siempre la dirección termina
+siendo a memoria.
+
+01:54:16.136 --> 01:54:17.758
+La diferencia es dónde está.
+
+01:54:19.400 --> 01:54:22.523
+El indirecto por registro
+
+01:54:24.595 --> 01:54:31.344
+La dirección del operando, la dirección de
+memoria donde está el operando, está donde
+
+01:54:31.744 --> 01:54:33.967
+dice la instrucción que está.
+
+01:54:34.247 --> 01:54:38.853
+O sea, la instrucción contiene la
+dirección, en el caso por registro, el
+
+01:54:38.893 --> 01:54:43.800
+identificador de registro, que contiene la
+dirección de memoria donde está el
+
+01:54:43.860 --> 01:54:44.220
+operando.
+
+01:54:45.502 --> 01:54:51.690
+Y en el indirecto por memoria, viene en la
+instrucción la dirección de memoria donde
+
+01:54:51.730 --> 01:54:54.113
+está la dirección de memoria del operando.
+
+01:55:02.750 --> 01:55:05.413
+Este último, el indirecto por memoria,
+
+01:55:07.355 --> 01:55:09.398
+no se implementa habitualmente.
+
+01:55:09.418 --> 01:55:11.500
+O sea, en particular no conozco ninguna
+arquitectura
+
+01:55:13.122 --> 01:55:18.969
+comercial, por lo menos disponible, o sea,
+que haya sido construida, que tenga modo
+
+01:55:19.029 --> 01:55:20.831
+de accionamiento indirecto por memoria.
+
+01:55:21.873 --> 01:55:25.997
+O sea, todas tienen en general, todas,
+indirecto por registro.
+
+01:55:26.017 --> 01:55:29.061
+¿Ok?
+
+01:55:32.787 --> 01:55:33.628
+Finalmente,
+
+01:55:36.091 --> 01:55:36.652
+a veces
+
+01:55:39.615 --> 01:55:39.835
+se
+
+01:55:41.938 --> 01:55:47.765
+considera la combinación de estos dos, de
+directo e indirecto, como indizado.
+
+01:55:53.972 --> 01:55:55.494
+O sea, en la instrucción viene
+
+01:55:59.379 --> 01:56:00.280
+uno operando,
+
+01:56:02.268 --> 01:56:07.575
+Donde su dirección está dada de forma
+simultánea por una parte directa y una
+
+01:56:07.855 --> 01:56:09.277
+parte indirecta.
+
+01:56:10.098 --> 01:56:11.560
+Que se suman.
+
+01:56:12.141 --> 01:56:14.304
+Viene una dirección que se usa como base.
+
+01:56:14.324 --> 01:56:21.313
+Y viene un registro cuyo contenido se suma
+a la dirección base para formar la
+
+01:56:21.333 --> 01:56:22.194
+dirección del OPEAN.
+
+01:56:22.975 --> 01:56:28.783
+Se llama indizado porque se parece a cómo
+funciona un vector, cómo funciona un
+
+01:56:28.803 --> 01:56:30.385
+arreglo.
+
+01:56:30.405 --> 01:56:31.667
+Yo el arreglo para...
+
+01:56:32.035 --> 01:56:33.557
+Para encontrar un elemento,
+
+01:56:34.899 --> 01:56:38.785
+tengo que conocer el comienzo, la
+dirección de comienzo del arreglo y qué
+
+01:56:38.825 --> 01:56:39.686
+elemento es.
+
+01:56:40.928 --> 01:56:47.378
+Entonces, el modo indizado, la parte
+directa del modo de diseñamiento,
+
+01:56:49.641 --> 01:56:53.227
+me marca el comienzo del array, de la
+ubicación del array en la memoria, y la
+
+01:56:53.607 --> 01:56:56.772
+parte indirecta me suma
+
+01:56:58.254 --> 01:56:59.656
+hasta llegar al elemento concreto.
+
+01:57:00.658 --> 01:57:00.878
+¿Ok?
+
+01:57:01.567 --> 01:57:02.809
+de ahí que se llama indizado.
+
+01:57:03.811 --> 01:57:06.577
+Pero básicamente es una combinación de
+directo e indirecto.
+
+01:57:13.911 --> 01:57:19.742
+En función de la arquitectura esto
+
+01:57:21.345 --> 01:57:23.068
+hay también las reglas
+
+01:57:24.027 --> 01:57:29.994
+que determinan si cualquier operando puede
+ser de cualquier modo, puede tener
+
+01:57:30.034 --> 01:57:31.856
+cualquier modo de diseñamiento o está
+limitado.
+
+01:57:31.956 --> 01:57:39.545
+Por ejemplo, Intel limita a que
+diseñamiento que sean a memoria,
+
+01:57:39.565 --> 01:57:39.585
+o
+
+01:57:40.946 --> 01:57:45.772
+sea, que terminen en memoria, solamente
+puede haber uno
+
+01:57:47.154 --> 01:57:51.098
+de los dos operandos de la instrucción.
+
+01:57:52.580 --> 01:57:59.610
+Y después lo otro que sucede con los modos
+de enseñamiento... Vamos a borrar por
+
+01:57:59.630 --> 01:57:59.971
+allá.
+
+01:58:11.768 --> 01:58:20.661
+Es...
+
+01:58:20.681 --> 01:58:20.781
+Si...
+
+01:58:24.743 --> 01:58:27.508
+El uso en instrucciones
+
+01:58:32.978 --> 01:58:34.621
+puede ser en cualquiera
+
+01:58:38.067 --> 01:58:41.032
+o en específica.
+
+01:58:41.052 --> 01:58:45.981
+¿Qué quiero decir con esto?
+
+01:58:48.606 --> 01:58:49.367
+Por ejemplo,
+
+01:58:50.326 --> 01:58:55.354
+La arquitectura Intel y la mayoría, creo
+que todas las arquitecturas CISC,
+
+01:58:56.957 --> 01:59:01.004
+en cualquier instrucción yo puedo tener
+uno operando en memoria.
+
+01:59:02.306 --> 01:59:06.112
+Acabamos de decir, Intel tiene la
+restricción de que solamente uno como
+
+01:59:06.172 --> 01:59:07.735
+máximo puede ser, no puede tener dos.
+
+01:59:10.339 --> 01:59:12.182
+Las arquitecturas RISC.
+
+01:59:15.942 --> 01:59:20.128
+Las instrucciones en general, las
+operaciones aritméticas, lógicas y demás,
+
+01:59:20.949 --> 01:59:23.072
+no pueden tener operandos en memoria.
+
+01:59:24.373 --> 01:59:31.303
+Hay solamente dos instrucciones que hacen
+eso y por eso se llama muchas veces
+
+01:59:31.343 --> 01:59:37.992
+arquitecturas del tipo LoadStore.
+
+01:59:38.012 --> 01:59:39.154
+¿Por qué se llaman LoadStore?
+
+01:59:39.174 --> 01:59:42.098
+Porque son el nombre de las dos
+instrucciones que hacen la memoria.
+
+01:59:43.099 --> 01:59:43.840
+La LoadStore
+
+01:59:45.372 --> 01:59:47.014
+trae a un registro
+
+01:59:48.796 --> 01:59:54.744
+un lugar de memoria y la Store lleva de un
+registro a un lugar de memoria.
+
+01:59:56.607 --> 02:00:03.115
+Y las operaciones, la suma, las OR, las
+AND, todo
+
+02:00:04.357 --> 02:00:06.039
+solo ocurre entre registros.
+
+02:00:07.000 --> 02:00:10.505
+Yo no puedo usar el modo de diseñamiento
+directo
+
+02:00:12.307 --> 02:00:13.168
+a memoria
+
+02:00:13.688 --> 02:00:17.093
+en una instrucción de suma en un
+procesador RISC.
+
+02:00:18.335 --> 02:00:21.699
+Si uso la instrucción de suma, solamente
+puedo usar
+
+02:00:25.344 --> 02:00:29.490
+el operando el modo de seguimiento directo
+a registro o inmediato.
+
+02:00:34.557 --> 02:00:34.738
+Nada más.
+
+02:00:34.758 --> 02:00:38.463
+Nuevamente, esto busca como objetivo
+desacoplar el
+
+02:00:39.665 --> 02:00:42.008
+tráfico de memoria
+
+02:00:42.697 --> 02:00:44.038
+de, digamos,
+
+02:00:45.479 --> 02:00:46.981
+y separarlo en algo específico.
+
+02:00:47.301 --> 02:00:49.923
+Tratar de usar todos los registros que
+tienen, que en general tienen muchos más
+
+02:00:49.984 --> 02:00:53.887
+registros que los SISC, para guardar los
+operandos y los resultados intermedios.
+
+02:00:54.287 --> 02:00:55.989
+Eso nuevamente apostando a qué?
+
+02:00:56.770 --> 02:00:58.932
+A tener una mejor performance.
+
+02:01:01.854 --> 02:01:04.376
+Bueno, otra característica
+
+02:01:08.740 --> 02:01:10.662
+es el manejo
+
+02:01:13.021 --> 02:01:24.254
+de entrada-salida.
+
+02:01:24.274 --> 02:01:33.225
+Y esta característica tiene que ver con
+cómo se comunica la CPU con
+
+02:01:33.285 --> 02:01:34.006
+este subsistema.
+
+02:01:34.447 --> 02:01:41.655
+Cómo hace la CPU para hablar con la
+entrada-salida.
+
+02:01:41.675 --> 02:01:42.336
+Y allí
+
+02:01:46.484 --> 02:01:49.449
+Las diferencias se pueden visualizar en
+
+02:01:51.352 --> 02:01:53.596
+base al espacio de direcciones.
+
+02:02:05.156 --> 02:02:07.460
+Y las dos posibilidades son espacio propio
+
+02:02:09.944 --> 02:02:11.547
+o compartido.
+
+02:02:16.285 --> 02:02:17.526
+con memoria.
+
+02:02:21.752 --> 02:02:24.094
+El espacio propio de direcciones
+
+02:02:28.900 --> 02:02:32.284
+compartido con memoria quiere decir
+
+02:02:33.546 --> 02:02:38.712
+que acceder a la entrada y salida desde el
+punto de vista de las operaciones y las
+
+02:02:38.772 --> 02:02:43.778
+instrucciones es lo mismo que acceder a
+memoria.
+
+02:02:44.281 --> 02:02:48.326
+Las instrucciones que pueden acceder a
+memoria podrán acceder a la
+
+02:02:48.346 --> 02:02:49.107
+entrada-salida.
+
+02:02:52.392 --> 02:02:57.679
+Siempre el modelo de entrada-salida que
+después vamos a desarrollar, después del
+
+02:02:57.799 --> 02:02:58.140
+parcial,
+
+02:02:59.842 --> 02:03:05.630
+tiene que ver con que la comunicación va a
+ser a través de posiciones de memoria que
+
+02:03:06.631 --> 02:03:09.575
+van a estar en ese bloque, en el bloque de
+entrada-salida.
+
+02:03:09.675 --> 02:03:11.858
+Después vamos a ver qué significa todo
+eso, pero...
+
+02:03:12.378 --> 02:03:16.202
+a los efectos del programador, a los
+efectos de la CPU, son posiciones de
+
+02:03:16.262 --> 02:03:16.522
+memoria.
+
+02:03:17.563 --> 02:03:23.249
+Y acá la diferencia es que en la filosofía
+que comparten el espacio de acciones, en
+
+02:03:24.590 --> 02:03:30.696
+realidad la CPU cuando manda a hacer algo
+hacia la memoria, no sabe si está
+
+02:03:31.978 --> 02:03:36.262
+trabajando sobre la memoria en sí o sobre
+la entrada-salida.
+
+02:03:37.203 --> 02:03:40.326
+Y eso es responsabilidad del programador
+directamente, ¿no?
+
+02:03:42.736 --> 02:03:48.002
+Cuando tenemos una filosofía de diseño con
+espacio de direcciones propio significa
+
+02:03:49.143 --> 02:03:49.423
+que
+
+02:03:51.025 --> 02:03:55.410
+no es lo mismo acceder a la entrada-salida
+que acceder a la memoria.
+
+02:03:56.692 --> 02:04:02.258
+Y como no es lo mismo, para acceder a la
+entrada-salida necesito instrucciones
+
+02:04:02.318 --> 02:04:02.979
+específicas.
+
+02:04:04.120 --> 02:04:08.365
+Estas instrucciones específicas
+típicamente reciben
+
+02:04:09.706 --> 02:04:11.528
+el nombre de
+
+02:04:12.605 --> 02:04:14.927
+y out.
+
+02:04:14.947 --> 02:04:17.890
+In trae a un registro
+
+02:04:19.332 --> 02:04:23.356
+algo que está en la entrada salida, en una
+cierta dirección de entrada salida.
+
+02:04:23.376 --> 02:04:23.396
+Y
+
+02:04:24.937 --> 02:04:29.462
+out escribe desde el valor que está en un
+registro, lo escribe en una cierta
+
+02:04:29.562 --> 02:04:31.984
+posición de entrada salida, en una cierta
+dirección de entrada salida.
+
+02:04:40.453 --> 02:04:42.595
+No, no, no.
+
+02:04:42.878 --> 02:04:47.183
+¿Vos estás refiriendo a la memoria de la
+máquina lógica general?
+
+02:04:47.363 --> 02:04:48.344
+Sí, efectivamente.
+
+02:04:49.085 --> 02:04:51.707
+Esas posiciones de entrada y salida
+también son parte de ese estado.
+
+02:04:52.408 --> 02:04:53.449
+En realidad del estado, ¿no?
+
+02:04:54.691 --> 02:04:54.851
+Sí.
+
+02:04:57.373 --> 02:04:59.796
+A ver.
+
+02:04:59.816 --> 02:05:02.178
+Las arquitecturas RISC
+
+02:05:03.520 --> 02:05:04.961
+usan la filosofía de abajo.
+
+02:05:07.084 --> 02:05:10.287
+O sea, para las RISC es lo mismo entrada y
+salida que memoria.
+
+02:05:13.034 --> 02:05:14.235
+En particular, porque
+
+02:05:16.057 --> 02:05:16.578
+para tener
+
+02:05:18.279 --> 02:05:20.882
+el espacio propio, deberían agregar más
+instrucciones.
+
+02:05:21.002 --> 02:05:21.963
+Y RIS es
+
+02:05:23.485 --> 02:05:24.486
+mínimas instrucciones.
+
+02:05:24.766 --> 02:05:27.469
+Reduced Instruction Set Computer.
+
+02:05:27.489 --> 02:05:27.789
+Listo.
+
+02:05:27.809 --> 02:05:31.613
+¿Para qué quiero tener instrucciones
+específicas si puedo tener las mismas?
+
+02:05:32.834 --> 02:05:35.217
+Y como RIS, además, solamente hace low
+store,
+
+02:05:38.300 --> 02:05:39.841
+in, out, low store, es lo mismo.
+
+02:05:40.882 --> 02:05:41.623
+No importa.
+
+02:05:42.262 --> 02:05:46.647
+Dejamos un rango de direcciones reservado
+de entrada-salida y el resto es memoria.
+
+02:05:47.148 --> 02:05:47.528
+Listo.
+
+02:05:48.429 --> 02:05:49.591
+Lo más simple posible.
+
+02:05:49.631 --> 02:05:50.872
+No me complico la vida.
+
+02:05:50.912 --> 02:05:55.838
+Saco complejidad, saco instrucciones, saco
+diferenciar
+
+02:05:57.240 --> 02:05:57.760
+espacios.
+
+02:05:58.161 --> 02:06:00.383
+Todo.
+
+02:06:00.403 --> 02:06:04.188
+Las máquinas Sys, típicamente, usan el
+propio.
+
+02:06:04.628 --> 02:06:10.395
+Intel, por ejemplo, usa espacio de
+entrada-salida propio con instrucciones in
+
+02:06:11.136 --> 02:06:11.256
+y out.
+
+02:06:12.367 --> 02:06:14.089
+El tema que, a
+
+02:06:15.331 --> 02:06:19.957
+ver, a una arquitectura que tenga espacio
+de visiones propios con instrucciones
+
+02:06:20.038 --> 02:06:22.801
+propias y layout, nada le impide
+
+02:06:25.165 --> 02:06:31.253
+mapear parte de esto en el mismo rango de
+la memoria.
+
+02:06:33.680 --> 02:06:38.365
+Porque lo que hace Intel es cuando
+presenta la dirección a la cual quiere
+
+02:06:38.385 --> 02:06:44.390
+acceder, tiene un bit adicional que dice
+si eso es entrada, salida o memoria.
+
+02:06:47.353 --> 02:06:52.919
+Pero yo puedo usar los bits de excedente
+de memoria y separar como hace RISC,
+
+02:06:52.939 --> 02:06:57.443
+separar un pedazo de la memoria para
+entrada, salida y voy a decir entre esta
+
+02:06:57.483 --> 02:07:01.527
+dirección y esta dirección no hay memoria,
+hay entrada, salida y es lo mismo.
+
+02:07:03.228 --> 02:07:09.797
+Y de hecho, la arquitectura del PC
+original, y se conservó el resto, hacía
+
+02:07:09.917 --> 02:07:10.157
+eso.
+
+02:07:11.379 --> 02:07:15.945
+Como el espacio de direcciones propio de
+entrada y salida es reducido en Intel, son
+
+02:07:15.965 --> 02:07:17.387
+64 kilobytes
+
+02:07:19.670 --> 02:07:24.336
+nada más, el 8086 original tenía, vamos a
+ver después, un megabyte de diseñamiento,
+
+02:07:25.297 --> 02:07:29.623
+y necesitaban mapear la tarjeta de video,
+que tiene mucha memoria,
+
+02:07:30.093 --> 02:07:35.740
+Si lo hacían de 64K le quedaba muy
+complicado y entonces hicieron, dejaron la
+
+02:07:35.780 --> 02:07:37.502
+tarjeta de video mapeada en la memoria.
+
+02:07:38.884 --> 02:07:43.730
+Entonces, los famosos 640K que alguna vez
+capaz que ustedes escucharon hablar del
+
+02:07:43.810 --> 02:07:48.677
+límite de memoria del PC, a pesar que
+tenía un mega, es porque parte del
+
+02:07:48.697 --> 02:07:49.337
+diseñamiento lo
+
+02:07:52.642 --> 02:07:54.344
+ocupaba la tarjeta de video.
+
+02:07:55.806 --> 02:07:58.429
+Y otra parte usaba la ROM, el BIOS.
+
+02:07:59.725 --> 02:08:02.851
+Para
+
+02:08:04.153 --> 02:08:04.634
+terminar
+
+02:08:06.157 --> 02:08:07.619
+vamos a enseñar dos cosas.
+
+02:08:08.040 --> 02:08:09.483
+Una, la última de las
+
+02:08:13.109 --> 02:08:15.533
+características que es el manejo
+
+02:08:17.577 --> 02:08:18.679
+de interrupciones.
+
+02:08:27.316 --> 02:08:31.620
+Esto lo vamos a desarrollar completamente
+después del parcial, o sea, esto es un
+
+02:08:31.680 --> 02:08:32.501
+tema que tenemos.
+
+02:08:33.682 --> 02:08:38.968
+Las interrupciones, por eso no quiero
+meterme porque sería largo explicar qué
+
+02:08:39.088 --> 02:08:41.831
+son, es otro de los temas
+
+02:08:43.412 --> 02:08:49.278
+complejos que tiene este curso porque no
+es lo que vienen ustedes haciendo desde
+
+02:08:49.338 --> 02:08:55.244
+que entraron a facultad en esta carrera y
+les va a chocar un poquito el concepto
+
+02:08:55.284 --> 02:08:57.306
+este, por eso vamos a dejarlo más
+adelante.
+
+02:08:58.619 --> 02:09:00.061
+Y ahora sí, para terminar,
+
+02:09:01.343 --> 02:09:02.465
+vamos a hacer mención
+
+02:09:24.018 --> 02:09:25.200
+a la arquitectura...
+
+02:09:28.859 --> 02:09:43.620
+Muchos
+
+02:09:43.720 --> 02:09:46.303
+dicen que la arquitectura Harvard,
+
+02:09:47.825 --> 02:09:51.551
+como hemos dicho, presentan la
+arquitectura Harvard como distinta de la
+
+02:09:51.591 --> 02:09:52.552
+arquitectura von Neumann.
+
+02:09:54.154 --> 02:09:56.858
+Yo personalmente no estoy de acuerdo con
+eso, porque...
+
+02:09:57.580 --> 02:09:59.642
+No cambia el concepto básico de
+
+02:10:00.844 --> 02:10:06.430
+la arquitectura de Von Neumann, que es
+basarse en los algoritmos, basarse en las
+
+02:10:06.510 --> 02:10:12.296
+instrucciones, basarse en el divide y
+conquistarás para lograr hacer operaciones
+
+02:10:12.376 --> 02:10:16.941
+complejas como una colección ordenada de
+operaciones simples, más simples.
+
+02:10:17.862 --> 02:10:19.524
+Y eso no cambia en la arquitectura de
+Harvard.
+
+02:10:19.684 --> 02:10:22.147
+Lo que cambia es cómo se organiza la
+memoria.
+
+02:10:23.569 --> 02:10:25.731
+Y el esquema es más o menos así.
+
+02:10:26.690 --> 02:10:27.511
+La CPU
+
+02:10:28.972 --> 02:10:31.054
+se comunica con la entrada-salida.
+
+02:10:31.074 --> 02:10:32.395
+Eso no cambia.
+
+02:10:39.181 --> 02:10:39.521
+Pero
+
+02:10:41.483 --> 02:10:42.604
+hay dos memorias.
+
+02:10:45.506 --> 02:10:47.988
+Está la memoria de programa.
+
+02:10:52.012 --> 02:10:56.055
+Y está la memoria de datos.
+
+02:11:11.645 --> 02:11:13.347
+O sea, separa
+
+02:11:15.148 --> 02:11:20.693
+la memoria que Von Neumann en principio
+tenía en un solo bloque, lo separa en dos.
+
+02:11:22.475 --> 02:11:28.200
+En una de esas memorias van las
+instrucciones de los programas y en la
+
+02:11:28.320 --> 02:11:30.743
+otra van los
+
+02:11:32.024 --> 02:11:33.905
+operandos y los resultados intermedios.
+
+02:11:34.806 --> 02:11:38.710
+Van los datos sobre los cuales proceso y
+los resultados que voy obteniendo y los
+
+02:11:38.730 --> 02:11:41.112
+resultados finales del procesamiento.
+
+02:11:45.462 --> 02:11:49.468
+Este cambio tiene un impacto favorable
+sobre el rendimiento.
+
+02:11:51.812 --> 02:11:57.962
+Porque fíjense que ese canal de
+comunicación, el que ofrece el diseño
+
+02:11:58.022 --> 02:12:05.074
+original de Von Neumann, ese canal de
+comunicación o está empleado para ir
+
+02:12:05.094 --> 02:12:09.681
+a leer las instrucciones o está empleado
+para ir a leer los datos.
+
+02:12:11.737 --> 02:12:18.305
+Este diseño me permite estar leyendo
+instrucciones al mismo tiempo de datos, de
+
+02:12:18.365 --> 02:12:18.765
+operandos.
+
+02:12:20.267 --> 02:12:22.530
+Es más eficiente eso.
+
+02:12:22.550 --> 02:12:29.137
+Porque operaciones que hago en secuencia,
+en la arquitectura de Goldman clásica,
+
+02:12:29.838 --> 02:12:31.480
+en la Harvard se hacen en paralelo.
+
+02:12:33.422 --> 02:12:35.225
+De hecho, todas las CPUs
+
+02:12:37.287 --> 02:12:40.731
+hoy se construyen con arquitectura
+Harvard.
+
+02:12:42.972 --> 02:12:47.458
+No con la memoria principal, pero sí con
+una memoria interna que se llama caché,
+
+02:12:47.898 --> 02:12:51.864
+que vamos a ver también en la última parte
+del curso.
+
+02:12:51.884 --> 02:12:51.904
+Y
+
+02:12:53.125 --> 02:12:56.830
+ahí sí son de tipo Harvard, separado los
+datos de
+
+02:12:58.092 --> 02:12:58.813
+las instrucciones.
+
+02:13:00.355 --> 02:13:01.617
+Yo lo que digo es que en realidad
+
+02:13:07.204 --> 02:13:11.590
+la arquitectura Harvard no cambia la
+esencia de Von Neumann.
+
+02:13:11.610 --> 02:13:12.591
+O sea, no agrega
+
+02:13:13.853 --> 02:13:16.156
+nada significativo, ¿no?
+
+02:13:17.318 --> 02:13:20.562
+Porque tener separado la memoria de
+programa de memoria de datos, sigue
+
+02:13:20.582 --> 02:13:24.587
+habiendo instrucciones, sigue habiendo
+operandos, es exactamente lo mismo.
+
+02:13:24.607 --> 02:13:26.910
+Es más eficiente, es más performante.
+
+02:13:27.531 --> 02:13:28.472
+Sí, es más performante.
+
+02:13:29.614 --> 02:13:34.420
+Pero no cambia la esencia básica, por lo
+tanto, para mí en particular,
+
+02:13:35.702 --> 02:13:41.569
+esto sigue siendo Von Neumann, una
+variante que mejora el rendimiento de las
+
+02:13:41.630 --> 02:13:41.970
+máquinas.
+
+02:13:43.587 --> 02:13:44.092
+Preguntas.
+
+02:13:45.909 --> 02:13:46.999
+Nos vemos el lunes.
+

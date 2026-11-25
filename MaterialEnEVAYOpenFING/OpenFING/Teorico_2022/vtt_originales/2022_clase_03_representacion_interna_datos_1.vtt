@@ -1,0 +1,5984 @@
+WEBVTT
+
+00:00:01.837 --> 00:00:05.061
+Buenas noches.
+
+00:00:05.081 --> 00:00:10.969
+Bueno, como les adelantamos la clase
+pasada, hoy vamos a ver un tema
+
+00:00:12.190 --> 00:00:12.851
+que se llama
+
+00:00:14.814 --> 00:00:20.902
+representación interna de
+
+00:00:26.729 --> 00:00:27.490
+datos.
+
+00:00:36.498 --> 00:00:38.801
+Y como dijimos el viernes,
+
+00:00:40.423 --> 00:00:41.264
+es uno de los temas
+
+00:00:42.726 --> 00:00:46.030
+complejos que tiene este curso.
+
+00:00:47.612 --> 00:00:56.484
+Yo diría que es uno de los dos temas
+complejos de entender.
+
+00:00:56.504 --> 00:00:58.807
+O más que entender, de aprender.
+
+00:00:59.067 --> 00:01:00.769
+Que significa algo más que aprender.
+
+00:01:00.789 --> 00:01:02.792
+Significa de internalizar.
+
+00:01:03.211 --> 00:01:09.516
+de hacer propio el conocimiento que
+implica este tema.
+
+00:01:09.536 --> 00:01:17.663
+Porque en particular eso
+
+00:01:17.683 --> 00:01:18.064
+no es tan sencillo.
+
+00:01:18.084 --> 00:01:21.086
+Resulta que no es tan sencillo como me
+parecía.
+
+00:01:22.467 --> 00:01:23.108
+Por eso es que
+
+00:01:24.389 --> 00:01:30.334
+le vamos a dedicar dos clases a este tema
+y vamos a tratar en estas dos clases de
+
+00:01:30.414 --> 00:01:32.796
+inculcarles algunas ideas
+
+00:01:33.113 --> 00:01:40.084
+digamos, importantes vinculadas a la
+representación interna de datos.
+
+00:01:42.328 --> 00:01:43.390
+Lo primero que hay que decir
+
+00:01:44.612 --> 00:01:50.120
+es, la vez pasada nosotros estudiamos los
+códigos, los sistemas de codificación, en
+
+00:01:50.281 --> 00:01:57.973
+particular estudiamos sistemas de
+codificación binario, aquellos que basaban
+
+00:01:58.257 --> 00:02:05.808
+la asociación entre los objetos que yo
+quería codificar y los códigos binarios
+
+00:02:05.828 --> 00:02:05.848
+a
+
+00:02:09.774 --> 00:02:10.935
+través justamente de
+
+00:02:12.177 --> 00:02:16.463
+colecciones ordenadas de C2 y C1, llamados
+estos códigos binarios.
+
+00:02:16.603 --> 00:02:17.685
+¿Por qué?
+
+00:02:17.705 --> 00:02:19.508
+Porque eran en definitiva los que
+
+00:02:20.970 --> 00:02:24.094
+entiende, los que manejan las computadoras
+modernas.
+
+00:02:24.114 --> 00:02:26.678
+Y por tanto, dijimos...
+
+00:02:28.008 --> 00:02:34.095
+Vamos a precisar de sistemas de
+codificación que nos permitan asociar los
+
+00:02:34.155 --> 00:02:39.801
+distintos tipos de objetos, los distintos
+tipos de datos que voy a estar trabajando
+
+00:02:40.041 --> 00:02:40.962
+en las computadoras.
+
+00:02:41.022 --> 00:02:47.049
+Tengo que representarlos, tengo que
+trabajarlos
+
+00:02:48.550 --> 00:02:56.019
+en función de una representación, de algo
+que lo reemplaza, que está en lugar de.
+
+00:02:56.039 --> 00:02:57.340
+En la computadora...
+
+00:02:58.467 --> 00:03:05.434
+No vamos a tener una imagen, no vamos a
+tener un número, no vamos a tener un
+
+00:03:05.574 --> 00:03:08.637
+sonido, no vamos a tener el sal de una
+cuenta.
+
+00:03:09.798 --> 00:03:14.062
+Vamos a tener una representación de esos
+objetos de información.
+
+00:03:16.545 --> 00:03:20.969
+Y ahí es donde entran los sistemas de
+codificación que vimos el otro día.
+
+00:03:21.830 --> 00:03:25.133
+También vimos el otro día que los sistemas
+de codificación
+
+00:03:25.180 --> 00:03:28.944
+cuando se aplican al mundo real se
+enfrentan con
+
+00:03:30.746 --> 00:03:35.632
+la dificultad de que el mundo real es
+falible y entonces pueden existir errores.
+
+00:03:36.693 --> 00:03:39.957
+Y estudiamos una serie de mecanismos,
+
+00:03:41.719 --> 00:03:46.484
+tanto de sistemas de codificación que
+nativamente tienen la propiedad, como de
+
+00:03:46.604 --> 00:03:48.927
+mecanismos para agregarle
+
+00:03:49.008 --> 00:03:53.855
+posibilidad de manejar errores a sistemas
+de codificación que no lo tienen.
+
+00:03:54.736 --> 00:03:55.877
+Eso lo vimos el viernes.
+
+00:03:55.897 --> 00:04:01.305
+Bueno, ahora, a partir de ahora, lo que
+vamos a comenzar a ver, vamos siempre a
+
+00:04:01.345 --> 00:04:03.548
+considerar que son sistemas de distancia
+1.
+
+00:04:03.568 --> 00:04:05.911
+O sea, no nos va a preocupar el tema de
+los errores.
+
+00:04:07.673 --> 00:04:12.099
+Porque ya aprendimos cómo se puede hacer
+para, a partir de un sistema de
+
+00:04:12.159 --> 00:04:14.222
+codificación que tiene distancia 1,
+
+00:04:15.265 --> 00:04:20.671
+llegar a tener un sistema de codificación
+que sea capaz de manejar los errores.
+
+00:04:20.751 --> 00:04:26.797
+Con lo cual, el tema de los errores no nos
+va a preocupar en el capítulo de
+
+00:04:27.057 --> 00:04:29.159
+representación interna de datos.
+
+00:04:33.884 --> 00:04:39.670
+Entonces, es fundamental ya desde ahora...
+
+00:04:42.653 --> 00:04:46.778
+Empezar a vislumbrar que hay algunas
+diferencias
+
+00:04:48.060 --> 00:04:50.103
+entre, por ejemplo,
+
+00:04:51.965 --> 00:04:53.487
+que quizás es la más confusa de todas, lo
+
+00:04:54.728 --> 00:04:59.975
+que es un número y lo que es la
+representación de un número en la
+
+00:04:59.995 --> 00:05:00.596
+computadora.
+
+00:05:02.158 --> 00:05:05.642
+Vamos a ver un poco más adelante en esta
+clase
+
+00:05:07.445 --> 00:05:09.207
+que son cosas que se parecen mucho.
+
+00:05:09.247 --> 00:05:11.530
+Si uno las mira dice, bueno, pero...
+
+00:05:12.758 --> 00:05:13.819
+¿Cuál es la diferencia?
+
+00:05:15.401 --> 00:05:17.604
+La diferencia es conceptual.
+
+00:05:18.946 --> 00:05:20.228
+Mientras que el número
+
+00:05:21.750 --> 00:05:22.210
+es una
+
+00:05:24.113 --> 00:05:24.754
+entidad
+
+00:05:26.556 --> 00:05:32.364
+de la disciplina, digamos, de la
+matemática, podríamos decir, y que es una
+
+00:05:32.444 --> 00:05:36.809
+entidad por sí misma, su representación
+tiene limitaciones.
+
+00:05:38.992 --> 00:05:39.593
+O sea...
+
+00:05:41.733 --> 00:05:46.799
+Yo cuando pienso en un número, pienso en
+cualquier número posible y todo número es
+
+00:05:46.899 --> 00:05:49.242
+posible para mí.
+
+00:05:49.262 --> 00:05:52.426
+El concepto abstracto de número es algo
+que no tiene límites.
+
+00:05:54.229 --> 00:05:58.113
+En cambio, las representaciones de los
+números en las computadoras sí tienen
+
+00:05:58.254 --> 00:06:03.020
+límites, sí tienen condiciones, tienen
+ciertos campos
+
+00:06:04.662 --> 00:06:10.609
+de limitación del alcance de esa
+representación en la computadora.
+
+00:06:11.804 --> 00:06:12.686
+Es un punto que
+
+00:06:14.329 --> 00:06:19.619
+ya conviene señalar porque está un poco
+
+00:06:21.442 --> 00:06:23.987
+en la base de la complejidad de entender
+esto.
+
+00:06:28.015 --> 00:06:29.297
+Lo otro que hay que entender
+
+00:06:31.281 --> 00:06:34.487
+es que no es unívoca.
+
+00:06:38.534 --> 00:06:44.481
+La representación interna de los datos, o
+sea, de los objetos de información, no es
+
+00:06:44.582 --> 00:06:45.122
+unívoca.
+
+00:06:47.645 --> 00:06:48.466
+En el sentido que,
+
+00:06:50.449 --> 00:06:55.575
+si bien sería razonable, y de hecho los
+sistemas de codificación tratan de
+
+00:06:55.655 --> 00:06:56.216
+lograrlo, y
+
+00:06:57.978 --> 00:07:05.187
+se espera que lo logren, que a cada objeto
+le corresponda, digamos,
+
+00:07:06.068 --> 00:07:08.271
+un...
+
+00:07:08.858 --> 00:07:10.040
+Un código binario,
+
+00:07:11.463 --> 00:07:12.965
+un mismo código binario,
+
+00:07:14.889 --> 00:07:20.379
+podría representar objetos de muy distinto
+tipo en función de sistemas de
+
+00:07:20.499 --> 00:07:21.922
+codificación distintos.
+
+00:07:25.067 --> 00:07:29.055
+Porque fíjense que, claro, como yo uso
+siempre códigos binarios, colecciones
+
+00:07:29.095 --> 00:07:30.377
+ordenadas de C2 y C1,
+
+00:07:32.888 --> 00:07:38.654
+¿Cómo voy a poder distinguir así, a simple
+vista, viendo ceros y unos, si eso está
+
+00:07:38.715 --> 00:07:42.459
+representando un número, está
+representando una imagen, un sonido, el
+
+00:07:43.820 --> 00:07:46.223
+saldo de una cuenta bancaria o una fruta?
+
+00:07:47.705 --> 00:07:49.246
+Como el ejemplo que pusimos el otro día.
+
+00:07:50.368 --> 00:07:51.589
+Y a priori no lo sabemos.
+
+00:07:54.112 --> 00:07:54.753
+Entonces,
+
+00:07:56.154 --> 00:07:57.816
+la representación...
+
+00:07:59.737 --> 00:08:02.680
+interna de datos es contextual.
+
+00:08:04.782 --> 00:08:07.625
+¿Qué quiere decir esto?
+
+00:08:07.645 --> 00:08:09.407
+Que va a depender de la interpretación.
+
+00:08:09.427 --> 00:08:09.447
+O
+
+00:08:12.230 --> 00:08:18.076
+sea, el significado de un cierto código
+binario, a qué representa, va a depender
+
+00:08:18.096 --> 00:08:20.078
+de en qué contexto lo utilice.
+
+00:08:21.199 --> 00:08:25.744
+Y eso es responsabilidad del programador
+de la computadora.
+
+00:08:25.943 --> 00:08:31.173
+del que hace el software, del que utiliza
+la computadora para procesar la
+
+00:08:31.213 --> 00:08:31.714
+información.
+
+00:08:34.539 --> 00:08:35.561
+La computadora
+
+00:08:37.064 --> 00:08:44.218
+sólo entiende de ceros y unos y sólo
+implementa en forma básica
+
+00:08:44.298 --> 00:08:48.947
+en su hardware ciertas operaciones
+binarias.
+
+00:08:58.293 --> 00:09:00.136
+¿Qué quiere decir operaciones binarias?
+
+00:09:00.196 --> 00:09:02.599
+Operaciones realizadas sobre unos y ceros.
+
+00:09:02.879 --> 00:09:06.785
+Después vamos a ver cuáles son el tipo de
+operaciones que las computadoras
+
+00:09:06.845 --> 00:09:11.351
+implementan por hardware.
+
+00:09:11.371 --> 00:09:13.995
+Y esas operaciones binarias que son,
+
+00:09:15.957 --> 00:09:21.465
+digamos, trabajan sobre el espacio de
+ceros y unos y dan como resultado
+
+00:09:21.505 --> 00:09:22.967
+elementos de ese espacio.
+
+00:09:25.799 --> 00:09:30.364
+Se pueden aplicar a distintos códigos
+binarios y le dan como resultado otros
+
+00:09:30.404 --> 00:09:31.685
+códigos binarios.
+
+00:09:31.705 --> 00:09:35.509
+Y la consistencia y la coherencia
+
+00:09:37.431 --> 00:09:44.178
+de que ese resultado sea la representación
+de lo que quiero hacer o de lo que
+
+00:09:44.838 --> 00:09:48.662
+espero como resultado de esa operación, de
+esa manipulación que yo voy a hacer,
+
+00:09:49.603 --> 00:09:50.484
+depende del programador.
+
+00:09:52.226 --> 00:09:55.249
+La computadora no entiende nada.
+
+00:09:56.933 --> 00:09:58.956
+tengan ese concepto desde ya.
+
+00:09:58.976 --> 00:10:03.202
+La computadora es una máquina
+absolutamente tonta.
+
+00:10:04.123 --> 00:10:07.608
+Siempre hace lo mismo.
+
+00:10:07.628 --> 00:10:11.373
+Siempre hace las mismas operaciones
+binarias en su hardware.
+
+00:10:12.394 --> 00:10:13.475
+Y si el resultado
+
+00:10:15.959 --> 00:10:22.688
+es un entero consigno, es un entero, es un
+número fraccionado,
+
+00:10:23.410 --> 00:10:30.459
+es una imagen del sol o es 10 kilos de
+uva,
+
+00:10:30.499 --> 00:10:33.723
+es un problema mío, no de la computadora.
+
+00:10:35.245 --> 00:10:40.612
+La computadora no entiende nada de todo
+eso que he estado hablando yo.
+
+00:10:40.632 --> 00:10:44.617
+Nada, cero.
+
+00:10:44.637 --> 00:10:45.198
+Entonces,
+
+00:10:48.983 --> 00:10:50.304
+es muy importante
+
+00:10:51.506 --> 00:10:53.248
+tener claro ese concepto.
+
+00:10:53.887 --> 00:11:01.116
+el concepto de que los códigos binarios
+pueden representar distinto tipo de cosas,
+
+00:11:01.977 --> 00:11:03.258
+multiplicidad de cosas,
+
+00:11:04.760 --> 00:11:09.866
+que las operaciones que yo haga con los
+códigos binarios pueden dar resultados
+
+00:11:09.886 --> 00:11:17.015
+consistentes o no, y eso la computadora no
+lo controla, y que en definitiva, ¿qué
+
+00:11:17.195 --> 00:11:20.299
+representan esos códigos binarios?
+
+00:11:21.275 --> 00:11:25.018
+Va a depender del contexto en el cual los
+estoy utilizando.
+
+00:11:26.880 --> 00:11:31.264
+Y es total responsabilidad del
+programador,
+
+00:11:32.605 --> 00:11:35.447
+del que diseña el sistema y
+
+00:11:37.049 --> 00:11:37.489
+realiza
+
+00:11:38.971 --> 00:11:42.494
+la programación, los programas que va a
+ejecutar ese sistema,
+
+00:11:43.715 --> 00:11:48.839
+para ver cuál va a ser ese resultado.
+
+00:11:48.859 --> 00:11:50.961
+Entonces, hecho estos...
+
+00:11:55.109 --> 00:12:02.238
+Estas alertas, estas primeras
+observaciones para ir
+
+00:12:02.338 --> 00:12:07.986
+generando en ustedes esa idea de por dónde
+puede venir lo
+
+00:12:09.528 --> 00:12:10.849
+complicado de este asunto.
+
+00:12:12.812 --> 00:12:14.674
+Pasemos ahora a ver
+
+00:12:16.717 --> 00:12:21.403
+mecanismos de representación de distintos
+tipos de datos que son habituales
+
+00:12:22.548 --> 00:12:28.794
+ya sea que tengan o soporte directo en
+hardware o que tengan soporte por la
+
+00:12:28.874 --> 00:12:35.801
+mayoría de los lenguajes de programación
+que se implementan encima del hardware.
+
+00:12:35.821 --> 00:12:39.285
+Si bien nosotros en este curso vamos a
+estudiar en su momento
+
+00:12:40.826 --> 00:12:42.968
+cómo se programa, entre comillas, al
+
+00:12:44.270 --> 00:12:49.615
+nivel más cercano al hardware, que es el
+lenguaje de máquina, es como directamente
+
+00:12:49.635 --> 00:12:52.538
+manejan las operaciones básicas las
+computadoras,
+
+00:12:52.990 --> 00:12:54.111
+Normalmente,
+
+00:12:55.392 --> 00:12:57.474
+nosotros en tanto
+
+00:12:59.356 --> 00:13:03.961
+ingenieros de software vamos a trabajar a
+nivel de programas, a nivel de lenguajes
+
+00:13:04.021 --> 00:13:04.781
+de programación que
+
+00:13:06.303 --> 00:13:11.048
+son los responsables de implementar los
+distintos tipos de datos que también van a
+
+00:13:11.068 --> 00:13:17.053
+soportar en forma nativa esos lenguajes y
+luego habrá otros tipos de datos que serán
+
+00:13:17.133 --> 00:13:20.837
+manejados a través de programas realizados
+en esos lenguajes.
+
+00:13:21.678 --> 00:13:27.228
+Ahora nos vamos a ocupar entonces de
+analizar esos tipos básicos que lo
+
+00:13:27.749 --> 00:13:33.999
+implementa o los lenguajes de programación
+o el hardware propiamente dicho.
+
+00:13:34.801 --> 00:13:37.886
+Y arranquemos con uno bastante sencillo.
+
+00:13:39.489 --> 00:13:41.813
+El tipo de datos carácter.
+
+00:13:49.876 --> 00:13:51.859
+El tipo de datos carácter
+
+00:13:54.082 --> 00:14:02.034
+es un mecanismo para representar a través
+de códigos binarios las
+
+00:14:02.114 --> 00:14:02.494
+letras, o
+
+00:14:03.776 --> 00:14:09.124
+sea, las letras mayúsculas, las letras
+minúsculas, lo que es texto,
+
+00:14:11.147 --> 00:14:14.912
+los dígitos decimales, o sea, para
+
+00:14:16.434 --> 00:14:18.938
+ahora sí escribir números,
+
+00:14:19.357 --> 00:14:20.779
+igual que los escribo en papel,
+
+00:14:23.001 --> 00:14:23.782
+para
+
+00:14:28.868 --> 00:14:34.814
+tener caracteres especiales, que son
+caracteres de puntuación, por ejemplo, que
+
+00:14:34.834 --> 00:14:38.418
+usamos habitualmente en el lenguaje
+escrito, el punto, el punto y coma, la
+
+00:14:38.559 --> 00:14:38.939
+coma,
+
+00:14:40.641 --> 00:14:41.702
+para tener...
+
+00:14:42.104 --> 00:14:49.215
+algún carácter también especial, como por
+ejemplo el
+
+00:14:49.315 --> 00:14:56.647
+signo de pesos en nuestra región, el signo
+de libra esterlina en Inglaterra.
+
+00:14:59.392 --> 00:15:03.678
+Tener los caracteres propios o
+particulares de los distintos idiomas que
+
+00:15:03.698 --> 00:15:04.440
+hay en el mundo.
+
+00:15:04.840 --> 00:15:09.107
+Por ejemplo, nosotros tenemos la enie, el
+español tiene la enie, que no es...
+
+00:15:09.796 --> 00:15:15.805
+habitual encontrarla, creo que en ningún
+otro lenguaje hablado o escrito del mundo.
+
+00:15:17.147 --> 00:15:22.034
+Por ejemplo, el portugués tiene la
+cerilla, que tampoco es muy común, el
+
+00:15:22.054 --> 00:15:23.095
+francés también lo tiene, pero
+
+00:15:24.297 --> 00:15:26.360
+es propio de ciertos lenguajes.
+
+00:15:27.762 --> 00:15:34.832
+Entonces, todos esos caracteres, todas
+esas letras, símbolos, números,
+
+00:15:35.033 --> 00:15:39.499
+dígitos que usamos en el lenguaje escrito,
+vamos a querer
+
+00:15:40.373 --> 00:15:44.639
+representarlos porque vamos a querer, por
+ejemplo, procesar texto en mis
+
+00:15:44.679 --> 00:15:45.520
+computadoras.
+
+00:15:45.580 --> 00:15:50.367
+Quiero editar texto, escribir cartas o
+escribir programas, por ejemplo.
+
+00:15:52.229 --> 00:15:56.415
+Y para eso necesito un mecanismo que me
+permita
+
+00:15:58.798 --> 00:16:00.100
+representar estos caracteres.
+
+00:16:02.503 --> 00:16:03.224
+Como dijimos,
+
+00:16:04.606 --> 00:16:05.287
+las letras,
+
+00:16:08.532 --> 00:16:08.912
+tanto mayúsculas...
+
+00:16:11.474 --> 00:16:17.023
+como minúsculas, símbolos,
+
+00:16:21.930 --> 00:16:28.781
+como de pesos, como el Ampersand, algún
+otro,
+
+00:16:30.163 --> 00:16:33.668
+por ejemplo signos de puntuación,
+
+00:16:39.335 --> 00:16:44.264
+el punto y coma, los dos puntos, puede
+haber otros y
+
+00:16:45.486 --> 00:16:46.327
+también hay un
+
+00:16:49.352 --> 00:16:53.259
+conjunto que se llama caracteres de
+control.
+
+00:16:55.864 --> 00:17:03.477
+Estos caracteres existieron prácticamente
+desde el inicio de las computadoras
+
+00:17:03.617 --> 00:17:04.178
+porque
+
+00:17:05.930 --> 00:17:09.958
+Para sacar la información de las
+computadoras siempre hubo que hacer algo.
+
+00:17:10.539 --> 00:17:17.592
+Lo primero que existieron fueron las
+impresoras o sistemas similares, como
+
+00:17:17.672 --> 00:17:21.179
+podían ser teletipos, otra cosa que
+existió en las primeras
+
+00:17:22.802 --> 00:17:27.651
+décadas de la informática, allá por los 40
+y los 50 del siglo pasado.
+
+00:17:29.065 --> 00:17:34.271
+Y entonces, por ejemplo, yo para poder
+mandar imprimir caracteres a una
+
+00:17:34.311 --> 00:17:38.957
+impresora, necesito además de todas esas
+cosas que vimos que son las formas que yo
+
+00:17:38.997 --> 00:17:41.961
+escribo, necesito darle órdenes a la
+impresora.
+
+00:17:42.021 --> 00:17:43.583
+Por ejemplo, que
+
+00:17:45.064 --> 00:17:46.586
+avance a la línea siguiente.
+
+00:17:46.746 --> 00:17:50.591
+Por ejemplo, que vuelva al principio de la
+línea.
+
+00:17:51.352 --> 00:17:56.338
+Son caracteres como, por ejemplo, el
+llamado LF o Line Feed.
+
+00:17:56.875 --> 00:18:01.481
+y el CR, Carriage Return, retorno de
+carro.
+
+00:18:03.864 --> 00:18:10.453
+El retorno de carro vuelve, el cursor, por
+decirlo así, vuelve a la impresora, al
+
+00:18:10.513 --> 00:18:16.180
+principio de la línea, y el Line Feed, o
+alimentación de línea, avanza hacia la
+
+00:18:16.200 --> 00:18:18.543
+línea siguiente del papel para escribirlo.
+
+00:18:19.865 --> 00:18:25.853
+¿Alguien sabe por qué se llama Carriage
+Return, o retorno de carro retorno?
+
+00:18:26.052 --> 00:18:28.155
+¿Es el carácter?
+
+00:18:28.175 --> 00:18:30.399
+Es por la máquina de escribir,
+exactamente.
+
+00:18:30.579 --> 00:18:35.326
+La máquina de escribir antigua, que
+posiblemente ustedes hayan visto en algún
+
+00:18:35.386 --> 00:18:40.053
+museo o en la casa de un bisabuelo o algo
+por el estilo,
+
+00:18:41.275 --> 00:18:41.596
+eran unas
+
+00:18:43.058 --> 00:18:48.526
+armatostras así enormes de metal que
+tenían teclas que hacían mover
+
+00:18:51.230 --> 00:18:51.631
+unos,
+
+00:18:53.173 --> 00:18:54.996
+digamos, ¿cómo llamarlos?,
+
+00:18:55.212 --> 00:18:59.997
+Eran unos moldes de metal que tenían la
+letra dibujada, que pegaban sobre una
+
+00:19:00.097 --> 00:19:03.380
+cinta entintada y eso sobre la hoja.
+
+00:19:03.400 --> 00:19:06.043
+Claro, entonces uno venía escribiendo y
+cada vez que uno apretaba una tecla, el
+
+00:19:06.864 --> 00:19:13.751
+carro se movía para permitirme escribir la
+letra siguiente en el lugar de al lado.
+
+00:19:13.771 --> 00:19:15.532
+El tema de momento llegaba hasta el fin de
+la línea.
+
+00:19:16.053 --> 00:19:18.135
+Bueno, ¿cómo hacía para comenzar?
+
+00:19:19.176 --> 00:19:20.157
+Entonces...
+
+00:19:20.238 --> 00:19:27.008
+Había una palanquita que yo le pegaba así
+y movía el carro, porque eso se movía como
+
+00:19:27.068 --> 00:19:32.075
+un carro, o sea, arriba de la máquina de
+escribir se iba moviendo el papel para
+
+00:19:32.216 --> 00:19:38.285
+poder dejarme que escribiera en el lugar
+correspondiente.
+
+00:19:40.187 --> 00:19:44.774
+El salto de la línea que hacía, el papel
+estaba agarrado con un rollo, un rodillo,
+
+00:19:45.175 --> 00:19:50.042
+y el rodillo, clic, hacía un movimiento
+así y giraba y entonces...
+
+00:19:50.275 --> 00:19:52.558
+En realidad, vos
+
+00:19:53.939 --> 00:19:59.185
+con ese golpe hacías un Carrier Return
+Line Feed, porque hacías todo en la misma
+
+00:19:59.245 --> 00:19:59.626
+movida.
+
+00:20:03.971 --> 00:20:07.955
+Tan acostumbrada estaba la gente a usar
+maquinaria de escribir que cuando crearon
+
+00:20:08.015 --> 00:20:09.237
+las primeras impresoras, le
+
+00:20:10.638 --> 00:20:13.021
+hicieron el mismo concepto, como que
+tuvieran un carro.
+
+00:20:13.101 --> 00:20:18.207
+No tenían carro, eran distintas, pero
+hicieron el mismo concepto.
+
+00:20:19.199 --> 00:20:21.743
+El mismo concepto y dejaban esos
+caracteres de control.
+
+00:20:21.944 --> 00:20:26.111
+Hay otros caracteres de control de
+distinto tipo.
+
+00:20:26.131 --> 00:20:28.315
+Vamos a ver.
+
+00:20:28.335 --> 00:20:34.546
+Normalmente se reservan algunas decenas de
+caracteres de control para comunicaciones,
+
+00:20:34.967 --> 00:20:38.653
+para cambiar de
+
+00:20:41.218 --> 00:20:41.959
+set de caracteres.
+
+00:20:41.979 --> 00:20:42.540
+Hay un montón de cosas.
+
+00:20:43.330 --> 00:20:48.598
+Pero en definitiva, todos estos caracteres
+necesitan ser representados a través de un
+
+00:20:48.658 --> 00:20:49.459
+código binario.
+
+00:20:51.302 --> 00:20:52.303
+Esto fue un problema
+
+00:20:54.066 --> 00:20:59.354
+hasta ya por fines de la década del 60 y
+principios de los 70 del siglo pasado,
+
+00:20:59.975 --> 00:21:04.702
+porque cada fabricante de computadoras
+representaba las letras, los números,
+
+00:21:04.722 --> 00:21:06.004
+todos estos caracteres como quería.
+
+00:21:07.386 --> 00:21:08.628
+No había ningún estándar.
+
+00:21:10.591 --> 00:21:11.312
+Mientras...
+
+00:21:12.068 --> 00:21:16.757
+El mundo era un mundo en el cual las
+computadoras trabajaban en forma aislada,
+
+00:21:17.138 --> 00:21:22.930
+cada uno procesaba en su computadora,
+sacaba los listados en las impresoras y no
+
+00:21:23.150 --> 00:21:23.871
+había mucho
+
+00:21:25.354 --> 00:21:26.196
+para hacer.
+
+00:21:27.290 --> 00:21:30.793
+como que no fue tan necesario que hubiera
+un estándar.
+
+00:21:30.813 --> 00:21:34.737
+Pero a medida que las computadoras
+empezaron a tener la necesidad de
+
+00:21:34.817 --> 00:21:42.284
+intercambiar información y sobre fines de
+la década del 60 del siglo pasado aparecen
+
+00:21:42.324 --> 00:21:45.466
+las primeras redes de computadoras a
+distancia, o sea, computadoras
+
+00:21:45.647 --> 00:21:46.968
+interconectadas.
+
+00:21:49.510 --> 00:21:53.674
+Por ejemplo, así en esa época nace el
+proyecto DARPA.
+
+00:21:54.394 --> 00:21:57.297
+El proyecto DARPA es lo que da lugar a
+internet
+
+00:21:57.530 --> 00:21:58.211
+en 1969,
+
+00:21:59.735 --> 00:22:04.965
+como un proyecto para interconectar las
+computadoras de las principales
+
+00:22:05.005 --> 00:22:08.853
+universidades de Estados Unidos con el
+Departamento de Defensa de Estados Unidos
+
+00:22:08.873 --> 00:22:08.953
+para
+
+00:22:10.316 --> 00:22:13.142
+participar en proyectos de defensa.
+
+00:22:14.455 --> 00:22:18.521
+Entonces ahí, claro, no todas las
+universidades tenían la misma marca de
+
+00:22:18.581 --> 00:22:22.628
+computadoras, tampoco coincidían
+necesariamente con la marca que usaba el
+
+00:22:22.668 --> 00:22:24.471
+Departamento de Defensa, los distintos,
+
+00:22:26.253 --> 00:22:32.603
+digamos, centros de investigación que
+participaban de esa potencial red.
+
+00:22:33.645 --> 00:22:36.549
+Y nació la necesidad de crear un estándar.
+
+00:22:36.569 --> 00:22:40.816
+Y así nace posiblemente el que haya sido
+el primer estándar formal.
+
+00:22:40.856 --> 00:22:42.859
+Existía uno previo que era de IBM.
+
+00:22:43.312 --> 00:22:45.335
+Pero claro, era un estándar, un estándar
+impuesto.
+
+00:22:45.395 --> 00:22:51.345
+O sea, era el que usaba IBM, como IBM era
+posiblemente el principal fabricante de
+
+00:22:51.425 --> 00:22:53.388
+computadoras en esa época.
+
+00:22:53.408 --> 00:22:58.756
+Bueno, mucha gente o muchos fabricantes
+seguían ese estándar propuesto por IBM.
+
+00:22:59.678 --> 00:23:10.915
+Pero el que vamos a mencionar, que es el
+código ASCII,
+
+00:23:10.935 --> 00:23:11.496
+fue...
+
+00:23:12.860 --> 00:23:19.167
+El primer sistema de codificación estándar
+propuesto por una organización de
+
+00:23:19.207 --> 00:23:19.928
+estándares.
+
+00:23:20.869 --> 00:23:27.918
+Esa organización se llama ANSI.
+
+00:23:27.938 --> 00:23:31.702
+ANSI significa American National Standard
+Institute.
+
+00:23:32.363 --> 00:23:37.669
+El Instituto de Estándares Nacional
+Americanos, o sea, de Estados Unidos.
+
+00:23:38.780 --> 00:23:45.328
+Y ASCII significa algo así como American
+Standard for
+
+00:23:46.149 --> 00:23:49.013
+Code Information Interchange.
+
+00:23:50.635 --> 00:23:54.560
+O sea, el estándar americano, el AC de
+Norteamérica,
+
+00:23:56.182 --> 00:23:59.547
+para intercambio de información
+codificada.
+
+00:24:03.171 --> 00:24:07.757
+Y el código ASCII representaba en 7 bits,
+
+00:24:10.066 --> 00:24:17.918
+Las letras mayúsculas, las letras
+minúsculas, los dígitos, los símbolos, más
+
+00:24:17.938 --> 00:24:21.744
+o menos símbolos de peso, los signos de
+puntuación, algunos caracteres de control
+
+00:24:21.824 --> 00:24:23.867
+y demás.
+
+00:24:23.887 --> 00:24:28.574
+Y la forma de hacerlo, claro, en los
+caracteres como que no hay mucha otra
+
+00:24:28.614 --> 00:24:32.420
+alternativa, se hace por una tabla.
+
+00:24:32.440 --> 00:24:32.901
+Entonces hay una tabla.
+
+00:24:49.823 --> 00:24:54.207
+que tiene 8 columnas numeradas de 0 a 7 y
+
+00:25:00.533 --> 00:25:07.779
+que tiene 16 filas numeradas del 0 al
+
+00:25:07.799 --> 00:25:07.960
+F.
+
+00:25:11.843 --> 00:25:18.009
+Y entonces esta tabla lo que tiene ahí
+adentro es el carácter impreso que
+
+00:25:18.089 --> 00:25:19.290
+representa
+
+00:25:19.490 --> 00:25:20.351
+Por ejemplo,
+
+00:25:22.633 --> 00:25:28.380
+acá en la columna 4, fila 1, está la letra
+A mayúscula.
+
+00:25:29.121 --> 00:25:32.925
+Y en la columna 6, fila 1, está la A
+minúscula.
+
+00:25:34.086 --> 00:25:39.292
+En la columna 3, fila 0, está el 0.
+
+00:25:39.552 --> 00:25:41.314
+Acá está el 1, acá está el 2.
+
+00:25:42.035 --> 00:25:44.738
+Bueno, acá sigue el B, acá sigue el B.
+
+00:25:49.915 --> 00:25:51.457
+¿Cómo se arma la tabla?
+
+00:25:51.937 --> 00:25:52.978
+¿Cómo se lee la tabla?
+
+00:25:53.018 --> 00:25:57.663
+Bueno, acá estamos usando uno de los
+trucos que alertamos la vez pasada cuando
+
+00:25:57.783 --> 00:26:02.147
+vimos el sistema hexadecimal de expresión
+de números.
+
+00:26:02.167 --> 00:26:08.854
+Y dijimos, el sistema hexadecimal se usa
+muchas veces como forma compacta
+
+00:26:09.735 --> 00:26:12.758
+de representar, de expresar códigos
+binarios.
+
+00:26:13.258 --> 00:26:19.905
+Porque hay una relación muy directa entre
+el código, o sea, la base 2 y la base 16.
+
+00:26:20.442 --> 00:26:23.345
+¿Qué quiere decir que la A
+
+00:26:25.466 --> 00:26:26.227
+está en ese lugar?
+
+00:26:26.347 --> 00:26:29.090
+Quiere decir que la A se representa
+
+00:26:30.931 --> 00:26:37.997
+por el 4, 1, el hexadecimal, que en
+realidad está queriendo decir
+
+00:26:38.157 --> 00:26:45.344
+que esto es el código binario 1, 0, 0, 0,
+0,
+
+00:26:45.624 --> 00:26:46.845
+0, 1.
+
+00:26:46.905 --> 00:26:49.167
+Si observamos, son 7 bits...
+
+00:26:51.965 --> 00:26:59.194
+Y los bits, si son, esos 7 bits son el 1,
+0, 0, 0, 0, 0, 1, eso
+
+00:27:00.116 --> 00:27:07.004
+en el código ASCII es la letra A
+mayúscula.
+
+00:27:07.025 --> 00:27:07.105
+¿OK?
+
+00:27:07.125 --> 00:27:14.654
+Por ejemplo, el 0, es decir, vamos a
+ponerle las comitas para
+
+00:27:14.674 --> 00:27:19.761
+que quede claro que es el carácter 0 y no
+el número 0.
+
+00:27:20.534 --> 00:27:29.126
+El carácter 0 se representa por esa tabla
+como el 0x30.
+
+00:27:29.226 --> 00:27:33.312
+3 es la columna, 0 es la fila.
+
+00:27:34.634 --> 00:27:47.672
+Eso me está diciendo que en realidad esto
+es el código binario 011000000.
+
+00:27:50.133 --> 00:27:53.938
+Sí, primero está la columna y después la
+fila.
+
+00:27:59.024 --> 00:28:00.946
+Bien, primera sutileza
+
+00:28:02.708 --> 00:28:04.190
+que voy a resaltar.
+
+00:28:05.652 --> 00:28:06.613
+Fíjense en que
+
+00:28:07.914 --> 00:28:15.904
+para el 0 escribí que el código binario es
+0110001.
+
+00:28:18.601 --> 00:28:25.570
+Los códigos binarios se escriben
+rellenando con ceros hasta
+
+00:28:25.610 --> 00:28:27.333
+el tamaño del código.
+
+00:28:30.197 --> 00:28:33.681
+No son números, son códigos.
+
+00:28:36.906 --> 00:28:40.450
+El código ASCII es un código binario de 7
+bits.
+
+00:28:40.550 --> 00:28:46.178
+Por lo tanto, todo código particular que
+representa el objeto tiene 7 bits.
+
+00:28:46.816 --> 00:28:57.588
+Ni uno más, ni uno menos.
+
+00:28:57.608 --> 00:29:04.116
+Ahora bien, una observación desde ya.
+
+00:29:04.136 --> 00:29:10.463
+La unidad de almacenamiento estándar
+básica de las computadoras, en particular
+
+00:29:10.483 --> 00:29:15.068
+a partir de la década del 70,
+
+00:29:16.027 --> 00:29:18.592
+Es el byte.
+
+00:29:18.612 --> 00:29:20.777
+El byte son 8 bits.
+
+00:29:22.902 --> 00:29:26.830
+Y en general, luego las computadoras
+tienen siempre
+
+00:29:29.195 --> 00:29:35.368
+como unidad básica de información una
+potencia de 2 de byte, cantidad byte.
+
+00:29:36.378 --> 00:29:41.803
+Entonces, las máquinas van a ser con
+unidad básica de 8 bits de byte, de 16
+
+00:29:41.823 --> 00:29:45.847
+bits, 2 bytes, de 32 bits, 4 bytes, de 64
+bits, 8 bytes.
+
+00:29:46.748 --> 00:29:50.692
+Pero siempre el byte es como lo menos que
+yo puedo
+
+00:29:52.314 --> 00:29:57.379
+manejar, transferir, escribir en un disco,
+lo que sea, a nivel de la computadora.
+
+00:29:58.380 --> 00:30:01.423
+Por eso que si bien el código ASCII es de
+7 bits,
+
+00:30:02.635 --> 00:30:08.401
+Normalmente, las computadoras almacenan
+cada carácter en un byte, o sea,
+
+00:30:08.421 --> 00:30:12.286
+desperdician un bit.
+
+00:30:12.306 --> 00:30:13.587
+Y ese bit queda en cero.
+
+00:30:16.530 --> 00:30:20.254
+Cuando estoy hablando de código ASCII,
+ASCII puro,
+
+00:30:21.996 --> 00:30:24.759
+el tema que ya nadie usa el ASCII puro.
+
+00:30:26.762 --> 00:30:28.103
+Perdón, hay una excepción.
+
+00:30:29.348 --> 00:30:32.532
+que continúa estando escrito en ASCII
+puro.
+
+00:30:32.552 --> 00:30:36.898
+¿Alguien sabe qué es lo que está escrito
+en ASCII puro?
+
+00:30:40.422 --> 00:30:41.123
+¿Alguien sabe
+
+00:30:42.324 --> 00:30:44.107
+lo que es el IETF?
+
+00:30:48.512 --> 00:30:53.078
+El IETF es el Internet Engineering Task
+Force.
+
+00:30:53.834 --> 00:30:55.056
+la Fuerza de Tareas de
+
+00:30:56.398 --> 00:31:01.886
+Ingeniería de Internet, que es la que
+establece los estándares de Internet y lo
+
+00:31:01.966 --> 00:31:09.517
+hace a través de un mecanismo que se llama
+RFP, que en realidad significa Request for
+
+00:31:09.537 --> 00:31:12.742
+Proposals, o sea, una solicitud de
+propuestas.
+
+00:31:13.924 --> 00:31:17.489
+Es curioso que se llame propuesta a algo
+que termina siendo un estándar, pero como
+
+00:31:17.529 --> 00:31:21.635
+que en realidad cuando uno presenta la
+propuesta es evaluada por la IETF y se
+
+00:31:21.676 --> 00:31:22.677
+puede convertir en un estándar,
+
+00:31:23.686 --> 00:31:29.134
+Todos los estándares de protocolos TCPIP,
+HTTP,
+
+00:31:30.356 --> 00:31:34.823
+XML, todas las cosas que ustedes ven en
+Internet, que se usa en Internet, están
+
+00:31:34.883 --> 00:31:36.866
+definidas a través de este mecanismo RFP.
+
+00:31:37.587 --> 00:31:44.558
+Y por definición, los RFPs se escriben
+codificados en ASCII.
+
+00:31:44.578 --> 00:31:45.118
+Nada más.
+
+00:31:45.138 --> 00:31:46.481
+No se puede usar nada más que ASCII.
+
+00:31:46.501 --> 00:31:51.448
+O sea, son horribles de leer porque tienen
+un formato espantoso.
+
+00:31:52.120 --> 00:31:56.908
+totalmente, digamos, antiguo, por decirlo
+así.
+
+00:31:56.928 --> 00:32:00.674
+Pero la gracia es que el ASCII es lo más
+universal que existe.
+
+00:32:00.835 --> 00:32:07.626
+Vamos a ver en un ratito por qué, por qué
+tiene esa propiedad.
+
+00:32:07.646 --> 00:32:13.896
+Bien, entonces, código ASCII es esto.
+
+00:32:13.916 --> 00:32:16.761
+En particular, por acá, el...
+
+00:32:24.993 --> 00:32:28.237
+El 0D es el Carriage Return y
+
+00:32:29.659 --> 00:32:33.183
+el 0A, si no me equivoco, es el Line Feed.
+
+00:32:36.146 --> 00:32:37.928
+Los menciono porque son dos caracteres
+
+00:32:39.290 --> 00:32:39.831
+bastante
+
+00:32:41.132 --> 00:32:42.954
+habituales de encontrar por ahí en la
+vuelta.
+
+00:32:44.476 --> 00:32:50.443
+Las dos primeras columnas del ASCII se
+reservan para caracteres de control.
+
+00:32:50.778 --> 00:32:54.683
+O sea, que teóricamente no son caracteres
+imprimibles.
+
+00:32:54.823 --> 00:33:00.130
+O sea, no están pensados para que yo los
+lea, sino están pensados para que las
+
+00:33:00.230 --> 00:33:01.712
+máquinas los interpreten.
+
+00:33:01.792 --> 00:33:02.814
+Por ejemplo, las impresoras.
+
+00:33:03.595 --> 00:33:05.457
+Por ejemplo, los
+
+00:33:07.139 --> 00:33:13.948
+modems, los mecanismos de comunicación
+antiguos.
+
+00:33:13.968 --> 00:33:14.048
+¿Ok?
+
+00:33:14.068 --> 00:33:14.829
+Bien, ¿preguntas hasta aquí?
+
+00:33:15.510 --> 00:33:15.991
+¿Alguna duda?
+
+00:33:16.011 --> 00:33:19.756
+¿Se entendió el ASCII?
+
+00:33:19.776 --> 00:33:20.377
+¿Sí?
+
+00:33:20.397 --> 00:33:20.497
+Bien.
+
+00:33:20.517 --> 00:33:20.717
+Bien.
+
+00:33:23.768 --> 00:33:29.575
+Esto estuvo muy bueno, fue un avance muy
+significativo respecto a lo que sucedía
+
+00:33:29.595 --> 00:33:31.638
+antes que existiera el código ASCII.
+
+00:33:33.460 --> 00:33:40.429
+Aunque, claro, también apareció enseguida,
+o quedó en evidencia enseguida, que ese
+
+00:33:40.449 --> 00:33:43.072
+estándar tenía algunas limitaciones.
+
+00:33:43.092 --> 00:33:43.112
+Y
+
+00:33:44.414 --> 00:33:47.818
+la primera limitación empezaba por la A
+del nombre.
+
+00:33:51.511 --> 00:33:56.759
+El American había sido tan American que
+hasta se habían olvidado, por ejemplo, de
+
+00:33:56.819 --> 00:33:59.643
+incluir entre los caracteres representados
+la libra esterlina.
+
+00:33:59.663 --> 00:33:59.684
+O
+
+00:34:00.945 --> 00:34:06.854
+sea, no solamente usaban únicamente las
+letras que se usan en inglés,
+
+00:34:09.298 --> 00:34:15.448
+sino que otro país de habla inglesa como
+es el Reino Unido no podía representar su
+
+00:34:15.508 --> 00:34:18.312
+signo de moneda porque no estaba.
+
+00:34:21.194 --> 00:34:22.156
+Entonces ahí
+
+00:34:23.739 --> 00:34:28.509
+se armó un lío bastante interesante y
+empezaron a aparecer
+
+00:34:30.553 --> 00:34:35.423
+intentos de solución que fueron
+inicialmente
+
+00:34:36.466 --> 00:34:42.775
+Intentos que hacían una especie de
+adaptación del ASCII para cada país, donde
+
+00:34:42.835 --> 00:34:48.443
+se tomaba un conjunto de caracteres y se
+lo cambiaba por otro que incluyera algunas
+
+00:34:48.543 --> 00:34:48.823
+cosas.
+
+00:34:49.584 --> 00:34:56.434
+Por ejemplo, el de peso se cambiaba por el
+signo de libra para Inglaterra,
+
+00:34:56.815 --> 00:34:58.216
+se sacaba un carácter raro y
+
+00:34:59.598 --> 00:35:00.219
+se ponía
+
+00:35:02.342 --> 00:35:05.747
+otro para contemplar las erillas, ese tipo
+de cosas.
+
+00:35:05.963 --> 00:35:12.753
+Eso, si bien duró un tiempo, no tuvo mucho
+andamiento.
+
+00:35:12.773 --> 00:35:12.793
+Y
+
+00:35:14.356 --> 00:35:20.024
+en particular, cuando surgió el PC de IBM,
+IBM dijo, bueno, ¿qué hacemos con esto?
+
+00:35:21.587 --> 00:35:23.129
+IBM tenía dos problemas a resolver.
+
+00:35:23.389 --> 00:35:25.513
+Uno es que quería vender la computadora a
+todo el mundo.
+
+00:35:25.753 --> 00:35:29.278
+Y entonces, tener un sistema de
+codificación que solamente hablaba en
+
+00:35:29.338 --> 00:35:31.161
+inglés era un problema.
+
+00:35:32.322 --> 00:35:39.620
+Y también tenía, el otro problema que
+tenía era, bueno, las primeras pantallas,
+
+00:35:39.640 --> 00:35:43.810
+los primeros monitores que sacó el MPC
+eran monitores de texto.
+
+00:35:44.512 --> 00:35:45.274
+No tenía gráficos.
+
+00:35:47.138 --> 00:35:48.261
+Era muy aburrido, ¿no?
+
+00:35:48.281 --> 00:35:49.825
+Como monitor era una cosa...
+
+00:35:50.868 --> 00:35:52.229
+un poco atractiva.
+
+00:35:52.309 --> 00:35:57.734
+Entonces dijo, vamos a poner una cantidad
+de caracteres gráficos que me permitiera
+
+00:35:57.754 --> 00:36:01.597
+hacer cuadraditos, digamos, subrayados y
+cosas que
+
+00:36:02.979 --> 00:36:04.660
+por lo menos le dieran un poco de color,
+
+00:36:06.061 --> 00:36:08.444
+de forma a los textos que yo tenía.
+
+00:36:09.484 --> 00:36:16.391
+Y ahí sacaron lo que, digamos, tuvo varios
+
+00:36:16.531 --> 00:36:16.971
+nombres.
+
+00:36:17.532 --> 00:36:19.153
+Vamos a llamarle el...
+
+00:36:20.686 --> 00:36:25.412
+El ASCII VM, nosotros, tiene un nombre por
+ahí que
+
+00:36:27.114 --> 00:36:30.579
+es código 432 o 438, no me acuerdo.
+
+00:36:30.799 --> 00:36:33.022
+Está en las notas, lo pueden ver en las
+notas.
+
+00:36:33.042 --> 00:36:35.726
+¿487?
+
+00:36:35.746 --> 00:36:37.849
+Está, el código
+
+00:36:40.392 --> 00:36:42.094
+487.
+
+00:36:42.114 --> 00:36:46.981
+Y esto que fue, bueno, agarraron y
+dijeron, dado que vamos a guardar el ASCII
+
+00:36:47.441 --> 00:36:47.942
+en un byte,
+
+00:36:49.171 --> 00:36:55.698
+Vamos a usar los 128 códigos binarios que
+estamos usando para el ASCII, para agregar
+
+00:36:55.738 --> 00:36:56.259
+otras cosas.
+
+00:36:56.559 --> 00:37:07.431
+Y ahí metieron...
+
+00:37:07.451 --> 00:37:07.511
+Sí.
+
+00:37:07.531 --> 00:37:07.631
+3, 7.
+
+00:37:07.651 --> 00:37:07.751
+3, 7.
+
+00:37:07.771 --> 00:37:08.071
+Ah, sí.
+
+00:37:08.091 --> 00:37:08.291
+3, 7.
+
+00:37:08.532 --> 00:37:08.972
+Perdón.
+
+00:37:08.992 --> 00:37:09.473
+4, 3, 7.
+
+00:37:09.493 --> 00:37:09.673
+Bien.
+
+00:37:09.693 --> 00:37:12.736
+Usemos esos 128 caracteres que nos quedan,
+códigos binarios que nos quedan, para
+
+00:37:12.776 --> 00:37:19.043
+representar caracteres de los distintos
+lenguajes occidentales, por lo menos.
+
+00:37:19.597 --> 00:37:26.965
+el español con la ñ, el portugués y el
+francés con la cerilla, el alemán
+
+00:37:27.065 --> 00:37:29.208
+que tiene varias letras medias raras.
+
+00:37:29.228 --> 00:37:29.648
+Bueno,
+
+00:37:32.391 --> 00:37:37.778
+pongamos todo eso por ahí y además vamos
+por una cantidad de caracteres gráficos
+
+00:37:37.878 --> 00:37:38.298
+como
+
+00:37:40.581 --> 00:37:45.707
+rayas enteras, horizontales, verticales,
+en esquina, dobles, para hacer cosas más
+
+00:37:45.747 --> 00:37:46.988
+bonitas en mis pantallas.
+
+00:37:47.609 --> 00:37:51.795
+Y así nace este ASCII VM o código 437, que
+fue
+
+00:37:53.157 --> 00:37:59.285
+muy popular durante los primeros años de
+la computación PC, los primeros años de la
+
+00:37:59.345 --> 00:38:02.810
+década del 80, donde el PC impuso
+
+00:38:04.152 --> 00:38:05.033
+este uso.
+
+00:38:05.053 --> 00:38:07.216
+No es un estándar de comité o
+
+00:38:08.758 --> 00:38:11.322
+de organización de estándares como es el
+ASCII,
+
+00:38:11.977 --> 00:38:15.621
+o como va a ser el otro que vamos a
+mencionar a continuación, pero fue un
+
+00:38:15.661 --> 00:38:16.742
+estándar de la industria.
+
+00:38:16.782 --> 00:38:23.170
+Es decir, el peso que tenía IBM, más todos
+los fabricantes que construyeron los
+
+00:38:23.350 --> 00:38:28.816
+clones de los IBM PC, ayudaron a construir
+un estándar de facto.
+
+00:38:28.836 --> 00:38:31.700
+De hecho, que es este, el código 437.
+
+00:38:31.760 --> 00:38:38.948
+Luego, visto
+
+00:38:38.968 --> 00:38:40.009
+que...
+
+00:38:40.276 --> 00:38:43.199
+Había la necesidad de generar un estándar
+
+00:38:45.161 --> 00:38:49.926
+que cubriera algunos idiomas, algunos
+lenguajes escritos que
+
+00:38:51.407 --> 00:38:55.371
+IBM había omitido considerar en su ASCII
+extendido.
+
+00:38:58.875 --> 00:38:59.415
+Surgió
+
+00:39:00.656 --> 00:39:06.182
+el llamado ISO 8859-1.
+
+00:39:08.288 --> 00:39:14.075
+ISO es la International Standard
+Organization.
+
+00:39:14.095 --> 00:39:20.884
+A diferencia de ANSI, que es un instituto
+de normalización americano exclusivamente
+
+00:39:20.924 --> 00:39:21.685
+de Estados Unidos,
+
+00:39:22.906 --> 00:39:28.914
+ISO es una institución que depende de
+Naciones Unidas, por lo tanto es
+
+00:39:29.034 --> 00:39:29.775
+internacional y
+
+00:39:31.657 --> 00:39:35.342
+se dedica, su función es básicamente crear
+
+00:39:35.828 --> 00:39:39.993
+Normas, crear estándares de alcance
+internacional.
+
+00:39:40.814 --> 00:39:42.896
+Y así tiene muchos estándares.
+
+00:39:44.498 --> 00:39:49.725
+Por ejemplo, ustedes cuando van a comprar
+hojas para la impresora piden de tamaño
+
+00:39:51.226 --> 00:39:52.188
+A4.
+
+00:39:52.208 --> 00:39:55.151
+A4 es un estándar de la ISO.
+
+00:39:55.171 --> 00:40:02.680
+O sea, el tamaño de la hoja A4 está
+definido por la ISO.
+
+00:40:04.381 --> 00:40:09.706
+Hay otra cantidad de cosas que hace la
+ISO, por ejemplo, el protocolo Ethernet,
+
+00:40:09.846 --> 00:40:12.069
+que es una cantidad de estándares de todo
+tipo y color.
+
+00:40:12.729 --> 00:40:17.614
+Y entre ellos definió un juego de
+caracteres o un sistema de codificación de
+
+00:40:17.674 --> 00:40:21.858
+caracteres que en este caso, al igual que
+este tenía
+
+00:40:25.582 --> 00:40:32.489
+8 bits, este también tenía 8 bits, pero
+con dos características bastante
+
+00:40:32.609 --> 00:40:33.510
+complicadas.
+
+00:40:35.566 --> 00:40:35.926
+1.
+
+00:40:36.507 --> 00:40:43.594
+Tenía, sí, las letras de los lenguajes que
+tenía también el ASCII extendido
+
+00:40:43.634 --> 00:40:45.256
+de IBM, pero en lugares distintos.
+
+00:40:47.097 --> 00:40:51.782
+Entonces, por ejemplo, la ENIE en el ISO
+8859 no está en el mismo lugar que la ENIE
+
+00:40:52.643 --> 00:40:55.546
+en el de IBM.
+
+00:40:55.606 --> 00:40:57.568
+Segundo, tenía
+
+00:40:58.889 --> 00:41:02.593
+eliminado todos los caracteres gráficos,
+esos que había inventado IBM para hacer
+
+00:41:02.653 --> 00:41:04.054
+cosas lindas,
+
+00:41:04.692 --> 00:41:09.657
+había puesto otros juegos de caracteres de
+otros idiomas que habían sido dejados de
+
+00:41:09.677 --> 00:41:09.897
+lado.
+
+00:41:10.858 --> 00:41:18.446
+Con lo cual, generó la complicación que
+por un tiempo convivieron dos estándares
+
+00:41:18.466 --> 00:41:18.546
+de 8
+
+00:41:20.448 --> 00:41:26.895
+bits que en la parte baja coincidían ambos
+con el estándar ASCII.
+
+00:41:26.975 --> 00:41:30.058
+Por lo tanto, mientras uno escribía en
+inglés estaba todo bien.
+
+00:41:30.967 --> 00:41:36.913
+Pero si uno escribía en idiomas que no
+fuera inglés, había un problema si la otra
+
+00:41:37.074 --> 00:41:44.161
+punta que recibía el mensaje no sabía en
+qué sistema de codificación estaban
+
+00:41:44.201 --> 00:41:44.822
+los caracteres.
+
+00:41:46.664 --> 00:41:48.066
+Y eso pasó.
+
+00:41:48.086 --> 00:41:50.568
+Sigue pasando hasta el momento, hasta el
+día de hoy.
+
+00:41:50.648 --> 00:41:55.894
+Por ejemplo, a nivel de sistemas de correo
+electrónico y demás,
+
+00:41:56.397 --> 00:41:57.318
+los primeros
+
+00:41:59.401 --> 00:42:02.585
+lectores de correo electrónico, los
+primeros servidores de correo electrónico
+
+00:42:02.645 --> 00:42:07.811
+que existieron, no tenían mucha precaución
+en declarar con qué
+
+00:42:09.573 --> 00:42:16.642
+se estaba codificando y entonces uno
+terminaba leyendo cosas muy raras porque
+
+00:42:18.144 --> 00:42:24.772
+estaba, por ejemplo, el texto original
+estaba codificado usando el extendido de
+
+00:42:24.792 --> 00:42:24.852
+IBM
+
+00:42:24.967 --> 00:42:28.332
+Y resulta que el lector estaba usando el
+
+00:42:30.074 --> 00:42:30.635
+ISO 8859.1.
+
+00:42:30.695 --> 00:42:31.196
+Sí, sí.
+
+00:42:31.256 --> 00:42:31.737
+Y
+
+00:42:42.271 --> 00:42:43.513
+eso es por la codificación.
+
+00:42:45.176 --> 00:42:48.901
+En realidad es porque no entendía la
+codificación de la ENI.
+
+00:42:48.921 --> 00:42:54.028
+Pero tiene que ver con el problema de, si
+usás distintos sistemas de codificación,
+
+00:42:54.464 --> 00:43:01.313
+tenés problemas para sincronizar o para
+acordar entre los extremos de una
+
+00:43:01.373 --> 00:43:04.617
+comunicación y entender lo que está
+escrito.
+
+00:43:07.360 --> 00:43:13.088
+Bien.
+
+00:43:13.108 --> 00:43:14.590
+Esto sigue evolucionando
+
+00:43:16.212 --> 00:43:17.333
+porque también
+
+00:43:23.422 --> 00:43:29.829
+Ese guión 1 significa en realidad latín 1,
+porque ISO,
+
+00:43:30.630 --> 00:43:36.956
+digamos, tenía este sistema de
+codificación orientado a los lenguajes
+
+00:43:37.096 --> 00:43:37.557
+latinos.
+
+00:43:37.577 --> 00:43:42.522
+O sea, los que derivan del latín, por
+decirlo así, que son todos lenguajes
+
+00:43:42.562 --> 00:43:43.183
+occidentales.
+
+00:43:44.024 --> 00:43:47.928
+Todos los que básicamente se hablan en
+Europa Occidental y en las Américas y el
+
+00:43:47.988 --> 00:43:48.328
+Caribe.
+
+00:43:49.730 --> 00:43:50.931
+Pero, ¿qué pasa?
+
+00:43:52.092 --> 00:43:58.319
+Ese estándar no contemplaba, aunque tenía
+otros que sí intentaban hacerlo, no
+
+00:43:58.419 --> 00:43:59.160
+contemplaban
+
+00:44:00.762 --> 00:44:08.291
+otros idiomas, otros lenguajes escritos,
+incluso que son más complejos que los
+
+00:44:08.531 --> 00:44:08.992
+latinos.
+
+00:44:09.272 --> 00:44:13.317
+Los lenguajes latinos tienen la
+característica que formamos
+
+00:44:14.898 --> 00:44:17.982
+las palabras a partir de caracteres, a
+partir de letras.
+
+00:44:18.653 --> 00:44:25.402
+Hay otros lenguajes, típicamente en Asia,
+que son silábicos.
+
+00:44:26.263 --> 00:44:31.891
+O sea, que la unidad constructiva no es la
+letra, sino que la unidad constructiva son
+
+00:44:31.951 --> 00:44:32.472
+las sílabas.
+
+00:44:33.834 --> 00:44:37.038
+Y tienen muchísimas más sílabas
+
+00:44:38.520 --> 00:44:40.002
+que las que tenemos nosotros como letras.
+
+00:44:41.184 --> 00:44:44.408
+Y peor aún, hay lenguajes escritos...
+
+00:44:45.113 --> 00:44:46.475
+que son ideogramas.
+
+00:44:46.876 --> 00:44:53.806
+Por ejemplo, los lenguajes en China, o
+también en Japón, los lenguajes escritos
+
+00:44:53.966 --> 00:45:00.777
+más antiguos son de tipo ideograma o
+pictograma, o sea, son dibujos, son
+
+00:45:00.997 --> 00:45:04.963
+ideas hechas un dibujo, donde cada palabra
+
+00:45:06.365 --> 00:45:07.527
+es un dibujo distinto.
+
+00:45:09.450 --> 00:45:10.952
+Entonces, imaginen ustedes que
+
+00:45:11.945 --> 00:45:18.953
+la cantidad de símbolos distintos que yo
+preciso para poder escribir cosas
+
+00:45:19.393 --> 00:45:23.097
+en esos lenguajes silábicos o lenguajes de
+tipo ideograma
+
+00:45:24.399 --> 00:45:29.665
+son mucho más que los 256 que me permite
+tener 8 bits de código binario.
+
+00:45:30.966 --> 00:45:33.269
+Y así, digamos, se trabajó
+
+00:45:35.611 --> 00:45:40.737
+mucho en la década del 80 del siglo pasado
+en estandarizar
+
+00:45:41.223 --> 00:45:48.890
+sistemas de representación de caracteres
+que pudieran ser universalmente
+
+00:45:48.970 --> 00:45:53.974
+utilizados o sea que fuera común para
+todos los países del mundo y
+
+00:45:56.857 --> 00:45:57.818
+que de una forma
+
+00:45:59.159 --> 00:45:59.599
+digamos
+
+00:46:01.140 --> 00:46:05.885
+fueran aceptados por todos los fabricantes
+de computadoras, fabricantes de sistemas
+
+00:46:05.925 --> 00:46:09.728
+operativos, fabricantes de lenguaje de
+programación y de aplicaciones y de todo
+
+00:46:10.822 --> 00:46:16.708
+En ese momento hubieron dos proyectos o
+dos, digamos, iniciativas.
+
+00:46:16.748 --> 00:46:25.618
+Una fue el proyecto Unicode.
+
+00:46:25.638 --> 00:46:33.206
+Y el otro fue el estándar ISO, y aquí me
+tengo que fijar,
+
+00:46:33.226 --> 00:46:37.470
+el 10646.
+
+00:46:40.994 --> 00:46:45.140
+que de alguna forma intentaban atacar el
+mismo problema.
+
+00:46:45.200 --> 00:46:47.724
+El proyecto Unicode era un proyecto mucho
+más ambicioso.
+
+00:46:48.385 --> 00:46:50.468
+Nació en un consorcio de empresas que
+
+00:46:53.112 --> 00:46:59.621
+buscaban no solo tener capacidad de
+representar caracteres de cualquier, o
+
+00:46:59.641 --> 00:47:05.971
+mejor dicho, palabras en cualquier idioma,
+textos en cualquier idioma, sino que
+
+00:47:06.031 --> 00:47:10.377
+también iban un paso más allá y buscaban
+también representar
+
+00:47:11.150 --> 00:47:12.712
+lenguajes
+
+00:47:13.913 --> 00:47:15.955
+de los que no corresponden a lenguajes
+hablados.
+
+00:47:16.135 --> 00:47:20.259
+Por ejemplo, el lenguaje matemático, el
+lenguaje químico, o sea, símbolos
+
+00:47:20.299 --> 00:47:24.183
+matemáticos, símbolos químicos, símbolos
+físicos de la física.
+
+00:47:25.245 --> 00:47:30.210
+Entonces, el proyecto Unicode es un
+proyecto realmente muy ambicioso, que es
+
+00:47:30.390 --> 00:47:31.511
+muy extensible
+
+00:47:34.955 --> 00:47:35.375
+y que
+
+00:47:37.177 --> 00:47:38.338
+al día de hoy
+
+00:47:39.972 --> 00:47:42.118
+Creo que andan por ahí algo así como
+
+00:47:44.103 --> 00:47:49.597
+casi 150.000 caracteres
+
+00:47:51.021 --> 00:47:54.370
+distintos tiene representado el proyecto
+Unicode.
+
+00:47:54.738 --> 00:47:57.623
+El ISO, el estándar ISO 1646,
+
+00:47:58.885 --> 00:48:04.994
+toma parte o intenta ser compatible porque
+hubo un acercamiento entre el proyecto
+
+00:48:05.074 --> 00:48:09.682
+Unicode y la ISO, la Organización de
+Estándares Internacional, para
+
+00:48:09.842 --> 00:48:16.993
+compatibilizar el estándar que reponía ISO
+con el de Unicode y así nace que el ISO
+
+00:48:17.013 --> 00:48:19.918
+1646 tiene sus puntos de contacto
+
+00:48:20.354 --> 00:48:25.078
+En particular, en lo que refiere a todo lo
+que es caracteres de idiomas hablados y
+
+00:48:25.599 --> 00:48:29.922
+escritos a partir de idiomas hablados, son
+coincidentes, básicamente.
+
+00:48:31.023 --> 00:48:33.625
+Lo que no incluye el ISO son las otras
+cosas
+
+00:48:35.507 --> 00:48:42.213
+que le agrega el proyecto Unicode.
+
+00:48:42.233 --> 00:48:49.399
+Entonces, tanto este como este, los dos...
+
+00:48:50.442 --> 00:48:51.463
+tienen en común que
+
+00:48:52.784 --> 00:49:00.913
+son compatibles con el
+
+00:49:00.933 --> 00:49:01.273
+ASCII de 7 bits.
+
+00:49:01.293 --> 00:49:01.614
+O sea,
+
+00:49:05.037 --> 00:49:08.961
+la codificación de las letras de idioma
+inglés y los símbolos que tiene el ASCII
+
+00:49:08.981 --> 00:49:15.068
+original, tanto en el ISO 10646 como en el
+proyecto Unicode, sigue siendo igual que
+
+00:49:15.128 --> 00:49:15.488
+ASCII.
+
+00:49:17.408 --> 00:49:24.154
+Y ambos coinciden en cómo codifican el
+resto, que es diferente de cómo codificaba
+
+00:49:24.194 --> 00:49:25.255
+el 8859-1 y cómo codificaba IBM.
+
+00:49:26.036 --> 00:49:26.736
+O sea, a
+
+00:49:29.459 --> 00:49:31.761
+partir de ahí empiezan las diferencias.
+
+00:49:35.144 --> 00:49:38.627
+Y hay distintos sistemas de
+
+00:49:40.028 --> 00:49:45.913
+codificación, o mejor dicho, distintas
+formas de generar los códigos binarios.
+
+00:49:46.518 --> 00:49:48.701
+asociado a cada uno de los caracteres.
+
+00:49:52.547 --> 00:49:57.895
+El proyecto Unicode a cada código binario
+le llama
+
+00:49:59.818 --> 00:50:01.220
+punto de codificación.
+
+00:50:02.542 --> 00:50:08.771
+El punto de codificación o código binario
+está vinculado a una letra específica de
+
+00:50:09.472 --> 00:50:13.318
+un idioma específico.
+
+00:50:14.311 --> 00:50:19.838
+Para el caso del ASCII corresponde a los
+idiomas latinos anglosajones, que hablan
+
+00:50:19.938 --> 00:50:23.522
+inglés.
+
+00:50:23.542 --> 00:50:29.089
+Después tiene para el español, tiene para
+los idiomas más extraños que hayan visto
+
+00:50:29.149 --> 00:50:30.251
+ustedes sobre la faz de la Tierra.
+
+00:50:30.271 --> 00:50:30.291
+Y
+
+00:50:31.673 --> 00:50:36.899
+como es un proyecto colaborativo además,
+como que va incorporando nuevos, creo que
+
+00:50:36.959 --> 00:50:39.222
+recientemente incorporaron el quechua,
+
+00:50:39.590 --> 00:50:42.675
+como lenguaje que está representado.
+
+00:50:42.695 --> 00:50:49.465
+Alguien intentó incorporar el lenguaje de
+Clindon, pero no se aceptaron.
+
+00:50:50.426 --> 00:50:59.119
+¿Saben lo que es el lenguaje de Clindon?
+
+00:50:59.139 --> 00:50:59.239
+Bien.
+
+00:50:59.259 --> 00:51:06.610
+Entre las distintas formas de codificar,
+las dos más usadas son el UTF-8
+
+00:51:07.990 --> 00:51:12.836
+El UTF-16.
+
+00:51:12.856 --> 00:51:19.383
+El UTF-8 es un sistema de codificación que
+codifica
+
+00:51:20.845 --> 00:51:22.186
+en forma variable
+
+00:51:23.388 --> 00:51:26.451
+en un número de bytes variable.
+
+00:51:28.373 --> 00:51:32.378
+El UTF-16 codifica en 16 bits, o sea, en 2
+bytes.
+
+00:51:33.168 --> 00:51:37.854
+El UTF-8 es posiblemente el más utilizado,
+por lo menos
+
+00:51:39.095 --> 00:51:40.457
+a nivel internacional.
+
+00:51:40.497 --> 00:51:40.517
+Y
+
+00:51:41.798 --> 00:51:49.107
+consiste en representar los códigos del
+
+00:51:49.127 --> 00:51:55.916
+ASCII, los representa en un solo byte y
+ese byte empieza con cero.
+
+00:51:55.936 --> 00:51:56.296
+O sea,
+
+00:51:57.658 --> 00:51:59.580
+es esto con un cero delante.
+
+00:52:03.863 --> 00:52:10.955
+Los lenguajes del tipo occidental, o sea
+que pueden
+
+00:52:11.075 --> 00:52:14.160
+ser representados, digamos,
+
+00:52:17.325 --> 00:52:21.552
+no necesitamos tantos caracteres, se
+representan en 2 bytes.
+
+00:52:22.780 --> 00:52:27.807
+Donde, de alguna manera, el primer byte
+indica que es un código
+
+00:52:29.009 --> 00:52:30.751
+con el bit más significativo prendido.
+
+00:52:30.871 --> 00:52:36.439
+Indica que pasamos a la otra tanda,
+digamos, por decirlo así.
+
+00:52:37.741 --> 00:52:45.211
+Y finalmente, los lenguajes de tipo
+asiático, el mandarín simplificado,
+
+00:52:45.251 --> 00:52:50.058
+el katakana, es decir, los que son
+silábicos, se representan típicamente con
+
+00:52:50.158 --> 00:52:50.779
+tres bytes.
+
+00:52:52.345 --> 00:52:56.071
+Lo que tiene de bueno esto es que ahorra
+información
+
+00:52:58.094 --> 00:52:58.975
+cuando no preciso.
+
+00:52:58.995 --> 00:53:06.006
+O sea, adecua el tamaño de los archivos
+que intercambio con el texto
+
+00:53:06.026 --> 00:53:08.890
+en función del idioma que estoy
+utilizando.
+
+00:53:09.972 --> 00:53:16.802
+Y eso es más eficiente que usar todo de 16
+bits o ocupar todo con
+
+00:53:17.504 --> 00:53:19.146
+tamaños más grandes de caracteres.
+
+00:53:20.543 --> 00:53:27.876
+Entonces, el UTF-8 es posiblemente hoy uno
+de los más utilizados a nivel
+
+00:53:27.976 --> 00:53:31.502
+de sistemas de correo, páginas web y
+demás.
+
+00:53:32.544 --> 00:53:33.285
+Sin embargo,
+
+00:53:34.627 --> 00:53:38.153
+las especificaciones originales, por
+ejemplo, del HTTP
+
+00:53:39.376 --> 00:53:43.142
+o del XML, conservaban el ISO 8859.
+
+00:53:44.962 --> 00:53:49.410
+Y ahí tenemos un pequeño problemita porque
+no son totalmente compatibles y volvemos a
+
+00:53:49.490 --> 00:53:55.561
+tener el lío de que si codificamos en
+UTF-8 se ven cosas raras.
+
+00:53:57.685 --> 00:54:03.876
+Y por eso es que seguimos todavía teniendo
+que estar preocupados de esa codificación
+
+00:54:04.077 --> 00:54:05.299
+por más que ahora...
+
+00:54:06.848 --> 00:54:16.285
+Los lectores de tipo que leen HTML, por
+decirlo así,
+
+00:54:16.305 --> 00:54:21.895
+y que leen el formato del correo
+electrónico estandarizado, en el formato
+
+00:54:21.915 --> 00:54:27.184
+estandarizado se indica en qué está
+codificado el texto para que el lector
+
+00:54:27.304 --> 00:54:28.266
+pueda adaptarse correctamente.
+
+00:54:29.123 --> 00:54:35.450
+a el sistema de codificación de caracteres
+que usó el emisor y poderlo correctamente.
+
+00:54:36.310 --> 00:54:39.694
+El problema es que no siempre los lectores
+respetan ese campo y entonces a veces
+
+00:54:39.774 --> 00:54:41.696
+ocurren, siguen ocurriendo cosas raras.
+
+00:54:45.000 --> 00:54:47.142
+Bien, ¿se entendió más o menos esto?
+
+00:54:47.162 --> 00:54:54.529
+¿Preguntas?
+
+00:54:54.549 --> 00:54:54.670
+Bueno.
+
+00:54:54.690 --> 00:54:56.532
+Si no hay preguntas, vamos a pasar
+
+00:54:58.113 --> 00:54:58.894
+ahora...
+
+00:55:03.886 --> 00:55:05.458
+al siguiente.
+
+00:55:38.024 --> 00:55:49.639
+que es el tipo string.
+
+00:55:49.659 --> 00:55:53.323
+El tipo string o tipo cadena de caracteres
+
+00:55:58.890 --> 00:56:02.074
+es un tipo que se construye en base al
+carácter.
+
+00:56:03.978 --> 00:56:09.747
+Y hay dos mecanismos históricos de
+construir cadenas de caracteres.
+
+00:56:14.594 --> 00:56:18.040
+El llamado, o que podríamos decir, el tipo
+registro,
+
+00:56:21.966 --> 00:56:28.095
+donde la cadena está formada por una
+pareja largo-cadena,
+
+00:56:30.742 --> 00:56:33.766
+y la denominada ASCII Z
+
+00:56:39.695 --> 00:56:40.096
+donde
+
+00:56:43.801 --> 00:56:44.843
+es la cadena
+
+00:56:47.847 --> 00:56:49.450
+terminada en NULL.
+
+00:56:50.772 --> 00:56:54.437
+NULL es un carácter que está en todos los
+sistemas de codificación
+
+00:56:56.290 --> 00:57:03.019
+Y en todos los sistemas de codificación,
+adivinen qué código negativo tiene.
+
+00:57:03.039 --> 00:57:04.601
+Todos ceros.
+
+00:57:04.621 --> 00:57:07.865
+Exacto.
+
+00:57:07.885 --> 00:57:14.494
+El ASCII, el IBM, el ISO 8859, el UTF-8,
+todos tienen
+
+00:57:15.656 --> 00:57:18.820
+el carácter null, el codificado de la
+misma manera.
+
+00:57:19.601 --> 00:57:20.582
+Es todos ceros.
+
+00:57:23.046 --> 00:57:24.087
+Y entonces...
+
+00:57:25.450 --> 00:57:29.116
+Para el caso del ASCII Z, que es
+posiblemente el más utilizado, en
+
+00:57:29.136 --> 00:57:30.318
+particular lo usa el C,
+
+00:57:32.041 --> 00:57:33.604
+lo que sucede es que
+
+00:57:36.188 --> 00:57:42.058
+las letras, los caracteres de la cadena se
+representan
+
+00:57:42.528 --> 00:57:46.892
+A través del código, en el caso del
+nombre, sugiere el código ASCII.
+
+00:57:46.912 --> 00:57:50.315
+Pero en realidad puede ser ASCII, puede
+ser 8859, puede ser IETF8.
+
+00:57:50.415 --> 00:57:57.221
+O sea, el código que utilice el lenguaje
+de programación, el sistema operativo o la
+
+00:57:57.241 --> 00:57:59.683
+aplicación que yo estoy haciendo, en
+definitiva.
+
+00:58:02.665 --> 00:58:08.731
+Y al final de esa cadena de códigos
+binarios ASCII, que representan cada una
+
+00:58:08.771 --> 00:58:11.573
+de las letras de esa cadena de caracteres,
+
+00:58:11.857 --> 00:58:19.926
+hay un carácter null que indica que
+terminó el string, terminó la cadena.
+
+00:58:19.946 --> 00:58:21.828
+El otro, el de tipo registro,
+
+00:58:23.390 --> 00:58:24.711
+se representa mediante una pareja
+
+00:58:26.573 --> 00:58:27.194
+de elementos.
+
+00:58:27.234 --> 00:58:29.196
+Uno es el largo, es un número entero.
+
+00:58:29.216 --> 00:58:29.236
+Y
+
+00:58:30.497 --> 00:58:35.363
+el otro es la cadena de caracteres donde
+el campo de largo indica justamente
+
+00:58:35.403 --> 00:58:37.645
+cuántos caracteres contiene la cadena.
+
+00:58:39.532 --> 00:58:43.018
+Algún lenguaje de programación, por
+ejemplo el Pascal, el lenguaje de
+
+00:58:43.058 --> 00:58:47.545
+programación Pascal usa el primer formato.
+
+00:58:47.605 --> 00:58:50.109
+Lo usa como una pareja de valores.
+
+00:58:51.251 --> 00:58:51.631
+¿De acuerdo?
+
+00:58:54.636 --> 00:58:59.564
+Bueno.
+
+00:58:59.584 --> 00:59:02.208
+Entonces, con esto vamos a ir
+
+00:59:03.951 --> 00:59:05.033
+abandonando...
+
+00:59:05.823 --> 00:59:10.910
+los caracteres, abandonando lo que es las
+cadenas de caracteres y ahora vamos a
+
+00:59:10.970 --> 00:59:16.658
+comenzar a analizar otro tipo de datos muy
+habitual, los números.
+
+00:59:17.799 --> 00:59:22.966
+O sea, ya vimos cómo trabajamos con
+textos, ahora vamos a trabajar con
+
+00:59:23.066 --> 00:59:27.933
+números, que es algo claramente uno de los
+objetivos primarios de trabajar con
+
+00:59:27.973 --> 00:59:28.534
+computadoras.
+
+00:59:30.376 --> 00:59:32.539
+Y entonces vamos a comenzar
+
+00:59:34.139 --> 00:59:38.825
+por ver la representación de números
+naturales.
+
+00:59:38.845 --> 00:59:43.932
+¿Qué quiere decir números naturales?
+
+00:59:47.537 --> 00:59:47.978
+Números
+
+00:59:49.480 --> 00:59:50.702
+positivos o cero.
+
+00:59:54.367 --> 01:00:00.996
+La representación natural, valga la
+redundancia para el tipo de números
+
+01:00:01.036 --> 01:00:02.678
+naturales, es...
+
+01:00:04.008 --> 01:00:05.891
+la representación binaria.
+
+01:00:12.441 --> 01:00:17.108
+La representación binaria de números
+consiste
+
+01:00:18.390 --> 01:00:20.914
+en representar los números
+
+01:00:22.576 --> 01:00:23.959
+por su expresión en base 2,
+
+01:00:25.241 --> 01:00:26.843
+lo cual parece bastante natural.
+
+01:00:28.426 --> 01:00:33.912
+O sea que el código binario que voy a usar
+para representar los números, en esta
+
+01:00:34.032 --> 01:00:36.395
+forma de representarlos, es
+
+01:00:38.117 --> 01:00:43.122
+la misma, entre comillas, porque vamos a
+ver algunos detalles, la misma que su
+
+01:00:43.142 --> 01:00:44.204
+expresión en base 2.
+
+01:00:48.869 --> 01:00:49.970
+¿Perdón?
+
+01:00:50.371 --> 01:00:51.452
+Ahí va.
+
+01:00:51.472 --> 01:00:53.895
+Pero acá empiezan las diferencias.
+
+01:00:54.796 --> 01:00:56.998
+Y acá viene la cuestión clave.
+
+01:00:59.122 --> 01:01:03.788
+que es el problema de entender la
+diferencia entre la representación binaria
+
+01:01:03.808 --> 01:01:05.571
+y la expresión en base 2.
+
+01:01:07.013 --> 01:01:12.440
+La expresión en base 2 de un número
+siempre es posible.
+
+01:01:13.181 --> 01:01:16.146
+Cualquier número que ustedes me den, yo lo
+puedo expresar en base 2.
+
+01:01:17.708 --> 01:01:22.975
+Pero no es cierto que cualquier número
+puede ser representado en binario, o en
+
+01:01:23.015 --> 01:01:24.016
+representación binaria.
+
+01:01:25.138 --> 01:01:25.318
+¿Por qué?
+
+01:01:25.338 --> 01:01:25.939
+¿Por qué?
+
+01:01:26.712 --> 01:01:29.075
+Porque el número de bits dedicado
+
+01:01:30.937 --> 01:01:31.538
+es finito.
+
+01:01:33.180 --> 01:01:38.167
+Yo voy a dedicar n bits a representar mis
+números en representación binaria.
+
+01:01:39.749 --> 01:01:42.973
+Y por tanto, aparece un concepto que
+
+01:01:44.335 --> 01:01:50.703
+no aplica para nada a las expresiones de
+los números en base 2 y sí aplica a la
+
+01:01:50.823 --> 01:01:55.369
+representación de números en binario, que
+es el rango.
+
+01:01:56.834 --> 01:01:59.258
+el rango de la representación.
+
+01:02:01.783 --> 01:02:06.972
+Rango significa entre qué número y qué
+número puedo representar.
+
+01:02:11.180 --> 01:02:13.003
+Si yo tengo n bits.
+
+01:02:16.544 --> 01:02:22.352
+Para representar un número en binario que
+se hace a través de su expresión en base
+
+01:02:22.372 --> 01:02:22.592
+2.
+
+01:02:22.612 --> 01:02:26.277
+Y estoy hablando de positivos y cero.
+
+01:02:27.098 --> 01:02:27.939
+O sea, naturales.
+
+01:02:29.081 --> 01:02:30.703
+No son con signo, son sin signo.
+
+01:02:32.926 --> 01:02:33.967
+¿Cuál sería ese rango?
+
+01:02:37.031 --> 01:02:39.154
+¿Dos?
+
+01:02:39.174 --> 01:02:39.895
+A la n menos uno.
+
+01:02:39.915 --> 01:02:44.201
+¿Dónde va el menos uno?
+
+01:02:44.221 --> 01:02:44.481
+Bien.
+
+01:02:44.502 --> 01:02:45.623
+Entonces, primero...
+
+01:02:45.755 --> 01:02:48.979
+El número natural más chico que puedo
+representar, ¿cuál es?
+
+01:02:50.521 --> 01:02:50.921
+El cero.
+
+01:02:52.824 --> 01:02:58.450
+Entonces, n tiene que ser mayor o igual
+que cero y tiene que ser menor o igual que
+
+01:02:59.332 --> 01:03:13.409
+dos a la n menos uno.
+
+01:03:13.429 --> 01:03:14.530
+Esto es clave.
+
+01:03:15.539 --> 01:03:22.205
+para empezar a diferenciar lo que es la
+representación de un número de lo que es
+
+01:03:22.305 --> 01:03:23.466
+su expresión en base 2.
+
+01:03:24.187 --> 01:03:26.589
+Si bien a nivel del código binario
+
+01:03:27.870 --> 01:03:30.472
+son muy parecidos, la otra diferencia,
+¿cuál es?
+
+01:03:30.833 --> 01:03:33.095
+El código binario tiene ceros a la
+izquierda.
+
+01:03:34.376 --> 01:03:40.461
+O sea, cuando yo pongo n bits, son n bits,
+ya sean ceros o unos.
+
+01:03:40.802 --> 01:03:44.365
+No importa, tengo que ponerlos n. ¿OK?
+
+01:03:49.627 --> 01:03:57.535
+La diferencia está en que con n bits puedo
+representar esos números.
+
+01:03:57.555 --> 01:04:02.380
+Puedo presentar 2 a la n números porque
+son las combinaciones de 0
+
+01:04:03.841 --> 01:04:04.642
+y 1 tomadas de n.
+
+01:04:06.404 --> 01:04:07.085
+Y, por tanto,
+
+01:04:08.546 --> 01:04:15.073
+el rango de números posibles que yo puedo
+representar si tengo n bits dedicados a la
+
+01:04:15.473 --> 01:04:19.077
+representación va de 0 como el más chico
+
+01:04:19.327 --> 01:04:22.612
+a 2 a la n menos 1 como el más grande.
+
+01:04:24.956 --> 01:04:31.326
+¿Se entendió esto?
+
+01:04:31.346 --> 01:04:31.546
+Bien.
+
+01:04:32.267 --> 01:04:36.694
+Hay un par de propiedades más que en este
+caso no tienen ningún sentido,
+
+01:04:37.976 --> 01:04:42.964
+pero que después nos va a importar cuando
+veamos otras representaciones más
+
+01:04:43.044 --> 01:04:43.765
+adelante.
+
+01:04:44.690 --> 01:04:49.457
+nos va a importar respecto a que son
+propiedades de las representaciones.
+
+01:04:50.919 --> 01:04:55.727
+Uno es, ¿cuántas representaciones del cero
+
+01:05:01.155 --> 01:05:02.577
+tiene esta representación?
+
+01:05:03.158 --> 01:05:04.960
+La respuesta es bastante obvia y trivial.
+
+01:05:04.981 --> 01:05:11.831
+¿Cuántas?
+
+01:05:11.851 --> 01:05:11.931
+Una.
+
+01:05:11.951 --> 01:05:12.131
+Perfecto.
+
+01:05:12.151 --> 01:05:13.313
+Otra pregunta que
+
+01:05:16.853 --> 01:05:25.452
+se hace normalmente es conserva el orden.
+
+01:05:25.472 --> 01:05:26.494
+¿Qué quiere decir esto?
+
+01:05:27.918 --> 01:05:31.025
+Si yo comparo las representaciones,
+
+01:05:33.530 --> 01:05:36.617
+el resultado de esa comparación coincide
+con...
+
+01:05:37.778 --> 01:05:44.586
+¿Con los números presentados coincide con
+la relación que existe entre los números
+
+01:05:44.726 --> 01:05:45.146
+presentados?
+
+01:05:45.186 --> 01:05:47.869
+Sí, depende del codificador en realidad,
+¿no?
+
+01:05:47.889 --> 01:05:50.052
+Dependerá del codificador.
+
+01:05:50.072 --> 01:05:51.453
+¿Qué codificador?
+
+01:05:52.054 --> 01:05:56.098
+Si vos demandás, por ejemplo, 0, 0, 0, 0,
+0, luego querés que la otra persona lea
+
+01:05:56.178 --> 01:05:58.561
+eso como un cero, depende qué codificador
+tenga.
+
+01:05:58.901 --> 01:05:59.722
+Tal vez es una persona que
+
+01:06:01.264 --> 01:06:01.865
+tú...
+
+01:06:02.005 --> 01:06:03.407
+No, pero no estoy hablando de eso.
+
+01:06:03.427 --> 01:06:05.168
+Estoy hablando de...
+
+01:06:05.249 --> 01:06:06.570
+Si yo, por ejemplo...
+
+01:06:07.428 --> 01:06:14.398
+Tomo la representación del número 20 en
+binario y la
+
+01:06:14.478 --> 01:06:17.803
+comparo con la representación del número
+30 en binario.
+
+01:06:18.924 --> 01:06:23.431
+Los códigos binarios comparados me dan que
+es más chico el 20 o que es más chico el
+
+01:06:23.451 --> 01:06:23.811
+30.
+
+01:06:26.675 --> 01:06:27.517
+Me da bien.
+
+01:06:27.537 --> 01:06:28.558
+Sí, ¿por qué me da bien?
+
+01:06:36.352 --> 01:06:41.159
+Interesante, interesante cuestión.
+
+01:06:41.180 --> 01:06:41.780
+Permitime
+
+01:06:43.082 --> 01:06:49.452
+utilizar tu pregunta para escarbar en ella
+porque ahí empezamos a detectar algunos
+
+01:06:49.472 --> 01:06:49.953
+problemitas.
+
+01:06:51.596 --> 01:06:53.559
+Vos decís, es solamente un cambio de base.
+
+01:06:55.101 --> 01:06:58.847
+¿Por qué dijiste eso?
+
+01:06:58.867 --> 01:07:00.169
+Sí.
+
+01:07:00.189 --> 01:07:01.872
+¿Y por qué dijiste que es un cambio de
+base?
+
+01:07:01.892 --> 01:07:02.072
+¿Por qué?
+
+01:07:05.630 --> 01:07:07.112
+2 a base 10.
+
+01:07:07.412 --> 01:07:10.575
+Porque yo dije el código correspondiente a
+20 y 30.
+
+01:07:11.136 --> 01:07:14.079
+Bien.
+
+01:07:14.099 --> 01:07:16.281
+Ese es un error bastante común que se
+comete.
+
+01:07:16.761 --> 01:07:21.046
+Y por eso dejame que lo use como ejemplo
+para colaborar con todos.
+
+01:07:23.188 --> 01:07:26.992
+Los números son mayor o menor con
+independencia en qué base los exprese.
+
+01:07:27.913 --> 01:07:29.554
+Un número es mayor que otro
+
+01:07:31.176 --> 01:07:33.038
+por la esencia del número.
+
+01:07:33.119 --> 01:07:37.203
+No importa si uno está en base 2 y otro
+está en base 10 y el otro al revés.
+
+01:07:38.364 --> 01:07:45.552
+O sea, la base en que está expresado un
+número no afecta su relación de mayor,
+
+01:07:45.592 --> 01:07:47.033
+menor o igual.
+
+01:07:48.114 --> 01:07:49.996
+Eso es muy importante porque en realidad
+
+01:07:52.439 --> 01:07:58.324
+que las representaciones sean la expresión
+en base 2 es porque las computadoras
+
+01:07:58.385 --> 01:07:59.886
+trabajan en binario.
+
+01:08:00.862 --> 01:08:03.745
+Y es la forma más sencilla de obtener un
+código binario
+
+01:08:06.147 --> 01:08:07.168
+para representar el número.
+
+01:08:07.609 --> 01:08:12.133
+Pero el número que estoy representando,
+por ejemplo, es el 20, el concepto del
+
+01:08:12.193 --> 01:08:12.874
+número 20.
+
+01:08:12.894 --> 01:08:14.335
+¿No?
+
+01:08:15.016 --> 01:08:22.043
+Esté en hexadecimal, en sexadecimal, en
+decimal, en binario, en octal o en base 3.
+
+01:08:22.424 --> 01:08:24.846
+No me importa.
+
+01:08:24.866 --> 01:08:25.887
+¿OK?
+
+01:08:25.907 --> 01:08:29.651
+Estoy intentando saber ahora ese número
+que ligeramente es de una base que no sé
+
+01:08:29.671 --> 01:08:30.852
+ni siquiera cuál es.
+
+01:08:31.743 --> 01:08:34.226
+Cuando lo represento en binario,
+
+01:08:36.188 --> 01:08:42.575
+si comparar las representaciones es lo
+mismo que comparar los números originales.
+
+01:08:49.063 --> 01:08:54.509
+Bueno, básicamente, como estoy usando la
+expresión en base 2, es como comparar
+
+01:08:54.589 --> 01:08:55.410
+números en base 2.
+
+01:08:56.492 --> 01:09:01.277
+Entonces, la respuesta es sí, se conserva
+el orden.
+
+01:09:01.713 --> 01:09:11.367
+No se ve bien la mano levantada por ahí,
+pero... ¿Por qué es posicional?
+
+01:09:11.387 --> 01:09:12.368
+Bueno, sí, a ver.
+
+01:09:12.388 --> 01:09:16.915
+Pasa que todas las bases que nosotros
+trabajamos, en realidad, no lo dije la vez
+
+01:09:16.935 --> 01:09:18.557
+pasada, pero... O capaz que sí.
+
+01:09:20.039 --> 01:09:21.882
+Los sistemas con base son posicionales.
+
+01:09:23.064 --> 01:09:24.205
+Entonces, importan
+
+01:09:25.667 --> 01:09:29.593
+los dígitos, la base y la posición de los
+dígitos.
+
+01:09:30.974 --> 01:09:37.662
+Pero en realidad, la razón por la cual
+conserva el orden es porque, dado que la
+
+01:09:37.763 --> 01:09:38.844
+representación es
+
+01:09:41.307 --> 01:09:47.154
+casi lo mismo, y ahí entramos en ese
+terreno resbaloso, que la expresión en
+
+01:09:47.194 --> 01:09:47.615
+base 2,
+
+01:09:49.057 --> 01:09:51.480
+o si lo queremos decir en forma más
+precisa,
+
+01:09:54.243 --> 01:09:57.167
+el código que representa el número
+
+01:09:57.923 --> 01:10:02.409
+en tanto el número sea representable y
+coincide con su expresión en base 2,
+
+01:10:04.592 --> 01:10:08.117
+entonces estoy comparando números en base
+2.
+
+01:10:08.137 --> 01:10:10.560
+¿No?
+
+01:10:10.580 --> 01:10:12.643
+Y entonces el orden se conserva
+naturalmente.
+
+01:10:15.527 --> 01:10:15.968
+¿Se entendió?
+
+01:10:15.988 --> 01:10:21.115
+¿Se entendió por qué insistí en que
+
+01:10:22.416 --> 01:10:25.060
+los números se comparan como números no
+importa en qué base?
+
+01:10:26.943 --> 01:10:27.323
+¿No?
+
+01:10:28.062 --> 01:10:31.208
+El 6 es mayor que el 101
+
+01:10:32.690 --> 01:10:33.151
+en base 2.
+
+01:10:35.916 --> 01:10:40.063
+Y no importa que el 101 parezca más grande
+si lo mirara, porque el 101 está en base
+
+01:10:40.123 --> 01:10:40.264
+2.
+
+01:10:40.564 --> 01:10:41.746
+Lo acabo de decir, está en base 2.
+
+01:10:41.786 --> 01:10:45.773
+Entonces, 6 es mayor que 5.
+
+01:10:45.793 --> 01:10:46.695
+Y no importa la base.
+
+01:10:47.806 --> 01:10:52.133
+Y acá lo que estoy trabajando son con
+representaciones de esos números, en una
+
+01:10:52.173 --> 01:10:58.424
+representación muy particular, la binaria,
+que es tal que utilice un algoritmo que le
+
+01:10:58.564 --> 01:11:02.811
+asigne el código binario que coincida con
+la expresión de envase 2 del número.
+
+01:11:08.901 --> 01:11:12.186
+Y la siguiente pregunta.
+
+01:11:12.207 --> 01:11:13.449
+¿Conserva operaciones?
+
+01:11:13.669 --> 01:11:13.729
+No.
+
+01:11:23.328 --> 01:11:25.871
+Acá vamos a hacer una aclaración.
+
+01:11:26.752 --> 01:11:28.233
+Vamos a hacer un poco de spoiler.
+
+01:11:30.076 --> 01:11:35.201
+Las computadoras soportan por hardware la
+aritmética binaria.
+
+01:11:35.582 --> 01:11:37.684
+O sea, saben sumar en base 2.
+
+01:11:40.527 --> 01:11:43.030
+Después vamos a ver que saben hacer alguna
+otra cosita más que eso.
+
+01:11:43.310 --> 01:11:51.019
+Pero en principio, sumas en números en
+base 2, saben hacerlo.
+
+01:11:51.039 --> 01:11:51.900
+Entonces,
+
+01:11:52.724 --> 01:11:55.127
+Preguntarme si se conservan las
+operaciones es
+
+01:11:56.429 --> 01:11:58.191
+una pregunta interesante y quiere decir,
+
+01:11:59.713 --> 01:12:04.580
+si yo hago operaciones con las
+representaciones en lugar que con los
+
+01:12:04.700 --> 01:12:08.485
+números, porque la computadora solamente
+sabe trabajar con las representaciones,
+
+01:12:08.805 --> 01:12:11.088
+porque no sabe que es un número.
+
+01:12:11.108 --> 01:12:13.652
+¿Voy a obtener la representación del
+resultado?
+
+01:12:19.099 --> 01:12:19.279
+Perfecto.
+
+01:12:19.299 --> 01:12:22.123
+La respuesta es sí, asterisco.
+
+01:12:26.305 --> 01:12:28.447
+Y este asterisco es muy importante
+
+01:12:31.370 --> 01:12:33.473
+si el resultado
+
+01:12:36.015 --> 01:12:37.517
+es representable.
+
+01:12:43.643 --> 01:12:50.711
+Esta condición, en realidad, cuando luego
+veamos otras representaciones y analicemos
+
+01:12:50.751 --> 01:12:54.675
+esta misma pregunta, vamos siempre a
+asumirla.
+
+01:12:55.229 --> 01:12:56.971
+No es posible esperar
+
+01:12:58.272 --> 01:13:04.479
+que se conserve una operación si el
+resultado no es representable.
+
+01:13:04.499 --> 01:13:08.022
+O sea, porque si yo hiciera la cuenta por
+fuera y después la quisiera representar,
+
+01:13:08.042 --> 01:13:08.563
+no podría.
+
+01:13:08.603 --> 01:13:13.488
+Entonces, ¿cómo pretendería de que
+trabajar con los códigos binarios de los
+
+01:13:13.528 --> 01:13:17.773
+operandos me iba a dar el resultado?
+
+01:13:17.793 --> 01:13:17.993
+Imposible.
+
+01:13:18.013 --> 01:13:22.157
+O sea, que si bien la observación es muy
+correcta, porque es una condición que se
+
+01:13:22.217 --> 01:13:22.958
+necesita,
+
+01:13:23.900 --> 01:13:27.904
+En realidad, de alguna forma está
+implícita en la pregunta que estoy
+
+01:13:27.924 --> 01:13:28.985
+tratando de averiguar si
+
+01:13:30.527 --> 01:13:36.534
+en la condición obvia el sistema de
+representación conserva las operaciones.
+
+01:13:38.456 --> 01:13:43.021
+Y cuando estoy hablando de conservar las
+operaciones, siempre me refiero a operar
+
+01:13:43.902 --> 01:13:47.385
+con las representaciones usando aritmética
+binaria.
+
+01:13:48.426 --> 01:13:53.552
+O sea, sumando como si estuviera sumando o
+restando en base 2.
+
+01:13:54.713 --> 01:14:03.629
+Bien,
+
+01:14:03.649 --> 01:14:08.859
+ya que estamos y acabamos de ver esta
+condición, ya podemos mencionar el
+
+01:14:10.382 --> 01:14:17.515
+otro detalle que tiene operar con las
+representaciones, que es...
+
+01:14:18.001 --> 01:14:21.606
+potencialmente el resultado que obtengo no
+es válido.
+
+01:14:21.766 --> 01:14:22.167
+¿Por qué?
+
+01:14:22.287 --> 01:14:27.053
+Porque el resultado de la operación sobre
+los números originales, no sobre su
+
+01:14:27.093 --> 01:14:30.017
+presentación, ya de por sí no era
+representable.
+
+01:14:31.800 --> 01:14:32.421
+Ahí tengo
+
+01:14:33.882 --> 01:14:40.511
+una situación que la computadora, el
+hardware de la computadora, me va a ayudar
+
+01:14:41.353 --> 01:14:42.054
+a detectar.
+
+01:14:43.976 --> 01:14:46.860
+Y esa condición es...
+
+01:14:48.140 --> 01:14:49.541
+que hubo carry
+
+01:14:51.463 --> 01:14:52.163
+o acarreo.
+
+01:14:52.524 --> 01:14:54.185
+¿Y esto por qué?
+
+01:14:54.205 --> 01:14:58.649
+Porque si revisamos por un momento el
+algoritmo de la suma, vamos a hacerlo para
+
+01:14:58.669 --> 01:15:03.413
+4 bits, para que sea más fácil, más
+rápido, y quiero sumar, por ejemplo, 1010
+
+01:15:05.595 --> 01:15:10.279
+más 1000, para simplificar.
+
+01:15:11.240 --> 01:15:11.961
+¿Qué estoy sumando?
+
+01:15:11.981 --> 01:15:15.584
+¿Qué número es este?
+
+01:15:15.604 --> 01:15:16.124
+Es el 10.
+
+01:15:16.504 --> 01:15:17.185
+¿Y este?
+
+01:15:18.160 --> 01:15:18.621
+8.
+
+01:15:19.742 --> 01:15:22.245
+El resultado me va a dar 18.
+
+01:15:23.587 --> 01:15:25.589
+Me tendría que dar 18, pero ¿qué pasa?
+
+01:15:25.609 --> 01:15:29.174
+¿Qué números puedo representar con 4 bits?
+
+01:15:29.194 --> 01:15:32.458
+De 0 al 15.
+
+01:15:32.718 --> 01:15:34.641
+Por lo cual el resultado no es
+representable.
+
+01:15:36.163 --> 01:15:37.805
+Ya veo que me va a dar mal.
+
+01:15:37.825 --> 01:15:44.754
+Si hago la cuenta, me da 0, 1 más 0 me da
+1, 0 más 0 me da 0, 1 más 1 me
+
+01:15:44.854 --> 01:15:47.357
+da 0 y me llevo 1.
+
+01:15:49.565 --> 01:15:50.626
+¿Qué diría acá?
+
+01:15:51.387 --> 01:15:52.309
+Porque acá no tengo nada.
+
+01:15:52.329 --> 01:15:54.271
+1 más 0 más 0 me da 1.
+
+01:15:54.972 --> 01:15:58.497
+El problema es que la representación es de
+4 bits.
+
+01:15:59.638 --> 01:16:02.862
+Por lo tanto, lo que me daría será 0, 0,
+1, 0.
+
+01:16:03.183 --> 01:16:06.207
+Que no es la representación del 18,
+obviamente.
+
+01:16:06.887 --> 01:16:10.853
+Porque no puede.
+
+01:16:10.873 --> 01:16:11.794
+Si ustedes se fijan,
+
+01:16:13.416 --> 01:16:15.839
+yo dije 0 más 0 me da 0.
+
+01:16:16.500 --> 01:16:17.361
+Y en realidad...
+
+01:16:19.298 --> 01:16:25.444
+Acarreo 0 para el siguiente bit.
+
+01:16:25.464 --> 01:16:25.524
+Sí.
+
+01:16:25.545 --> 01:16:26.666
+Esto tal vez esté rebuscado.
+
+01:16:26.726 --> 01:16:32.432
+Pero si haces un círculo que vaya de 0 a
+15, te das cuenta que el 18 sería 16 más
+
+01:16:32.452 --> 01:16:37.257
+2, que es girarlo 2 más, ¿no?
+
+01:16:37.277 --> 01:16:38.218
+Después vamos a ver.
+
+01:16:38.238 --> 01:16:39.759
+Vamos a hablar sobre el tema más adelante.
+
+01:16:40.400 --> 01:16:41.461
+Pero la observación es correcta.
+
+01:16:41.521 --> 01:16:42.542
+Es el módulo.
+
+01:16:42.562 --> 01:16:44.044
+Que te queda el módulo, digo, 16.
+
+01:16:45.165 --> 01:16:47.868
+El resultado.
+
+01:16:47.888 --> 01:16:49.069
+Tenías el acarreo.
+
+01:16:49.488 --> 01:16:50.990
+Entre el primer dígito, ¿no?
+
+01:16:51.010 --> 01:16:53.154
+0 más 0 me da 0, me llevo 0.
+
+01:16:53.174 --> 01:16:56.880
+1 más 0 me da 1, me llevo 0.
+
+01:16:56.900 --> 01:16:56.920
+0
+
+01:16:58.522 --> 01:17:01.247
+más 0 me da 0, me llevo 0.
+
+01:17:02.148 --> 01:17:06.535
+Y 1 más 1 me da 0 y me llevo 1, ¿no?
+
+01:17:06.555 --> 01:17:08.117
+Es el famoso me llevo, ¿no?
+
+01:17:08.137 --> 01:17:12.524
+El vida carreo que me enseñaron en la
+escuela, me lo enseñaron con decimal, pero
+
+01:17:12.584 --> 01:17:13.205
+acá es lo mismo.
+
+01:17:13.967 --> 01:17:15.529
+Estoy haciendo el mismo algoritmo, ¿no?
+
+01:17:16.454 --> 01:17:22.460
+Este último acarreo, el que sale hacia
+afuera, digamos, de la cantidad de bits de
+
+01:17:22.480 --> 01:17:27.625
+la representación, es lo que se denomina
+el bit de carry o bit de acarreo
+
+01:17:28.746 --> 01:17:29.226
+principal.
+
+01:17:30.087 --> 01:17:31.108
+Es el último acarreo.
+
+01:17:33.811 --> 01:17:40.537
+No es difícil entender que cuando tengo
+carry, cuando ese bit de carry es 1, ¿qué
+
+01:17:40.637 --> 01:17:42.319
+pasa?
+
+01:17:42.339 --> 01:17:43.460
+Da mal.
+
+01:17:43.480 --> 01:17:43.660
+¿No?
+
+01:17:44.281 --> 01:17:49.933
+Para que el resultado sea representable,
+ese bit que sería el quinto bit en este
+
+01:17:49.973 --> 01:17:51.136
+ejemplo tiene que ser ¿cuánto?
+
+01:17:52.499 --> 01:17:54.022
+Cero.
+
+01:17:54.042 --> 01:17:57.049
+Si no es cero, está mal.
+
+01:17:57.069 --> 01:17:59.995
+Por lo tanto, la forma de saber...
+
+01:18:01.713 --> 01:18:06.658
+Si el resultado que obtuve es la
+representación correcta del resultado, o
+
+01:18:06.678 --> 01:18:11.764
+sea, si el resultado era representable y,
+por lo tanto, lo que obtuve es su
+
+01:18:11.804 --> 01:18:18.831
+representación, es fijarse el valor de ese
+último bit de acarreo, el denominado bit
+
+01:18:18.992 --> 01:18:20.273
+de carry.
+
+01:18:20.293 --> 01:18:22.135
+Si carry es 0, está bien.
+
+01:18:22.455 --> 01:18:26.019
+Si carry es 1, está mal.
+
+01:18:26.039 --> 01:18:27.341
+¿Se entendió?
+
+01:18:27.361 --> 01:18:29.223
+¿Sí?
+
+01:18:29.243 --> 01:18:29.543
+Bárbaro.
+
+01:19:08.234 --> 01:19:14.469
+Ahora vamos a ver el tipo entero.
+
+01:19:14.489 --> 01:19:15.492
+En realidad vamos a ver
+
+01:19:17.196 --> 01:19:20.805
+distintas representaciones para el tipo
+entero.
+
+01:19:22.248 --> 01:19:24.133
+Es decir, los números con signos.
+
+01:19:34.205 --> 01:19:38.290
+Vamos a pensar por la representación
+llamada valor y signo.
+
+01:19:57.031 --> 01:19:58.012
+Valor y signo
+
+01:20:00.014 --> 01:20:00.735
+lo que hace
+
+01:20:02.357 --> 01:20:03.098
+es lo siguiente.
+
+01:20:04.799 --> 01:20:06.001
+Dado el número n,
+
+01:20:08.604 --> 01:20:14.313
+distingue dos casos.
+
+01:20:14.333 --> 01:20:17.297
+Si n es mayor o igual que 0,
+
+01:20:19.199 --> 01:20:20.581
+es la expresión en
+
+01:20:24.227 --> 01:20:24.727
+base 2.
+
+01:20:29.274 --> 01:20:30.375
+Si quiere, vamos a ponerlo
+
+01:20:32.659 --> 01:20:34.401
+así, es n sub 2.
+
+01:20:35.630 --> 01:20:36.331
+en base 2.
+
+01:20:37.934 --> 01:20:39.297
+Y si es menor que 0
+
+01:20:43.244 --> 01:20:50.016
+es 2 a la n menos 1
+
+01:20:50.577 --> 01:20:50.878
+más
+
+01:20:56.889 --> 01:20:59.173
+el módulo de n en base 2.
+
+01:21:06.241 --> 01:21:08.324
+Capaz que quede un poco complicado
+decirlo.
+
+01:21:08.344 --> 01:21:12.330
+¿Qué quiere decir 2 a la n más 1 más?
+
+01:21:12.350 --> 01:21:13.452
+O sea, ¿qué estoy haciendo?
+
+01:21:15.515 --> 01:21:17.658
+Sí, estoy poniendo el primer bit en 1.
+
+01:21:20.121 --> 01:21:25.630
+Entonces, estamos siempre hablando de n
+bits, ¿no?
+
+01:21:25.650 --> 01:21:29.035
+Siempre.
+
+01:21:29.055 --> 01:21:30.457
+Vamos a analizar las propiedades.
+
+01:21:31.238 --> 01:21:32.560
+Vamos a ver esta representación.
+
+01:21:32.580 --> 01:21:33.802
+¿Qué rango tiene?
+
+01:21:33.822 --> 01:21:34.763
+¿Qué rango tiene?
+
+01:21:39.029 --> 01:21:45.218
+Bueno, claramente uno de los objetivos que
+tengo en toda representación es que voy a
+
+01:21:45.258 --> 01:21:49.464
+evitar confundirme números.
+
+01:21:49.484 --> 01:21:51.567
+Entonces, si
+
+01:21:52.949 --> 01:21:57.475
+claramente estoy usando el bit más
+significativo para indicar el signo del
+
+01:21:57.555 --> 01:21:57.915
+número,
+
+01:22:00.439 --> 01:22:03.223
+no puedo usarlo para también representar
+el número.
+
+01:22:03.323 --> 01:22:06.167
+O sea, el bit más significativo lo estoy
+usando para el signo.
+
+01:22:06.586 --> 01:22:11.851
+Con lo cual, ¿cuántos bits me quedan para
+el número?
+
+01:22:11.871 --> 01:22:12.471
+n menos 1.
+
+01:22:13.452 --> 01:22:20.239
+Entonces, ¿cuál es el menor o el
+
+01:22:21.140 --> 01:22:25.824
+más negativo de los n que puedo
+representar y cuál es el más positivo que
+
+01:22:26.084 --> 01:22:26.905
+puedo representar?
+
+01:22:31.789 --> 01:22:33.471
+Vamos a empezar con el positivo que es más
+fácil.
+
+01:22:36.995 --> 01:22:37.356
+Sí.
+
+01:22:38.858 --> 01:22:39.138
+Es 2.
+
+01:22:43.505 --> 01:22:47.911
+Es 2 a la n menos 1, menos 1.
+
+01:22:47.931 --> 01:22:48.532
+Porque tengo
+
+01:22:49.834 --> 01:22:52.058
+n menos 1 bit para el número.
+
+01:22:54.361 --> 01:22:56.845
+¿No?
+
+01:22:56.865 --> 01:23:02.073
+Porque dije, el bit n lo estoy usando para
+el signo, con lo cual me quedan n menos 1
+
+01:23:02.093 --> 01:23:04.977
+bit para expresar el n, el número en sí
+mismo.
+
+01:23:06.273 --> 01:23:12.864
+Entonces, el número más grande que puedo
+escribir con n-1 bits es 2 a la n-1 menos
+
+01:23:12.884 --> 01:23:13.525
+1.
+
+01:23:17.071 --> 01:23:23.001
+¿Y cuál es el más negativo?
+
+01:23:23.021 --> 01:23:24.544
+Sí, el opuesto de este.
+
+01:23:25.225 --> 01:23:25.586
+O sea que
+
+01:23:27.168 --> 01:23:32.297
+es menos 2 a la n-1 menos 1, lo que
+ustedes dijeron, menos 2 a la n-1 más 1.
+
+01:23:37.829 --> 01:23:38.670
+¿Ok?
+
+01:23:38.690 --> 01:23:43.618
+Entonces, ese es el rango que admite la
+representación, valor y signo.
+
+01:23:46.422 --> 01:23:49.907
+Hoy habíamos hablado que íbamos a revisar
+algunas propiedades.
+
+01:23:50.949 --> 01:23:53.793
+Por ejemplo, representaciones de cero.
+
+01:23:58.701 --> 01:24:00.924
+Hay dos.
+
+01:24:00.944 --> 01:24:04.510
+¿Cuáles dos?
+
+01:24:04.530 --> 01:24:04.630
+Cero.
+
+01:24:06.787 --> 01:24:07.668
+Sí.
+
+01:24:07.688 --> 01:24:09.650
+Hay un 0 positivo y un 0 negativo.
+
+01:24:10.051 --> 01:24:11.572
+Tenemos dos representaciones del 0.
+
+01:24:15.277 --> 01:24:15.637
+Después,
+
+01:24:17.799 --> 01:24:29.693
+nos preguntábamos si conserva el orden,
+
+01:24:29.713 --> 01:24:29.793
+¿no?
+
+01:24:29.813 --> 01:24:30.494
+¿Cuál es la respuesta?
+
+01:24:32.816 --> 01:24:32.996
+No.
+
+01:24:33.557 --> 01:24:35.359
+Claramente no, porque...
+
+01:24:35.727 --> 01:24:40.331
+Los códigos correspondientes a los
+negativos son más grandes
+
+01:24:41.853 --> 01:24:44.155
+que los códigos correspondientes a los
+positivos porque tienen el bit más
+
+01:24:44.195 --> 01:24:44.936
+significativo en uno.
+
+01:24:45.997 --> 01:25:01.972
+O sea, claramente no conservan el orden.
+
+01:25:01.992 --> 01:25:03.253
+¿Conserva operaciones?
+
+01:25:16.058 --> 01:25:17.962
+Sumá menos 1 más menos 1.
+
+01:25:17.982 --> 01:25:18.883
+¿Qué te da?
+
+01:25:22.310 --> 01:25:24.895
+Sumá menos 1 más menos 1.
+
+01:25:35.875 --> 01:25:38.440
+Vamos a hacerlo en 4 bits.
+
+01:25:38.460 --> 01:25:39.602
+¿El menos 1 cómo es?
+
+01:25:42.991 --> 01:25:44.273
+0, 0, 1.
+
+01:25:44.293 --> 01:25:46.698
+Más 1, 0, 0, 1.
+
+01:25:46.939 --> 01:25:49.904
+1 más 1 es 0.
+
+01:25:49.924 --> 01:25:50.706
+Me llevo 1.
+
+01:25:50.726 --> 01:25:51.167
+Me da 1.
+
+01:25:51.187 --> 01:25:55.795
+0, 0, 1.
+
+01:25:55.815 --> 01:25:56.797
+Me quedo con 4 bits.
+
+01:25:56.817 --> 01:25:59.422
+¿Qué me dio?
+
+01:25:59.442 --> 01:25:59.803
+El 2.
+
+01:26:00.785 --> 01:26:01.306
+No menos 2.
+
+01:26:01.687 --> 01:26:03.430
+El positivo 2.
+
+01:26:08.860 --> 01:26:10.482
+Si sumo positivo, no tengo problema.
+
+01:26:11.023 --> 01:26:15.608
+La suma positiva la conserva siempre que
+el resultado sea representable, ¿no?
+
+01:26:15.628 --> 01:26:16.710
+Pero los negativos, ¿no?
+
+01:26:16.730 --> 01:26:17.090
+Marchamos.
+
+01:26:17.110 --> 01:26:25.180
+¿Qué?
+
+01:26:25.200 --> 01:26:26.142
+Sí, tenés el mismo tipo de problemas.
+
+01:26:26.943 --> 01:26:29.806
+Exacto.
+
+01:26:29.826 --> 01:26:34.652
+Depende, pero te va a dar mal.
+
+01:26:34.672 --> 01:26:35.193
+O sea, la respuesta es no.
+
+01:26:35.213 --> 01:26:35.273
+OK.
+
+01:26:36.991 --> 01:26:41.936
+Bueno, la verdad que no tiene muchas
+propiedades interesantes esto, ¿no?
+
+01:26:41.957 --> 01:26:46.081
+Dos representaciones de cero, no conserva
+el orden, no conserva las operaciones.
+
+01:26:47.202 --> 01:26:49.285
+Pero tiene la virtud de ser muy sencilla.
+
+01:26:51.908 --> 01:26:54.370
+Que no conserva las operaciones no quiere
+decir que no pueda usarla.
+
+01:26:54.851 --> 01:26:56.753
+Puede usarla, pero va a tener que
+implementar
+
+01:26:58.154 --> 01:27:00.037
+la aritmética valor y signo a mano.
+
+01:27:00.337 --> 01:27:02.239
+O sea, va a tener que hacer rutinas.
+
+01:27:02.472 --> 01:27:08.278
+que separen el bit de signos, se fijen la
+regla de signos, hagan la suma o la resta
+
+01:27:08.318 --> 01:27:13.084
+en función de lo que tengan que hacer y
+analicen cuál es mayor, pongan el signo,
+
+01:27:13.144 --> 01:27:13.504
+todo eso.
+
+01:27:13.564 --> 01:27:15.426
+O sea, hago un algoritmo y
+
+01:27:16.688 --> 01:27:17.288
+lo puedo hacer.
+
+01:27:19.691 --> 01:27:24.957
+Que no conserve la operación, digamos, no
+es determinante para no utilizar la
+
+01:27:25.037 --> 01:27:25.758
+representación.
+
+01:27:25.938 --> 01:27:27.079
+Pero sí, claro.
+
+01:27:28.105 --> 01:27:32.269
+Como que necesita bastantes recursos para
+hacer las operaciones.
+
+01:27:32.569 --> 01:27:32.709
+Sí.
+
+01:27:37.914 --> 01:27:39.816
+Es bastante sencilla para nosotros, ¿no?
+
+01:27:39.836 --> 01:27:40.917
+Para expresarlo rapidísimo.
+
+01:27:41.678 --> 01:27:45.402
+Vamos a ver que algunas que se usan en
+realidad no son tan rápidas para el
+
+01:27:45.422 --> 01:27:45.862
+humano, ¿no?
+
+01:27:45.882 --> 01:27:46.463
+Para darse cuenta.
+
+01:27:47.924 --> 01:27:48.985
+O sea, la observación es correcta.
+
+01:27:49.646 --> 01:27:54.631
+Es fácil de ver, fácil de implementar,
+fácil de codificar, pero no tiene muchas
+
+01:27:54.651 --> 01:27:55.551
+propiedades interesantes.
+
+01:27:55.572 --> 01:27:57.133
+¿Bien?
+
+01:28:00.455 --> 01:28:00.876
+Bueno.
+
+01:28:06.150 --> 01:28:08.276
+Acá no tiene sentido hablar del carry ni
+nada porque
+
+01:28:09.740 --> 01:28:10.983
+la operación no sirve para nada.
+
+01:28:11.023 --> 01:28:13.570
+Entonces, ni me preocupo de esto.
+
+01:28:32.922 --> 01:28:33.868
+Vamos a ver ahora
+
+01:28:37.371 --> 01:28:39.726
+la llamada desplazamiento.
+
+01:29:16.612 --> 01:29:18.875
+Desplazamiento, también siempre
+considerando
+
+01:29:20.197 --> 01:29:23.442
+representaciones que utilicen n bits, lo
+que hace
+
+01:29:25.184 --> 01:29:26.726
+es representar n
+
+01:29:28.208 --> 01:29:28.469
+por
+
+01:29:30.412 --> 01:29:31.794
+la expresión en base 2 de
+
+01:29:32.995 --> 01:29:33.836
+n más d.
+
+01:29:35.299 --> 01:29:38.483
+Siendo d una constante de la
+representación, que se llama
+
+01:29:38.543 --> 01:29:39.885
+desplazamiento, justamente.
+
+01:29:46.750 --> 01:29:49.696
+Si bien d podría ser genéricamente
+cualquiera,
+
+01:29:51.240 --> 01:29:54.507
+habitualmente hay dos valores de d que se
+usan.
+
+01:29:56.150 --> 01:30:01.502
+Uno es 2 a la n menos 1 y el otro es 2 a
+la n menos 1 menos 1.
+
+01:30:20.129 --> 01:30:23.173
+La otra condición que tenemos que aclarar
+
+01:30:24.394 --> 01:30:27.738
+es que n más d tiene que ser positivo.
+
+01:30:28.559 --> 01:30:29.220
+O sea que
+
+01:30:31.042 --> 01:30:33.985
+la expresión en base 2 tiene que ser de un
+número que ya es positivo, porque va a ser
+
+01:30:34.005 --> 01:30:35.106
+en binario directo.
+
+01:30:35.126 --> 01:30:36.888
+Es la expresión en base 2 como si fuera
+binario.
+
+01:30:38.190 --> 01:30:40.372
+O sea, n más d debe darnos positivo.
+
+01:30:41.934 --> 01:30:42.275
+O cero.
+
+01:30:44.397 --> 01:30:45.158
+Por lo tanto...
+
+01:30:45.644 --> 01:30:50.131
+De ahí podemos concluir que cuál es el
+rango de representación que tiene
+
+01:30:51.734 --> 01:30:52.575
+el desplazamiento.
+
+01:30:56.622 --> 01:30:58.045
+¿Cuál es el más negativo?
+
+01:31:01.811 --> 01:31:04.235
+Capaz que es más fácil ahora empezar por
+el más negativo.
+
+01:31:04.255 --> 01:31:05.577
+¿Cuál es el más negativo?
+
+01:31:12.695 --> 01:31:15.178
+Menos d. Muy bien.
+
+01:31:15.198 --> 01:31:16.039
+Es menos d.
+
+01:31:17.722 --> 01:31:21.647
+Porque con menos d obtengo cero acá.
+
+01:31:21.667 --> 01:31:22.267
+¿No?
+
+01:31:22.287 --> 01:31:26.873
+O sea, el número más negativo que puedo
+usar
+
+01:31:28.896 --> 01:31:31.199
+tiene que ser tal que esta suma de
+positivo cero.
+
+01:31:31.299 --> 01:31:36.045
+Con lo cual el más negativo que puedo usar
+es menos d. Si usara un negativo más
+
+01:31:36.246 --> 01:31:41.132
+negativo que menos d, esto daría negativo
+y no podría cumplir la regla.
+
+01:31:43.728 --> 01:31:46.230
+¿Y cuál es el más grande?
+
+01:31:52.736 --> 01:31:55.619
+N menos B.
+
+01:31:55.639 --> 01:31:56.460
+¿Cuál es el más grande de N?
+
+01:31:58.742 --> 01:32:06.309
+D.
+
+01:32:06.329 --> 01:32:11.794
+Es 2 a la N menos 1 menos B.
+
+01:32:16.297 --> 01:32:22.045
+O sea, lo más grande que puede ser esto es
+2 a la n menos 1.
+
+01:32:23.326 --> 01:32:36.564
+Por lo tanto, el más grande de n tiene que
+ser eso menos d.
+
+01:32:36.584 --> 01:32:37.706
+¿Se entendió el rango?
+
+01:32:38.307 --> 01:32:38.467
+¿Sí?
+
+01:32:40.570 --> 01:32:43.013
+¿Cuántas representaciones del 0 tengo?
+
+01:32:45.575 --> 01:32:46.957
+Una sola.
+
+01:32:46.977 --> 01:32:55.451
+Efectivamente.
+
+01:32:55.471 --> 01:32:55.571
+Bien.
+
+01:32:55.591 --> 01:33:02.222
+Y ya que estamos, ¿en qué cambia
+
+01:33:04.525 --> 01:33:10.856
+elegir el d igual a 2 a la n menos 1 o
+elegir el d igual 2 a la n menos 1 menos
+
+01:33:10.876 --> 01:33:11.076
+1?
+
+01:33:17.924 --> 01:33:18.425
+Sí.
+
+01:33:21.749 --> 01:33:22.209
+Exacto.
+
+01:33:23.110 --> 01:33:24.833
+La diferencia es el signo del 0.
+
+01:33:25.253 --> 01:33:27.095
+O sea, ¿a qué se parece el 0?
+
+01:33:27.976 --> 01:33:28.497
+No es el signo.
+
+01:33:28.537 --> 01:33:29.699
+En realidad es a qué se parece.
+
+01:33:30.119 --> 01:33:31.220
+¿No?
+
+01:33:31.240 --> 01:33:37.128
+Porque a diferencia que nos pasaba en el
+otro caso, aquí los números positivos,
+
+01:33:37.148 --> 01:33:39.491
+¿cómo tienen su bit más significativo?
+
+01:33:41.914 --> 01:33:42.214
+En 1.
+
+01:33:43.656 --> 01:33:44.937
+¿No?
+
+01:33:44.957 --> 01:33:47.020
+Entonces, yo quiero...
+
+01:33:47.118 --> 01:33:53.869
+que el 0 se parezca a los positivos, ¿cuál
+debería ser la codificación del 0?
+
+01:33:58.557 --> 01:34:00.200
+Exacto, 1 y todos 0.
+
+01:34:00.380 --> 01:34:02.564
+Y eso es, ¿ese número cuál es?
+
+01:34:04.688 --> 01:34:06.491
+Ese número es 2 a la n-1.
+
+01:34:06.631 --> 01:34:06.771
+Por lo
+
+01:34:08.354 --> 01:34:09.295
+tanto, el d, ¿cuál tiene que ser?
+
+01:34:09.315 --> 01:34:10.257
+¿Cuál tiene que ser?
+
+01:34:19.872 --> 01:34:20.112
+No,
+
+01:34:21.695 --> 01:34:31.674
+justamente 2 a la de menos 1, porque si n
+es 0,
+
+01:34:31.694 --> 01:34:31.774
+¿no?
+
+01:34:31.795 --> 01:34:32.195
+¿Se entendió?
+
+01:34:32.676 --> 01:34:36.343
+¿Sí?
+
+01:34:36.363 --> 01:34:37.585
+Algunos me miran con cara rara.
+
+01:34:37.986 --> 01:34:41.593
+A ver, va de vuelta.
+
+01:34:43.767 --> 01:34:49.818
+La elección del D entre esos dos valores
+posibles, 2 a la n menos 1 o 2 a la n
+
+01:34:49.838 --> 01:34:51.261
+menos 1 menos 1,
+
+01:34:52.744 --> 01:34:54.547
+me cambia la ubicación del 0 y
+
+01:34:55.849 --> 01:35:01.941
+hace que el 0 se parezca a los positivos
+por tener su bit más significativo en 1 o
+
+01:35:02.001 --> 01:35:06.028
+se parezca a los negativos por tener su
+bit más significativo en 0.
+
+01:35:07.088 --> 01:35:11.392
+Y la pregunta era, ¿cuál d corresponde a
+cada situación?
+
+01:35:11.792 --> 01:35:18.879
+O sea, si yo quiero tener el 0 parecido a
+los positivos, ¿qué d debo elegir de esos
+
+01:35:18.939 --> 01:35:21.482
+dos?
+
+01:35:21.502 --> 01:35:26.887
+Y la respuesta, debo elegir aquel que haga
+que el d
+
+01:35:28.809 --> 01:35:30.590
+tenga un 1 seguido de todos 0.
+
+01:35:30.610 --> 01:35:31.951
+¿Y ese cuál es?
+
+01:35:32.412 --> 01:35:33.793
+Porque n es igual 0, ¿no?
+
+01:35:34.954 --> 01:35:35.695
+Ese es el primero.
+
+01:35:41.682 --> 01:35:43.585
+2 a la n menos 1 menos 1, ¿qué me da?
+
+01:35:45.748 --> 01:35:47.370
+¿Cuál es el código binario que obtengo?
+
+01:35:49.172 --> 01:35:51.495
+0, 1, todos 1 después.
+
+01:35:52.256 --> 01:35:53.698
+O sea, un 0 seguido de todos 1.
+
+01:35:53.738 --> 01:35:57.664
+En cambio, el 2 a la n menos 1 es un 1
+seguido de todos 0.
+
+01:35:57.684 --> 01:36:01.269
+¿Se entendió?
+
+01:36:01.289 --> 01:36:05.074
+¿Sí?
+
+01:36:05.094 --> 01:36:05.214
+Bueno.
+
+01:36:05.234 --> 01:36:08.779
+¿Conserva el orden?
+
+01:36:08.799 --> 01:36:10.221
+Sí, conserva el orden.
+
+01:36:13.289 --> 01:36:14.110
+Es fácil ver
+
+01:36:15.432 --> 01:36:21.180
+que como yo le estoy sumando d a mis
+números, si yo comparo
+
+01:36:23.543 --> 01:36:28.210
+n1 más d, lo comparo con n2 más d,
+
+01:36:29.932 --> 01:36:32.296
+comparar las representaciones es lo mismo
+que comparar los números.
+
+01:36:33.998 --> 01:36:38.284
+Porque se simplifica el d a ambos lados de
+la desigualdad.
+
+01:36:45.149 --> 01:36:52.357
+Menos
+
+01:36:52.377 --> 01:36:53.137
+D y N.
+
+01:36:54.839 --> 01:36:56.661
+Pero ¿qué rango?
+
+01:36:56.681 --> 01:36:57.021
+No, no.
+
+01:36:57.042 --> 01:37:00.966
+El rango es de N. No entendí.
+
+01:37:07.853 --> 01:37:08.333
+El cero.
+
+01:37:10.335 --> 01:37:10.836
+Pero a ver.
+
+01:37:13.246 --> 01:37:16.892
+Supongamos que esto es así.
+
+01:37:18.675 --> 01:37:22.781
+Que yo miro los códigos binarios de n1
+
+01:37:24.544 --> 01:37:27.348
+más d, que es la representación del
+desplazamiento de n1.
+
+01:37:27.969 --> 01:37:28.470
+Esto es
+
+01:37:29.913 --> 01:37:30.534
+n1, ¿no?
+
+01:37:31.455 --> 01:37:34.640
+Y esto es n2, la representación.
+
+01:37:35.902 --> 01:37:37.064
+Si yo comparo esto con esto,
+
+01:37:38.446 --> 01:37:40.890
+yo puedo hacer esto en cualquier
+hipótesis, no importa n.
+
+01:37:49.088 --> 01:37:52.875
+¿Y qué tiene que ver acá?
+
+01:37:52.895 --> 01:37:57.463
+Estoy hablando en expresiones en base 2 de
+números que son positivos siempre.
+
+01:37:57.583 --> 01:37:58.244
+La expresión.
+
+01:38:00.048 --> 01:38:03.113
+Esta expresión siempre es positiva y esta
+expresión siempre es positiva.
+
+01:38:03.153 --> 01:38:04.676
+Yo las puedo comparar.
+
+01:38:05.517 --> 01:38:08.122
+Matemáticamente, si yo hago eso, ¿qué
+estoy haciendo?
+
+01:38:08.423 --> 01:38:10.627
+Estoy haciendo esta comparación.
+
+01:38:10.647 --> 01:38:13.071
+Y matemáticamente yo puedo eliminar esto.
+
+01:38:13.203 --> 01:38:16.267
+Acá estoy fuera de la representación.
+
+01:38:16.307 --> 01:38:19.270
+Acá estoy mirando los números,
+matemáticamente hablando.
+
+01:38:20.251 --> 01:38:24.236
+Puedo eliminar D de ambos lados de la
+expresión y entonces estoy comparando los
+
+01:38:24.276 --> 01:38:24.557
+números.
+
+01:38:29.543 --> 01:38:31.145
+Sí, N1 y N2 pueden ser negativos
+perfectamente.
+
+01:38:35.690 --> 01:38:38.473
+No, la representación no puede ser
+negativa.
+
+01:38:38.834 --> 01:38:38.974
+Ahí va.
+
+01:38:39.292 --> 01:38:40.293
+Pero es esta acá arriba.
+
+01:38:40.333 --> 01:38:41.995
+Yo hice esta comparación.
+
+01:38:42.516 --> 01:38:43.157
+¿No?
+
+01:38:43.177 --> 01:38:47.101
+Y me dio que la representación de N1 es
+mayor que la representación de N2.
+
+01:38:47.121 --> 01:38:48.223
+¿Está?
+
+01:38:48.243 --> 01:38:52.127
+Comparé dos números que son positivos y
+este me dio más grande que este.
+
+01:38:52.147 --> 01:38:54.350
+¿Está?
+
+01:38:54.370 --> 01:38:57.614
+Ahora, que esto se cumpla, significa que
+esto se cumple.
+
+01:38:58.515 --> 01:39:03.181
+Y si esto se cumple, significa que el
+número representado es mayor que el número
+
+01:39:03.241 --> 01:39:05.043
+representado.
+
+01:39:05.063 --> 01:39:06.565
+Por eso conserva el orden.
+
+01:39:06.585 --> 01:39:08.267
+¿Se entendió mejor ahora?
+
+01:39:08.287 --> 01:39:08.387
+Vale.
+
+01:39:10.679 --> 01:39:11.845
+¿Conserva las operaciones?
+
+01:39:11.905 --> 01:39:19.103
+Sí, asterisco.
+
+01:39:39.822 --> 01:39:41.924
+La respuesta es no.
+
+01:39:41.944 --> 01:39:44.906
+Y no importa el asterisco ni nada.
+
+01:39:44.926 --> 01:39:45.887
+No hay asterisco que valga.
+
+01:39:47.489 --> 01:39:48.750
+La razón la dio el compañero.
+
+01:39:51.292 --> 01:39:56.837
+Sumar la representación de N1 más la
+representación de N2 equivale
+
+01:39:56.857 --> 01:40:03.763
+matemáticamente a sumar N1 más D más N2
+más D. Eso me da N1
+
+01:40:04.083 --> 01:40:09.508
+más N2, hasta ahí más o menos bien, más D
+más D. Me sobra una D.
+
+01:40:11.024 --> 01:40:14.408
+O sea, me dio mal.
+
+01:40:14.428 --> 01:40:14.548
+¿No?
+
+01:40:15.249 --> 01:40:20.936
+Porque la representación de la suma es n1
+más n2 más d, de acuerdo a la regla.
+
+01:40:20.956 --> 01:40:20.976
+Y
+
+01:40:22.257 --> 01:40:24.520
+me está dando n1 más n2 más 2d.
+
+01:40:25.041 --> 01:40:28.465
+Eso está mal.
+
+01:40:28.485 --> 01:40:33.110
+Nuevamente, puedo hacer un algoritmo para
+que las haga las cuentas.
+
+01:40:34.031 --> 01:40:36.154
+No es difícil, se puede hacer.
+
+01:40:37.180 --> 01:40:44.074
+pero usando directamente la aritmética
+binaria no tengo suerte, la quedé.
+
+01:40:44.094 --> 01:40:58.562
+¿De acuerdo?
+
+01:40:58.582 --> 01:40:58.662
+¿Sí?
+
+01:40:58.682 --> 01:40:58.783
+Bien.
+
+01:40:58.803 --> 01:40:58.923
+Bueno.
+
+01:40:58.943 --> 01:40:59.003
+Sí.
+
+01:41:04.315 --> 01:41:12.609
+Sí.
+
+01:41:12.629 --> 01:41:19.139
+Estamos viendo acá, supongamos que quiero
+sumar, acá estas comillas son para decir,
+
+01:41:19.179 --> 01:41:24.788
+son las representaciones de N1, le sumo la
+representación de N2.
+
+01:41:27.673 --> 01:41:29.496
+Y esto yo aspiraría...
+
+01:41:30.337 --> 01:41:34.181
+signo de pregunta, si es la representación
+de N1 más
+
+01:41:35.602 --> 01:41:38.525
+N2, que sería mi aspiración.
+
+01:41:40.567 --> 01:41:45.532
+De acuerdo a la regla de construcción de
+la representación, la representación de N1
+
+01:41:45.552 --> 01:41:47.314
+es N1 más D
+
+01:41:48.575 --> 01:41:54.561
+y le sumo la representación de N2 que es
+N2 más D. Esto que me da a nivel de
+
+01:41:54.601 --> 01:41:56.243
+representación, me da...
+
+01:41:57.623 --> 01:42:01.388
+N1 más N2 más 2D.
+
+01:42:06.275 --> 01:42:12.043
+N1 más N2 más 2D no es la representación
+de la suma N1 más N2.
+
+01:42:13.485 --> 01:42:20.915
+La representación de la suma N1 más N2 es
+N1 más N2 más D. Una sola.
+
+01:42:20.935 --> 01:42:22.938
+No sé quién preguntó.
+
+01:42:22.958 --> 01:42:24.841
+Sí.
+
+01:42:24.861 --> 01:42:26.303
+¿Te quedó más claro?
+
+01:42:26.323 --> 01:42:26.483
+Bárbaro.
+
+01:42:28.370 --> 01:42:29.652
+Bueno, vamos ahora a ver
+
+01:42:32.575 --> 01:42:33.597
+complemento
+
+01:42:36.440 --> 01:42:47.134
+A2.
+
+01:42:47.154 --> 01:42:47.475
+Aquí,
+
+01:42:49.417 --> 01:42:50.939
+antes de decir la regla,
+
+01:42:52.501 --> 01:42:56.166
+deberíamos definir qué es complemento A2.
+
+01:42:57.462 --> 01:43:02.029
+Complemento a 2 es una operación que se
+hace sobre códigos binarios.
+
+01:43:05.855 --> 01:43:08.739
+El complemento a 2, que se anota
+
+01:43:10.001 --> 01:43:13.887
+como dos rayitas encima de un número,
+
+01:43:16.470 --> 01:43:20.617
+es igual al complemento a 1 más 1.
+
+01:43:21.478 --> 01:43:24.162
+El complemento a 1 se anota como una
+rayita.
+
+01:43:25.880 --> 01:43:29.363
+Y antes que me empiecen a tirar los
+tomates, porque dije, vamos a definir
+
+01:43:29.383 --> 01:43:32.886
+complemento a 2 y lo definen en base a
+complemento a 1, vamos a explicar qué es
+
+01:43:32.926 --> 01:43:33.927
+el complemento a 1.
+
+01:43:36.229 --> 01:43:37.470
+El complemento a 1
+
+01:43:40.072 --> 01:43:43.816
+es tomar el código binario de n y cambiar,
+
+01:43:45.717 --> 01:43:50.021
+o si quieren permutar, vamos a decir la
+palabra más correcta, permutar
+
+01:43:53.204 --> 01:43:54.705
+unos por ceros.
+
+01:43:56.677 --> 01:44:02.485
+Y viceversa.
+
+01:44:02.505 --> 01:44:08.092
+Hacer el complemento a 1 es tomar el
+código binario que considere, donde hay un
+
+01:44:08.112 --> 01:44:10.936
+0 pongo un 1, donde hay 1 pongo un 0.
+
+01:44:11.877 --> 01:44:13.900
+Eso es complemento a 1.
+
+01:44:13.920 --> 01:44:17.925
+El complemento a 2 es hacer eso, el
+complemento a 1, y sumarle 1.
+
+01:44:30.410 --> 01:44:31.591
+Vamos a dar algunos ejemplos.
+
+01:44:32.232 --> 01:44:32.893
+Vamos a hallar el
+
+01:44:34.635 --> 01:44:36.658
+complemento A1 de
+
+01:44:41.083 --> 01:44:41.183
+0011.
+
+01:44:41.203 --> 01:44:43.265
+Vamos a hallar el complemento A2.
+
+01:44:43.285 --> 01:44:50.434
+Y entonces tenemos que primero asar el
+complemento A1 de 0011.
+
+01:44:50.454 --> 01:44:53.057
+¿Cuál es el complemento A1 de 0011?
+
+01:44:53.117 --> 01:44:57.042
+1100.
+
+01:44:59.384 --> 01:45:01.347
+Y tengo que sumarle 1.
+
+01:45:01.887 --> 01:45:14.805
+Y esto me da 1, 0, 1,
+
+01:45:14.825 --> 01:45:14.865
+1.
+
+01:45:14.885 --> 01:45:19.331
+Vamos a llevar el complemento a 2 de 1, 1,
+0, 1.
+
+01:45:19.351 --> 01:45:24.298
+¿Cómo es?
+
+01:45:24.318 --> 01:45:27.483
+Primero tengo que hacer el complemento a 1
+de 1, 1, 0, 1.
+
+01:45:27.603 --> 01:45:28.564
+¿Cuánto es?
+
+01:45:30.738 --> 01:45:33.763
+0, 0, 1, 0.
+
+01:45:33.783 --> 01:45:38.310
+Le sumo 1 y me da
+
+01:45:41.755 --> 01:45:41.975
+1, 1, 0, 0.
+
+01:45:41.995 --> 01:45:46.602
+¿Qué propiedad interesante ya estamos
+viendo que ustedes pueden demostrar y
+
+01:45:46.983 --> 01:45:47.524
+generalizar?
+
+01:45:50.809 --> 01:45:52.131
+Que aplicado dos veces
+
+01:45:53.393 --> 01:45:53.833
+da lo mismo.
+
+01:45:55.456 --> 01:45:58.821
+O sea, el complemento a 2 del complemento
+a 2 da la identidad.
+
+01:46:01.771 --> 01:46:06.957
+Vamos a ver algún otro ejemplo.
+
+01:46:06.977 --> 01:46:09.981
+Vamos a ver, no sé, por ejemplo, el 0001
+
+01:46:13.706 --> 01:46:14.767
+complemento a 2.
+
+01:46:15.768 --> 01:46:22.817
+Esto es 1110 más 1, da 1111.
+
+01:46:28.467 --> 01:46:29.788
+Pará, pará, pará.
+
+01:46:30.069 --> 01:46:33.953
+Estamos haciendo recién, viendo cómo se
+hace el complemento a O.
+
+01:46:33.973 --> 01:46:35.174
+Después vamos a ver cómo se representa.
+
+01:46:39.658 --> 01:46:41.240
+Ah, siempre me quedo con los n bits.
+
+01:46:41.260 --> 01:46:51.390
+Siempre estoy hablando de los n bits,
+siempre.
+
+01:46:51.410 --> 01:46:53.312
+Uno, te da todo cero.
+
+01:46:53.332 --> 01:46:53.412
+¿Sí?
+
+01:46:55.012 --> 01:47:00.819
+O sea, siempre me estoy considerando los
+bits correspondientes, en
+
+01:47:02.121 --> 01:47:03.102
+este caso, 4 bits.
+
+01:47:03.122 --> 01:47:07.688
+Siempre me quedo con eso.
+
+01:47:07.708 --> 01:47:08.649
+¿Algún otro ejemplo?
+
+01:47:08.689 --> 01:47:11.012
+A ver, vamos a ver.
+
+01:47:11.032 --> 01:47:13.195
+Otro ejemplo por acá.
+
+01:47:13.215 --> 01:47:20.665
+Vamos a hacer el de, por ejemplo,
+
+01:47:20.845 --> 01:47:23.989
+el 1, 1, 0, 0.
+
+01:47:24.745 --> 01:47:32.052
+complemento a 2 esto es 0, 0 ah ya lo hice
+
+01:47:32.072 --> 01:47:39.198
+no, vamos a hacer el 1, 0, 1, 0
+complemento a 2
+
+01:47:41.080 --> 01:47:41.280
+da
+
+01:47:42.942 --> 01:47:46.345
+0, 1, 0, 1 más 1
+
+01:47:47.906 --> 01:47:52.170
+da 0 me llevo 1, 1, 1, 0
+
+01:48:02.225 --> 01:48:04.809
+Un par de observaciones.
+
+01:48:05.931 --> 01:48:06.391
+La primera.
+
+01:48:06.411 --> 01:48:13.703
+¿Cuánto es este número leído
+
+01:48:13.783 --> 01:48:14.944
+como si estuviera en base 2?
+
+01:48:16.928 --> 01:48:18.109
+3.
+
+01:48:18.129 --> 01:48:21.995
+¿Cuál es este número, subcomplemento a 2,
+leído en base 2?
+
+01:48:28.706 --> 01:48:28.766
+13.
+
+01:48:28.786 --> 01:48:29.106
+Bien.
+
+01:48:29.126 --> 01:48:30.949
+Este es 13 y este es 3, ¿no?
+
+01:48:31.132 --> 01:48:31.553
+Este
+
+01:48:33.395 --> 01:48:33.716
+es el 1.
+
+01:48:34.317 --> 01:48:34.998
+Este es el
+
+01:48:36.740 --> 01:48:37.121
+15.
+
+01:48:38.563 --> 01:48:41.067
+Este es el 10.
+
+01:48:41.968 --> 01:48:47.016
+Este es el 6.
+
+01:48:47.036 --> 01:48:47.957
+¿Qué es lo que observan?
+
+01:48:52.544 --> 01:48:58.853
+En este caso, el número y su complemento a
+2 suman 16 siempre.
+
+01:48:58.873 --> 01:49:00.075
+¿Y qué es 16?
+
+01:49:02.097 --> 01:49:05.400
+Para este caso, 2
+
+01:49:06.682 --> 01:49:07.403
+al número de bits.
+
+01:49:08.384 --> 01:49:09.585
+Acá estoy usando 4 bits.
+
+01:49:10.726 --> 01:49:16.132
+La suma de un número y su complemento a 2
+siempre da 2 a la n. Y esto también es
+
+01:49:16.212 --> 01:49:17.073
+cierto siempre.
+
+01:49:18.774 --> 01:49:20.596
+No fue casualidad que me dio.
+
+01:49:24.360 --> 01:49:29.425
+Y antes de pasar a la regla de cómo se
+codifican complementos a 2, cómo se
+
+01:49:29.485 --> 01:49:31.007
+representan complementos a 2,
+
+01:49:31.443 --> 01:49:37.271
+vamos a ver que hay una forma más sencilla
+de pasar a complemento a dos un número.
+
+01:49:38.172 --> 01:49:39.514
+Es una regla mnemotécnica
+
+01:49:40.816 --> 01:49:42.559
+que básicamente dice,
+
+01:49:44.161 --> 01:49:51.111
+para pasar este número a complemento a
+dos, yo lo que hago es comienzo de derecha
+
+01:49:51.131 --> 01:49:58.982
+a izquierda y copio hasta encontrar el
+primer uno,
+
+01:49:59.002 --> 01:49:59.863
+que lo copio.
+
+01:50:00.400 --> 01:50:04.665
+Y luego cambio unos por ceros y ceros por
+unos.
+
+01:50:07.749 --> 01:50:10.071
+Copio hasta encontrar el primer 1.
+
+01:50:10.091 --> 01:50:11.353
+0, 1.
+
+01:50:12.514 --> 01:50:13.475
+Encontré el primer 1.
+
+01:50:13.736 --> 01:50:16.419
+A partir de ahí cambio ceros por unos.
+
+01:50:26.190 --> 01:50:29.614
+Eso es para los que quieran hacerlo
+rápido.
+
+01:50:30.893 --> 01:50:33.156
+De no tener que hacer el complemento y
+después sumar.
+
+01:50:33.196 --> 01:50:34.398
+Complemento a 1 y sumar.
+
+01:50:39.285 --> 01:50:39.365
+¿Ok?
+
+01:50:39.385 --> 01:50:39.485
+Bien.
+
+01:50:39.505 --> 01:50:43.471
+Y ahora sí, vamos a la regla.
+
+01:50:43.491 --> 01:50:44.452
+¿Cómo se representa?
+
+01:50:50.541 --> 01:50:52.944
+También distingue dos casos.
+
+01:50:56.730 --> 01:50:57.070
+Si es positivo...
+
+01:51:00.087 --> 01:51:01.589
+se representa por su
+
+01:51:04.533 --> 01:51:05.515
+expresión en base 2.
+
+01:51:06.836 --> 01:51:07.778
+Y si es negativo,
+
+01:51:10.041 --> 01:51:10.882
+se representa
+
+01:51:15.629 --> 01:51:25.523
+por la expresión en base 2 de su
+complemento a 2.
+
+01:51:25.543 --> 01:51:26.584
+Perdón, en realidad está mal dicho eso.
+
+01:51:29.467 --> 01:51:33.792
+Es su expresión en base 2 complemento a 2.
+
+01:51:42.984 --> 01:51:49.833
+Esa es la regla para representar números
+en base, digo, en complemento a 2.
+
+01:51:49.853 --> 01:51:52.697
+Y entonces vamos a intentar...
+
+01:51:57.002 --> 01:51:57.102
+¿Qué?
+
+01:51:57.122 --> 01:51:57.523
+Calma, calma, calma.
+
+01:51:57.543 --> 01:51:57.803
+Vamos a poco.
+
+01:52:13.713 --> 01:52:15.957
+Primeramente vamos a encontrar el rango.
+
+01:52:26.354 --> 01:52:30.722
+Para encontrar el rango no es tan sencillo
+y capaz que
+
+01:52:31.924 --> 01:52:35.189
+ponemos un ejemplo para visualizarlo
+mejor.
+
+01:52:36.973 --> 01:52:38.455
+Vamos a poner un ejemplo.
+
+01:52:42.451 --> 01:52:43.799
+Sencillito de
+
+01:52:45.991 --> 01:52:46.977
+4 bits.
+
+01:53:50.980 --> 01:53:54.044
+Bueno, la cuestión acá es cómo darnos
+cuenta si esto
+
+01:53:57.008 --> 01:53:57.288
+son
+
+01:54:01.594 --> 01:54:02.936
+positivos o negativos.
+
+01:54:05.199 --> 01:54:07.321
+Una forma de darse cuenta es
+
+01:54:10.586 --> 01:54:14.691
+que normalmente, ¿qué va a pasar con los
+negativos?
+
+01:54:19.037 --> 01:54:19.237
+Sí.
+
+01:54:19.257 --> 01:54:19.317
+Sí.
+
+01:54:19.820 --> 01:54:24.046
+normalmente van a tener el bit más
+significativo en 1.
+
+01:54:25.549 --> 01:54:28.674
+Hay alguna excepción posible que después
+se arregle por convención.
+
+01:54:28.814 --> 01:54:35.804
+Pero pensemos, por ejemplo, ¿cuál es el
+complemento a 2 de 1?
+
+01:54:40.932 --> 01:54:46.441
+Por la regla que acabo de decir,
+mnemotécnica, pongo el 1 y después cambio
+
+01:54:46.561 --> 01:54:47.262
+ceros por 1.
+
+01:54:48.608 --> 01:54:51.432
+Me queda 1, 1, 1, 1 en este caso.
+
+01:54:52.013 --> 01:54:53.234
+Esto es el de allá abajo.
+
+01:54:55.558 --> 01:54:56.839
+O sea, este es
+
+01:54:58.702 --> 01:54:59.403
+el menos 1.
+
+01:55:00.605 --> 01:55:06.172
+Lo cual es coherente porque si aplico el
+complemento a 2, de menos 1 me da 1.
+
+01:55:06.192 --> 01:55:09.457
+Por lo que dijimos recién.
+
+01:55:09.477 --> 01:55:11.339
+Bien.
+
+01:55:11.359 --> 01:55:16.827
+Lo mismo es, ¿cuál sería el complemento a
+2 de 0, 0, 1, 0?,
+
+01:55:21.802 --> 01:55:27.187
+Va a dar 1, 1, 1, 0, que es este.
+
+01:55:27.207 --> 01:55:32.211
+No es muy difícil ver que esto es menos 3,
+que esto es menos 4,
+
+01:55:33.412 --> 01:55:36.455
+que esto es menos 5, que esto es menos 6,
+
+01:55:38.777 --> 01:55:40.599
+que esto es menos 7.
+
+01:55:40.619 --> 01:55:45.763
+¿Cuál se complementa a 0 de 0?
+
+01:55:45.783 --> 01:55:45.843
+0,
+
+01:55:48.326 --> 01:55:48.946
+con lo cual 0, no
+
+01:55:50.167 --> 01:55:50.948
+hay problema.
+
+01:55:51.670 --> 01:56:02.084
+Entonces, esto sería el 0, sería el 1, el
+2, el 3, el 4, el 5, el 6.
+
+01:56:02.104 --> 01:56:04.046
+¿Y qué pasa con el 7?
+
+01:56:04.827 --> 01:56:06.369
+¿Y qué pasa con el 1, 0, 0, 0?
+
+01:56:09.093 --> 01:56:11.336
+Que es el 8, ¿no?
+
+01:56:11.356 --> 01:56:12.718
+¿Cuál es el complemento a 1 del 8?
+
+01:56:13.118 --> 01:56:16.943
+El complemento a 2.
+
+01:56:16.963 --> 01:56:17.143
+El mismo.
+
+01:56:17.163 --> 01:56:17.644
+El mismo.
+
+01:56:18.721 --> 01:56:23.930
+O sea que en 4 bits, que es mi ejemplo, el
+1, 0, 0, 0 podría ser
+
+01:56:25.192 --> 01:56:26.754
+o la representación del 8 o
+
+01:56:28.257 --> 01:56:29.759
+la representación del menos 8.
+
+01:56:29.779 --> 01:56:39.395
+¿Por qué?
+
+01:56:39.415 --> 01:56:43.362
+Estrictamente hablando, no es lo correcto,
+sino que es lo que conviene.
+
+01:56:44.962 --> 01:56:46.304
+Porque las dos son correctas.
+
+01:56:46.924 --> 01:56:50.388
+O sea, está bien, podría ser el 8, pero no
+que me conviene.
+
+01:56:50.408 --> 01:56:52.591
+¿Por qué no me conviene que sea el 8?
+
+01:56:53.171 --> 01:56:54.833
+Y sí me conviene que sea el menos
+
+01:56:57.016 --> 01:56:57.056
+8.
+
+01:56:57.076 --> 01:56:57.676
+Exactamente.
+
+01:56:57.977 --> 01:57:01.260
+Así todos los negativos tienen el bit más
+significativo en uno, que fue lo que
+
+01:57:01.280 --> 01:57:05.145
+adelantó el compañero, que dije queda
+cierto, pero con algún matiz.
+
+01:57:05.746 --> 01:57:07.768
+Y el matiz es que por convención,
+
+01:57:09.069 --> 01:57:12.353
+en este caso, el menos 8 es menos 8 y no
+8.
+
+01:57:13.261 --> 01:57:16.105
+Es el código binario.
+
+01:57:16.125 --> 01:57:19.910
+Entonces, ahora viendo cómo se construye y
+cómo se resuelve ese
+
+01:57:21.332 --> 01:57:27.841
+detalle de que hay uno que podría ser
+indistintamente de una u otra categoría,
+
+01:57:27.861 --> 01:57:30.704
+¿cómo queda el rango?
+
+01:57:31.345 --> 01:57:39.396
+¿Cuál es el más negativo que puedo
+representar?
+
+01:57:39.416 --> 01:57:40.037
+Menos 2 elevado a la n menos 1.
+
+01:57:40.057 --> 01:57:40.117
+Sí.
+
+01:57:40.137 --> 01:57:40.197
+Sí.
+
+01:57:41.847 --> 01:57:44.910
+Menos 2 elevado a la n menos 1.
+
+01:57:44.930 --> 01:57:46.792
+¿Y el más grande, más positivo?
+
+01:57:46.812 --> 01:57:52.658
+2 elevado a la n menos 1 menos 1.
+
+01:57:52.678 --> 01:57:57.744
+Aplicado para n igual 4 es menos 8, menor
+o igual que n, menor o igual que 7.
+
+01:58:09.636 --> 01:58:09.716
+¿Ok?
+
+01:58:09.737 --> 01:58:10.217
+Bien.
+
+01:58:11.986 --> 01:58:14.510
+¿Cuántas representaciones del 0 tenemos?
+
+01:58:14.550 --> 01:58:18.916
+Una sola, porque además, por suerte, su
+complemento a 2 es mismo 0.
+
+01:58:18.936 --> 01:58:21.119
+O sea que no hay forma que no dé 0.
+
+01:58:23.983 --> 01:58:24.864
+¿Conserva el orden?
+
+01:58:26.887 --> 01:58:28.810
+No.
+
+01:58:28.850 --> 01:58:29.831
+Acá se ve clarito, ¿no?
+
+01:58:29.851 --> 01:58:31.353
+O sea, de vuelta tenemos el mismo
+problema.
+
+01:58:31.393 --> 01:58:36.100
+Los negativos tienen el bit más
+significativo en 1, con lo cual nunca va a
+
+01:58:36.160 --> 01:58:39.324
+conservar el orden.
+
+01:58:39.344 --> 01:58:40.546
+¿Conserva las operaciones?
+
+01:58:40.566 --> 01:58:40.626
+Sí.
+
+01:58:45.938 --> 01:58:46.900
+La suma sí.
+
+01:58:49.464 --> 01:58:54.131
+El compañero se ve que vio la película y
+ya conoce el nombre del asesino.
+
+01:58:54.332 --> 01:58:54.632
+¿Por qué?
+
+01:59:00.922 --> 01:59:02.224
+Bien, con lo del círculo.
+
+01:59:02.244 --> 01:59:03.126
+Perfecto, sí.
+
+01:59:03.146 --> 01:59:04.828
+Está bien el razonamiento, es correcto.
+
+01:59:07.272 --> 01:59:09.516
+A ver, no es tan sencillo de ver...
+
+01:59:10.728 --> 01:59:14.272
+Vamos a hacer unas pruebitas para
+convencernos y después hay una explicación
+
+01:59:14.292 --> 01:59:17.375
+que tiene que ver con el círculo que vos
+mencionás,
+
+01:59:20.178 --> 01:59:22.180
+que es con la aritmética del módulo.
+
+01:59:22.260 --> 01:59:24.402
+Pero vamos a empezar por decir que sí
+
+01:59:25.844 --> 01:59:27.745
+y vamos a ver algún ejemplo.
+
+01:59:30.128 --> 01:59:31.209
+Vamos a tomar dos números ahí.
+
+01:59:31.229 --> 01:59:32.050
+Por ejemplo,
+
+01:59:33.331 --> 01:59:37.716
+bueno, ojo, sí asterisco, ¿no?
+
+01:59:37.736 --> 01:59:38.997
+Acá sí vale el asterisco.
+
+01:59:39.837 --> 01:59:42.320
+Mientras el número resulta 2 es
+representable, ¿no?
+
+01:59:42.340 --> 01:59:43.542
+Porque si no, estamos haciendo trampa.
+
+01:59:45.484 --> 01:59:47.326
+Bien.
+
+01:59:47.346 --> 01:59:50.130
+Parece obvio que 3 más 4,
+
+01:59:51.592 --> 01:59:58.680
+o sea, si yo sumo 0, 0, 1, 1 y 0, 1, 0, 0,
+me da 0, 1, 1, que da
+
+01:59:58.761 --> 01:59:59.081
+7.
+
+01:59:59.101 --> 01:59:59.381
+O sea,
+
+02:00:00.863 --> 02:00:04.748
+hacerlo con los positivos está muy fácil,
+¿no?
+
+02:00:06.348 --> 02:00:11.496
+Yo dijera, es sí porque sumo 1 y 2 y me da
+3 y ya está, vamos a dormir.
+
+02:00:12.759 --> 02:00:16.925
+Ustedes tendrían que decir, no, para el
+momento vamos a hacer algo un poquito más
+
+02:00:16.945 --> 02:00:17.386
+divertido.
+
+02:00:17.486 --> 02:00:19.389
+Vamos a sumar 2 negativos, por ejemplo, a
+ver qué hace.
+
+02:00:21.413 --> 02:00:24.878
+Vamos a sumar menos 2 menos 3 a ver qué
+da.
+
+02:00:25.880 --> 02:00:27.282
+Y bueno, vamos a hacerlo.
+
+02:00:27.302 --> 02:00:27.683
+1,
+
+02:00:29.426 --> 02:00:31.950
+1, 1, 0, 1.
+
+02:00:33.128 --> 02:00:40.465
+O sea, menos 3, que es 1, 1, 0, 1, más
+menos 2, que es 1,
+
+02:00:40.485 --> 02:00:41.307
+1, 1, 0.
+
+02:00:43.893 --> 02:00:47.281
+Ah, está complicado porque esto está lleno
+de 1 por todos lados.
+
+02:00:47.962 --> 02:00:48.965
+Bueno, vamos a ver.
+
+02:00:48.985 --> 02:00:50.929
+1 más 0 da 1.
+
+02:00:50.949 --> 02:00:51.711
+Me llevo...
+
+02:00:52.484 --> 02:00:52.884
+0.
+
+02:00:52.904 --> 02:00:54.626
+0 más 1 da 1.
+
+02:00:54.927 --> 02:00:56.128
+Me llevo 0.
+
+02:00:56.148 --> 02:00:58.131
+1 más 1 da 0.
+
+02:00:58.691 --> 02:01:00.193
+Me llevo 1.
+
+02:01:00.213 --> 02:01:03.277
+1 más 1 más 1 da 1.
+
+02:01:04.538 --> 02:01:08.843
+Me llevo 1.
+
+02:01:08.863 --> 02:01:09.544
+Me da 1.
+
+02:01:11.366 --> 02:01:11.426
+Ah.
+
+02:01:11.446 --> 02:01:12.848
+1, 1, 0, 1, 1.
+
+02:01:12.868 --> 02:01:13.488
+Esta cosa.
+
+02:01:17.273 --> 02:01:17.413
+No, no.
+
+02:01:17.433 --> 02:01:19.255
+Perdón.
+
+02:01:19.275 --> 02:01:20.837
+Me tengo que quedar con 4 bits.
+
+02:01:22.623 --> 02:01:24.345
+Me dio 1, 0, 1, 1.
+
+02:01:24.485 --> 02:01:26.528
+¿Qué es el 1, 0, 1, 1?
+
+02:01:26.548 --> 02:01:32.275
+1, 0, 1, 1 es el menos 5.
+
+02:01:35.860 --> 02:01:43.269
+Menos 5, efectivamente, es menos 3 más
+menos 2.
+
+02:01:43.289 --> 02:01:46.153
+Ustedes pueden decir, bueno, pero sumaste
+dos negativos.
+
+02:01:48.395 --> 02:01:49.677
+Eso es fácil también.
+
+02:01:50.602 --> 02:01:52.744
+Subimos un negativo y un positivo.
+
+02:01:52.784 --> 02:01:57.489
+A ver qué da.
+
+02:01:57.509 --> 02:02:04.717
+Y bueno, vamos a agarrar el 4 y vamos a
+sumarle el menos 5,
+
+02:02:04.737 --> 02:02:05.378
+ya que lo tenemos ahí.
+
+02:02:06.519 --> 02:02:12.505
+Entonces es el 0, 1, 0, 0 más el 1, 0, 1,
+1.
+
+02:02:13.706 --> 02:02:16.009
+Esto me da 0 más 1, 1.
+
+02:02:16.549 --> 02:02:18.111
+Me llevo 0.
+
+02:02:18.648 --> 02:02:21.792
+0 más 1, 1, me llevo 0.
+
+02:02:21.812 --> 02:02:26.779
+0 más 1 más 0 me da 1, me llevo 0.
+
+02:02:27.240 --> 02:02:32.367
+Y 0 más 1 me da 1, me llevo 0.
+
+02:02:32.387 --> 02:02:34.611
+0.
+
+02:02:34.631 --> 02:02:37.935
+Y si me quedo con 4, da 1, 1, 1, 1.
+
+02:02:38.977 --> 02:02:39.758
+¿Qué número es este?
+
+02:02:43.143 --> 02:02:43.303
+Menos 1.
+
+02:02:43.323 --> 02:02:43.423
+Bien.
+
+02:02:44.888 --> 02:02:48.852
+Si quieren, pasamos el resto de la noche
+hasta la madrugada haciendo todas las
+
+02:02:48.872 --> 02:02:49.893
+combinaciones posibles.
+
+02:02:50.754 --> 02:02:53.598
+Pero van a ver que en cualquier
+combinación que hagan, funciona.
+
+02:02:55.239 --> 02:02:57.902
+Siempre y cuando, ¿qué?
+
+02:02:57.922 --> 02:03:02.027
+Siempre y cuando me quede con la cantidad
+de bits de representación.
+
+02:03:06.972 --> 02:03:12.398
+Entonces, valdría.
+
+02:03:13.340 --> 02:03:18.689
+Lo que acaba de explicar el compañero, la
+afirmación de que sí, esto sí se cumple.
+
+02:03:23.417 --> 02:03:23.918
+Y es más,
+
+02:03:28.545 --> 02:03:30.409
+no solamente conserva
+
+02:03:32.973 --> 02:03:35.517
+la suma, o sea,
+
+02:03:45.048 --> 02:03:48.271
+Sino también que conserva la
+multiplicación.
+
+02:04:07.549 --> 02:04:11.713
+Bueno, acá está medio complicado porque,
+claro, rápidamente me voy de rango, ¿no?
+
+02:04:14.225 --> 02:04:17.432
+Hacer entre 2 positivos, que no se vaya de
+rango, también de vuelta.
+
+02:04:17.492 --> 02:04:20.620
+No hay que decir que es muy fácil.
+
+02:04:20.760 --> 02:04:21.722
+Hagamos entre 2 negativos.
+
+02:04:22.424 --> 02:04:23.486
+Vamos a multiplicar
+
+02:04:27.656 --> 02:04:28.157
+menos 3
+
+02:04:29.580 --> 02:04:30.883
+por menos 2.
+
+02:04:38.879 --> 02:04:42.907
+Menos 3, habíamos dicho, es el 1, 1, 0, 1.
+
+02:04:43.048 --> 02:04:46.515
+Y menos 2 es el 1, 1, 1, 0.
+
+02:04:47.878 --> 02:04:49.220
+Y vamos a hacer la multiplicación.
+
+02:04:51.325 --> 02:04:56.155
+La multiplicación se hace igual que nos
+enseñaron en la escuela para hacer un
+
+02:04:56.175 --> 02:04:57.698
+decimal, solamente que en binario.
+
+02:04:58.606 --> 02:05:03.613
+Es 0 por todo esto, voy a dar 0, 0, 0, 0.
+
+02:05:04.234 --> 02:05:07.378
+Es mucho más aburrida que la escuela
+porque no hay que hacer más nada que
+
+02:05:07.999 --> 02:05:09.081
+copiar, o poner 0 o copiar.
+
+02:05:09.301 --> 02:05:13.988
+Porque si hago 1 por todo esto, me va a
+dar exactamente todo eso.
+
+02:05:14.008 --> 02:05:17.212
+O sea que me va a dar 1, 0, 1, 0.
+
+02:05:18.093 --> 02:05:24.262
+Y si hago 1 por todo esto, me va a dar de
+vuelta lo mismo, que es 1, 0, 1, 1.
+
+02:05:24.723 --> 02:05:27.887
+Y otra vez lo mismo, 1, 0, 1, 1.
+
+02:05:28.880 --> 02:05:36.151
+Si sumo me da 0, 1, 1, 1 más 1 me da 0, me
+llevo 1.
+
+02:05:36.812 --> 02:05:37.974
+Acá me da 1,
+
+02:05:39.296 --> 02:05:41.620
+me llevo 1, 1 más 1 me da 1, me llevo 1.
+
+02:05:42.301 --> 02:05:42.821
+Y acá da
+
+02:05:45.145 --> 02:05:45.245
+esto.
+
+02:05:45.265 --> 02:05:53.658
+Si me quedo con los 4 bits de la
+representación, ¿qué número dio?
+
+02:05:53.678 --> 02:05:54.219
+Me dio 6.
+
+02:05:54.399 --> 02:05:57.023
+¿Cuánto tiene que dar?
+
+02:05:57.043 --> 02:05:57.083
+6.
+
+02:05:57.103 --> 02:05:57.604
+Funcionó.
+
+02:05:59.120 --> 02:06:05.593
+Y funcionó no solamente porque yo elegí
+los números, sino porque funciona.
+
+02:06:07.918 --> 02:06:09.241
+Y la razón está por
+
+02:06:10.464 --> 02:06:13.791
+lo que el compañero describió como el,
+¿cómo dijiste?
+
+02:06:13.811 --> 02:06:14.191
+¿El círculo?
+
+02:06:14.211 --> 02:06:17.639
+No, no, ¿cómo dijiste vos?
+
+02:06:17.659 --> 02:06:17.979
+¿El círculo?
+
+02:06:18.681 --> 02:06:19.322
+¿El círculo?
+
+02:06:21.428 --> 02:06:27.536
+Que en realidad, la observación que yo les
+hice hacer cuando hoy decíamos que el
+
+02:06:27.696 --> 02:06:32.643
+complemento a 2 más el original siempre da
+2 a la 16,
+
+02:06:34.345 --> 02:06:40.893
+o sea, 16 queda 2 a la 4, queda 2 al
+número de bits de representación, se puede
+
+02:06:40.953 --> 02:06:45.259
+demostrar, de hecho en las notas hay una
+especie de demostración o mostración,
+
+02:06:45.391 --> 02:06:51.439
+Que la aritmética complementa 2, o sea, la
+aritmética binaria aplicada a la
+
+02:06:51.479 --> 02:06:55.824
+representación complementa 2, equivale a
+la aritmética del módulo.
+
+02:06:55.844 --> 02:06:58.247
+¿Se acuerdan de la aritmética del módulo?
+
+02:06:58.287 --> 02:07:00.350
+El módulo se entiende por la resta de
+división entera.
+
+02:07:00.370 --> 02:07:00.390
+Y
+
+02:07:01.872 --> 02:07:06.277
+se acuerdan que la resta de división
+entera tenía propiedades que si yo sumaba
+
+02:07:06.297 --> 02:07:10.482
+los restos y aplicaba el módulo de vuelta,
+me quedaba bien.
+
+02:07:11.604 --> 02:07:12.865
+Y lo mismo para la multiplicación.
+
+02:07:13.126 --> 02:07:15.128
+Siempre hay que aplicar el módulo...
+
+02:07:16.103 --> 02:07:17.705
+entonces los resultados serán coherentes.
+
+02:07:20.089 --> 02:07:24.476
+Bueno, el complemento A2, usando la
+aritmética binaria, te da la aritmética
+
+02:07:24.516 --> 02:07:24.877
+del módulo.
+
+02:07:24.897 --> 02:07:29.083
+Es equivalente y, por lo tanto, conserva
+la suma y conserva la multiplicación.
+
+02:07:33.510 --> 02:07:33.590
+¿Ok?
+
+02:07:33.610 --> 02:07:39.900
+Sin embargo, les tengo que decir que les
+acabo de mentir.
+
+02:07:46.377 --> 02:07:49.883
+Y ustedes se preguntarán, bueno, pero
+acabas de decir que hay una demostración
+
+02:07:49.903 --> 02:07:53.448
+de que coincide con la aritmética de Moulo
+y si la aritmética de Moulo se sabía que
+
+02:07:53.528 --> 02:07:54.590
+conserva la multiplicación.
+
+02:07:57.254 --> 02:08:03.905
+Pero efectivamente las computadoras en su
+hardware, usando la aritmética binaria, no
+
+02:08:04.005 --> 02:08:08.191
+conservan la multiplicación de complemento
+a dos, o sea, de enteros con signos
+
+02:08:08.231 --> 02:08:09.994
+representados en complemento a dos.
+
+02:08:10.836 --> 02:08:12.418
+Y la razón...
+
+02:08:12.567 --> 02:08:18.435
+No es que no se cubra esta propiedad, sino
+que todas las implementaciones, por lo
+
+02:08:18.495 --> 02:08:19.776
+menos hasta las máquinas de 32 bits,
+
+02:08:21.519 --> 02:08:28.127
+hacen que la multiplicación se dé el
+resultado en 2n bits.
+
+02:08:29.029 --> 02:08:33.454
+Es en el doble del tamaño de la
+representación de los operandos.
+
+02:08:34.716 --> 02:08:37.620
+Y si ustedes observan, claramente, si yo
+le agrego
+
+02:08:39.022 --> 02:08:41.545
+los restantes bits, lo que da es cualquier
+cosa.
+
+02:08:44.140 --> 02:08:48.787
+¿Y por qué piensan ustedes que se hace
+eso?
+
+02:08:48.807 --> 02:08:55.095
+Y bueno, cuando multiplico números es
+bastante factible que rápidamente me vaya
+
+02:08:55.155 --> 02:08:55.756
+de rango.
+
+02:08:55.836 --> 02:08:56.738
+Entonces, para dar
+
+02:08:58.039 --> 02:09:01.945
+la posibilidad de no perder precisión en
+las cuentas y poder tener
+
+02:09:04.609 --> 02:09:06.972
+una precisión extendida para poder
+
+02:09:08.174 --> 02:09:11.278
+realizar cálculos más precisos,
+
+02:09:11.815 --> 02:09:17.201
+las multiplicaciones se entregan, el
+hardware las entrega en 12 N bits, con lo
+
+02:09:17.281 --> 02:09:19.984
+cual pierdo la propiedad del módulo.
+
+02:09:20.865 --> 02:09:24.930
+Y si pierdo la propiedad del módulo, ya la
+aritmética del módulo no funciona.
+
+02:09:26.912 --> 02:09:32.498
+Deja de haber el resto, sino que me quedo
+con el número completo y ahí no tengo
+
+02:09:32.558 --> 02:09:32.878
+suerte.
+
+02:09:37.724 --> 02:09:37.804
+¿OK?
+
+02:09:37.824 --> 02:09:37.924
+Bien.
+
+02:09:39.862 --> 02:09:46.606
+La clase que viene vamos a tratar de
+entender cómo darnos cuenta cuándo me voy
+
+02:09:46.687 --> 02:09:47.510
+de representación.
+
+02:09:47.610 --> 02:09:49.517
+Porque, ¿qué pasa?
+
+02:09:49.885 --> 02:09:54.652
+Hasta ahora yo hice ejemplos en los cuales
+está todo bien, el resultado siempre entró
+
+02:09:54.913 --> 02:09:56.135
+en la representación.
+
+02:09:56.635 --> 02:10:02.384
+Pero, ¿qué sucede si yo opero con dos
+números que a priori no sé si van a
+
+02:10:02.404 --> 02:10:05.770
+resultar en la representación o no,
+sumándolos?
+
+02:10:05.790 --> 02:10:09.495
+Bueno, la vez que viene vamos a hacer eso
+y algunos otros tipos de datos que nos
+
+02:10:09.555 --> 02:10:10.036
+faltan.
+
+02:10:10.056 --> 02:10:11.218
+Nos vemos el viernes.
+
