@@ -19,19 +19,92 @@
 
 ---
 
-## 3. Especificación de guías de estudio (`Estilo v2`, consolidado 24/11/2026)
+## 3. Especificación de guías de estudio (`Estilo v3`, 25/11/2026)
 
-Para cualquier guía o material nuevo/revisado de estudio (como los 8 PDFs de `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/` y los 11 módulos de `Material_Estudio_Personalizado/`):
+Para cualquier material de estudio nuevo o revisado (los módulos de `Material_Estudio_Personalizado/`). El `Estilo v3` reemplaza al `Estilo v2` del 24/11/2026: mantiene lo que seguía vigente (idioma, trazabilidad, prioridad de fuentes, código y cuentas en bloques aparte) y cambia la regla de prosa, la de diagramas, la de siglas y la de origen de los ejercicios, y suma las reglas de índices, avisos temporales, enriquecimiento, visuales, bloques que no se cortan y destacado de lo preguntado.
 
-- **Idioma:** Español.
-- **Formato visual sobre prosa:** Priorizar **esquemas, tablas, flujos, tarjetas y diagramas** en lugar de explicaciones largas en prosa. PDFs extensos están bien si son claros y esquemáticos.
-- **Código y cuentas en bloques aparte:** Nunca mezclar código ni cálculos dentro de párrafos de prosa. El código assembler debe ir **coloreado, sin líneas cortadas y comentado línea por línea** (siguiendo el estilo de `obligatorio.asm` en `Lab1_ArquitecturaDeComputadoras2023`).
-- **Siglas (regla estricta):**
-  - Cada sección abre con un recuadro **"Siglas de esta sección"** (sigla + significado en inglés + español).
-  - No expandir siglas entre paréntesis en el cuerpo del texto ni usar siglas sin definir en portadas o resúmenes.
-  - Al final de cada documento incluir un **"Anexo: siglas de este PDF"**.
-- **Trazabilidad de ejercicios:** Todo ejercicio debe indicar su origen exacto (por ejemplo: *"Segundo parcial 2024 · Pregunta 2"*, *"Taller 7 (2026) · Ejercicio 3"*, *"Taller de preparación del 2.º parcial · Pregunta 4"*, o *"Práctica propia"*).
-- **Fuentes prioritarias (criterio confirmado el 24/11/2026):** Los **apuntes teóricos oficiales** (`Material_Curso/Temario/`) son la **fuente principal de estudio**, complementados con las transcripciones de clase (`Material_Curso/OpenFING/`). Como los apuntes teóricos no son didácticos ni integran el práctico, todo material o explicación debe traducirlos a formato claro y esquemático (Estilo v2) e **integrarlos explícitamente con los prácticos, talleres, diapositivas de práctico 2026, parciales anteriores y el Lab 1**.
+### 3.1 Contenido y redacción
+
+- **Idioma:** español rioplatense; términos técnicos en inglés cuando el curso los usa así.
+- **Prosa desarrollada:** las explicaciones se escriben en **párrafos largos y bien desarrollados** que explican el razonamiento: el porqué, no solo el qué. Las tablas y los diagramas apoyan el texto; no lo reemplazan. Queda sin efecto la regla de v2 de "formato visual sobre prosa" y de evitar la prosa larga.
+- **No se inventa nada:** no hay preguntas, ejercicios, ejemplos ni datos propios. Todo sale de un archivo del repo y lleva su ruta (coherente con la sección "Estructura del material final" de `CLAUDE.md`). Se elimina el origen "Práctica propia" que admitía v2. Si para un tema no hay material, se anota que falta.
+- **Trazabilidad de ejercicios:** todo ejercicio indica su origen exacto (por ejemplo: *"Segundo parcial 2024 · Pregunta 2"*, *"Práctico 08 (2023) · Ejercicio 3"*, *"Examen julio 2024 · Ejercicio 3"*) y el archivo.
+- **Sin avisos temporales:** no se copian los avisos atados a una fecha que aparecen en los PDF o páginas de origen: anuncios del EVA, fechas de un "parcial de hoy", plazos de entrega, cambios de salón, "esta semana", etc. Solo entra contenido duradero del curso. Si un dato mezcla contenido duradero con un aviso, se toma solo lo duradero.
+
+### 3.2 Enriquecimiento y fuentes identificadas
+
+Los módulos se enriquecen con: Notas de Teórico, comentarios del docente en las clases (OpenFING, con clase, año y marca de tiempo), extractos de libros (Stallings, Bryant, Mano; Hennessy & Patterson marcado como fuera del programa), soluciones oficiales de parciales y exámenes, talleres, prácticos y material no oficial de estudiantes. **Quedan excluidas** las guías de `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/` (generadas con IA, con datos inventados). Cada dato dice de dónde salió. Para que se reconozcan a simple vista, se usan estos recuadros:
+
+| Origen | Recuadro |
+|---|---|
+| Contenido corriente | `> **Fuente (...):** archivo exacto, página o marca de tiempo` |
+| Comentario del docente | ``> **Lo que dijo el docente — Clase NN (AAAA), pNNN `hh:mm:ss`:** ...`` (la marca de tiempo va entre comillas invertidas) |
+| Libro | `> **Del libro — Stallings 8e, sec. X, pág. impresa N:** ...` (igual con Bryant y Mano; H&P se marca "fuera del programa") |
+| Material no oficial | `> **Material no oficial — <archivo>, pág. N:** ...` (siempre rotulado como no oficial) |
+| Lo preguntado | `> **⚑ Preguntado en:** ...` (ver 3.6) |
+
+Toda referencia a una clase lleva su año. Si un libro contradice al curso, manda el curso y la diferencia se anota.
+
+### 3.3 Índices con hipervínculos
+
+El documento abre con un **índice general** y **cada parte** (Parte I Teoría, Parte II Cómo resolver, Parte III Ejercicios, Anexo de soluciones) abre con su **propio índice de secciones**. Todos los índices son enlaces de ancla de Markdown, por ejemplo `[1.2 Conversión de enteros](#12-conversión-de-enteros)`. Cada ancla tiene que coincidir con el título real (minúsculas, espacios como guiones, sin puntuación salvo los guiones); al terminar un módulo se verifica que no haya anclas rotas.
+
+### 3.4 Visuales
+
+- **Visual siempre que aplique:** toda explicación que se pueda apoyar con un visual lleva uno: diagrama de circuito, máquina de estados, tabla de verdad, tabla, diagrama de bloques o de flujo, mapa de memoria, diagrama de pila, diagrama de ciclos de pipeline, cronograma, mapa de Karnaugh, etc. El visual sale de una fuente o se basa en una y la cita. Nunca se inventan.
+- **Diagramas obligatorios donde el tema los pide:** circuitos (compuertas, bloques combinacionales, flip-flops, organización de ROM y RAM), máquinas de estado (Mermaid `stateDiagram-v2`, con las etiquetas Mealy o Moore tal como las usa la fuente) y tablas de verdad (tablas Markdown). Los circuitos se dibujan con Mermaid o con ASCII dentro de bloques ` ```text `. Si el diagrama se dibujó acá a partir de un texto de la fuente (y no es una figura copiada), se rotula como tal.
+- **Tipo de visual declarado:** como el `.md` es la maqueta del PDF o EPUB, cada visual va precedido de una línea que declara su tipo y contenido:
+
+      > **Visual — <tipo>:** <qué muestra y de qué fuente sale>
+
+  Los tipos válidos son: diagrama de circuito, máquina de estados, tabla de verdad, mapa de Karnaugh, tabla, diagrama de bloques, flujo, mapa de memoria, diagrama de pila, diagrama de ciclos (pipeline), cronograma/timing, código. Si el visual no se puede dibujar en Markdown (por ejemplo, una figura de un PDF), la línea indica qué figura (archivo y página) hay que reproducir en el documento final.
+
+### 3.5 Código, cuentas y bloques que no se cortan
+
+- **Código y cuentas en bloques aparte:** el código assembler (8086) y el código C van siempre en bloques cercados con etiqueta de lenguaje (` ```asm `, ` ```c `), bien formateados e indentados, sin líneas cortadas. En assembler, un comentario por línea, al estilo de `obligatorio.asm` en `Lab1_ArquitecturaDeComputadoras2023`. Las cuentas también van en bloques propios, nunca dentro de un párrafo.
+- **Código nunca comprimido en una línea:** toda estructura con más de un elemento (struct, registro, inicializador de arreglo, objeto, llamada o definición de función con cuerpo, if/else, bucle, switch, varias instrucciones) se escribe con un elemento o sentencia por línea, con indentación y con las llaves de apertura y cierre en líneas propias. Ejemplo:
+
+  ```c
+  // Mal
+  struc { parte1: a, parte 2: b }
+
+  // Bien
+  struc {
+      parte 1: a,
+      parte 2: b
+  }
+  ```
+- **Bloques que no se cortan:** en el PDF final un bloque de contenido no puede partirse entre páginas. En el `.md` cada bloque atómico (una definición con su explicación, un visual con su declaración y su epígrafe, un bloque de código con su comentario, un recuadro "Preguntado", un paso de una solución) va envuelto en `<div class="bloque">` … `</div>`, con una línea en blanco después de la apertura y otra antes del cierre para que el Markdown de adentro se renderice:
+
+  ```text
+  <div class="bloque">
+
+  > **Visual — tabla de verdad:** ...
+
+  | A | B | S |
+  |---|---|---|
+
+  </div>
+  ```
+
+  La compilación del PDF debe aplicar el CSS `.bloque { break-inside: avoid; page-break-inside: avoid; }`.
+
+### 3.6 Destacar lo preguntado
+
+El contenido que se preguntó de forma explícita en un parcial o examen se destaca donde se explica en la teoría, con:
+
+    > **⚑ Preguntado en:** <Examen/Parcial, fecha, pregunta> — <ruta del PDF, pág.>
+
+Si esa misma pregunta ya está en la Parte III (ejercicios), no se repite: se enlaza a ella.
+
+### 3.7 Siglas
+
+Se **elimina** el recuadro "Siglas de esta sección". Queda **solo** el **"Anexo: siglas de este PDF"** al final, con todas las siglas usadas en el documento. Solo se listan siglas del contenido del curso: las del contexto administrativo o de plataforma (por ejemplo EVA, Espacio Virtual de Aprendizaje) son irrelevantes y no se listan ni se expanden. No se usan siglas sin definir en portadas o resúmenes; en el anexo cada sigla lleva su significado en inglés (si aplica) y en español.
+
+### 3.8 Fuentes prioritarias y guías excluidas
+
+- **Prioridad:** primero las Notas de Teórico (`Temario/NN/Notas_*.pdf`), luego OpenFING (clases con año), prácticos, parciales y exámenes, y el Lab 1. Como las notas no son didácticas ni integran el práctico, se traducen a formato claro y se integran explícitamente con esas otras fuentes.
+- **Guías `Guia_Segundo_Parcial_2026/`:** son solo referencia de formato (portada, recuadros, cierre). No se usan como fuente porque inventaban datos.
 
 ---
 

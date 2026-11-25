@@ -1,6 +1,6 @@
 # Material de Estudio en Markdown (maquetación de la información)
 
-> **Propósito:** Esta carpeta reúne **16 archivos Markdown (`.md`)**, uno por cada una de las 16 carpetas oficiales de [`Material_Curso/Temario/`](../Material_Curso/Temario/). Siguen el **Estilo v2** y sirven para **maquetar la información**: ordenarla, estructurarla y verificarla. Con ese contenido se arman después los documentos de estudio (PDF o EPUB) para el **examen del 15/12/2026**. **Estos `.md` no se compilan.**
+> **Propósito:** Esta carpeta reúne **16 archivos Markdown (`.md`)**, uno por cada una de las 16 carpetas oficiales de [`Material_Curso/Temario/`](../Material_Curso/Temario/). Siguen el **Estilo v3** y sirven para **maquetar la información**: ordenarla, estructurarla y verificarla. Con ese contenido se arman después los documentos de estudio (PDF o EPUB) para el **examen del 15/12/2026**. **Estos `.md` no se compilan.**
 
 ---
 
@@ -9,18 +9,37 @@
 Cada archivo de esta carpeta debe cumplir **todas** las siguientes reglas:
 
 1. **Encabezado YAML (*frontmatter*):** título, número de módulo (`00`–`15`), carpeta de origen en `Material_Curso/Temario/`, estilo, estado (`completo`), fecha y listas de fuentes principales y complementarias.
-2. **Portada limpia (sin siglas sin definir):** título del módulo, resumen de fuentes consultadas y tabla **"Qué suele evaluarse"**.
-3. **Siglas por sección + Anexo A final:**
-   - Cada sección numerada abre con un recuadro `> **Siglas de esta sección**` indicando sigla, nombre en inglés (si aplica) y significado en español.
-   - No se expanden siglas entre paréntesis dentro del texto corrido ni se dejan siglas sin definir en resúmenes o portadas.
-   - Al final se incluye el **Anexo A: Siglas y variables de este documento**.
+2. **Portada limpia (sin siglas sin definir) e índices con hipervínculos:** título del módulo, resumen de fuentes consultadas, tabla **"Qué suele evaluarse"** e **índice general**. Además, cada parte (Parte I Teoría, Parte II Cómo resolver, Parte III Ejercicios, Anexo de soluciones) abre con su propio índice de secciones. Todos los índices son enlaces de ancla (`[1.2 Conversión de enteros](#12-conversión-de-enteros)`) que coinciden con los títulos reales.
+3. **Siglas solo en un anexo final:**
+   - No hay recuadro de siglas por sección.
+   - Al final se incluye el **Anexo A: Siglas y variables de este documento**, con todas las siglas usadas, cada una con su significado en inglés (si aplica) y en español.
+   - Solo se listan siglas del contenido del curso. Las del contexto administrativo o de plataforma (EVA, etc.) no se listan ni se expanden.
+   - No se dejan siglas sin definir en resúmenes o portadas.
 4. **Trazabilidad total de fuentes (`Material_Curso/` y `Laboratorio1/`):**
    - Cada bloque teórico, esquema, tabla o ejercicio declara su respaldo mediante `> **Fuente (...):** ...`, indicando archivo exacto, página PDF o bloque/marca temporal de transcripción.
    - **Regla obligatoria de año al citar clases:** toda referencia a una clase o práctico en video debe indicar explícitamente su año entre paréntesis (ej. `Clase 14 (2022)`, `Clase 09 (2014)`, `Práctico 05 (2020)`).
    - Se diferencian explícitamente: **(a) material oficial del curso**, **(b) análisis/resolución propia o complementaria**, y **(c) bibliografía externa de referencia**.
-5. **Visualidad sobre prosa (Estilo v2):**
-   - Priorizar tablas, flujos, diagramas **Mermaid** (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`) y bloques **ASCII** (` ```text `) para mapas de bits, registros, structs y pila.
-   - Código ensamblador en bloques `asm` coloreados, con **líneas ≤ 95 caracteres** y **un comentario por línea** al estilo de `obligatorio.asm`.
+   - **Recuadros reconocibles por origen:** `> **Fuente (...):**` para el contenido corriente; ``> **Lo que dijo el docente — Clase NN (AAAA), pNNN `hh:mm:ss`:**`` para comentarios de clase; `> **Del libro — Stallings 8e, sec. X, pág. impresa N:**` para libros (Bryant, Mano; H&P marcado fuera del programa); `> **Material no oficial — <archivo>, pág. N:**` para material de estudiantes. Quedan excluidas las guías de `Guia_Segundo_Parcial_2026/`.
+   - **Sin avisos temporales:** no se copian anuncios del EVA, fechas de un "parcial de hoy", plazos, cambios de salón ni "esta semana". Solo contenido duradero.
+   - **Lo preguntado:** lo que se preguntó en un parcial o examen se destaca en la teoría con `> **⚑ Preguntado en:** <examen/parcial, fecha, pregunta> — <ruta del PDF, pág.>`, salvo que esa pregunta ya esté en la Parte III: ahí se enlaza en vez de repetirla.
+5. **Prosa desarrollada, diagramas y código formateado (Estilo v3):**
+   - Las explicaciones van en **párrafos largos** que explican el porqué; las tablas y los diagramas apoyan el texto, no lo reemplazan.
+   - **Diagramas obligatorios donde el tema los pide:** circuitos (compuertas, bloques combinacionales, flip-flops, organización de ROM y RAM) en Mermaid o ASCII (` ```text `), máquinas de estado en Mermaid `stateDiagram-v2` con las etiquetas Mealy o Moore de la fuente, y tablas de verdad en tablas Markdown. También se usan bloques ASCII para mapas de bits, registros, structs y pila. Cada diagrama reproduce una figura, ejercicio o ejemplo de un archivo del repo, lleva su `> **Fuente (...):**` y, si se dibujó acá a partir de un texto, se rotula como tal. No se inventan diagramas.
+   - **Visual siempre que aplique**, y cada visual va precedido de `> **Visual — <tipo>:** <qué muestra y de qué fuente sale>`. Tipos: diagrama de circuito, máquina de estados, tabla de verdad, mapa de Karnaugh, tabla, diagrama de bloques, flujo, mapa de memoria, diagrama de pila, diagrama de ciclos (pipeline), cronograma/timing, código. Si no se puede dibujar en Markdown (figura de un PDF), la línea indica archivo y página de la figura a reproducir.
+   - **Bloques que no se cortan:** cada bloque atómico (definición con su explicación, visual con su declaración y epígrafe, código con su comentario, recuadro "Preguntado", paso de una solución) va en `<div class="bloque">` … `</div>`, con línea en blanco tras la apertura y antes del cierre. El build del PDF aplica `.bloque { break-inside: avoid; page-break-inside: avoid; }`.
+   - Código en bloques cercados con lenguaje (` ```asm `, ` ```c `), indentado, **sin líneas cortadas** (líneas ≤ 95 caracteres) y, en assembler, **un comentario por línea** al estilo de `obligatorio.asm`. Las cuentas van en bloques propios.
+   - **El código nunca se comprime en una línea:** toda estructura con más de un elemento (struct, registro, inicializador de arreglo, objeto, llamada o definición de función con cuerpo, if/else, bucle, switch, varias instrucciones) va con un elemento o sentencia por línea, indentada y con las llaves de apertura y cierre en líneas propias:
+
+     ```c
+     // Mal
+     struc { parte1: a, parte 2: b }
+
+     // Bien
+     struc {
+         parte 1: a,
+         parte 2: b
+     }
+     ```
 6. **Estructura teórico-práctica:**
    - Cada módulo tiene tres partes: **teoría**, **cómo resolver los ejercicios** (método paso a paso y errores frecuentes) y **ejercicios para hacer**, que llevan solo la letra.
    - Las soluciones van en el **Anexo de soluciones**, al final del módulo.

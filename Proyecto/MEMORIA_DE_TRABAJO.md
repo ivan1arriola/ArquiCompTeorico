@@ -4,9 +4,13 @@
 
 ---
 
-## 1. Hito actual: Segundo Parcial (25/11/2026)
+> **Actualización 25/11/2026:** el objetivo vigente es el **examen del curso del 15/12/2026** (ver §6). Las secciones 1 a 5 son el registro histórico del horizonte del 2.º parcial; las afirmaciones que dejaron de ser ciertas están corregidas en el lugar y detalladas en §6.
 
-- **Fecha y hora:** **Miércoles 25/11/2026, 13:00–16:00** (hora de Uruguay, UTC−3).
+## 1. Hito anterior: Segundo Parcial (25/11/2026) — horizonte terminado
+
+> El 2.º parcial del 25/11/2026 ya pasó como horizonte de trabajo. El objetivo actual es el examen del curso del **15/12/2026** (alcance: curso completo `00`–`15`).
+
+- **Fecha y hora del parcial:** **Miércoles 25/11/2026, 13:00–16:00** (hora de Uruguay, UTC−3).
 - **Condiciones confirmadas (foro de EVA y clases):**
   - **Sin calculadora**.
   - **Se entrega cartilla de 8086** (referencia en [`Material_Curso/Temario/11_Arquitectura_Intel_x86/cartillaIntel.pdf`](../Material_Curso/Temario/11_Arquitectura_Intel_x86/cartillaIntel.pdf)).
@@ -31,7 +35,9 @@ Los 8 PDFs fueron generados en **Estilo v2** el **24/11/2026 (~22:15 UY)** a par
 7. `2026_guia_p2_07_jerarquia_de_memoria.pdf`
 8. `2026_guia_p2_08_microprocesador_8086.pdf`
 
-### Hallazgos ya absorbidos en `Material_Estudio_Personalizado/`
+> **Corrección (25/11/2026):** estas guías **inventaban datos**. Quedan solo como referencia de formato, nunca como fuente de contenido. Lo que sigue en esta sección y en la §3 que cita "las guías" es historial: cualquier dato tomado de ellas debe re-verificarse contra clases, Notas de Teórico o pruebas anteriores.
+
+### Hallazgos absorbidos en `Material_Estudio_Personalizado/` (historial, pendiente de re-verificar)
 - Los huecos detectados en `2026_guia_p2_08_microprocesador_8086.pdf` (modos de direccionamiento oficiales, cartilla `cartillaIntel.pdf`, `BIU`/`EU`, `ToUpper`, `invertirColores`, `buscarABB` y `buscoMayor`) y la integración de la **Clase 21 (2022)** (`2022_clase_21_superescalares.md`) quedaron resueltos en [`../Material_Estudio_Personalizado/11_Arquitectura_Intel_x86.md`](../Material_Estudio_Personalizado/11_Arquitectura_Intel_x86.md) y [`../Material_Estudio_Personalizado/15_Superescalares.md`](../Material_Estudio_Personalizado/15_Superescalares.md).
 
 ---
@@ -58,7 +64,7 @@ Los 8 PDFs fueron generados en **Estilo v2** el **24/11/2026 (~22:15 UY)** a par
 
 1. **Transcripciones OpenFING preparadas para IA:** todas las **61 sesiones** (`21` de `Teorico_2022`, `24` de `Teorico_2014`, `15` de `Practico_2020`, `1` de `Laboratorio_2023`, incluida la Clase 21 recuperada `2022_clase_21_superescalares.md`) quedaron convertidas a `.md` con frontmatter YAML y tabla de bloques de 5 minutos, acompañadas de `_fragmentos.jsonl` y sus `.vtt` originales en `vtt_originales/`.
 2. **Auditoría completa del Lab 1 (`MOAB`):** repositorio clonado intacto en [`../Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/`](../Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/) y los 24 commits documentados en [`../Laboratorio1/Documentacion/`](../Laboratorio1/Documentacion/).
-3. **Biblioteca completa en Markdown ([`../Material_Estudio_Personalizado/`](../Material_Estudio_Personalizado/)):** completados y verificados el 25/11/2026 los **16 módulos (`00`–`15`)** en correspondencia **1 a 1** con `Material_Curso/Temario/` en Estilo v2 (con [`README.md`](../Material_Estudio_Personalizado/README.md) actualizado), con diagramas Mermaid + ASCII, código comentado ≤ 95 columnas, ejercicios resueltos con origen exacto, siglas por sección + Anexo A, trazabilidad de fuentes en Anexo B y citas de clases siempre con su año (`(2014)` / `(2020)` / `(2022)`).
+3. **Biblioteca completa en Markdown ([`../Material_Estudio_Personalizado/`](../Material_Estudio_Personalizado/)):** redactados el 25/11/2026 los **16 módulos (`00`–`15`)** en correspondencia **1 a 1** con `Material_Curso/Temario/` en Estilo v2 (**corrección:** el "verificados" original ya no vale; solo `00` y `01` fueron revisados y se están pasando a Estilo v3, ver §6; con [`README.md`](../Material_Estudio_Personalizado/README.md) actualizado), con diagramas Mermaid + ASCII, código comentado ≤ 95 columnas, ejercicios resueltos con origen exacto, siglas por sección + Anexo A, trazabilidad de fuentes en Anexo B y citas de clases siempre con su año (`(2014)` / `(2020)` / `(2022)`).
 4. **Integración completa en [`../Material_Curso/`](../Material_Curso/) (Opción B):** incorporados los 3 libros en [`Bibliografia/`](../Material_Curso/Bibliografia/) (con mapeo por tema en [`README_bibliografia.md`](../Material_Curso/Bibliografia/README_bibliografia.md)), las **61 sesiones OpenFING** (`183` archivos), `Material_Complementario_No_Oficial/` (`Guia_Segundo_Parcial_2026/` con 8 PDFs, `Resumenes_Estudiantes/` con 7 PDFs y `Practicos_Resueltos_Estudiantes/` con `27` archivos nuevos únicos correspondientes a los Prácticos 0–11) y los 4 PDFs oficiales faltantes en `Temario/`, sin carpeta `00_Indices/` y con los 16 archivos `.md` de `Temario/` actualizados (`469` archivos totales).
 5. **Reorganización integral del repositorio (25/11/2026):** eliminada la carpeta temporal `Datos/` (tras migrar su contenido) y `Arquitectura de Computadoras-material_no_oficial/` (tras deduplicar contra `Material_Curso/`), unificada la documentación del Lab 1 en [`../Laboratorio1/Documentacion/`](../Laboratorio1/Documentacion/), agrupados los documentos transversales en [`Proyecto/`](../Proyecto/), eliminados los obsoletos (`INVENTARIO_DE_FUENTES.md`, `MAPA_DE_TEMAS.md`, `AUDITORIA_GUIA_2DO_PARCIAL/`), y migradas todas las referencias de `Material_Estudio_Personalizado/` y guías del proyecto desde `Datos/...` hacia `Material_Curso/...`.
 
@@ -70,3 +76,47 @@ Los 8 PDFs fueron generados en **Estilo v2** el **24/11/2026 (~22:15 UY)** a par
 2. **Scratchpad `v2/` de generación de los 8 PDFs** (`/mnt/project-files/guia-segundo-parcial/`, `NNxsrc.html`, `sNNx.py`, `bld.py`, `v2.css`, `kmin.py`, `revision_siglas.md`): solo están los 8 PDFs compilados finales en `Guia_Segundo_Parcial_2026/`.
 3. **Prácticos resueltos por estudiantes (Prácticos 0–11, ediciones 2022–2023):** **resuelto e integrado** el 25/11/2026 en [`../Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/`](../Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/) (`12` PDFs resueltos + `7` `.cpp` de Práctico 2 + `8` letras históricas no duplicadas). *Nota:* conviene contrastar Práctico 11 resuelto contra las guías oficiales y el Práctico 11 (2025/2026).
 4. **Transcripción de la Clase 21 (2022):** recuperada e integrada en [`2022_clase_21_superescalares.md`](../Material_Curso/OpenFING/Teorico_2022/2022_clase_21_superescalares.md) y [`../Material_Estudio_Personalizado/15_Superescalares.md`](../Material_Estudio_Personalizado/15_Superescalares.md).
+
+---
+
+## 6. Decisiones del 25/11/2026
+
+### Objetivo y fecha
+- El **examen final del curso es el 15/12/2026**. `Proyecto/PLAN_DE_ESTUDIO.md` decía 14/12 y fue corregido. El horizonte del 2.º parcial (25/11/2026) terminó.
+- Los `.md` de `Material_Estudio_Personalizado/` **no se compilan**: son la maqueta (borrador de diseño) del PDF/EPUB final. Un error en el `.md` pasa al documento final.
+
+### Estructura del repositorio y git
+- Renombres (referencias actualizadas por regex en todo el repo): `MaterialEnEVAYOpenFING/` → `Material_Curso/`; `Material_Estudio_MD/` → `Material_Estudio_Personalizado/`.
+- **Pendiente:** mover `Laboratorio1/` dentro de `Material_Curso/`. Bloqueado porque la extensión de git de VS Code mantiene abierto el `.git` del submódulo.
+- Git: repo local creado; remoto privado `https://github.com/ivan1arriola/ArquiCompTeorico`. `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023` es un **submódulo** (solo referencia, no se modifica).
+
+### Agentes y reglas (`CLAUDE.md`)
+- Reparto de modelos: sesión principal **Opus** (revisa); `redactor` = **Sonnet** (escribe); `explorador` = **Haiku** (lee).
+- Los prompts de delegación y las definiciones de los agentes van **en inglés**; el contenido del repo y las respuestas, en español rioplatense.
+
+### Documentos rectores y bibliografía
+- Programa `Material_Curso/General/programa-arqcomp-2024_vigente.pdf` y objetivos `ObjetivosdeaprendizajeArquitectura2026.pdf`, ambos **transcriptos a `.md`** en la misma carpeta.
+- Bibliografía básica = Notas de Teórico. Complementaria = Stallings 8e, Bryant & O'Hallaron 3e y Mano 3e. Hennessy & Patterson 6e está en la carpeta pero **no figura en el programa** (solo apoyo extra, marcado).
+- `README_bibliografia.md` corregido: el PDF de Stallings 8e **sí incluye** el cap. 19 (Number Systems, PDF 763–770) y el cap. 20 (Digital Logic, PDF 771 en adelante).
+
+### Reglas de contenido
+- **No se inventa nada:** ni preguntas, ni ejercicios, ni ejemplos, ni datos propios. Todo sale de un archivo del repo y lleva su origen.
+- Las guías de `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/` inventaban datos: solo referencia de formato, nunca fuente.
+- Los ejercicios resueltos en OpenFING deben aparecer en los módulos.
+- Cada módulo: teoría + cómo resolver + ejercicios para hacer + anexo de soluciones.
+
+### Estilo v3 (reemplaza a Estilo v2)
+- Especificación en `Proyecto/CONTEXTO_DEL_PROYECTO.md` §3. Resumen: párrafos largos; código multilínea formateado; diagramas obligatorios con tipo visual declarado; índices con hipervínculos por parte; bloques `<div class="bloque">`; destacados `⚑ Preguntado en`; siglas solo en el anexo final (sin siglas administrativas como EVA); sin avisos atados a una fecha; toda información con fuente identificada.
+
+### OpenFING `Practico_2020`
+- Los 15 transcripts tenían nombres equivocados. Se renombraron según el ejercicio realmente resuelto (numeración 2023). Ver `Material_Curso/OpenFING/Practico_2020/README_ejercicios.md`.
+
+### Estado de módulos
+- `00` y `01` reescritos y revisados (v2 corregida); ahora se pasan a **v3**.
+- Se quitó por falta de fuentes: "máquina multinivel" (en `00`) y prefijos SI/IEC (en `01`). "Por qué binario" se movió a `01`.
+- `02`–`15`: **pendientes de revisión bajo v3**. Líneas de código conocidas a corregir: `11_Arquitectura_Intel_x86.md:505` y `13_Jerarquia_de_Memoria.md:602`.
+
+### Hallazgos e inconsistencias
+- Bryant & O'Hallaron 3e, Practice Problem 2.1: la solución tiene errores (el ítem A imprime `1101` para el hexadecimal B; en el ítem B la letra y la solución difieren).
+- Código del curso: la FAQ dice **1466** y `formato_clases_2026.md` (más una respuesta de la FAQ) dice 1446. **1466 es el correcto**; falta corregir las apariciones de 1446.
+- Posible problema, **sin analizar**: en `obligatorio.asm`, `reiniciarMemoria` carga `cx=4096` y avanza `di` de a 2 (8192 bytes), mientras el comentario de la línea 49 dice 4096 bytes.

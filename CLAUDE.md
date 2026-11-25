@@ -1,6 +1,6 @@
 # Reglas del repositorio
 
-Repo de estudio de Arquitectura de Computadoras (FING, UdelaR), de Iván Arriola. El punto de entrada es [README.md](README.md). Antes de escribir material, leer [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md) (metodología, `Estilo v2`, reglas de rigor) y [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md) (estado actual).
+Repo de estudio de Arquitectura de Computadoras (FING, UdelaR), de Iván Arriola. El punto de entrada es [README.md](README.md). Antes de escribir material, leer [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md) (metodología, `Estilo v3`, reglas de rigor) y [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md) (estado actual).
 
 ## Objetivo
 
@@ -15,9 +15,10 @@ Preparar el **examen del curso del 15/12/2026**. Los `.md` de `Material_Estudio_
 - **Referencia de formato, nunca de contenido:** las guías de [Guia_Segundo_Parcial_2026/](Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/) (`2026_guia_p2_01..08`). Esas guías inventaban datos, así que no se usan como fuente y no se copia contenido de ellas: solo se toma su organización. Cada guía tiene:
   - una portada con "Qué cae / Dónde está" y el índice de secciones;
   - recuadros "Lo que dijo el docente (clase N)" y "El hilo del PDF";
-  - siglas por sección;
   - tablas y diagramas de ciclos;
   - un cierre con errores frecuentes y autoevaluación.
+
+  De ellas no se toma la regla de siglas por sección: el material usa un único anexo final de siglas. Las reglas del `Estilo v3` (índices con hipervínculos, recuadros por origen, visual declarado, bloques que no se cortan, "Preguntado en", sin avisos temporales) están en [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md), sección 3.
 - **Alcance nuevo:** el curso completo (`00`–`15`), no solo el 2.º parcial, para el examen del 15/12/2026.
 - **Documentos rectores:** el programa vigente `Material_Curso/General/programa-arqcomp-2024_vigente.pdf` (su texto no se puede extraer: leerlo como imagen) y los objetivos de aprendizaje `Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.pdf`. Cada módulo arranca listando los objetivos de su tema con su nivel ([Familiaridad]/[Uso]/[Evaluación]) y verbo ([Recordar]/[Comprender]/[Aplicar]/[Analizar]/[Crear]). La profundidad se ajusta a eso: cada objetivo queda cubierto por teoría y, si es [Aplicar] o más, también por ejercicios.
 - **Formato del examen** (programa, pág. PDF 6): dos ejercicios de desarrollo más preguntas de teórico o teórico-prácticas. Se aprueba con suficiencia en un ejercicio de desarrollo y la mitad de las preguntas. Por eso cada módulo incluye las dos clases de práctica, ejercicios de desarrollo y preguntas cortas de teórico, ambas sacadas de los archivos.
