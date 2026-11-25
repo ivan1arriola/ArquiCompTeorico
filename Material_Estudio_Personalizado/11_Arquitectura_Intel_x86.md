@@ -6,25 +6,25 @@ estilo: "v2"
 estado: "piloto"
 fecha: "2026-11-24"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Notas_8086_Microprocesador_General_2011_v2.2.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/8086-parte-1.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/8086-parte-2.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte1_Ensamblador_y_Memoria_2016.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/cartillaIntel.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_14_microprocesador_8086_1.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_15_microprocesador_8086_2.md"
+  - "Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Microprocesador_General_2011_v2.2.pdf"
+  - "Material_Curso/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/8086-parte-1.pdf"
+  - "Material_Curso/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/8086-parte-2.pdf"
+  - "Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte1_Ensamblador_y_Memoria_2016.pdf"
+  - "Material_Curso/Temario/11_Arquitectura_Intel_x86/cartillaIntel.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_14_microprocesador_8086_1.md"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_15_microprocesador_8086_2.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Practico07_2026.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Práctico 8.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/taller07.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/taller08.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_08_microprocesador_8086.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf"
+  - "Material_Curso/Temario/11_Arquitectura_Intel_x86/Practico07_2026.pdf"
+  - "Material_Curso/Temario/11_Arquitectura_Intel_x86/Práctico 8.pdf"
+  - "Material_Curso/Temario/11_Arquitectura_Intel_x86/taller07.pdf"
+  - "Material_Curso/Temario/11_Arquitectura_Intel_x86/taller08.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_08_microprocesador_8086.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
   - "Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_07/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_08/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_07/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_08/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
 ---
 
 # 11 · Microprocesador Intel 8086 y Programación en Ensamblador
@@ -1206,30 +1206,30 @@ Stack mínimo para 255 nodos (índices 1..255, peor caso lista + llamada con 0):
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Notas_8086_Microprocesador_General_2011_v2.2.pdf` | Apunte oficial | Secciones 1, 3, 4, 5 |
-| `MaterialEnEVAYOpenFING/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/8086-parte-1.pdf` | Apunte oficial | Secciones 1, 2, 3, 4, 6 |
-| `MaterialEnEVAYOpenFING/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/8086-parte-2.pdf` | Apunte oficial | Secciones 3, 7, 9 |
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte1_Ensamblador_y_Memoria_2016.pdf` | Apunte oficial | Secciones 1, 3 |
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/cartillaIntel.pdf` | Cartilla de examen | Portada, Secciones 2, 4, 5, Anexo A |
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf` | Apunte oficial | Sección 9 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_14_microprocesador_8086_1.md` | Transcripción clase | Portada, Secciones 1, 2, 3 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_15_microprocesador_8086_2.md` | Transcripción clase | Secciones 3, 6, 7, 8 |
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Presentacion-practico7_2026.pdf` | Diapositiva docente | Sección 3 |
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/tips - resentacion-practico8.pptx.pdf` | Diapositiva docente | Secciones 7, 8 |
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Presentacion-practico10.pdf` | Diapositiva docente | Sección 9 |
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Practico07_2026.pdf` | Práctico oficial | Secciones 1, 3, 10 |
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Práctico 8.pdf` | Práctico oficial | Sección 10 |
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/taller07.pdf` | Taller oficial | Secciones 4, 10 |
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/taller08.pdf` | Taller oficial | Sección 10 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_08_microprocesador_8086.pdf` | Guía previa v2 | Portada y Secciones 1–10 |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 2, 3 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf` | Parcial oficial | Secciones 6, 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2023.pdf` | Parcial oficial | Sección 3 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` | Parcial oficial | Sección 8 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` | Parcial oficial | Sección 8 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` | Taller oficial | Sección 10 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2014/solExAC201412.pdf` | Examen oficial | Sección 10 |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Microprocesador_General_2011_v2.2.pdf` | Apunte oficial | Secciones 1, 3, 4, 5 |
+| `Material_Curso/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/8086-parte-1.pdf` | Apunte oficial | Secciones 1, 2, 3, 4, 6 |
+| `Material_Curso/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/8086-parte-2.pdf` | Apunte oficial | Secciones 3, 7, 9 |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte1_Ensamblador_y_Memoria_2016.pdf` | Apunte oficial | Secciones 1, 3 |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/cartillaIntel.pdf` | Cartilla de examen | Portada, Secciones 2, 4, 5, Anexo A |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf` | Apunte oficial | Sección 9 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_14_microprocesador_8086_1.md` | Transcripción clase | Portada, Secciones 1, 2, 3 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_15_microprocesador_8086_2.md` | Transcripción clase | Secciones 3, 6, 7, 8 |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/Presentacion-practico7_2026.pdf` | Diapositiva docente | Sección 3 |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/tips - resentacion-practico8.pptx.pdf` | Diapositiva docente | Secciones 7, 8 |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Presentacion-practico10.pdf` | Diapositiva docente | Sección 9 |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/Practico07_2026.pdf` | Práctico oficial | Secciones 1, 3, 10 |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/Práctico 8.pdf` | Práctico oficial | Sección 10 |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/taller07.pdf` | Taller oficial | Secciones 4, 10 |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/taller08.pdf` | Taller oficial | Sección 10 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_08_microprocesador_8086.pdf` | Guía previa v2 | Portada y Secciones 1–10 |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 2, 3 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf` | Parcial oficial | Secciones 6, 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2023.pdf` | Parcial oficial | Sección 3 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` | Parcial oficial | Sección 8 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` | Parcial oficial | Sección 8 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` | Taller oficial | Sección 10 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2014/solExAC201412.pdf` | Examen oficial | Sección 10 |
 | `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm` | Proyecto propio | Secciones 2, 4, 5, 6, 7, 8, 10 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_07/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de assembler 8086 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_08/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de recursión y pila en 8086 |
-| `MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 3 (pila, procedimientos y recursión en x86-64 como referencia) |
+| `Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_07/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de assembler 8086 |
+| `Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_08/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de recursión y pila en 8086 |
+| `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 3 (pila, procedimientos y recursión en x86-64 como referencia) |

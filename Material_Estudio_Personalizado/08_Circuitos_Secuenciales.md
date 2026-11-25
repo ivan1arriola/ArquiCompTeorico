@@ -7,17 +7,17 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_11_maquinas_de_estado_y_diseno_secuencial.md"
+  - "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_11_maquinas_de_estado_y_diseno_secuencial.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Temario/08_Circuitos_Secuenciales/Practico05-letra.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/08_Circuitos_Secuenciales/taller05.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/08_Circuitos_Secuenciales/presentacion-practico5.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_05/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Temario/08_Circuitos_Secuenciales/Practico05-letra.pdf"
+  - "Material_Curso/Temario/08_Circuitos_Secuenciales/taller05.pdf"
+  - "Material_Curso/Temario/08_Circuitos_Secuenciales/presentacion-practico5.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_05/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
 ---
 
 # 08 · Circuitos Secuenciales: Metodología y Síntesis
@@ -536,11 +536,11 @@ Contador módulo 10 (0..9, 4 FF D):         Contador módulo 6 (0..5, 3 FF D):
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf` | Apunte oficial | Secciones 1, 5, 6, 9 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md` | Transcripción clase | Portada, Secciones 1, 2, 5, 6, 8, 9 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_11_maquinas_de_estado_y_diseno_secuencial.md` | Transcripción clase | Portada, Secciones 3, 6, 8, 9 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf` | Guía previa v2 | Portada, Secciones 1–9, Anexo A |
+| `Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf` | Apunte oficial | Secciones 1, 5, 6, 9 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md` | Transcripción clase | Portada, Secciones 1, 2, 5, 6, 8, 9 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_11_maquinas_de_estado_y_diseno_secuencial.md` | Transcripción clase | Portada, Secciones 3, 6, 8, 9 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf` | Guía previa v2 | Portada, Secciones 1–9, Anexo A |
 | `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm` | Proyecto propio | Sección 7 |
-| `MaterialEnEVAYOpenFING/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía (Cap. 1, Sec. 1-7, págs. 29–37) | Portada, Sección 1 (tablas de excitación y ecuaciones de entrada) |
-| `MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía (Cap. 4, Sec. 4.3, págs. 420–424) | Portada, Sección 2 (actualización síncrona del estado en CPU `SEQ`) |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía (8.ª ed.) | Referencia complementaria de organización digital |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía (Cap. 1, Sec. 1-7, págs. 29–37) | Portada, Sección 1 (tablas de excitación y ecuaciones de entrada) |
+| `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía (Cap. 4, Sec. 4.3, págs. 420–424) | Portada, Sección 2 (actualización síncrona del estado en CPU `SEQ`) |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía (8.ª ed.) | Referencia complementaria de organización digital |

@@ -7,24 +7,24 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/14_Pipeline/Notas_18_Pipeline_2025_v4.3c.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_19_rendimiento_y_pipeline.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_23_pipeline.md"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_05_pipeline.pdf"
+  - "Material_Curso/Temario/14_Pipeline/Notas_18_Pipeline_2025_v4.3c.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_19_rendimiento_y_pipeline.md"
+  - "Material_Curso/OpenFING/Teorico_2014/2014_clase_23_pipeline.md"
+  - "Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_05_pipeline.pdf"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Temario/15_Superescalares/Practico12.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/15_Superescalares/Presentacion-practico12.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Resumenes_Estudiantes/2026_notas_teoricas_segundo_parcial.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2015.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2019.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2023.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExAC20130222.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Temario/15_Superescalares/Practico12.pdf"
+  - "Material_Curso/Temario/15_Superescalares/Presentacion-practico12.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Resumenes_Estudiantes/2026_notas_teoricas_segundo_parcial.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2015.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2019.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2023.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExAC20130222.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
 ---
 
 # 14 · Pipeline: Rendimiento, Etapas y Riesgos (*Hazards*)
@@ -624,7 +624,7 @@ d) Ley de Amdahl (f_mej = 0,50, SU_f = 2):
 
 ### 7.2 Riesgos estructurales en MIPS y modelo `F-D-R-E-W` — *Segundo parcial 2023 · Preg. 2 y Parcial 2015 · Preg. 4*
 
-> **Fuente:** `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2023.pdf` (pág. PDF 3) y `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2015.pdf` (pág. PDF 2).
+> **Fuente:** `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2023.pdf` (pág. PDF 3) y `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2015.pdf` (pág. PDF 2).
 
 **Enunciado (Segundo parcial 2023 · Pregunta 2):** *¿Qué es un hazard estructural? Indique dos ejemplos y cómo podría resolverse uno de ellos.*
 **Enunciado relacionado (Parcial 2015 · Pregunta 4):** *Describa el hazard estructural y explique cómo se resuelve su ocurrencia entre las etapas de Fetch y Read.*
@@ -648,7 +648,7 @@ inst 4                   IF   ID   EX   MEM  WB
 
 ### 7.3 Dependencia `RAW` y adelantamiento (*Forwarding*) — *Segundo parcial 2025 · Preg. 2 y Parcial 2019 · Preg. 2*
 
-> **Fuente:** `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` (págs. PDF 3–4) y `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2019.pdf` (págs. PDF 1–2).
+> **Fuente:** `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` (págs. PDF 3–4) y `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2019.pdf` (págs. PDF 1–2).
 
 **Enunciado (Segundo parcial 2025 · Pregunta 2):**
 *a) En el contexto de un procesador con pipeline, explique qué es una dependencia de datos RAW.*
@@ -678,7 +678,7 @@ j: sub r4, r1, r5         IF   ID!  EX   MEM  WB <- sin forwarding lee r1 viejo 
 
 ### 7.4 Traza completa de 5 instrucciones MIPS (`ADD`, `LB`, `OR`, `ADDU`, `AND`) — *Examen 22/02/2013 · Preg. 3*
 
-> **Fuente:** `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExAC20130222.pdf` (págs. PDF 1 y 4), contrastado con análisis propio de *forwarding* y *load-use*.
+> **Fuente:** `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExAC20130222.pdf` (págs. PDF 1 y 4), contrastado con análisis propio de *forwarding* y *load-use*.
 
 **Enunciado (Examen 22/02/2013 · Pregunta 3):** *Considere el pipeline del procesador MIPS visto en clase (`IF`, `ID`, `EX`, `MEM`, `WB`):*
 
@@ -735,7 +735,7 @@ Total con forwarding: 9 ciclos (ahorra 6 ciclos respecto de la solución sin for
 
 ### 7.5 Riesgos de control y predicción de saltos — *Segundo parcial 2022 · Preg. 2, Segundo parcial 2024 · Preg. 2 y Taller 2024 · Preg. 3*
 
-> **Fuente:** `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf` (págs. PDF 3–4), `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` (págs. PDF 4–5) y `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` (pág. PDF 1, Preg. 3 de Febrero 2015).
+> **Fuente:** `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf` (págs. PDF 3–4), `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` (págs. PDF 4–5) y `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` (pág. PDF 1, Preg. 3 de Febrero 2015).
 
 - **Segundo parcial 2022 · Pregunta 2:** *Explique qué es un hazard de control. Describa dos posibles técnicas para mitigarlos.*
   - **Respuesta oficial:** Es el riesgo provocado por instrucciones de salto (condicionales o incondicionales) u otras modificaciones de `PC`/`IP`: `IF` asume que la próxima instrucción es la siguiente en memoria, y cuando el salto se toma deben descartarse las instrucciones ya cargadas en etapas tempranas e iniciar un nuevo *fetch* en el destino. Técnicas válidas: **prefetch del destino** (buscar simultáneamente la siguiente y el destino, descartando la incorrecta) y **múltiples flujos** (duplicar etapas hasta la de decisión y vaciar luego el flujo no tomado), así como **salto demorado** o **predicción de saltos**.
@@ -748,7 +748,7 @@ Total con forwarding: 9 ciclos (ahorra 6 ciclos respecto de la solución sin for
 
 ### 7.6 Antidependencia `WAR` y límite del *pipeline* en orden — *Segundo parcial 2024 · Preg. 4*
 
-> **Fuente:** `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` (pág. PDF 5).
+> **Fuente:** `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` (pág. PDF 5).
 
 **Enunciado:** *a) Presente un ejemplo en MIPS de hazard WAR. Justifique. b) Explique la técnica de register renaming y por qué soluciona este tipo de hazards.*
 
@@ -767,7 +767,7 @@ Se produce un riesgo **WAR** si la segunda instrucción escribe `r2` antes de qu
 
 ### 7.7 Guía de preguntas del *Práctico 12 (2025)*, errores frecuentes y autoevaluación
 
-> **Fuente:** `MaterialEnEVAYOpenFING/Temario/15_Superescalares/Practico12.pdf` (pág. PDF 1), `MaterialEnEVAYOpenFING/Temario/15_Superescalares/Presentacion-practico12.pdf` (págs. PDF 1–5) y `2026_guia_p2_05_pipeline.pdf` (pág. 9).
+> **Fuente:** `Material_Curso/Temario/15_Superescalares/Practico12.pdf` (pág. PDF 1), `Material_Curso/Temario/15_Superescalares/Presentacion-practico12.pdf` (págs. PDF 1–5) y `2026_guia_p2_05_pipeline.pdf` (pág. 9).
 
 | Pregunta del *Práctico 12 (2025)* (parte Pipeline) | Puntos obligatorios en la respuesta | Sección de referencia |
 |---|---|---|
@@ -829,20 +829,20 @@ Se produce un riesgo **WAR** si la segunda instrucción escribe `r2` antes de qu
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/14_Pipeline/Notas_18_Pipeline_2025_v4.3c.pdf` | Apunte oficial | Secciones 1, 2, 3, 4, 5, 6, Anexo A |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_19_rendimiento_y_pipeline.md` | Transcripción clase | Portada, Secciones 1, 2, 3, 4, 5, 6, 7 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_23_pipeline.md` | Transcripción clase | Portada, Secciones 2, 3, 4, 5, 6 |
-| `MaterialEnEVAYOpenFING/Temario/15_Superescalares/Practico12.pdf` | Práctico oficial | Portada, Sección 7 |
-| `MaterialEnEVAYOpenFING/Temario/15_Superescalares/Presentacion-practico12.pdf` | Diapositiva docente | Portada, Sección 7 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_05_pipeline.pdf` | Guía previa v2 | Portada, Secciones 1–7, Anexo A |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Resumenes_Estudiantes/2026_notas_teoricas_segundo_parcial.pdf` | Resumen general | Portada (contraste temático Cap. 9) |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 1, 2, 3, 5, 6, 7, Anexo A |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2015.pdf` | Parcial oficial | Secciones 4, 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2019.pdf` | Parcial oficial | Secciones 5, 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf` | Parcial oficial | Secciones 6, 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2023.pdf` | Parcial oficial | Secciones 4, 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` | Parcial oficial | Secciones 5, 6, 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` | Taller oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` | Parcial oficial | Secciones 5, 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExAC20130222.pdf` | Examen oficial | Secciones 5, 7 |
-| `MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 4 sec. 4.4–4.5 (Pipelining y Pipeline Hazards) |
+| `Material_Curso/Temario/14_Pipeline/Notas_18_Pipeline_2025_v4.3c.pdf` | Apunte oficial | Secciones 1, 2, 3, 4, 5, 6, Anexo A |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_19_rendimiento_y_pipeline.md` | Transcripción clase | Portada, Secciones 1, 2, 3, 4, 5, 6, 7 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_23_pipeline.md` | Transcripción clase | Portada, Secciones 2, 3, 4, 5, 6 |
+| `Material_Curso/Temario/15_Superescalares/Practico12.pdf` | Práctico oficial | Portada, Sección 7 |
+| `Material_Curso/Temario/15_Superescalares/Presentacion-practico12.pdf` | Diapositiva docente | Portada, Sección 7 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_05_pipeline.pdf` | Guía previa v2 | Portada, Secciones 1–7, Anexo A |
+| `Material_Curso/Material_Complementario_No_Oficial/Resumenes_Estudiantes/2026_notas_teoricas_segundo_parcial.pdf` | Resumen general | Portada (contraste temático Cap. 9) |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 1, 2, 3, 5, 6, 7, Anexo A |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2015.pdf` | Parcial oficial | Secciones 4, 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2019.pdf` | Parcial oficial | Secciones 5, 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf` | Parcial oficial | Secciones 6, 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2023.pdf` | Parcial oficial | Secciones 4, 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` | Parcial oficial | Secciones 5, 6, 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` | Taller oficial | Sección 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` | Parcial oficial | Secciones 5, 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExAC20130222.pdf` | Examen oficial | Secciones 5, 7 |
+| `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 4 sec. 4.4–4.5 (Pipelining y Pipeline Hazards) |

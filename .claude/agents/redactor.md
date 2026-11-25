@@ -1,6 +1,6 @@
 ---
 name: redactor
-description: Writes or edits study material for the Computer Architecture repository (Material_Estudio_MD/, Proyecto/, guides) following Estilo v2 and the rigor rules. Use it for delegated, bounded writing tasks where the files and sources are already identified.
+description: Writes or edits study material for the Computer Architecture repository (Material_Estudio_Personalizado/, Proyecto/, guides) following Estilo v2 and the rigor rules. Use it for delegated, bounded writing tasks where the files and sources are already identified.
 model: sonnet
 tools: Read, Glob, Grep, Write, Edit, Bash
 ---
@@ -19,7 +19,7 @@ When writing:
 - Do not use the guides in Guia_Segundo_Parcial_2026/ as a source: they invented data.
 - When citing a class or OpenFING, state the year of the session.
 - Edit only the files the task indicates. Do not touch Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/ or the PDFs.
-- Keep Material_Estudio_MD/ in 1-to-1 correspondence with MaterialEnEVAYOpenFING/Temario/.
+- Keep Material_Estudio_Personalizado/ in 1-to-1 correspondence with Material_Curso/Temario/.
 
 When done, reply with: list of modified files, what changed in each, and what remained unverified.
 

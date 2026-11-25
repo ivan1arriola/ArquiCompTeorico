@@ -7,30 +7,30 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Notas_16_Interrupciones_2026_v4.6.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_16_entrada_y_salida.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_17_interrupciones_1.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_18_interrupciones_2.md"
+  - "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf"
+  - "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_16_Interrupciones_2026_v4.6.pdf"
+  - "Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_16_entrada_y_salida.md"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_17_interrupciones_1.md"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_18_interrupciones_2.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_04_entrada_salida_e_interrupciones.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Letra-Interrupciones.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Practico10.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/taller09.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/taller10.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Ejercicio PropelLED-letra.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Ejercicio PropelLED.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/presentacion-practico9 (1).pdf"
-  - "MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Presentacion-practico10.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_04_entrada_salida_e_interrupciones.pdf"
+  - "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Letra-Interrupciones.pdf"
+  - "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Practico10.pdf"
+  - "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/taller09.pdf"
+  - "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/taller10.pdf"
+  - "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Ejercicio PropelLED-letra.pdf"
+  - "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Ejercicio PropelLED.pdf"
+  - "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/presentacion-practico9 (1).pdf"
+  - "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Presentacion-practico10.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
   - "Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_09/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_10/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_09/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_10/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
 ---
 
 # 12 · Entrada/Salida, Interrupciones y Acceso Directo a Memoria
@@ -1261,27 +1261,27 @@ Regla general: Direccion fisica = CS * 16 + IP  |  Entrada en IVT = 4 * id (en d
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf` | Apunte oficial | Secciones 1, 2, Anexo A |
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Notas_16_Interrupciones_2026_v4.6.pdf` | Apunte oficial | Secciones 3, 4, 5, 6, Anexo A |
-| `MaterialEnEVAYOpenFING/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf` | Apunte oficial | Secciones 2, 3, 6, Anexo A |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_16_entrada_y_salida.md` | Transcripción clase | Portada, Secciones 1, 2 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_17_interrupciones_1.md` | Transcripción clase | Portada, Secciones 3, 4, 5 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_18_interrupciones_2.md` | Transcripción clase | Portada, Secciones 2, 4, 5, 6, 7 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_04_entrada_salida_e_interrupciones.pdf` | Guía previa v2 | Portada, Secciones 1–8, Anexos |
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Letra-Interrupciones.pdf` | Práctico oficial | Secciones 2, 6 |
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Practico10.pdf` | Práctico oficial | Sección 8 |
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/taller09.pdf` | Taller oficial | Sección 8 |
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/taller10.pdf` | Taller oficial | Sección 8 |
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Ejercicio PropelLED-letra.pdf` | Ejercicio oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Ejercicio PropelLED.pdf` | Solución oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/presentacion-practico9 (1).pdf` | Diapositiva docente | Sección 6 |
-| `MaterialEnEVAYOpenFING/Temario/12_Entrada_Salida_e_Interrupciones/Presentacion-practico10.pdf` | Diapositiva docente | Sección 6, Sección 8 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` | Parcial oficial | Secciones 5, 8 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` | Parcial oficial | Secciones 2, 3, 5, 8 |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 1, 3, 5 |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf` | Apunte oficial | Secciones 1, 2, Anexo A |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_16_Interrupciones_2026_v4.6.pdf` | Apunte oficial | Secciones 3, 4, 5, 6, Anexo A |
+| `Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf` | Apunte oficial | Secciones 2, 3, 6, Anexo A |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_16_entrada_y_salida.md` | Transcripción clase | Portada, Secciones 1, 2 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_17_interrupciones_1.md` | Transcripción clase | Portada, Secciones 3, 4, 5 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_18_interrupciones_2.md` | Transcripción clase | Portada, Secciones 2, 4, 5, 6, 7 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_04_entrada_salida_e_interrupciones.pdf` | Guía previa v2 | Portada, Secciones 1–8, Anexos |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Letra-Interrupciones.pdf` | Práctico oficial | Secciones 2, 6 |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Practico10.pdf` | Práctico oficial | Sección 8 |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/taller09.pdf` | Taller oficial | Sección 8 |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/taller10.pdf` | Taller oficial | Sección 8 |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Ejercicio PropelLED-letra.pdf` | Ejercicio oficial | Sección 7 |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Ejercicio PropelLED.pdf` | Solución oficial | Sección 7 |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/presentacion-practico9 (1).pdf` | Diapositiva docente | Sección 6 |
+| `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Presentacion-practico10.pdf` | Diapositiva docente | Sección 6, Sección 8 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` | Parcial oficial | Secciones 5, 8 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` | Parcial oficial | Secciones 2, 3, 5, 8 |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 1, 3, 5 |
 | `Laboratorio1/Documentacion/CONCEPTOS_DE_8086.md` | Documentación Lab 1 | Sección 6 |
 | `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm` | Proyecto propio | Sección 6 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_09/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de E/S e interrupciones |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_10/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de interrupciones en 8086 |
-| `MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Secciones 2, 4 (Cap. 8.1 Excepciones y Cap. 10 E/S de sistema) |
-| `MaterialEnEVAYOpenFING/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Secciones 2, 3, 5 (Cap. 11: Strobe/Handshaking, Prioridad e I/O, DMA) |
+| `Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_09/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de E/S e interrupciones |
+| `Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_10/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de interrupciones en 8086 |
+| `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Secciones 2, 4 (Cap. 8.1 Excepciones y Cap. 10 E/S de sistema) |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Secciones 2, 3, 5 (Cap. 11: Strobe/Handshaking, Prioridad e I/O, DMA) |

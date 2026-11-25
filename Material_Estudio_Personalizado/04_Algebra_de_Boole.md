@@ -7,16 +7,16 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_05_algebra_de_boole.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_06_circuitos_combinatorios_1.md"
+  - "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_05_algebra_de_boole.md"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_06_circuitos_combinatorios_1.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Temario/05_Circuitos_Combinatorios/Practico03.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/05_Circuitos_Combinatorios/taller03.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Practico_2020/2020_practico_03_ej04_ej07_ej11.md"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_03/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Temario/05_Circuitos_Combinatorios/Practico03.pdf"
+  - "Material_Curso/Temario/05_Circuitos_Combinatorios/taller03.pdf"
+  - "Material_Curso/OpenFING/Practico_2020/2020_practico_03_ej04_ej07_ej11.md"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_03/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
 ---
 
 # 04 · Álgebra de Boole, Formas Canónicas y Karnaugh
@@ -457,7 +457,7 @@ Expresión mínima en 2 niveles:  f(x,y,z,w,t) = y·t + x'·y'·t' + x·w'·t + 
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf` | Apunte oficial | Portada, Secciones 1, 2, 3, 8, Anexo A |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_05_algebra_de_boole.md` | Transcripción clase | Portada, Secciones 1, 2, 3 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_06_circuitos_combinatorios_1.md` | Transcripción clase | Portada, Secciones 3, 4, 5 |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 1, 3, 4, 5, 6, Anexo A |
+| `Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf` | Apunte oficial | Portada, Secciones 1, 2, 3, 8, Anexo A |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_05_algebra_de_boole.md` | Transcripción clase | Portada, Secciones 1, 2, 3 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_06_circuitos_combinatorios_1.md` | Transcripción clase | Portada, Secciones 3, 4, 5 |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 1, 3, 4, 5, 6, Anexo A |

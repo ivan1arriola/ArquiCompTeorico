@@ -7,31 +7,31 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_20_jerarquia_de_memoria.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_24_jerarquia_de_memoria.md"
+  - "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_20_jerarquia_de_memoria.md"
+  - "Material_Curso/OpenFING/Teorico_2014/2014_clase_24_jerarquia_de_memoria.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Temario/13_Jerarquia_de_Memoria/Practico11_2026.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/13_Jerarquia_de_Memoria/taller11.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/13_Jerarquia_de_Memoria/presentacion-practico11.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_07_jerarquia_de_memoria.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2011.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2012.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2014.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2015.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2016.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2017.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2018.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2020.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2021.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf"
+  - "Material_Curso/Temario/13_Jerarquia_de_Memoria/Practico11_2026.pdf"
+  - "Material_Curso/Temario/13_Jerarquia_de_Memoria/taller11.pdf"
+  - "Material_Curso/Temario/13_Jerarquia_de_Memoria/presentacion-practico11.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_07_jerarquia_de_memoria.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2011.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2012.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2014.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2015.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2016.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2017.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2018.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2020.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2021.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf"
   - "Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_11/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_11/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
 ---
 
 # 13 · Jerarquía de Memoria, Caché, Coherencia y Memoria Virtual
@@ -215,7 +215,7 @@ Ejemplo 2 (T09_2026_apunte_cap19 pág. PDF 7, T_recuperacion = 3 * T_acceso):
 
 ### Construcción modular de bancos de memoria `RAM` (`T09_2026_apunte_cap19` + `2026_guia_p2_07` pág. 10)
 
-> **Fuente:** Esquema clásico de clase y notas (`Clase 20 (2022)`, `2026_guia_p2_07_jerarquia_de_memoria.pdf` pág. 10), integrado con `MaterialEnEVAYOpenFING/Temario/06_Memorias/Notas_09_Memorias_RAM_2026_v5.pdf` (bancos de memoria).
+> **Fuente:** Esquema clásico de clase y notas (`Clase 20 (2022)`, `2026_guia_p2_07_jerarquia_de_memoria.pdf` pág. 10), integrado con `Material_Curso/Temario/06_Memorias/Notas_09_Memorias_RAM_2026_v5.pdf` (bancos de memoria).
 
 ```text
 Objetivo: armar banco de 8K x 8 bits usando chips de 2K x 8 bits.
@@ -566,7 +566,7 @@ flowchart TD
 > - **RAM**: memoria principal
 > - **WB / WT**: *write-back* / *write-through*
 
-> **Fuente (talleres, prácticos y parciales oficiales):** `T09_2026_taller_11_memoria_cache.pdf` (pág. 1), `T09_2026_diapo_practico_11_jerarquia_memoria.pdf` (págs. PDF 9–10), `T09_2026_practico_11_jerarquia_memoria.pdf` (págs. 1–2), `2026_guia_p2_07_jerarquia_de_memoria.pdf` (págs. 8, 11–13) y parciales `2011`–`2025` en `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/`. *(Donde el taller o práctico no publica solución oficial, se indica "Resolución propia verificada con el método del curso").*
+> **Fuente (talleres, prácticos y parciales oficiales):** `T09_2026_taller_11_memoria_cache.pdf` (pág. 1), `T09_2026_diapo_practico_11_jerarquia_memoria.pdf` (págs. PDF 9–10), `T09_2026_practico_11_jerarquia_memoria.pdf` (págs. 1–2), `2026_guia_p2_07_jerarquia_de_memoria.pdf` (págs. 8, 11–13) y parciales `2011`–`2025` en `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/`. *(Donde el taller o práctico no publica solución oficial, se indica "Resolución propia verificada con el método del curso").*
 
 ### 7.1 Taller 11 (2026) · Ejercicios 1 y 2 completos — *Resolución propia verificada*
 
@@ -879,27 +879,27 @@ Reemplazo: misma LÍNEA (bits 13..5), distinto TAG (modificar bit 14 = +0x4000):
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf` | Apunte oficial (Cap. 19) | Secciones 1, 2, 3, 4, 5 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_20_jerarquia_de_memoria.md` | Transcripción `Clase 20 (2022)` | Portada, Secciones 1, 2, 3, 4, 5, 6 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_24_jerarquia_de_memoria.md` | Transcripción `Clase 24 (2014)` | Secciones 1, 2, 3, 5, 6 |
-| `MaterialEnEVAYOpenFING/Temario/13_Jerarquia_de_Memoria/Practico11_2026.pdf` | Práctico oficial 11 | Secciones 3, 7, 8 |
-| `MaterialEnEVAYOpenFING/Temario/13_Jerarquia_de_Memoria/taller11.pdf` | Taller oficial 11 | Secciones 7, 8 |
-| `MaterialEnEVAYOpenFING/Temario/13_Jerarquia_de_Memoria/presentacion-practico11.pdf` | Diapositivas Práctico 11 | Sección 7 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_07_jerarquia_de_memoria.pdf` | Guía previa v2 | Portada, Secciones 1–4, 7, 8 |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía (Caps. 4, 8, 17) | Secciones 4, 5, 6 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2011.pdf` | Parcial oficial | Secciones 3, 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2012.pdf` | Parcial oficial | Secciones 3, 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2014.pdf` | Parcial oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2015.pdf` | Parcial oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2016.pdf` | Parcial oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2017.pdf` | Parcial oficial | Secciones 3, 8 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2018.pdf` | Parcial oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2020.pdf` | Parcial oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2021.pdf` | Parcial oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf` | Parcial oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` | Parcial oficial | Sección 4 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` | Taller oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` | Parcial oficial | Sección 1 |
+| `Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf` | Apunte oficial (Cap. 19) | Secciones 1, 2, 3, 4, 5 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_20_jerarquia_de_memoria.md` | Transcripción `Clase 20 (2022)` | Portada, Secciones 1, 2, 3, 4, 5, 6 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_24_jerarquia_de_memoria.md` | Transcripción `Clase 24 (2014)` | Secciones 1, 2, 3, 5, 6 |
+| `Material_Curso/Temario/13_Jerarquia_de_Memoria/Practico11_2026.pdf` | Práctico oficial 11 | Secciones 3, 7, 8 |
+| `Material_Curso/Temario/13_Jerarquia_de_Memoria/taller11.pdf` | Taller oficial 11 | Secciones 7, 8 |
+| `Material_Curso/Temario/13_Jerarquia_de_Memoria/presentacion-practico11.pdf` | Diapositivas Práctico 11 | Sección 7 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_07_jerarquia_de_memoria.pdf` | Guía previa v2 | Portada, Secciones 1–4, 7, 8 |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía (Caps. 4, 8, 17) | Secciones 4, 5, 6 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2011.pdf` | Parcial oficial | Secciones 3, 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2012.pdf` | Parcial oficial | Secciones 3, 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2014.pdf` | Parcial oficial | Sección 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2015.pdf` | Parcial oficial | Sección 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2016.pdf` | Parcial oficial | Sección 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2017.pdf` | Parcial oficial | Secciones 3, 8 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2018.pdf` | Parcial oficial | Sección 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2020.pdf` | Parcial oficial | Sección 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2021.pdf` | Parcial oficial | Sección 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solSegundoParcial2022.pdf` | Parcial oficial | Sección 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` | Parcial oficial | Sección 4 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` | Taller oficial | Sección 7 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` | Parcial oficial | Sección 1 |
 | `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm` | Proyecto propio (MOAB) | Sección 1 (`Laboratorio1/Documentacion/ARQUITECTURA_DEL_PROGRAMA.md`) |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_11/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de jerarquía de memoria (edición 2023; contrastar con 2026) |
-| `MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 6 (The Memory Hierarchy) y Cap. 9 (Virtual Memory) |
+| `Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_11/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de jerarquía de memoria (edición 2023; contrastar con 2026) |
+| `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 6 (The Memory Hierarchy) y Cap. 9 (Virtual Memory) |

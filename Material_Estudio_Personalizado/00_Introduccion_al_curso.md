@@ -7,19 +7,19 @@ estilo: "v2"
 estado: "revisado 2026-11-25"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/General/programa-arqcomp-2024_vigente.pdf (transcripción: programa-arqcomp-2024_vigente.md)"
-  - "MaterialEnEVAYOpenFING/General/preguntas_frecuentes_entre_version_anterior_y_vigente.md"
-  - "MaterialEnEVAYOpenFING/General/formato_clases_2026.md"
-  - "MaterialEnEVAYOpenFING/General/cronograma_2026.md"
-  - "MaterialEnEVAYOpenFING/General/ObjetivosdeaprendizajeArquitectura2026.md (y .pdf)"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_01_presentacion_e_introduccion.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_01_introduccion.md"
-  - "MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf"
+  - "Material_Curso/General/programa-arqcomp-2024_vigente.pdf (transcripción: programa-arqcomp-2024_vigente.md)"
+  - "Material_Curso/General/preguntas_frecuentes_entre_version_anterior_y_vigente.md"
+  - "Material_Curso/General/formato_clases_2026.md"
+  - "Material_Curso/General/cronograma_2026.md"
+  - "Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.md (y .pdf)"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_01_presentacion_e_introduccion.md"
+  - "Material_Curso/OpenFING/Teorico_2014/2014_clase_01_introduccion.md"
+  - "Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf (Cap. 1 y Cap. 2)"
-  - "MaterialEnEVAYOpenFING/Bibliografia/README_bibliografia.md"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2025/solExAC202512.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf (Cap. 1 y Cap. 2)"
+  - "Material_Curso/Bibliografia/README_bibliografia.md"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2025/solExAC202512.pdf"
 nota_de_alcance: "El tema 00 no tiene Notas de Teórico propias. Las fuentes base son el programa vigente, los documentos de General/ y las clases 01 (2022) y 01 (2014)."
 ---
 
@@ -34,7 +34,7 @@ nota_de_alcance: "El tema 00 no tiene Notas de Teórico propias. Las fuentes bas
 1. Saber cómo funciona y cómo se evalúa el curso (Sección 1).
 2. Tener a mano la historia que se cuenta en las clases de introducción (Sección 3) y un anticipo de la pregunta de examen que sí sale de este tema: la diferencia entre Arquitectura y Organización (Sección 4).
 
-> **Fuente (a, oficial):** `MaterialEnEVAYOpenFING/General/programa-arqcomp-2024_vigente.pdf` (transcripción en `programa-arqcomp-2024_vigente.md`), pág. PDF 4 (temario). La carpeta `MaterialEnEVAYOpenFING/Temario/00_Introducción_al_curso/` solo contiene `introducci_n.md`, que es una lista de enlaces: no hay Notas de Teórico para este tema.
+> **Fuente (a, oficial):** `Material_Curso/General/programa-arqcomp-2024_vigente.pdf` (transcripción en `programa-arqcomp-2024_vigente.md`), pág. PDF 4 (temario). La carpeta `Material_Curso/Temario/00_Introducción_al_curso/` solo contiene `introducci_n.md`, que es una lista de enlaces: no hay Notas de Teórico para este tema.
 
 ### Objetivos de aprendizaje
 
@@ -45,14 +45,14 @@ El documento de objetivos 2026 **no tiene un bloque "Introducción"**: no hay ob
 | "Explicar la diferencia entre Arquitectura y Organización de una computadora. Identificar qué elementos y características de una CPU son definidos a nivel de Arquitectura y cuáles a nivel de Organización." | [Comprender] |
 | "Detallar los bloques constructivos de la Arquitectura Von Neumann." | [Recordar] |
 
-> **Fuente (a, oficial):** `MaterialEnEVAYOpenFING/General/ObjetivosdeaprendizajeArquitectura2026.md` (transcripción de `ObjetivosdeaprendizajeArquitectura2026.pdf`), pág. PDF 3, bloque "Arquitectura Von Neumann [Uso] y Organización de CPU [Familiaridad]". Los mismos dos objetivos figuran como objetivos específicos del programa vigente, pág. PDF 2.
+> **Fuente (a, oficial):** `Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.md` (transcripción de `ObjetivosdeaprendizajeArquitectura2026.pdf`), pág. PDF 3, bloque "Arquitectura Von Neumann [Uso] y Organización de CPU [Familiaridad]". Los mismos dos objetivos figuran como objetivos específicos del programa vigente, pág. PDF 2.
 
 ### Qué se evalúa
 
 | Contenido | Qué se encontró | Fuente |
 |---|---|---|
-| Historia de las computadoras | **Nunca se preguntó** entre 2011 y 2026 en los parciales y exámenes con letra y solución del repositorio. El índice oficial por temas no tiene una fila para Introducción. | `MaterialEnEVAYOpenFING/Pruebas_anteriores/indice_por_temas_parciales_examenes.md`; revisión del explorador de 2026-11-25 sobre exámenes y parciales de 2011 a 2026 (no repetí la revisión completa). |
-| Arquitectura frente a Organización | Preguntada en el **examen de diciembre de 2013, Pregunta 3** (con solución oficial). | `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf`, págs. 1–2. |
+| Historia de las computadoras | **Nunca se preguntó** entre 2011 y 2026 en los parciales y exámenes con letra y solución del repositorio. El índice oficial por temas no tiene una fila para Introducción. | `Material_Curso/Pruebas_anteriores/indice_por_temas_parciales_examenes.md`; revisión del explorador de 2026-11-25 sobre exámenes y parciales de 2011 a 2026 (no repetí la revisión completa). |
+| Arquitectura frente a Organización | Preguntada en el **examen de diciembre de 2013, Pregunta 3** (con solución oficial). | `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf`, págs. 1–2. |
 | Bloques de von Neumann y qué caracteriza a una arquitectura von Neumann | Aparece en varios exámenes y parciales. Es contenido de los módulos 09 y 10; acá solo se listan como referencia cruzada (Parte III). | Ver Parte III. |
 | Cómo funciona y se aprueba el curso | No se pregunta: es información para organizarse. | Sección 1. |
 
@@ -77,7 +77,7 @@ El documento de objetivos 2026 **no tiene un bloque "Introducción"**: no hay ob
 | Bibliografía | Ver Sección 2. | 5 |
 | Cronograma tentativo | Semana 1: "Introducción y Sistemas de Numeración (2hrs) / Códigos y Errores y Representación Interna de Datos (2 hrs)". | 6 |
 
-> **Fuente (a, oficial):** `MaterialEnEVAYOpenFING/General/programa-arqcomp-2024_vigente.md` (transcripción de `programa-arqcomp-2024_vigente.pdf`), págs. PDF indicadas. Verifiqué contra la imagen del PDF la pág. 6; las demás páginas las tomé de la transcripción del repositorio, que advierte que ante cualquier duda manda el PDF.
+> **Fuente (a, oficial):** `Material_Curso/General/programa-arqcomp-2024_vigente.md` (transcripción de `programa-arqcomp-2024_vigente.pdf`), págs. PDF indicadas. Verifiqué contra la imagen del PDF la pág. 6; las demás páginas las tomé de la transcripción del repositorio, que advierte que ante cualquier duda manda el PDF.
 
 ### 1.2 Evaluación y aprobación en 2026
 
@@ -96,7 +96,7 @@ El documento de objetivos 2026 **no tiene un bloque "Introducción"**: no hay ob
 | Cartilla del 8086 | Se entrega en parcial y examen. | Preguntas frecuentes. |
 | MIC-1 | Puede salir "en la parte conceptual" (como ejemplo de micro-arquitectura y de elementos de la organización de una CPU); no va el detalle de micro-instrucciones ni del micro-assembler. | Preguntas frecuentes. |
 
-> **Fuente (a, oficial):** `MaterialEnEVAYOpenFING/General/preguntas_frecuentes_entre_version_anterior_y_vigente.md` (última modificación indicada en el documento: 11 de septiembre de 2026) y `MaterialEnEVAYOpenFING/General/programa-arqcomp-2024_vigente.md`, pág. PDF 6 (modalidad y procedimiento de evaluación) y pág. PDF 7 (calidad de libre).
+> **Fuente (a, oficial):** `Material_Curso/General/preguntas_frecuentes_entre_version_anterior_y_vigente.md` (última modificación indicada en el documento: 11 de septiembre de 2026) y `Material_Curso/General/programa-arqcomp-2024_vigente.md`, pág. PDF 6 (modalidad y procedimiento de evaluación) y pág. PDF 7 (calidad de libre).
 
 **Discrepancias entre los documentos del curso.** Las cito las dos y hago valer la más reciente.
 
@@ -116,7 +116,7 @@ El documento de objetivos 2026 **no tiene un bloque "Introducción"**: no hay ob
 | Asistencia | No es obligatoria ni se controla; es "altamente recomendable". |
 | Semana 03/08 a 07/08 de 2026 | Notas sobre Sistemas de numeración y sobre Códigos y errores; Clase 1 y Clase 2 de OpenFING (2022); Práctico 0 y Taller 0 de Sistemas de Numeración. |
 
-> **Fuente (a, oficial):** `MaterialEnEVAYOpenFING/General/formato_clases_2026.md`; `MaterialEnEVAYOpenFING/General/preguntas_frecuentes_entre_version_anterior_y_vigente.md` (respuestas sobre actividades semanales y asistencia); `MaterialEnEVAYOpenFING/General/cronograma_2026.md` (fila "03/08 - 07/08").
+> **Fuente (a, oficial):** `Material_Curso/General/formato_clases_2026.md`; `Material_Curso/General/preguntas_frecuentes_entre_version_anterior_y_vigente.md` (respuestas sobre actividades semanales y asistencia); `Material_Curso/General/cronograma_2026.md` (fila "03/08 - 07/08").
 
 ### 1.4 Lo que dijeron las clases de presentación: 2014, 2022 y 2026
 
@@ -137,7 +137,7 @@ Lo que dicen las dos clases sobre cómo se corrige y cómo prepararse:
 - **Taller y práctico en la clase de 2022.** Si hay que elegir por horario, el docente recomienda el práctico y el taller antes que el teórico (`p005`, `00:20:07–00:25:08`).
 - **Dos temas "tramposos" según la Clase 01 (2014):** representación interna de datos e interrupciones (`p002`, `00:05:19–00:10:18`).
 
-> **Fuente (a, oficial; transcripciones de clase):** `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_01_presentacion_e_introduccion.md` (`p001`–`p007`, `00:00:00–00:35:11`) y `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_01_introduccion.md` (`p001`–`p008`, `00:00:19–00:40:42`). Trabajé sobre las transcripciones, no sobre los videos.
+> **Fuente (a, oficial; transcripciones de clase):** `Material_Curso/OpenFING/Teorico_2022/2022_clase_01_presentacion_e_introduccion.md` (`p001`–`p007`, `00:00:00–00:35:11`) y `Material_Curso/OpenFING/Teorico_2014/2014_clase_01_introduccion.md` (`p001`–`p008`, `00:00:19–00:40:42`). Trabajé sobre las transcripciones, no sobre los videos.
 
 ### 1.5 Enfoque del curso
 
@@ -165,13 +165,13 @@ La Clase 01 (2014) enumera los mismos tres objetivos y agrega la distinción ent
 | **Complementaria** | (3) Bryant, Randal; O'Hallaron, David (2015). *Computer Systems: A Programmer's Perspective*, 3/E. | Sí. |
 | **Complementaria** | (4) Mano, M. Morris (1993). *Computer System Architecture*, 3/E. | Para "Introducción", el programa lista `(2, 3)`; Mano figura en otros temas. |
 
-> **Fuente (a, oficial):** `MaterialEnEVAYOpenFING/General/programa-arqcomp-2024_vigente.md`, pág. PDF 5 (sección 6, Bibliografía y tabla por tema). Hennessy y Patterson **no** figuran en el programa.
+> **Fuente (a, oficial):** `Material_Curso/General/programa-arqcomp-2024_vigente.md`, pág. PDF 5 (sección 6, Bibliografía y tabla por tema). Hennessy y Patterson **no** figuran en el programa.
 
-Para saber qué capítulo de cada libro corresponde a cada módulo, usar `MaterialEnEVAYOpenFING/Bibliografia/README_bibliografia.md`. Para el módulo 00 indica: Stallings Cap. 1 (*Introduction*, pág. impresa 8) y Cap. 2 (*Computer Evolution*, pág. impresa 16); Bryant y O'Hallaron Cap. 1 (pág. 37); Mano sec. 1-1 (pág. 1). En Stallings, la página del visor PDF es aproximadamente la impresa + 23.
+Para saber qué capítulo de cada libro corresponde a cada módulo, usar `Material_Curso/Bibliografia/README_bibliografia.md`. Para el módulo 00 indica: Stallings Cap. 1 (*Introduction*, pág. impresa 8) y Cap. 2 (*Computer Evolution*, pág. impresa 16); Bryant y O'Hallaron Cap. 1 (pág. 37); Mano sec. 1-1 (pág. 1). En Stallings, la página del visor PDF es aproximadamente la impresa + 23.
 
 Sobre los libros, la Clase 01 (2022) dice que son "libros de consulta" que el docente no recomienda comprar; menciona a Stallings como "quizás uno de los más interesantes", a Tanenbaum como un clásico quizás desactualizado y a Morris Mano por tener mejor desarrollados algunos temas del principio (`p007`, `00:30:10–00:35:11`). La Clase 01 (2014) los presenta como "tres libros recomendados, aparte (...) las notas del curso" (`p009`, `00:40:43–00:45:47`). Tanenbaum **no** figura en la bibliografía del programa vigente.
 
-> **Fuente (a, oficial):** `MaterialEnEVAYOpenFING/Bibliografia/README_bibliografia.md` (mapeo, fila `00`); `2022_clase_01_presentacion_e_introduccion.md`, `p007`; `2014_clase_01_introduccion.md`, `p008`–`p009`. Revisé la fe de erratas de Stallings 8e (`MaterialEnEVAYOpenFING/Bibliografia/COA-Errata/Errata-COA8e-0911.pdf`): no tiene correcciones para las páginas que cito de los Cap. 1 y 2.
+> **Fuente (a, oficial):** `Material_Curso/Bibliografia/README_bibliografia.md` (mapeo, fila `00`); `2022_clase_01_presentacion_e_introduccion.md`, `p007`; `2014_clase_01_introduccion.md`, `p008`–`p009`. Revisé la fe de erratas de Stallings 8e (`Material_Curso/Bibliografia/COA-Errata/Errata-COA8e-0911.pdf`): no tiene correcciones para las páginas que cito de los Cap. 1 y 2.
 
 ---
 
@@ -210,7 +210,7 @@ Cómo leer la tabla: cada fila dice lo que afirman las fuentes, no lo que yo sep
 | **IBM PC (agosto de 1981)** | IBM entra al mercado de computadoras personales: en agosto de 1981 lanza el PC y en el primer mes vende 13 000 unidades. Para competir con Apple adoptó arquitectura abierta y ranuras de expansión, y aparecieron los clones. Eligió a **Intel** como proveedor de microprocesadores y a **Microsoft** para el sistema operativo (PC-DOS) porque Digital Research no quiso vender CP/M. De ahí nace el estándar **Wintel** (Windows + Intel). La Clase 01 (2014) agrega que el IBM PC tenía un microprocesador de 16 bits y 64 KB de memoria ampliables a 256 KB. | Clase 01 (2022), `p019`–`p020`, `01:30:36–01:40:39`. Clase 01 (2014), `p023`–`p024`, `01:51:14–02:01:16`. |
 | **RISC y ARM** | Los procesadores RISC aparecen a fines de los 80 como competencia de Intel y quedan relegados a nichos (por ejemplo, servidores). En los 2000, el iPod (2000), el iPhone (2007) y el iPad (2010) usan procesadores ARM; con Android (de Google, sobre un kernel de Linux), la combinación ARM más Android domina el móvil. Las Notas de Teórico agregan que el término RISC lo acuñaron trabajos de Berkeley y Stanford publicados en 1980 y que, por contraposición, el resto de las arquitecturas pasaron a llamarse CISC. | Clase 01 (2022), `p024`–`p025`, `01:55:49–02:02:52`. Notas 13, sec. 13.2.1, pág. 4. |
 
-> **Fuente (a, oficial; transcripciones de clase) y (c, bibliografía):** `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_01_presentacion_e_introduccion.md` (`p008`–`p025`); `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_01_introduccion.md` (`p011`–`p027`); `MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf`; Stallings 8e (visor = impresa + 23). Las clases también cubren Lisa, Macintosh, Xerox, Windows y Office (2022: `p021`–`p024`; 2014: `p024`–`p027`); no las tabulo porque no están entre los hitos que se toman para este módulo.
+> **Fuente (a, oficial; transcripciones de clase) y (c, bibliografía):** `Material_Curso/OpenFING/Teorico_2022/2022_clase_01_presentacion_e_introduccion.md` (`p008`–`p025`); `Material_Curso/OpenFING/Teorico_2014/2014_clase_01_introduccion.md` (`p011`–`p027`); `Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf`; Stallings 8e (visor = impresa + 23). Las clases también cubren Lisa, Macintosh, Xerox, Windows y Office (2022: `p021`–`p024`; 2014: `p024`–`p027`); no las tabulo porque no están entre los hitos que se toman para este módulo.
 
 ### 3.2 Generaciones según Stallings
 
@@ -267,7 +267,7 @@ Este tema se desarrolla en los módulos **09 (Máquina Lógica General / Arquite
 | **Ejemplo de la multiplicación** (Stallings, pág. impresa 9) | Que la computadora tenga o no una instrucción de multiplicar es una decisión de **arquitectura**. | Que esa instrucción se implemente con una unidad multiplicadora especial o con el uso repetido de la unidad de suma es una decisión de **organización**. |
 | **Familias de máquinas** (Stallings, págs. impresas 9–10) | Un fabricante ofrece una familia de modelos con la misma arquitectura. | Los modelos de la familia difieren en organización y, por eso, en precio y desempeño. La arquitectura System/370 (introducida en 1970) se mantuvo con nuevos modelos para proteger la inversión de los clientes en software. |
 
-> **Fuente (a, oficial):** `MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf`, sec. 13.1, pág. 2; `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf`, pág. 2 (solución oficial de P3). **(c, bibliografía):** Stallings 8e, sec. 1.1, págs. impresas 9–10 (visor 32–33), con la definición traducida por mí; la fe de erratas no la modifica. Los tres textos coinciden en lo esencial: arquitectura es lo visible para el programador y organización es cómo se implementa.
+> **Fuente (a, oficial):** `Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf`, sec. 13.1, pág. 2; `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf`, pág. 2 (solución oficial de P3). **(c, bibliografía):** Stallings 8e, sec. 1.1, págs. impresas 9–10 (visor 32–33), con la definición traducida por mí; la fe de erratas no la modifica. Los tres textos coinciden en lo esencial: arquitectura es lo visible para el programador y organización es cómo se implementa.
 
 Dónde difiere Stallings de las Notas: Stallings agrega que en las microcomputadoras la relación entre arquitectura y organización es muy estrecha, porque los cambios de tecnología influyen en la organización y también llevan a arquitecturas más complejas (pág. impresa 10). Las Notas 13 y la solución de 2013 no tratan ese punto.
 
@@ -304,7 +304,7 @@ El tema 00 se pregunta en examen solo a través de la distinción **Arquitectura
 
 ### Ejemplo resuelto: Examen diciembre 2013, Pregunta 3
 
-> **Origen:** Examen de Arquitectura de Computadoras, 23 de diciembre de 2013, Pregunta 3. `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf`, letra en la pág. 1 y solución oficial en la pág. 2. La letra completa está en la Parte III y la solución, transcrita, en el Anexo S.
+> **Origen:** Examen de Arquitectura de Computadoras, 23 de diciembre de 2013, Pregunta 3. `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf`, letra en la pág. 1 y solución oficial en la pág. 2. La letra completa está en la Parte III y la solución, transcrita, en el Anexo S.
 
 La pregunta tiene **dos pedidos** y la solución oficial los contesta en ese orden, en dos párrafos cortos:
 
@@ -335,13 +335,13 @@ Solo la letra, copiada literal del PDF, sin solución. Las soluciones están en 
 
 ### Ejercicio 1: Examen diciembre 2013, Pregunta 3 (completa)
 
-> **Origen:** Examen de Arquitectura de Computadoras, período diciembre 2013, 23 de diciembre de 2013, Pregunta 3. `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf`, pág. 1. Solución: Anexo S.1.
+> **Origen:** Examen de Arquitectura de Computadoras, período diciembre 2013, 23 de diciembre de 2013, Pregunta 3. `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf`, pág. 1. Solución: Anexo S.1.
 
 > Explique la diferencia entre Arquitectura y Organización de una computadora. Describa tres elementos que permitan diferenciar dos arquitecturas Von Neumann diferentes.
 
 ### Ejercicio 2: Examen diciembre 2025, Pregunta 3 a)
 
-> **Origen:** Examen de Arquitectura de Computadoras, 15 de diciembre de 2025, Pregunta 3, ítem a) (solo la parte de caracterizar von Neumann; el ítem b), sobre Harvard, no se copia acá). `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2025/solExAC202512.pdf`, pág. 1. Solución: Anexo S.2.
+> **Origen:** Examen de Arquitectura de Computadoras, 15 de diciembre de 2025, Pregunta 3, ítem a) (solo la parte de caracterizar von Neumann; el ítem b), sobre Harvard, no se copia acá). `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2025/solExAC202512.pdf`, pág. 1. Solución: Anexo S.2.
 
 > a) Describa tres elementos que permiten caracterizar una Arquitectura von Neumann.
 
@@ -349,7 +349,7 @@ Solo la letra, copiada literal del PDF, sin solución. Las soluciones están en 
 
 No las trabajo en este módulo. Las listo para que sepas dónde están. Son preguntas de los módulos 09 y 10.
 
-| Evaluación | Pregunta | Archivo (carpeta `MaterialEnEVAYOpenFING/Pruebas_anteriores/`) | Páginas |
+| Evaluación | Pregunta | Archivo (carpeta `Material_Curso/Pruebas_anteriores/`) | Páginas |
 |---|---|---|---|
 | Examen julio 2012 | P1 | `Letras y soluciones - Exámenes Anteriores-20261125/2012/solExAC20120723.pdf` | letra pág. 1; solución pág. 3 |
 | Examen diciembre 2014 | P3 | `Letras y soluciones - Exámenes Anteriores-20261125/2014/letExAC201412.pdf` (letra) y `.../2014/solExAC201412.pdf` (solución) | letra pág. 1; solución pág. 3 |
@@ -372,7 +372,7 @@ No las trabajo en este módulo. Las listo para que sepas dónde están. Son preg
 
 ### S.1 Examen diciembre 2013, Pregunta 3 — **(a) oficial**
 
-> **Fuente (a, oficial):** `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf`, pág. 2. Transcripción literal del PDF (el texto extraído del PDF tiene un salto de línea en medio de oraciones; los uní).
+> **Fuente (a, oficial):** `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf`, pág. 2. Transcripción literal del PDF (el texto extraído del PDF tiene un salto de línea en medio de oraciones; los uní).
 
 > **Respuesta:** La Arquitectura de una Computadora, es el conjunto de recursos visibles para el programador (por ejemplo set de instrucciones, set de registros, mecanismo de interrupciones, etc). La Organización, por otro lado, refiere a la forma en que se implementa en hardware una Arquitectura.
 >
@@ -382,7 +382,7 @@ Control propio (c): coincide con Stallings 8e, pág. impresa 9, y con Notas 13, 
 
 ### S.2 Examen diciembre 2025, Pregunta 3 a) — **(a) oficial**
 
-> **Fuente (a, oficial):** `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2025/solExAC202512.pdf`, págs. 3–4 ("Solución Pregunta 3", ítem a). Transcripción del PDF; no copio el ítem b).
+> **Fuente (a, oficial):** `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2025/solExAC202512.pdf`, págs. 3–4 ("Solución Pregunta 3", ítem a). Transcripción del PDF; no copio el ítem b).
 
 > a) Los elementos que permiten caracterizar a una arquitectura von Neumann son:
 > - Set de Instrucciones: la cantidad de instrucciones disponibles y la calidad y complejidad de las operaciones implementadas en el hardware de la CPU.
@@ -428,27 +428,27 @@ Rutas relativas a la raíz del repositorio. Comprobé que cada archivo existe.
 
 | Ruta | Tipo | Dónde se usa |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/General/programa-arqcomp-2024_vigente.pdf` y `.md` | (a) programa vigente | Portada, 1.1, 1.2, 2 (págs. PDF 1–7) |
-| `MaterialEnEVAYOpenFING/General/ObjetivosdeaprendizajeArquitectura2026.pdf` y `.md` | (a) objetivos 2026 | Portada (pág. PDF 3) |
-| `MaterialEnEVAYOpenFING/General/preguntas_frecuentes_entre_version_anterior_y_vigente.md` | (a) preguntas frecuentes (11/09/2026) | 1.2, 1.3 |
-| `MaterialEnEVAYOpenFING/General/formato_clases_2026.md` | (a) | 1.2, 1.3 |
-| `MaterialEnEVAYOpenFING/General/cronograma_2026.md` | (a) | 1.3 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_01_presentacion_e_introduccion.md` | (a) transcripción, Clase 01 (2022) | 1.4, 1.5, 2, 3 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_01_introduccion.md` | (a) transcripción, Clase 01 (2014) | 1.4, 1.5, 2, 3 |
-| `MaterialEnEVAYOpenFING/Temario/00_Introducción_al_curso/introducci_n.md` | (a) índice del tema (solo enlaces) | Portada |
-| `MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf` | (a) Notas de Teórico | 3, 4 (págs. 2–4) |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/indice_por_temas_parciales_examenes.md` | (a) | Portada |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf` | (a) examen con solución | Partes II y III, Anexo S |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2025/solExAC202512.pdf` | (a) examen con solución | Parte III, Anexo S |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2012/solExAC20120723.pdf` | (a) referencia cruzada | Parte III |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2014/letExAC201412.pdf` y `.../2014/solExAC201412.pdf` | (a) referencia cruzada | Parte III |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2015/solExAC201507.pdf` | (a) referencia cruzada | Parte III |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2018.pdf` | (a) referencia cruzada | Parte III |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/simulacro_primer_parcial_2024.pdf` | (a) referencia cruzada | Parte III |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2021.pdf` | (a) referencia cruzada | Parte III |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | (c) bibliografía complementaria | 3, 4 (págs. impresas 9–10, 17–18, 25–26, 29, 31–32, 36–37) |
-| `MaterialEnEVAYOpenFING/Bibliografia/COA-Errata/Errata-COA8e-0911.pdf` | (c) fe de erratas | 2 |
-| `MaterialEnEVAYOpenFING/Bibliografia/README_bibliografia.md` | (a) mapeo de bibliografía | 2 |
+| `Material_Curso/General/programa-arqcomp-2024_vigente.pdf` y `.md` | (a) programa vigente | Portada, 1.1, 1.2, 2 (págs. PDF 1–7) |
+| `Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.pdf` y `.md` | (a) objetivos 2026 | Portada (pág. PDF 3) |
+| `Material_Curso/General/preguntas_frecuentes_entre_version_anterior_y_vigente.md` | (a) preguntas frecuentes (11/09/2026) | 1.2, 1.3 |
+| `Material_Curso/General/formato_clases_2026.md` | (a) | 1.2, 1.3 |
+| `Material_Curso/General/cronograma_2026.md` | (a) | 1.3 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_01_presentacion_e_introduccion.md` | (a) transcripción, Clase 01 (2022) | 1.4, 1.5, 2, 3 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_01_introduccion.md` | (a) transcripción, Clase 01 (2014) | 1.4, 1.5, 2, 3 |
+| `Material_Curso/Temario/00_Introducción_al_curso/introducci_n.md` | (a) índice del tema (solo enlaces) | Portada |
+| `Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf` | (a) Notas de Teórico | 3, 4 (págs. 2–4) |
+| `Material_Curso/Pruebas_anteriores/indice_por_temas_parciales_examenes.md` | (a) | Portada |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExArqComp20131223.pdf` | (a) examen con solución | Partes II y III, Anexo S |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2025/solExAC202512.pdf` | (a) examen con solución | Parte III, Anexo S |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2012/solExAC20120723.pdf` | (a) referencia cruzada | Parte III |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2014/letExAC201412.pdf` y `.../2014/solExAC201412.pdf` | (a) referencia cruzada | Parte III |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2015/solExAC201507.pdf` | (a) referencia cruzada | Parte III |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2018.pdf` | (a) referencia cruzada | Parte III |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/simulacro_primer_parcial_2024.pdf` | (a) referencia cruzada | Parte III |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/solParcial2021.pdf` | (a) referencia cruzada | Parte III |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | (c) bibliografía complementaria | 3, 4 (págs. impresas 9–10, 17–18, 25–26, 29, 31–32, 36–37) |
+| `Material_Curso/Bibliografia/COA-Errata/Errata-COA8e-0911.pdf` | (c) fe de erratas | 2 |
+| `Material_Curso/Bibliografia/README_bibliografia.md` | (a) mapeo de bibliografía | 2 |
 
 ---
 

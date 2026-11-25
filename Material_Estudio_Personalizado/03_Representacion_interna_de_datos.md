@@ -7,18 +7,18 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_03_representacion_interna_datos_1.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md"
+  - "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_03_representacion_interna_datos_1.md"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Temario/03_Representacion_interna_de_datos/Practico01_2026.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/03_Representacion_interna_de_datos/Practico02.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/03_Representacion_interna_de_datos/taller01-letra.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/03_Representacion_interna_de_datos/2026-Taller02-punto-flotante-y-programas.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_01/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_02/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Temario/03_Representacion_interna_de_datos/Practico01_2026.pdf"
+  - "Material_Curso/Temario/03_Representacion_interna_de_datos/Practico02.pdf"
+  - "Material_Curso/Temario/03_Representacion_interna_de_datos/taller01-letra.pdf"
+  - "Material_Curso/Temario/03_Representacion_interna_de_datos/2026-Taller02-punto-flotante-y-programas.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_01/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_02/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
   - "Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm"
 ---
 
@@ -681,12 +681,12 @@ char decodificar8(char* mensaje, int largo) {
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf` | Apunte oficial | Portada, Secciones 1, 3, 4, 5, 6, Anexo A |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_03_representacion_interna_datos_1.md` | Transcripción clase | Portada, Secciones 1, 3 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md` | Transcripción clase | Portada, Secciones 1, 3, 4, 5, 6 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_04_representacion_interna_datos_1.md` | Transcripción clase | Secciones 1, 3 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_05_representacion_interna_datos_2.md` | Transcripción clase | Secciones 5, 6 |
-| `MaterialEnEVAYOpenFING/OpenFING/Practico_2020/2020_practico_01_ej10.md` | Transcripción práctico | Secciones 6, 8 |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 2, 6 |
+| `Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf` | Apunte oficial | Portada, Secciones 1, 3, 4, 5, 6, Anexo A |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_03_representacion_interna_datos_1.md` | Transcripción clase | Portada, Secciones 1, 3 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md` | Transcripción clase | Portada, Secciones 1, 3, 4, 5, 6 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_04_representacion_interna_datos_1.md` | Transcripción clase | Secciones 1, 3 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_05_representacion_interna_datos_2.md` | Transcripción clase | Secciones 5, 6 |
+| `Material_Curso/OpenFING/Practico_2020/2020_practico_01_ej10.md` | Transcripción práctico | Secciones 6, 8 |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 2, 6 |
 | `Laboratorio1/Documentacion/CONCEPTOS_DE_8086.md` | Guía puente Lab 1 | Sección 4 |
 | `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm` | Proyecto propio | Sección 4 |

@@ -7,14 +7,14 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_11_maquinas_de_estado_y_diseno_secuencial.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_11_maquinas_de_estado.md"
+  - "Material_Curso/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_11_maquinas_de_estado_y_diseno_secuencial.md"
+  - "Material_Curso/OpenFING/Teorico_2014/2014_clase_11_maquinas_de_estado.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
 ---
 
 # 07 · Máquinas de Estado Finito (MEF)
@@ -252,6 +252,6 @@ flowchart LR
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf` | Apunte oficial | Sección 5 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md` | Transcripción clase | Portada, Secciones 1, 2, 5, 6, 8, 9 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf` | Guía previa v2 | Portada, Secciones 1–9, Anexo A |
+| `Material_Curso/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf` | Apunte oficial | Sección 5 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md` | Transcripción clase | Portada, Secciones 1, 2, 5, 6, 8, 9 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf` | Guía previa v2 | Portada, Secciones 1–9, Anexo A |

@@ -7,21 +7,21 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/10_CPU/Notas_14_Organizacion_de_la_CPU_2025_v4.3b.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_13_cpu_instrucciones_y_registros.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_14_cpu_1.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_15_cpu_2.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_16_cpu_3.md"
+  - "Material_Curso/Temario/10_CPU/Notas_14_Organizacion_de_la_CPU_2025_v4.3b.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_13_cpu_instrucciones_y_registros.md"
+  - "Material_Curso/OpenFING/Teorico_2014/2014_clase_14_cpu_1.md"
+  - "Material_Curso/OpenFING/Teorico_2014/2014_clase_15_cpu_2.md"
+  - "Material_Curso/OpenFING/Teorico_2014/2014_clase_16_cpu_3.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Practico06-2026.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/taller06.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/10_CPU/Presentacion-practico6_2026.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Practico_2020/2020_practico_06_ej01.md"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_03_organizacion_de_la_cpu.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_06/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Temario/09_Maquina_Logica_General/Practico06-2026.pdf"
+  - "Material_Curso/Temario/09_Maquina_Logica_General/taller06.pdf"
+  - "Material_Curso/Temario/10_CPU/Presentacion-practico6_2026.pdf"
+  - "Material_Curso/OpenFING/Practico_2020/2020_practico_06_ej01.md"
+  - "Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_03_organizacion_de_la_cpu.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_06/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
 ---
 
 # 10 · CPU: Camino de Datos, Unidad de Control y Formato de Instrucciones
@@ -733,7 +733,7 @@ En la macroarquitectura **MAC-1** (16 bits), cada instrucción ocupa 1 palabra: 
 > - **MEM**: arreglo abstracto que representa la memoria principal
 > - **RISC / CISC**: computadoras de repertorio reducido / complejo
 
-> **Fuente:** Enunciados verificados en `MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Practico06-2026.pdf` (págs. PDF 1–5) y `T06_2026_taller_06_formato_instrucciones.pdf` (págs. PDF 1–2); solución oficial de Ej. 1 en `T06_2026_diapo_practico_06_formato_instrucciones.pdf` (págs. PDF 5–24); soluciones de Ej. 2–5 del Práctico 6 y Taller 6 elaboradas por análisis propio verificado.
+> **Fuente:** Enunciados verificados en `Material_Curso/Temario/09_Maquina_Logica_General/Practico06-2026.pdf` (págs. PDF 1–5) y `T06_2026_taller_06_formato_instrucciones.pdf` (págs. PDF 1–2); solución oficial de Ej. 1 en `T06_2026_diapo_practico_06_formato_instrucciones.pdf` (págs. PDF 5–24); soluciones de Ej. 2–5 del Práctico 6 y Taller 6 elaboradas por análisis propio verificado.
 
 ### 8.1 Preguntas teóricas — *Práctico 6 (2026) · Preguntas (a)–(d)*
 
@@ -1512,16 +1512,16 @@ Fragmento dado (3 microinstrucciones):
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/10_CPU/Notas_14_Organizacion_de_la_CPU_2025_v4.3b.pdf` | Apunte oficial | Secciones 1, 2, 3, 5, 6, 7, Anexo A |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_13_cpu_instrucciones_y_registros.md` | Transcripción clase (2022) | Portada, Secciones 1, 2, 3, 5, 6 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_14_cpu_1.md` | Transcripción clase (2014) | Secciones 1, 3, 4, 5 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_15_cpu_2.md` | Transcripción clase (2014) | Secciones 2, 3, 5, 6 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_03_organizacion_de_la_cpu.pdf` | Guía previa v2 | Portada, Secciones 1, 6, 7, Anexo A |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía (Caps. 12, 15, 16) | Secciones 1, 2, 3, 6, Anexo A |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_12_maquina_logica_y_von_neumann.md` | Transcripción Clase 12 (2022) | Portada, Secciones 1, 2, 4, 5, 6 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_13_arquitectura_von_neumann.md` | Transcripción Clase 13 (2014) | Secciones 2, 4, 5, 6 |
-| `MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Practico06-2026.pdf` | Práctico oficial | Sección 7 |
-| `MaterialEnEVAYOpenFING/Temario/10_CPU/Presentacion-practico6_2026.pdf` | Diapositiva docente | Secciones 4, 7 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_02_maquina_logica_y_von_neumann.pdf` | Guía previa v2 | Portada y Secciones 1, 2, 4, 6, 8, 9, Anexo A |
-| `MaterialEnEVAYOpenFING/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía (Caps. 4.7, 7.1–7.4, 8.2–8.3, 8.5, 8.8) | Portada, Secciones 2, 4, 5, 6, 7 |
-| `MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía (Cap. 4.1, 4.3, págs. 391–392, 420–424) | Portada, Sección 6 |
+| `Material_Curso/Temario/10_CPU/Notas_14_Organizacion_de_la_CPU_2025_v4.3b.pdf` | Apunte oficial | Secciones 1, 2, 3, 5, 6, 7, Anexo A |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_13_cpu_instrucciones_y_registros.md` | Transcripción clase (2022) | Portada, Secciones 1, 2, 3, 5, 6 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_14_cpu_1.md` | Transcripción clase (2014) | Secciones 1, 3, 4, 5 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_15_cpu_2.md` | Transcripción clase (2014) | Secciones 2, 3, 5, 6 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_03_organizacion_de_la_cpu.pdf` | Guía previa v2 | Portada, Secciones 1, 6, 7, Anexo A |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía (Caps. 12, 15, 16) | Secciones 1, 2, 3, 6, Anexo A |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_12_maquina_logica_y_von_neumann.md` | Transcripción Clase 12 (2022) | Portada, Secciones 1, 2, 4, 5, 6 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_13_arquitectura_von_neumann.md` | Transcripción Clase 13 (2014) | Secciones 2, 4, 5, 6 |
+| `Material_Curso/Temario/09_Maquina_Logica_General/Practico06-2026.pdf` | Práctico oficial | Sección 7 |
+| `Material_Curso/Temario/10_CPU/Presentacion-practico6_2026.pdf` | Diapositiva docente | Secciones 4, 7 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_02_maquina_logica_y_von_neumann.pdf` | Guía previa v2 | Portada y Secciones 1, 2, 4, 6, 8, 9, Anexo A |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía (Caps. 4.7, 7.1–7.4, 8.2–8.3, 8.5, 8.8) | Portada, Secciones 2, 4, 5, 6, 7 |
+| `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía (Cap. 4.1, 4.3, págs. 391–392, 420–424) | Portada, Sección 6 |

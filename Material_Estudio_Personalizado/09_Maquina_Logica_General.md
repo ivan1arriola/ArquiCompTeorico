@@ -7,16 +7,16 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Notas_12_Maquina_Logica_General_2025_v4.3a.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_12_maquina_logica_y_von_neumann.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_12_demo_maxplus2_y_maquina_logica_general.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_13_arquitectura_von_neumann.md"
+  - "Material_Curso/Temario/09_Maquina_Logica_General/Notas_12_Maquina_Logica_General_2025_v4.3a.pdf"
+  - "Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_12_maquina_logica_y_von_neumann.md"
+  - "Material_Curso/OpenFING/Teorico_2014/2014_clase_12_demo_maxplus2_y_maquina_logica_general.md"
+  - "Material_Curso/OpenFING/Teorico_2014/2014_clase_13_arquitectura_von_neumann.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_02_maquina_logica_y_von_neumann.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_02_maquina_logica_y_von_neumann.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
 ---
 
 # 09 · Máquina Lógica General y Arquitectura de Von Neumann
@@ -364,13 +364,13 @@ Fetch y Decode en Basic Computer (Morris Mano, Cap. 5, págs. 141–144, con Seq
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Notas_12_Maquina_Logica_General_2025_v4.3a.pdf` | Apunte oficial | Portada y Sección 1 |
-| `MaterialEnEVAYOpenFING/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf` | Apunte oficial | Secciones 2, 4, 5, 6 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_12_maquina_logica_y_von_neumann.md` | Transcripción Clase 12 (2022) | Portada, Secciones 1, 2, 4, 5, 6 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_13_cpu_instrucciones_y_registros.md` | Transcripción Clase 13 (2022) | Secciones 2, 3 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_12_demo_maxplus2_y_maquina_logica_general.md` | Transcripción Clase 12 (2014) | Portada, Sección 1 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_13_arquitectura_von_neumann.md` | Transcripción Clase 13 (2014) | Secciones 2, 4, 5, 6 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_02_maquina_logica_y_von_neumann.pdf` | Guía previa v2 | Portada y Secciones 1, 2, 4, 6, 8, 9, Anexo A |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía (8.ª ed.) | Secciones 2, 3, 5, 8, Anexo A |
-| `MaterialEnEVAYOpenFING/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía (Cap. 4.1–4.3, págs. 93–101; Cap. 5.2, 5.5, págs. 129–131, 141–144) | Portada, Secciones 2, 3, Anexo A |
-| `MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía (Cap. 4.1, 4.3, págs. 391–392, 420–424) | Portada, Sección 3 |
+| `Material_Curso/Temario/09_Maquina_Logica_General/Notas_12_Maquina_Logica_General_2025_v4.3a.pdf` | Apunte oficial | Portada y Sección 1 |
+| `Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf` | Apunte oficial | Secciones 2, 4, 5, 6 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_12_maquina_logica_y_von_neumann.md` | Transcripción Clase 12 (2022) | Portada, Secciones 1, 2, 4, 5, 6 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_13_cpu_instrucciones_y_registros.md` | Transcripción Clase 13 (2022) | Secciones 2, 3 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_12_demo_maxplus2_y_maquina_logica_general.md` | Transcripción Clase 12 (2014) | Portada, Sección 1 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_13_arquitectura_von_neumann.md` | Transcripción Clase 13 (2014) | Secciones 2, 4, 5, 6 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_02_maquina_logica_y_von_neumann.pdf` | Guía previa v2 | Portada y Secciones 1, 2, 4, 6, 8, 9, Anexo A |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía (8.ª ed.) | Secciones 2, 3, 5, 8, Anexo A |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía (Cap. 4.1–4.3, págs. 93–101; Cap. 5.2, 5.5, págs. 129–131, 141–144) | Portada, Secciones 2, 3, Anexo A |
+| `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía (Cap. 4.1, 4.3, págs. 391–392, 420–424) | Portada, Sección 3 |

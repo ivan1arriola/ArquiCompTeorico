@@ -7,19 +7,19 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/15_Superescalares/Notas_Superescalares_2025.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_21_superescalares.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_19_rendimiento_y_pipeline.md"
+  - "Material_Curso/Temario/15_Superescalares/Notas_Superescalares_2025.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_21_superescalares.md"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_19_rendimiento_y_pipeline.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/superescalares.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/14_Pipeline/Notas_18_Pipeline_2025_v4.3c.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/15_Superescalares/Practico12.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/15_Superescalares/Presentacion-practico12.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_06_superescalares.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/superescalares.pdf"
+  - "Material_Curso/Temario/14_Pipeline/Notas_18_Pipeline_2025_v4.3c.pdf"
+  - "Material_Curso/Temario/15_Superescalares/Practico12.pdf"
+  - "Material_Curso/Temario/15_Superescalares/Presentacion-practico12.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_06_superescalares.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
 ---
 
 # 15 · Procesadores Superescalares y Ejecución Fuera de Orden
@@ -797,15 +797,15 @@ I3:            IF  ID   I  EX MEM  WB  [espera ROB]             C (tras I2!)
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/Temario/15_Superescalares/Notas_Superescalares_2025.pdf` | Apunte oficial (diapositivas 2025) | Portada y Secciones 1–7 |
-| `MaterialEnEVAYOpenFING/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/superescalares.pdf` | Apunte oficial (versión 2024) | Portada y Sección 4.5 (contraste de exclusión de Tomasulo) |
-| `MaterialEnEVAYOpenFING/Temario/14_Pipeline/Notas_18_Pipeline_2025_v4.3c.pdf` | Apunte oficial (Cap. 18) | Secciones 1, 2, 3, 8.2 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_21_superescalares.md` | Transcripción de clase teórica | Portada y Secciones 1–9 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_19_rendimiento_y_pipeline.md` | Transcripción de clase teórica | Portada y Secciones 2, 3 |
-| `MaterialEnEVAYOpenFING/Temario/15_Superescalares/Practico12.pdf` | Práctico oficial | Sección 8.4 |
-| `MaterialEnEVAYOpenFING/Temario/15_Superescalares/Presentacion-practico12.pdf` | Diapositivas docentes | Secciones 2, 6, 8.4 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_06_superescalares.pdf` | Guía previa v2 | Portada y Secciones 1, 4, 5, 8, 9, Anexo A |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` | Parcial oficial con solución | Secciones 3, 5, 8.1, 8.2 |
-| `MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` | Taller oficial | Secciones 2, 4, 8.3 |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía de referencia | Secciones 1, 2, 3, 4, 5, 6.2 |
-| `MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 5 sec. 5.7–5.11 (Understanding Modern Processors, ILP) |
+| `Material_Curso/Temario/15_Superescalares/Notas_Superescalares_2025.pdf` | Apunte oficial (diapositivas 2025) | Portada y Secciones 1–7 |
+| `Material_Curso/Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/2024/superescalares.pdf` | Apunte oficial (versión 2024) | Portada y Sección 4.5 (contraste de exclusión de Tomasulo) |
+| `Material_Curso/Temario/14_Pipeline/Notas_18_Pipeline_2025_v4.3c.pdf` | Apunte oficial (Cap. 18) | Secciones 1, 2, 3, 8.2 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_21_superescalares.md` | Transcripción de clase teórica | Portada y Secciones 1–9 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_19_rendimiento_y_pipeline.md` | Transcripción de clase teórica | Portada y Secciones 2, 3 |
+| `Material_Curso/Temario/15_Superescalares/Practico12.pdf` | Práctico oficial | Sección 8.4 |
+| `Material_Curso/Temario/15_Superescalares/Presentacion-practico12.pdf` | Diapositivas docentes | Secciones 2, 6, 8.4 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_06_superescalares.pdf` | Guía previa v2 | Portada y Secciones 1, 4, 5, 8, 9, Anexo A |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/solSegundoParcialAC2024.pdf` | Parcial oficial con solución | Secciones 3, 5, 8.1, 8.2 |
+| `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` | Taller oficial | Secciones 2, 4, 8.3 |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía de referencia | Secciones 1, 2, 3, 4, 5, 6.2 |
+| `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 5 sec. 5.7–5.11 (Understanding Modern Processors, ILP) |

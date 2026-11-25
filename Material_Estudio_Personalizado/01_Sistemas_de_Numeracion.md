@@ -7,22 +7,22 @@ estilo: "v2"
 estado: "revisado 2026-11-25"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_02_sistemas_numeracion_y_codificacion.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_02_sistemas_numeracion_codigos_errores.md"
-  - "MaterialEnEVAYOpenFING/Temario/01_Sistemas_de_Numeracion/Practico0-2026.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/01_Sistemas_de_Numeracion/Taller0.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/01_Sistemas_de_Numeracion/Presentacion-practico0_2025.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Practico_2020/2020_practico_00_ej04.md"
+  - "Material_Curso/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_02_sistemas_numeracion_y_codificacion.md"
+  - "Material_Curso/OpenFING/Teorico_2014/2014_clase_02_sistemas_numeracion_codigos_errores.md"
+  - "Material_Curso/Temario/01_Sistemas_de_Numeracion/Practico0-2026.pdf"
+  - "Material_Curso/Temario/01_Sistemas_de_Numeracion/Taller0.pdf"
+  - "Material_Curso/Temario/01_Sistemas_de_Numeracion/Presentacion-practico0_2025.pdf"
+  - "Material_Curso/OpenFING/Practico_2020/2020_practico_00_ej04.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Material_Curso_Anterior/Presentaciones Práctico 2023-20261125/Presentacion-practico0-2023.pdf"
-  - "MaterialEnEVAYOpenFING/Prácticos 2023-20261125/Practico0-2023.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2022/solExAC202207.pdf"
-  - "MaterialEnEVAYOpenFING/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2024/solExAC202407.pdf"
-  - "MaterialEnEVAYOpenFING/General/ObjetivosdeaprendizajeArquitectura2026.md"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Material_Curso_Anterior/Presentaciones Práctico 2023-20261125/Presentacion-practico0-2023.pdf"
+  - "Material_Curso/Prácticos 2023-20261125/Practico0-2023.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2022/solExAC202207.pdf"
+  - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2024/solExAC202407.pdf"
+  - "Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.md"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
   - "Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm"
 ---
 
@@ -36,7 +36,7 @@ fuentes_complementarias:
 
 ## Objetivos de aprendizaje 2026
 
-> **Fuente (objetivos):** `MaterialEnEVAYOpenFING/General/ObjetivosdeaprendizajeArquitectura2026.md` (transcripción de `ObjetivosdeaprendizajeArquitectura2026.pdf`, pág. PDF 1), bloque "Sistemas de numeración [Uso]". Texto copiado literal.
+> **Fuente (objetivos):** `Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.md` (transcripción de `ObjetivosdeaprendizajeArquitectura2026.pdf`, pág. PDF 1), bloque "Sistemas de numeración [Uso]". Texto copiado literal.
 
 **Sistemas de numeración [Uso]:**
 
@@ -77,7 +77,7 @@ fuentes_complementarias:
 | **(c) propia verificada** | Resuelta acá y verificada con Python (`fractions.Fraction`). Va con la línea "Verificado con cálculo exacto". |
 | **(d) no oficial** | Material de estudiantes. No se usa como solución en este módulo. |
 
-Script de verificación: `verif_01.py` y su salida `verif_01.txt` (280 comprobaciones, 0 discrepancias). Quedan en el scratchpad de la sesión de redacción, fuera del repositorio.
+Script de verificación: `verif_01.py` y su salida `verif_01.txt` (293 comprobaciones, 0 discrepancias). Quedan en el scratchpad de la sesión de redacción, fuera del repositorio.
 
 Las abreviaturas de las citas (`NOTAS`, `PRES25`, `PRES23`, `P26`, `P23`, `TALLER0`, `OF20`, `EX22`, `EX24`, `MANO`, `STALL`, `BRY`, `ASM`) se definen con su ruta completa al comienzo del Anexo B.
 
@@ -426,7 +426,7 @@ Como cada coeficiente `a₋ᵢ` es un entero, `b·Nf = a₋₁ + a₋₂b⁻¹ +
 ### 5.3 Preguntas de la fuente sin respuesta
 
 - La pregunta de `PRES25` pág. 17 ("Cuál de estas opciones da una presentación exacta?") no tiene respuesta en la diapositiva. La respuesta de arriba sale de OF20 (2020) y de Stallings; es lectura nuestra de esas fuentes.
-- El material no da una regla general para saber de antemano si una fracción es exacta en una base. Esa regla, la verificación con Python y su uso en el Ej. 4 están en la Parte II, sec. 3, marcadas como propias.
+- El material no da una regla general para saber de antemano si una fracción es exacta en una base. Esa regla, la verificación con Python y su uso en el Ej. 4 están en la Parte II, sec. II.3, marcadas como propias.
 
 ## 6. Bases 8 y 16 y expansión de dígitos B<sup>K</sup> ↔ B
 
@@ -554,7 +554,7 @@ Las Notas desarrollan este método para dos casos: `8 = 2³` y `16 = 2⁴`. La f
 | `C + 5` (dígito menos significativo de `0x605C + 0x5`) | `C` vale 12; `12 + 5 = 17 = 1·16 + 1`: se escribe 1 y **se lleva 1** | `0x6061` |
 | `A − C` (de `0x60FA − 0x605C`) | A vale 10 y C vale 12: se **toma prestado 16** del segundo dígito (que era `F`, 15, y queda `E`, 14). Dígito menos significativo: `16 + 10 − 12 = 14 = E` (cuenta propia). Segundo dígito: `E − 5 = 9` (lo dice el libro). | `0x9E` |
 
-El ejemplo completo con sus cuatro ítems está en la Parte II, sec. 5.
+El ejemplo completo con sus cuatro ítems está en la Parte II, sec. II.5.
 
 ## 8. Puente con el Laboratorio 1 (`obligatorio.asm`)
 
@@ -832,6 +832,8 @@ Comprobación en base 3:   12₃·11₃ = 202₃ ;  2₃·0,2₃ = 1,1₃ ;  200
 
 # PARTE III · EJERCICIOS PARA HACER
 
+> **Siglas de esta parte:** `P26`, `P23`, `TALLER0`, `EX22`, `EX24`: abreviaturas de archivos, definidas en el Anexo B. Los ejercicios de libros llevan el número del libro.
+>
 > **Solo la letra.** Las soluciones están en el Anexo S, separadas para poder practicar sin verlas. Las letras se copiaron de los PDF (los subíndices se escriben con caracteres Unicode, ejemplo `64₁₀`). En el examen no se puede usar calculadora.
 
 ## III.1 Preguntas teóricas
@@ -1024,8 +1026,348 @@ Existen también dos métodos para convertir la parte fraccionaria de un número
 
 # ANEXO S · SOLUCIONES
 
+> **Siglas de esta parte:** las marcas **(a)**, **(b)**, **(c)** son los tipos de solución de la portada; las abreviaturas de archivos están en el Anexo B.
+>
 > **Cómo leer este anexo.** Cada entrada lleva su tipo de solución: **(a) oficial**, **(b) OpenFING**, **(c) propia verificada**. Las **(c)** terminan con "Verificado con cálculo exacto" (script `verif_01.py`, `fractions.Fraction`; el período de las fracciones se detectó con el residuo). El material de estudiantes (`Practicos_Resueltos_Estudiantes/Practico_00/Ejercicios Resueltos.pdf`) **no se usó**: son 7 páginas escaneadas, sin texto, de lectura poco confiable. Una nota (d) solo se agregaría si coincidiera con la verificación (ver "Faltantes").
 
 > **Aviso sobre las presentaciones de práctico.** `PRES25` (págs. 19–22) y `PRES23` (págs. 11–12) son material oficial del curso, pero esas diapositivas muestran **solo la letra** de los ítems que se hacen en clase (Ej. 1 b), 2 d), 2 e), 3 a), 4 a), 4 b), 5 a) y 7), sin desarrollo ni resultado. Por eso ningún ítem del práctico es "(a) oficial": las soluciones de esos ítems son **(c)**, o **(b)** en el caso del Ej. 4. Las págs. 9–15 de `PRES25` (parte de teoría) sí traen ejemplos resueltos (A2Fh, 653, 0,213₈, 653.61); están usados en las Partes I y II.
 
-<!-- FIN-ANEXO-S-INICIO -->
+## S.1 Preguntas teóricas
+
+### Práctico 0 (2026), pregunta a): base 2 a base 10 — **(c) propia verificada**, apoyada en `NOTAS` pág. 3
+
+Se usa el **procedimiento 1** (aritmética de la base b, el destino, que acá es 10), es decir el polinomio característico evaluado con aritmética decimal. Justificación: las Notas dicen que el Caso A (aritmética de la base b) es "muy útil para pasar de cualquier base a la base 10". Con el procedimiento 2 habría que dividir entre `10₁₀ = 1010₂` haciendo las cuentas en binario: se puede (el Taller 0, "Cambio de base" 1 a), lo hace) pero es más largo. Ejemplo: `101011₂ = 32 + 8 + 2 + 1 = 43` por los dos procedimientos.
+
+> Verificado con cálculo exacto: `101011₂ = 43`; con el procedimiento 2, `101011₂ ÷ 1010₂ = 100₂` resto `11₂` (3) y `100₂ ÷ 1010₂ = 0` resto `100₂` (4), o sea `43`.
+
+### Práctico 0 (2026), pregunta b): qué procedimiento puede no terminar — **(c) propia verificada**, apoyada en `NOTAS` pág. 6, `PRES25` pág. 17 y OF20 (2020) p007
+
+- **Puede no terminar:** la conversión de la parte fraccionaria por **multiplicaciones sucesivas** (Caso B de fraccionarios). Las Notas lo dicen: "puede ocurrir que el proceso no termine".
+- **Siempre termina:** la conversión de la parte entera por divisiones sucesivas, porque el cociente baja hasta ser menor que la base (`NOTAS` pág. 4).
+- **Observación propia:** el polinomio (Caso A) de una fracción es una suma finita, pero puede dar un resultado con infinitas cifras en la base de destino. Ejemplo del Taller 0: `0,1₃ = 1/3` es finito en base 3 y periódico en base 10 (`0,333…`).
+- **Criterios de finalización** (`PRES25` pág. 17; OF20 (2020) p007): el producto da 0 (exacto); se detecta el período; se alcanza un número definido de cifras (precisión, o lo que fije la letra); se alcanza un máximo de iteraciones.
+
+> Verificado con cálculo exacto: `0,16` y `0,63` son periódicos en base 2; `1/3` es `0,1₃`.
+
+### Práctico 0 (2026), pregunta c): infinito en base 2, ¿infinito en base 8? — **(c) propia verificada**, apoyada en `NOTAS` pág. 6–7
+
+**Sí, ocurre lo mismo.** Como `8 = 2³`, cada dígito octal equivale a 3 bits y viceversa (`NOTAS` págs. 6–7). Si N tuviera un desarrollo finito en base 8, reemplazando cada dígito octal por sus 3 bits se obtendría un desarrollo finito en base 2, lo que contradice la hipótesis. Entonces N también necesita infinitos dígitos en base 8. (El razonamiento vale en los dos sentidos: finito en base 2 si y solo si finito en base 8.)
+
+> Verificado con cálculo exacto: para toda fracción `p/q` con `q < 400`, es finita en base 2 si y solo si lo es en base 8. Ejemplo: `0,16` tiene período de 20 cifras en base 2 y de 20 cifras (`12172702436560507534`) en base 8.
+
+### Examen julio 2024, Pregunta 3 — **(a) oficial**, `EX24` = `solExAC202407.pdf`, pág. 4 de 8 ("Respuesta Pregunta 3")
+
+- **a)** "El algoritmo visto en el curso para convertir un número entero de una base b a una base B utilizando la aritmética de la base B es la evaluación del polinomio característico. Partiendo del número a representar en base b: `aₙ…a₁a₀₍b = aₙbⁿ + …. + a₁·b¹ + a₀·b⁰`. Luego, se evalúa el polinomio utilizando la aritmética de la base B."
+- **b)** `152₆ = 1·6² + 5·6¹ + 2·6⁰ = 36 + 30 + 2 = 68₁₀`.
+
+> Comentario (interpretación (b)): en este examen b es el origen y B el destino; la aritmética de B es la del destino, que es el Caso A de las Notas. Verificado con cálculo exacto: `152₆ = 68`, y `68` en base 6 es `152`.
+
+## S.2 Práctico 0 (2026), Ej. 1 a 3
+
+> Tipo: **(c) propia verificada** en todos los ítems. `PRES25` pág. 19 y `PRES23` pág. 11 muestran solo la letra de 1 b), 2 d) y 2 e). Verificado con cálculo exacto.
+
+**Ej. 1**
+
+| Ítem | Resultado | Cómo |
+|---|---|---|
+| a) 64₁₀ a base 2 | `1000000₂` | `64 = 2⁶` |
+| b) 63₁₀ a base 2 | `111111₂` | `63 = 2⁶ − 1 = 32+16+8+4+2+1` |
+| c) 56₁₀ a base 16 | `38₁₆` | `56 = 3·16 + 8` |
+| d) 722₁₀ a base 16 | `2D2₁₆` | `722 = 45·16 + 2`; `45 = 2·16 + 13` (D) |
+| e) 90₁₀ a base 2 | `1011010₂` | `90 = 64+16+8+2` |
+| f) 1011₂ a base 16 | `B₁₆` | Tabla 1: `1011 = B` |
+| g) 90₁₀ a base 16 | `5A₁₆` | `90 = 5·16 + 10` (A); coincide con e): `0101 1010` |
+| h) 65535₁₀ a base 16 | `FFFF₁₆` | `65535 = 2¹⁶ − 1` |
+| i) 101₁₆ a base 2 | `100000001₂` | `0001 0000 0001`, sin ceros a la izquierda |
+| j) CAFE₁₆ a base 2 | `1100101011111110₂` | `1100 1010 1111 1110` |
+| k) 10000₂ a base 16 | `10₁₆` | `0001 0000` |
+
+**Ej. 2**
+
+| Ítem | Resultado | Cómo |
+|---|---|---|
+| a) 101001₂ | `41` | `32 + 8 + 1` |
+| b) 29₁₆ | `41` | `2·16 + 9` |
+| c) 1000000₂ | `64` | `2⁶` |
+| d) DB₁₆ | `219` | `13·16 + 11 = 208 + 11` |
+| e) 111110₂ | `62` | `32+16+8+4+2` |
+| f) BEFA₁₆ | `48890` | `11·4096 + 14·256 + 15·16 + 10` |
+
+**Ej. 3**
+
+| Ítem | Resultado | Cómo |
+|---|---|---|
+| a) 1001,11₂ | `9,75` (`39/4`) | `8 + 1 + 1/2 + 1/4` |
+| b) A7,A7₁₆ | `167,65234375` (`42919/256`) | `167 + 167/256` |
+| c) A7,B8₁₃ | `23304/169 ≈ 137,8935` | `10·13 + 7 = 137`; `11/13 + 8/169 = 151/169` |
+
+## S.3 Práctico 0 (2026), Ej. 4 (en OpenFing) — **(b) OpenFING**, con verificación
+
+> **Fuente:** Práctico 0, Ej. 4, OpenFING (2020): `Material_Curso/OpenFING/Practico_2020/2020_practico_00_ej04.md` (id `T01_2020_practico_00_ej04`, duración `00:57:19`). Los bloques son de 5 minutos. En el video el docente anuncia "Práctico 0, ejercicio 4" (numeración del curso 2020); `README_ejercicios.md` de esa carpeta lo identifica con el Ej. 4 de las letras 2023 y 2026. **La transcripción automática tiene errores de números** (por ejemplo, al empezar dice "10.25" donde es 11,25); por eso cada resultado se verificó con Python y lo que sigue es el resultado verificado.
+
+| Ítem | Base 2 | Base 16 | ¿Exacto? | Video (OpenFING 2020) |
+|---|---|---|---|---|
+| a) 11,25 | `1011,01₂` | `B,4₁₆` | Sí, en las dos | p001–p005 (`00:00:01–00:25:07`): método de la parte entera y fraccionaria en p002–p003; base 16 por agrupación de a 4 en p004–p005 |
+| b) 16,16 | `10000,001010001…₂` (9 cifras); período de 20 cifras desde la primera: `10000,‾00101000111101011100‾₂` | `10,28F5C̄₁₆` (período `28F5C`) | **No**, en ninguna | p005–p009 (`00:20:06–00:45:17`): base 2 hasta p008 (`00:35:14–00:40:12`); base 16 en p008–p009 |
+| c) 0,0001 | `0,0000000000000110…₂` (13 ceros, `11`, `0`, sigue) | `0,00068…₁₆` (5 cifras) | **No**, en ninguna | p009–p011 (`00:40:14–00:55:24`): base 2 en p009–p010; base 16 en p010–p011 |
+| d) -10,25 | `-1010,01₂` | `-A,4₁₆` | Sí, en las dos | p011–p012 (`00:50:20–00:57:19`) |
+
+**Desarrollo resumido por ítem**
+
+- **a)** Parte entera: `11 = 2·5 + 1`, `5 = 2·2 + 1`, `2 = 2·1 + 0`, `1 = 2·0 + 1` → `1011`. Fracción: `0,25·2 = 0,50` (0); `0,50·2 = 1,00` (1) y se llega a 0 → `0,01`; `0,01₂ = 1/4`. Resultado `1011,01₂`. Base 16: `1011,0100₂` (se rellena a la derecha) → `B,4`.
+- **b)** Ver el desarrollo completo en la Parte II, sec. II.3. El docente paró base 2 en 9 cifras y base 16 al detectar que el residuo `0,16` reaparece. El período de base 2 (20 cifras) es verificación propia: el video no lo marca.
+- **c)** Base 2: `0,0001·2` repetido da `0,0002`, `0,0004`, `0,0008`, `0,0016`, …, `0,8192`, y recién `0,8192·2 = 1,6384` da el primer 1 (cifra 14); `0,6384·2 = 1,2768` da el segundo; sigue `0`. El docente cortó en 16 cifras y dijo que no se detecta período. Base 16: `0,0001·16 = 0,0016`; `·16 = 0,0256`; `·16 = 0,4096`; `·16 = 6,5536` (primer dígito no nulo: 6); `0,5536·16 = 8,8576` (8) → `0,00068…`. Verificado: los productos son `0,0016 0,0256 0,4096 6,5536 8,8576`.
+- **d)** `10 = 1010₂` (`8 + 2`) y `0,25 = 0,01₂`; el signo se escribe delante porque se trabaja con un sistema matemático (OF20 (2020) p011). Base 16: `10₁₀ = A₁₆`, `0,25₁₀ = 0,4₁₆`.
+
+> **Verificado con cálculo exacto (`verif_01.txt`, sección "Práctico 0, Ej. 4").** Sobre exactitud (agregado propio): `11,25 = 45/4` y `10,25 = 41/4` tienen denominador `4 = 2²` → finitos en base 2 y 16. `16,16 = 404/25` y `0,0001 = 1/10⁴` tienen el factor 5 en el denominador → no finitos. Período de `0,0001`: en base 2, preperíodo 4 y período 500; en base 16, preperíodo 1 y período 125 (por eso no se detecta a mano). Esto explica la frase del docente "no se detecta una periodicidad en un número razonable de dígitos".
+
+## S.4 Práctico 0 (2026), Ej. 5 a 8
+
+### Ej. 5 — **(c) propia verificada**
+
+| Ítem | Resultado | Cómo |
+|---|---|---|
+| a) 100110111011₂ a hexadecimal | `9BB₁₆` | grupos de 4: `1001 1011 1011` → 9 B B (`PRES25` pág. 19 trae solo la letra) |
+| b) B2CD₁₆ a binario | `1011001011001101₂` | `1011 0010 1100 1101` |
+| c) 38726₉ a base 3 | `1022210220₃` | `9 = 3²`: cada dígito base 9 son 2 dígitos base 3: `3=10, 8=22, 7=21, 2=02, 6=20` |
+| d) 1101101001011₂ a octal | `15513₈` | grupos de 3 desde la derecha, con relleno: `001 101 101 001 011` → 1 5 5 1 3 |
+
+> Verificado con cálculo exacto (cada resultado se reconvirtió al número original).
+
+### Ej. 6 — **(c) propia verificada** (no hay solución oficial; método de Parte II, sec. II.6)
+
+| Ítem | Ecuación en b | Bases posibles entre {8, 10, 16} |
+|---|---|---|
+| a) 1234 + 5432 = 6666 | Por columnas `4+2 = 3+3 = 2+4 = 1+5 = 6`, sin acarreo: vale si el dígito 6 existe, o sea `b ≥ 7` | **8, 10 y 16** |
+| b) 41 / 3 = 13 | `4b + 1 = 3(b + 3)` → `b = 8` | **8** |
+| c) 33 / 3 = 11 | `3(b+1)/3 = b+1` es una identidad: vale para todo `b ≥ 4` | **8, 10 y 16** |
+| d) 23 + 44 + 14 + 32 = 135 | `10b + 13 = b² + 3b + 5` → `b² − 7b − 8 = 0` → `b = 8` (la otra raíz, −1, no sirve) | **8** |
+| e) 737,4 / 2,4 = 335 | `(7b³+3b²+7b+4)/(2b+4) = 3b²+3b+5` → `b³ − 15b² − 15b − 16 = (b − 16)(b² + b + 1) = 0` → `b = 16` | **16** |
+| f) 5 = √31 | `25 = 3b + 1` → `b = 8` | **8** |
+| g) (111)³ = 1367631 | `(b²+b+1)³` tiene coeficientes `1,3,6,7,6,3,1` = los dígitos de 1367631: vale si el mayor (7) es dígito, `b ≥ 8` | **8, 10 y 16** |
+| h) (111)⁴ = 151807041 | Coeficientes `1,4,10,16,19,…`; la diferencia con 151807041 es `b²(−b⁵ + 9b⁴ + 8b³ + 19b² + 9b + 10)`, que se anula en `b = 10`. En base 8 el dígito 8 no existe; en base 16 no se cumple. | **10** |
+
+> Verificado con cálculo exacto en todas las bases de 2 a 36: a) bases 7 a 36; b) solo 8; c) bases 4 a 36; d) solo 8; e) solo 16; f) solo 8; g) bases 8 a 36; h) solo 10. En e), con `b = 16`: `737,4₁₆ = 7389/4`, `2,4₁₆ = 9/4`, `335₁₆ = 821` y `(7389/4)/(9/4) = 821`.
+
+### Ej. 7 — **(c) propia verificada** (`PRES25` pág. 21 muestra solo la letra)
+
+`x = 11₃` (4 en decimal) e `y = 0,2₃` (2/3). Desarrollo en la Parte II, sec. II.6. Comprobación en base 3: `12₃·11₃ = 202₃` y `2₃·0,2₃ + 200,2₃ = 1,1₃ + 200,2₃ = 202₃`; `2₃·11₃ − 20₃ = 22₃ − 20₃ = 2₃` y `10₃·0,2₃ = 2₃`.
+
+> Verificado con cálculo exacto: el sistema `5x − 2y = 56/3`, `2x − 3y = 6` tiene determinante −11 ≠ 0 (solución única).
+
+### Ej. 8 — **(a) oficial** (examen julio 2022, Pregunta 4: ver S.5)
+
+Mismos ítems; `z8B+Z` en base 2 es `110011 111100 000001 111110 011001`, y `0x5ACFD` en base 64 es `Baz9`.
+
+## S.5 Exámenes — **(a) oficial**
+
+### Examen julio 2022, Pregunta 4 — `EX22` = `solExAC202207.pdf`, "Respuesta Pregunta 4", pág. 6 de 10
+
+```text
+a)  110011 111100 000001 111110 011001
+b)  0x5ACFD = 0101 1010 1100 1111 1101b = 01 011010 110011 111101b = Baz9 (base 64)
+```
+
+**Cómo se obtiene** (desarrollo propio, verificado, que explica la respuesta oficial):
+
+- **a)** Valores según la tabla: `z = 51`, `8 = 60`, `B = 1`, `+ = 62`, `Z = 25`. Como `64 = 2⁶`, cada dígito base 64 son 6 bits: `51 = 110011`, `60 = 111100`, `1 = 000001`, `62 = 111110`, `25 = 011001`.
+- **b)** `0x5ACFD` son 20 bits (`0101 1010 1100 1111 1101`). Se regrupa de a 6 desde la derecha, con el grupo incompleto a la izquierda: `01 | 011010 | 110011 | 111101` = `1, 26, 51, 61` = `B, a, z, 9`.
+
+> Verificado con cálculo exacto: `((1·64 + 26)·64 + 51)·64 + 61 = 0x5ACFD`. Es la misma respuesta del Ej. 8 del Práctico 0 (2026).
+
+### Examen julio 2024, Pregunta 3 — `EX24`, pág. 4 de 8
+
+Respuesta oficial transcripta en S.1: a) evaluación del polinomio característico con aritmética de la base de destino; b) `152₆ = 68₁₀`.
+
+## S.6 Taller 0 — **(c) propia verificada** (el Taller no trae solución)
+
+### Aritmética de base b
+
+**Aritmética 1)** Tablas de la base 5 (la letra pide completarlas):
+
+```text
++ | 0  1  2  3  4          × | 0  1  2  3  4
+--+---------------         --+---------------
+0 | 0  1  2  3  4          0 | 0  0  0  0  0
+1 | 1  2  3  4  10         1 | 0  1  2  3  4
+2 | 2  3  4  10 11         2 | 0  2  4  11 13
+3 | 3  4  10 11 12         3 | 0  3  11 14 22
+4 | 4  10 11 12 13         4 | 0  4  13 22 31
+```
+
+**Aritmética 2)**
+
+| Ítem | Resultado | Desarrollo |
+|---|---|---|
+| (a) 143₅ + 124₅ | `322₅` | `3+4 = 12₅` (2, lleva 1); `4+2+1 = 12₅` (2, lleva 1); `1+1+1 = 3` |
+| (b) 343₅ × 124₅ | `110242₅` | Parciales: `343·4 = 3032`, `343·2 = 1241` (corrido un lugar), `343·1 = 343` (corrido dos lugares); la suma da `110242₅` |
+| (c) 243₅ / 124₅ (una cifra decimal) | `1,4₅` | `243₅ = 1·124₅ + 114₅`; `114₅·10₅ = 1140₅` y `1140₅ / 124₅` da cifra 4 (la siguiente cifra sería 1, no cambia el truncamiento) |
+
+> Verificado con cálculo exacto en decimal: `48 + 39 = 87 = 322₅`; `98 · 39 = 3822 = 110242₅`; `73/39 = 1,4134…₅`. Para el cociente, "hasta una cifra decimal" se tomó como truncamiento a una cifra.
+
+### Cambio de base 1) — base 2 a base 10 por los dos métodos
+
+| Ítem | Polinomio (aritmética decimal) | Divisiones / multiplicaciones (aritmética binaria, por `1010₂`) | Resultado |
+|---|---|---|---|
+| (a) 101011₂ | `32 + 8 + 2 + 1` | `101011 ÷ 1010 = 100` resto `11` (3); `100 ÷ 1010 = 0` resto `100` (4) → `43` | **43** |
+| (b) 0,001₂ | `2⁻³ = 1/8` | `0,001·1010 = 1,01` (dígito 1); `0,01·1010 = 10,1` (2); `0,1·1010 = 101` (5) → `0,125` | **0,125** |
+| (c) 101011,001₂ | `43 + 1/8` | suma de las dos partes | **43,125** (`345/8`) |
+
+### Cambio de base 2) — `0,63` a binario
+
+- **(a)** Multiplicaciones por 2: `0,63 → 1,26` (1); `0,26 → 0,52` (0); `0,52 → 1,04` (1); `0,04 → 0,08` (0); `0,08 → 0,16` (0); `0,16 → 0,32` (0); `0,32 → 0,64` (0); `0,64 → 1,28` (1); `0,28 → 0,56` (0); `0,56 → 1,12` (1); `0,12 → 0,24` (0); `0,24 → 0,48` (0). Primeras 12 cifras: `0,101000010100…₂`.
+- **(b)** Problema: **no termina**. Es periódico: 2 cifras de preperíodo y período de 20 cifras (`0,10‾10000101000111101011‾₂`). Causa: `0,63 = 63/100` y `100 = 2²·5²`; el factor 5 impide un desarrollo finito en base 2.
+- **(c)** Sin perder precisión: escribir el período (preperíodo, período y marca) o guardar la fracción `63/100`. *Con período 1000:* en principio es posible porque el período es finito, pero habría que guardar 1000 cifras más el preperíodo (razonamiento propio, sin cuenta numérica).
+- **(d)** No hace falta precisión infinita: se fija una cantidad de bits `k` y se trunca (o se redondea). Es el criterio "alcanzar un número definido de decimales" de `PRES25` pág. 17.
+- **(e)** Truncando a `k` bits:
+  - **I) Cota superior:** los bits descartados suman a lo sumo `2⁻⁽ᵏ⁺¹⁾ + 2⁻⁽ᵏ⁺²⁾ + … = 2⁻ᵏ`, entonces `0 ≤ error < 2⁻ᵏ`.
+  - **II) Error real:**
+
+| k | Bits | Valor truncado | Error real (0,63 − truncado) | Cota 2⁻ᵏ |
+|---:|---|---|---|---|
+| 4 | `0,1010` | `5/8 = 0,625` | `1/200 = 0,005` | `0,0625` |
+| 8 | `0,10100001` | `161/256 = 0,62890625` | `7/6400 = 0,00109375` | `0,00390625` |
+| 12 | `0,101000010100` | `645/1024 = 0,6298828125` | `3/25600 = 0,0001171875` | `0,000244140625` |
+
+### Cambio de base 3) — `0,333…₁₀` a base 3
+
+- **(a)** `0,333… · 3 = 0,999… = 1`: parte entera 1 y resto 0, el proceso termina → **`0,1₃`** (= 1/3).
+- **(b)** Es el caso inverso del 2): allá un número finito en base 10 (`0,63`) es periódico en base 2; acá un número periódico en base 10 (`1/3`, período 1) es finito en base 3. Si un número tiene desarrollo finito o infinito depende de la base.
+
+### Cambio de base 4)
+
+- **(a)** *Base b a base bᵏ:* se agrupan los dígitos de a k desde la coma (rellenando con ceros a la izquierda en la parte entera y a la derecha en la fraccionaria) y cada grupo, leído como número en base b, es un dígito de base bᵏ. *Base bᵏ a base b:* cada dígito se reemplaza por k dígitos de base b, con ceros a la izquierda. Es el método de octal y hexadecimal con `k = 3` y `k = 4` (`NOTAS` págs. 6–7).
+- **(b)** `1233210₄` a base 16 (`16 = 4²`): grupos de 2 dígitos desde la derecha, `01 23 32 10` → `1`, `2·4+3 = 11 = B`, `3·4+2 = 14 = E`, `1·4+0 = 4` → **`1BE4₁₆`**.
+- **(c)** `8765432₉` a base 3 (`9 = 3²`): `8=22, 7=21, 6=20, 5=12, 4=11, 3=10, 2=02` → **`22212012111002₃`**.
+
+> Verificado con cálculo exacto (todos los ítems del Taller 0; ver `verif_01.txt`, secciones "Taller 0").
+
+## S.7 Libros
+
+### Mano, Cap. 3, Problems 3-1 a 3-6 — **(c) propia verificada** (el PDF trae los problemas sin solución)
+
+| Problema | Resultado | Cómo |
+|---|---|---|
+| 3-1 | `101110₂ = 46`; `1110101₂ = 117`; `110110100₂ = 436` | polinomio de potencias de 2 |
+| 3-2 | `(12121)₃ = 151`; `(4310)₅ = 580`; `(50)₇ = 35`; `(198)₁₂ = 260` | p.ej. `4·5³ + 3·5² + 1·5 = 500 + 75 + 5` |
+| 3-3 | `1231 = 10011001111₂`; `673 = 1010100001₂`; `1998 = 11111001110₂` | divisiones entre 2 |
+| 3-4 | a) `7562 = 16612₈`; b) `1938 = 792₁₆`; c) `175 = 10101111₂` | divisiones entre 8, 16 y 2 |
+| 3-5 | `F3A7C2 = 111100111010011111000010₂ = 74723702₈` | cada dígito hex a 4 bits; luego grupos de 3 bits |
+| 3-6 | **radix `r = 13`** | En base r, `10 = r` y `31 = 3r + 1`. Para `x² − r·x + (3r+1) = 0` la suma de las raíces es `r` y el producto es `3r + 1`: `5 + 8 = 13` y `5·8 = 40 = 3·13 + 1` |
+
+> Verificado con cálculo exacto. El PDF no trae las soluciones de Mano.
+
+### Stallings, Cap. 19 — **(c) propia verificada** (el PDF solo trae los enunciados, PDF 770)
+
+| Problema | Resultado |
+|---|---|
+| 19.1 | a) `12`; b) `3`; c) `28`; d) `60`; e) `42` |
+| 19.4 | a) `34,75 = 100010,11₂`; b) `25,25 = 11001,01₂`; c) `27,1875 = 11011,0011₂`. Las tres son exactas (el denominador es una potencia de 2). |
+| 19.12 | **Demostración.** Si un real tiene representación binaria finita con `k` dígitos tras el punto, es `x = m / 2ᵏ` con `m` entero. Entonces `x = m·5ᵏ / 10ᵏ`. El numerador `m·5ᵏ` es entero, de modo que `x` tiene a lo sumo `k` dígitos decimales tras la coma. (Ejemplo: `2⁻³ = 125/10³ = 0,125`.) |
+| 19.15 | **Generalización:** para pasar de base g a base `gᵏ` se agrupan los dígitos de a k a partir del punto (completando con ceros) y cada grupo es un dígito de la base `gᵏ`; a la inversa, cada dígito de base `gᵏ` se expande a k dígitos de base g, con ceros a la izquierda. Ejemplos: `22₃ = 8₉` (k = 2); `11010₂ = 01 10 10 = 122₄` (k = 2) y `11010₂ = 011 010 = 32₈` (k = 3). Es lo mismo que octal y hexadecimal en las Notas (`k = 3` y `k = 4`). |
+
+> Verificado con cálculo exacto (19.1, 19.4, 19.15; 19.12 además comprobado numéricamente para `1 ≤ k ≤ 11` y `1 ≤ m ≤ 39`). Las Fig. 19.1 y 19.2 del libro también se verificaron (sec. 3.2 y 4.3).
+
+### Bryant, Practice Problem 2.1 — C y D **(a) solución del libro**; A y B **(c) propia, verificada**, con advertencias
+
+Solución del libro: impresa 179 (PDF 172); letra en impresa 73 (PDF 66).
+
+| Ítem | Resultado | Fuente / verificación |
+|---|---|---|
+| A. 0x25B9D2 a binario | `0010 0101 1011 1001 1101 0010` = `001001011011100111010010₂` | **(c) propia, verificada.** La solución del libro (impresa 179) imprime `0010 0101 1101 1001 1101 0010`, con el tercer grupo mal (`1101` en vez de `1011`, el dígito B). |
+| B. `1010111001001001` a hexadecimal | **`AE49₁₆`** (`1010 1110 0100 1001`) | **(c) propia.** |
+| C. 0xA8B3D a binario | `1010 1000 1011 0011 1101` = `10101000101100111101₂` | libro, impresa 179 |
+| D. `1100100010110110010110` a hexadecimal | `11 0010 0010 1101 1001 0110` → `0x322D96` | libro, impresa 179 |
+
+> **Advertencia sobre el ítem B.** La letra del libro (impresa 73) dice `1010111001001001`, pero la solución del libro (impresa 179) resuelve `1100 1001 0111 1011 = C97B`, que **no es el mismo número**. La respuesta del libro no sirve para controlar la letra; por eso B se resolvió acá (verificado: `AE49`). Los ítems C y D coinciden con el libro y con el cálculo exacto. El ítem A tiene una errata en la solución del libro (tercer grupo `1101` en vez de `1011`; ver FALTANTES), así que también se resolvió acá.
+
+### Bryant, Practice Problem 2.4 — **(a) solución del libro**
+
+Solución en impresa 180 (PDF 173): A. `0x6061`; B. `0x603C`; C. `0x607C`; D. `0x9E`. El desarrollo está en la Parte II, sec. II.5. Verificado con cálculo exacto.
+
+---
+
+# ANEXO A · SIGLAS Y VARIABLES
+
+| Sigla / variable | Significado | Dónde se usa |
+|---|---|---|
+| **bit** | *binary digit*: dígito binario (0 o 1) | `NOTAS` pág. 3 |
+| **N**, **Ne**, **Nf** | Número, su parte entera y su parte fraccionaria | `NOTAS` págs. 2 y 5 |
+| **b**, **B** | Bases (en las Notas, B es el origen y b el destino) | sec. 3 y 4 de la Parte I |
+| **aᵢ**, **Aᵢ** | Dígito de la posición i en la base destino / en la base origen | `NOTAS` págs. 2–3 |
+| **P(x)** | Polinomio auxiliar de la parte fraccionaria, con x = B⁻¹ | `NOTAS` pág. 5 |
+| **hex** | Hexadecimal (abreviatura coloquial) | Bryant |
+| **0x**, **0**, **0b** | Prefijos de C: hexadecimal, octal y binario | `PRES25` pág. 18 |
+| **ASM** | *assembly*, ensamblador (archivo `obligatorio.asm`) | sec. 8 de la Parte I |
+| **ENIAC** | Nombre de una computadora histórica (decimal) | Clase 02 (2022) p002 |
+| **MOAB** | Manejador y Ordenador de Árboles de Búsqueda (Laboratorio 1) | `CONTEXTO_DEL_PROYECTO.md` |
+| **NOTAS, PRES25, PRES23, P26, P23, TALLER0, OF20, EX22, EX24, MANO, STALL, BRY** | Abreviaturas de archivos fuente, definidas con su ruta al comienzo del Anexo B | todo el módulo |
+
+# ANEXO B · REGISTRO DE FUENTES
+
+> Todas las rutas se comprobaron con `test -f` el 2026-11-25. `M/` = `Material_Curso/`. Material oficial del curso salvo donde se indica.
+
+## B.1 Abreviaturas usadas en las citas
+
+| Abreviatura | Ruta actual | Qué es |
+|---|---|---|
+| `NOTAS` | `M/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf` (7 págs.) | Notas de Teórico 2026 v4.6 (bibliografía básica) |
+| `PRES25` | `M/Temario/01_Sistemas_de_Numeracion/Presentacion-practico0_2025.pdf` (22 págs.) | Presentación de práctico 2025 |
+| `PRES23` | `M/Material_Curso_Anterior/Presentaciones Práctico 2023-20261125/Presentacion-practico0-2023.pdf` (12 págs.) | Presentación de práctico 2023 |
+| `P26` | `M/Temario/01_Sistemas_de_Numeracion/Practico0-2026.pdf` (2 págs.) | Práctico 0, curso 2026 |
+| `P23` | `M/Prácticos 2023-20261125/Practico0-2023.pdf` | Práctico 0, curso 2023 |
+| `TALLER0` | `M/Temario/01_Sistemas_de_Numeracion/Taller0.pdf` (2 págs.) | Taller 0 (sin año en el texto) |
+| `OF20` | `M/OpenFING/Practico_2020/2020_practico_00_ej04.md` | Práctico 0, Ej. 4, resuelto en video, OpenFING (2020) |
+| Clase 02 (2022) | `M/OpenFING/Teorico_2022/2022_clase_02_sistemas_numeracion_y_codificacion.md` | Teórico 2022; numeración en p001–p007 (`00:00:01–00:35:22`) |
+| Clase 02 (2014) | `M/OpenFING/Teorico_2014/2014_clase_02_sistemas_numeracion_codigos_errores.md` | Teórico 2014; numeración en p001–p006 (`00:00:19–00:30:24`) |
+| `EX22` | `M/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2022/solExAC202207.pdf` | Examen 22 de julio de 2022, con solución |
+| `EX24` | `M/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2024/solExAC202407.pdf` | Examen 27 de julio de 2024, con solución |
+| `MANO` | `M/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Mano, 3.ª ed. (PDF = impresa + 19) |
+| `STALL` | `M/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Stallings, 8.ª ed.; el PDF incluye el Cap. 19 (págs. PDF 763–770) |
+| `BRY` | `M/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bryant y O'Hallaron, 3.ª ed. (impresa = PDF + 7) |
+| `ASM` | `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm` | Laboratorio 1 (solo lectura) |
+
+## B.2 Otros archivos consultados
+
+| Ruta | Para qué se usó |
+|---|---|
+| `M/General/ObjetivosdeaprendizajeArquitectura2026.md` (transcripción del `.pdf`) | Objetivos 2026, bloque "Sistemas de numeración [Uso]" |
+| `M/General/programa-arqcomp-2024_vigente.pdf` | Bibliografía básica y complementaria; formato de examen (consultado vía inventarios previos) |
+| `M/OpenFING/Practico_2020/README_ejercicios.md` | Qué ejercicio se resuelve en cada video; Ej. 4 de OpenFING |
+| `M/Pruebas_anteriores/indice_por_temas_parciales_examenes.md` | Fila "Sistemas de numeración" |
+| `M/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2026/solPrimerParcialAC2026.pdf` | Primer parcial 2026, P1 a) (media precisión, módulo 03) |
+| `M/Bibliografia/COA-Errata/Errata-COA8e-0911.pdf` | Errata de Stallings 8.ª ed.: entrada "19-7 T19.1" |
+| `M/Bibliografia/README_bibliografia.md` | Mapeo de la bibliografía |
+| `Laboratorio1/Documentacion/CONCEPTOS_DE_8086.md` | Relación segmento × 16 (documentación propia del proyecto, no del curso) |
+| `M/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_00/Ejercicios Resueltos.pdf` | **No usado**; material de estudiantes (ver Faltantes) |
+
+## B.3 Clasificación del material
+
+| Tipo | Archivos |
+|---|---|
+| **Oficial del curso** | `NOTAS`, `PRES25`, `PRES23`, `P26`, `P23`, `TALLER0`, `EX22`, `EX24`, Clase 02 (2022), Clase 02 (2014), `OF20`, objetivos 2026, programa vigente |
+| **Resolución propia** | Soluciones **(c)** del Anexo S, notas de verificación, `verif_01.py` y `verif_01.txt` (293 comprobaciones) |
+| **Bibliografía externa de referencia** | `MANO`, `STALL`, `BRY` (bibliografía complementaria del programa), `COA-Errata` |
+
+---
+
+# FALTANTES
+
+| Tema | Estado |
+|---|---|
+| **Prefijos SI/IEC** (KiB frente a kB, IEC 60027-2, ISO/IEC 80000-13) | **Sacados** del módulo. No aparecen en ningún material del curso: la versión anterior los apoyaba en "conocimiento externo". Con ellos se sacó la tabla de diferencias porcentuales y la "convención histórica" de KB y MB. Si otro módulo (por ejemplo `06_Memorias.md`) necesita esas unidades, tiene que respaldarlas con una fuente del curso. |
+| Otros cambios respecto de la versión anterior | Se reescribió el módulo entero desde las fuentes. Se sacaron, además de los prefijos, los ejemplos de ROM y de espacio de direcciones de la antigua sec. 1.2 (dependían de los prefijos y de parciales de otros módulos), los diagramas Mermaid de relleno y la lectura de `0x8000` con signo (queda para el módulo 03). De la sec. 3.3 (Laboratorio 1) se conservó lo que coincide con `obligatorio.asm`; se sacaron los comentarios que la versión anterior atribuía al archivo y que no están en él. **No se auditó línea por línea el resto de la versión anterior** (secs. 2 a 5): no se reaprovechó nada sin contrastarlo con la fuente. |
+| **Solución oficial de los ítems de práctico** | No existe. `PRES25` págs. 19–22 y `PRES23` págs. 11–12 traen solo la letra de Ej. 1 b), 2 d), 2 e), 3 a), 4 a), 4 b), 5 a) y 7. Todas las soluciones del Práctico 0 son **(b)** (Ej. 4) o **(c)**. |
+| Pregunta de `PRES25` pág. 17 ("Cuál de estas opciones da una presentación exacta?") | La diapositiva no la responde. La sec. 5.2 de la Parte I la completa con OF20 (2020) y Stallings y lo marca como interpretación. |
+| Solución oficial del Ej. 6, del Ej. 7 y de las preguntas teóricas a), b), c) del Práctico 0 | No hay. Resueltas como **(c)**. El material de estudiantes no se usó para suplirlas. |
+| Solución del Taller 0 | No existe. Resuelto como **(c)**. Cambio de base 2 (c) y (d) son razonamientos, no cálculos; no hay verificación numérica de esas dos respuestas. |
+| Solución oficial de Mano y de Stallings | Los PDF no traen soluciones. Resueltos como **(c)**. |
+| Ejercicio de operaciones aritméticas puras en base 2 | No hay. El objetivo 3 ("en particular en base 2 y 16") queda cubierto en base 16 (Bryant 2.4), en base 5 y base 3 (Taller 0, Ej. 7) y con la división binaria del Taller 0 "Cambio de base" 1. La aritmética binaria con signo se trata en el módulo 03. |
+| Material de estudiantes | `Ejercicios Resueltos.pdf` (Práctico 0) son 7 páginas escaneadas sin texto. No se compararon sus resultados con la verificación, así que no se cita como **(d)**. No se verificó la afirmación previa de que su Ej. 5 a) dice "988" (la respuesta correcta es `9BB₁₆`). `2024_apuntes_completos_estudiante_luca_scaboni.pdf` y `2025_resumen_1er_parcial.pdf` tampoco se usaron. |
+| Ediciones anteriores de las Notas | Las Notas 2024 y 2025 v4.5 (`Material_Curso_Anterior/Notas de teórico 2025 y 2024-20261125/`) traen, según el inventario previo, los mismos ejemplos con la paginación corrida; no se compararon línea a línea. |
+| Videos | Los bloques y marcas de tiempo de `OF20` y de las clases se tomaron de las transcripciones, no de los videos. En `OF20` el inicio y fin de cada ítem se ubicó leyendo el texto; los límites son aproximados (±1 bloque). |
+| Correcciones de datos de entrada | Examen julio 2024: la respuesta oficial de P3 está en la pág. 4 del PDF (el plan previo decía pág. 3). `README_bibliografia.md` dice, según el inventario previo, que el PDF de Stallings no trae el Cap. 19; es incorrecto (está en PDF 763–770). No se editó ese archivo (fuera del alcance de esta tarea). |
+| Errata de Bryant 2.1, ítem A | La solución del libro (impresa 179) para `0x25B9D2` imprime `0010 0101 1101 1001 1101 0010`: el tercer grupo es `1101` (D) pero el dígito hex es B, que es `1011`. El resultado correcto es `0010 0101 1011 1001 1101 0010` (Anexo S). Es independiente de la discrepancia de letra y solución del ítem B. |
+| Parcial 2011 | El índice de pruebas lo lista bajo "Sistemas de numeración", pero su Pregunta 1 trata sistemas de representación y punto flotante (módulo 03). |
+| Fracciones en parciales | Ejercicios de conversión de fracciones dentro de punto flotante o punto fijo (Primer parcial 2026 P1 a); según el inventario, también exámenes de diciembre de 2016 y 2018 y el parcial 2014) pertenecen al módulo 03. Solo se verificó el Primer parcial 2026. |
+

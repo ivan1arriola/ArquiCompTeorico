@@ -21,7 +21,7 @@
 
 ## 3. Especificación de guías de estudio (`Estilo v2`, consolidado 24/11/2026)
 
-Para cualquier guía o material nuevo/revisado de estudio (como los 8 PDFs de `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/` y los 11 módulos de `Material_Estudio_MD/`):
+Para cualquier guía o material nuevo/revisado de estudio (como los 8 PDFs de `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/` y los 11 módulos de `Material_Estudio_Personalizado/`):
 
 - **Idioma:** Español.
 - **Formato visual sobre prosa:** Priorizar **esquemas, tablas, flujos, tarjetas y diagramas** en lugar de explicaciones largas en prosa. PDFs extensos están bien si son claros y esquemáticos.
@@ -31,16 +31,16 @@ Para cualquier guía o material nuevo/revisado de estudio (como los 8 PDFs de `M
   - No expandir siglas entre paréntesis en el cuerpo del texto ni usar siglas sin definir en portadas o resúmenes.
   - Al final de cada documento incluir un **"Anexo: siglas de este PDF"**.
 - **Trazabilidad de ejercicios:** Todo ejercicio debe indicar su origen exacto (por ejemplo: *"Segundo parcial 2024 · Pregunta 2"*, *"Taller 7 (2026) · Ejercicio 3"*, *"Taller de preparación del 2.º parcial · Pregunta 4"*, o *"Práctica propia"*).
-- **Fuentes prioritarias (criterio confirmado el 24/11/2026):** Los **apuntes teóricos oficiales** (`MaterialEnEVAYOpenFING/Temario/`) son la **fuente principal de estudio**, complementados con las transcripciones de clase (`MaterialEnEVAYOpenFING/OpenFING/`). Como los apuntes teóricos no son didácticos ni integran el práctico, todo material o explicación debe traducirlos a formato claro y esquemático (Estilo v2) e **integrarlos explícitamente con los prácticos, talleres, diapositivas de práctico 2026, parciales anteriores y el Lab 1**.
+- **Fuentes prioritarias (criterio confirmado el 24/11/2026):** Los **apuntes teóricos oficiales** (`Material_Curso/Temario/`) son la **fuente principal de estudio**, complementados con las transcripciones de clase (`Material_Curso/OpenFING/`). Como los apuntes teóricos no son didácticos ni integran el práctico, todo material o explicación debe traducirlos a formato claro y esquemático (Estilo v2) e **integrarlos explícitamente con los prácticos, talleres, diapositivas de práctico 2026, parciales anteriores y el Lab 1**.
 
 ---
 
 ## 4. Reglas de rigor e integridad
 
-1. No inventar contenido ni detalles de la asignatura que no estén respaldados por los archivos en `MaterialEnEVAYOpenFING/` o la historia real de `Laboratorio1/`.
+1. No inventar contenido ni detalles de la asignatura que no estén respaldados por los archivos en `Material_Curso/` o la historia real de `Laboratorio1/`.
 2. Diferenciar explícitamente: **(a) información oficial del curso**, **(b) análisis/interpretación**, y **(c) conocimiento externo**.
 3. Citar siempre archivo, clase **con su año** (ej. `Clase 14 (2022)`, `Clase 09 (2014)`) y marca temporal, página o hash de commit como respaldo.
-4. No modificar nunca los archivos originales dentro de `MaterialEnEVAYOpenFING/` ni dentro de `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/`.
+4. No modificar nunca los archivos originales dentro de `Material_Curso/` ni dentro de `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/`.
 5. Conservar los nombres originales de conceptos y estructuras del curso y del laboratorio.
 6. Declarar explícitamente cualquier información faltante o incompleta.
 7. Actualizar [`MEMORIA_DE_TRABAJO.md`](MEMORIA_DE_TRABAJO.md) cuando se incorpore nuevo contexto, correcciones o avances de estudio.

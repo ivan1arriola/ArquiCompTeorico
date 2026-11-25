@@ -7,23 +7,23 @@ estilo: "v2"
 estado: "completo"
 fecha: "2026-11-25"
 fuentes_principales:
-  - "MaterialEnEVAYOpenFING/Temario/06_Memorias/Notas_06_Memorias_ROM_2026_v5.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/06_Memorias/Notas_08_Contadores_2026_v5.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/06_Memorias/Notas_09_Memorias_RAM_2026_v5.pdf"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_07_circuitos_combinatorios_2_y_rom.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_08_circuitos_secuenciales_1.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_09_circuitos_secuenciales_2_flip_flops.md"
-  - "MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md"
+  - "Material_Curso/Temario/06_Memorias/Notas_06_Memorias_ROM_2026_v5.pdf"
+  - "Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf"
+  - "Material_Curso/Temario/06_Memorias/Notas_08_Contadores_2026_v5.pdf"
+  - "Material_Curso/Temario/06_Memorias/Notas_09_Memorias_RAM_2026_v5.pdf"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_07_circuitos_combinatorios_2_y_rom.md"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_08_circuitos_secuenciales_1.md"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_09_circuitos_secuenciales_2_flip_flops.md"
+  - "Material_Curso/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md"
 fuentes_complementarias:
-  - "MaterialEnEVAYOpenFING/Temario/06_Memorias/Practico04.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/06_Memorias/taller04.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/08_Circuitos_Secuenciales/Practico05-letra.pdf"
-  - "MaterialEnEVAYOpenFING/Temario/08_Circuitos_Secuenciales/taller05.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_04/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_05/Ejercicios Resueltos.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
-  - "MaterialEnEVAYOpenFING/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Temario/06_Memorias/Practico04.pdf"
+  - "Material_Curso/Temario/06_Memorias/taller04.pdf"
+  - "Material_Curso/Temario/08_Circuitos_Secuenciales/Practico05-letra.pdf"
+  - "Material_Curso/Temario/08_Circuitos_Secuenciales/taller05.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_04/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_05/Ejercicios Resueltos.pdf"
+  - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
+  - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
 ---
 
 # 06 · Memorias (ROM, Flip-Flops, Contadores y RAM)
@@ -789,12 +789,12 @@ Análisis de capacidad y organización:
 
 | Archivo en el repositorio | Tipo | Secciones respaldadas |
 |---|---|---|
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_07_circuitos_combinatorios_2_y_rom.md` | Transcripción clase | Portada, Secciones 6, 7 |
-| `MaterialEnEVAYOpenFING/OpenFING/Practico_2020/2020_practico_04_ej07.md` | Transcripción práctico | Sección 8 (resolución Práctico 4 (2020) · Ej. 7) |
-| `MaterialEnEVAYOpenFING/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 1, 3, 4, 5, 6, Anexo A |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_08_circuitos_secuenciales_1.md` | Transcripción clase | Portada, Secciones 1, 2, 9 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_09_circuitos_secuenciales_2_flip_flops.md` | Transcripción clase | Secciones 3, 4, 9 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md` | Transcripción clase | Portada, Secciones 1, 2, 5, 6, 8, 9 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2022/2022_clase_11_maquinas_de_estado_y_diseno_secuencial.md` | Transcripción clase | Portada, Secciones 3, 6, 8, 9 |
-| `MaterialEnEVAYOpenFING/OpenFING/Teorico_2014/2014_clase_09_memorias_1.md` | Transcripción clase | Sección 4 |
-| `MaterialEnEVAYOpenFING/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf` | Guía previa v2 | Portada, Secciones 1–9, Anexo A |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_07_circuitos_combinatorios_2_y_rom.md` | Transcripción clase | Portada, Secciones 6, 7 |
+| `Material_Curso/OpenFING/Practico_2020/2020_practico_04_ej07.md` | Transcripción práctico | Sección 8 (resolución Práctico 4 (2020) · Ej. 7) |
+| `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 1, 3, 4, 5, 6, Anexo A |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_08_circuitos_secuenciales_1.md` | Transcripción clase | Portada, Secciones 1, 2, 9 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_09_circuitos_secuenciales_2_flip_flops.md` | Transcripción clase | Secciones 3, 4, 9 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md` | Transcripción clase | Portada, Secciones 1, 2, 5, 6, 8, 9 |
+| `Material_Curso/OpenFING/Teorico_2022/2022_clase_11_maquinas_de_estado_y_diseno_secuencial.md` | Transcripción clase | Portada, Secciones 3, 6, 8, 9 |
+| `Material_Curso/OpenFING/Teorico_2014/2014_clase_09_memorias_1.md` | Transcripción clase | Sección 4 |
+| `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf` | Guía previa v2 | Portada, Secciones 1–9, Anexo A |
