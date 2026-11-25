@@ -1,6 +1,6 @@
 # Reglas del repositorio
 
-Repo de estudio de Arquitectura de Computadoras (FING, UdelaR), de Iván Arriola. El punto de entrada es [README.md](README.md). Antes de escribir material, leer [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md) (metodología, `Estilo v3`, reglas de rigor) y [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md) (estado actual).
+Repo de estudio de Arquitectura de Computadoras (FING, UdelaR), de Iván Arriola. El punto de entrada es [README.md](README.md). Antes de escribir material, leer [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md) (convenciones editoriales y reglas de rigor), [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md) (estado actual) y [Proyecto/MARCO_DIDACTICO_V4.md](Proyecto/MARCO_DIDACTICO_V4.md) (metodología pedagógica v4). Consultar también el plan y el glosario cuando correspondan.
 
 ## Objetivo
 
@@ -10,6 +10,16 @@ Preparar el **examen del curso del 15/12/2026**. Los `.md` de `Material_Estudio_
 - Los ejercicios resueltos se verifican paso a paso antes de escribirlos. Si no se pudo verificar, se marca como no verificado.
 - La estructura del `.md` (títulos, orden de secciones, tablas, ejemplos) es la propuesta de maquetación del documento final. Ordenarla pensando en cómo se va a estudiar.
 
+## Marco didáctico v4 — obligatorio en el piloto
+
+- Aplicar [Proyecto/MARCO_DIDACTICO_V4.md](Proyecto/MARCO_DIDACTICO_V4.md): Chevallard, Ausubel, Sweller, Mayer, Merrill, 4C/ID, Biggs, Bloom, andamiaje y recuperación activa con práctica espaciada e intercalada.
+- Transformar las fuentes en explicaciones progresivas desde cero: activar conocimientos previos, motivar, explicar intuitivamente, representar visualmente, formalizar, demostrar, practicar con apoyos decrecientes y transferir al examen y al laboratorio.
+- Mantener los objetivos oficiales, la procedencia de las consignas, las referencias exactas, la separación de soluciones y la protección de los originales. No crear preguntas, ejemplos, ejercicios ni datos propios; usar los existentes con ayudas didácticas explícitas. Las soluciones propias verificadas y los visuales derivados de fuentes siguen permitidos.
+- Conservar las tres partes y anexos; añadir guía de aprendizaje, práctica guiada, autoevaluación, resumen y transferencia según el marco. Diferenciar contenido esencial, comprensión profunda y profundización complementaria.
+- El módulo 01 es el piloto autorizado para aplicar v4 cuando se ejecute la tarea. No migrar masivamente 00 ni 02–15 hasta la revisión del piloto por el usuario. Los módulos no migrados conservan su estilo y estado reales. No cambiar `estilo` o `estado` solo por haber actualizado estas instrucciones.
+- Mantener las reglas editoriales heredadas de v3 descritas en el contexto; si surge una incompatibilidad de rigor o alcance, registrarla y preservar la restricción existente. El marco v4 gobierna las decisiones pedagógicas del piloto.
+- Usar la matriz de objetivos, la rúbrica y los criterios de aceptación del marco. Guardar scripts y resultados de verificación reproducible en una ubicación permanente del repositorio. No afirmar que se ejecutaron pruebas inexistentes.
+
 ## Modelo a seguir y alcance
 
 - **Referencia de formato, nunca de contenido:** las guías de [Guia_Segundo_Parcial_2026/](Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/) (`2026_guia_p2_01..08`). Esas guías inventaban datos, así que no se usan como fuente y no se copia contenido de ellas: solo se toma su organización. Cada guía tiene:
@@ -18,7 +28,7 @@ Preparar el **examen del curso del 15/12/2026**. Los `.md` de `Material_Estudio_
   - tablas y diagramas de ciclos;
   - un cierre con errores frecuentes y autoevaluación.
 
-  De ellas no se toma la regla de siglas por sección: el material usa un único anexo final de siglas. Las reglas del `Estilo v3` (índices con hipervínculos, recuadros por origen, visual declarado, bloques que no se cortan, "Preguntado en", sin avisos temporales) están en [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md), sección 3.
+  De ellas no se toma la regla de siglas por sección: el material usa un único anexo final de siglas. Las reglas editoriales heredadas del `Estilo v3` (índices con hipervínculos, recuadros por origen, visual declarado, bloques que no se cortan, "Preguntado en", sin avisos temporales) están en [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md), sección 3.
 - **Alcance nuevo:** el curso completo (`00`–`15`), no solo el 2.º parcial, para el examen del 15/12/2026.
 - **Documentos rectores:** el programa vigente `Material_Curso/General/programa-arqcomp-2024_vigente.pdf` (su texto no se puede extraer: leerlo como imagen) y los objetivos de aprendizaje `Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.pdf`. Cada módulo arranca listando los objetivos de su tema con su nivel ([Familiaridad]/[Uso]/[Evaluación]) y verbo ([Recordar]/[Comprender]/[Aplicar]/[Analizar]/[Crear]). La profundidad se ajusta a eso: cada objetivo queda cubierto por teoría y, si es [Aplicar] o más, también por ejercicios.
 - **Formato del examen** (programa, pág. PDF 6): dos ejercicios de desarrollo más preguntas de teórico o teórico-prácticas. Se aprueba con suficiencia en un ejercicio de desarrollo y la mitad de las preguntas. Por eso cada módulo incluye las dos clases de práctica, ejercicios de desarrollo y preguntas cortas de teórico, ambas sacadas de los archivos.
@@ -60,6 +70,8 @@ Las soluciones van en un **anexo de soluciones** al final del módulo, separadas
 - Si el ejercicio sale de un libro, se aclara cuando su notación o arquitectura difiere del curso (por ejemplo, x86-64 frente a 8086).
 - Elegir los ejercicios según lo que se toma en el examen. Priorizar los tipos que más se repiten en parciales y exámenes recientes. [indice_por_temas_parciales_examenes.md](Material_Curso/Pruebas_anteriores/indice_por_temas_parciales_examenes.md) muestra qué tipos se repiten.
 
+La guía inicial, las actividades con apoyo decreciente y la síntesis de repaso del piloto v4 se integran en esta estructura sin duplicar explicaciones ni mezclar las soluciones de los ejercicios autónomos con las letras. Ver la plantilla de §5 del marco didáctico.
+
 ## Reparto de modelos
 
 - **Lectura y exploración → Haiku 5.5.** Buscar, leer y resumir archivos (`Material_Curso/`, `Laboratorio1/`, PDFs, `.vtt`, `.jsonl`) lo hace el agente `explorador` (`.claude/agents/explorador.md`, `model: haiku`). Devuelve hallazgos con rutas exactas, no volcados de archivos.
@@ -73,7 +85,8 @@ Las soluciones van en un **anexo de soluciones** al final del módulo, separadas
 1. Para preguntas del tipo "dónde está", "qué dice X", "compará Y con Z", delegar la búsqueda al `explorador` y trabajar con su resumen.
 2. Para escribir, leer primero el archivo a editar y las fuentes que cita (con la sesión de origen y el año, según la regla de rigor de `CONTEXTO_DEL_PROYECTO.md`).
 3. No inventar fuentes, páginas, fechas ni clases. Si un dato no está en el material, decirlo.
-4. Al cerrar un cambio de contenido, actualizar [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md) con la decisión tomada.
+4. Para el piloto v4, seguir el flujo de inspección, diagnóstico, planificación, implementación, verificación y auditoría del marco didáctico. Registrar hallazgos, cobertura de objetivos y pruebas realmente ejecutadas.
+5. Al cerrar un cambio de contenido, actualizar [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md) con la decisión tomada.
 
 ## Convenciones
 

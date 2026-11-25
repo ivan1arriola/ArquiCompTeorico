@@ -1,0 +1,1271 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>01 · Sistemas de numeración</title>
+  <link rel="stylesheet" href="../../Herramientas/pdf/plantilla.css">
+</head>
+<body>
+
+<div class="portada">
+  <div class="curso">Arquitectura de Computadoras · Facultad de Ingeniería, UdelaR</div>
+  <h1>01 · Sistemas de numeración</h1>
+  <p class="bajada">Material de estudio (Estilo v3) del primer parcial: teoría, cómo resolver, ejercicios sin solución y anexo de soluciones. Fuente base: las Notas de Teórico 2026 v4.6, enriquecidas con clases de OpenFING, presentaciones de práctico y libros del programa.</p>
+  <div class="datos">Última revisión 2026-11-25 16:08 (UTC−3)</div>
+</div>
+
+<nav class="indice">
+  <h2>Índice general</h2>
+  <ol>
+    <li><a href="#intro">Antes de empezar: objetivos, qué se evalúa y leyenda de soluciones</a></li>
+    <li><a href="#parte-i">Parte I · Teoría</a>
+      <ol>
+        <li><a href="#s1">1. Sistemas posicionales y sistemas con base</a></li>
+        <li><a href="#s2">2. Potencias de 2</a></li>
+        <li><a href="#s3">3. Conversión de números enteros (casos A y B)</a></li>
+        <li><a href="#s4">4. Conversión de números con parte fraccionaria (casos A y B)</a></li>
+        <li><a href="#s5">5. Representación exacta y aproximada, números periódicos y criterio de parada</a></li>
+        <li><a href="#s6">6. Bases 8 y 16 y expansión de dígitos entre una base y su potencia</a></li>
+        <li><a href="#s7">7. Aritmética en base b</a></li>
+        <li><a href="#s8">8. Puente con el Laboratorio 1 (obligatorio.asm)</a></li>
+      </ol></li>
+    <li><a href="#parte-ii">Parte II · Cómo resolver</a>
+      <ol>
+        <li><a href="#ii1">II.1 De base b a base 10: polinomio característico</a></li>
+        <li><a href="#ii2">II.2 De base 10 a base b: divisiones sucesivas</a></li>
+        <li><a href="#ii3">II.3 Fracción a base b: multiplicaciones sucesivas, criterio de parada y período</a></li>
+        <li><a href="#ii4">II.4 Agrupación de dígitos entre una base y su potencia (octal, hexadecimal y otras)</a></li>
+        <li><a href="#ii5">II.5 Aritmética en base b</a></li>
+        <li><a href="#ii6">II.6 Bases posibles de una igualdad (Ej. 6) y sistema de ecuaciones en base 3 (Ej. 7)</a></li>
+        <li><a href="#ii7">II.7 Errores frecuentes (solo los que aparecen en las fuentes)</a></li>
+      </ol></li>
+    <li><a href="#parte-iii">Parte III · Ejercicios para hacer</a>
+      <ol>
+        <li><a href="#iii1">III.1 Preguntas teóricas</a></li>
+        <li><a href="#iii2">III.2 Práctico 0 (2026), ejercicios 1 a 8</a></li>
+        <li><a href="#iii3">III.3 Taller 0 (completo)</a></li>
+        <li><a href="#iii4">III.4 Exámenes</a></li>
+        <li><a href="#iii5">III.5 Libros (selección)</a></li>
+      </ol></li>
+    <li><a href="#anexo-s">Anexo S · Soluciones</a>
+      <ol>
+        <li><a href="#as1">S.1 Preguntas teóricas</a></li>
+        <li><a href="#as2">S.2 Práctico 0 (2026), Ej. 1 a 3</a></li>
+        <li><a href="#as3">S.3 Práctico 0 (2026), Ej. 4 (en OpenFing), con verificación</a></li>
+        <li><a href="#as4">S.4 Práctico 0 (2026), Ej. 5 a 8</a></li>
+        <li><a href="#as5">S.5 Exámenes (oficial)</a></li>
+        <li><a href="#as6">S.6 Taller 0 (propia verificada)</a></li>
+        <li><a href="#as7">S.7 Libros</a></li>
+      </ol></li>
+    <li><a href="#anexo-a">Anexo A · Siglas y variables</a></li>
+    <li><a href="#anexo-b">Anexo B · Registro de fuentes</a></li>
+    <li><a href="#faltantes">Faltantes</a></li>
+  </ol>
+</nav>
+
+<section class="parte" id="intro">
+  <h1>Antes de empezar</h1>
+  <p>Estructura: Parte I teoría · Parte II cómo resolver · Parte III ejercicios (solo la letra) · Anexo S soluciones · Anexo A siglas · Anexo B registro de fuentes · Faltantes.</p>
+
+  <h2 id="objetivos">Objetivos de aprendizaje 2026</h2>
+  <span class="fuente">Objetivos: <code>Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.md</code> (transcripción de <code>ObjetivosdeaprendizajeArquitectura2026.pdf</code>, pág. PDF 1), bloque "Sistemas de numeración [Uso]". Texto copiado literal.</span>
+  <p><strong>Sistemas de numeración [Uso]:</strong></p>
+  <ul>
+    <li>Realizar conversiones de números entre diferentes bases, aplicando los algoritmos de divisiones/multiplicaciones sucesivas y polinomio característico. <strong>[Aplicar]</strong></li>
+    <li>Utilizar el método de expansión de dígitos para realizar conversiones entre bases B<sup>K</sup> y B. <strong>[Aplicar]</strong></li>
+    <li>Realizar operaciones aritméticas con números en diferentes bases (en particular en base 2 y 16). <strong>[Aplicar]</strong></li>
+  </ul>
+
+  <h2 id="evalua">Qué se evalúa</h2>
+  <span class="fuente">Letras y respuestas de los exámenes (rutas en Anexo B); <code>Pruebas_anteriores/indice_por_temas_parciales_examenes.md</code> (fila "Sistemas de numeración"); Primer parcial 2026 (24 de setiembre de 2026), Pregunta 1 a), pág. 1 de <code>solPrimerParcialAC2026.pdf</code>.</span>
+  <div class="bloque">
+    <figure>
+      <table>
+        <tr><th>Dónde</th><th>Qué pide</th><th>Dónde está en este módulo</th></tr>
+        <tr><td>Examen julio 2022 (22 de julio de 2022), <strong>Pregunta 4</strong></td><td>Base 64: pasar <code>z8B+Z</code> de base 64 a base 2 y <code>0x5ACFD</code> de base 16 a base 64. Es la misma letra que el Ej. 8 del Práctico 0 (2026).</td><td>Parte III, Anexo S</td></tr>
+        <tr><td>Examen julio 2024 (27 de julio de 2024), <strong>Pregunta 3</strong></td><td>a) explicar el algoritmo para convertir un entero de base b a base B con la aritmética de la base B; b) convertir <code>152₆</code> a base 10.</td><td>Parte I sec. 3; Parte III; Anexo S</td></tr>
+        <tr><td>Parciales recientes</td><td>La conversión de fracciones aparece dentro del punto flotante: Primer parcial 2026, P1 a), pide codificar A = 9,75 y B = 1,375 en media precisión. Corresponde al módulo 03.</td><td><code>03_Representacion_interna_de_datos.md</code></td></tr>
+      </table>
+      <figcaption><span class="num">Figura 1.</span> Qué se pidió en los exámenes recientes y dónde está en este módulo. <span class="fuente">Letras de <code>solExAC202207.pdf</code> y <code>solExAC202407.pdf</code>; <code>solPrimerParcialAC2026.pdf</code> pág. 1</span></figcaption>
+    </figure>
+  </div>
+  <ul>
+    <li>Ambos exámenes dicen en las instrucciones: "No puede utilizar material ni calculadora" (<code>solExAC202207.pdf</code> y <code>solExAC202407.pdf</code>, pág. 1). Las conversiones se hacen a mano.</li>
+    <li>El índice de pruebas anteriores también lista el "Parcial 2011" bajo este tema. Su Pregunta 1 trata sobre sistemas de representación y punto flotante (módulo 03), no sobre conversión de bases.</li>
+  </ul>
+
+  <h2 id="cubre">Qué ejercicio cubre cada objetivo</h2>
+  <div class="bloque">
+    <figure>
+      <table>
+        <tr><th>Objetivo</th><th>Ejercicios que lo cubren (Parte III)</th></tr>
+        <tr><td><strong>1.</strong> Conversiones con divisiones/multiplicaciones sucesivas y polinomio</td><td>Preguntas teóricas a), b), c); Práctico 0 Ej. 1 a 5; Taller 0 "Cambio de base" 1 a 3; Examen 2024 P3; Stallings 19.1, 19.4; Mano 3-1 a 3-4; Bryant 2.1</td></tr>
+        <tr><td><strong>2.</strong> Expansión de dígitos B<sup>K</sup> ↔ B</td><td>Práctico 0 Ej. 1 f), i), j), k) y Ej. 5; Ej. 8 (= Examen 2022 P4); Taller 0 "Cambio de base" 4; Stallings 19.15; Mano 3-5; Bryant 2.1</td></tr>
+        <tr><td><strong>3.</strong> Operaciones aritméticas en otras bases (en particular 2 y 16)</td><td>Taller 0 "Aritmética de base b" 1 y 2; Práctico 0 Ej. 6 y 7; Bryant 2.4 (hexadecimal)</td></tr>
+      </table>
+      <figcaption><span class="num">Figura 2.</span> Ejercicios que cubren cada objetivo de aprendizaje. <span class="fuente">Parte III de este módulo</span></figcaption>
+    </figure>
+  </div>
+  <p>El material no trae un ejercicio de operaciones aritméticas puras en base 2. Solo aparece la división en binario dentro del Taller 0 "Cambio de base" 1 (método de divisiones con aritmética de la base 2). Está anotado en <a href="#faltantes">Faltantes</a>.</p>
+
+  <h2 id="leyenda">Tipos de solución (leyenda del Anexo S)</h2>
+  <div class="bloque">
+    <figure>
+      <table>
+        <tr><th>Marca</th><th>Significado</th></tr>
+        <tr><td><strong>(a) oficial</strong></td><td>Solución que está en un archivo del curso: examen con solución, o solución del libro.</td></tr>
+        <tr><td><strong>(a') presentación de práctico</strong></td><td>Material oficial, pero las diapositivas solo traen la letra de algunos ítems; ver aviso en Anexo S.</td></tr>
+        <tr><td><strong>(b) OpenFING</strong></td><td>Resuelto en video, con bloque y marca de tiempo de la transcripción.</td></tr>
+        <tr><td><strong>(c) propia verificada</strong></td><td>Resuelta acá y verificada con Python (<code>fractions.Fraction</code>). Va con la línea "Verificado con cálculo exacto".</td></tr>
+        <tr><td><strong>(d) no oficial</strong></td><td>Material de estudiantes. No se usa como solución en este módulo.</td></tr>
+      </table>
+      <figcaption><span class="num">Figura 3.</span> Leyenda de los tipos de solución del Anexo S. <span class="fuente">Convención de este módulo</span></figcaption>
+    </figure>
+  </div>
+  <p>Script de verificación: <code>verif_01.py</code> y su salida <code>verif_01.txt</code> (301 comprobaciones, 0 discrepancias). Quedan en el scratchpad de la sesión de redacción, fuera del repositorio.</p>
+  <p>Las abreviaturas de las citas (<code>NOTAS</code>, <code>PRES25</code>, <code>PRES23</code>, <code>P26</code>, <code>P23</code>, <code>TALLER0</code>, <code>OF20</code>, <code>EX22</code>, <code>EX24</code>, <code>MANO</code>, <code>STALL</code>, <code>BRY</code>, <code>ASM</code>) se definen con su ruta completa al comienzo del <a href="#anexo-b">Anexo B</a>.</p>
+</section>
+<section class="parte" id="parte-i">
+<h1>Parte I · Teoría</h1>
+
+<nav class="indice">
+  <h2>Índice de esta parte</h2>
+  <ol>
+    <li><a href="#s1">1. Sistemas posicionales y sistemas con base</a>
+      <ol>
+        <li><a href="#s1-1">1.1 Qué es un sistema posicional con base</a></li>
+        <li><a href="#s1-2">1.2 El polinomio característico</a></li>
+        <li><a href="#s1-3">1.3 Los cuatro sistemas del curso y sus notaciones</a></li>
+        <li><a href="#s1-4">1.4 Ejemplos resueltos de las Notas (pág. 3)</a></li>
+        <li><a href="#s1-5">1.5 Por qué las computadoras son binarias</a></li>
+      </ol></li>
+    <li><a href="#s2">2. Potencias de 2</a></li>
+    <li><a href="#s3">3. Conversión de números enteros (casos A y B)</a>
+      <ol>
+        <li><a href="#s3-1">3.1 Caso A: polinomio característico</a></li>
+        <li><a href="#s3-2">3.2 Caso B: divisiones sucesivas</a></li>
+      </ol></li>
+    <li><a href="#s4">4. Conversión de números con parte fraccionaria (casos A y B)</a>
+      <ol>
+        <li><a href="#s4-1">4.1 Caso A: polinomio auxiliar de la fracción</a></li>
+        <li><a href="#s4-2">4.2 Caso B: multiplicaciones sucesivas</a></li>
+        <li><a href="#s4-3">4.3 Libro: Stallings 19.3 (PDF 767–768)</a></li>
+      </ol></li>
+    <li><a href="#s5">5. Representación exacta y aproximada, números periódicos y criterio de parada</a>
+      <ol>
+        <li><a href="#s5-1">5.1 Lo que dicen las diapositivas</a></li>
+        <li><a href="#s5-2">5.2 Qué agregan las otras fuentes</a></li>
+        <li><a href="#s5-3">5.3 Preguntas de la fuente sin respuesta</a></li>
+      </ol></li>
+    <li><a href="#s6">6. Bases 8 y 16 y expansión de dígitos entre una base y su potencia</a>
+      <ol>
+        <li><a href="#s6-1">6.1 Por qué existe el hexadecimal</a></li>
+        <li><a href="#s6-2">6.2 Por qué agrupar bits funciona</a></li>
+        <li><a href="#s6-3">6.3 Base 8: grupos de 3 bits</a></li>
+        <li><a href="#s6-4">6.4 Base 16: grupos de 4 bits y Tabla 1</a></li>
+        <li><a href="#s6-5">6.5 Expansión de dígitos de una base y su potencia (objetivo 2)</a></li>
+        <li><a href="#s6-6">6.6 Notación de las constantes en C y en ensamblador</a></li>
+        <li><a href="#s6-7">6.7 Complemento de los libros</a></li>
+      </ol></li>
+    <li><a href="#s7">7. Aritmética en base b</a></li>
+    <li><a href="#s8">8. Puente con el Laboratorio 1 (obligatorio.asm)</a></li>
+  </ol>
+</nav>
+
+<span class="fuente">Orden de la teoría: la Parte I sigue las secciones 1.1 a 1.6 de las Notas de Teórico 2026 v4.6 (<code>NOTAS</code>, bibliografía básica del programa) y las integra con las clases de OpenFING (Clase 02 de 2022 y de 2014, y el Práctico 0 resuelto en 2020), con las presentaciones de práctico y con los libros. Cada sección declara sus fuentes y cada recuadro dice de dónde sale lo que cita.</span>
+
+<h2 id="s1">1. Sistemas posicionales y sistemas con base</h2>
+<span class="fuente">Teoría: <code>NOTAS</code> págs. 2–3 (secciones 1.1 a 1.3); Clase 02 (2022) p001–p003 (<code>00:00:01–00:15:07</code>); Clase 02 (2014) p003–p004 (<code>00:10:21–00:20:24</code>). Complemento: Mano sec. 3-1 (impresa 68, PDF 87); Stallings 19.1–19.2 (PDF 764–765).</span>
+
+<p>Antes de convertir nada hay que tener claro qué se está convirtiendo. Una computadora trabaja con un solo sistema de numeración, y las personas con otro, de modo que todo el curso depende de poder pasar de uno a otro sin errores y sin pensarlo demasiado. El docente de la Clase 02 (2022) lo plantea como una herramienta de uso permanente: si no se domina, "va a ser muy difícil que ustedes puedan hacer nada". Por eso conviene entender la idea de fondo, y no solo memorizar procedimientos: un número es una cantidad, y un sistema de numeración es una forma de escribirla.</p>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2022) · p001 00:00:01</span><p>El sistema de numeración <q>es algo que lo van a tener que usar todo el curso</q>. La razón de traerlo a Arquitectura de Computadoras es que el sistema que los humanos usan "por excelencia", el decimal, <q>no es el sistema que sabe usar en forma nativa las computadoras</q>, así que hay que aprender el sistema en el que trabajan para <q>interactuar con ellas apropiadamente</q>. Más adelante agrega que quien no domina la conversión entre bases va a <q>encontrar dificultades serias en el desarrollo del curso</q> (p005 <code>00:20:11</code>).</p></div>
+
+<h3 id="s1-1">1.1 Qué es un sistema posicional con base</h3>
+
+<p>Las Notas definen un sistema de numeración como un conjunto de símbolos más un conjunto de reglas de combinación de esos símbolos, que permiten representar números enteros o fraccionarios. Dentro de ellos, los sistemas posicionales son los que le dan valor al símbolo según el lugar que ocupa dentro de la tira de símbolos. Las Notas ilustran la idea con el sistema romano (<code>VI</code> es 6 e <code>IV</code> es 4: el orden cambia el número), y la Clase 02 (2014) hace una precisión importante: el romano usa símbolos con valor propio y reglas de suma y de resta, pero no es un sistema <em>de base</em>. En un sistema de base, <code>14</code> y <code>41</code> usan exactamente los mismos dos símbolos y significan cosas distintas únicamente porque el orden importa, y el valor de cada símbolo lo fija la potencia de la base que corresponde a su posición. Esa última propiedad es la que se aprovecha para convertir: si cada dígito es el coeficiente de una potencia de la base, entonces pasar de una base a otra es reescribir el mismo polinomio con otra base.</p>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Concepto</th><th>Qué dice la fuente</th><th>Fuente</th></tr>
+      <tr><td>Sistema de numeración</td><td>Un conjunto de símbolos y un conjunto de reglas de combinación de esos símbolos que permiten representar números enteros y/o fraccionarios.</td><td><code>NOTAS</code> pág. 2 (1.1)</td></tr>
+      <tr><td>Sistema posicional</td><td>La representación de un número se hace con un conjunto de símbolos y su posición relativa dentro de una expresión (una "tira" de símbolos). Las Notas citan el romano como ejemplo: <code>VI</code> es 6 e <code>IV</code> es 4.</td><td><code>NOTAS</code> pág. 2 (1.2)</td></tr>
+      <tr><td>Sistema con base</td><td>Subconjunto de los posicionales que estudia el curso. Un número N se representa con un polinomio.</td><td><code>NOTAS</code> pág. 2 (1.3)</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 4.</span> Los tres conceptos (sistema de numeración, posicional, con base) con lo que dice la fuente. <span class="fuente"><code>NOTAS</code> págs. 2–3</span></figcaption>
+  </figure>
+</div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2014) · p003 00:10:21</span><p>El docente muestra que en un sistema decimal los números <code>14</code> y <code>41</code> usan los dos mismos símbolos <q>pero claramente el número que represento arriba es distinto al número que represento abajo. ¿Por qué? Porque el orden importa</q>. Pregunta después si se conoce un sistema "posicional que no sea de base" y el ejemplo es el romano: <code>XIV</code> es 10 más (5 − 1) = 14, con reglas de suma y de resta, <q>como base no funciona</q>.</p></div>
+
+<div class="tarjeta no-oficial"><span class="etiqueta">Material no oficial · Material_Curso/Material_Complementario_No_Oficial/Resumenes_Estudiantes/2024_apuntes_completos_estudiante_luca_scaboni.pdf, pág. 6 (PDF)</span><p>Reproduce esta misma secuencia de definiciones (sistema de numeración, sistema posicional, sistema con base) a partir de las Notas. Está acá solo como contraste de lectura: la definición que vale es la de las Notas.</p></div>
+
+<h3 id="s1-2">1.2 El polinomio característico</h3>
+
+<p>Un número escrito en un sistema con base <code>b</code> es, en el fondo, un polinomio cuyos coeficientes son los dígitos y cuya variable es la base. El dígito de más a la derecha de la parte entera multiplica a <code>b⁰ = 1</code>, el siguiente a <code>b¹</code>, y así sucesivamente hacia la izquierda; a la derecha de la coma los exponentes son negativos. Escribir <code>1101</code> en vez de <code>1·2³ + 1·2² + 0·2¹ + 1·2⁰</code> es una abreviatura que omite las potencias, y por eso la posición lo es todo: lo que en realidad se está escribiendo es la lista de coeficientes. La condición <code>0 ≤ aᵢ &lt; b</code> también sale de acá: el conjunto de dígitos tiene exactamente <code>b</code> símbolos (la base es la cantidad de símbolos del sistema) y cada uno representa un entero menor que la base. Interpretación (b): si un coeficiente pudiera valer <code>b</code> o más, ese exceso se podría reescribir como una unidad en la potencia siguiente, y la representación dejaría de ser única.</p>
+
+<div class="bloque">
+<pre class="cuenta">N = aₙ·bⁿ + … + a₁·b¹ + a₀·b⁰ + a₋₁·b⁻¹ + a₋₂·b⁻² + …      (NOTAS pág. 2)
+
+  aᵢ  = símbolo del sistema, llamado dígito          0 ≤ aᵢ &lt; b   (la fuente escribe "b &gt; aᵢ ≥ 0")
+  b   = base = cantidad de símbolos del sistema
+
+Forma habitual (se omiten las potencias y se separa con coma o punto):
+N = aₙ aₙ₋₁ … a₀ , a₋₁ a₋₂ … a₋ₚ
+    └ potencias positivas ┘ └ potencias negativas ┘</pre>
+</div>
+
+<p>La base se escribe siempre en decimal, y hay una razón que el docente del Práctico 0 (2020) explica con una frase fácil de recordar: en cualquier sistema, la base misma se escribe <code>10</code>, porque es "1 por la base elevado a la 1 más 0 por la base elevado a 0". En hexadecimal, <code>16 = 1·16¹ + 0·16⁰ = 10₁₆</code>. Esta observación se va a usar más adelante: multiplicar por la base equivale a agregar un cero a la derecha, igual que multiplicar por <code>10</code> agrega un cero en decimal.</p>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Práctico 0, Ej. 4, OpenFING (2020) · p001 00:00:01</span><p><q>cualquier número n se puede expresar mediante el polinomio característico</q>. Los valores <code>aᵢ</code> <q>son los dígitos del sistema y se cumple que los dígitos siempre son menores que la base y siempre son mayor o igual que cero</q>. También aclara que el método del polinomio <q>sirve tanto para la parte entera como para la parte fraccionaria</q>, aunque para cada parte hay algoritmos prácticos distintos (secciones 3 y 4). Sobre la base: <q>la expresión de la base en cualquier sistema de numeración es 10</q> (p008 <code>00:35:14</code>).</p></div>
+
+<div class="tarjeta no-oficial"><span class="etiqueta">Material no oficial · Material_Curso/Material_Complementario_No_Oficial/Resumenes_Estudiantes/2024_apuntes_completos_estudiante_luca_scaboni.pdf, pág. 6 (PDF)</span><p>"La base es igual a la cantidad de símbolos del sistema" y los dígitos son "la representación en el sistema de los números menores que la base". Coincide con <code>NOTAS</code> pág. 2.</p></div>
+
+<h3 id="s1-3">1.3 Los cuatro sistemas del curso y sus notaciones</h3>
+<span class="fuente"><code>NOTAS</code> pág. 3; <code>PRES25</code> págs. 3–7.</span>
+
+<p>El curso trabaja con cuatro bases: la decimal, que es la de la vida cotidiana; la binaria, que es la que usa la máquina; y la octal y la hexadecimal, que existen para escribir números binarios de forma compacta (<a href="#s6">sección 6</a>). Como un mismo texto como <code>101</code> puede ser un número en cualquiera de ellas, la base se indica con un subíndice al final del número, y para las bases 2, 8 y 16 hay además sufijos y prefijos habituales. Si no se aclara nada, se asume base 10, y lo mismo vale en las clases: el docente dice que cuando no se indica la base "asumimos siempre que es la base 10. Es la base natural para nosotros" (Clase 02 (2022) p003 <code>00:10:05</code>).</p>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Sistema</th><th>Base</th><th>Símbolos</th><th>Notación (Notas, pág. 3)</th></tr>
+      <tr><td>Decimal</td><td>10</td><td>0 a 9</td><td>Sin indicación se asume base 10</td></tr>
+      <tr><td>Binario</td><td>2</td><td>0 y 1 (<strong>bit</strong>)</td><td>Subíndice, o sufijo <code>b</code> (<code>1101b</code>)</td></tr>
+      <tr><td>Octal</td><td>8</td><td>0 a 7</td><td>Subíndice, o sufijo <code>o</code> o <code>q</code></td></tr>
+      <tr><td>Hexadecimal</td><td>16</td><td>0 a 9 y A, B, C, D, E, F</td><td>Subíndice, sufijo <code>h</code> (<code>A2Fh</code>) o prefijo <code>0x</code> (<code>0xA2F</code>)</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 5.</span> Los cuatro sistemas del curso con sus símbolos y notaciones. <span class="fuente"><code>NOTAS</code> pág. 3</span></figcaption>
+  </figure>
+</div>
+
+<p>Contar es la forma más rápida de ver cómo se llenan los símbolos de una base: al agotar los dígitos, se agrega una posición. Esto explica por qué el número siguiente a <code>7</code> en octal es <code>10</code>, el siguiente a <code>1</code> en binario es <code>10</code> y el siguiente a <code>2</code> en base 3 también. La tabla reproduce, una fila por diapositiva, la cuenta de 0 a 10 en cuatro bases de <code>PRES25</code>.</p>
+
+<div class="bloque">
+  <figure>
+    <table class="numerica">
+      <tr><th>Base 10</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td></tr>
+      <tr><th>Base 8</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>10</td><td>11</td><td>12</td></tr>
+      <tr><th>Base 3</th><td>0</td><td>1</td><td>2</td><td>10</td><td>11</td><td>12</td><td>20</td><td>21</td><td>22</td><td>100</td><td>101</td></tr>
+      <tr><th>Base 2</th><td>0</td><td>1</td><td>10</td><td>11</td><td>100</td><td>101</td><td>110</td><td>111</td><td>1000</td><td>1001</td><td>1010</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 6.</span> Conteo de 0 a 10 en bases 10, 8, 3 y 2. <span class="fuente"><code>PRES25</code> págs. 4–7 (una fila por diapositiva); valores verificados con Python</span></figcaption>
+  </figure>
+</div>
+
+<h3 id="s1-4">1.4 Ejemplos resueltos de las Notas (pág. 3)</h3>
+
+<p>Los ejemplos de las Notas aplican el polinomio sin más: se multiplica cada dígito por la potencia de la base de su posición y se suma, haciendo la cuenta en decimal. El tercero es el único con letras, y muestra por qué hay que saber el valor de <code>A</code> a <code>F</code> antes de evaluar: <code>A</code> vale 10 y <code>F</code> vale 15, no hay forma de multiplicar una letra por una potencia.</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">1101₂      = 1·2³ + 1·2² + 0·2¹ + 1·2⁰                          = 13
+1011,11₂   = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ + 1·2⁻¹ + 1·2⁻²         = 11,75
+A2F₁₆      = 10·16² + 2·16¹ + 15·16⁰ = 2560 + 32 + 15           = 2607</pre>
+    <figcaption><span class="num">Figura 7.</span> Tres evaluaciones de polinomio característico (binario entero, binario con fracción, hexadecimal). <span class="fuente"><code>NOTAS</code> pág. 3</span></figcaption>
+  </figure>
+</div>
+
+<p>Verificado con cálculo exacto (<code>verif_01.txt</code>, secciones "Teoría: ejemplos de las Notas").</p>
+
+<p>La Clase 02 (2022) p001–p003 trae dos ejemplos más del mismo tipo: <code>123 = 1·10² + 2·10¹ + 3·10⁰ = 100 + 20 + 3</code> y <code>101₂ = 1·2² + 0·2¹ + 1·2⁰ = 5</code>. El docente agrega que "la idea es la misma": el sistema decimal es el caso <code>b = 10</code> del mismo polinomio.</p>
+
+<div class="tarjeta no-oficial"><span class="etiqueta">Material no oficial · 2024_apuntes_completos_estudiante_luca_scaboni.pdf, pág. 7 (PDF)</span><p>Repite los ejemplos de las Notas y agrega <code>1101.11₂ = 13.75</code> (con punto decimal), que también se verificó con cálculo exacto. Sirve para ver que el exponente negativo funciona igual en base 2.</p></div>
+
+<p>Los libros del programa traen ejemplos equivalentes, útiles para practicar la lectura de números en otra base:</p>
+
+<div class="tarjeta libro"><span class="etiqueta">Del libro · Mano 3e, sec. 3-1, pág. impresa 68</span><p><code>(101101)₂ = 45</code>, <code>(736,4)₈ = 478,5</code> y <code>(F3)₁₆ = 243</code>. Usa la notación <code>(número)ᵣ</code> para indicar la base.</p></div>
+
+<div class="tarjeta libro"><span class="etiqueta">Del libro · Stallings 8e, sec. 19.1 y 19.2, PDF 764–765 (impresa 19-2 y 19-3)</span><p><code>472,256 = 4·10² + 7·10¹ + 2·10⁰ + 2·10⁻¹ + 5·10⁻² + 6·10⁻³</code> y <code>1001,101₂ = 2³ + 2⁰ + 2⁻¹ + 2⁻³ = 9,625₁₀</code>. Todos verificados.</p></div>
+
+<h3 id="s1-5">1.5 Por qué las computadoras son binarias</h3>
+<span class="fuente">Clase 02 (2014) p001–p003 (<code>00:00:19–00:15:20</code>); Clase 02 (2022) p002 (<code>00:05:02–00:10:05</code>). Stallings 19.4 (PDF 767) dice lo mismo en una línea.</span>
+
+<p>La razón por la que las computadoras no usan base 10 no es matemática sino física. Para construir una máquina hay que asociar cada símbolo con una magnitud física, una corriente o un voltaje; con dígitos decimales habría que distinguir diez niveles de esa magnitud, y con dígitos binarios solo dos. Como el mundo físico "no es perfecto" (hay ruido, inducciones y atenuaciones que deforman la señal al pasar de un circuito a otro), distinguir diez niveles cercanos es mucho más propenso a confundir un símbolo con otro que distinguir "prendido" de "apagado". Las máquinas decimales, como la ENIAC, eran más difíciles de construir de forma confiable; las máquinas binarias que las sucedieron resultaron más robustas y más fáciles de diseñar. La contracara es que la máquina no usa el sistema al que las personas están acostumbradas, y eso obliga a aprender a movernos entre las dos bases.</p>
+
+<div class="bloque">
+  <figure>
+<pre class="mermaid">flowchart LR
+    A["Dígito = magnitud física<br/>(corriente o voltaje)"] --> B["Decimal: 10 niveles<br/>por distinguir"]
+    A --> C["Binario: 2 niveles<br/>(encendido / apagado)"]
+    B --> D["Ruido y degradación<br/>confunden niveles<br/>cercanos"]
+    C --> E["Dos estados son fáciles<br/>de distinguir:<br/>máquinas confiables"]</pre>
+    <figcaption><span class="num">Figura 8.</span> Razonamiento por el que las computadoras son binarias. <span class="fuente">Dibujado a partir de Clase 02 (2014) p002 y Clase 02 (2022) p002; no es una figura copiada de las fuentes</span></figcaption>
+  </figure>
+</div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2014) · p002 00:05:20</span><p>Al implementar una computadora hay que <q>asociar los objetos que yo voy a representar con magnitudes físicas</q>. En una máquina decimal <q>debería definir 10 niveles de esa magnitud</q>; en una binaria, solo dos. La ventaja es <q>la robustez frente al error</q>: <q>o está prendido o está apagado</q>. Distinguir diez niveles es más complejo porque la magnitud física puede distorsionarse <q>por inducciones, por atenuaciones de los circuitos</q> y <q>la computadora termina confundiendo un símbolo, un objeto con otro</q>. La conclusión, ya en p003 <code>00:10:21</code>: las computadoras binarias <q>son robustas</q> y <q>son más fáciles de diseñar</q>, pero <q>no trabajan naturalmente en el mismo sistema de numeración</q> que usan las personas.</p></div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2022) · p002 00:05:02</span><p>La ENIAC era decimal y las que le sucedieron <q>pasaron a ser binarias</q>; en una computadora binaria <q>solamente existen dos situaciones. Es abierto, cerrado. Prendido, apagado. Es mucho más simple diferenciar esos dos estados</q>. Y concluye que <q>hoy por hoy todas las computadoras son binarias</q> porque así es más sencillo "construir computadoras confiables". En p003 <code>00:10:05</code> agrega una advertencia general: el hardware está en el mundo físico, que no es 100 % confiable, así que <q>nunca diseñen un sistema asumiendo que nada va a fallar</q>.</p></div>
+
+<div class="tarjeta libro"><span class="etiqueta">Del libro · Stallings 8e, sec. 19.4, PDF 767 (impresa 19-5)</span><p>"Because of the inherent binary nature of digital computer components, all forms of data within computers are represented by various binary codes."</p></div>
+
+<h2 id="s2">2. Potencias de 2</h2>
+<span class="fuente">Potencias de 2: Clase 02 (2022) p003–p004 (<code>00:10:05–00:20:11</code>); Clase 02 (2014) p004 (<code>00:15:22–00:20:24</code>); Práctico 0, Ej. 4, OpenFING (2020) p005 (<code>00:20:06–00:25:07</code>).</span>
+
+<p>Si la conversión de binario a decimal es evaluar un polinomio de potencias de 2, la herramienta que lo vuelve ágil es conocer esas potencias de memoria. Las dos clases lo piden de forma explícita. En 2022 el docente dice que conviene memorizar "hasta la potencia de 2 a la 8, que es típicamente 8 bits, que es un byte", porque un número de 16 bits se puede partir en una parte alta y una parte baja de 8 bits, convertir cada una y combinar: parte alta por 256 más parte baja. En 2014 llama a esto "la tabla del 2 de potencia de 2" y aclara que no se refiere a la tabla de multiplicar. El mismo método sirve para descomponer un decimal en potencias, como hace el docente del Práctico 0 (2020) con <code>1536 = 1024 + 512 = 2¹⁰ + 2⁹</code>: si se reconocen esas dos potencias, el binario correspondiente es un <code>1</code> en esos dos lugares y ceros en los demás.</p>
+
+<div class="bloque">
+  <figure>
+    <table class="numerica">
+      <tr><th>n</th><th>2ⁿ</th><th>Dicho en</th></tr>
+      <tr><td>0</td><td>1</td><td>Clase 02 (2022) p003; Clase 02 (2014) p004; OF20 (2020) p005</td></tr>
+      <tr><td>1</td><td>2</td><td>ídem</td></tr>
+      <tr><td>2</td><td>4</td><td>ídem</td></tr>
+      <tr><td>3</td><td>8</td><td>ídem</td></tr>
+      <tr><td>4</td><td>16</td><td>ídem</td></tr>
+      <tr><td>5</td><td>32</td><td>ídem</td></tr>
+      <tr><td>6</td><td>64</td><td>ídem</td></tr>
+      <tr><td>7</td><td>128</td><td>ídem</td></tr>
+      <tr><td>8</td><td>256</td><td>Clase 02 (2022) p004</td></tr>
+      <tr><td>9</td><td>512</td><td>Clase 02 (2014) p004; OF20 (2020) p005</td></tr>
+      <tr><td>10</td><td>1024</td><td>Clase 02 (2022) p004; Clase 02 (2014) p004; OF20 (2020) p005 (el docente lo asocia a "K")</td></tr>
+      <tr><td>11</td><td>2048</td><td>Clase 02 (2014) p004; OF20 (2020) p005</td></tr>
+      <tr><td>12</td><td>4096</td><td>OF20 (2020) p005</td></tr>
+      <tr><td>13</td><td>8192</td><td>Clase 02 (2014) p004; OF20 (2020) p005</td></tr>
+      <tr><td>14</td><td>16384</td><td>Clase 02 (2014) p004; OF20 (2020) p005</td></tr>
+      <tr><td>15</td><td>32768</td><td>Clase 02 (2022) p004; Clase 02 (2014) p004; OF20 (2020) p005</td></tr>
+      <tr><td>16</td><td>65536</td><td>Clase 02 (2014) p004</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 9.</span> Potencias de 2 de <code>2⁰</code> a <code>2¹⁶</code>, con la clase u OpenFING que las dice. <span class="fuente">Valores: aritmética verificada con Python; la columna "Dicho en" indica dónde se pronuncia cada potencia</span></figcaption>
+  </figure>
+</div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Práctico 0, Ej. 4, OpenFING (2020) · p005 00:20:06</span><p><q>Esta lista va a ser muy útil a lo largo de todo el curso. Después la vamos a terminar memorizando.</q> Sobre <code>2¹⁰ = 1024</code>: <q>esto es K</q> (la potencia de 2 más cercana a mil), y reconoce que desde <code>2¹⁴</code> en adelante ya no se acuerda de memoria y mira la hoja.</p></div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2022) · p003 00:10:05</span><p><q>lo que uno tiene que memorizar [...] son las potencias de 2</q>, razonablemente "hasta la potencia de 2 a la 8". Sobre el examen, en p004 <code>00:15:07</code>: la multiplicación <q>la haré a mano si estoy en el examen que no puedo usar calculadora</q>.</p></div>
+
+<p><strong>Aviso sobre las transcripciones automáticas.</strong> En algunos pasajes de las clases la transcripción escribe mal los valores de <code>2¹²</code>, <code>2¹⁴</code> y <code>2¹⁶</code> mientras el docente habla. Esos números <strong>no se citan</strong>: los valores de la tabla salen de la aritmética, verificada en <code>verif_01.txt</code>, y se apoyan en las partes de las clases que sí están bien transcriptas.</p>
+
+<p><strong>Atajos que muestran las clases</strong> (todos verificados): la idea común es escribir la potencia que falta como producto de dos que ya se saben, en vez de memorizarla.</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">2¹⁴ = 16 · 1024 = 16384                        (Clase 02 (2022) p004: "16 por 1.024")
+2¹⁶ = 256 · 256 = 65536                        (Clase 02 (2014) p004: "dos a la ocho a la dos")
+2²⁰ = (2¹⁰)² = 1048576                         (Clase 02 (2014) p004: "mil veinticuatro a la dos es dos a la veinte")
+número de 16 bits = parte alta · 256 + parte baja   (Clase 02 (2022) p004: la parte alta tiene 8 bits)
+1536 = 1024 + 512 = 2¹⁰ + 2⁹                   (OF20 (2020) p005)</pre>
+    <figcaption><span class="num">Figura 10.</span> Atajos para recordar potencias grandes a partir de las chicas. <span class="fuente">Cada línea cita su clase</span></figcaption>
+  </figure>
+</div>
+
+<h2 id="s3">3. Conversión de números enteros (casos A y B)</h2>
+<span class="fuente">Conversión de enteros: <code>NOTAS</code> págs. 3–5 (sección 1.4). Complementos: <code>PRES25</code> págs. 9–12 (misma teoría y ejemplos); Clase 02 (2022) p003–p005; Clase 02 (2014) p004; Práctico 0, Ej. 4, OpenFING (2020) p001–p002; Stallings 19.3 "Integers" (PDF 765–766).</span>
+
+<p>Convertir un entero de una base a otra es siempre reescribir el mismo número, y lo único que cambia es en qué aritmética se hacen las cuentas. Las Notas plantean el problema así: dado <code>N = AₙBⁿ + … + A₀B⁰</code> en base B, se buscan los dígitos <code>aₘ … a₀</code> de su expresión en base b. Hay dos caminos. Si se hacen las cuentas <strong>en la aritmética de la base de destino b</strong>, se evalúa el polinomio característico (Caso A). Si se hacen <strong>en la aritmética de la base de origen B</strong>, se divide sucesivamente entre b (Caso B). Como las personas sabemos operar en decimal, el Caso A es el natural cuando el destino es 10 (pasar de cualquier base a decimal), y el Caso B es el natural cuando el origen es 10 (pasar de decimal a cualquier base). Cuando ninguna de las dos bases es 10, las Notas ofrecen operar directamente en la base elegida o, "por simplicidad", pasar primero por decimal y después a la base final.</p>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th></th><th>Caso A</th><th>Caso B</th></tr>
+      <tr><td><strong>Aritmética que se usa</strong></td><td>La de la base <strong>b</strong> (destino)</td><td>La de la base <strong>B</strong> (origen)</td></tr>
+      <tr><td><strong>Cuándo es útil</strong></td><td>"Muy útil para pasar de cualquier base a la base 10"</td><td>"Muy útil para pasar de base 10 a cualquier base"</td></tr>
+      <tr><td><strong>Método</strong></td><td>Polinomio característico: se expresan los símbolos <code>Aᵢ</code> y la base <code>B</code> en base b y se evalúa el polinomio con las operaciones de base b</td><td>Divisiones sucesivas entre b, hechas en aritmética de base B</td></tr>
+      <tr><td><strong>Resultado</strong></td><td>El valor del polinomio</td><td>Los restos, leídos del último al primero</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 11.</span> Comparación de los dos casos de conversión de enteros. <span class="fuente"><code>NOTAS</code> págs. 3–5</span></figcaption>
+  </figure>
+</div>
+
+<div class="bloque">
+  <figure>
+<pre class="mermaid">flowchart TD
+    S["Entero N en base B<br/>quiero base b"] --> Q{"¿b es 10?"}
+    Q -- "sí (cualquier base a 10)" --> A["Caso A: polinomio<br/>con aritmética decimal"]
+    Q -- "no, B es 10" --> Bc["Caso B: divisiones sucesivas<br/>entre b"]
+    Q -- "ninguna es 10" --> O["Operar en la base b (Caso A),<br/>o pasar primero por base 10<br/>(NOTAS pág. 5)"]</pre>
+    <figcaption><span class="num">Figura 12.</span> Cómo elegir el caso según las bases. <span class="fuente">Dibujado a partir de la comparación de <code>NOTAS</code> págs. 3–5; no es una figura copiada</span></figcaption>
+  </figure>
+</div>
+
+<p><strong>Nombres de las bases según la fuente.</strong> Las Notas llaman <strong>B</strong> al origen y <strong>b</strong> al destino. El Taller 0 usa <strong>b</strong> para el origen y <strong>p</strong> para el destino ("División por p usando aritmética de base b"). El examen julio 2024, P3, dice "de una base b a una base B utilizando la aritmética de la base B" (aquí <strong>b</strong> es el origen y <strong>B</strong> el destino). Antes de contestar una letra, hay que fijar qué base es origen y cuál es destino.</p>
+
+<div class="bloque"><div class="tarjeta preguntado"><span class="etiqueta">⚑ Preguntado en Examen julio 2024 (27 de julio de 2024), Pregunta 3 a)</span><p>"explique un algoritmo para convertir un número entero de una base b a una base B utilizando la aritmética de la base B" — <code>solExAC202407.pdf</code>, pág. 1. La letra está en la <a href="#iii1">Parte III, sec. III.1</a> y la respuesta oficial en el <a href="#as1">Anexo S, sec. S.1</a>. La respuesta es el Caso A de esta sección: evaluar el polinomio característico con la aritmética de la base de destino.</p></div></div>
+
+<h3 id="s3-1">3.1 Caso A: polinomio característico</h3>
+<span class="fuente"><code>NOTAS</code> pág. 4 (ejemplo); <code>PRES25</code> pág. 10.</span>
+
+<p>El polinomio característico funciona siempre, pero es práctico solo cuando se puede hacer la multiplicación y la suma sin esfuerzo. Para evaluarlo hay que expresar tres cosas en la base de destino b: cada símbolo <code>Aᵢ</code>, la base de origen B y, en consecuencia, todas sus potencias. En el ejemplo de las Notas, el destino es decimal: los símbolos <code>A</code>, <code>2</code> y <code>F</code> pasan a <code>10</code>, <code>2</code> y <code>15</code>, y la base <code>10₁₆</code> pasa a <code>16₁₀</code>. A partir de ahí es aritmética decimal corriente. Si el origen fuera decimal y el destino otra base, habría que multiplicar y sumar en esa otra base, que es justamente lo incómodo, y por eso para ese sentido se usa el Caso B.</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">A2Fh = 10·16² + 2·16¹ + 15·16⁰ = 2560 + 32 + 15 = 2607
+
+Expreso los símbolos en base b (10):   A₁₆ → 10₁₀    2₁₆ → 2₁₀    F₁₆ → 15₁₀
+Expreso la base B (10₁₆) en base b:    10₁₆ → 16₁₀</pre>
+    <figcaption><span class="num">Figura 13.</span> Conversión de <code>A2Fh</code> a decimal con el Caso A. <span class="fuente"><code>NOTAS</code> pág. 4; la anotación de símbolos y base es de <code>PRES25</code> pág. 10</span></figcaption>
+  </figure>
+</div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2022) · p003 00:10:05</span><p>Para pasar un número de base 2 a base 10 se hace <q>lo que hicimos recién</q>: expresar "el polinomio característico del número" y evaluarlo. Con <code>11101₂</code>: <code>1·2⁴ + 1·2³ + 1·2² + 0·2¹ + 1·2⁰</code>. <q>Lo más sencillo es pasar un número expresado en una base distinta de 10 a la base 10</q> (p003).</p></div>
+
+<h3 id="s3-2">3.2 Caso B: divisiones sucesivas</h3>
+<span class="fuente"><code>NOTAS</code> págs. 4–5; <code>PRES25</code> pág. 11; Clase 02 (2022) p004–p005; Práctico 0, Ej. 4, OpenFING (2020) p001–p002.</span>
+
+<p>La pregunta de fondo es por qué dividir entre la base entrega los dígitos, y por qué los entrega empezando por el menos significativo. La respuesta sale del propio polinomio. Si <code>N = aₙbⁿ + … + a₁b + a₀</code>, todos los términos salvo el último tienen el factor <code>b</code>, de modo que <code>N = b·(aₙbⁿ⁻¹ + … + a₁) + a₀</code>. Esa es una división entera: el cociente es <code>N₁ = aₙbⁿ⁻¹ + … + a₁</code> y el resto es <code>a₀</code>, que es menor que <code>b</code> justamente porque es un dígito. Es decir que el resto de dividir N entre b es, sin vueltas, el dígito de la posición 0, el menos significativo. El cociente <code>N₁</code> es un polinomio del mismo tipo con un grado menos, y repetir la división entrega <code>a₁</code>, luego <code>a₂</code>, y así hasta que el cociente es menor que <code>b</code> y es el último dígito, el más significativo. Por eso los restos salen en orden inverso al que se escriben: el primero que aparece es el que va más a la derecha, y el resultado hay que leerlo de abajo hacia arriba. Esta explicación es una lectura (b) del planteo de <code>NOTAS</code> pág. 4 (<code>N = b·N₁ + a₀</code>, <code>N₁ = b·N₂ + a₁</code>, …).</p>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2022) · p004 00:15:07</span><p><q>D0 es el resto de la división entera entre 2. ¿Se acuerdan que una división entera es el cociente por el divisor más el resto?</q> Se repite con el cociente para obtener el dígito siguiente, <q>y así continúo hasta qué momento. Continúo hasta que me dé 0</q>. Después: <q>hago todas las divisiones una tras otra. Y después tengo que armar el número al revés. Porque el primer dígito que obtuve en la primera división, el primer resto, es el […] menos significativo del número</q> (la frase se corta entre bloques: termina en p005 <code>00:20:11</code>).</p></div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Práctico 0, Ej. 4, OpenFING (2020) · p001–p002 00:00:01</span><p>El método de divisiones sucesivas <q>está explicado en el teórico del curso</q>: el número se puede expresar <q>como la base por un número n1 más el valor de a0</q>, y se detiene cuando <code>nₙ</code> es menor que <code>b</code>, <q>o sea que la división da cociente 0</q>. Al resolver <code>11 → 1011₂</code>: <q>contemplando los restos de las divisiones en orden inverso</q> (p002 <code>00:05:01</code>).</p></div>
+
+<p><strong>Planteo de las Notas (pág. 4).</strong> Se repite la división entera entre <code>b</code> hasta llegar a un <code>Nₙ</code> menor que <code>b</code>. Los valores <code>a₀ … aₙ₋₁</code> son los restos y el último cociente <code>Nₙ</code> es el dígito más significativo.</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">N | b
+a₀   N₁ | b
+     a₁   N₂ | b
+          …     Nₙ | b
+                aₙ   0</pre>
+    <figcaption><span class="num">Figura 14.</span> Forma general del algoritmo de divisiones, tal como se escribe en el pizarrón. <span class="fuente"><code>NOTAS</code> págs. 4–5</span></figcaption>
+  </figure>
+</div>
+
+<p>El primer ejemplo de las Notas es el de la pág. 4: pasar 653 a binario. Hay diez divisiones y diez dígitos; el último cociente (1) es el bit más significativo y el primer resto (1) es el menos significativo.</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">653 | 2
+  1   326 | 2
+      0   163 | 2
+          1    81 | 2
+               1    40 | 2
+                    0    20 | 2
+                         0    10 | 2
+                              0     5 | 2
+                                    1    2 | 2
+                                         0   1 | 2
+                                             1   0
+Restos de abajo hacia arriba: 1 0 1 0 0 0 1 1 0 1      →   653 = 1010001101₂</pre>
+    <figcaption><span class="num">Figura 15.</span> 653 a base 2. <span class="fuente"><code>NOTAS</code> pág. 4</span></figcaption>
+  </figure>
+</div>
+
+<p>El segundo ejemplo, de la pág. 5, pasa el mismo 653 a base 5. Como la base es mayor, hay menos pasos. La escalera de divisiones se puede leer también como una tabla, una fila por paso, donde se ve la relación <code>dividendo = 5·cociente + resto</code> que sostiene todo el método.</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">653 | 5
+  3   130 | 5
+      0    26 | 5
+           1    5 | 5
+                0   1
+                    1         →   653 = 10103₅</pre>
+    <figcaption><span class="num">Figura 16.</span> 653 a base 5, escalera de divisiones. <span class="fuente"><code>NOTAS</code> pág. 5 (y <code>PRES25</code> pág. 11)</span></figcaption>
+  </figure>
+</div>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Paso</th><th>División</th><th>Cociente</th><th>Resto = dígito</th><th>Posición del dígito</th></tr>
+      <tr><td>1</td><td><code>653 = 5·130 + 3</code></td><td>130</td><td>3</td><td><code>a₀</code> (menos significativo)</td></tr>
+      <tr><td>2</td><td><code>130 = 5·26 + 0</code></td><td>26</td><td>0</td><td><code>a₁</code></td></tr>
+      <tr><td>3</td><td><code>26 = 5·5 + 1</code></td><td>5</td><td>1</td><td><code>a₂</code></td></tr>
+      <tr><td>4</td><td><code>5 = 5·1 + 0</code></td><td>1</td><td>0</td><td><code>a₃</code></td></tr>
+      <tr><td>5</td><td><code>1 &lt; 5</code>: se corta</td><td>0</td><td>1</td><td><code>a₄</code> (más significativo)</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 17.</span> La misma escalera, un paso por fila, con la relación <code>dividendo = 5·cociente + resto</code>. <span class="fuente">Elaborada a partir de los cocientes y restos del ejemplo de <code>NOTAS</code> pág. 5; cada fila está verificada con Python</span></figcaption>
+  </figure>
+</div>
+
+<p>Leyendo los restos de abajo hacia arriba resulta <code>653 = 10103₅</code>.</p>
+
+<p>Verificado con cálculo exacto: cocientes <code>326, 163, 81, 40, 20, 10, 5, 2, 1</code> y restos <code>1,0,1,1,0,0,0,1,0,1</code> (de a₀ a aₙ) para base 2; cocientes <code>130, 26, 5, 1</code> y restos <code>3,0,1,0,1</code> para base 5.</p>
+
+<p><strong>Dos formas de armar el resultado.</strong> Hay una alternativa a las divisiones que las clases también muestran: restar la mayor potencia de la base que entra. Para 29 en binario, <code>29 = 16 + 8 + 4 + 1</code>, o sea <code>11101₂</code>; es la misma descomposición en potencias de 2, hecha restando en vez de dividiendo. Sirve cuando se sabe la tabla de potencias de la <a href="#s2">sección 2</a>, y las dos formas dan el mismo resultado porque ambas buscan los coeficientes del mismo polinomio.</p>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Forma</th><th>Qué dice</th><th>Fuente</th></tr>
+      <tr><td>Restos al revés</td><td>"Hago todas las divisiones una tras otra y después armo el número al revés": el primer resto es el dígito menos significativo.</td><td>Clase 02 (2022) p004; Clase 02 (2014) p004 ("los restos al revés son el número")</td></tr>
+      <tr><td>Restar potencias</td><td>Para 29: 16 + 8 + 4 + 1 → <code>11101₂</code>; se resta la mayor potencia que entra y se sigue con el resto.</td><td>Clase 02 (2022) p004 (planteo) y p005 (alternativa que un alumno propone y el docente acepta: "se puede hacer así también")</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 18.</span> Las dos formas de armar el resultado y dónde las dicen las clases. <span class="fuente">Clase 02 (2022) p004–p005; Clase 02 (2014) p004</span></figcaption>
+  </figure>
+</div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2014) · p004 00:15:22</span><p>El proceso inverso al de binario a decimal se hace así: <q>lo voy dividiendo por 2 y los restos al revés son el número</q>. Y sobre por qué es más fácil el otro sentido: <q>porque es evaluar el polinomio que se escribe con potencias de 2</q>.</p></div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2022) · p005 00:20:11</span><p>Un alumno propone ir restando las potencias de 2 que entran; el docente responde <q>se puede hacer así también. No hay problema</q>. Observa además que es <q>el mismo algoritmo que aprendiste en la escuela</q>.</p></div>
+
+<p><strong>Nota de las Notas (pág. 5).</strong> Los ejemplos son siempre de decimal a otra base. Para pasar de una base b (b ≠ 10) a otra B existe la posibilidad de hacer las operaciones con la base b o, "por simplicidad", cambiar primero a base 10 y luego a la base B.</p>
+
+<div class="tarjeta libro"><span class="etiqueta">Del libro · Stallings 8e, sec. 19.3 "Integers", PDF 765–766 (impresa 19-3 y 19-4)</span><p>Divide N entre 2 repetidamente: <code>N = 2·N₁ + R₀</code>, <code>N₁ = 2·N₂ + R₁</code>, … Los restos y el último cociente, 1, dan los dígitos en orden de significancia creciente. Su Fig. 19.1 resuelve <code>11₁₀ = 1011₂</code> y <code>21₁₀ = 10101₂</code> (verificados).</p></div>
+
+<div class="tarjeta no-oficial"><span class="etiqueta">Material no oficial · 2024_apuntes_completos_estudiante_luca_scaboni.pdf, págs. 8–9 (PDF)</span><p>Repite el Caso A (<code>A2F₁₆</code> a decimal) y el Caso B (<code>653</code> a base 5, con resultado <code>10103₅</code>) del curso, con la misma presentación de las Notas.</p></div>
+
+<h2 id="s4">4. Conversión de números con parte fraccionaria (casos A y B)</h2>
+<span class="fuente">Conversión de fraccionarios: <code>NOTAS</code> págs. 5–6 (sección 1.5); <code>PRES25</code> págs. 13–15; Práctico 0, Ej. 4, OpenFING (2020) p002–p003 (<code>00:05:01–00:15:03</code>); Stallings 19.3 "Fractions" (PDF 767–768).</span>
+
+<p>Un número con coma se escribe como la suma de una parte entera y una parte fraccionaria, y la parte fraccionaria sigue siempre a la entera en cualquier base. Por eso <code>N = Ne + Nf</code> se convierte por partes: <code>Ne</code> se convierte como en la <a href="#s3">sección 3</a> y <code>Nf</code> se convierte con un procedimiento propio, porque sus dígitos son los coeficientes de potencias negativas de la base y no hay forma de obtenerlos con divisiones. Los dos casos tienen la misma lógica que en los enteros: el Caso A usa la aritmética de la base de destino (útil para pasar a decimal) y el Caso B usa la de la base de origen (útil para pasar desde decimal).</p>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th></th><th>Caso A</th><th>Caso B</th></tr>
+      <tr><td><strong>Aritmética</strong></td><td>La de la base <strong>b</strong> (destino)</td><td>La de la base <strong>B</strong> (origen)</td></tr>
+      <tr><td><strong>Útil para</strong></td><td>Pasar de cualquier base a base 10</td><td>Pasar de base 10 a cualquier base</td></tr>
+      <tr><td><strong>Método</strong></td><td>Se arma <code>P(x) = A₋₁x + A₋₂x² + … + A₋ₘxᵐ</code> y se evalúa en <code>x = B⁻¹</code> con aritmética b</td><td>Se multiplica por b; la parte entera del producto es el dígito; se resta y se repite</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 19.</span> Los dos casos para la parte fraccionaria. <span class="fuente"><code>NOTAS</code> pág. 5 (<code>Nf = A₋₁B⁻¹ + A₋₂B⁻² + …</code> en base B y <code>Nf = a₋₁b⁻¹ + a₋₂b⁻² + …</code> en base b)</span></figcaption>
+  </figure>
+</div>
+
+<h3 id="s4-1">4.1 Caso A: polinomio auxiliar de la fracción</h3>
+
+<p>Es el mismo polinomio característico, ahora con exponentes negativos. Las Notas lo escriben como un polinomio auxiliar <code>P(x) = A₋₁x + A₋₂x² + … + A₋ₘxᵐ</code> que se evalúa en <code>x = B⁻¹</code>: de esa manera la parte fraccionaria queda como un polinomio común en <code>x</code> y se evalúa con las operaciones de la base destino. En el ejemplo, la base de origen es 8, así que <code>x = 1/8 = 0.125</code>.</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">N    = 2·8⁻¹ + 1·8⁻² + 3·8⁻³            →   P(x) = 3·x³ + x² + 2·x      con x = 8⁻¹ = 1/8 = 0.125
+
+P(x) = 3·0.125³ + 0.125² + 2·0.125 = 0.005859375 + 0.015625 + 0.25 = 0.27148…</pre>
+    <figcaption><span class="num">Figura 20.</span> <code>0.213₈</code> a decimal. <span class="fuente"><code>NOTAS</code> págs. 5–6</span></figcaption>
+  </figure>
+</div>
+
+<p>Verificado con cálculo exacto: <code>0.213₈ = 139/512 = 0.271484375</code>. Las Notas escriben <code>0.27148...</code> (el valor completo es 0.271484375).</p>
+
+<div class="tarjeta no-oficial"><span class="etiqueta">Material no oficial · 2024_apuntes_completos_estudiante_luca_scaboni.pdf, pág. 10 (PDF)</span><p>Presenta este mismo ejemplo con <code>x = 1/8</code> y el resultado <code>0.27148</code>, igual que las Notas.</p></div>
+
+<h3 id="s4-2">4.2 Caso B: multiplicaciones sucesivas</h3>
+
+<p>El Caso B es el espejo de las divisiones. Si <code>Nf = a₋₁b⁻¹ + a₋₂b⁻² + …</code>, al multiplicar por <code>b</code> el primer sumando queda <code>a₋₁</code>, que es un entero, y todo lo demás queda como una fracción menor que 1 (interpretación (b): los dígitos valen a lo sumo <code>b − 1</code>, de modo que los términos restantes suman menos de 1). Por eso la parte entera del producto es exactamente el primer dígito. Se resta ese dígito, se queda la parte fraccionaria y se multiplica otra vez: sale el segundo dígito, y así hasta tener "tantos coeficientes como se deseen". Las divisiones obtienen los dígitos de derecha a izquierda; las multiplicaciones los obtienen de izquierda a derecha, empezando por el más significativo de la fracción (el de <code>b⁻¹</code>), y por eso acá los dígitos se anotan en el orden en que salen, sin invertir.</p>
+
+<p><strong>Las Notas advierten que en este procedimiento puede ocurrir que el proceso no termine.</strong> Es la diferencia clave con las divisiones: un entero tiene siempre una expresión finita porque el cociente decrece hasta 0, pero la fracción residual puede no anularse nunca. Dos preguntas aparecen enseguida: cuándo se puede saber que va a terminar y cuándo hay que parar igual (<a href="#s5">sección 5</a>).</p>
+
+<div class="bloque">
+  <figure>
+    <table class="numerica">
+      <tr><th>Paso</th><th>Fracción</th><th>× 2</th><th>Dígito (parte entera)</th><th>Fracción que sigue</th></tr>
+      <tr><td>1</td><td>0,61</td><td>1,22</td><td><code>a₋₁ = 1</code></td><td>0,22</td></tr>
+      <tr><td>2</td><td>0,22</td><td>0,44</td><td><code>a₋₂ = 0</code></td><td>0,44</td></tr>
+      <tr><td>3</td><td>0,44</td><td>0,88</td><td><code>a₋₃ = 0</code></td><td>0,88</td></tr>
+      <tr><td>4</td><td>0,88</td><td>1,76</td><td><code>a₋₄ = 1</code></td><td>0,76</td></tr>
+      <tr><td>5</td><td>0,76</td><td>1,52</td><td><code>a₋₅ = 1</code></td><td>0,52</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 21.</span> Multiplicaciones sucesivas de la parte fraccionaria de <code>653.61</code> a base 2, un paso por fila. <span class="fuente">Elaborada a partir de los cinco productos del ejemplo de <code>NOTAS</code> pág. 6 (<code>1.22, 0.44, 0.88, 1.76, 1.52</code>); cada fila está verificada con Python</span></figcaption>
+  </figure>
+</div>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">2·(0.61) = 1.22  ⇒  a₋₁ = 1
+2·(0.22) = 0.44  ⇒  a₋₂ = 0
+2·(0.44) = 0.88  ⇒  a₋₃ = 0
+2·(0.88) = 1.76  ⇒  a₋₄ = 1
+2·(0.76) = 1.52  ⇒  a₋₅ = 1
+
+653 = 1010001101b    ⇒    653.61 = 1010001101.10011…b</pre>
+    <figcaption><span class="num">Figura 22.</span> El mismo ejemplo con la notación de las Notas. <span class="fuente"><code>NOTAS</code> pág. 6</span></figcaption>
+  </figure>
+</div>
+
+<p>Verificado con cálculo exacto: los cinco productos son <code>1.22, 0.44, 0.88, 1.76, 1.52</code> y los cinco primeros bits <code>10011</code>. <strong>Nota de verificación (propia):</strong> el desarrollo binario de 0,61 no termina; después de dos bits (<code>10</code>) se repite un período de 20 (<code>01110000101000111101</code>). Eso es lo que indican los puntos suspensivos de las Notas.</p>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Práctico 0, Ej. 4, OpenFING (2020) · p002 00:05:01</span><p>El método de multiplicaciones sucesivas se fundamenta en que la parte fraccionaria es <q>los componentes del polinomio característico que tienen exponente negativo</q>: al multiplicar por la base queda el primer dígito, y con la segunda multiplicación se obtiene el segundo, <q>y así sucesivamente</q>. Con <code>11,25</code>: <code>0,25 × 2 = 0,50</code>, se resta el dígito, <code>0,50 × 2 = 1,00</code> y <q>el siguiente sería 0,00 porque recuerden que tengo que restar el dígito</q> (p003 <code>00:10:02</code>). Resultado <code>0,01₂</code>, verificable con el polinomio: <code>0·2⁻¹ + 1·2⁻² = 1/4</code> (p003 <code>00:15:03</code>).</p></div>
+
+<div class="bloque"><div class="tarjeta preguntado"><span class="etiqueta">⚑ Preguntado en Primer parcial 2026 (24 de setiembre de 2026), Pregunta 1 a)</span><p>Codificar A = 9,75 y B = 1,375 en media precisión — <code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2026/solPrimerParcialAC2026.pdf</code>, pág. 1. La pregunta es de punto flotante (módulo 03), pero su primer paso es esta conversión de fracción a binario; el desarrollo del módulo 03 no se repite acá.</p></div></div>
+
+<h3 id="s4-3">4.3 Libro: Stallings 19.3 (PDF 767–768)</h3>
+
+<div class="tarjeta libro"><span class="etiqueta">Del libro · Stallings 8e, sec. 19.3 "Fractions", PDF 767–768 (impresa 19-5 y 19-6)</span><p>Mismo algoritmo: multiplicar por 2 la parte fraccionaria; el dígito a la izquierda del punto (0 o 1) es el siguiente bit, empezando por el más significativo; la parte fraccionaria del producto se usa en el paso siguiente. "This process is not necessarily exact": una fracción decimal con finitas cifras puede requerir infinitas cifras binarias, y entonces el algoritmo "is usually halted after a prespecified number of steps, depending on the desired accuracy". Su Fig. 19.2 resuelve <code>0.81₁₀ = 0.110011₂</code> (aproximadamente, 6 bits) y <code>0.25₁₀ = 0.01₂</code> (exacto), ambos verificados.</p></div>
+
+<h2 id="s5">5. Representación exacta y aproximada, números periódicos y criterio de parada</h2>
+<span class="fuente">Exacta y aproximada: <code>PRES25</code> págs. 16–17 y <code>PRES23</code> pág. 9 (las diapositivas oficiales). Para completar lo que las diapositivas no responden: Práctico 0, Ej. 4, OpenFING (2020) p003 y p007 (<code>00:10:02–00:15:03</code> y <code>00:30:11–00:35:14</code>); <code>NOTAS</code> pág. 6; Stallings 19.3 (PDF 767); Taller 0 pág. 2.</span>
+
+<p>La razón de fondo por la que a veces la conversión no termina es que cada base solo escribe en forma finita los números cuyo denominador, una vez simplificado, está hecho con factores primos de esa base. Una fracción con finitos dígitos en base <code>b</code> es de la forma <code>k / bᵐ</code> (porque el último dígito tiene peso <code>b⁻ᵐ</code>); por lo tanto, un número como <code>0,25 = 1/4</code> es finito en base 2 porque <code>4 = 2²</code>, mientras que <code>0,16 = 4/25</code> no lo es porque <code>25 = 5²</code> y el 5 no divide a 2. Cuando no es finito, es periódico: cada paso del método deja un residuo que es múltiplo de <code>1/q</code>, hay solo <code>q</code> posibles, así que tarde o temprano un residuo se repite y desde ahí los dígitos se repiten. Esto explica los dos fenómenos del Taller 0: <code>0,63</code> se vuelve periódico en base 2 (el 5 de <code>100 = 2²·5²</code> lo impide), y <code>1/3 = 0,333…</code> en decimal es finito en base 3 (<code>0,1₃</code>), porque depende de la base elegida. El criterio general de exactitud es una regla propia de este módulo, verificada, que aparece en la Parte II (<a href="#ii3">sec. II.3</a>); acá se trabaja con lo que dicen las fuentes del curso.</p>
+
+<h3 id="s5-1">5.1 Lo que dicen las diapositivas</h3>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Diapositiva</th><th>Contenido (copiado)</th></tr>
+      <tr><td><code>PRES25</code> pág. 16 = <code>PRES23</code> pág. 9</td><td>"El proceso de conversión de números entre bases no necesariamente es exacto. Al convertir de una base a la otra puede ocurrir que se requiera un número infinito de dígitos para representar el número en la nueva base. En estos casos es necesario definir un criterio de parada."</td></tr>
+      <tr><td><code>PRES25</code> pág. 17</td><td>Tres criterios de parada: <strong>1.</strong> "Alcanzar un número definido de decimales (precisión)". <strong>2.</strong> "Determinar la parte periódica de la fracción". <strong>3.</strong> "Un número máximo de iteraciones permitidas". Pregunta de la diapositiva: "Cuál de estas opciones da una presentación exacta?" (la palabra está así en la diapositiva).</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 23.</span> Las dos diapositivas oficiales sobre exactitud, copiadas. <span class="fuente"><code>PRES25</code> págs. 16–17 (la pág. 16 es igual a <code>PRES23</code> pág. 9)</span></figcaption>
+  </figure>
+</div>
+
+<p><strong>La diapositiva no responde su propia pregunta.</strong> <code>PRES23</code> no incluye la diapositiva de los tres criterios (su pág. 9 corresponde solo a <code>PRES25</code> pág. 16). Lo que sigue completa la respuesta con otras fuentes y lo marca como interpretación.</p>
+
+<h3 id="s5-2">5.2 Qué agregan las otras fuentes</h3>
+
+<p>Los tres criterios de la diapositiva no son equivalentes. Parar porque el producto dio 0, o porque se detectó el período y se lo marcó, son criterios que conservan toda la información del número: la expresión es exacta, finita o con rayita sobre el período. Parar por una cantidad de cifras o de iteraciones es, en cambio, una aproximación: se descarta una cola que no es nula. El docente del Práctico 0 (2020) lo resume en la regla "siempre hay que leer la letra": si la letra fija un máximo de cifras, la respuesta se detiene ahí, y todo lo demás "no forma parte de lo que se solicitó".</p>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Criterio</th><th>¿Representación exacta?</th><th>Respaldo</th></tr>
+      <tr><td>El producto da <strong>0</strong> (la parte fraccionaria se anula)</td><td><strong>Sí.</strong> "Me detengo porque el número tiene una expresión exacta en ese sistema de representación."</td><td>OF20 (2020) p003; ejemplo <code>0,25 = 0,01₂</code> en p003</td></tr>
+      <tr><td><strong>Determinar la parte periódica</strong> (se repite una parte fraccionaria ya vista)</td><td><strong>Sí, si se escribe el período</strong>: el docente deja la respuesta "expresada de esa manera" (con una rayita sobre el período). Si se cortan las cifras sin marcar el período, es aproximada.</td><td>OF20 (2020) p007, p008–p009 (ejemplo <code>16,16 = 10,28F5C̄₁₆</code>)</td></tr>
+      <tr><td><strong>Número definido de decimales / precisión</strong></td><td><strong>No</strong> (aproximación): "lo que diga la letra", y "todo lo demás ... no forma parte de lo que se solicitó". <em>Interpretación (b).</em></td><td>OF20 (2020) p007; Stallings 19.3 (PDF 767)</td></tr>
+      <tr><td><strong>Máximo de iteraciones</strong></td><td><strong>No</strong> (aproximación). <em>Interpretación (b).</em></td><td>Stallings 19.3 ("halted after a prespecified number of steps")</td></tr>
+      <tr><td>Límite del sistema de representación</td><td>No aplica al Práctico 0; aparece en punto flotante (módulo 03)</td><td>OF20 (2020) p007</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 24.</span> Qué criterio de parada da una expresión exacta y cuál una aproximación. <span class="fuente"><code>PRES25</code> pág. 17 combinada con el Práctico 0 (2020) p003, p007 y p008–p009 y con Stallings 19.3; las filas marcadas "interpretación (b)" son lectura propia</span></figcaption>
+  </figure>
+</div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Práctico 0, Ej. 4, OpenFING (2020) · p007 00:30:11</span><p>Enumera cuándo detener el método: <q>1 si se obtiene 0</q>, <q>otro caso es detenerse cuando se identifica periodicidad</q>, <q>otra opción es lo que diga la letra. Esto es muy importante, siempre hay que leer la letra</q>, <q>cuando se alcanza el límite del sistema de representación</q> (que no aplica a este práctico, sí al módulo 03) y, si no se da ninguno, <q>un número razonable, lo pongo entre comillas, de cifras</q>: <q>no hagan dos cifras nada más, tampoco hagan 50 cifras</q>. En el ejemplo, el docente paró en nueve cifras.</p></div>
+
+<p><strong>Los cinco criterios del docente, en lista:</strong></p>
+<ol>
+  <li>Si se obtiene 0: se detiene (es el caso trivial; el número es exacto).</li>
+  <li>Si se identifica periodicidad: se identifica el período y se deja expresado.</li>
+  <li>Lo que diga la letra: "siempre hay que leer la letra" (por ejemplo, un máximo de cifras decimales).</li>
+  <li>El límite del sistema de representación (mantisa de punto flotante, tema del módulo 03).</li>
+  <li>Si no hay 0, ni período, ni indicación en la letra, un número "razonable" de cifras.</li>
+</ol>
+
+<p><strong>Los dos casos que ilustra el material (verificados con cálculo exacto):</strong> el Taller 0 trae un caso de cada tipo, uno que no termina en base 2 y uno que termina en una base y no en otra.</p>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Caso</th><th>Fuente</th><th>Qué pasa</th></tr>
+      <tr><td><code>0,63₁₀</code> a base 2</td><td>Taller 0 pág. 2, "Cambio de base" 2</td><td>No termina: tras 2 cifras (<code>10</code>) se repite un período de 20 cifras.</td></tr>
+      <tr><td><code>0,333…₁₀</code> a base 3</td><td>Taller 0 pág. 2, "Cambio de base" 3</td><td>Es <code>0,1₃</code>: infinito en base 10, finito en base 3.</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 25.</span> Los dos casos del Taller 0 pág. 2, "Cambio de base" 2 y 3. <span class="fuente">Taller 0 pág. 2</span></figcaption>
+  </figure>
+</div>
+
+<h3 id="s5-3">5.3 Preguntas de la fuente sin respuesta</h3>
+<ul>
+  <li>La pregunta de <code>PRES25</code> pág. 17 ("Cuál de estas opciones da una presentación exacta?") no tiene respuesta en la diapositiva. La respuesta de arriba sale de OF20 (2020) y de Stallings; es lectura nuestra de esas fuentes.</li>
+  <li>El material no da una regla general para saber de antemano si una fracción es exacta en una base. Esa regla, la verificación con Python y su uso en el Ej. 4 están en la Parte II, <a href="#ii3">sec. II.3</a>, marcadas como propias.</li>
+</ul>
+
+<h2 id="s6">6. Bases 8 y 16 y expansión de dígitos entre una base y su potencia</h2>
+<span class="fuente">Bases 8 y 16: <code>NOTAS</code> págs. 6–7 (sección 1.6) con la Tabla 1; Clase 02 (2022) p005–p007 (<code>00:20:11–00:35:22</code>); Clase 02 (2014) p005–p006 (<code>00:20:24–00:30:24</code>); <code>PRES25</code> pág. 18; Stallings 19.4 (PDF 767–769); Bryant 2.1.1 (impresa 72–73, PDF 65–66).</span>
+
+<h3 id="s6-1">6.1 Por qué existe el hexadecimal</h3>
+
+<p>El binario es el sistema de la máquina, pero escribir números largos en binario es incómodo y propenso a errores de copia: una dirección de 32 bits son 32 ceros y unos. La solución del curso no es abandonar el binario sino escribirlo de manera abreviada, y para eso sirve una base que sea potencia de 2. Con base 16 cada dígito reemplaza exactamente 4 bits, así que el número se escribe cuatro veces más corto, sin cuentas y sin pérdida de información: es solo una notación. Por eso, aunque la máquina "habla" en binario, a nivel teórico y de programación casi siempre se escriben los números en hexadecimal.</p>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2022) · p005 00:20:11</span><p>En binario <q>enseguida los números son enormes, una cantidad de unos y ceros, que se vuelve [...] engorroso de escribir, de manejar</q>. <q>Antes se usaba bastante la base 8, pero ahora se usa básicamente la base 16, que viene en nuestro auxilio porque tiene una propiedad muy interesante, que es muy fácil pasar de base 2 a base 16.</q></p></div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2014) · p005 00:20:24</span><p>Las direcciones de memoria <q>son números que pueden representarse en cualquier base</q>, y <q>la expresión de un número no cambia su cualidad, no cambia su cantidad</q>: tener 14 manzanas es lo mismo que <code>1110₂</code> manzanas, o <code>E₁₆</code>. El hexadecimal aparece <q>no es para expresar las direcciones</q> sino porque <q>son menos símbolos y es potencia de 2</q>. Se escribe cuatro veces menos: una dirección de 32 bits <q>te alcanza con escribir 8 dígitos hexadecimales</q> (32 / 4 = 8, verificado).</p></div>
+
+<div class="tarjeta libro"><span class="etiqueta">Del libro · Stallings 8e, sec. 19.4, PDF 769 (impresa 19-7)</span><p>Tres razones: es más compacto que el binario; en la mayoría de las computadoras los datos binarios ocupan un múltiplo de 4 bits; la conversión es "extremely easy".</p></div>
+
+<h3 id="s6-2">6.2 Por qué agrupar bits funciona</h3>
+
+<p>Agrupar bits no es un truco: es el polinomio característico con los términos reordenados. Si <code>B = 2ᴷ</code>, un grupo de K bits consecutivos que empieza en la posición <code>K·j</code> aporta <code>a_{Kj+K-1}·2^{Kj+K-1} + … + a_{Kj}·2^{Kj}</code>. Sacando factor común <code>2^{Kj} = (2ᴷ)ʲ = Bʲ</code> queda <code>Bʲ·(a_{Kj+K-1}·2^{K-1} + … + a_{Kj})</code>. El paréntesis es un número entre 0 y <code>2ᴷ − 1 = B − 1</code>, o sea exactamente un dígito de la base B, y el factor <code>Bʲ</code> es el peso de la posición <code>j</code> en base B. Cada grupo de K bits es entonces un dígito de base <code>2ᴷ</code>, sin cuentas intermedias. Para base 8 es <code>K = 3</code> y para base 16 es <code>K = 4</code> (comprobado con Python para posiciones 0 a 5). Los grupos se arman <strong>desde la coma hacia afuera</strong>: así los pesos de cada grupo coinciden con los de la base grande, tanto en la parte entera (hacia la izquierda) como en la fraccionaria (hacia la derecha, con exponentes negativos). Y por eso un grupo incompleto se completa con ceros en el lado que no cambia el valor: a la izquierda de la parte entera y a la derecha de la fraccionaria. Esta demostración es una lectura (b) de la propiedad que las Notas enuncian sin demostrar.</p>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2022) · p006 00:25:14</span><p><q>Como 16 es potencia de 2 [...] agrupo de a cuatro dígitos a partir del menos significativo hacia la izquierda y voy traduciendo de a cuatro dígitos. ¿Por qué? Y bueno, porque justamente, fíjense, el 2 a la 4, esto es 16.</q></p></div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Práctico 0, Ej. 4, OpenFING (2020) · p004 00:15:03</span><p><q>cuando tengo la expresión en una determinada base y la base a la cual quiero convertir es un exponente de esa base, simplemente puedo agrupar los valores, los dígitos</q>. Agrupa de a cuatro <q>porque 16 es 2 a la 4</q>, también en la parte fraccionaria, para lo cual completa con ceros a la derecha de la coma: <code>1011,01₂ = 1011,0100₂</code> (<q>eso no afecta al valor del número</q>).</p></div>
+
+<div class="tarjeta no-oficial"><span class="etiqueta">Material no oficial · 2024_apuntes_completos_estudiante_luca_scaboni.pdf, pág. 11 (PDF)</span><p>Dice que 8 y 16 "tienen una profunda relación con la base 2" y que al agrupar se pueden agregar ceros a la izquierda en la parte entera y a la derecha en la parte fraccionaria. Su ejemplo: <code>11001010011.1111₂</code> a base 16 da <code>653.F₁₆</code> (grupos <code>0110 0101 0011 . 1111</code>), verificado con cálculo exacto. Es un resumen de estudiante, no es material oficial.</p></div>
+
+<h3 id="s6-3">6.3 Base 8: grupos de 3 bits</h3>
+<span class="fuente"><code>NOTAS</code> págs. 6–7; Clase 02 (2022) p007.</span>
+
+<p>La regla se aplica igual que en hexadecimal con <code>K = 3</code>. <strong>Binario a octal:</strong> se divide en grupos de 3 bits <strong>a partir del punto binario</strong> y se asigna el dígito octal a cada grupo. <strong>Octal a binario:</strong> se convierte cada dígito octal a 3 bits, <strong>sin olvidar los ceros a la izquierda</strong>, porque cada dígito ocupa siempre 3 bits aunque el primero sea 0.</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">Ejemplo de las Notas, pág. 6:  11001010011.111110011₂ a base 8
+
+Parte entera (desde el punto hacia la izquierda):   011 | 001 | 010 | 011   →   3 1 2 3
+Parte fraccionaria (desde el punto hacia la derecha): 111 | 110 | 011        →   7 6 3
+
+La fuente escribe:  11001010011.111110011 = 3123.7630₈
+Nota de verificación (cálculo con Python): da 3123.763₈.</pre>
+    <figcaption><span class="num">Figura 26.</span> Agrupación de a 3 bits, de binario a octal. <span class="fuente"><code>NOTAS</code> pág. 6</span></figcaption>
+  </figure>
+</div>
+
+<p><strong>Nota de verificación sobre la pág. 6 de las Notas.</strong> Los bits de la fracción son <code>111 110 011</code>, solo tres grupos, que dan <code>763</code>. El <code>0</code> final de <code>7630</code> no cambia el valor (<code>3123,7630₈ = 3123,763₈ = 829427/512</code>, verificado). La fuente se transcribe sin modificar; el cero sobrante es inocuo, pero no corresponde a ningún grupo de bits.</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">Ejemplo de las Notas, pág. 7:  732₈ a binario
+
+  7₈ = 111b
+  3₈ = 011b      ⇒   732₈ = 111011010b      (474 en decimal; verificado)
+  2₈ = 010b</pre>
+    <figcaption><span class="num">Figura 27.</span> De octal a binario. <span class="fuente"><code>NOTAS</code> pág. 7</span></figcaption>
+  </figure>
+</div>
+
+<h3 id="s6-4">6.4 Base 16: grupos de 4 bits y Tabla 1</h3>
+<span class="fuente"><code>NOTAS</code> pág. 7; Clase 02 (2022) p006–p007; Clase 02 (2014) p005–p006.</span>
+
+<p>El equivalente hexadecimal de un binario se obtiene dividiendo en grupos de 4 bits, <strong>rellenando con ceros a la izquierda en la parte entera y a la derecha en la parte fraccionaria</strong>. Para pasar de hexadecimal a binario se hace al revés. Para que esto sea ágil hay que saber de memoria la tabla de 16 correspondencias entre cuatro bits y un dígito hexadecimal, que las clases piden aprender: las primeras ocho se pueden deducir contando en binario, y las otras ocho siguen con las letras <code>A</code> a <code>F</code>.</p>
+
+<div class="bloque">
+  <figure>
+    <table class="numerica">
+      <tr><th>Binario</th><th>Hex</th><th>Binario</th><th>Hex</th><th>Binario</th><th>Hex</th><th>Binario</th><th>Hex</th></tr>
+      <tr><td>0000</td><td>0</td><td>0100</td><td>4</td><td>1000</td><td>8</td><td>1100</td><td>C</td></tr>
+      <tr><td>0001</td><td>1</td><td>0101</td><td>5</td><td>1001</td><td>9</td><td>1101</td><td>D</td></tr>
+      <tr><td>0010</td><td>2</td><td>0110</td><td>6</td><td>1010</td><td>A</td><td>1110</td><td>E</td></tr>
+      <tr><td>0011</td><td>3</td><td>0111</td><td>7</td><td>1011</td><td>B</td><td>1111</td><td>F</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 28.</span> Tabla 1 de las Notas, binario ↔ hexadecimal; es la tabla que las clases piden memorizar. <span class="fuente"><code>NOTAS</code> pág. 7</span></figcaption>
+  </figure>
+</div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2022) · p006 00:25:14</span><p><q>Esa tablita es la otra tablita que ustedes se tienen que aprender de memoria. Tampoco es tan difícil, ¿no? Porque los primeros se pueden hasta sacar.</q> Y la utilidad: <q>nosotros normalmente, cuando vamos a expresar números binarios, no usamos la base 2, sino que directamente los expresamos en base 16, porque es una forma equivalente y muy fácil de pasar de uno a otro que escribo mucho menos</q>.</p></div>
+
+<div class="bloque">
+  <figure>
+    <table class="numerica">
+      <tr><th>Entera (binario)</th><td>1101</td><td>1011</td><td>1000</td><td>0110</td><th>Fraccionaria (binario)</th><td>1010</td><td>0011</td></tr>
+      <tr><th>Hexadecimal</th><td>D</td><td>B</td><td>8</td><td>6</td><th>Hexadecimal</th><td>A</td><td>3</td></tr>
+    </table>
+    <p><code>1101101110000110.10100011 = DB86.A3h</code>. Inverso: <code>DB86.A3h</code> → D=1101 B=1011 8=1000 6=0110 . A=1010 3=0011 = <code>1101101110000110.10100011b</code>.</p>
+    <figcaption><span class="num">Figura 29.</span> Agrupación de bits en el pasaje 2 ↔ 16. <span class="fuente"><code>NOTAS</code> pág. 7; el dibujo de los grupos se armó acá a partir del texto de la fuente</span></figcaption>
+  </figure>
+</div>
+
+<p><strong>Ejemplos de las clases.</strong> Estos ejemplos muestran los tres casos que aparecen al agrupar: el hexadecimal con un dígito inicial <code>1</code> que no necesita ceros a la izquierda, el pasaje inverso, y el grupo incompleto.</p>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Ejemplo</th><th>Resultado</th><th>Fuente</th></tr>
+      <tr><td><code>0x1A3</code> a binario (cada dígito a 4 bits; el <code>1</code> inicial no necesita ceros a la izquierda)</td><td><code>0001 1010 0011</code> → <code>110100011</code>. La clase anota el binario con una <code>B</code> final.</td><td>Clase 02 (2022) p007</td></tr>
+      <tr><td><code>1101 0111 1110</code> a hexadecimal</td><td><code>D7E</code></td><td>Clase 02 (2022) p007</td></tr>
+      <tr><td>Un grupo incompleto</td><td>Se rellena con ceros: "Siempre estamos asumiendo que podemos rellenar con cero para completar los cuatro dígitos binarios".</td><td>Clase 02 (2022) p007</td></tr>
+      <tr><td><code>1A2E₁₆</code></td><td>Es un hexadecimal. Equivale a 6702 en decimal (verificado).</td><td>Clase 02 (2022) p006</td></tr>
+      <tr><td>Dirección de 32 bits</td><td>8 dígitos hexadecimales.</td><td>Clase 02 (2014) p005</td></tr>
+      <tr><td>Ceros a la izquierda</td><td>En un sistema de numeración no son significativos; en representación de datos sí lo serán (módulo 03).</td><td>Clase 02 (2014) p006</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 30.</span> Ejemplos de agrupación dichos en las clases, con su fuente. <span class="fuente">Clase 02 (2022) p006–p007; Clase 02 (2014) p005–p006</span></figcaption>
+  </figure>
+</div>
+
+<div class="tarjeta docente"><span class="etiqueta">Lo que dijo el docente · Clase 02 (2014) · p006 00:25:26</span><p><q>los sistemas de numeración, los ceros a la izquierda, son no significativos</q>: en un sistema de numeración todo cero a la izquierda del número se descarta. Pero <q>después vamos a ver que eso no es cierto cuando hablemos de representación de números</q>: es <q>el primer problema conceptual que van a tener en esta materia</q> (módulo 03).</p></div>
+
+<h3 id="s6-5">6.5 Expansión de dígitos de una base y su potencia (objetivo 2)</h3>
+
+<p>Las Notas desarrollan este método para dos casos: <code>8 = 2³</code> y <code>16 = 2⁴</code>. La demostración de la <a href="#s6-2">sección 6.2</a> no usa nada propio del 2, y vale para cualquier base <code>g</code> y su potencia <code>gᵏ</code>: cada grupo de K dígitos de base <code>g</code> es un dígito de base <code>gᵏ</code>. La formulación general <strong>se pide como pregunta</strong> en el Taller 0 ("Cambio de base" 4 a): "Proponga un método para convertir números de base b a base bᵏ y viceversa") y en Stallings 19.15. En el material:</p>
+<ul>
+  <li><strong>Práctico 0, Ej. 4, OpenFING (2020) p004</strong> (<code>00:15:03–00:20:05</code>): cuando la base destino es una potencia de la base origen, "simplemente puedo agrupar los dígitos". Se agrupa de a 4 porque 16 = 2⁴, también en la parte fraccionaria; para completar el grupo de 4 se agregan ceros a la derecha de la coma, lo que no cambia el valor (<code>1011,01₂ = 1011,0100₂</code>).</li>
+  <li>La solución propia del Taller 0 "Cambio de base" 4 y de Stallings 19.15 está en el Anexo S (marcada <strong>(c)</strong>).</li>
+</ul>
+
+<div class="bloque"><div class="tarjeta preguntado"><span class="etiqueta">⚑ Preguntado en Examen julio 2022 (22 de julio de 2022), Pregunta 4</span><p>Base 64 (<code>64 = 2⁶</code>, grupos de 6 bits), pasar <code>z8B+Z</code> de base 64 a base 2 y <code>0x5ACFD</code> a base 64 — <code>solExAC202207.pdf</code>, pág. 1. No se repite la letra: está en la <a href="#iii4">Parte III, sec. III.4</a> y la respuesta oficial en el <a href="#as5">Anexo S, sec. S.5</a>. La idea de esta sección (agrupar de a K dígitos) es lo que hace falta: con K = 6.</p></div></div>
+
+<h3 id="s6-6">6.6 Notación de las constantes en C y en ensamblador</h3>
+<span class="fuente"><code>PRES25</code> pág. 18 (= <code>PRES23</code> pág. 10); Clase 02 (2022) p006 (<code>00:25:14–00:30:13</code>); Bryant 2.1.1 (impresa 72).</span>
+
+<p>Los lenguajes de programación permiten escribir constantes en distintas bases, y como el mismo texto <code>10</code> puede significar 10, 16, 8 o 2, hace falta un prefijo que diga la base. El curso adopta el de C para el hexadecimal (<code>0x</code>), y los demás prefijos de la diapositiva son parte de lo que conviene reconocer al leer código.</p>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Base</th><th>Prefijo en C (<code>PRES25</code> pág. 18)</th><th>Ejemplo de la diapositiva</th></tr>
+      <tr><td>Hexadecimal</td><td><code>0x</code></td><td><code>0x10</code></td></tr>
+      <tr><td>Decimal</td><td>no requiere prefijo</td><td><code>10000</code></td></tr>
+      <tr><td>Octal</td><td><code>0</code></td><td><code>020</code></td></tr>
+      <tr><td>Binario</td><td><code>0b</code> o <code>0B</code></td><td><code>0b10000</code></td></tr>
+    </table>
+    <figcaption><span class="num">Figura 31.</span> Prefijos de C para constantes numéricas. <span class="fuente"><code>PRES25</code> pág. 18</span></figcaption>
+  </figure>
+</div>
+
+<ul>
+  <li>La diapositiva dice que "los lenguajes de programación posibilitan definir constantes numéricas en distintas bases". Los ensambladores antiguos escribían el hexadecimal empezando con un dígito y terminando en <code>H</code> (por ejemplo <code>0FA5H</code>), y "más modernamente se adoptó la anotación que usa el lenguaje C": <code>0x</code>. <strong>En el curso se usa la notación <code>0x</code></strong>, y "si no hay ninguna indicación, el número está representado en decimal" (Clase 02 (2022) p006 <code>00:25:14</code>).</li>
+  <li><strong>Bryant 2.1.1 (impresa 72):</strong> en C, las constantes que empiezan con <code>0x</code> o <code>0X</code> son hexadecimales; las letras A a F pueden ser mayúsculas o minúsculas (<code>0xFA1D37B</code>, <code>0xfa1d37b</code>).</li>
+  <li>Cuidado con el prefijo <code>0</code> en C: según la diapositiva, <code>020</code> es octal, o sea <code>2·8 = 16</code> en decimal (cuenta propia). Un cero a la izquierda en una constante de C cambia la base.</li>
+</ul>
+
+<h3 id="s6-7">6.7 Complemento de los libros</h3>
+
+<div class="tarjeta libro"><span class="etiqueta">Del libro · Bryant 3e, sec. 2.1.1, pág. impresa 72–73 (PDF 65–66)</span><p>Un byte va de <code>00000000₂</code> a <code>11111111₂</code>, es decir de 0 a 255. Hex a binario: se expande cada dígito, <code>0x173A4C = 0001 0111 0011 1010 0100 1100</code>. Binario a hex: se agrupa de a 4, y si no es múltiplo de 4 el <strong>grupo con menos de 4 bits es el de más a la izquierda</strong>: <code>1111001010110110110011 = 11 1100 1010 1101 1011 0011 = 3CADB3</code>. Truco: memorizar el valor decimal de A, C y F; B, D y E salen de ellos. Decimal a hexadecimal por divisiones entre 16 (impresa 73): <code>314156 = 0x4CB2C</code> (restos 12 (C), 2, 11 (B), 12 (C), 4); hexadecimal a decimal: <code>0x7AF = 7·16² + 10·16 + 15 = 1967</code>. Todo verificado.</p></div>
+
+<div class="tarjeta libro"><span class="etiqueta">Del libro · Stallings 8e, sec. 19.4, PDF 768–769 (impresa 19-6 y 19-7)</span><p><code>110111100001 = 1101 1110 0001 = DE1₁₆</code>; <code>2C₁₆ = 2·16¹ + 12·16⁰ = 44</code>; Tabla 19.1. <strong>La Tabla 19.1 impresa trae mal el binario de 31 y de 255; la fe de erratas de la 8.ª ed. (<code>Material_Curso/Bibliografia/COA-Errata/Errata-COA8e-0911.pdf</code>, pág. 1, entrada "19-7 T19.1") dice que 255 es <code>1111 1111</code> y 31 es <code>0001 1111</code>.</strong> Si un libro contradice al curso, manda el curso; acá no hay contradicción, sino una errata (también 255 y 31 verificados).</p></div>
+
+<h2 id="s7">7. Aritmética en base b</h2>
+<span class="fuente">Aritmética en base b: <code>NOTAS</code> pág. 3 (la menciona solo dentro del Caso A); Taller 0 pág. 1, "Aritmética de base b"; Bryant 2.1.1, Practice Problem 2.4 (letra en impresa 75, PDF 68; solución en impresa 180, PDF 173).</span>
+
+<p>Sumar, restar o multiplicar en otra base se hace con el mismo algoritmo de la escuela: columna por columna, de derecha a izquierda, llevando lo que no entra. Lo único que cambia es el umbral. En decimal se lleva 1 cuando la suma de una columna llega a 10; en base <code>b</code> se lleva 1 cuando llega a <code>b</code>, y se escribe lo que sobra. En resta, el préstamo es de una unidad de la columna siguiente, que vale <code>b</code> en la columna actual (16 en hexadecimal, 10 en decimal). La razón es la misma que en <a href="#s1-2">1.2</a>: <code>b</code> unidades de una posición equivalen a una unidad de la posición siguiente. Por eso, para operar en una base distinta de la decimal se puede trabajar con una tabla de adición y otra de multiplicación de esa base, escritas en la misma base (Taller 0), o directamente con el valor decimal de cada dígito, como pide Bryant, sin pasar por el decimal del número completo.</p>
+
+<p><strong>Lo que dicen las fuentes:</strong></p>
+<ul>
+  <li><code>NOTAS</code> pág. 3: el Caso A se hace "realizando las operaciones en la base b". Las Notas no tienen una sección propia de aritmética en base b ni ejercicios.</li>
+  <li><strong>Taller 0 pág. 1:</strong> "Las operaciones entre números de base b se llevan a cabo conforme con las tablas de adición y multiplicación correspondientes a dicha base." La consigna 1) pide construir esas tablas para la base 5 y la 2) pide sumar, multiplicar y dividir (hasta una cifra decimal) usando aritmética de base 5. Los objetivos del Taller incluyen "Trabajar en aritmética en una base distinta a la decimal", y la introducción propone trabajar "en otras bases sin pasar por la base decimal". La letra completa está en la Parte III; la solución, en el Anexo S.</li>
+  <li><strong>Bryant Practice Problem 2.4:</strong> pide resolver sumas y restas de hexadecimales "sin convertir a decimal ni a binario"; la pista del libro es adaptar los métodos de la suma y la resta decimales a base 16.</li>
+</ul>
+
+<div class="tarjeta libro"><span class="etiqueta">Del libro · Bryant 3e, sec. 2.1.1, Practice Problem 2.4, solución en pág. impresa 180 (PDF 173)</span><p>Muestra cómo se lleva y cómo se toma prestado en hexadecimal. Se resume en la tabla siguiente.</p></div>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Operación en hex</th><th>Qué se hace</th><th>Resultado</th></tr>
+      <tr><td><code>C + 5</code> (dígito menos significativo de <code>0x605C + 0x5</code>)</td><td><code>C</code> vale 12; <code>12 + 5 = 17 = 1·16 + 1</code>: se escribe 1 y <strong>se lleva 1</strong></td><td><code>0x6061</code></td></tr>
+      <tr><td><code>A − C</code> (de <code>0x60FA − 0x605C</code>)</td><td>A vale 10 y C vale 12: se <strong>toma prestado 16</strong> del segundo dígito (que era <code>F</code>, 15, y queda <code>E</code>, 14). Dígito menos significativo: <code>16 + 10 − 12 = 14 = E</code> (cuenta propia). Segundo dígito: <code>E − 5 = 9</code> (lo dice el libro).</td><td><code>0x9E</code></td></tr>
+    </table>
+    <figcaption><span class="num">Figura 32.</span> Acarreo y préstamo en hexadecimal, tal como los explica la solución de Bryant 2.4. <span class="fuente">Bryant 3e, impresa 180; las cuentas marcadas "(cuenta propia)" no las desarrolla el libro</span></figcaption>
+  </figure>
+</div>
+
+<p>El ejemplo completo con sus cuatro ítems está en la Parte II, <a href="#ii5">sec. II.5</a>.</p>
+
+<h2 id="s8">8. Puente con el Laboratorio 1 (obligatorio.asm)</h2>
+<span class="fuente">Laboratorio 1: <code>Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm</code>, líneas 10, 13, 49, 58, 60, 147 y 148. Cada línea se comparó con el archivo real el 2026-11-25 (texto copiado tal cual). La relación segmento × 16 viene de <code>Laboratorio1/Documentacion/CONCEPTOS_DE_8086.md</code> sec. 2 (documentación propia del proyecto, no del curso).</span>
+
+<p>El laboratorio es el lugar donde se ven las bases en un programa real: las constantes del ensamblador están en hexadecimal porque son patrones de bits y direcciones, y escribirlas en decimal ocultaría su estructura. El archivo usa <strong>las dos notaciones hexadecimales</strong> de las Notas (pág. 3) y de la Clase 02 (2022) p006: el prefijo <code>0x</code> (línea 10) y el sufijo <code>h</code> (línea 13). Las líneas se muestran con el número de línea del archivo delante, tal como están en él; las líneas 49, 58, 147 y 148 conservan el comentario original del archivo; en las que no tenían comentario (10, 13 y 60) se agregó uno que explica la instrucción o la directiva, y esos comentarios empiezan con <code>&lt;--</code>: los agrega este módulo y no están en el archivo. Las instrucciones no se tocaron.</p>
+
+<div class="bloque">
+  <figure>
+<pre><code class="language-asm">10: VACIO equ 0x8000                 ; &lt;-- define la constante VACIO = 0x8000 (hexadecimal con prefijo 0x)
+13: #define ES 7000h                 ; &lt;-- define el símbolo ES = 7000h (hexadecimal con sufijo h)
+49: AREA_MEMORIA equ 4096; 4096 bytes de memoria (2048 palabras de 16 bits)
+58:     mov ax, VACIO         ; Valor a inicializar en la memoria
+60:     mov cx, AREA_MEMORIA    ; &lt;-- carga en cx la constante AREA_MEMORIA (4096, en decimal)
+147:         mov CX, ES:[si]  ; Carga el valor en la dirección de memoria apuntada por ES:SI en CX
+148:         cmp CX, VACIO  ; Compara si el valor es VACIO</code></pre>
+    <figcaption><span class="num">Figura 33.</span> Siete líneas del archivo <code>obligatorio.asm</code> del Laboratorio 1 (MOAB). <span class="fuente"><code>obligatorio.asm</code>, líneas 10, 13, 49, 58, 60, 147 y 148; el texto de cada línea es el del archivo; los comentarios con <code>&lt;--</code> son de este módulo</span></figcaption>
+  </figure>
+</div>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Constante</th><th>Conversión (este módulo)</th><th>Verificado</th></tr>
+      <tr><td><code>VACIO equ 0x8000</code> (línea 10)</td><td>Dígitos <code>8 0 0 0</code> → con la Tabla 1, <code>1000 0000 0000 0000₂</code>. Como entero sin signo de 16 bits vale <code>8·16³ = 32768 = 2¹⁵</code>.</td><td>Sí</td></tr>
+      <tr><td><code>AREA_MEMORIA equ 4096</code> (línea 49)</td><td><code>4096 = 2¹²</code>. Bryant 2.1.1 (impresa 73): para <code>x = 2ⁿ</code> con <code>n = i + 4j</code> se escribe un dígito inicial (1, 2, 4 u 8 según <code>i</code>) seguido de <code>j</code> ceros hexadecimales. Acá <code>n = 12 = 0 + 4·3</code>, entonces <code>0x1000</code>. El comentario de la línea dice "2048 palabras de 16 bits" (4096 / 2).</td><td>Sí</td></tr>
+      <tr><td><code>#define ES 7000h</code> (línea 13)</td><td><code>7000h = 0111 0000 0000 0000₂</code>. Multiplicar por <code>10h</code> en hexadecimal agrega un cero a la derecha, igual que multiplicar por <code>10</code> en decimal agrega un cero (porque <code>10</code> es la base escrita en su propio sistema, <a href="#s1-2">sec. 1.2</a>): <code>7000h × 10h = 70000h</code>.</td><td>Sí</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 34.</span> Conversión de las constantes del laboratorio con las herramientas de este módulo. <span class="fuente">Elaborada acá a partir de <code>obligatorio.asm</code>; cada conversión está verificada con Python</span></figcaption>
+  </figure>
+</div>
+
+<ul>
+  <li><strong>Lectura con signo de <code>0x8000</code>:</strong> como entero de 16 bits en complemento a 2 no vale 32768. Se trata en el módulo 03 (<code>03_Representacion_interna_de_datos.md</code>). Acá solo importa que <code>0x8000</code> es un patrón de 16 bits con el bit más significativo en 1.</li>
+  <li><strong>Segmento por 16:</strong> <code>CONCEPTOS_DE_8086.md</code> (sec. 2) indica que <code>ES:0000h</code> corresponde a la dirección física <code>0x70000</code>. Eso pertenece al módulo 11 (<code>11_Arquitectura_Intel_x86.md</code>); este módulo solo aporta la cuenta en hexadecimal.</li>
+  <li><strong>Para qué sirve en el programa:</strong> la línea 58 carga <code>VACIO</code> en <code>ax</code> para inicializar la memoria del árbol (<code>mov ES:[di], ax</code> en la línea 63) y la línea 148 compara cada palabra leída con <code>VACIO</code>. Ambas citas son del archivo; el análisis del algoritmo no es de este módulo.</li>
+</ul>
+</section>
+
+<section class="parte" id="parte-ii">
+<h1>Parte II · Cómo resolver</h1>
+
+<nav class="indice">
+  <h2>Índice de esta parte</h2>
+  <ol>
+    <li><a href="#ii1">II.1 De base b a base 10: polinomio característico</a></li>
+    <li><a href="#ii2">II.2 De base 10 a base b: divisiones sucesivas</a></li>
+    <li><a href="#ii3">II.3 Fracción a base b: multiplicaciones sucesivas, criterio de parada y período</a></li>
+    <li><a href="#ii4">II.4 Agrupación de dígitos entre una base y su potencia (octal, hexadecimal y otras)</a></li>
+    <li><a href="#ii5">II.5 Aritmética en base b</a></li>
+    <li><a href="#ii6">II.6 Bases posibles de una igualdad (Ej. 6) y sistema de ecuaciones en base 3 (Ej. 7)</a>
+      <ol>
+        <li><a href="#ii6-6">Ej. 6: determinar las bases posibles</a></li>
+        <li><a href="#ii6-7">Ej. 7: sistema de ecuaciones trabajando en base 3</a></li>
+      </ol></li>
+    <li><a href="#ii7">II.7 Errores frecuentes (solo los que aparecen en las fuentes)</a></li>
+  </ol>
+</nav>
+
+<span class="fuente">Método: cada método sale de cómo lo resuelven las Notas, las clases, las presentaciones de práctico y la solución de Bryant. Donde el material no trae solución oficial, se dice y la resolución es <strong>propia verificada (c)</strong>.</span>
+
+<h2 id="ii1">II.1 De base b a base 10: polinomio característico</h2>
+<span class="fuente">Ejemplo resuelto, oficial: <code>NOTAS</code> pág. 4 (<code>A2Fh = 2607</code>); <code>PRES25</code> págs. 10 y 12. Los ejercicios que se resuelven con este método son Ej. 2 y Ej. 3 del Práctico 0 (letra de <code>PRES25</code> pág. 19: Ej. 2 d) y 2 e); pág. 20: Ej. 3 a)); esas diapositivas traen solo la letra.</span>
+
+<p>Este método es la definición del sistema posicional aplicada tal cual: cada dígito se multiplica por el peso de su posición y se suman los productos. Como la cuenta se hace en la aritmética de la base de destino, y para el destino decimal esa aritmética es la que se domina, es el método que conviene cuando se va de cualquier base a decimal. El único trabajo previo es traducir los símbolos con letras (<code>A</code> = 10, …, <code>F</code> = 15) y la base. Lo que más se falla es el exponente: la primera cifra a la izquierda de la coma lleva exponente 0, no 1. La explicación de fondo está en la <a href="#s3-1">sec. 3.1</a> de la Parte I.</p>
+
+<p><strong>Pasos</strong></p>
+<ol>
+  <li>Escribir las posiciones de derecha a izquierda: la primera cifra a la izquierda de la coma es la posición 0; las cifras después de la coma tienen exponente −1, −2, … (<code>PRES25</code> pág. 12).</li>
+  <li>Pasar cada símbolo a decimal (<code>A = 10</code>, <code>B = 11</code>, …, <code>F = 15</code>) y la base también (<code>10₁₆ = 16₁₀</code>) (<code>NOTAS</code> pág. 4, <code>PRES25</code> pág. 10).</li>
+  <li>Multiplicar cada dígito por la potencia de la base de su posición y sumar, con aritmética decimal.</li>
+</ol>
+
+<p><strong>Ejemplo resuelto: convertir <code>A2Fh</code> a decimal</strong> (<code>NOTAS</code> pág. 4)</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">Posición:     2   1   0
+Dígito:       A   2   F
+Dígito (10):  10  2   15
+
+A2Fh = 10·16² + 2·16¹ + 15·16⁰ = 10·256 + 2·16 + 15 = 2560 + 32 + 15 = 2607</pre>
+    <figcaption><span class="num">Figura 35.</span> Evaluación de <code>A2Fh</code> con el Caso A. <span class="fuente"><code>NOTAS</code> pág. 4</span></figcaption>
+  </figure>
+</div>
+
+<p><strong>Con parte fraccionaria</strong> (<code>NOTAS</code> pág. 3): <code>1011.11₂ = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ + 1·2⁻¹ + 1·2⁻² = 8 + 2 + 1 + 0,5 + 0,25 = 11,75</code>.</p>
+
+<p>Verificado con cálculo exacto (<code>verif_01.txt</code>). La presentación <code>PRES25</code> pág. 12 muestra la posición de cada bit con <code>11001101₂ = 1·2⁷ + 1·2⁶ + 0·2⁵ + 0·2⁴ + 1·2³ + 1·2² + 0·2¹ + 1·2⁰</code>.</p>
+
+<h2 id="ii2">II.2 De base 10 a base b: divisiones sucesivas</h2>
+<span class="fuente">Ejemplo resuelto, oficial: <code>NOTAS</code> págs. 4–5 (653 a binario y a base 5); <code>PRES25</code> pág. 11 (653 a base 5). Letra de práctico que usa el método: Ej. 1, Ej. 5 c) (con grupos, ver <a href="#ii4">II.4</a>), examen julio 2024, P3.</span>
+
+<p>El método de las divisiones funciona porque cada resto es, exactamente, el dígito de la posición que se está construyendo: al escribir <code>N = b·N₁ + a₀</code>, el resto <code>a₀</code> es el dígito de peso <code>b⁰</code>, y las divisiones siguientes entregan los dígitos de pesos cada vez mayores. Por eso hay que leer los restos al revés: el primero que se obtiene es el de más a la derecha. La demostración está en la <a href="#s3-2">sec. 3.2</a> de la Parte I.</p>
+
+<p><strong>Pasos</strong></p>
+<ol>
+  <li>Dividir N entre b. Anotar el resto (es <code>a₀</code>) y el cociente.</li>
+  <li>Dividir el cociente entre b. Anotar el resto (es <code>a₁</code>).</li>
+  <li>Repetir hasta que el cociente sea menor que b: el último cociente es el dígito más significativo (<code>PRES25</code> pág. 11: "cociente &lt; b").</li>
+  <li>Leer los restos <strong>de abajo hacia arriba</strong>.</li>
+  <li>Control: evaluar el polinomio con el resultado (OF20 (2020) p004 lo sugiere como verificación del método).</li>
+</ol>
+
+<p><strong>Ejemplo resuelto: convertir 653 a base 5</strong> (<code>NOTAS</code> pág. 5, <code>PRES25</code> pág. 11)</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">653 = 5·130 + 3        a₀ = 3
+130 = 5·26  + 0        a₁ = 0
+ 26 = 5·5   + 1        a₂ = 1
+  5 = 5·1   + 0        a₃ = 0
+  1 &lt; 5                a₄ = 1         ⇒   653 = 10103₅
+
+Control:  1·5⁴ + 0·5³ + 1·5² + 0·5¹ + 3·5⁰ = 625 + 0 + 25 + 0 + 3 = 653</pre>
+    <figcaption><span class="num">Figura 36.</span> 653 a base 5 con restos y control por polinomio. <span class="fuente"><code>NOTAS</code> pág. 5 y <code>PRES25</code> pág. 11; el control es propio</span></figcaption>
+  </figure>
+</div>
+
+<p>Verificado con cálculo exacto. El mismo método para base 2 está resuelto en <code>NOTAS</code> pág. 4 (<code>653 = 1010001101₂</code>, <a href="#s3-2">sec. 3.2</a> de la Parte I).</p>
+
+<h2 id="ii3">II.3 Fracción a base b: multiplicaciones sucesivas, criterio de parada y período</h2>
+<span class="fuente">Ejemplo resuelto en video: Práctico 0, Ej. 4 b), <code>16,16</code>, resuelto en OpenFING (2020): <code>2020_practico_00_ej04.md</code>, base 2 en p005–p008 (<code>00:20:06–00:40:12</code>) y base 16 en p008–p009 (<code>00:35:14–00:45:17</code>). Método: <code>NOTAS</code> pág. 6; criterios de parada: OF20 (2020) p003 y p007. La regla de exactitud (paso 5) es <strong>propia</strong>, verificada.</span>
+
+<p>Para la parte fraccionaria el trabajo se invierte: se multiplica por la base de destino, y la parte entera del producto es el siguiente dígito, de izquierda a derecha. Como puede no terminar, el método incluye una regla de parada, y es la parte que más puntos se pierde en la práctica: hay que decidir cuándo parar y justificarlo (<a href="#s5">sec. 5</a> de la Parte I).</p>
+
+<p><strong>Pasos</strong></p>
+<ol>
+  <li>Convertir la parte entera por separado (<a href="#s2">sec. 2</a> o potencias: <code>16 = 2⁴</code>).</li>
+  <li>Tomar la parte fraccionaria, multiplicarla por la <strong>nueva base</strong> y anotar como dígito la parte entera del producto.</li>
+  <li>Restar ese dígito (queda el residuo fraccionario) y repetir.</li>
+  <li>Parar con alguno de estos criterios (OF20 (2020) p007, <a href="#s5-2">sec. 5.2</a> de la Parte I): el producto da 0 (exacto); <strong>un residuo ya visto reaparece</strong> (hay período); la letra fija un máximo de cifras; o un número "razonable" de cifras.</li>
+  <li><strong>Para saber de antemano si es exacto (propio):</strong> escribir la fracción irreducible <code>p/q</code>. Es finita en base b si y solo si todo factor primo de <code>q</code> divide a b. Ejemplo: <code>0,25 = 1/4</code> (q = 2²) es exacto en base 2 y en base 16; <code>0,16 = 4/25</code> (q = 5²) no lo es en ninguna de las dos. Verificado con <code>verif_01.py</code> para todo <code>p/q</code> con <code>q &lt; 400</code> en bases 2 y 8.</li>
+</ol>
+
+<div class="bloque">
+  <figure>
+<pre class="mermaid">flowchart TD
+    M["Multiplicar el residuo por la base<br/>anotar el dígito entero, restarlo"] --> Z{"¿residuo = 0?"}
+    Z -- sí --> E["Parar: expresión exacta"]
+    Z -- no --> R{"¿ese residuo ya<br/>apareció antes?"}
+    R -- sí --> P["Parar: hay período.<br/>Marcar las cifras que se repiten"]
+    R -- no --> L{"¿la letra fija<br/>cantidad de cifras?"}
+    L -- sí --> A["Parar al llegar a esa cantidad<br/>(aproximación)"]
+    L -- no --> N["Seguir un número razonable de cifras<br/>(OF20 (2020): ni 2 ni 50)"]
+    N --> M</pre>
+    <figcaption><span class="num">Figura 37.</span> Criterio de parada de las multiplicaciones sucesivas. <span class="fuente">Dibujado a partir de OF20 (2020) p007 y de la regla del residuo repetido de p008–p009; no es una figura copiada</span></figcaption>
+  </figure>
+</div>
+
+<p><strong>Ejemplo resuelto: Práctico 0, Ej. 4 b), <code>16,16</code> a base 2 y a base 16</strong> (OpenFING (2020))</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">BASE 2   (parte entera: 16 = 2⁴ = 10000₂)
+
+0,16 × 2 = 0,32   → 0        residuos: 0,32 · 0,64 · 0,28 · 0,56 · 0,12 · 0,24 · 0,48 · 0,96 · 0,92
+0,32 × 2 = 0,64   → 0
+0,64 × 2 = 1,28   → 1
+0,28 × 2 = 0,56   → 0        El docente paró en 9 cifras ("número razonable"):
+0,56 × 2 = 1,12   → 1
+0,12 × 2 = 0,24   → 0            16,16 ≈ 10000,001010001₂
+0,24 × 2 = 0,48   → 0
+0,48 × 2 = 0,96   → 0
+0,96 × 2 = 1,92   → 1
+
+BASE 16  (parte entera: 16 = 1·16¹ + 0·16⁰ = 10₁₆)
+
+0,16 × 16 = 2,56   → 2
+0,56 × 16 = 8,96   → 8
+0,96 × 16 = 15,36  → F (15)
+0,36 × 16 = 5,76   → 5
+0,76 × 16 = 12,16  → C (12)
+0,16 × 16 ...      ← el residuo 0,16 ya apareció: el período es 28F5C
+
+                      16,16 = 10,28F5C̄₁₆   (rayita sobre 28F5C)</pre>
+    <figcaption><span class="num">Figura 38.</span> Multiplicaciones sucesivas de <code>0,16</code> en base 2 y en base 16. <span class="fuente">Transcribe el desarrollo del Práctico 0, Ej. 4 b), OpenFING (2020) p005–p009; los productos están verificados</span></figcaption>
+  </figure>
+</div>
+
+<p><strong>Verificado con cálculo exacto:</strong> los 9 productos de base 2 son <code>0,32 0,64 1,28 0,56 1,12 0,24 0,48 0,96 1,92</code>; los 5 de base 16 son <code>2,56 8,96 15,36 5,76 12,16</code>. <strong>Agregado propio:</strong> en base 2, <code>0,16</code> también es periódico y el período (20 cifras, <code>00101000111101011100</code>) empieza en la primera cifra; el video paró antes de verlo. El Ej. 4 b) es "no exacto" en base 2 y en base 16.</p>
+
+<h2 id="ii4">II.4 Agrupación de dígitos entre una base y su potencia (octal, hexadecimal y otras)</h2>
+<span class="fuente">Ejemplo resuelto, oficial: <code>NOTAS</code> pág. 7 (<code>DB86.A3h</code> en los dos sentidos) y pág. 6 (octal). Para otras potencias (base 9 ↔ base 3, base 4 ↔ base 16), solución propia (c) en el Anexo S.</span>
+
+<p>Agrupar dígitos funciona porque cada grupo de <code>k</code> dígitos de la base chica es, por construcción, un dígito de la base <code>bᵏ</code> (demostración en la <a href="#s6-2">sec. 6.2</a> de la Parte I). No hay cuentas: es una traducción de a bloques, y por eso lo único que se puede hacer mal es armar los grupos desde el lado equivocado o perder los ceros de relleno.</p>
+
+<p><strong>Pasos, base chica → base grande (k = 3 para octal, k = 4 para hexadecimal)</strong></p>
+<ol>
+  <li>Separar en grupos de k dígitos <strong>a partir de la coma</strong>: hacia la izquierda en la parte entera, hacia la derecha en la parte fraccionaria.</li>
+  <li>Completar el grupo incompleto con ceros: a la izquierda en la parte entera, a la derecha en la parte fraccionaria (<code>NOTAS</code> pág. 7).</li>
+  <li>Reemplazar cada grupo por su dígito (Tabla 1, <a href="#s6-4">sec. 6.4</a> de la Parte I).</li>
+</ol>
+
+<p><strong>Pasos, base grande → base chica:</strong> reemplazar cada dígito por sus k dígitos, <strong>conservando los ceros a la izquierda de cada grupo</strong> (<code>NOTAS</code> pág. 7: "Es importante notar los ceros a la izquierda en este proceso").</p>
+
+<div class="bloque">
+  <figure>
+    <table class="numerica">
+      <tr><th>Sentido</th><th>Entera</th><td></td><th>Fraccionaria</th><th>Resultado</th></tr>
+      <tr><td>Binario → hex (grupos de 4)</td><td>1101 1011 1000 0110</td><td>.</td><td>1010 0011</td><td></td></tr>
+      <tr><td></td><td>D B 8 6</td><td>.</td><td>A 3</td><td><code>DB86.A3h</code></td></tr>
+      <tr><td>Hex → binario</td><td>D=1101 B=1011 8=1000 6=0110</td><td>.</td><td>A=1010 3=0011</td><td><code>1101101110000110.10100011b</code></td></tr>
+    </table>
+    <figcaption><span class="num">Figura 39.</span> Agrupación de bits en los dos sentidos (2 ↔ 16), para <code>1101101110000110.10100011</code>. <span class="fuente"><code>NOTAS</code> pág. 7</span></figcaption>
+  </figure>
+</div>
+
+<p>Verificado con cálculo exacto en los dos sentidos. Otros ejemplos con relleno: <code>1101 0111 1110 → D7E</code> (Clase 02 (2022) p007) y <code>1111001010110110110011 → 3CADB3</code> con el grupo incompleto <code>11</code> a la izquierda (Bryant 2.1.1, impresa 72–73).</p>
+
+<h2 id="ii5">II.5 Aritmética en base b</h2>
+<span class="fuente">Ejemplo resuelto, solución del libro: Bryant &amp; O'Hallaron, Practice Problem 2.4: letra en impresa 75 (PDF 68); solución en impresa 180 (PDF 173) (<code>Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf</code>). Para base 5 con tablas: Taller 0 pág. 1 (letra) y Anexo S (solución propia).</span>
+
+<p>La aritmética en otra base repite el algoritmo de la escuela con otro umbral: se lleva cuando la columna llega a la base, y se pide prestada una base cuando la columna de arriba es menor. En hexadecimal conviene pensar cada dígito por su valor decimal y volver a escribir el resultado con el dígito hexadecimal que corresponde (<a href="#s7">sec. 7</a> de la Parte I).</p>
+
+<p><strong>Pasos</strong></p>
+<ol>
+  <li>Sumar o restar dígito a dígito desde la derecha, con el valor de cada dígito en decimal.</li>
+  <li>En una suma: si el resultado llega a la base, se escribe el resto y <strong>se lleva</strong> el cociente al dígito siguiente.</li>
+  <li>En una resta: si el dígito de arriba es menor, <strong>se toma prestada una base</strong> (16 en hexadecimal) del dígito siguiente.</li>
+  <li>El resultado se escribe en la misma base, sin pasar por decimal ni por binario (Taller 0, objetivo "sin pasar por la base decimal"; Bryant 2.4, letra).</li>
+</ol>
+
+<p><strong>Ejemplo resuelto: Bryant, Practice Problem 2.4</strong> (letra de la Parte III; solución del libro, impresa 180)</p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">A.  0x605C + 0x5  = 0x6061     C (12) + 5 = 17 = 1 con acarreo 1.
+B.  0x605C − 0x20 = 0x603C     En el segundo dígito, 5 − 2 = 3, sin préstamo del tercero.
+C.  0x605C + 32   = 0x607C     32 en decimal (2⁵) es 0x20 en hexadecimal.
+D.  0x60FA − 0x605C = 0x9E     C (12) no cabe en A (10): se toma prestado 16 del segundo
+                               dígito (F, 15, queda E, 14); en el segundo dígito, E − 5 = 9.</pre>
+    <figcaption><span class="num">Figura 40.</span> Los cuatro ítems de Bryant 2.4 con el desarrollo de la solución del libro. <span class="fuente">Bryant 3e, solución en impresa 180</span></figcaption>
+  </figure>
+</div>
+
+<p>Verificado con cálculo exacto: <code>0x605C + 0x5 = 0x6061</code>, <code>0x605C − 0x20 = 0x603C</code>, <code>0x605C + 32 = 0x607C</code>, <code>0x60FA − 0x605C = 0x9E</code>.</p>
+
+<h2 id="ii6">II.6 Bases posibles de una igualdad (Ej. 6) y sistema de ecuaciones en base 3 (Ej. 7)</h2>
+<span class="fuente">Método y aviso: el material <strong>no trae solución oficial</strong> del Ej. 6 ni del Ej. 7 (<code>P26</code> pág. 2; en <code>PRES25</code> pág. 21 aparece solo la letra del Ej. 7). El método se arma del polinomio característico de las Notas (<code>NOTAS</code> págs. 2–3: "N = aₙbⁿ + … + a₀b⁰" con <code>b &gt; aᵢ ≥ 0</code>) y lo que sigue es <strong>resolución propia verificada (c)</strong>, no oficial.</span>
+
+<p>Los ejercicios 6 y 7 no tienen método oficial: se resuelven con el polinomio característico tratando la base desconocida como una incógnita (Ej. 6) o pasando los coeficientes a decimal y volviendo a la base pedida (Ej. 7). Lo que se agrega acá es resolución propia verificada (c).</p>
+
+<h3 id="ii6-6">Ej. 6: determinar las bases posibles</h3>
+
+<p><strong>Pasos</strong></p>
+<ol>
+  <li>Cada número es un polinomio en la base desconocida b: <code>1234 = 1·b³ + 2·b² + 3·b + 4</code>; <code>13 = 1·b + 3</code>.</li>
+  <li><strong>Restricción de dígitos:</strong> b tiene que ser mayor que el dígito más grande de toda la igualdad (<code>NOTAS</code> pág. 2).</li>
+  <li>Igualar los dos lados como polinomios y despejar b.</li>
+  <li>Quedarse con las soluciones que cumplan el paso 2 y que estén entre las bases que admite la letra (8, 10 o 16).</li>
+  <li>Comprobar convirtiendo a decimal cada número con la base hallada.</li>
+</ol>
+
+<p><strong>Ejemplo (c): Ej. 6 b), <code>41 / 3 = 13</code></strong></p>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">Dígitos usados: 4, 1, 3        ⇒   b &gt; 4
+41ᵦ = 4b + 1      13ᵦ = b + 3      3 vale 3 en cualquier base
+
+(4b + 1) / 3 = b + 3   ⇒   4b + 1 = 3b + 9   ⇒   b = 8
+
+Comprobación: 41₈ = 33 ; 33 / 3 = 11 ; 13₈ = 8 + 3 = 11   ✔   y 8 está entre {8, 10, 16}.</pre>
+    <figcaption><span class="num">Figura 41.</span> Resolución propia (c) del Ej. 6 b). <span class="fuente">Propia, verificada con cálculo exacto</span></figcaption>
+  </figure>
+</div>
+
+<p>Verificado con cálculo exacto: en base 8 vale; en base 10 y en base 16 no. Las respuestas de los ocho ítems están en el <a href="#as4">Anexo S</a>.</p>
+
+<h3 id="ii6-7">Ej. 7: sistema de ecuaciones trabajando en base 3</h3>
+
+<p><strong>Pasos</strong></p>
+<ol>
+  <li>Pasar los coeficientes a decimal para resolver con comodidad (<code>NOTAS</code> pág. 5 admite pasar por base 10 cuando ninguna base es 10).</li>
+  <li>Resolver el sistema lineal.</li>
+  <li>Pasar las soluciones a base 3.</li>
+  <li><strong>Comprobar operando en base 3</strong>, que es lo que pide la letra ("trabajando en base 3").</li>
+</ol>
+
+<div class="bloque">
+  <figure>
+<pre class="cuenta">12₃ = 5   2₃ = 2   200,2₃ = 18 + 2/3 = 56/3   20₃ = 6   10₃ = 3
+
+{ 5·x = 2·y + 56/3          Se despeja y de la segunda: y = (2x − 6)/3.
+{ 2·x − 6 = 3·y             Se reemplaza en la primera: 15x = 4x − 12 + 56   ⇒   11x = 44.
+
+x = 4 = 11₃          y = 2/3 = 0,2₃
+
+Comprobación en base 3:   12₃·11₃ = 202₃ ;  2₃·0,2₃ = 1,1₃ ;  200,2₃ + 1,1₃ = 202₃     ✔
+                          2₃·11₃ − 20₃ = 22₃ − 20₃ = 2₃ ;  10₃·0,2₃ = 2₃                ✔</pre>
+    <figcaption><span class="num">Figura 42.</span> Resolución propia (c) del Ej. 7. <span class="fuente">Propia, verificada con cálculo exacto</span></figcaption>
+  </figure>
+</div>
+
+<p>Verificado con cálculo exacto (<code>verif_01.txt</code>, sección "Práctico 0 Ej. 7"). La letra completa del Ej. 7 está en la Parte III.</p>
+
+<h2 id="ii7">II.7 Errores frecuentes (solo los que aparecen en las fuentes)</h2>
+
+<div class="bloque">
+  <figure>
+    <table>
+      <tr><th>Error</th><th>Qué dice la fuente</th><th>Fuente</th></tr>
+      <tr><td>Seguir multiplicando sin criterio, o cortar a las 2 cifras</td><td>"No hagan dos cifras nada más, tampoco hagan 50 cifras." Con 0 o con período el método termina solo.</td><td>OF20 (2020) p007</td></tr>
+      <tr><td>No leer la letra</td><td>"Siempre hay que leer la letra": si pide un máximo de cifras, hay que parar ahí.</td><td>OF20 (2020) p007</td></tr>
+      <tr><td>No marcar el período</td><td>Hay que identificar bien el período: "el conjunto de cifras que se repiten en el mismo orden". El método se puede cortar cuando el residuo (acá <code>0,16</code>) vuelve a aparecer.</td><td>OF20 (2020) p008–p009</td></tr>
+      <tr><td>Olvidar restar el dígito entero antes de multiplicar de nuevo</td><td>"Recuerden que tengo que restar el dígito"; las Notas: "a continuación se resta a₋₁ y se vuelve a multiplicar".</td><td>OF20 (2020) p003; <code>NOTAS</code> pág. 6</td></tr>
+      <tr><td>Leer los restos en el orden en que salen</td><td>El primer resto es el dígito menos significativo: hay que "armar el número al revés".</td><td>Clase 02 (2022) p004; OF20 (2020) p002</td></tr>
+      <tr><td>Omitir los ceros de relleno al agrupar</td><td>Octal ↔ binario y hexadecimal ↔ binario: "es importante notar los ceros a la izquierda". En la parte fraccionaria se rellena a la derecha.</td><td><code>NOTAS</code> págs. 6–7; Clase 02 (2022) p007; OF20 (2020) p004</td></tr>
+      <tr><td>En un grupo incompleto, poner el relleno en el lugar equivocado</td><td>El grupo con menos bits es el de más a la izquierda (parte entera).</td><td>Bryant 2.1.1 (impresa 72)</td></tr>
+      <tr><td>Creer que los ceros a la izquierda "cuentan"</td><td>En numeración no son significativos; en representación de datos sí (módulo 03).</td><td>Clase 02 (2014) p006</td></tr>
+      <tr><td>Querer escribir el signo "con el sistema"</td><td>En un sistema de numeración matemático el negativo se escribe con el signo <code>−</code>; cómo se representa en la máquina es otro tema (módulo 03).</td><td>OF20 (2020) p011</td></tr>
+      <tr><td>Escribir un cero a la izquierda en una constante de C</td><td>El prefijo <code>0</code> indica octal (<code>020</code>).</td><td><code>PRES25</code> pág. 18</td></tr>
+      <tr><td>Confundir base de origen y de destino</td><td>Las Notas, el Taller 0 y el examen 2024 llaman distinto a las bases; leer cuál es cuál.</td><td><code>NOTAS</code> pág. 3; Taller 0 pág. 1; <code>EX24</code> pág. 1</td></tr>
+      <tr><td>Fiarse de la letra B de Bryant 2.1 y su solución</td><td>La letra B del libro (<code>1010111001001001</code>) y la solución del libro (<code>1100 1001 0111 1011</code>) no son el mismo número (ver Anexo S).</td><td>Bryant 2.1: letra impresa 73, solución impresa 179</td></tr>
+    </table>
+    <figcaption><span class="num">Figura 43.</span> Errores frecuentes, cada uno con la fuente que lo dice. <span class="fuente">Columna "Fuente" de la tabla</span></figcaption>
+  </figure>
+</div>
+</section>
+
+<section class="parte" id="parte-iii">
+<h1>Parte III · Ejercicios para hacer</h1>
+
+<nav class="indice">
+  <h2>Índice de esta parte</h2>
+  <ol>
+    <li><a href="#iii1">III.1 Preguntas teóricas</a></li>
+    <li><a href="#iii2">III.2 Práctico 0 (2026), ejercicios 1 a 8</a></li>
+    <li><a href="#iii3">III.3 Taller 0 (completo)</a></li>
+    <li><a href="#iii4">III.4 Exámenes</a></li>
+    <li><a href="#iii5">III.5 Libros (selección)</a></li>
+  </ol>
+</nav>
+
+<p><strong>Solo la letra.</strong> Las soluciones están en el <a href="#anexo-s">Anexo S</a>, separadas para poder practicar sin verlas. Las letras se copiaron de los PDF (los subíndices se escriben con caracteres Unicode, ejemplo <code>64₁₀</code>). En el examen no se puede usar calculadora.</p>
+
+<h2 id="iii1">III.1 Preguntas teóricas</h2>
+<span class="fuente">Origen: Práctico 0 (2026), pág. 1, "Preguntas teóricas" (<code>P26</code>; idénticas en el Práctico 0 de 2023, <code>P23</code>). La última pregunta viene del examen de julio 2024.</span>
+
+<div class="ejercicio" id="ej-ta"><span class="origen">Práctico 0 (2026), pregunta a)</span>
+<p>Se desea convertir un número en base 2 a base 10. Justifique qué procedimiento utilizaría:</p>
+<ol>
+  <li>Conversión de una base B a una base b usando la aritmética de la base b</li>
+  <li>Conversión de una base B a una base b usando la aritmética de la base B</li>
+</ol>
+<p><a href="#sol-ta">Ver solución</a></p></div>
+
+<div class="ejercicio" id="ej-tb"><span class="origen">Práctico 0 (2026), pregunta b)</span>
+<p>¿Cuál o cuáles de los procedimientos de conversión puede no terminar? Indique qué criterio(s) puede(n) usarse para determinar su finalización.</p></div>
+
+<div class="ejercicio" id="ej-tc"><span class="origen">Práctico 0 (2026), pregunta c)</span>
+<p>Sea N un número en base 10 que al pasarse a base 2 requiere de una cantidad infinita de dígitos. ¿Ocurre lo mismo al pasarlo a base 8? Justifique.</p></div>
+
+<div class="ejercicio" id="ej-ex24-3a"><span class="origen">Examen julio 2024 (27 de julio de 2024), Pregunta 3 a) (<code>EX24</code>, pág. 1)</span>
+<p>Explique un algoritmo para convertir un número entero de una base b a una base B utilizando la aritmética de la base B.</p></div>
+
+<h2 id="iii2">III.2 Práctico 0 (2026), ejercicios 1 a 8</h2>
+<span class="fuente">Origen: <code>P26</code> = <code>Practico0-2026.pdf</code> (págs. 1–2). El Práctico 0 de 2023 (<code>P23</code>) tiene la misma letra salvo el Ej. 4 (ver nota) y el texto de los objetivos.</span>
+
+<div class="ejercicio" id="ej-p0-1"><span class="origen">Práctico 0 (2026), Ej. 1 ★</span>
+<p>Dados los siguientes números, convertir:</p>
+<figure>
+  <table>
+    <tr><td>a) 64₁₀ a base 2</td><td>g) 90₁₀ a base 16</td></tr>
+    <tr><td>b) 63₁₀ a base 2</td><td>h) 65535₁₀ a base 16</td></tr>
+    <tr><td>c) 56₁₀ a base 16</td><td>i) 101₁₆ a base 2</td></tr>
+    <tr><td>d) 722₁₀ a base 16</td><td>j) CAFE₁₆ a base 2</td></tr>
+    <tr><td>e) 90₁₀ a base 2</td><td>k) 10000₂ a base 16</td></tr>
+    <tr><td>f) 1011₂ a base 16</td><td></td></tr>
+  </table>
+  <figcaption><span class="num">Figura 44.</span> Letra del Ej. 1 del Práctico 0 (2026), en dos columnas de ítems. <span class="fuente"><code>P26</code> pág. 1</span></figcaption>
+</figure></div>
+
+<div class="ejercicio" id="ej-p0-2"><span class="origen">Práctico 0 (2026), Ej. 2 ★</span>
+<p>Convertir a base 10 los siguientes números:</p>
+<figure>
+  <table>
+    <tr><td>a) 101001₂</td><td>d) DB₁₆</td></tr>
+    <tr><td>b) 29₁₆</td><td>e) 111110₂</td></tr>
+    <tr><td>c) 1000000₂</td><td>f) BEFA₁₆</td></tr>
+  </table>
+  <figcaption><span class="num">Figura 45.</span> Letra del Ej. 2 del Práctico 0 (2026), en dos columnas de ítems. <span class="fuente"><code>P26</code> pág. 1</span></figcaption>
+</figure></div>
+
+<div class="ejercicio" id="ej-p0-3"><span class="origen">Práctico 0 (2026), Ej. 3 ★</span>
+<p>Convertir a base 10 los siguientes números:</p>
+<ul>
+  <li>a) 1001,11₂</li>
+  <li>b) A7,A7₁₆</li>
+  <li>c) A7,B8₁₃</li>
+</ul></div>
+
+<div class="ejercicio" id="ej-p0-4"><span class="origen">Práctico 0 (2026), Ej. 4 ★★ · en OpenFING</span>
+<p>Convertir las siguientes expresiones en base 10 a su representación en base 2 y base 16 y determinar si se pueden representar de forma exacta:</p>
+<ul>
+  <li>a) 11,25</li>
+  <li>b) 16,16</li>
+  <li>c) 0,0001</li>
+  <li>d) -10,25</li>
+</ul>
+<p><strong>Ej. 4: resuelto en video.</strong> Práctico 0, Ej. 4, OpenFING (2020): <code>OpenFING/Practico_2020/2020_practico_00_ej04.md</code> (duración <code>00:57:19</code>); partes a) a d) en p001–p012. La resolución está en el <a href="#as3">Anexo S</a>, con bloque y marca de tiempo. <strong>Diferencia 2023 / 2026:</strong> en el Práctico 0 de 2023 la consigna dice "Convertir las siguientes expresiones en base 10 a base 2 y base 16:"; la de 2026 agrega "a su representación" y <strong>"determinar si se pueden representar de forma exacta"</strong>. La letra del curso 2020 no está en el repositorio (<code>OpenFING/Practico_2020/README_ejercicios.md</code>): el video resuelve los mismos cuatro números y discute en el camino exactitud, período y criterios de parada (<a href="#s5">sec. 5</a> de la Parte I). Los números son los mismos en las versiones 2023 y 2026.</p></div>
+
+<div class="ejercicio" id="ej-p0-5"><span class="origen">Práctico 0 (2026), Ej. 5 ★</span>
+<p>Realizar las siguientes conversiones:</p>
+<ul>
+  <li>a) 100110111011₂ a hexadecimal</li>
+  <li>b) B2CD₁₆ a binario</li>
+  <li>c) 38726₉ a base 3</li>
+  <li>d) 1101101001011₂ a octal</li>
+</ul></div>
+
+<div class="ejercicio" id="ej-p0-6"><span class="origen">Práctico 0 (2026), Ej. 6 ★★★</span>
+<p>Cada una de las siguientes operaciones aritméticas son verdaderas en al menos un sistema de numeración (base 8, 10 o 16). Determine las posibles bases de los números en cada operación:</p>
+<ul>
+  <li>a) 1234 + 5432 = 6666</li>
+  <li>b) 41 / 3 = 13</li>
+  <li>c) 33 /3 = 11</li>
+  <li>d) 23 + 44 + 14 + 32 = 135</li>
+  <li>e) 737,4 / 2,4 = 335</li>
+  <li>f) 5 = √31</li>
+  <li>g) (111)³ = 1367631</li>
+  <li>h) (111)⁴ = 151807041</li>
+</ul></div>
+
+<div class="ejercicio" id="ej-p0-7"><span class="origen">Práctico 0 (2026), Ej. 7 ★★★</span>
+<p>Resuelva el siguiente sistema de ecuaciones trabajando en base 3:</p>
+<figure>
+<pre class="cuenta">{ 12·x = 2·y + 200,2
+{ 2·x − 20 = 10·y</pre>
+  <figcaption><span class="num">Figura 46.</span> Sistema de ecuaciones de la letra del Ej. 7. <span class="fuente"><code>P26</code> pág. 2</span></figcaption>
+</figure></div>
+
+<div class="ejercicio" id="ej-p0-8"><span class="origen">Práctico 0 (2026), Ej. 8 ★★ (contenido complementario)</span>
+<p>La base 64 se suele utilizar para imprimir contenido binario, ya que todos los símbolos que representan dígitos son caracteres imprimibles. Para realizar la conversión, se utiliza la siguiente tabla:</p>
+<figure>
+  <table class="numerica">
+    <tr><th>Decimal</th><th>Base 64</th><th>Decimal</th><th>Base 64</th><th>Decimal</th><th>Base 64</th><th>Decimal</th><th>Base 64</th></tr>
+    <tr><td>0</td><td>A</td><td>26</td><td>a</td><td>52</td><td>0</td><td>62</td><td>+</td></tr>
+    <tr><td>1</td><td>B</td><td>27</td><td>b</td><td>53</td><td>1</td><td>63</td><td>/</td></tr>
+    <tr><td>2</td><td>C</td><td>28</td><td>c</td><td>54</td><td>2</td><td></td><td></td></tr>
+    <tr><td>..</td><td>..</td><td>..</td><td>..</td><td>..</td><td>..</td><td></td><td></td></tr>
+    <tr><td>24</td><td>Y</td><td>50</td><td>y</td><td>60</td><td>8</td><td></td><td></td></tr>
+    <tr><td>25</td><td>Z</td><td>51</td><td>z</td><td>61</td><td>9</td><td></td><td></td></tr>
+  </table>
+  <figcaption><span class="num">Figura 47.</span> Tabla de símbolos de la base 64, copiada de la letra del Ej. 8. <span class="fuente"><code>P26</code> pág. 2; igual en <code>EX22</code> pág. 1</span></figcaption>
+</figure>
+<ul>
+  <li>a) Convierta el número z8B+Z de base 64 a base 2</li>
+  <li>b) Convierta el número 0x5ACFD de base 16 a base 64</li>
+</ul>
+<p><strong>Ej. 8 = examen julio 2022, Pregunta 4:</strong> mismos ítems, mismos números y la misma tabla; cambia la frase de introducción y el examen no lleva "(contenido complementario)". Ver <a href="#iii4">III.4</a>.</p></div>
+
+<!--III3-->
+
+</body>
+</html>

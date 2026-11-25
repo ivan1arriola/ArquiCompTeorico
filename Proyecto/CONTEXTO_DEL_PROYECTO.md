@@ -16,17 +16,20 @@
 4. **Conectar teoría con implementación**, vinculando las notas/clases del curso con el código real de MOAB en `obligatorio.asm` y `obligatorio.cpp`.
 5. **Proponer ejercicios de verificación** (estilo parcial/taller) indicando siempre su origen exacto.
 6. **Profundidad sobre brevedad:** no recortar explicaciones importantes.
+7. **Diseño didáctico fundamentado:** aplicar el [Marco didáctico v4](MARCO_DIDACTICO_V4.md) en el piloto 01. Sus fundamentos, secuencia, plantilla, rúbrica y criterios de aceptación constituyen la referencia pedagógica; no es necesario duplicarlos aquí.
+8. **Aprendizaje progresivo:** activar saberes previos, explicar de lo conocido a lo nuevo, integrar visuales pertinentes, formalizar y justificar, practicar con apoyos decrecientes, recuperar sin mirar y transferir a tareas del curso.
+9. **Tres niveles de profundidad:** esencial, comprensión profunda y profundización complementaria. La trazabilidad se conserva; las citas repetidas y el detalle documental secundario se trasladan a anexos sin perder su vinculación con las afirmaciones.
 
 ---
 
-## 3. Especificación de guías de estudio (`Estilo v3`, 25/11/2026)
+## 3. Convenciones editoriales heredadas del Estilo v3 y vigentes en v4
 
-Para cualquier material de estudio nuevo o revisado (los módulos de `Material_Estudio_Personalizado/`). El `Estilo v3` reemplaza al `Estilo v2` del 24/11/2026: mantiene lo que seguía vigente (idioma, trazabilidad, prioridad de fuentes, código y cuentas en bloques aparte) y cambia la regla de prosa, la de diagramas, la de siglas y la de origen de los ejercicios, y suma las reglas de índices, avisos temporales, enriquecimiento, visuales, bloques que no se cortan y destacado de lo preguntado.
+Para los módulos de `Material_Estudio_Personalizado/`. Estas convenciones siguen vigentes en el piloto v4, complementadas por el [marco didáctico](MARCO_DIDACTICO_V4.md). La adopción documental no equivale a una migración ya realizada.  El `Estilo v3` reemplaza al `Estilo v2` del 24/11/2026: mantiene lo que seguía vigente (idioma, trazabilidad, prioridad de fuentes, código y cuentas en bloques aparte) y cambia la regla de prosa, la de diagramas, la de siglas y la de origen de los ejercicios, y suma las reglas de índices, avisos temporales, enriquecimiento, visuales, bloques que no se cortan y destacado de lo preguntado.
 
 ### 3.1 Contenido y redacción
 
 - **Idioma:** español rioplatense; términos técnicos en inglés cuando el curso los usa así.
-- **Prosa desarrollada:** las explicaciones se escriben en **párrafos largos y bien desarrollados** que explican el razonamiento: el porqué, no solo el qué. Las tablas y los diagramas apoyan el texto; no lo reemplazan. Queda sin efecto la regla de v2 de "formato visual sobre prosa" y de evitar la prosa larga.
+- **Prosa desarrollada:** las explicaciones se escriben en **párrafos bien desarrollados, divididos por unidad de sentido cuando la complejidad lo requiera** que explican el razonamiento: el porqué, no solo el qué. Las tablas y los diagramas apoyan el texto; no lo reemplazan. Queda sin efecto la regla de v2 de "formato visual sobre prosa" y de evitar la prosa larga. En v4 no se impone una longitud fija: evitar tanto la fragmentación telegráfica como la acumulación de ideas que dificulta la comprensión.
 - **No se inventa nada:** no hay preguntas, ejercicios, ejemplos ni datos propios. Todo sale de un archivo del repo y lleva su ruta (coherente con la sección "Estructura del material final" de `CLAUDE.md`). Se elimina el origen "Práctica propia" que admitía v2. Si para un tema no hay material, se anota que falta.
 - **Trazabilidad de ejercicios:** todo ejercicio indica su origen exacto (por ejemplo: *"Segundo parcial 2024 · Pregunta 2"*, *"Práctico 08 (2023) · Ejercicio 3"*, *"Examen julio 2024 · Ejercicio 3"*) y el archivo.
 - **Sin avisos temporales:** no se copian los avisos atados a una fecha que aparecen en los PDF o páginas de origen: anuncios del EVA, fechas de un "parcial de hoy", plazos de entrega, cambios de salón, "esta semana", etc. Solo entra contenido duradero del curso. Si un dato mezcla contenido duradero con un aviso, se toma solo lo duradero.
@@ -52,7 +55,7 @@ El documento abre con un **índice general** y **cada parte** (Parte I Teoría, 
 
 ### 3.4 Visuales
 
-- **Visual siempre que aplique:** toda explicación que se pueda apoyar con un visual lleva uno: diagrama de circuito, máquina de estados, tabla de verdad, tabla, diagrama de bloques o de flujo, mapa de memoria, diagrama de pila, diagrama de ciclos de pipeline, cronograma, mapa de Karnaugh, etc. El visual sale de una fuente o se basa en una y la cita. Nunca se inventan.
+- **Visual con finalidad didáctica:** toda explicación para la cual un visual aporte comprensión lleva uno: diagrama de circuito, máquina de estados, tabla de verdad, tabla, diagrama de bloques o de flujo, mapa de memoria, diagrama de pila, diagrama de ciclos de pipeline, cronograma, mapa de Karnaugh, etc. El visual sale de una fuente o se basa en una y la cita. Nunca se inventan.
 - **Diagramas obligatorios donde el tema los pide:** circuitos (compuertas, bloques combinacionales, flip-flops, organización de ROM y RAM), máquinas de estado (Mermaid `stateDiagram-v2`, con las etiquetas Mealy o Moore tal como las usa la fuente) y tablas de verdad (tablas Markdown). Los circuitos se dibujan con Mermaid o con ASCII dentro de bloques ` ```text `. Si el diagrama se dibujó acá a partir de un texto de la fuente (y no es una figura copiada), se rotula como tal.
 - **Tipo de visual declarado:** como el `.md` es la maqueta del PDF o EPUB, cada visual va precedido de una línea que declara su tipo y contenido:
 
@@ -108,6 +111,15 @@ Se **elimina** el recuadro "Siglas de esta sección". Queda **solo** el **"Anexo
 - **Guías `Guia_Segundo_Parcial_2026/`:** son solo referencia de formato (portada, recuadros, cierre). No se usan como fuente porque inventaban datos.
 
 ---
+
+### 3.9 Aplicación del Estilo v4
+
+- Mantener la estructura de tres partes (teoría, cómo resolver, ejercicios para hacer) y anexos. Incorporar guía inicial, práctica progresiva, recuperación activa, integración y resumen según §5 del marco.
+- No añadir ejemplos o consignas inventados: utilizar los ejemplos, preguntas y ejercicios de las fuentes; cuando falten, registrar el faltante. Se permite segmentar un ejercicio real, ocultar pasos y ofrecer pistas como ayudas didácticas identificadas, sin cambiar su letra ni su origen.
+- Definir cada sigla técnica en su primera aparición significativa y mantener un único anexo final, coordinado con el [glosario](GLOSARIO.md); no reintroducir recuadros de siglas por sección.
+- Mantener referencias concisas junto a los bloques de contenido; conservar los detalles completos en el registro de fuentes. Las síntesis didácticas y demostraciones propias se distinguen de citas literales.
+- Identificar `estilo: "v4"` únicamente en módulos efectivamente migrados. Aplicar primero al módulo 01; conservar el estado de los demás hasta la autorización de migración.
+- Evaluar cobertura de objetivos, progresión, visuales, práctica, exactitud y trazabilidad con la rúbrica del marco; conservar las pruebas reproducibles. Declarar faltantes y usar un estado de revisión cuando haya objetivos esenciales pendientes.
 
 ## 4. Reglas de rigor e integridad
 

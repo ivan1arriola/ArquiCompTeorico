@@ -120,3 +120,29 @@ Los 8 PDFs fueron generados en **Estilo v2** el **24/11/2026 (~22:15 UY)** a par
 - Bryant & O'Hallaron 3e, Practice Problem 2.1: la solución tiene errores (el ítem A imprime `1101` para el hexadecimal B; en el ítem B la letra y la solución difieren).
 - Código del curso: la FAQ dice **1466** y `formato_clases_2026.md` (más una respuesta de la FAQ) dice 1446. **1466 es el correcto**; falta corregir las apariciones de 1446.
 - Posible problema, **sin analizar**: en `obligatorio.asm`, `reiniciarMemoria` carga `cx=4096` y avanza `di` de a 2 (8192 bytes), mientras el comentario de la línea 49 dice 4096 bytes.
+
+
+---
+
+## 7. Incorporación documental del marco didáctico v4 — 25/11/2026
+
+### Decisión y alcance
+
+- Se prepara [MARCO_DIDACTICO_V4.md](MARCO_DIDACTICO_V4.md) como referencia pedagógica permanente, con fundamentos, plantilla, rúbrica, criterios de aceptación y flujo de auditoría. Aplicación inicial: módulo 01, Sistemas de Numeración.
+- Los documentos de integración preparados son `CLAUDE.md`, `README.md`, `Proyecto/CONTEXTO_DEL_PROYECTO.md`, `Proyecto/PLAN_DE_ESTUDIO.md`, este archivo y el nuevo marco. El contenido técnico del glosario se conserva.
+- Se mantienen las convenciones editoriales v3 compatibles, las tres partes teórico-prácticas, la separación de soluciones, la prohibición de inventar consignas o datos y la protección de fuentes originales. La práctica guiada utiliza ejercicios reales y ayudas identificadas.
+- Se mantienen los roles de Opus, Sonnet y Haiku, las instrucciones de delegación en inglés y los entregables en español rioplatense. No se modifica la configuración de agentes.
+- Se mantiene el examen del 15/12/2026 como objetivo registrado. El plan incorpora recuperación activa, práctica espaciada y simulacros como propuesta de estudio, sin certificar condiciones del examen no contrastadas.
+
+### Estado real y pendientes
+
+| Elemento | Estado |
+|---|---|
+| Marco didáctico y documentos transversales | Versiones de integración preparadas para incorporar al repositorio local. |
+| Módulo 01 | Piloto v4 pendiente de auditoría, implementación, comprobaciones y revisión del usuario. |
+| Módulo 00 | Conservar su estado real; sin migración v4 en esta tarea. |
+| Módulos 02–15 | Pendientes de revisión según §6; no migrar en bloque. |
+| README de `Material_Estudio_Personalizado/` | No facilitado en esta revisión; comprobar y armonizar localmente cuando proceda. |
+| Scripts de verificación | Establecer ubicación permanente y recuperar los existentes si están disponibles; no se ejecutaron comprobaciones matemáticas de módulos en esta integración. |
+
+**No confundir preparación documental con ejecución:** esta revisión de los Markdown compartidos no modifica el repositorio local o remoto, no acredita una migración de módulos ni comprueba los PDF, las transcripciones, el código o las soluciones originales. Claude Code debe confirmar el estado real, ejecutar el piloto y registrar los resultados antes de marcarlo completo. Los puntos de auditoría del marco son cuestiones a comprobar, no correcciones ya efectuadas.

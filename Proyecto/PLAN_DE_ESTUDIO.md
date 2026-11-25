@@ -1,12 +1,14 @@
 # Plan de Estudio — Arquitectura de Computadoras
 
-Este plan está dividido en dos horizontes:
-1. **Horizonte A (Inmediato):** Preparación enfocada para el **Segundo Parcial (25/11/2026, 13:00–16:00 UY)**.
-2. **Horizonte B (Profundo):** Estudio integral desde cero de toda la asignatura hacia el **Examen Final (15/12/2026)**, usando los 16 módulos de [`../Material_Estudio_Personalizado/`](../Material_Estudio_Personalizado/) y el Lab 1 (MOAB) como hilo conductor.
+Este plan conserva dos horizontes: el histórico del segundo parcial y el vigente del examen.
+1. **Horizonte A (Histórico, terminado):** Preparación enfocada para el **Segundo Parcial (25/11/2026, 13:00–16:00 UY)**.
+2. **Horizonte B (Vigente, estudio profundo):** Estudio integral desde cero de toda la asignatura hacia el **Examen Final (15/12/2026)**, usando los 16 módulos de [`../Material_Estudio_Personalizado/`](../Material_Estudio_Personalizado/) y el Lab 1 (MOAB) como hilo conductor.
 
 ---
 
-## Horizonte A — Repaso táctico para el 2.º Parcial (25/11/2026, 13:00–16:00)
+## Horizonte A — Repaso táctico histórico para el 2.º Parcial (25/11/2026, 13:00–16:00)
+
+> **Historial, no plan vigente.** Las condiciones de ese parcial no se trasladan automáticamente al examen. Las guías `Guia_Segundo_Parcial_2026/` que se mencionan a continuación contienen datos inventados según [MEMORIA_DE_TRABAJO.md](MEMORIA_DE_TRABAJO.md); se conservan como referencia de formato, nunca como lectura técnica ni fuente de respuestas. La recomendación histórica de estudiarlas queda sin efecto.
 
 ### Reglas clave a tener presentes
 - **Sin calculadora**, **con cartilla 8086** (`Material_Curso/Temario/11_Arquitectura_Intel_x86/cartillaIntel.pdf`).
@@ -31,6 +33,10 @@ Este plan está dividido en dos horizontes:
 
 ## Horizonte B — Plan de estudio profundo (desde cero hacia el Examen del 15/12/2026)
 
+**Objetivo vigente:** dominar los módulos 00–15, con apoyo de las fuentes oficiales y bibliografía del programa. No asumir que los módulos están verificados: consultar el estado en [MEMORIA_DE_TRABAJO.md](MEMORIA_DE_TRABAJO.md). Aplicar [MARCO_DIDACTICO_V4.md](MARCO_DIDACTICO_V4.md) al proceso de aprendizaje y usar el piloto 01 cuando esté revisado. No esperar a la migración de todos los módulos para comenzar a estudiar: consultar directamente las fuentes originales cuando los apuntes no estén revisados.
+
+### Ruta temática (referencia existente)
+
 | Módulo (`Material_Estudio_Personalizado/`, 1 a 1 con `Temario/`) | Clases y material principal | Conexión práctica con `Laboratorio1/` |
 |---|---|---|
 | [`00_Introduccion_al_curso.md`](../Material_Estudio_Personalizado/00_Introduccion_al_curso.md) – [`03_Representacion_interna_de_datos.md`](../Material_Estudio_Personalizado/03_Representacion_interna_de_datos.md) | Clases 01–04 (`2022`), Prácticos 0–2, Talleres 0–2 | Complemento a 2 en 16 bits (`0x8000`), endianness |
@@ -40,3 +46,31 @@ Este plan está dividido en dos horizontes:
 | [`12_Entrada_Salida_e_Interrupciones.md`](../Material_Estudio_Personalizado/12_Entrada_Salida_e_Interrupciones.md) | Clases 16–18 (`2022`), `notas-T15`/`T16`, `Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf`, Prácticos 9–10, PropelLED | Puertos `20`, `21`, `22` en MOAB + estudio de `.interrupts` |
 | [`13_Jerarquia_de_Memoria.md`](../Material_Estudio_Personalizado/13_Jerarquia_de_Memoria.md) – [`15_Superescalares.md`](../Material_Estudio_Personalizado/15_Superescalares.md) | Clases 19–21 (`2022`), `notas-T19`, `Notas-T18`, `Notas_Superescalares_2025.pdf`, Prácticos 11–12 | Localidad espacial en arreglos estático vs dinámico de MOAB |
 | **Integración tipo Examen** | Exámenes `2024`–`2026` en `Material_Curso/Pruebas_anteriores/` | Resolución cronometrada sin calculadora |
+
+
+### Método para cada sesión
+
+1. Recuperar sin apuntes lo aprendido anteriormente y detectar vacíos de conocimientos previos.
+2. Estudiar una unidad conceptual de las fuentes confiables; relacionar explicación intuitiva, formalización y diagrama.
+3. Resolver un ejemplo real con apoyo y luego un ejercicio real sin mirar su solución. Explicar por qué se eligió el método.
+4. Corregir mediante la solución oficial o una resolución verificada; registrar el error y su causa.
+5. Cerrar con recuperación de conceptos y programar el siguiente repaso según el dominio alcanzado.
+
+Usar repasos a 1, 3 y 7 días como orientación, con un repaso adicional a 14 días si el calendario lo permite. Intercalar tipos de problemas una vez comprendidos los procedimientos básicos. No considerar dominado un tema solo por haber leído sus apuntes.
+
+### Calendario orientativo hacia el examen
+
+| Período | Objetivo de estudio | Práctica |
+|---|---|---|
+| 26/11–30/11 | Módulos 00–05: fundamentos, numeración, representación y lógica según el temario real. | Prácticos y preguntas de esos temas; recuperar aprendizajes de los días anteriores. |
+| 01/12–05/12 | Módulos 06–10: memorias, estados, secuenciales, máquina lógica y CPU. | Ejercicios oficiales, problemas acumulativos de 00–05. |
+| 06/12–10/12 | Módulos 11–15: 8086, E/S, jerarquía de memoria, pipeline y superescalares. | Trazas de código, ejercicios del curso y repaso de 06–10. |
+| 11/12–13/12 | Integración de toda la asignatura. | Simulacros con pruebas reales y soluciones ocultas; registrar y corregir errores. |
+| 14/12 | Repaso selectivo. | Recuperación activa, fórmulas y errores persistentes; evitar releer todo. |
+| 15/12 | Examen (fecha registrada en la memoria). | Confirmar previamente horario, condiciones y material permitido en fuente oficial vigente. |
+
+El calendario es una propuesta flexible, no una programación oficial ni un compromiso de horas. Ajustar según disponibilidad, resultados de autoevaluación y requisitos confirmados. No sacrificar el estudio para completar la maquetación de los módulos.
+
+### Seguimiento del dominio
+
+Registrar por módulo el nivel real: pendiente, comprendido con apoyo, resolución autónoma, dominio comprobado en problemas mixtos. Asociar cada estado con un ejercicio o pregunta real y su origen. Priorizar los temas con errores persistentes y los objetivos oficiales todavía no dominados. El estado de aprendizaje personal es independiente del estado editorial de los archivos.

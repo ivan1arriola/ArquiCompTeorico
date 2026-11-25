@@ -1,0 +1,352 @@
+/* Plantilla de impresión del material de estudio (Estilo v3).
+   Los documentos en PDF/fuentes/*.html la enlazan; imprimir.mjs los pasa a PDF con Chrome. */
+
+@page {
+  size: A4;
+  margin: 20mm 18mm 22mm 18mm;
+}
+
+:root {
+  --tinta: #1d2430;
+  --suave: #5b6576;
+  --linea: #d6dbe3;
+  --fondo-suave: #f4f6f9;
+  --acento: #1f5fa8;
+  --docente: #2e7d4f;
+  --libro: #7a4fa0;
+  --no-oficial: #a26a12;
+  --preguntado: #b3261e;
+}
+
+html {
+  font-family: "Segoe UI", "Calibri", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.55;
+  color: var(--tinta);
+}
+
+body {
+  margin: 0;
+}
+
+p {
+  margin: 0 0 0.75em;
+  text-align: justify;
+  hyphens: auto;
+}
+
+a {
+  color: var(--acento);
+  text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif;
+  line-height: 1.25;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h2 {
+  font-size: 15pt;
+  margin: 1.4em 0 0.5em;
+  padding-bottom: 0.2em;
+  border-bottom: 2px solid var(--acento);
+}
+
+h3 {
+  font-size: 12pt;
+  margin: 1.2em 0 0.4em;
+  color: var(--acento);
+}
+
+h4 {
+  font-size: 10.5pt;
+  margin: 1em 0 0.3em;
+}
+
+/* ---------- Bloques que no se cortan entre páginas ---------- */
+
+.bloque,
+figure,
+table,
+pre,
+.tarjeta,
+.ejercicio,
+.solucion {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+  height: 245mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  break-after: page;
+  page-break-after: always;
+}
+
+.portada .curso {
+  font-size: 11pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+.portada h1 {
+  font-size: 30pt;
+  margin: 0.2em 0 0.3em;
+  color: var(--acento);
+}
+
+.portada .bajada {
+  font-size: 13pt;
+  color: var(--suave);
+  max-width: 140mm;
+}
+
+.portada .datos {
+  margin-top: 18mm;
+  font-size: 9.5pt;
+  color: var(--suave);
+  border-top: 1px solid var(--linea);
+  padding-top: 4mm;
+}
+
+/* ---------- Índices ---------- */
+
+nav.indice {
+  break-inside: avoid;
+}
+
+nav.indice ol,
+nav.indice ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+nav.indice li {
+  margin: 0.2em 0;
+}
+
+nav.indice li li {
+  padding-left: 1.4em;
+  font-size: 95%;
+}
+
+nav.indice a {
+  color: var(--tinta);
+}
+
+/* ---------- Partes ---------- */
+
+section.parte {
+  break-before: page;
+  page-break-before: always;
+}
+
+section.parte > h1 {
+  font-size: 22pt;
+  color: var(--acento);
+  margin: 0 0 0.6em;
+}
+
+/* ---------- Tarjetas de origen ---------- */
+
+.tarjeta {
+  margin: 1em 0;
+  padding: 0.7em 0.9em;
+  border-left: 4px solid var(--suave);
+  background: var(--fondo-suave);
+  border-radius: 0 4px 4px 0;
+}
+
+.tarjeta .etiqueta {
+  display: block;
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-bottom: 0.3em;
+}
+
+.tarjeta p:last-child {
+  margin-bottom: 0;
+}
+
+.tarjeta.docente {
+  border-color: var(--docente);
+}
+
+.tarjeta.docente .etiqueta {
+  color: var(--docente);
+}
+
+.tarjeta.docente q {
+  font-style: italic;
+}
+
+.tarjeta.libro {
+  border-color: var(--libro);
+}
+
+.tarjeta.libro .etiqueta {
+  color: var(--libro);
+}
+
+.tarjeta.no-oficial {
+  border-color: var(--no-oficial);
+  background: #fbf6ec;
+}
+
+.tarjeta.no-oficial .etiqueta {
+  color: var(--no-oficial);
+}
+
+.tarjeta.preguntado {
+  border-color: var(--preguntado);
+  background: #fcefee;
+}
+
+.tarjeta.preguntado .etiqueta {
+  color: var(--preguntado);
+}
+
+/* ---------- Fuente (cita de procedencia) ---------- */
+
+.fuente {
+  display: block;
+  font-size: 8.5pt;
+  line-height: 1.4;
+  color: var(--suave);
+  margin: 0.4em 0 1em;
+}
+
+.fuente::before {
+  content: "Fuente: ";
+  font-weight: 600;
+}
+
+/* ---------- Figuras y visuales ---------- */
+
+figure {
+  margin: 1.1em 0;
+}
+
+figcaption {
+  font-size: 9pt;
+  color: var(--suave);
+  margin-top: 0.4em;
+}
+
+figcaption .num {
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+pre.mermaid {
+  background: none;
+  border: 0;
+  text-align: center;
+}
+
+/* ---------- Tablas ---------- */
+
+table {
+  border-collapse: collapse;
+  margin: 0.6em 0;
+  font-size: 9.5pt;
+  width: auto;
+}
+
+th, td {
+  border: 1px solid var(--linea);
+  padding: 0.3em 0.6em;
+  vertical-align: top;
+}
+
+th {
+  background: var(--fondo-suave);
+  text-align: left;
+}
+
+table.verdad td,
+table.verdad th,
+table.numerica td {
+  text-align: center;
+  font-family: "Cascadia Mono", Consolas, monospace;
+}
+
+/* ---------- Código y cuentas ---------- */
+
+pre {
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 8.8pt;
+  line-height: 1.45;
+  background: var(--fondo-suave);
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  padding: 0.7em 0.9em;
+  white-space: pre;
+  overflow: hidden;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 92%;
+}
+
+pre.cuenta {
+  background: #fff;
+}
+
+/* ---------- Ejercicios y soluciones ---------- */
+
+.ejercicio,
+.solucion {
+  margin: 1em 0;
+  padding: 0.7em 0.9em;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+}
+
+.ejercicio .origen,
+.solucion .origen {
+  display: block;
+  font-size: 8.5pt;
+  color: var(--suave);
+  margin-bottom: 0.4em;
+}
+
+.tipo {
+  display: inline-block;
+  font-size: 8pt;
+  font-weight: 600;
+  padding: 0.05em 0.5em;
+  border-radius: 3px;
+  color: #fff;
+  margin-left: 0.4em;
+}
+
+.tipo.oficial { background: var(--acento); }
+.tipo.openfing { background: var(--docente); }
+.tipo.propia { background: var(--suave); }
+.tipo.no-oficial { background: var(--no-oficial); }
+.tipo.no-verificada { background: var(--preguntado); }
+
+/* ---------- Anexos ---------- */
+
+table.siglas td:first-child {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* El tema de highlight.js no debe pintar su propio fondo dentro del recuadro. */
+pre code.hljs {
+  background: transparent;
+  padding: 0;
+}

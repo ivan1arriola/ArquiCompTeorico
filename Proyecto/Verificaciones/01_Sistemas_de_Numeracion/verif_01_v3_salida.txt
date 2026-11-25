@@ -1,0 +1,361 @@
+== Teoría: potencias de 2 ==
+OK     2^0..2^7 -> [1, 2, 4, 8, 16, 32, 64, 128] 
+OK     2^8..2^16 -> [256, 512, 1024, 2048, 4096, 8192, 16384, 32768, 65536] 
+OK     2^14 = 16 * 1024 -> 16384 
+OK     2^16 = 256 * 256 -> 65536 
+OK     (2^10)^2 = 2^20 -> 1048576 
+== Teoría: ejemplos de las Notas ==
+OK     Notas p3: 1101(2 -> 13 
+OK     Notas p3: 1011.11(2 = 47/4 -> 47/4 
+OK     Notas p3: 47/4 = 11.75 -> 11.75 
+OK     Notas p3: A2F(16 -> 2607 
+OK     Notas p4: 653 -> base 2 -> 1010001101 
+OK     Notas p4: restos de 653 entre 2 (de a0 a an) -> [1, 0, 1, 1, 0, 0, 0, 1, 0, 1] 
+OK     Notas p4: cocientes sucesivos de 653 entre 2 -> [326, 163, 81, 40, 20, 10, 5, 2, 1] 
+OK     Notas p5: 653 -> base 5 -> 10103 
+OK     Notas p5: cocientes sucesivos de 653 entre 5 -> [653, 130, 26, 5, 1] 
+OK     Notas p5: restos de 653 entre 5 -> [3, 0, 1, 0, 1] 
+OK     Notas p5-6: 0.213(8 = 139/512 -> 139/512 
+OK     Notas p6: P(x)=3x^3+x^2+2x con x=1/8 -> 139/512 
+OK     Notas p6: 0.27148... (prefijo) -> 0.27148 
+INFO   0.213(8 decimal exacto -> 0.271484375
+OK     Notas p6: 0.61 -> 5 primeros bits -> 10011 
+OK     Notas p6: productos 2*0.61, 2*0.22, 2*0.44, 2*0.88, 2*0.76 -> [1.22, 0.44, 0.88, 1.76, 1.52] 
+INFO   653.61 en base 2: entero, preperíodo, período, (inicio,longitud) -> ('1010001101', '10', '01110000101000111101', (2, 20))
+INFO   Notas p6 (errata): 11001010011.111110011(2 a octal -> ('3123', '763')
+OK     Notas p6: parte entera en octal -> 3123 
+OK     Notas p6: parte fraccionaria en octal (sin cero final) -> 763 
+OK     Notas p6: 3123.7630(8 = 3123.763(8 (el cero final no cambia el valor) -> 829427/512 
+OK     Notas p6: grupos de 3 bits (entero, relleno a la izquierda) -> ['011', '001', '010', '011'] 
+OK     Notas p6: grupos de 3 bits (fracción) -> ['111', '110', '011'] 
+OK     Notas p7: 732(8 -> 111011010(2 -> 111011010 
+OK     Notas p7: 732(8 = 111011010(2 (mismo valor) -> 474 
+OK     Notas p7: 1101101110000110.10100011(2 a hex -> ('DB86', 'A3') 
+OK     Notas p7: DB86.A3h a binario -> 1101101110000110.10100011 
+OK     Notas p7: Tabla 1 (0000..1111 -> 0..F) -> ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F'] 
+== Teoría: clases ==
+OK     Clase 02 (2022) p002: 123 = 1*10^2+2*10^1+3*10^0 -> 123 
+OK     Clase 02 (2022) p003: 101(2 -> 5 
+OK     Clase 02 (2022) p003: 11101(2 (polinomio 2^4..2^0) -> 29 
+OK     Clase 02 (2022) p004: 29 = 16+8+4+1 -> 11101 -> (29, '11101') 
+OK     Clase 02 (2022) p006: 0x1A3 a binario -> 110100011 
+OK     Clase 02 (2022) p006: 0x1A3 por dígito -> ['0001', '1010', '0011'] 
+OK     Clase 02 (2022) p006: 1A2E(16 -> 6702 
+OK     Clase 02 (2022) p007: 1101 0111 1110 -> D7E -> D7E 
+OK     Clase 02 (2014) p003: romano XIV = 10+(5-1) -> 14 
+OK     Clase 02 (2014) p003: 14 = 1*10^1+4*10^0 -> 14 
+OK     Clase 02 (2014) p005: 14 en binario y hex -> ('1110', 'E') 
+OK     Clase 02 (2014) p005: 32 bits = 8 dígitos hex -> 8 
+== Parte II: Práctico 0, Ej. 4 (OpenFING 2020) ==
+INFO   11,25 base 2 -> (('1011', '01', None), 'exacto')
+INFO   11,25 base 16 -> (('B', '4', None), 'exacto')
+INFO   16,16 base 2 -> (('10000', '00101000111101011100', (0, 20)), 'NO exacto')
+INFO   16,16 base 16 -> (('10', '28F5C', (0, 5)), 'NO exacto')
+INFO   0,0001 base 2 -> (('0', '0000000000000110100011011011100010111010', 'corte'), 'NO exacto')
+INFO   0,0001 base 16 -> (('0', '00068DB8BAC710CB295E9E1B089A027525460AA6', 'corte'), 'NO exacto')
+INFO   -10,25 base 2 -> (('-1010', '01', None), 'exacto')
+INFO   -10,25 base 16 -> (('-A', '4', None), 'exacto')
+OK     4a) 11,25 base 2 -> ('1011', '01') 
+OK     4a) 11,25 base 16 -> ('B', '4') 
+OK     4a) exacto en base 2 y 16 -> (True, True) 
+OK     4a) 1011,01(2 = 11,25 -> 45/4 
+OK     4a) 0,01(2 = 1/4 -> 1/4 
+OK     4a) 11 por divisiones entre 2: restos 1,1,0,1 -> [1, 1, 0, 1] 
+OK     4a) 0,25*2 = 0,50 ; 0,50*2 = 1,00 -> (0.5, 1.0) 
+OK     4a) 1011.0100 = 1011.01 (relleno con ceros a la derecha) -> 45/4 
+OK     4b) 16,16 base 2: parte entera -> 10000 
+OK     4b) 16,16 base 2: 9 primeras cifras -> 001010001 
+OK     4b) 16,16 base 2: (inicio, longitud) del período (periódico puro, 0,16 = 4/25) -> (0, 20) 
+OK     4b) 16,16 base 2: residuos 0,32 0,64 1,28 0,56 1,12 0,24 0,48 0,96 1,92 -> [0.32, 0.64, 1.28, 0.56, 1.12, 0.24, 0.48, 0.96, 1.92] 
+OK     4b) 16,16 base 16: parte entera -> 10 
+OK     4b) 16,16 base 16: 28F5C con período puro de longitud 5 -> ('28F5C', (0, 5)) 
+OK     4b) 16,16 base 16: productos 0,16*16, 0,56*16, 0,96*16, 0,36*16, 0,76*16 -> [2.56, 8.96, 15.36, 5.76, 12.16] 
+OK     4b) 16,16 NO exacto en base 2 ni 16 -> (False, False) 
+OK     4c) 0,0001 base 2: 13 ceros, 11, 0 -> 0000000000000110 
+OK     4c) 0,0001 base 2: primera cifra no nula en la posición 14 -> 14 
+OK     4c) 0,0001 base 2: 0,8192*2 = 1,6384 ; 0,6384*2 = 1,2768 -> (1.6384, 1.2768) 
+OK     4c) 0,0001 NO exacto en base 2 -> False 
+OK     4c) 0,0001 base 16: 5 primeras cifras -> 00068 
+OK     4c) 0,0001 base 16: productos 0,0016 0,0256 0,4096 6,5536 8,8576 -> [0.0016, 0.0256, 0.4096, 6.5536, 8.8576] 
+OK     4c) 0,0001 NO exacto en base 16 (10^-4 = 2^-4 * 5^-4) -> False 
+OK     4d) -10,25 base 2 -> ('-1010', '01') 
+OK     4d) -10,25 base 16 -> ('-A', '4') 
+OK     4d) exacto en base 2 y 16 -> (True, True) 
+== Práctico 0 Ej. 1 ==
+OK     Ej.1 a) 64(10 a base 2 -> 1000000 
+OK     Ej.1 b) 63(10 a base 2 -> 111111 
+OK     Ej.1 c) 56(10 a base 16 -> 38 
+OK     Ej.1 d) 722(10 a base 16 -> 2D2 
+OK     Ej.1 e) 90(10 a base 2 -> 1011010 
+OK     Ej.1 f) 1011(2 a base 16 -> B 
+OK     Ej.1 g) 90(10 a base 16 -> 5A 
+OK     Ej.1 h) 65535(10 a base 16 -> FFFF 
+OK     Ej.1 i) 101(16 a base 2 -> 100000001 
+OK     Ej.1 j) CAFE(16 a base 2 -> 1100101011111110 
+OK     Ej.1 k) 10000(2 a base 16 -> 10 
+OK     Ej.1 d) 722 = 45*16+2 ; 45 = 2*16+13 -> (45, 2, 2, 13) 
+OK     Ej.1 c) 56 = 3*16+8 -> (3, 8) 
+OK     Ej.1 e) 90 = 64+16+8+2 -> 90 
+OK     Ej.1 h) 65535 = 2^16-1 -> 65535 
+== Práctico 0 Ej. 2 ==
+OK     Ej.2 a) 101001(2 -> 41 
+OK     Ej.2 b) 29(16 -> 41 
+OK     Ej.2 c) 1000000(2 -> 64 
+OK     Ej.2 d) DB(16 -> 219 
+OK     Ej.2 e) 111110(2 -> 62 
+OK     Ej.2 f) BEFA(16 -> 48890 
+OK     Ej.2 f) 11*4096+14*256+15*16+10 -> 48890 
+OK     Ej.2 a) 32+8+1 -> 41 
+== Práctico 0 Ej. 3 ==
+OK     Ej.3 a) 1001,11(2 = 39/4 = 9,75 -> (Fraction(39, 4), 9.75) 
+OK     Ej.3 b) A7,A7(16 = 167 + 167/256 -> 42919/256 
+INFO     decimal exacto de A7,A7(16 -> 167.65234375
+OK     Ej.3 c) A7,B8(13 = 137 + 151/169 -> 23304/169 
+INFO     decimal de A7,B8(13 -> 137.89349112426035
+== Práctico 0 Ej. 5 ==
+OK     Ej.5 a) 100110111011(2 a hex -> 9BB 
+OK     Ej.5 a) grupos 1001 1011 1011 -> ['1001', '1011', '1011'] 
+OK     Ej.5 b) B2CD(16 a binario -> 1011001011001101 
+OK     Ej.5 c) 38726(9 a base 3 -> 1022210220 
+OK     Ej.5 c) cada dígito base 9 = 2 dígitos base 3 -> ['10', '22', '21', '02', '20'] 
+OK     Ej.5 d) 1101101001011(2 a octal -> 15513 
+OK     Ej.5 d) grupos de 3 con relleno: 001 101 101 001 011 -> ['001', '101', '101', '001', '011'] 
+== Práctico 0 Ej. 6 (bases 2..36 en que los dígitos son válidos) ==
+INFO   Ej.6 a) bases 2..36 que lo cumplen -> [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+INFO   Ej.6 b) bases 2..36 que lo cumplen -> [8]
+INFO   Ej.6 c) bases 2..36 que lo cumplen -> [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+INFO   Ej.6 d) bases 2..36 que lo cumplen -> [8]
+INFO   Ej.6 e) bases 2..36 que lo cumplen -> [16]
+INFO   Ej.6 f) bases 2..36 que lo cumplen -> [8]
+INFO   Ej.6 g) bases 2..36 que lo cumplen -> [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36]
+INFO   Ej.6 h) bases 2..36 que lo cumplen -> [10]
+OK     Ej.6 a) toda base >= 7 -> [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36] 
+OK     Ej.6 b) solo 8 -> [8] 
+OK     Ej.6 c) toda base >= 4 -> [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36] 
+OK     Ej.6 d) solo 8 -> [8] 
+OK     Ej.6 e) solo 16 -> [16] 
+OK     Ej.6 f) solo 8 -> [8] 
+OK     Ej.6 g) toda base >= 8 (coeficientes de (1+x+x^2)^3: 1,3,6,7,6,3,1, sin acarreos) -> [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36] 
+OK     Ej.6 g) coeficientes de (1+x+x^2)^3 -> [1, 3, 6, 7, 6, 3, 1] 
+OK     Ej.6 h) coeficientes de (1+x+x^2)^4 -> [1, 4, 10, 16, 19, 16, 10, 4, 1] 
+OK     Ej.6 h) solo 10 -> [10] 
+OK     Ej.6 a) sin acarreos: 4+2, 3+3, 2+4, 1+5 -> [6, 6, 6, 6] 
+OK     Ej.6 b) 4b+1 = 3(b+3) en b=8 -> (33, 33) 
+OK     Ej.6 b) 4b+1 = 3b+9 -> b = 8 -> [8] 
+OK     Ej.6 d) 10b+13 = b^2+3b+5 -> b = 8 -> [8] 
+OK     Ej.6 f) 25 = 3b+1 -> b = 8 -> [8] 
+OK     Ej.6 e) en base 16: 737,4 = 7389/4 ; 2,4 = 9/4 ; 335 = 821 -> (Fraction(7389, 4), Fraction(9, 4), Fraction(821, 1)) 
+OK     Ej.6 e) 737,4(16 / 2,4(16 = 335(16 -> 821 
+INFO   Ej.6 e) 737,4(8 / 2,4(8 -> 959/5
+INFO   Ej.6 e) 335(8 -> 221
+OK     Ej.6 g) 111^3 en decimal -> 1367631 
+OK     Ej.6 h) 111^4 en decimal -> 151807041 
+== Práctico 0 Ej. 7 (base 3) ==
+INFO   12(3, 2(3, 200,2(3, 20(3, 10(3 en decimal -> (Fraction(5, 1), Fraction(2, 1), Fraction(56, 3), Fraction(6, 1), Fraction(3, 1))
+OK     Ej.7 x = 4 cumple 12*x = 2*y + 200,2 -> 20 
+OK     Ej.7 y = 2/3 cumple 2*x - 20 = 10*y -> 2 
+OK     Ej.7 y vale 2/3 -> 2/3 
+OK     Ej.7 x en base 3 -> ('11', '') 
+OK     Ej.7 y en base 3 -> ('0', '2') 
+OK     Ej.7 determinante del sistema (5x - 2y = 56/3 ; 2x - 3y = 6) != 0 -> -11 
+OK     Ej.7 en base 3: 12*11 = 202 -> 20 
+OK     Ej.7 en base 3: 2*0,2 = 1,1 -> 4/3 
+OK     Ej.7 en base 3: 200,2 + 1,1 = 202 -> 20 
+OK     Ej.7 en base 3: 2*11 = 22 -> 8 
+OK     Ej.7 en base 3: 22 - 20 = 2 -> 2 
+OK     Ej.7 en base 3: 10*0,2 = 2 -> 2 
+OK     Ej.7 sustitución: 11x = 44 -> x = 4 -> [4] 
+== Ej. 8 = Examen julio 2022, P4 ==
+OK     alfabeto de 64 símbolos -> 64 
+OK     tabla de la letra: 24=Y 25=Z 26=a 27=b 28=c 50=y 51=z 52=0 53=1 54=2 60=8 61=9 62=+ 63=/ -> ['Y', 'Z', 'a', 'b', 'c', 'y', 'z', '0', '1', '2', '8', '9', '+', '/'] 
+OK     P4 a) valores de z, 8, B, +, Z -> [51, 60, 1, 62, 25] 
+OK     P4 a) 6 bits por dígito -> 110011 111100 000001 111110 011001 
+OK     P4 b) 0x5ACFD en binario (20 bits) -> 01011010110011111101 
+OK     P4 b) regrupado de a 6 desde la derecha -> ['1', '011010', '110011', '111101'] 
+OK     P4 b) dígitos de base 64 (valores) -> [1, 26, 51, 61] 
+OK     P4 b) en base 64 -> Baz9 
+== Examen julio 2024, P3 ==
+OK     P3 b) 152(6 = 1*6^2 + 5*6^1 + 2*6^0 = 36 + 30 + 2 -> (36, 30, 2, Fraction(68, 1)) 
+OK     P3 b) Horner en base 10: ((1*6)+5)*6+2 -> 68 
+OK     P3 b) ida y vuelta: 68 en base 6 -> 152 
+== Taller 0 ==
+OK     Aritmética 1) tabla de suma base 5 -> [['0', '1', '2', '3', '4'], ['1', '2', '3', '4', '10'], ['2', '3', '4', '10', '11'], ['3', '4', '10', '11', '12'], ['4', '10', '11', '12', '13']] 
+OK     Aritmética 1) tabla de producto base 5 -> [['0', '0', '0', '0', '0'], ['0', '1', '2', '3', '4'], ['0', '2', '4', '11', '13'], ['0', '3', '11', '14', '22'], ['0', '4', '13', '22', '31']] 
+OK     Aritmética 2a) 143(5 + 124(5 (48 + 39 = 87) -> (Fraction(48, 1), Fraction(39, 1), '322') 
+OK     Aritmética 2b) 343(5 x 124(5 (98 x 39 = 3822) -> (Fraction(98, 1), '110242') 
+INFO     343(5 x 124(5 en base 5 -> 110242
+OK     Aritmética 2b) productos parciales 343x4, 343x2, 343x1 -> ['3032', '1241', '343'] 
+INFO     productos parciales en base 5 (343x4, 343x2, 343x1) -> ['3032', '1241', '343']
+OK     Aritmética 2b) suma de parciales desplazados = producto -> 3822 
+OK     Aritmética 2c) 243(5 / 124(5 = 73/39 -> 73/39 
+INFO     cociente en base 5 (primeras 6 cifras fraccionarias) -> ('1', '4134')
+OK     Aritmética 2c) cociente con una cifra decimal (truncado) y la cifra siguiente -> ('1', '4', '1') 
+OK     Aritmética 2c) 243(5 = 1*124(5 + 34(10 ; 34 = 114(5 -> (1, 34, '114') 
+-- cambio de base 1
+OK     1a) 101011(2 -> 43 
+OK     1b) 0,001(2 = 1/8 -> (Fraction(1, 8), 0.125) 
+OK     1c) 101011,001(2 = 345/8 -> (Fraction(345, 8), 43.125) 
+OK     1a) divisiones en binario entre 1010(2: 101011 / 1010 = 100 resto 11 -> ('100', '11') 
+OK     1a) 100 / 1010 = 0 resto 100 -> ('0', '100') 
+OK     1a) restos 11(2 = 3 y 100(2 = 4 -> 43 -> (Fraction(3, 1), Fraction(4, 1), 43) 
+OK     1b) multiplicaciones por 1010(2: 0,001*1010 = 1,01 -> 5/4 
+OK     1b) 0,01*1010 = 10,1 -> 5/2 
+OK     1b) 0,1*1010 = 101 -> 5 
+OK     1b) dígitos decimales obtenidos 1, 2, 5 -> (1, 2, 5) 
+-- cambio de base 2: 0,63
+INFO   0,63 base 2: preperíodo, período, (inicio, longitud) -> ('10', '10000101000111101011', (2, 20))
+OK     2a) primeras 12 cifras -> 101000010100 
+OK     2a) preperíodo 2 y período 20 -> (2, 20) 
+OK     2b) 0,63 NO exacto en base 2 -> False 
+OK     2b) 63/100 irreducible, 100 = 2^2 * 5^2 -> (100, 100) 
+OK     2c) período de 2 módulo 25 = 20 -> 20 
+OK     2e) truncando a k=4 bits: 0 <= error < 2^-4 -> True 
+INFO      k=4 -> {'truncado': '5/8', 'bits': '1010', 'error real': '1/200', 'error decimal': 0.005, 'cota 2^-k': 0.0625}
+OK     2e) truncando a k=8 bits: 0 <= error < 2^-8 -> True 
+INFO      k=8 -> {'truncado': '161/256', 'bits': '10100001', 'error real': '7/6400', 'error decimal': 0.00109375, 'cota 2^-k': 0.00390625}
+OK     2e) truncando a k=12 bits: 0 <= error < 2^-12 -> True 
+INFO      k=12 -> {'truncado': '645/1024', 'bits': '101000010100', 'error real': '3/25600', 'error decimal': 0.0001171875, 'cota 2^-k': 0.000244140625}
+OK     2e) cota: 2^-(k+1)+2^-(k+2)+... = 2^-k (k=8, 400 términos) -> True 
+-- cambio de base 3
+OK     3a) 1/3 = 0,1(3 y es exacto en base 3 pero no en base 10 -> (('0', '1'), True, False) 
+OK     3a) 0,1(3 = 1/3 -> 1/3 
+OK     3b) 1/3 en base 10 es periódico puro de período 1 -> (0, 1) 
+OK     3a) 0,333...(10 * 3 = 0,999... = 1: sumas parciales tienden a 1/3 -> True 
+-- cambio de base 4
+OK     4b) 1233210(4 a base 16 -> 1BE4 
+OK     4b) pares de dígitos base 4: 01 23 32 10 -> 1 B E 4 -> ['1', 'B', 'E', '4'] 
+OK     4c) 8765432(9 a base 3 -> 22212012111002 
+OK     4c) cada dígito base 9 = 2 dígitos base 3 -> ['22', '21', '20', '12', '11', '10', '02'] 
+OK     4b) 16 = 4^2 y 9 = 3^2 -> (16, 9) 
+== Libros ==
+OK     Mano 3-1 101110(2 -> 46 
+OK     Mano 3-1 1110101(2 -> 117 
+OK     Mano 3-1 110110100(2 -> 436 
+OK     Mano 3-2 (12121)3 -> 151 
+OK     Mano 3-2 (4310)5 -> 580 
+OK     Mano 3-2 (50)7 -> 35 
+OK     Mano 3-2 (198)12 -> 260 
+OK     Mano 3-3 1231 -> 10011001111 
+OK     Mano 3-3 673 -> 1010100001 
+OK     Mano 3-3 1998 -> 11111001110 
+OK     Mano 3-4 a) 7562 a octal -> 16612 
+OK     Mano 3-4 b) 1938 a hexadecimal -> 792 
+OK     Mano 3-4 c) 175 a binario -> 10101111 
+OK     Mano 3-5 F3A7C2 a binario -> 111100111010011111000010 
+OK     Mano 3-5 F3A7C2 a octal -> 74723702 
+OK     Mano 3-5 por dígito hex -> ['1111', '0011', '1010', '0111', '1100', '0010'] 
+OK     Mano 3-6 base r (x^2 - 10x + 31 = 0 con 10 = r y 31 = 3r+1; raíces 5 y 8) -> [13] 
+OK     Mano 3-6 suma de raíces = r y producto = 3r+1 -> (13, 40, 40) 
+OK     Stallings 19.1 001100 -> 12 
+OK     Stallings 19.1 000011 -> 3 
+OK     Stallings 19.1 011100 -> 28 
+OK     Stallings 19.1 111100 -> 60 
+OK     Stallings 19.1 101010 -> 42 
+OK     Stallings 19.4 a) 34.75 -> ('100010', '11') 
+OK     Stallings 19.4 b) 25.25 -> ('11001', '01') 
+OK     Stallings 19.4 c) 27.1875 -> ('11011', '0011') 
+OK     Stallings 19.4 las tres son exactas -> [True, True, True] 
+OK     Stallings 19.12 m/2^k = m*5^k/10^k (entero sobre 10^k) para 1<=k<=11, 1<=m<=39 -> True 
+OK     Stallings 19.12 ejemplo 2^-3 = 125/10^3 -> 125 
+OK     Stallings 19.15 base 3 -> 9: 22(3 = 8(9 -> 8 
+OK     Stallings 19.15 base 2 -> 4 y 8: 11010(2 = 122(4 = 32(8 -> ('11010', '122', '32') 
+OK     Stallings 19.15 base 2 -> 4: grupos 01 10 10 -> 1 2 2 -> ['1', '2', '2'] 
+OK     Stallings 19.15 base 2 -> 8: grupos 011 010 -> 3 2 -> ['3', '2'] 
+OK     Stallings Tabla 19.1 (fe de erratas): 255 = 1111 1111 ; 31 = 0001 1111 -> ('11111111', '00011111') 
+OK     Stallings 19.3: 472.256 = 4*10^2+7*10+2+2*10^-1+5*10^-2+6*10^-3 -> 59032/125 
+OK     Stallings 19.2: 1001.101(2 = 9.625 -> 77/8 
+OK     Stallings fig. 19.2 (a): 0.81 -> 0.110011 (6 bits, aproximado) -> 110011 
+OK     Stallings fig. 19.2 (b): 0.25 = 0.01(2 -> 01 
+OK     Stallings 19.4: 110111100001 = DE1 -> DE1 
+OK     Stallings 19.4: 2C(16 = 44 -> 44 
+OK     Bryant 2.1.1: 0x173A4C a binario -> 000101110011101001001100 
+OK     Bryant 2.1.1: 1111001010110110110011 a hex -> 3CADB3 
+OK     Bryant 2.1.1: 314156 = 0x4CB2C -> 0x4cb2c 
+OK     Bryant 2.1.1: 0x7AF = 1967 -> 1967 
+OK     Bryant 2.1 A) 0x25B9D2 a binario -> 001001011011100111010010 
+OK     Bryant 2.1 A) por dígito (solución del libro) -> ['0010', '0101', '1011', '1001', '1101', '0010'] 
+OK     Bryant 2.1 B) letra: 1010111001001001 a hex -> AE49 
+OK     Bryant 2.1 B) lo que resuelve el libro: 1100 1001 0111 1011 a hex -> C97B 
+OK     Bryant 2.1 B) la letra y la solución del libro no son el mismo número -> False 
+OK     Bryant 2.1 C) 0xA8B3D a binario -> 10101000101100111101 
+OK     Bryant 2.1 D) 1100100010110110010110 a hex -> 322D96 
+OK     Bryant 2.1 D) mismo número que 11 0010 0010 1101 1001 0110 -> 1100100010110110010110 
+OK     Bryant 2.4 A) 0x605c + 0x5 -> 0x6061 
+OK     Bryant 2.4 B) 0x605c - 0x20 -> 0x603c 
+OK     Bryant 2.4 C) 0x605c + 32 (32 = 0x20) -> ('0x607c', True) 
+OK     Bryant 2.4 D) 0x60fa - 0x605c -> 0x9e 
+OK     Bryant 2.4 D) préstamo: 16+10-12 = 14 (E) ; E - 5 = 9 -> (14, 9) 
+== Lab 1 (obligatorio.asm) ==
+OK     VACIO = 0x8000 = 32768 sin signo -> 32768 
+OK     0x8000 en 16 bits -> 1000000000000000 
+OK     AREA_MEMORIA = 4096 = 0x1000 = 2^12 -> ('0x1000', True) 
+OK     4096 bytes = 2048 palabras de 16 bits -> 2048 
+OK     7000h * 10h = 70000h -> 0x70000 
+OK     7000h en 16 bits -> 0111000000000000 
+OK     70000h = 458752 = 448 KiB -> (458752, 448) 
+== Agregados (redacción final) ==
+OK     Preg. (c): para toda fracción p/q (q<400) finita en base 2 <=> finita en base 8 -> True 
+OK     Preg. (c): 0,16 = 4/25 no es finita ni en base 2 ni en base 8 -> (False, False) 
+INFO   0,16 en base 8 (dígitos, período) -> ('12172702436560507534', (0, 20))
+OK     Ej.6 g) base 8: (111)^3 = 1367631 -> True 
+OK     Ej.6 g) base 10: (111)^3 = 1367631 -> True 
+OK     Ej.6 g) base 16: (111)^3 = 1367631 -> True 
+OK     Ej.6 h) base 8 inválida: el dígito 8 no existe en base 8 (dígito máximo de 151807041) -> 8 
+OK     Ej.6 h) base 16: (111)^4 != 151807041 -> False 
+OK     Ej.6 h) base 10 -> True 
+OK     Ej.6 a) base 8 -> True 
+OK     Ej.6 c) base 8 -> True 
+OK     Ej.6 a) base 10 -> True 
+OK     Ej.6 c) base 10 -> True 
+OK     Ej.6 a) base 16 -> True 
+OK     Ej.6 c) base 16 -> True 
+OK     Ej.6 b) base 8: 41/3 = 13 -> True 
+OK     Ej.6 b) base 10 y 16 no -> [False, False] 
+OK     Ej.6 d) solo base 8 de (8,10,16) -> [True, False, False] 
+OK     Ej.6 f) base 8: 5 = raíz de 31 -> True 
+OK     Ej.6 f) base 10 y 16 no -> [False, False] 
+OK     tabla 2^n usada en el módulo -> [512, 2048, 4096, 8192] 
+== Agregados 2 (redacción final) ==
+OK     Mano 3-1 texto: (101101)2 = 45 -> 45 
+OK     Mano 3-1 texto: (736.4)8 = 478.5 -> 957/2 
+OK     Mano 3-1 texto: (F3)16 = 243 -> 243 
+OK     Stallings fig. 19.1: 11 -> 1011 ; 21 -> 10101 -> ('1011', '10101') 
+OK     PRES25 p4-7: 0..10 en base 8 -> ['0', '1', '2', '3', '4', '5', '6', '7', '10', '11', '12'] 
+OK     PRES25 p4-7: 0..10 en base 3 -> ['0', '1', '2', '10', '11', '12', '20', '21', '22', '100', '101'] 
+OK     PRES25 p4-7: 0..10 en base 2 -> ['0', '1', '10', '11', '100', '101', '110', '111', '1000', '1001', '1010'] 
+OK     Notas p3: 1.2^3 + 0.2^2 + 1.2^1 + 1.2^0 + 1.2^-1 + 1.2^-2 = 11.75 -> 47/4 
+OK     Notas p4: A2F = 10*256 + 2*16 + 15 -> 2607 
+OK     Notas p5: 653 = 1*625+0*125+1*25+0*5+3 -> 653 
+OK     Notas p7: 732(8 = 7*64+3*8+2 -> 474 
+0,0001: preperíodo y período en bases 2 y 16 (cálculo con residuos exactos)
+INFO   0,0001 base 2: (inicio, longitud) del período -> (4, 500)
+INFO   0,0001 base 16: (inicio, longitud) del período -> (1, 125)
+OK     0,0001 base 2: preperíodo 4, período 500 -> (4, 500) 
+OK     0,0001 base 16: preperíodo 1, período 125 -> (1, 125) 
+OK     Ej.4 b) 16,16 base 2: período 20 desde la primera cifra -> (0, 20) 
+OK     Taller 2: 0,63 = 63/100: preperíodo 2, período 20 en base 2 -> (2, 20) 
+== Agregados 3 (redacción final) ==
+OK     Ej.6 e) 7b^3+3b^2+7b+4 = (2b+4)(3b^2+3b+5) equivale a (b-16)(b^2+b+1)=0 (b=2..59) -> True 
+OK     Ej.6 e) b=16 es raíz -> 0 
+OK     Ej.6 h) (111)^4 = 151807041 solo en b = 10 entre b=9..59 (b<9 inválida por el dígito 8) -> True 
+OK     Ej.6 d) 10b+13 = b^2+3b+5  <=>  (b-8)(b+1) = 0 -> [True, True] 
+OK     Ej.6 c) 33/3 = 11 es identidad para toda base b>=4 -> True 
+OK     Ej.6 a) base 7: 1234+5432 = 6666 -> True 
+OK     Ej.6 a) base 6 inválida (dígito 6) -> 6 
+OK     Ej.6 f) 5 = sqrt(31) en base 8 -> True 
+OK     Ej.5 a) 9BB(16 = 100110111011(2 -> True 
+OK     Ej.5 d) 15513(8 = 1101101001011(2 -> True 
+OK     Ej.5 c) 1022210220(3 = 38726(9 -> True 
+OK     Ej.5 b) 1011001011001101(2 = B2CD(16 -> True 
+OK     Ej.8 b) Baz9 en base 64 = 0x5ACFD -> True 
+== Agregados 4 (Estilo v3) ==
+OK     Luca p.7: 1101.11(2 = 13.75 -> 55/4 
+OK     Luca p.11: 11001010011.1111(2 = 653.F(16 -> 25919/16 
+OK     Luca p.11: grupos 0110 0101 0011 . 1111 = 6 5 3 . F -> [6, 5, 3, 15] 
+OK     0,61 x2: productos, digitos y residuos -> [('1.22', 1, '0.22'), ('0.44', 0, '0.44'), ('0.88', 0, '0.88'), ('1.76', 1, '0.76'), ('1.52', 1, '0.52')] 
+OK     grupo de 4 bits en posicion 4k vale 16^k * digito hex (k=0..5) -> True 
+OK     grupo de 3 bits en posicion 3k vale 8^k * digito octal (k=0..5) -> True 
+OK     653 = 5*130+3, 130 = 5*26+0, 26 = 5*5+1, 5 = 5*1+0 -> [True, True, True, True] 
+OK     a0 = N mod b para N=653, b=2 y 5 -> (1, 3) 
+
+RESUMEN: 301 verificaciones OK, 0 discrepancias de cálculo.
