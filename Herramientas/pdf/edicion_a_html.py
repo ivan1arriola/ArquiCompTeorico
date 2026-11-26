@@ -107,28 +107,28 @@ def enlazar_referencias(capitulos, salida):
                                     td.append(enlace(int(m3.group()), m3.group()))
                                 else:
                                     td.append(NavigableString(m3.group()))
-    # "Solución: capítulo 6, <ejercicio>": se enlaza el ejercicio a su encabezado de solución.
-    if 6 in ids:
-        soluciones = [(norm(h.get_text()), h) for h in ids[6][1].find_all(["h2", "h3"])]
-        for cap in capitulos:
-            for p in cap.find_all("p"):
-                txt = p.get_text()
-                m = re.match(r"^Solución:\s*capítulo\s+6,\s*(.+?)\.\s*$", txt)
-                if not m:
-                    continue
-                candidatos = [norm(m.group(1)), norm(m.group(1).split(", ")[-1])]
-                for objetivo in candidatos:
-                    h = next((h for clave, h in soluciones if objetivo and clave.startswith(objetivo)), None)
-                    if h is not None:
-                        break
+    # "Solución: capítulo N, <ejercicio>": se enlaza el ejercicio a su encabezado de solución
+    # (el capítulo de soluciones es el 6 en los módulos 01 a 03 y el 5 en el 04).
+    for cap in capitulos:
+        for p in cap.find_all("p"):
+            txt = p.get_text()
+            m = re.match(r"^Solución:\s*capítulo\s+(\d+),\s*(.+?)\.\s*$", txt)
+            if not m or int(m.group(1)) not in ids:
+                continue
+            n_sol = int(m.group(1))
+            soluciones = [(norm(h.get_text()), h) for h in ids[n_sol][1].find_all(["h2", "h3"])]
+            candidatos = [norm(m.group(2)), norm(m.group(2).split(", ")[-1])]
+            for objetivo in candidatos:
+                h = next((h for clave, h in soluciones if objetivo and clave.startswith(objetivo)), None)
                 if h is not None:
-                    p.clear()
-                    p.append(NavigableString("Solución: "))
-                    a = salida.new_tag("a", href=f"#{h['id']}")
-                    a.string = f"capítulo 6, {m.group(1)}"
-                    p.append(a)
-                    p.append(NavigableString("."))
-
+                    break
+            if h is not None:
+                p.clear()
+                p.append(NavigableString("Solución: "))
+                a = salida.new_tag("a", href=f"#{h['id']}")
+                a.string = f"capítulo {n_sol}, {m.group(2)}"
+                p.append(a)
+                p.append(NavigableString("."))
 
 ABREVIATURAS = {"ej", "sec", "pág", "págs", "cap", "p", "vs", "etc", "nº", "aprox", "fig"}
 

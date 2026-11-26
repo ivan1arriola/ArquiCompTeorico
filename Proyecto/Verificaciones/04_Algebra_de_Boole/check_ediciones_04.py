@@ -15,7 +15,9 @@ transc = "".join(p.read_text(encoding="utf-8") for p in [
     MC / "OpenFING/Teorico_2022/2022_clase_05_algebra_de_boole.md",
     MC / "OpenFING/Teorico_2022/2022_clase_06_circuitos_combinatorios_1.md",
     MC / "OpenFING/Practico_2020/2020_practico_03_ej04_ej07_ej11.md",
-    MC / "OpenFING/Teorico_2014/2014_clase_06_algebra_de_boole.md"])
+    MC / "OpenFING/Teorico_2014/2014_clase_06_algebra_de_boole.md",
+    MC / "OpenFING/Teorico_2014/2014_clase_07_circuitos_combinatorios_1.md",
+    MC / "OpenFING/Teorico_2014/2014_clase_08_circuitos_combinatorios_2.md"])
 fuentes = pdf(next((MC / "Temario").glob("04_*/Notas_04*.pdf")))
 for f in (MC / "Temario/05_Circuitos_Combinatorios").glob("*.pdf"): fuentes += pdf(f)
 plan = (AQUI / "plan_edicion_04.md").read_text(encoding="utf-8")

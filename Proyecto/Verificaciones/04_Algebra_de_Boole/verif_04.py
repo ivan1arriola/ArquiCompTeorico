@@ -121,7 +121,8 @@ ok(lit(notas5) == lit(todos5[0]), f"5 variables: mismo número de literales ({li
 
 # ------------------------------------------------------------------ Taller 3 y Práctico 3
 seccion("Taller 3 (2026), Parte A")
-ok(unos("x+z", "xyz") == {1, 3, 4, 5, 6, 7}, "Ej. 1: x + z vale 1 en 1,3,4,5,6,7 (orden x y z)")
+ok(unos("x+z'", "xyz") == {0, 2, 4, 5, 6, 7}, "Ej. 1: x + z' vale 1 en 0,2,4,5,6,7 (orden x y z; el complemento de z se leyó de la imagen de la letra)")
+es_minimo({0, 2, 4, 5, 6, 7}, "xyz", ["x", "z'"], "Ej. 1")
 m = set(range(16)) - {6, 7, 14, 15}
 es_minimo(m, "xyzw", ["y'", "z'"], "Ej. 2 b) agrupando unos")
 ok(minimos_pos(m, "xyzw") == [["(y'+z')"]], "Ej. 2 b) agrupando ceros: (y'+z'), igual que y' + z' por De Morgan")
@@ -156,6 +157,24 @@ d = [0, 1, 3, 5, 10, 11, 14, 15, 16, 17, 18, 19, 21, 26, 27, 30, 31]
 es_minimo(d, "abcde", ["c'de", "b'd'e", "b'c'd'", "bd", "ac'd"], "Ej. 14 d)")
 e = [2, 3, 4, 5, 6, 8, 9, 12, 13, 14, 15, 18, 19, 22, 25, 27, 31]
 es_minimo(e, "abcde", ["b'de'", "b'c'd", "bc'd'e", "a'cd'", "a'bd'", "a'bc", "abde"], "Ej. 14 e)")
+
+seccion("Pasos intermedios de las soluciones de Practicar (cada uno igual a la expresión de la que sale)")
+L2B = "(a+b'+ab)(ab+bc'+a'c)"
+for e, t, n in [
+        ("((a+a·b)+b')·(a·b+b·c'+a'·c)", L2B, "Ej. 2 b) reordenar"), ("(a+b')·(a·b+b·c'+a'·c)", L2B, "Ej. 2 b) absorción"),
+        ("a·a·b+a·b·c'+a·a'·c+b'·a·b+b'·b·c'+b'·a'·c", L2B, "Ej. 2 b) distributiva"),
+        ("a·b+a·b·c'+0+0+0+a'·b'·c", L2B, "Ej. 2 b) complemento"), ("a·b+a·b·c'+a'·b'·c", L2B, "Ej. 2 b) neutro"),
+        ("ab(c+c')", "ab", "Ej. 2 b) factor común"), ("c+c'", "1", "complemento"), ("b'·b", "0", "complemento"),
+        ("a·b'+a'·(b+b')", "ab'+a'b+a'b'", "Ej. 2 a) distributiva"), ("a·b'+a'·1", "ab'+a'b+a'b'", "Ej. 2 a) complemento"),
+        ("a'+a·b'", "a'+b'", "Ej. 2 a) paso final"), ("(a+a')·(a+b)", "a+a'b", "Ej. 1 e) distributiva 5a"),
+        ("(a·a)·a'", "a·0", "Ej. 1 b) asociativa"), ("a·(a·a')", "a·0", "Ej. 1 b) complemento"),
+        ("x+x'y", "x+y", "propiedad a + a'b"), ("x''", "x", "complemento de complemento"),
+        ("a(a+b')", "a", "Ej. 4 a) absorción"), ("ab'c'+b", "ab'(a+b')c'+b", "Ej. 4 a)"),
+        ("a+b+ab'c'", "a+b+(a'+b+c)'", "Ej. 4 b) De Morgan"), ("a+ab'c'", "a", "Ej. 4 b) absorción"),
+        ("a''+b''", "a+b", "OR con NAND"), ("((bc')'·d)'", "bc'+d'", "Ej. 7 compuerta intermedia"),
+        ("(b'+a'c)'", "b·(a'c)'", "Ej. 7 De Morgan"), ("b·(a'c)'", "b(a+c')", "Ej. 7 De Morgan"),
+        ("(x+z')", "x+z'", "Taller 3 Ej. 1, agrupando ceros"), ("f g+f'g", "g", "propiedad 3 (cita de la solución del Parcial 2011)")]:
+    igual(e, t, "abcdxyzfg", n)
 
 # ------------------------------------------------------------------ salida
 salida = "\n".join(lineas) + f"\n\nTotal: {sum(l.startswith('OK') for l in lineas)} OK, {fallas} FALLA\n"

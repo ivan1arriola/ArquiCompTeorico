@@ -1195,7 +1195,7 @@ Las Notas trabajan siempre agrupando unos. El Taller 3 (2026), Parte A, ejercici
 
 ## Probá vos
 
-> **Probá vos:** Taller 3 (2026), Parte A, ejercicio 1: "Indique el diagrama de Karnaugh correspondiente a la función `f(x, y, z) = x + z`." Usá el orden de variables `x y z`. Solución en Practicar.[^115]
+> **Probá vos:** Taller 3 (2026), Parte A, ejercicio 1: "Indique el diagrama de Karnaugh correspondiente a la función `f(x, y, z) = x + z'`." Usá el orden de variables `x y z`. Solución en Practicar.[^115]
 
 > **Control:** los unos están en las celdas 1, 3, 4, 5, 6 y 7. Solución (c) propia, verificada: la función vale 1 siempre que `x = 1` o `z = 1`, o sea en todas las celdas salvo 0 y 2.
 
@@ -1229,7 +1229,7 @@ Las Notas trabajan siempre agrupando unos. El Taller 3 (2026), Parte A, ejercici
 [^112]: `Practico03.pdf` pág. 1, preguntas teóricas, inciso (e). En este capítulo no se da la respuesta: queda para Practicar.
 [^113]: Clase 06 (2022) p016 (`01:15:44 – 01:20:44`).
 [^114]: `taller03.pdf` (Curso 2026), Parte A, ejercicio 2 (`Material_Curso/Temario/05_Circuitos_Combinatorios/`).
-[^115]: `taller03.pdf` (Curso 2026), Parte A, ejercicio 1. Solución (c) propia, verificada en `VERIF04`: "Ej. 1: x + z vale 1 en 1,3,4,5,6,7 (orden x y z)".
+[^115]: `taller03.pdf` (Curso 2026), Parte A, ejercicio 1. Solución (c) propia, verificada en `VERIF04`: "Ej. 1: x + z' vale 1 en 0,2,4,5,6,7".
 [^116]: `Practico03.pdf` (Curso 2025) pág. 3, ejercicio 14 a). Solución (c) propia, verificada en `VERIF04`: "Ej. 14 a): b'd' es mínimo · mínimos: b'd'".
 # Capítulo 10 · Ficha de repaso
 

@@ -6,7 +6,7 @@ Prefijos: EX = `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámene
 
 ## Examen feb. 2026, Pregunta 1 — EX `2026/solExAC202602.pdf`
 - Letra (pág. 1): "Escriba la tabla de verdad y minimice utilizando Karnaugh la siguiente expresión booleana de cinco variables: f(a, b, c, d, e) = (a·b' + d)·(a'·e' + c) + c'·e + c'·a·d + c·a·d'·e"
-- Solución (págs. 3–4): tabla de 32 filas; por bloques de `abc` (columnas de = 00, 01, 10, 11): 000→0111, 001→0011, 010→0111, 011→0011, 100→0111, 101→1111, 110→0111, 111→0111. Mapas a=0 y a=1. Resultado: `f = d + c'e + ab'c + ae` (es el único mínimo).
+- Solución (págs. 3–4): tabla de 32 filas; por bloques de `abc` (columnas de = 00, 01, 10, 11): 000→0111, 001→0011, 010→0111, 011→0011, 100→0111, 101→1111, 110→0111, 111→0111. Mapas a=0 y a=1. Resultado: `f = d + c'e + ab'c + ae` .
 
 ## Examen jul. 2026, Pregunta 1 — EX `2026/solExAC202607.pdf`
 - Letra (pág. 1): "Utilizando mapas de Karnaugh, diseñe un circuito combinatorio que reciba como entrada un número de 5 bits en representación binaria y devuelva si el número es primo (1) o no (0)."
@@ -18,7 +18,7 @@ Prefijos: EX = `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámene
 
 ## Examen feb. 2025, Pregunta 4 — EX `2025/solExAC202502.pdf`
 - Letra (pág. 1): "Minimice utilizando Karnaugh la función de 4 variables Σ(0, 1, 2, 7, 8, 9, 10, 13, 14, 15)."
-- Solución (pág. 4): tabla y mapa `cd\ab` con cinco grupos: `f = b'd' + b'c' + bcd + abd + abc` (único mínimo).
+- Solución (pág. 4): tabla y mapa `cd\ab` con cinco grupos: `f = b'd' + b'c' + bcd + abd + abc`. Hay cuatro mínimos (verif_04_items): difieren en cómo se cubren las celdas 13 y 14; la solución da uno.
 
 ## Parcial 2024, Pregunta 2 — PA `2024/solPrimerParcialAC2024.pdf`
 - Letra (pág. 1): "Dada la función f(a, b, c) = ab + a'bc' a) Dar la expresión booleana como suma de productos canónicos. b) Dar la expresión mínima en dos niveles, aplicando Karnaugh. c) Dar la expresión mínima en dos niveles, aplicando Karnaugh, pero agrupando ceros (producto de sumas)."

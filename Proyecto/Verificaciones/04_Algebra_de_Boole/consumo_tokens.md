@@ -8,3 +8,4 @@ Lo que se puede medir es el total que informa cada subagente al terminar (`subag
 | Escribir | Capítulo de muestra (Karnaugh) | Sonnet (redactor) | 72.960 |
 | Leer | Transcribir letras y soluciones de 18 ítems | Haiku (explorador) | 219.414 |
 | Escribir | Aprender, capítulos 0–8 y 10 | Sonnet (redactor) | 201.248 |
+| Escribir | Practicar completo | Sonnet (redactor) | 290.091 |
