@@ -1,0 +1,281 @@
+# Arma el HTML de la "edición de estudio" (PDF Aprender / Practicar) a partir de su .md.
+#
+# Uso (desde Herramientas/pdf):
+#   python3 edicion_a_html.py ../../PDF/ediciones/01_Sistemas_de_Numeracion/aprender.md \
+#       ../../PDF/fuentes/01_Sistemas_de_Numeracion_aprender.html
+#   CHROME=/ruta/a/chrome node imprimir.mjs <html> <pdf>
+#
+# Requiere: pip install markdown-it-py mdit_py_plugins beautifulsoup4
+#
+# El .md de la edición sigue el marcado de
+# Proyecto/Verificaciones/01_Sistemas_de_Numeracion/plan_edicion_estudio.md, sec. 3:
+# recuadros por rótulo (Idea clave, El docente, Figura, Paso a paso, Ojo, Probá vos, Control,
+# Preguntado en, Para profundizar, Origen), notas al pie con las fuentes (se juntan al final de
+# cada capítulo) y marcas <!-- ilustracion: … --> para los SVG calculados.
+import re
+import sys
+from pathlib import Path
+from urllib.parse import unquote
+
+from bs4 import BeautifulSoup, Comment, NavigableString
+from markdown_it import MarkdownIt
+from mdit_py_plugins.footnote import footnote_plugin
+
+import ilustraciones
+from md_a_html import arte_portada, leer, slug
+
+RECUADROS = [
+    ("Idea clave", "idea"),
+    ("El docente", "cita"),
+    ("Paso a paso", "pasos"),
+    ("Ojo", "ojo"),
+    ("Probá vos", "proba"),
+    ("Control", "control"),
+    ("Preguntado en", "preguntado"),
+    ("Para profundizar", "profundizar"),
+    ("Origen", "origen"),
+]
+
+
+def convertir(md_path, html_path):
+    meta, texto = leer(md_path)
+    md = MarkdownIt("commonmark", {"html": True}).enable("table").use(footnote_plugin)
+    cuerpo = BeautifulSoup(md.render(texto), "html.parser")
+
+    # Anclas de encabezados.
+    vistos = {}
+    for h in cuerpo.find_all(re.compile("^h[1-6]$")):
+        s = slug(h.get_text())
+        n = vistos.get(s, 0)
+        vistos[s] = n + 1
+        h["id"] = s if n == 0 else f"{s}-{n}"
+    for a in cuerpo.find_all("a", href=True):
+        if a["href"].startswith("#"):
+            a["href"] = unquote(a["href"])
+
+    # Código.
+    for code in cuerpo.find_all("code"):
+        pre = code.parent
+        if pre.name != "pre":
+            continue
+        clases = code.get("class") or []
+        lenguaje = clases[0].replace("language-", "") if clases else "text"
+        if lenguaje == "mermaid":
+            nuevo = cuerpo.new_tag("pre", attrs={"class": "mermaid"})
+            nuevo.string = re.sub(r'(\b\w+)\{"(.*?)"\}', r'\1{{"\2"}}', code.get_text())
+            pre.replace_with(nuevo)
+        elif lenguaje in ("asm", "c"):
+            code["class"] = f"language-{lenguaje}"
+        else:
+            pre["class"] = "cuenta"
+            code.unwrap()
+
+    # Recuadros.
+    n_fig = 0
+    for bq in list(cuerpo.find_all("blockquote")):
+        primero = bq.find("p")
+        fuerte = primero.find("strong") if primero else None
+        rotulo = ""
+        if fuerte is not None and primero.contents and primero.contents[0] == fuerte:
+            rotulo = fuerte.get_text().strip().rstrip(":").strip()
+        if rotulo.startswith("Figura"):
+            n_fig += 1
+            fig = cuerpo.new_tag("figure")
+            cap = cuerpo.new_tag("figcaption")
+            num = cuerpo.new_tag("span", attrs={"class": "num"})
+            num.string = f"Figura {n_fig}"
+            fuerte.extract()
+            cap.append(num)
+            for hijo in list(primero.contents):
+                cap.append(hijo)
+            siguiente = bq.find_next_sibling()
+            bq.replace_with(fig)
+            if siguiente is not None and siguiente.name in ("table", "pre", "ul", "ol"):
+                fig.append(siguiente.extract())
+            fig.append(cap)
+            continue
+        clase = next((c for e, c in RECUADROS if rotulo.startswith(e)), None)
+        div = cuerpo.new_tag("div", attrs={"class": f"caja {clase or 'nota'}"})
+        if clase:
+            fuerte.extract()
+            # Quita los dos puntos o espacios que quedaron tras el rótulo.
+            if primero.contents and isinstance(primero.contents[0], NavigableString):
+                t = primero.contents[0].lstrip(" :")
+                # El rótulo pasa a etiqueta aparte: el texto empieza con mayúscula.
+                if t and t[0].islower():
+                    t = t[0].upper() + t[1:]
+                primero.contents[0].replace_with(t)
+            if clase != "origen":
+                et = cuerpo.new_tag("span", attrs={"class": "etiqueta"})
+                et.string = rotulo
+                div.append(et)
+        for hijo in list(bq.contents):
+            div.append(hijo)
+        bq.replace_with(div)
+
+    # Ilustraciones calculadas.
+    n_ilus = 0
+    for com in list(cuerpo.find_all(string=lambda t: isinstance(t, Comment))):
+        m = re.match(r"\s*ilustracion:\s*(.+?)\s*$", str(com))
+        if not m:
+            continue
+        fig = com.find_next("figure")
+        if fig is not None:
+            svg = BeautifulSoup(ilustraciones.generar(m.group(1)), "html.parser")
+            viejo = fig.find(["table", "pre"], recursive=False)
+            if viejo is not None:
+                viejo.replace_with(svg)
+            else:
+                fig.insert(0, svg)
+            n_ilus += 1
+        com.extract()
+
+    # Insignias del tipo de solución.
+    for h in cuerpo.find_all(["h2", "h3", "h4"]):
+        for st in h.find_all("strong"):
+            t = st.get_text().strip()
+            m = re.match(r"^\((a|b|c)\)\s*(.*)$", t)
+            if not m:
+                continue
+            clase = {"a": "oficial", "b": "openfing", "c": "propia"}[m.group(1)]
+            badge = cuerpo.new_tag("span", attrs={"class": f"tipo {clase}"})
+            badge.string = t
+            st.replace_with(badge)
+
+    # Notas al pie: se sacan de la lista final para repartirlas por capítulo.
+    notas = {}
+    bloque_notas = cuerpo.find("section", class_="footnotes")
+    if bloque_notas is not None:
+        for li in bloque_notas.find_all("li", class_="footnote-item"):
+            for back in li.find_all("a", class_="footnote-backref"):
+                back.decompose()
+            notas[li["id"]] = li.extract()
+        sep = cuerpo.find("hr", class_="footnotes-sep")
+        if sep is not None:
+            sep.decompose()
+        bloque_notas.decompose()
+    for sup in cuerpo.find_all("sup", class_="footnote-ref"):
+        a = sup.find("a")
+        a.string = re.sub(r"[\[\]]", "", a.get_text()).split(":")[0]
+
+    # Capítulos: cada H1 abre una sección en página nueva, con sus fuentes al final.
+    salida = BeautifulSoup("", "html.parser")
+    capitulos = []
+    actual = salida.new_tag("section", attrs={"class": "capitulo"})
+    capitulos.append(actual)
+    for nodo in list(cuerpo.contents):
+        if getattr(nodo, "name", None) == "h1":
+            actual = salida.new_tag("section", attrs={"class": "capitulo"})
+            capitulos.append(actual)
+            m = re.match(r"^\s*Capítulo\s+(\d+)\s*·\s*(.*)$", nodo.get_text())
+            if m:
+                apertura = salida.new_tag("header", attrs={"class": "apertura"})
+                num = salida.new_tag("div", attrs={"class": "cap-num"})
+                num.string = f"Capítulo {m.group(1)}"
+                h1 = salida.new_tag("h1", attrs={"id": nodo["id"]})
+                h1.string = m.group(2)
+                apertura.append(num)
+                apertura.append(h1)
+                actual.append(apertura)
+                continue
+        if getattr(nodo, "name", None) == "hr":
+            continue
+        actual.append(nodo)
+    capitulos = [c for c in capitulos if c.get_text(strip=True)]
+    n_notas = 0
+    for cap in capitulos:
+        refs = []
+        for a in cap.select("sup.footnote-ref a"):
+            fid = a["href"].lstrip("#")
+            if fid in notas and fid not in refs:
+                refs.append(fid)
+        if not refs:
+            continue
+        caja = salida.new_tag("aside", attrs={"class": "fuentes"})
+        tit = salida.new_tag("h4")
+        tit.string = "Fuentes del capítulo"
+        caja.append(tit)
+        ol = salida.new_tag("ol")
+        for fid in refs:
+            li = notas.pop(fid)
+            numero = re.sub(r"\D", "", fid.split(":")[0]) or "?"
+            li["value"] = numero
+            ol.append(li)
+            n_notas += 1
+        caja.append(ol)
+        cap.append(caja)
+
+    # Índice: capítulos (y conceptos en Aprender).
+    nav = salida.new_tag("nav", attrs={"class": "indice"})
+    tit = salida.new_tag("h2")
+    tit.string = "Contenido"
+    nav.append(tit)
+    ol = salida.new_tag("ol")
+    for cap in capitulos:
+        h1 = cap.find("h1")
+        if h1 is None:
+            continue
+        li = salida.new_tag("li")
+        num = cap.find("div", class_="cap-num")
+        a = salida.new_tag("a", href=f"#{h1['id']}")
+        a.string = (num.get_text() + " · " if num else "") + h1.get_text()
+        li.append(a)
+        subs = cap.find_all("h2")
+        if subs and len(subs) <= 12:
+            sub = salida.new_tag("ul")
+            for h2 in subs:
+                l2 = salida.new_tag("li")
+                a2 = salida.new_tag("a", href=f"#{h2['id']}")
+                a2.string = re.sub(r"\s+", " ", h2.get_text()).strip()
+                l2.append(a2)
+                sub.append(l2)
+            li.append(sub)
+        ol.append(li)
+    nav.append(ol)
+
+    numero = meta.get("modulo", "")
+    nombre = meta.get("titulo", "")
+    edicion = meta.get("edicion", "")
+    titulo_doc = f"{numero} · {nombre} · {edicion}"
+    portada = (
+        f'<div class="portada {edicion.lower()}">\n'
+        + arte_portada()
+        + '  <div class="curso">Arquitectura de Computadoras · Facultad de Ingeniería, UdelaR</div>\n'
+        f'  <div class="numero">{numero}</div>\n'
+        f"  <h1>{nombre}</h1>\n"
+        f'  <div class="edicion">{edicion}</div>\n'
+        f'  <p class="bajada">{meta.get("bajada", "")}</p>\n'
+        '  <div class="datos">Edición de estudio derivada del material verificado del módulo. '
+        "Las fuentes exactas están en las notas al final de cada capítulo.</div>\n"
+        "</div>\n"
+    )
+    html = (
+        "<!doctype html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n"
+        f"  <title>{titulo_doc}</title>\n"
+        '  <link rel="stylesheet" href="../../Herramientas/pdf/plantilla_estudio.css">\n'
+        "</head>\n"
+        + f'<body class="{edicion.lower()}">\n'
+        + portada
+        + str(nav)
+        + "\n".join(str(c) for c in capitulos)
+        + "\n</body>\n</html>\n"
+    )
+    doc = BeautifulSoup(html, "html.parser")
+    ids = {t["id"] for t in doc.find_all(id=True)}
+    rotos = sorted({a["href"][1:] for a in doc.find_all("a", href=True)
+                    if a["href"].startswith("#") and a["href"][1:] not in ids})
+    Path(html_path).write_text(html, encoding="utf-8")
+    palabras = sum(len(c.get_text(" ").split()) for c in capitulos)
+    print(f"HTML generado: {html_path} · capítulos: {len(capitulos)} · figuras: {n_fig} · "
+          f"ilustraciones: {n_ilus} · notas: {n_notas} (sin ubicar: {len(notas)}) · "
+          f"palabras: {palabras} · enlaces rotos: {len(rotos)}")
+    for r in rotos:
+        print("  roto:", r)
+    return len(rotos) + len(notas)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 3:
+        print("Uso: python3 edicion_a_html.py <entrada.md> <salida.html>")
+        sys.exit(1)
+    sys.exit(1 if convertir(sys.argv[1], sys.argv[2]) else 0)

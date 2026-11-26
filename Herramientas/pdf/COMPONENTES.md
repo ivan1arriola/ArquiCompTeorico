@@ -50,6 +50,25 @@ node imprimir.mjs ../../PDF/fuentes/01_Sistemas_de_Numeracion.html ../../PDF/01_
 rotos). En Linux, la ruta del navegador se pasa con la variable `CHROME`
 (`CHROME=/ruta/a/chrome node imprimir.mjs …`); sin ella se usa el Chrome de Windows.
 
+## Edición de estudio: PDF "Aprender" y "Practicar"
+
+Por pedido de Iván (26/11/2026), el PDF tipo libro resultaba demasiado denso. Por eso, cada módulo
+piloto tiene además una **edición de estudio** en dos PDF. Se escribe en
+`PDF/ediciones/NN_Tema/aprender.md` y `practicar.md`, derivados del `.md` del módulo, y se arma con
+`edicion_a_html.py` + `plantilla_estudio.css`. El marcado (Idea clave, El docente, Figura, Paso a
+paso, Ojo, Probá vos, Control, Preguntado en, Para profundizar, Origen y notas `[^n]` con las
+fuentes, que se juntan al final de cada capítulo) está en
+`Proyecto/Verificaciones/01_Sistemas_de_Numeracion/plan_edicion_estudio.md`, sec. 3.
+
+```text
+pip install markdown-it-py mdit_py_plugins beautifulsoup4
+python3 edicion_a_html.py ../../PDF/ediciones/01_Sistemas_de_Numeracion/aprender.md ../../PDF/fuentes/01_Sistemas_de_Numeracion_aprender.html
+node imprimir.mjs ../../PDF/fuentes/01_Sistemas_de_Numeracion_aprender.html ../../PDF/01_Sistemas_de_Numeracion_aprender.pdf
+```
+
+`check_ediciones_01.py` comprueba que la edición no agregue citas, cuentas ni números que no estén en
+el `.md` del módulo.
+
 Lo que sigue describe los componentes del estilo v3 (`plantilla.css`), que siguen vigentes para los
 módulos no migrados.
 
