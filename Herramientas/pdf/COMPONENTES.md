@@ -66,6 +66,11 @@ python3 edicion_a_html.py ../../PDF/ediciones/01_Sistemas_de_Numeracion/aprender
 node imprimir.mjs ../../PDF/fuentes/01_Sistemas_de_Numeracion_aprender.html ../../PDF/01_Sistemas_de_Numeracion_aprender.pdf
 ```
 
+Además: `tipografias/` (Source Serif 4, OFL) se carga con `@font-face`; `partir_parrafos` parte los
+párrafos largos sin tocar las palabras; `enlazar_referencias` convierte "capítulo N" y los punteros de
+solución en enlaces; el índice llega hasta los h3. Las reglas de formato están en
+`plan_edicion_estudio.md`, sec. 6.
+
 `check_ediciones_01.py` comprueba que la edición no agregue citas, cuentas ni números que no estén en
 el `.md` del módulo.
 

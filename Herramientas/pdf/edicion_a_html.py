@@ -130,8 +130,53 @@ def enlazar_referencias(capitulos, salida):
                     p.append(NavigableString("."))
 
 
+ABREVIATURAS = {"ej", "sec", "pág", "págs", "cap", "p", "vs", "etc", "nº", "aprox", "fig"}
+
+
+def partir_parrafos(texto, maximo=48):
+    """Parte los párrafos largos en párrafos de dos o tres oraciones, sin tocar ni una palabra.
+    Solo actúa sobre líneas de prosa (no listas, tablas, recuadros, código ni encabezados)."""
+    salida, en_codigo = [], False
+    for ln in texto.split("\n"):
+        if ln.startswith("```"):
+            en_codigo = not en_codigo
+        if en_codigo or not ln or ln[0] in "#>|-<[ 0123456789`" or len(ln.split()) <= maximo:
+            salida.append(ln)
+            continue
+        # Oraciones: fin de oración (con sus notas al pie) seguido de mayúscula o apertura.
+        trozos, ini = [], 0
+        for m in re.finditer(r"[.?!:](?:\[\^\d+\])*\s+(?=[A-ZÁÉÍÓÚÑ¿¡*`(\"])", ln):
+            antes = re.findall(r"(\w+)\W*$", ln[:m.start()])
+            if antes and antes[0].lower() in ABREVIATURAS:
+                continue
+            if m.group().startswith(":"):
+                continue
+            trozos.append(ln[ini:m.end()].strip())
+            ini = m.end()
+        trozos.append(ln[ini:].strip())
+        grupos, actual = [], ""
+        for t in trozos:
+            if actual and len((actual + " " + t).split()) > maximo:
+                grupos.append(actual)
+                actual = t
+            else:
+                actual = (actual + " " + t).strip()
+        if actual:
+            grupos.append(actual)
+        # Un grupo con código o negrita abiertos se une al siguiente.
+        fusion = []
+        for g in grupos:
+            if fusion and (fusion[-1].count("`") % 2 or fusion[-1].count("**") % 2):
+                fusion[-1] += " " + g
+            else:
+                fusion.append(g)
+        salida.extend(("\n\n".join(fusion)).split("\n"))
+    return "\n".join(salida)
+
+
 def convertir(md_path, html_path):
     meta, texto = leer(md_path)
+    texto = partir_parrafos(texto)
     md = MarkdownIt("commonmark", {"html": True}).enable("table").use(footnote_plugin)
     cuerpo = BeautifulSoup(md.render(texto), "html.parser")
 
@@ -239,6 +284,11 @@ def convertir(md_path, html_path):
             badge = cuerpo.new_tag("span", attrs={"class": f"tipo {clase}"})
             badge.string = t
             st.replace_with(badge)
+
+    # "Dificultad: ★ …" es una línea de rótulo, no un párrafo de texto.
+    for p_ in cuerpo.find_all("p"):
+        if p_.get_text().startswith("Dificultad:"):
+            p_["class"] = "dificultad"
 
     # Notas al pie: se sacan de la lista final para repartirlas por capítulo.
     notas = {}

@@ -95,3 +95,16 @@ ejercicio real de Practicar.
 5. **Simulacro** (III.6).
 6. **Soluciones** (Anexo S completo, con insignia de tipo y sin repetir las letras).
 7. **Siglas** (Anexo A).
+
+## 6. Reglas de formato que salieron de la revisión de Iván (26/11/2026)
+
+Estas reglas son obligatorias para las ediciones de estudio de los demás módulos.
+
+| Pedido de Iván | Regla |
+|---|---|
+| "El tipo de letra es muy chico" | Texto a 11,4 pt (Aprender) y 12 pt (Practicar); tablas a 10,6 pt y cuentas a 10,2 pt (10,6 pt en Practicar). La tipografía va incluida en `Herramientas/pdf/tipografias/` (Source Serif 4, OFL): Chrome no usaba Charter (Type 1) y caía en una serif angosta. Las cuentas largas se achican solo dentro de su bloque. |
+| "Los renglones distraen más de lo que ayudan" | Los bloques de cuentas no llevan renglones ni trama de fondo. |
+| "Aquí claramente iba una tabla" | Todo lo que tiene filas y columnas va en tabla Markdown, no en un bloque `text`: tablas de adición y multiplicación, de potencias, de Tabla 1, de pasos de multiplicaciones sucesivas, de posición / dígito. Las casillas para completar quedan vacías, con alto para escribir. Los bloques `text` quedan solo para cuentas escritas en línea (polinomios, divisiones, sumas en columnas con acarreos). |
+| "Aquí había ejemplos claros de dónde debía haber salto de línea" | Una enumeración (niveles, pasos, tipos de solución, estrellas de dificultad) va en lista, no en un párrafo. Además, `edicion_a_html.py` parte los párrafos de más de 48 palabras en párrafos de dos o tres oraciones, sin cambiar ni una palabra (comprobado). La línea "Dificultad: …" va aparte de la consigna. |
+| "Faltan hipervínculos en los índices" | Todos los índices y referencias son enlaces: el índice de Practicar llega hasta cada ejercicio y cada solución (tercer nivel); "capítulo N", "capítulos 3 y 6" y las celdas "N · Título" enlazan al capítulo; los punteros "Solución: capítulo 6, …" llevan a la solución. Los remites de Aprender a Practicar no pueden ser enlaces porque son dos PDF. |
+| "Traducí la letra, usá los términos de las Notas y de los exámenes" | Las letras de Mano, Stallings y Bryant van traducidas al español (base, dígito, parte entera, parte fraccionaria, representación; "radix" es "base"), con la nota de que la traducción es de este material y el original está en la fuente. Los números se escriben con coma. |

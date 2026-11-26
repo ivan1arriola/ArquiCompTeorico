@@ -183,12 +183,11 @@ Como un texto como `101` puede ser un número en cualquiera de las cuatro, la ba
 
 Para ver cómo se llenan los símbolos de una base, nada mejor que contar. Al agotar los dígitos se agrega una posición: por eso después del `7` en octal viene el `10`, después del `1` en binario viene el `10`, y después del `2` en base 3 también.[^26]
 
-```text
-Base 10   0  1  2  3   4   5   6   7   8    9    10
-Base 8    0  1  2  3   4   5   6   7   10   11   12
-Base 3    0  1  2  10  11  12  20  21  22   100  101
-Base 2    0  1  10 11  100 101 110 111 1000 1001 1010
-```
+| Base 10 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Base 8 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 10 | 11 | 12 |
+| Base 3 | 0 | 1 | 2 | 10 | 11 | 12 | 20 | 21 | 22 | 100 | 101 |
+| Base 2 | 0 | 1 | 10 | 11 | 100 | 101 | 110 | 111 | 1000 | 1001 | 1010 |
 
 En hexadecimal, `A` vale 10 y `F` vale 15. Antes de evaluar un polinomio con letras, hay que pasar cada letra a su valor.
 
@@ -236,13 +235,13 @@ Pasar de binario a decimal es evaluar un polinomio de potencias de 2. Si te sab�
 
 Esta es la tabla, de `2⁰` a `2¹⁶`. Con las nueve primeras alcanza para empezar; el resto se puede reconstruir con los atajos de más abajo.[^30]
 
-```text
-n      0  1  2  3   4   5   6    7    8
-2ⁿ     1  2  4  8  16  32  64  128  256
+| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2ⁿ | 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 |
 
-n        9    10    11    12    13     14     15     16
-2ⁿ     512  1024  2048  4096  8192  16384  32768  65536
-```
+| n | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|
+| 2ⁿ | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | 32768 | 65536 |
 
 El docente asocia `2¹⁰ = 1024` con la "K": es la potencia de 2 más cercana a mil. También reconoce que desde `2¹⁴` en adelante ya no se acuerda de memoria y mira la hoja.[^31]
 
@@ -314,11 +313,12 @@ El polinomio característico funciona siempre, pero es práctico cuando podés m
 
 Veamos el ejemplo de las Notas: `A2Fh` a decimal.
 
-```text
-Posición:     2   1   0
-Dígito:       A   2   F
-Dígito (10):  10  2   15
+| Posición | 2 | 1 | 0 |
+|---|---|---|---|
+| Dígito | A | 2 | F |
+| Dígito (10) | 10 | 2 | 15 |
 
+```text
 A2Fh = 10·16² + 2·16¹ + 15·16⁰ = 10·256 + 2·16 + 15 = 2560 + 32 + 15 = 2607
 ```
 
@@ -676,34 +676,32 @@ Es el Ej. 4 b) del Práctico 0, resuelto en OpenFING (2020). La parte entera: `1
 
 En base 2, el docente multiplica y para en 9 cifras, un "número razonable":
 
-```text
-BASE 2
-0,16 × 2 = 0,32   → 0
-0,32 × 2 = 0,64   → 0
-0,64 × 2 = 1,28   → 1
-0,28 × 2 = 0,56   → 0
-0,56 × 2 = 1,12   → 1
-0,12 × 2 = 0,24   → 0
-0,24 × 2 = 0,48   → 0
-0,48 × 2 = 0,96   → 0
-0,96 × 2 = 1,92   → 1
+| Paso | Cuenta | Dígito |
+|---|---|---|
+| 1 | 0,16 × 2 = 0,32 | 0 |
+| 2 | 0,32 × 2 = 0,64 | 0 |
+| 3 | 0,64 × 2 = 1,28 | 1 |
+| 4 | 0,28 × 2 = 0,56 | 0 |
+| 5 | 0,56 × 2 = 1,12 | 1 |
+| 6 | 0,12 × 2 = 0,24 | 0 |
+| 7 | 0,24 × 2 = 0,48 | 0 |
+| 8 | 0,48 × 2 = 0,96 | 0 |
+| 9 | 0,96 × 2 = 1,92 | 1 |
 
-16,16 ≈ 10000,001010001₂
-```
+Resultado: `16,16 ≈ 10000,001010001₂`.
 
 En base 16 el método se corta solo: después de cinco productos reaparece el residuo `0,16`.
 
-```text
-BASE 16
-0,16 × 16 = 2,56   → 2
-0,56 × 16 = 8,96   → 8
-0,96 × 16 = 15,36  → F (15)
-0,36 × 16 = 5,76   → 5
-0,76 × 16 = 12,16  → C (12)
-0,16 × 16 ...      ← el residuo 0,16 ya apareció: el período es 28F5C
+| Paso | Cuenta | Dígito |
+|---|---|---|
+| 1 | 0,16 × 16 = 2,56 | 2 |
+| 2 | 0,56 × 16 = 8,96 | 8 |
+| 3 | 0,96 × 16 = 15,36 | F (15) |
+| 4 | 0,36 × 16 = 5,76 | 5 |
+| 5 | 0,76 × 16 = 12,16 | C (12) |
+| 6 | 0,16 × 16 … | ← el residuo 0,16 ya apareció: el período es 28F5C |
 
-16,16 = 10,28F5C̄₁₆   (rayita sobre 28F5C)
-```
+Resultado: `16,16 = 10,28F5C̄₁₆` (rayita sobre 28F5C).
 
 En base 16, el resultado es **periódica exacta**: el período está marcado y la fracción `0,28F5C̄₁₆` vale exactamente `4/25`. En base 2, el video corta a las 9 cifras sin marcar el período, así que esa expresión es **aproximada**. Con el período de 20 cifras marcado (`00101000111101011100`, que empieza en la primera cifra) sería periódica exacta.[^77]
 
@@ -782,13 +780,14 @@ El camino inverso, de las Notas, pág. 7:
 
 Para pasar de binario a hexadecimal, dividís en grupos de 4 bits rellenando con ceros a la izquierda en la parte entera y a la derecha en la fraccionaria. Para pasar de hexadecimal a binario, hacés lo inverso. Para que sea ágil, hay que saber de memoria la tabla de 16 correspondencias. Las ocho primeras se deducen contando en binario; las otras ocho siguen con las letras `A` a `F`.[^87]
 
-```text
-Tabla 1
-0000 0     0100 4     1000 8     1100 C
-0001 1     0101 5     1001 9     1101 D
-0010 2     0110 6     1010 A     1110 E
-0011 3     0111 7     1011 B     1111 F
-```
+**Tabla 1** (binario ↔ hexadecimal)
+
+| Binario | Hex | Binario | Hex | Binario | Hex | Binario | Hex |
+|---|---|---|---|---|---|---|---|
+| 0000 | 0 | 0100 | 4 | 1000 | 8 | 1100 | C |
+| 0001 | 1 | 0101 | 5 | 1001 | 9 | 1101 | D |
+| 0010 | 2 | 0110 | 6 | 1010 | A | 1110 | E |
+| 0011 | 3 | 0111 | 7 | 1011 | B | 1111 | F |
 
 > **El docente:** "Esa tablita es la otra tablita que ustedes se tienen que aprender de memoria. Tampoco es tan difícil, ¿no? Porque los primeros se pueden hasta sacar." — Clase 02 (2022)[^88]
 
@@ -1161,26 +1160,37 @@ Las letras A a F pueden ir en mayúsculas o minúsculas (`0xFA1D37B`, `0xfa1d37b
 
 ## Potencias de 2 y Tabla 1
 
-```text
-n      0  1  2  3   4   5   6    7    8
-2ⁿ     1  2  4  8  16  32  64  128  256
+| n | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2ⁿ | 1 | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 |
 
-n        9    10    11    12    13     14     15     16
-2ⁿ     512  1024  2048  4096  8192  16384  32768  65536
+| n | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---|---|---|---|---|---|---|---|
+| 2ⁿ | 512 | 1024 | 2048 | 4096 | 8192 | 16384 | 32768 | 65536 |
 
-Atajos:  2¹⁴ = 16 · 1024     2¹⁶ = 256 · 256     2²⁰ = (2¹⁰)²     2¹⁰ = 1024 ("K")
-```
+| Atajo | Cuenta |
+|---|---|
+| `2¹⁴` | `16 · 1024` |
+| `2¹⁶` | `256 · 256` |
+| `2²⁰` | `(2¹⁰)²` |
+| `2¹⁰` | `1024` ("K") |
 
-```text
-0000 0     0100 4     1000 8     1100 C
-0001 1     0101 5     1001 9     1101 D
-0010 2     0110 6     1010 A     1110 E
-0011 3     0111 7     1011 B     1111 F
+**Tabla 1** (binario ↔ hexadecimal)
 
-Agrupación:  base 8 = 2³ → 3 bits por dígito      base 16 = 2⁴ → 4 bits por dígito
-             base 64 = 2⁶ → 6 bits por dígito     base 9 = 3² → 2 dígitos de base 3
-             base 16 = 4² → 2 dígitos de base 4
-```
+| Binario | Hex | Binario | Hex | Binario | Hex | Binario | Hex |
+|---|---|---|---|---|---|---|---|
+| 0000 | 0 | 0100 | 4 | 1000 | 8 | 1100 | C |
+| 0001 | 1 | 0101 | 5 | 1001 | 9 | 1101 | D |
+| 0010 | 2 | 0110 | 6 | 1010 | A | 1110 | E |
+| 0011 | 3 | 0111 | 7 | 1011 | B | 1111 | F |
+
+| Base | Es una potencia de… | Cada dígito equivale a |
+|---|---|---|
+| 8 | `2³` | 3 bits |
+| 16 | `2⁴` | 4 bits |
+| 64 | `2⁶` | 6 bits |
+| 9 | `3²` | 2 dígitos de base 3 |
+| 16 | `4²` | 2 dígitos de base 4 |
 
 ## Criterios de parada y tipo de resultado
 

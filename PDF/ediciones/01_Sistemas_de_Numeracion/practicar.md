@@ -34,7 +34,15 @@ Este cuadernillo trae solo ejercicios reales del curso, con su origen. Las letra
 
 # Capítulo 2 · Práctica guiada
 
-La idea es retirar las ayudas de a poco. En el nivel 1 se ve cada paso con su razón; en el 2 se completa lo que falta; en el 3 hay solo pistas; en el 4 hay una pista por consigna; y en el 5 se resuelve una consigna sola. En cada nivel conviene intentar antes de mirar la ayuda y comprobar el resultado con el método inverso antes de ir al capítulo 6.[^2]
+La idea es retirar las ayudas de a poco:
+
+- **Nivel 1:** se ve cada paso con su razón.
+- **Nivel 2:** se completa lo que falta.
+- **Nivel 3:** hay solo pistas.
+- **Nivel 4:** hay una pista por consigna.
+- **Nivel 5:** se resuelve una consigna sola.
+
+En cada nivel conviene intentar antes de mirar la ayuda y comprobar el resultado con el método inverso antes de ir al capítulo 6.[^2]
 
 > **Figura:** escalera de ayudas de la práctica guiada, con la consigna real de cada nivel.
 
@@ -89,17 +97,16 @@ La parte entera es 0. La fracción se convierte multiplicando por 2 y restando e
 
 > **Figura:** multiplicaciones sucesivas de 0,0001 por 2, con los últimos pasos por completar.
 
-```text
-Paso   Fracción    × 2        Dígito
-   1   0,0001      0,0002     0
-   2   0,0002      0,0004     0
-   3   0,0004      0,0008     0
-   4   0,0008      0,0016     0
-5 a 13 los productos siguen duplicándose y todos son menores que 1: nueve dígitos 0
-  14   0,8192      1,6384     1        ← el primer 1
-  15   ?           ?          ?
-  16   ?           ?          ?
-```
+| Paso | Fracción | × 2 | Dígito |
+|---|---|---|---|
+| 1 | 0,0001 | 0,0002 | 0 |
+| 2 | 0,0002 | 0,0004 | 0 |
+| 3 | 0,0004 | 0,0008 | 0 |
+| 4 | 0,0008 | 0,0016 | 0 |
+| 5 a 13 | los productos siguen duplicándose | y todos son menores que 1 | nueve dígitos 0 |
+| 14 | 0,8192 | 1,6384 | 1 ← el primer 1 |
+| 15 | ? | ? | ? |
+| 16 | ? | ? | ? |
 
 - **Pista 1:** la fracción del paso 15 es lo que queda de `1,6384` después de restar el dígito.
 - **Pista 2:** la letra no fija cantidad de cifras; con 16 cifras alcanza, como hace el docente en el video.
@@ -144,7 +151,13 @@ Con este recorrido terminan las ayudas: el resto de los ejercicios del capítulo
 
 # Capítulo 3 · Autoevaluación
 
-Para recuperar de memoria hay que cerrar el módulo, contestar por escrito cada pregunta sin mirar y recién después comparar con la respuesta del capítulo 6, anotando qué faltó o qué estaba mal. Si una respuesta no sale, se vuelve al tema y la pregunta se repite más tarde, antes de seguir con ejercicios de cálculo.[^7]
+Para recuperar de memoria:
+
+1. Cerrá el módulo.
+2. Contestá por escrito cada pregunta, sin mirar.
+3. Recién después, compará con la respuesta del capítulo 6 y anotá qué faltó o qué estaba mal.
+
+Si una respuesta no sale, se vuelve al tema y la pregunta se repite más tarde, antes de seguir con ejercicios de cálculo.[^7]
 
 ## Pregunta 1
 
@@ -221,7 +234,15 @@ Solución: capítulo 6, Taller 0, "Cambio de base" 3).
 
 # Capítulo 4 · Ejercicios
 
-Acá hay solo la letra. Las soluciones están en el capítulo 6, en el mismo orden. Las letras se copiaron de los PDF (los subíndices se escriben con caracteres Unicode, ejemplo `64₁₀`). Las estrellas indican la dificultad: ★ un solo método; ★★ varios métodos o un criterio de parada; ★★★ razonamiento con incógnitas o demostración. **La dificultad es una estimación de este material**: no figura en las fuentes.
+Acá hay solo la letra. Las soluciones están en el capítulo 6, en el mismo orden. Las letras se copiaron de los PDF (los subíndices se escriben con caracteres Unicode, ejemplo `64₁₀`).
+
+Las estrellas indican la dificultad:
+
+- ★ un solo método;
+- ★★ varios métodos o un criterio de parada;
+- ★★★ razonamiento con incógnitas o demostración.
+
+**La dificultad es una estimación de este material**: no figura en las fuentes.
 
 ## Práctico 0 (2026)
 
@@ -229,7 +250,9 @@ Acá hay solo la letra. Las soluciones están en el capítulo 6, en el mismo ord
 
 > **Origen:** Práctico 0 (2026), pág. 1, "Preguntas teóricas"[^8]
 
-Dificultad: a) ★, b) ★★, c) ★★. Las letras completas están en el capítulo 3, preguntas 1, 2 y 3.
+Dificultad: a) ★, b) ★★, c) ★★.
+
+Las letras completas están en el capítulo 3, preguntas 1, 2 y 3.
 
 ### Ejercicio 1 ★
 
@@ -356,23 +379,33 @@ El Taller 0 no trae solución. Los ítems se nombran "Aritmética 1)…" y "Camb
 
 Las operaciones entre números de base b se llevan a cabo conforme con las tablas de adición y multiplicación correspondientes a dicha base. Construir las tablas de adición y multiplicación para la base 5.
 
-> **Figura:** tablas de adición y multiplicación de base 5, vacías, como en la letra.
+> **Figura:** tabla de adición de base 5, vacía, como en la letra.
 
-```text
-+ | 0 1 2 3 4        × | 0 1 2 3 4
---+----------        --+----------
-0 |                  0 |
-1 |                  1 |
-2 |                  2 |
-3 |                  3 |
-4 |                  4 |
-```
+| + | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| 0 |  |  |  |  |  |
+| 1 |  |  |  |  |  |
+| 2 |  |  |  |  |  |
+| 3 |  |  |  |  |  |
+| 4 |  |  |  |  |  |
+
+> **Figura:** tabla de multiplicación de base 5, vacía, como en la letra.
+
+| × | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| 0 |  |  |  |  |  |
+| 1 |  |  |  |  |  |
+| 2 |  |  |  |  |  |
+| 3 |  |  |  |  |  |
+| 4 |  |  |  |  |  |
 
 ### Aritmética 2)
 
 > **Origen:** Taller 0, "Aritmética de base b", 2) · pág. 1
 
-Dificultad: (a) ★, (b) ★, (c) ★★. Utilizando aritmética de base 5 realizar las siguientes operaciones:
+Dificultad: (a) ★, (b) ★, (c) ★★.
+
+Utilizando aritmética de base 5 realizar las siguientes operaciones:
 
 - (a) 143₅ + 124₅
 - (b) 343₅ × 124₅
@@ -427,7 +460,9 @@ Se desea convertir la fracción 0,333333...₁₀ (periódico) a base 3:
 
 > **Origen:** Taller 0, "Cambio de base", 4) · pág. 2
 
-Dificultad: (a) ★★, (b) ★, (c) ★. Casos especiales de cambio de base:
+Dificultad: (a) ★★, (b) ★, (c) ★.
+
+Casos especiales de cambio de base:
 
 - (a) Proponga un método para convertir números de base b a base bᵏ y viceversa.
 - (b) Convierta 1233210₄ a base 16.
@@ -469,64 +504,75 @@ El PDF imprime el número del ítem b) como `1526` con el subíndice 6 pegado; l
 
 ## Libros
 
-Se copia la letra en inglés. Los libros usan punto decimal; el curso admite coma o punto.
+Las letras de los libros están **traducidas del inglés**, con los términos de las Notas y de los exámenes (base, dígito, parte entera, parte fraccionaria, representación). La traducción es de este material; el original está en la fuente indicada en cada ejercicio. Los libros usan punto decimal; acá se escribe con coma, y el curso admite las dos.
 
 ### Mano, Problems 3-1 a 3-4 ★
 
 > **Origen:** Mano, *Computer System Architecture*, 3.ª ed., Cap. 3, Problems 3-1 a 3-4 · impresa 90 (PDF 109)[^14]
 
-- **3-1.** Convert the following binary numbers to decimal: 101110; 1110101; and 110110100.
-- **3-2.** Convert the following numbers with the indicated bases to decimal: (12121)₃; (4310)₅; (50)₇; and (198)₁₂.
-- **3-3.** Convert the following decimal numbers to binary: 1231; 673; and 1998.
-- **3-4.** Convert the following decimal numbers to the bases indicated. a. 7562 to octal b. 1938 to hexadecimal c. 175 to binary
+- **3-1.** Convertir a decimal los siguientes números binarios: 101110; 1110101 y 110110100.
+- **3-2.** Convertir a decimal los siguientes números, en las bases indicadas: (12121)₃; (4310)₅; (50)₇ y (198)₁₂.
+- **3-3.** Convertir a binario los siguientes números decimales: 1231; 673 y 1998.
+- **3-4.** Convertir los siguientes números decimales a las bases indicadas:
+  - a) 7562 a octal;
+  - b) 1938 a hexadecimal;
+  - c) 175 a binario.
 
 ### Mano, Problem 3-5 ★
 
 > **Origen:** Mano, Cap. 3, Problem 3-5 · impresa 90 (PDF 109)
 
-- **3-5.** Convert the hexadecimal number F3A7C2 to binary and octal.
+- **3-5.** Convertir el número hexadecimal F3A7C2 a binario y a octal.
 
 ### Mano, Problem 3-6 ★★★
 
 > **Origen:** Mano, Cap. 3, Problem 3-6 · impresa 90 (PDF 109)
 
-- **3-6.** What is the radix of the numbers if the solution to the quadratic equation x² − 10x + 31 = 0 is x = 5 and x = 8?
+- **3-6.** ¿Cuál es la base de los números si las soluciones de la ecuación cuadrática x² − 10x + 31 = 0 son x = 5 y x = 8?
 
 ### Stallings, Problems 19.1 y 19.4 ★
 
 > **Origen:** Stallings, *Computer Organization and Architecture*, 8.ª ed., Cap. 19, Problems 19.1 y 19.4 · PDF 770, impresa 19-8[^15]
 
-- **19.1** Convert the following binary numbers to their decimal equivalents: a. 001100 b. 000011 c. 011100 d. 111100 e. 101010
-- **19.4** Convert the following decimal numbers to their binary equivalents: a. 34.75 b. 25.25 c. 27.1875
+- **19.1** Convertir a su equivalente decimal los siguientes números binarios:
+  - a) 001100;
+  - b) 000011;
+  - c) 011100;
+  - d) 111100;
+  - e) 101010.
+- **19.4** Convertir a su equivalente binario los siguientes números decimales:
+  - a) 34,75;
+  - b) 25,25;
+  - c) 27,1875.
 
 ### Stallings, Problem 19.12 ★★★
 
 > **Origen:** Stallings, 8.ª ed., Cap. 19, Problem 19.12 · PDF 770, impresa 19-8
 
-- **19.12** Prove that every real number with a terminating binary representation (finite number of digits to the right of the binary point) also has a terminating decimal representation (finite number of digits to the right of the decimal point).
+- **19.12** Demostrar que todo número real con una representación binaria finita (una cantidad finita de dígitos a la derecha de la coma binaria) también tiene una representación decimal finita (una cantidad finita de dígitos a la derecha de la coma decimal).
 
 ### Stallings, Problem 19.15 ★★
 
 > **Origen:** Stallings, 8.ª ed., Cap. 19, Problem 19.15 · PDF 770, impresa 19-8
 
-- **19.15** What generalizations can you draw about converting a number from one base to a power of that base, e.g., from base 3 to base 9 (3²) or from base 2 to base 4 (2²) or base 8 (2³)?
+- **19.15** ¿Qué generalizaciones se pueden hacer sobre la conversión de un número de una base a una potencia de esa base? Por ejemplo, de base 3 a base 9 (3²), o de base 2 a base 4 (2²) o a base 8 (2³).
 
 ### Bryant, Practice Problem 2.1 ★
 
 > **Origen:** Bryant y O'Hallaron, *Computer Systems: A Programmer's Perspective*, 3.ª ed., sec. 2.1.1, Practice Problem 2.1 · impresa 73 (PDF 66)[^16]
 
-Perform the following number conversions:
+Realizar las siguientes conversiones:
 
-- A. 0x25B9D2 to binary
-- B. binary 1010111001001001 to hexadecimal
-- C. 0xA8B3D to binary
-- D. binary 1100100010110110010110 to hexadecimal
+- A. 0x25B9D2 a binario.
+- B. El binario 1010111001001001 a hexadecimal.
+- C. 0xA8B3D a binario.
+- D. El binario 1100100010110110010110 a hexadecimal.
 
 ### Bryant, Practice Problem 2.4 ★
 
 > **Origen:** Bryant y O'Hallaron, 3.ª ed., sec. 2.1.1, Practice Problem 2.4 · impresa 75 (PDF 68)
 
-Without converting the numbers to decimal or binary, try to solve the following arithmetic problems, giving the answers in hexadecimal. Hint: Just modify the methods you use for performing decimal addition and subtraction to use base 16.
+Sin convertir los números a decimal ni a binario, resolver las siguientes operaciones y dar las respuestas en hexadecimal. Pista: alcanza con adaptar a la base 16 los métodos que se usan para sumar y restar en decimal.
 
 - A. 0x605c + 0x5 =
 - B. 0x605c − 0x20 =
@@ -565,7 +611,15 @@ Después de resolver, se compara con la solución oficial y, para cada error, se
 
 # Capítulo 6 · Soluciones
 
-Cada solución lleva su tipo: **(a) oficial**, **(b) OpenFING** o **(c) propia verificada**. El material de estudiantes no se usó como solución. Las presentaciones de práctico `PRES25` (págs. 19–22) y `PRES23` (págs. 11–12) muestran solo la letra de los ítems que se hacen en clase (Ej. 1 b), 2 d), 2 e), 3 a), 4 a), 4 b), 5 a) y 7), sin desarrollo ni resultado; por eso ningún ítem del práctico es "(a) oficial".
+Cada solución lleva su tipo:
+
+- **(a) oficial**: del archivo de solución del curso;
+- **(b) OpenFING**: del video de la clase;
+- **(c) propia verificada**: elaborada y verificada acá.
+
+El material de estudiantes no se usó como solución.
+
+Las presentaciones de práctico `PRES25` (págs. 19–22) y `PRES23` (págs. 11–12) muestran solo la letra de los ítems que se hacen en clase (Ej. 1 b), 2 d), 2 e), 3 a), 4 a), 4 b), 5 a) y 7), sin desarrollo ni resultado; por eso ningún ítem del práctico es "(a) oficial".
 
 ## Práctico 0 (2026), preguntas teóricas
 
@@ -661,31 +715,34 @@ La transcripción automática del video tiene errores de números (por ejemplo, 
 
 > **Figura:** multiplicaciones sucesivas de 0,16 en base 2 y en base 16.
 
-```text
-BASE 2   (parte entera: 16 = 2⁴ = 10000₂)
+**Base 2** (parte entera: `16 = 2⁴ = 10000₂`)
 
-0,16 × 2 = 0,32   → 0        residuos: 0,32 · 0,64 · 0,28 · 0,56 · 0,12 · 0,24
-                                         · 0,48 · 0,96 · 0,92
-0,32 × 2 = 0,64   → 0
-0,64 × 2 = 1,28   → 1
-0,28 × 2 = 0,56   → 0        El docente paró en 9 cifras ("número razonable"):
-0,56 × 2 = 1,12   → 1
-0,12 × 2 = 0,24   → 0            16,16 ≈ 10000,001010001₂
-0,24 × 2 = 0,48   → 0
-0,48 × 2 = 0,96   → 0
-0,96 × 2 = 1,92   → 1
+| Paso | Cuenta | Dígito |
+|---|---|---|
+| 1 | 0,16 × 2 = 0,32 | 0 |
+| 2 | 0,32 × 2 = 0,64 | 0 |
+| 3 | 0,64 × 2 = 1,28 | 1 |
+| 4 | 0,28 × 2 = 0,56 | 0 |
+| 5 | 0,56 × 2 = 1,12 | 1 |
+| 6 | 0,12 × 2 = 0,24 | 0 |
+| 7 | 0,24 × 2 = 0,48 | 0 |
+| 8 | 0,48 × 2 = 0,96 | 0 |
+| 9 | 0,96 × 2 = 1,92 | 1 |
 
-BASE 16  (parte entera: 16 = 1·16¹ + 0·16⁰ = 10₁₆)
+El docente paró en 9 cifras ("número razonable"): `16,16 ≈ 10000,001010001₂`. Los residuos fueron `0,32 · 0,64 · 0,28 · 0,56 · 0,12 · 0,24 · 0,48 · 0,96 · 0,92`.
 
-0,16 × 16 = 2,56   → 2
-0,56 × 16 = 8,96   → 8
-0,96 × 16 = 15,36  → F (15)
-0,36 × 16 = 5,76   → 5
-0,76 × 16 = 12,16  → C (12)
-0,16 × 16 ...      ← el residuo 0,16 ya apareció: el período es 28F5C
+**Base 16** (parte entera: `16 = 1·16¹ + 0·16⁰ = 10₁₆`)
 
-                      16,16 = 10,28F5C̄₁₆   (rayita sobre 28F5C)
-```
+| Paso | Cuenta | Dígito |
+|---|---|---|
+| 1 | 0,16 × 16 = 2,56 | 2 |
+| 2 | 0,56 × 16 = 8,96 | 8 |
+| 3 | 0,96 × 16 = 15,36 | F (15) |
+| 4 | 0,36 × 16 = 5,76 | 5 |
+| 5 | 0,76 × 16 = 12,16 | C (12) |
+| 6 | 0,16 × 16 … | ← el residuo 0,16 ya apareció: el período es 28F5C |
+
+Resultado: `16,16 = 10,28F5C̄₁₆` (rayita sobre 28F5C).
 
 Control: los 9 productos de base 2 son `0,32 0,64 1,28 0,56 1,12 0,24 0,48 0,96 1,92`; los 5 de base 16 son `2,56 8,96 15,36 5,76 12,16`. En base 2, `0,16` también es periódico y el período (20 cifras, `00101000111101011100`) empieza en la primera cifra; el video paró antes de verlo.
 
@@ -798,17 +855,25 @@ Ninguno de los ítems del Taller 0 tiene solución en el curso: todas las soluci
 
 Tablas de la base 5 (la letra pide completarlas):
 
-> **Figura:** tablas de adición y multiplicación de base 5, completas.
+> **Figura:** tabla de adición de base 5, completa.
 
-```text
-+ | 0  1  2  3  4          × | 0  1  2  3  4
---+---------------         --+---------------
-0 | 0  1  2  3  4          0 | 0  0  0  0  0
-1 | 1  2  3  4  10         1 | 0  1  2  3  4
-2 | 2  3  4  10 11         2 | 0  2  4  11 13
-3 | 3  4  10 11 12         3 | 0  3  11 14 22
-4 | 4  10 11 12 13         4 | 0  4  13 22 31
-```
+| + | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| 0 | 0 | 1 | 2 | 3 | 4 |
+| 1 | 1 | 2 | 3 | 4 | 10 |
+| 2 | 2 | 3 | 4 | 10 | 11 |
+| 3 | 3 | 4 | 10 | 11 | 12 |
+| 4 | 4 | 10 | 11 | 12 | 13 |
+
+> **Figura:** tabla de multiplicación de base 5, completa.
+
+| × | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 2 | 3 | 4 |
+| 2 | 0 | 2 | 4 | 11 | 13 |
+| 3 | 0 | 3 | 11 | 14 | 22 |
+| 4 | 0 | 4 | 13 | 22 | 31 |
 
 ### Aritmética 2) — **(c) propia verificada**
 
@@ -944,7 +1009,7 @@ El PDF trae los problemas sin solución.[^29]
 | 3-3 | `1231 = 10011001111₂`; `673 = 1010100001₂`; `1998 = 11111001110₂` | divisiones entre 2 |
 | 3-4 | a) `7562 = 16612₈`; b) `1938 = 792₁₆`; c) `175 = 10101111₂` | divisiones entre 8, 16 y 2 |
 | 3-5 | `F3A7C2 = 111100111010011111000010₂ = 74723702₈` | cada dígito hex a 4 bits; luego grupos de 3 bits |
-| 3-6 | **radix `r = 13`** | En base r, `10 = r` y `31 = 3r + 1`. Para `x² − r·x + (3r+1) = 0` la suma de las raíces es `r` y el producto es `3r + 1`: `5 + 8 = 13` y `5·8 = 40 = 3·13 + 1` |
+| 3-6 | **base `r = 13`** | En base r, `10 = r` y `31 = 3r + 1`. Para `x² − r·x + (3r+1) = 0` la suma de las raíces es `r` y el producto es `3r + 1`: `5 + 8 = 13` y `5·8 = 40 = 3·13 + 1` |
 
 ### Stallings, Cap. 19 — **(c) propia verificada**
 
