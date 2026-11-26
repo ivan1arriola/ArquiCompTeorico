@@ -174,11 +174,54 @@ def partir_parrafos(texto, maximo=48):
     return "\n".join(salida)
 
 
+def barras(texto):
+    """Pasa la notación con apóstrofo (a', (a+b)', x1'') a HTML con barra encima (span.neg)."""
+    from html import escape as esc
+    pila = [[]]          # cada nivel: lista de (es_atomo, html)
+    i = 0
+    while i < len(texto):
+        ch = texto[i]
+        if ch == "(":
+            pila.append([])
+        elif ch == ")" and len(pila) > 1:
+            dentro = "".join(h for _, h in pila.pop())
+            pila[-1].append((True, f"({dentro})"))
+        elif ch in "'’":
+            nivel = pila[-1]
+            if nivel and nivel[-1][0]:
+                nivel[-1] = (True, f'<span class="neg">{nivel[-1][1]}</span>')
+            else:
+                nivel.append((False, esc(ch)))
+        elif ch.isalpha():
+            j = i + 1
+            while j < len(texto) and (texto[j].isdigit() or texto[j] in "₀₁₂₃₄₅₆₇₈₉"):
+                j += 1
+            pila[-1].append((True, esc(texto[i:j])))
+            i = j
+            continue
+        else:
+            pila[-1].append((False, esc(ch)))
+        i += 1
+    while len(pila) > 1:
+        dentro = "".join(h for _, h in pila.pop())
+        pila[-1].append((False, "(" + dentro))
+    return "".join(h for _, h in pila[0])
+
+
 def convertir(md_path, html_path):
     meta, texto = leer(md_path)
     texto = partir_parrafos(texto)
     md = MarkdownIt("commonmark", {"html": True}).enable("table").use(footnote_plugin)
     cuerpo = BeautifulSoup(md.render(texto), "html.parser")
+
+    # Complementos con barra (módulos de lógica, front matter `barras: "si"`): en el código en línea
+    # y en los bloques ```bool, `a'` se imprime como a con barra y `(a+b)'` con la barra sobre todo.
+    if meta.get("barras") == "si":
+        for code in cuerpo.find_all("code"):
+            if code.parent.name != "pre" and "'" in code.get_text():
+                texto_code = code.get_text()
+                code.clear()
+                code.append(BeautifulSoup(barras(texto_code), "html.parser"))
 
     # Anclas de encabezados.
     vistos = {}
@@ -206,7 +249,10 @@ def convertir(md_path, html_path):
             code["class"] = f"language-{lenguaje}"
         else:
             pre["class"] = "cuenta"
-            code.unwrap()
+            if lenguaje == "bool" and meta.get("barras") == "si":
+                code.replace_with(BeautifulSoup(barras(code.get_text()), "html.parser"))
+            else:
+                code.unwrap()
             # Una cuenta larga achica solo su propio bloque para entrar en el ancho de la caja
             # (unos 440 pt útiles; cada carácter monoespaciado ocupa 0,6 em).
             largo = max((len(ln) for ln in pre.get_text().splitlines()), default=0)
