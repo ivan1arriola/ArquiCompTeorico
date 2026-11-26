@@ -91,7 +91,7 @@ Los 8 PDFs fueron generados en **Estilo v2** el **24/11/2026 (~22:15 UY)** a par
 - Git: repo local creado; remoto privado `https://github.com/ivan1arriola/ArquiCompTeorico`. `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023` es un **submódulo** (solo referencia, no se modifica).
 
 ### Agentes y reglas (`CLAUDE.md`)
-- Reparto de modelos: sesión principal **Opus** (revisa); `redactor` = **Sonnet** (escribe); `explorador` = **Haiku** (lee).
+- Reparto de modelos (Iván, 26/11/2026): leer con **Haiku** (`explorador`), escribir con **Sonnet** (`redactor`), analizar y mantener la calidad con **Opus** (sesión principal). `CLAUDE.md` actualizado.
 - Los prompts de delegación y las definiciones de los agentes van **en inglés**; el contenido del repo y las respuestas, en español rioplatense.
 
 ### Documentos rectores y bibliografía
@@ -139,10 +139,22 @@ Los 8 PDFs fueron generados en **Estilo v2** el **24/11/2026 (~22:15 UY)** a par
 | Elemento | Estado |
 |---|---|
 | Marco didáctico y documentos transversales | Versiones de integración preparadas para incorporar al repositorio local. |
-| Módulo 01 | Piloto v4 pendiente de auditoría, implementación, comprobaciones y revisión del usuario. |
+| Módulo 01 | **Piloto v4 implementado y auditado (26/11/2026)**, en revisión del usuario. Ver §8. |
 | Módulo 00 | Conservar su estado real; sin migración v4 en esta tarea. |
 | Módulos 02–15 | Pendientes de revisión según §6; no migrar en bloque. |
 | README de `Material_Estudio_Personalizado/` | No facilitado en esta revisión; comprobar y armonizar localmente cuando proceda. |
 | Scripts de verificación | Establecer ubicación permanente y recuperar los existentes si están disponibles; no se ejecutaron comprobaciones matemáticas de módulos en esta integración. |
 
 **No confundir preparación documental con ejecución:** esta revisión de los Markdown compartidos no modifica el repositorio local o remoto, no acredita una migración de módulos ni comprueba los PDF, las transcripciones, el código o las soluciones originales. Claude Code debe confirmar el estado real, ejecutar el piloto y registrar los resultados antes de marcarlo completo. Los puntos de auditoría del marco son cuestiones a comprobar, no correcciones ya efectuadas.
+
+---
+
+## 8. Piloto v4 del módulo 01 — 26/11/2026
+
+- `01_Sistemas_de_Numeracion.md` reescrito en v4 (estado "piloto v4 — en revisión del usuario"). Rúbrica: 68 → 93/100. Detalle en `Proyecto/Verificaciones/01_Sistemas_de_Numeracion/auditoria_final.md`.
+- Verificación: `verif_01_v4.py` (354 OK, 0 discrepancias) y `check_md_01.py` (0 fallas), con sus salidas, en la misma carpeta.
+- Fuente nueva: Examen diciembre 2023, Pregunta 1 a) (`solExAC202312-2.pdf`, pág. 1): suma binaria sin signo de 16 bits, con solución oficial. El ítem b) (complemento a 2) va al módulo 03.
+- El objetivo 3 (aritmética en base b) queda **parcial**: no hay ejercicios reales de resta, multiplicación ni división directas en base 2.
+- Para el módulo 03: errata de `Notas 03 v5` pág. 9 (74 = 01001010, 99 = 01100011) y Mano 3-15.
+- **PDF "libro"** (pedido de Iván: sin las anotaciones del `.md`, con ilustraciones, colores y buen uso del espacio): se genera desde el `.md` con `Herramientas/pdf/md_a_html.py` + `plantilla_libro.css` + `ilustraciones.py` (SVG calculados). Ver `Herramientas/pdf/COMPONENTES.md`. El PDF no se versiona; sí el HTML de `PDF/fuentes/`.
+- No se migraron 00 ni 02–15: esperan la revisión del piloto.

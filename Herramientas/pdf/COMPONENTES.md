@@ -11,6 +11,48 @@ node imprimir.mjs ../../PDF/fuentes/NN_Tema.html ../../PDF/NN_Tema.pdf
 
 `imprimir.mjs` colorea el código (`asm`, `c`), dibuja los diagramas Mermaid y numera las páginas.
 
+## Estilo "libro" (piloto v4, módulo 01)
+
+Desde el piloto v4 el HTML ya no se arma a mano: lo genera `md_a_html.py` a partir del `.md` y lo
+viste `plantilla_libro.css`. El PDF no muestra las anotaciones de maquetación del `.md`:
+
+- `> **Visual — tipo:** …` → `<figure>` numerada, con un epígrafe corto (se corta la parte que
+  explica cómo se elaboró el visual).
+- `> **Fuente (...):** …` → nota al pie del bloque (`span.fuente`), en gris y chica.
+- `> Verificado …` → sello verde de una línea (`span.sello`).
+- Docente, libro, no oficial, ⚑ preguntado → tarjetas de color con ícono.
+- El Anexo C (auditoría, verificaciones y faltantes) no se imprime: queda en el `.md`.
+- Las soluciones llevan insignias de color según su tipo: (a) oficial, (b) OpenFING, (c) propia.
+- En los diagramas Mermaid las decisiones `{"…"}` se dibujan como hexágonos para que el
+  diagrama no se achique.
+
+**Ilustraciones calculadas.** Un comentario `<!-- ilustracion: <tipo> <args> -->` dentro del
+bloque de un visual reemplaza su tabla o su bloque de texto por un SVG que `ilustraciones.py`
+calcula a partir de los datos (no se dibuja a mano, así que no puede discrepar de la cuenta):
+
+| Tipo | Ejemplo | Dibuja |
+|---|---|---|
+| `pesos` | `pesos 1011,11 2` | dígitos con su peso y su aporte |
+| `divisiones` | `divisiones 653 5` | escalera de divisiones con los restos y la lectura de abajo hacia arriba |
+| `multiplicaciones` | `multiplicaciones 0,61 2 5` | multiplicaciones sucesivas de la fracción |
+| `agrupacion` | `agrupacion 1101101110000110,10100011 4` | grupos de bits y su dígito en base 2ᵏ |
+| `suma` | `suma 1010110101101101 0110111100001100 2` | suma en columnas con la fila de acarreos |
+
+**Uso** (requiere `pip install markdown-it-py beautifulsoup4` y `npm ci` en esta carpeta):
+
+```text
+cd Herramientas/pdf
+python3 md_a_html.py ../../Material_Estudio_Personalizado/01_Sistemas_de_Numeracion.md ../../PDF/fuentes/01_Sistemas_de_Numeracion.html
+node imprimir.mjs ../../PDF/fuentes/01_Sistemas_de_Numeracion.html ../../PDF/01_Sistemas_de_Numeracion.pdf
+```
+
+`md_a_html.py` informa cuántas figuras, ilustraciones y enlaces rotos hay (tiene que dar 0 enlaces
+rotos). En Linux, la ruta del navegador se pasa con la variable `CHROME`
+(`CHROME=/ruta/a/chrome node imprimir.mjs …`); sin ella se usa el Chrome de Windows.
+
+Lo que sigue describe los componentes del estilo v3 (`plantilla.css`), que siguen vigentes para los
+módulos no migrados.
+
 ## Qué se traslada del `.md` y qué no
 
 - El texto, las tablas, el código, las citas y las fuentes pasan al HTML **sin cambiar el contenido**.

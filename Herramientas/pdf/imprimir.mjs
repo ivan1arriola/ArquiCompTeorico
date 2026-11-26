@@ -13,7 +13,8 @@ hljs.registerLanguage("asm", x86asm);
 hljs.registerLanguage("c", c);
 
 const require = createRequire(import.meta.url);
-const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+// Ruta del navegador: variable de entorno CHROME, o Chrome de Windows por defecto.
+const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 
 const [entrada, salida] = process.argv.slice(2);
 if (!entrada || !salida) {
@@ -21,7 +22,7 @@ if (!entrada || !salida) {
   process.exit(1);
 }
 
-const navegador = await puppeteer.launch({ executablePath: CHROME, headless: true });
+const navegador = await puppeteer.launch({ executablePath: CHROME, headless: true, args: process.env.CHROME ? ["--no-sandbox"] : [] });
 try {
   const pagina = await navegador.newPage();
   await pagina.goto(pathToFileURL(path.resolve(entrada)).href, { waitUntil: "load" });
@@ -52,7 +53,21 @@ try {
   if (await pagina.$("pre.mermaid")) {
     await pagina.addScriptTag({ path: require.resolve("mermaid/dist/mermaid.min.js") });
     await pagina.evaluate(async () => {
-      mermaid.initialize({ startOnLoad: false, theme: "neutral", fontFamily: "Segoe UI" });
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: "base",
+        fontFamily: "Inter, Segoe UI, Arial",
+        flowchart: { useMaxWidth: false, wrappingWidth: 240, nodeSpacing: 30, rankSpacing: 34, padding: 10 },
+        themeVariables: {
+          primaryColor: "#e8f0fa",
+          primaryBorderColor: "#1f5fa8",
+          primaryTextColor: "#1b2333",
+          lineColor: "#1f5fa8",
+          secondaryColor: "#e9f5ee",
+          tertiaryColor: "#fcf3e3",
+          fontSize: "13px",
+        },
+      });
       await mermaid.run({ querySelector: "pre.mermaid" });
     });
   }
@@ -62,7 +77,9 @@ try {
     printBackground: true,
     preferCSSPageSize: true,
     displayHeaderFooter: true,
-    headerTemplate: "<span></span>",
+    headerTemplate:
+      '<div style="width:100%;font-size:7.5pt;color:#8a94a6;text-align:right;' +
+      'padding-right:17mm;font-family:Inter,Segoe UI,Arial"><span class="title"></span></div>',
     footerTemplate:
       '<div style="width:100%;font-size:8pt;color:#5b6576;text-align:center;">' +
       '<span class="pageNumber"></span> / <span class="totalPages"></span></div>',

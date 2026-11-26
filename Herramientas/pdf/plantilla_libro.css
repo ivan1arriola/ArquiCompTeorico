@@ -1,0 +1,511 @@
+/* Plantilla "libro" del material de estudio (piloto v4).
+   La genera md_a_html.py y la imprime imprimir.mjs. A diferencia de plantilla.css (v3),
+   no muestra las anotaciones de maqueta del .md: los visuales llevan epígrafe corto, las
+   fuentes van como nota al pie del bloque y las verificaciones como sello. */
+
+@page {
+  size: A4;
+  margin: 19mm 17mm 20mm 17mm;
+}
+
+:root {
+  --tinta: #1b2333;
+  --suave: #5d6879;
+  --linea: #dbe1ea;
+  --papel: #ffffff;
+  --azul: #1f5fa8;
+  --azul-osc: #163f73;
+  --azul-claro: #e8f0fa;
+  --celeste: #3a9bd9;
+  --verde: #2e7d4f;
+  --verde-claro: #e9f5ee;
+  --violeta: #6c45a0;
+  --violeta-claro: #f1ebf8;
+  --ambar: #a8650d;
+  --ambar-claro: #fcf3e3;
+  --rojo: #b3261e;
+  --rojo-claro: #fcecea;
+  --gris-claro: #f5f7fa;
+}
+
+html {
+  font-family: "Charter", "Bitstream Charter", "Cambria", "Georgia", "DejaVu Serif", serif;
+  font-size: 10.6pt;
+  line-height: 1.58;
+  color: var(--tinta);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body {
+  margin: 0;
+}
+
+p {
+  margin: 0 0 0.7em;
+  text-align: justify;
+  hyphens: auto;
+  orphans: 3;
+  widows: 3;
+}
+
+a {
+  color: var(--azul);
+  text-decoration: none;
+}
+
+strong {
+  color: var(--azul-osc);
+}
+
+h1, h2, h3, h4, .portada, .etiqueta, figcaption, th, nav.indice, .sello, .fuente, .tipo {
+  font-family: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  break-after: avoid;
+  page-break-after: avoid;
+  text-align: left;
+}
+
+h2 {
+  font-size: 16pt;
+  font-weight: 700;
+  color: var(--azul-osc);
+  margin: 1.5em 0 0.6em;
+  padding: 0.25em 0 0.25em 0.6em;
+  border-left: 6px solid var(--azul);
+  background: linear-gradient(90deg, var(--azul-claro), transparent 70%);
+}
+
+h3 {
+  font-size: 12.5pt;
+  font-weight: 650;
+  color: var(--azul);
+  margin: 1.3em 0 0.45em;
+}
+
+h4 {
+  font-size: 11pt;
+  font-weight: 650;
+  color: var(--tinta);
+  margin: 1em 0 0.35em;
+}
+
+ul, ol {
+  margin: 0 0 0.8em;
+  padding-left: 1.3em;
+}
+
+li {
+  margin: 0.15em 0;
+}
+
+li::marker {
+  color: var(--azul);
+}
+
+/* ---------- Bloques que no se cortan ---------- */
+
+.bloque,
+figure,
+table,
+pre,
+.tarjeta,
+.sello {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* ---------- Portada ---------- */
+
+.portada {
+  position: relative;
+  height: 256mm;
+  box-sizing: border-box;
+  border-radius: 10px;
+  padding: 0 16mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 30mm;
+  color: #fff;
+  background: linear-gradient(160deg, #0f2d55 0%, #1f5fa8 55%, #3a9bd9 100%);
+  overflow: hidden;
+  break-after: page;
+  page-break-after: always;
+}
+
+.portada .arte {
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+}
+
+.portada .curso {
+  position: relative;
+  font-size: 10.5pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cfe3f7;
+}
+
+.portada .numero {
+  position: relative;
+  font-size: 96pt;
+  font-weight: 800;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.92);
+  margin-top: 6mm;
+}
+
+.portada h1 {
+  position: relative;
+  font-size: 32pt;
+  font-weight: 700;
+  margin: 0.15em 0 0.4em;
+  color: #fff;
+}
+
+.portada .bajada {
+  position: relative;
+  font-size: 12.5pt;
+  line-height: 1.5;
+  color: #e3eefa;
+  max-width: 150mm;
+  text-align: left;
+}
+
+.portada .datos {
+  position: relative;
+  margin-top: 14mm;
+  font-size: 9pt;
+  color: #cfe3f7;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  padding-top: 4mm;
+}
+
+/* ---------- Aperturas de parte ---------- */
+
+section.parte {
+  break-before: page;
+  page-break-before: always;
+}
+
+section.parte > h1 {
+  font-size: 26pt;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 1.2em;
+  padding: 16mm 10mm 10mm;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--azul-osc), var(--azul) 60%, var(--celeste));
+  letter-spacing: 0.01em;
+}
+
+section.parte#apertura > h2:first-child {
+  margin-top: 0;
+}
+
+/* ---------- Índices ---------- */
+
+nav.indice {
+  break-inside: avoid;
+  background: var(--gris-claro);
+  border-radius: 6px;
+  padding: 0.8em 1.1em;
+  margin: 0 0 1.4em;
+  font-size: 9.8pt;
+}
+
+nav.indice ul,
+nav.indice ol {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+nav.indice > ul > li {
+  margin: 0.35em 0;
+  font-weight: 600;
+}
+
+nav.indice li li {
+  padding-left: 1.2em;
+  font-weight: 400;
+  margin: 0.12em 0;
+}
+
+nav.indice a {
+  color: var(--tinta);
+}
+
+/* ---------- Tarjetas de origen ---------- */
+
+.tarjeta {
+  margin: 1em 0;
+  padding: 0.75em 1em 0.75em 1em;
+  border-radius: 6px;
+  background: var(--gris-claro);
+  border: 1px solid var(--linea);
+  font-size: 9.9pt;
+}
+
+.tarjeta .etiqueta {
+  display: block;
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 0.35em;
+  color: var(--suave);
+}
+
+.tarjeta p:last-child {
+  margin-bottom: 0;
+}
+
+.tarjeta.docente {
+  background: var(--verde-claro);
+  border-color: #cfe6d8;
+}
+
+.tarjeta.docente .etiqueta {
+  color: var(--verde);
+}
+
+.tarjeta.docente .etiqueta::before {
+  content: "🎓  ";
+}
+
+.tarjeta.libro {
+  background: var(--violeta-claro);
+  border-color: #e0d4ef;
+}
+
+.tarjeta.libro .etiqueta {
+  color: var(--violeta);
+}
+
+.tarjeta.libro .etiqueta::before {
+  content: "📘  ";
+}
+
+.tarjeta.no-oficial {
+  background: var(--ambar-claro);
+  border-color: #f0dfbf;
+}
+
+.tarjeta.no-oficial .etiqueta {
+  color: var(--ambar);
+}
+
+.tarjeta.no-oficial .etiqueta::before {
+  content: "✎  ";
+}
+
+.tarjeta.preguntado {
+  background: var(--rojo-claro);
+  border: 1px solid #f2c9c5;
+  border-left: 6px solid var(--rojo);
+}
+
+.tarjeta.preguntado .etiqueta {
+  color: var(--rojo);
+}
+
+.tarjeta.aviso {
+  background: #fff;
+  border: 1px dashed #c7cfdb;
+}
+
+/* Profundización: se distingue para poder saltearla en una primera lectura. */
+.profundizacion {
+  margin: 1.2em 0;
+  padding: 0.6em 1em 0.2em;
+  border-top: 2px dotted #b9c3d1;
+  border-bottom: 2px dotted #b9c3d1;
+}
+
+.profundizacion > :first-child::before {
+  content: "Profundización · ";
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: 8.2pt;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--suave);
+}
+
+/* ---------- Fuentes y sellos ---------- */
+
+.fuente {
+  display: block;
+  font-size: 7.8pt;
+  line-height: 1.35;
+  color: #7a8495;
+  margin: -0.2em 0 0.9em;
+  padding-left: 0.8em;
+  border-left: 2px solid var(--linea);
+  text-align: left;
+}
+
+.sello {
+  display: block;
+  font-size: 8pt;
+  color: var(--verde);
+  margin: -0.3em 0 0.9em;
+}
+
+.sello::before {
+  content: "✔ ";
+  font-weight: 700;
+}
+
+/* ---------- Figuras ---------- */
+
+figure {
+  margin: 1.2em 0;
+  text-align: center;
+}
+
+figure > table,
+figure > pre {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+figcaption {
+  font-size: 8.6pt;
+  color: var(--suave);
+  margin-top: 0.45em;
+  text-align: center;
+}
+
+figcaption .num {
+  font-weight: 700;
+  color: var(--azul);
+}
+
+pre.mermaid {
+  background: none;
+  border: 0;
+  text-align: center;
+  padding: 0;
+  white-space: normal;
+}
+
+/* Los flujos verticales largos se achican para no ocupar una página entera. */
+pre.mermaid svg {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 215mm;
+  width: auto;
+  height: auto;
+}
+
+svg.ilustracion {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Tablas ---------- */
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0.7em 0;
+  font-size: 9.2pt;
+  line-height: 1.4;
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 0.38em 0.65em;
+  vertical-align: top;
+  border-bottom: 1px solid var(--linea);
+  text-align: left;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+th {
+  background: var(--azul);
+  color: #fff;
+  font-weight: 600;
+  font-size: 8.8pt;
+}
+
+tbody tr:nth-child(even) td {
+  background: var(--gris-claro);
+}
+
+td code {
+  white-space: nowrap;
+}
+
+/* ---------- Código y cuentas ---------- */
+
+pre {
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 8.4pt;
+  line-height: 1.5;
+  background: #f7f9fc;
+  border: 1px solid var(--linea);
+  border-left: 4px solid var(--celeste);
+  border-radius: 4px;
+  padding: 0.75em 1em;
+  white-space: pre;
+  overflow: hidden;
+}
+
+pre.cuenta {
+  background: #fbfcfe;
+}
+
+code {
+  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  font-size: 88%;
+  color: #1d3f6e;
+}
+
+pre code {
+  color: inherit;
+}
+
+pre code.hljs {
+  background: transparent;
+  padding: 0;
+}
+
+/* ---------- Soluciones ---------- */
+
+.tipo {
+  display: inline-block;
+  font-size: 7.6pt;
+  font-weight: 700;
+  padding: 0.1em 0.55em;
+  border-radius: 999px;
+  color: #fff;
+  margin-left: 0.4em;
+  vertical-align: middle;
+  letter-spacing: 0.03em;
+}
+
+.tipo.oficial { background: var(--azul); }
+.tipo.openfing { background: var(--verde); }
+.tipo.propia { background: #6b7688; }
+.tipo.libro { background: var(--violeta); }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--linea);
+  margin: 1.5em 0;
+}
