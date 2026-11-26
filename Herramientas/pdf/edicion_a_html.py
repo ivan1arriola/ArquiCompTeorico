@@ -37,6 +37,99 @@ RECUADROS = [
 ]
 
 
+def enlazar_referencias(capitulos, salida):
+    """Convierte en enlaces las referencias a capítulos ("capítulo 8", "capítulos 3 y 6",
+    "cap. 4", celdas "2 · Práctica guiada") y, en "Solución: capítulo 6, <ejercicio>", el
+    ejercicio a su solución cuando el título del encabezado empieza igual."""
+    ids = {}
+    for cap in capitulos:
+        n = cap.find("div", class_="cap-num")
+        h1 = cap.find("h1")
+        if n is not None and h1 is not None:
+            ids[int(re.sub(r"\D", "", n.get_text()))] = (h1["id"], cap)
+
+    def norm(t):
+        t = re.sub(r"\s+", " ", t).strip().lower()
+        return re.sub(r"[^\wáéíóúñ ]+", "", t)
+
+    def enlace(num, texto):
+        a = salida.new_tag("a", href=f"#{ids[num][0]}")
+        a.string = texto
+        return a
+
+    patron = re.compile(r"((?:[Cc]apítulos?|[Cc]ap\.)\s+)(\d+)((?:\s*(?:,|y)\s*\d+)*)")
+    saltar = {"a", "pre", "code", "h1", "h2", "h3", "h4", "aside", "nav", "th", "figcaption", "sup"}
+    for cap in capitulos:
+        for t in list(cap.find_all(string=True)):
+            if isinstance(t, Comment) or any(p.name in saltar for p in t.parents):
+                continue
+            if not patron.search(t):
+                continue
+            partes, pos = [], 0
+            for m in patron.finditer(t):
+                n1 = int(m.group(2))
+                if n1 not in ids:
+                    continue
+                partes.append(NavigableString(t[pos:m.start()] + m.group(1)))
+                partes.append(enlace(n1, m.group(2)))
+                resto = m.group(3)
+                p2 = 0
+                for m2 in re.finditer(r"\d+", resto):
+                    n2 = int(m2.group())
+                    partes.append(NavigableString(resto[p2:m2.start()]))
+                    partes.append(enlace(n2, m2.group()) if n2 in ids else NavigableString(m2.group()))
+                    p2 = m2.end()
+                partes.append(NavigableString(resto[p2:]))
+                pos = m.end()
+            if not partes:
+                continue
+            partes.append(NavigableString(t[pos:]))
+            for x in partes:
+                t.insert_before(x)
+            t.extract()
+        # Celdas "N · Título" y columnas cuyo encabezado es "Capítulo": el número es el enlace.
+        for tabla in cap.find_all("table"):
+            cabeza = [th.get_text().strip().lower() for th in tabla.find_all("th")]
+            for fila in tabla.find_all("tr"):
+                for j, td in enumerate(fila.find_all("td")):
+                    txt = td.get_text().strip()
+                    m = re.match(r"^(\d+)\s*·\s*(.+)$", txt)
+                    if m and int(m.group(1)) in ids and not td.find("a"):
+                        td.clear()
+                        td.append(enlace(int(m.group(1)), txt))
+                    elif j < len(cabeza) and cabeza[j].startswith("cap") and not td.find("a"):
+                        nums = re.findall(r"\d+", txt)
+                        if nums and all(int(x) in ids for x in nums):
+                            td.clear()
+                            ult = 0
+                            for m3 in re.finditer(r"\d+|[^\d]+", txt):
+                                if m3.group().isdigit():
+                                    td.append(enlace(int(m3.group()), m3.group()))
+                                else:
+                                    td.append(NavigableString(m3.group()))
+    # "Solución: capítulo 6, <ejercicio>": se enlaza el ejercicio a su encabezado de solución.
+    if 6 in ids:
+        soluciones = [(norm(h.get_text()), h) for h in ids[6][1].find_all(["h2", "h3"])]
+        for cap in capitulos:
+            for p in cap.find_all("p"):
+                txt = p.get_text()
+                m = re.match(r"^Solución:\s*capítulo\s+6,\s*(.+?)\.\s*$", txt)
+                if not m:
+                    continue
+                candidatos = [norm(m.group(1)), norm(m.group(1).split(", ")[-1])]
+                for objetivo in candidatos:
+                    h = next((h for clave, h in soluciones if objetivo and clave.startswith(objetivo)), None)
+                    if h is not None:
+                        break
+                if h is not None:
+                    p.clear()
+                    p.append(NavigableString("Solución: "))
+                    a = salida.new_tag("a", href=f"#{h['id']}")
+                    a.string = f"capítulo 6, {m.group(1)}"
+                    p.append(a)
+                    p.append(NavigableString("."))
+
+
 def convertir(md_path, html_path):
     meta, texto = leer(md_path)
     md = MarkdownIt("commonmark", {"html": True}).enable("table").use(footnote_plugin)
@@ -210,6 +303,8 @@ def convertir(md_path, html_path):
         caja.append(ol)
         cap.append(caja)
 
+    enlazar_referencias(capitulos, salida)
+
     # Índice: capítulos (y conceptos en Aprender).
     nav = salida.new_tag("nav", attrs={"class": "indice"})
     tit = salida.new_tag("h2")
@@ -225,15 +320,24 @@ def convertir(md_path, html_path):
         a = salida.new_tag("a", href=f"#{h1['id']}")
         a.string = (num.get_text() + " · " if num else "") + h1.get_text()
         li.append(a)
-        subs = cap.find_all("h2")
-        if subs and len(subs) <= 12:
+        subs = cap.find_all(["h2", "h3"])
+        if subs:
             sub = salida.new_tag("ul")
-            for h2 in subs:
+            ultimo = None
+            for h in subs:
                 l2 = salida.new_tag("li")
-                a2 = salida.new_tag("a", href=f"#{h2['id']}")
-                a2.string = re.sub(r"\s+", " ", h2.get_text()).strip()
+                a2 = salida.new_tag("a", href=f"#{h['id']}")
+                a2.string = re.sub(r"\s+", " ", h.get_text()).strip()
                 l2.append(a2)
-                sub.append(l2)
+                if h.name == "h3" and ultimo is not None:
+                    # Los h3 (ejercicios, soluciones) cuelgan del h2 anterior.
+                    if ultimo.find("ul") is None:
+                        ultimo.append(salida.new_tag("ul"))
+                    ultimo.find("ul").append(l2)
+                else:
+                    sub.append(l2)
+                    if h.name == "h2":
+                        ultimo = l2
             li.append(sub)
         ol.append(li)
     nav.append(ol)

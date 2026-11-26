@@ -61,6 +61,9 @@ p {
 }
 
 a { color: var(--azul); text-decoration: none; }
+p a, td a, li a { text-decoration: underline; text-decoration-color: #b9cde6; text-underline-offset: 2px; }
+nav.indice a { text-decoration: none; }
+aside.fuentes a { text-decoration: none; }
 strong { color: var(--azul-osc); }
 
 h1, h2, h3, h4, .portada, .etiqueta, figcaption, th, nav.indice, .tipo, .cap-num, aside.fuentes,
@@ -156,7 +159,9 @@ nav.indice h2 { margin-top: 0; }
 nav.indice ol { list-style: none; padding: 0; }
 nav.indice > ol > li { margin: 0.45em 0; font-weight: 650; break-inside: avoid; }
 nav.indice ul { list-style: none; padding-left: 1.4em; margin: 0.2em 0 0; columns: 2; column-gap: 8mm; }
-nav.indice ul li { font-weight: 400; font-size: 9pt; margin: 0; break-inside: avoid; }
+nav.indice ul li { font-weight: 400; font-size: 10pt; margin: 0; break-inside: avoid; }
+nav.indice ul ul { columns: 1; padding-left: 1em; margin: 0 0 0.2em; }
+nav.indice ul ul li { font-size: 9pt; color: var(--suave); line-height: 1.35; }
 nav.indice a { color: var(--tinta); }
 
 /* ---------- Capítulos ---------- */
@@ -363,16 +368,3 @@ hr { border: 0; border-top: 1px solid var(--linea); margin: 1.6em 0; }
 body.practicar { font-size: 12pt; line-height: 1.65; }
 body.practicar pre { font-size: 10.6pt; }
 body.practicar table { font-size: 11pt; }
-
-/* Cuentas con renglones, como en un cuaderno: una línea suave bajo cada renglón. El alto del
-   renglón (line-height) y el de la trama (background-size) son el mismo, en em del bloque. */
-pre.cuenta {
-  line-height: 1.75em;
-  padding: 0.35em 1.05em 0.5em;
-  background-color: #fbfcfe;
-  background-image: linear-gradient(to bottom, transparent calc(1.75em - 1px), #d6e1ee calc(1.75em - 1px));
-  background-size: 100% 1.75em;
-  background-origin: content-box;
-  background-clip: content-box;
-  background-repeat: repeat-y;
-}
