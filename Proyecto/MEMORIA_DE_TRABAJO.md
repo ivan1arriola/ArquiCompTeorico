@@ -163,3 +163,6 @@ Los 8 PDFs fueron generados en **Estilo v2** el **24/11/2026 (~22:15 UY)** a par
 
 ## Muestra en Typst (26/11/2026)
 Prueba de motor alternativo pedida por Iván: `Herramientas/pdf/md_a_typst.py` + `compilar_typst.py` convierten el capítulo 1 de Aprender (hasta "Por qué las computadoras son binarias") a Typst; resultado en `PDF/prueba_typst/muestra.pdf` (4 págs.). Notas al pie reales, ilustración SVG calculada, cajas por tipo, tablas. La fuente variable no sirve en Typst: se generaron instancias estáticas en `tipografias/estaticas/`. El diagrama Mermaid de la muestra está dibujado a mano en la plantilla (Typst no lo renderiza). El HTML sigue siendo el motor vigente hasta que Iván decida.
+
+## Edición de estudio del módulo 02 (26/11/2026)
+Por pedido de Iván ("seguimos con html, genera la 02") se hizo la edición Aprender/Practicar del módulo 02 con el mismo formato que el 01: `PDF/ediciones/02_Codigos_y_errores/`, HTML en `PDF/fuentes/`, PDF en `PDF/`. Verificaciones en `Proyecto/Verificaciones/02_Codigos_y_errores/` (`verif_02.py` 50 OK, `check_ediciones_02.py` 127 OK). El `.md` v2 del módulo no se migró; ASCII/UTF-8 quedan para el 03. El motor de impresión sigue siendo HTML + Chrome: la muestra en Typst (`PDF/prueba_typst/`) no gustó.

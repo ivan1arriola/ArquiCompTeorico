@@ -1,0 +1,1348 @@
+<!doctype html>
+<html lang="es" data-escala="0.81">
+<head>
+  <meta charset="utf-8">
+  <title>02 · Códigos y Errores · Aprender</title>
+  <link rel="stylesheet" href="../../Herramientas/pdf/plantilla_estudio.css">
+</head>
+<body class="aprender">
+<div class="portada aprender">
+  <svg class="arte" viewBox="0 0 794 1123" preserveAspectRatio="xMidYMid slice" font-family="JetBrains Mono, monospace" font-size="18" fill="#ffffff"><text x="0" y="18">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="44">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="70">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="96">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text><text x="0" y="122">0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0</text><text x="0" y="148">0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1</text><text x="0" y="174">1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1</text><text x="0" y="200">1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0</text><text x="0" y="226">0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1</text><text x="0" y="252">1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1</text><text x="0" y="278">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="304">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="330">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="356">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text><text x="0" y="382">0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0</text><text x="0" y="408">0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1</text><text x="0" y="434">1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1</text><text x="0" y="460">1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0</text><text x="0" y="486">0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1</text><text x="0" y="512">1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1</text><text x="0" y="538">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="564">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="590">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="616">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text><text x="0" y="642">0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0</text><text x="0" y="668">0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1</text><text x="0" y="694">1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1</text><text x="0" y="720">1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0</text><text x="0" y="746">0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1</text><text x="0" y="772">1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1</text><text x="0" y="798">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="824">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="850">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="876">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text></svg>
+  <div class="curso">Arquitectura de Computadoras · Facultad de Ingeniería, UdelaR</div>
+  <div class="numero">02</div>
+  <h1>Códigos y Errores</h1>
+  <div class="edicion">Aprender</div>
+  <p class="bajada">Cómo se detectan y se corrigen errores en un código binario: redundancia, distancia, paridad, 2 de 5, Hamming, checksum y CRC.</p>
+  <div class="datos">Edición de estudio derivada del material verificado del módulo. Las fuentes exactas están en las notas al final de cada capítulo.</div>
+</div>
+<nav class="indice"><h2>Contenido</h2><ol><li><a href="#capítulo-0--antes-de-empezar">Capítulo 0 · Antes de empezar</a><ul><li><a href="#para-qué-sirve-este-tema">Para qué sirve este tema</a></li><li><a href="#qué-tenés-que-lograr">Qué tenés que lograr</a></li><li><a href="#qué-se-pregunta-en-los-exámenes">Qué se pregunta en los exámenes</a></li><li><a href="#qué-tenés-que-saber-de-antes">Qué tenés que saber de antes</a></li><li><a href="#el-mapa-del-módulo">El mapa del módulo</a></li></ul></li><li><a href="#capítulo-1--qué-es-un-código">Capítulo 1 · Qué es un código</a><ul><li><a href="#bit-palabra-y-byte">Bit, palabra y byte</a></li><li><a href="#los-medios-físicos-fallan">Los medios físicos fallan</a></li></ul></li><li><a href="#capítulo-2--redundancia">Capítulo 2 · Redundancia</a><ul><li><a href="#más-bits-que-objetos">Más bits que objetos</a></li></ul></li><li><a href="#capítulo-3--distancia">Capítulo 3 · Distancia</a><ul><li><a href="#contar-los-bits-que-cambian">Contar los bits que cambian</a></li><li><a href="#la-distancia-de-un-sistema-de-codificación">La distancia de un sistema de codificación</a></li></ul></li><li><a href="#capítulo-4--detectar-y-corregir">Capítulo 4 · Detectar y corregir</a><ul><li><a href="#esferas-alrededor-de-cada-palabra-válida">Esferas alrededor de cada palabra válida</a></li><li><a href="#las-dos-condiciones">Las dos condiciones</a></li></ul></li><li><a href="#capítulo-5--paridad">Capítulo 5 · Paridad</a><ul><li><a href="#un-bit-más-para-detectar">Un bit más para detectar</a></li><li><a href="#lo-que-la-paridad-no-ve">Lo que la paridad no ve</a></li></ul></li><li><a href="#capítulo-6--paridad-horizontal-y-vertical">Capítulo 6 · Paridad horizontal y vertical</a><ul><li><a href="#corregir-con-filas-y-columnas">Corregir con filas y columnas</a></li></ul></li><li><a href="#capítulo-7--el-código-2-de-5">Capítulo 7 · El código 2 de 5</a><ul><li><a href="#palabras-con-exactamente-dos-unos">Palabras con exactamente dos unos</a></li><li><a href="#por-qué-detecta-y-por-qué-no-corrige">Por qué detecta y por qué no corrige</a></li><li><a href="#código-de-barras-entrelazado-2-de-5">Código de barras Entrelazado 2 de 5</a></li></ul></li><li><a href="#capítulo-8--cuántos-bits-de-redundancia">Capítulo 8 · Cuántos bits de redundancia</a><ul><li><a href="#la-condición-2ᵖ--p--k--1">La condición 2ᵖ ≥ p + k + 1</a></li></ul></li><li><a href="#capítulo-9--código-de-hamming-74">Capítulo 9 · Código de Hamming (7,4)</a><ul><li><a href="#dónde-va-cada-bit">Dónde va cada bit</a></li><li><a href="#codificar">Codificar</a></li><li><a href="#decodificar-y-corregir">Decodificar y corregir</a></li><li><a href="#por-qué-es-de-distancia-3">Por qué es de distancia 3</a></li></ul></li><li><a href="#capítulo-10--hamming-con-paridad-global-secded">Capítulo 10 · Hamming con paridad global (SECDED)</a><ul><li><a href="#un-bit-más-y-la-distancia-sube-a-4">Un bit más y la distancia sube a 4</a></li><li><a href="#qué-es-secded">Qué es SECDED</a></li></ul></li><li><a href="#capítulo-11--checksum">Capítulo 11 · Checksum</a><ul><li><a href="#sumar-para-detectar-ráfagas">Sumar para detectar ráfagas</a></li></ul></li><li><a href="#capítulo-12--crc">Capítulo 12 · CRC</a><ul><li><a href="#división-de-polinomios">División de polinomios</a></li><li><a href="#qué-ráfagas-detecta">Qué ráfagas detecta</a></li></ul></li><li><a href="#capítulo-13--qué-mecanismo-uso">Capítulo 13 · ¿Qué mecanismo uso?</a><ul><li><a href="#según-el-patrón-de-fallas">Según el patrón de fallas</a></li><li><a href="#comparación">Comparación</a></li></ul></li><li><a href="#capítulo-14--ficha-de-repaso">Capítulo 14 · Ficha de repaso</a><ul><li><a href="#todo-en-una-página">Todo en una página</a></li><li><a href="#errores-críticos">Errores críticos</a></li></ul></li></ol></nav><section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-0--antes-de-empezar">0</a></div><h1 id="capítulo-0--antes-de-empezar">Antes de empezar</h1></header>
+<h2 id="para-qué-sirve-este-tema">Para qué sirve este tema</h2>
+<p>Los datos de una computadora viven en memorias, discos y cables, y esos medios físicos fallan. El tema responde una pregunta práctica: ¿cómo sé que el dato que leo es el que guardé, y cómo lo arreglo si cambió un bit?</p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"la integridad de la información está fuertemente vinculada a la posibilidad de que el sistema de codificación sea tolerante o sea capaz de manejar los errores" — Clase 03 (2014)<sup class="footnote-ref"><a href="#fn1" id="fnref1">1</a></sup></p>
+</div>
+<p>Las Notas aclaran de qué errores se trata: no son errores de la codificación de los objetos, sino los que aparecen cuando se los almacena o se los transmite.<sup class="footnote-ref"><a href="#fn2" id="fnref2">2</a></sup> La idea de fondo es una sola, agregar redundancia, y el resto del módulo son distintas formas de agregarla.</p>
+<table>
+<thead>
+<tr>
+<th>Dónde</th>
+<th>Qué se usa de este tema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Módulo 03, Representación interna de datos</td>
+<td>Las Notas dicen que el próximo capítulo estudia cómo se representan los datos como estructuras de bits; este tema es el puente.<sup class="footnote-ref"><a href="#fn3" id="fnref3">3</a></sup></td>
+</tr>
+<tr>
+<td>Módulo 06, Memorias</td>
+<td>Las memorias con ECC corrigen un bit fallado; los exámenes piden construir una ROM que calcule el código de Hamming (examen febrero 2012, pregunta 2 b) o la distancia de Hamming (examen diciembre 2025, problema 2).<sup class="footnote-ref"><a href="#fn4" id="fnref4">4</a></sup></td>
+</tr>
+</tbody>
+</table>
+<h2 id="qué-tenés-que-lograr">Qué tenés que lograr</h2>
+<p>Los objetivos oficiales del tema son de nivel [Familiaridad]. Dicho en llano, al terminar tenés que poder:<sup class="footnote-ref"><a href="#fn5" id="fnref5">5</a></sup></p>
+<ol>
+<li>Explicar qué es la distancia entre dos códigos y la distancia de un sistema de codificación (capítulo <a href="#capítulo-3--distancia">3</a>).</li>
+<li>Describir cómo trabajan los sistemas que detectan y corrigen errores (capítulos <a href="#capítulo-5--paridad">5</a> a 12).</li>
+<li>Decidir si un sistema detecta y/o corrige, y calcular cuántos bits de error puede detectar o corregir (capítulos <a href="#capítulo-4--detectar-y-corregir">4</a> y <a href="#capítulo-13--qué-mecanismo-uso">13</a>).</li>
+</ol>
+<h2 id="qué-se-pregunta-en-los-exámenes">Qué se pregunta en los exámenes</h2>
+<p>El tema se pregunta seguido y casi siempre en la parte de preguntas, no en los problemas largos. Estas son las preguntas reales de los últimos años; en Practicar están todas con su letra y su solución.<sup class="footnote-ref"><a href="#fn6" id="fnref6">6</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Examen o parcial</th>
+<th>Qué pide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parcial 2013, pregunta 1</td>
+<td>Cómo funciona el bit de paridad y si sirve en discos magnéticos.</td>
+</tr>
+<tr>
+<td>Parcial 2017, pregunta 1</td>
+<td>Dado un dígito BCD enviado con Hamming (7,4), averiguar cuál fue.</td>
+</tr>
+<tr>
+<td>Examen diciembre 2014, pregunta 2</td>
+<td>Qué sistemas corrigen errores; codificar <code>1001</code> en Hamming.</td>
+</tr>
+<tr>
+<td>Examen febrero 2016, pregunta 1</td>
+<td>Distancia, código de Hamming y cuántos bits corrige.</td>
+</tr>
+<tr>
+<td>Examen febrero 2018, pregunta 3</td>
+<td>Si la paridad horizontal+vertical de 6×6 corrige un error de un bit.</td>
+</tr>
+<tr>
+<td>Examen diciembre 2021, pregunta 2</td>
+<td>Decodificar tres paquetes Hamming dados en hexadecimal.</td>
+</tr>
+<tr>
+<td>Examen febrero 2024, pregunta 1</td>
+<td>Pasos para codificar y para decodificar con Hamming.</td>
+</tr>
+<tr>
+<td>Examen julio 2025, pregunta 2</td>
+<td>Qué es Hamming, si corrige un bit y codificar <code>01101010</code>.</td>
+</tr>
+<tr>
+<td>Examen julio 2026, pregunta 4</td>
+<td>Corregir una palabra Hamming (7,4) y decir cuántos errores detecta.</td>
+</tr>
+<tr>
+<td>Primer parcial 2026, pregunta 4</td>
+<td>Distancia de Hamming (7,4), de Hamming con paridad global y cuántos errores detecta.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="qué-tenés-que-saber-de-antes">Qué tenés que saber de antes</h2>
+<table>
+<thead>
+<tr>
+<th>Lo que ya sabés</th>
+<th>Para qué lo vas a usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un bit vale 0 o 1 y una tira de bits se escribe en base 2 (módulo 01)</td>
+<td>Todos los códigos de este módulo son tiras de bits.</td>
+</tr>
+<tr>
+<td>La operación XOR da 1 solo cuando sus dos entradas son distintas</td>
+<td>Es la herramienta de la distancia, la paridad y Hamming.</td>
+</tr>
+<tr>
+<td>Potencias de 2: <code>2⁴ = 16</code>, <code>2⁵ = 32</code>, <code>2⁶ = 64</code></td>
+<td>Cuentan cuántas palabras hay de cada largo.</td>
+</tr>
+<tr>
+<td>Una suma binaria en columnas con acarreo (módulo 01, capítulo <a href="#capítulo-8--cuántos-bits-de-redundancia">8</a>)</td>
+<td>La necesita el checksum.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="el-mapa-del-módulo">El mapa del módulo</h2>
+<figure><pre class="mermaid">flowchart TD
+    R["Redundancia:&lt;br/&gt;más bits que objetos"] --&gt; D["Distancia entre palabras"]
+    D --&gt; L["Detectar: e &lt; d&lt;br/&gt;Corregir: e &lt; d/2"]
+    L --&gt; P["Paridad&lt;br/&gt;(d = 2)"]
+    L --&gt; X["2 de 5&lt;br/&gt;(d = 2)"]
+    L --&gt; H["Hamming&lt;br/&gt;(d = 3)"]
+    H --&gt; S["Hamming + paridad global&lt;br/&gt;(d = 4, SECDED)"]
+    R --&gt; B["Errores en ráfaga:&lt;br/&gt;checksum y CRC"]
+</pre><figcaption><span class="num">Figura 1</span> mapa conceptual del módulo</figcaption></figure>
+
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn1" value="1"><p>Clase 03 (2014) p001 <code>00:00:18</code> (<code>Material_Curso/OpenFING/Teorico_2014/2014_clase_03_codigos_y_errores.md</code>). </p>
+</li><li class="footnote-item" id="fn2" value="2"><p><code>NOTAS02</code> pág. 2, sec. 2.1 (<code>Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf</code>): "No nos referiremos aquí a errores en la codificación de los objetos sino a los que aparecen cuando se manipula con ellos". </p>
+</li><li class="footnote-item" id="fn3" value="3"><p><code>NOTAS02</code> pág. 2, sec. 2.1. </p>
+</li><li class="footnote-item" id="fn4" value="4"><p><code>NOTAS02</code> pág. 5, sec. 2.4 (memorias ECC); <code>solExAC20120217.pdf</code> pág. 1, pregunta 2; <code>solExAC202512.pdf</code> pág. 1, problema 2 (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/</code>). Las dos se resuelven en el módulo de Memorias. </p>
+</li><li class="footnote-item" id="fn5" value="5"><p><code>Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.pdf</code>, pág. 1, bloque "Códigos y errores [Familiaridad]": [Comprender], [Recordar] y [Analizar]. </p>
+</li><li class="footnote-item" id="fn6" value="6"><p>Archivos y páginas en Practicar, capítulo 4. Las instrucciones de los exámenes dicen "No puede utilizar material ni calculadora" (por ejemplo <code>solExAC202607.pdf</code>, pág. 1). </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-1--qué-es-un-código">1</a></div><h1 id="capítulo-1--qué-es-un-código">Qué es un código</h1></header>
+<h2 id="bit-palabra-y-byte">Bit, palabra y byte</h2>
+<p>Todos los datos de una computadora se construyen con bits. Una sucesión ordenada de n bits se llama palabra de largo n, y si n vale 8 se llama byte.<sup class="footnote-ref"><a href="#fn7" id="fnref7">7</a></sup></p>
+<p>Las Notas usan la palabra <strong>código</strong> en dos sentidos que conviene separar:</p>
+<table>
+<thead>
+<tr>
+<th>Sentido</th>
+<th>Qué es</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Palabra de código</td>
+<td>Una tira binaria concreta</td>
+<td><code>10100</code></td>
+</tr>
+<tr>
+<td>Sistema de codificación</td>
+<td>El conjunto de palabras válidas y la regla que asigna cada objeto a una de ellas</td>
+<td>El código 2 de 5, que asigna a cada dígito decimal una palabra de 5 bits</td>
+</tr>
+</tbody>
+</table>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>Un sistema de codificación no usa necesariamente todas las tiras posibles. Las que no usa son las que después permiten darse cuenta de que algo falló.</p>
+</div>
+<p>El contexto alcanza para saber a cuál de los dos sentidos se refiere cada vez.<sup class="footnote-ref"><a href="#fn8" id="fnref8">8</a></sup></p>
+<h2 id="los-medios-físicos-fallan">Los medios físicos fallan</h2>
+<p>Guardar o transmitir un dato es usar memorias, discos o canales de comunicación, y ninguno está libre de errores. Detectar o corregir esos errores permite asegurar que un dato recuperado coincide con el almacenado, o que un dato recibido coincide con el enviado.<sup class="footnote-ref"><a href="#fn9" id="fnref9">9</a></sup></p>
+<p>Hoy el mismo principio aparece en muchos niveles de un sistema: memorias con ECC, unidades de estado sólido, enlaces Ethernet, buses como PCI Express y medios de almacenamiento. En todos se agrega redundancia para detectar o corregir alteraciones.<sup class="footnote-ref"><a href="#fn10" id="fnref10">10</a></sup></p>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>¿podés explicar con tus palabras la diferencia entre una palabra de código y un sistema de codificación?</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn7" value="7"><p><code>NOTAS02</code> pág. 2, sec. 2.1. </p>
+</li><li class="footnote-item" id="fn8" value="8"><p><code>NOTAS02</code> pág. 2, sec. 2.1. </p>
+</li><li class="footnote-item" id="fn9" value="9"><p><code>NOTAS02</code> pág. 2, sec. 2.1. </p>
+</li><li class="footnote-item" id="fn10" value="10"><p><code>NOTAS02</code> pág. 2, sec. 2.1. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-2--redundancia">2</a></div><h1 id="capítulo-2--redundancia">Redundancia</h1></header>
+<h2 id="más-bits-que-objetos">Más bits que objetos</h2>
+<p>Todos los sistemas que detectan o corrigen errores se basan en la misma idea: agregar información adicional, la redundancia, al código. Por eso, en todo sistema que detecta errores el número de objetos representados es siempre menor que el número de valores posibles del código binario.<sup class="footnote-ref"><a href="#fn11" id="fnref11">11</a></sup></p>
+<p>Veámoslo con el ejemplo de las Notas: hay 16 objetos para representar. Con 4 bits alcanza, porque <code>2⁴ = 16</code>.</p>
+<p>Pero entonces cada tira de 4 bits corresponde a un objeto válido, y si un bit se da vuelta el objeto A se transforma en el objeto B sin que haya forma de darse cuenta.<sup class="footnote-ref"><a href="#fn12" id="fnref12">12</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Bits del código</th>
+<th>Tiras posibles</th>
+<th>Tiras que representan objetos</th>
+<th>Tiras sobrantes</th>
+<th>¿Detecta un bit alterado?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>16</td>
+<td>16</td>
+<td>0</td>
+<td>No: toda alteración da otro objeto válido</td>
+</tr>
+<tr>
+<td>6</td>
+<td>64</td>
+<td>16</td>
+<td>48</td>
+<td>Sí, si las 16 válidas se eligen convenientemente</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 2</span> los mismos 16 objetos con 4 bits y con 6 bits</figcaption></figure>
+
+<p>Con 6 bits hay 64 valores posibles y solo 16 son objetos reales. Las otras tiras no representan nada: si llega una, se sabe que hubo un error.<sup class="footnote-ref"><a href="#fn13" id="fnref13">13</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>Detectar errores cuesta bits. Un código sin tiras sobrantes no puede detectar nada, porque cualquier tira que llegue parece válida.</p>
+</div>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>"elegir convenientemente" no significa elegir cualquiera. Cuáles 16 tiras de las 64 se usan es lo que decide cuántos errores se detectan; para medirlo hace falta la distancia (capítulo <a href="#capítulo-3--distancia">3</a>).<sup class="footnote-ref"><a href="#fn14" id="fnref14">14</a></sup></p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn11" value="11"><p><code>NOTAS02</code> pág. 3, sec. 2.2. </p>
+</li><li class="footnote-item" id="fn12" value="12"><p><code>NOTAS02</code> pág. 3, sec. 2.2. </p>
+</li><li class="footnote-item" id="fn13" value="13"><p><code>NOTAS02</code> pág. 3, sec. 2.2. </p>
+</li><li class="footnote-item" id="fn14" value="14"><p><code>NOTAS02</code> pág. 3, sec. 2.2: "Si elegimos convenientemente los códigos asociados a cada objeto estamos en condiciones de detectar errores producidos por el cambio de un bit". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-3--distancia">3</a></div><h1 id="capítulo-3--distancia">Distancia</h1></header>
+<h2 id="contar-los-bits-que-cambian">Contar los bits que cambian</h2>
+<p>La <strong>distancia</strong> entre dos palabras binarias de igual largo es la cantidad de posiciones en las que sus bits son diferentes. Se calcula haciendo XOR bit a bit y contando los unos del resultado.<sup class="footnote-ref"><a href="#fn15" id="fnref15">15</a></sup></p>
+<p>Ejemplo de las Notas, con <code>01101</code> y <code>10110</code>:<sup class="footnote-ref"><a href="#fn16" id="fnref16">16</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Posición</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>b</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>a XOR b</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 3</span> distancia entre <code>01101</code> y <code>10110</code>, posición por posición</figcaption></figure>
+
+<p>Hay cuatro unos en el resultado, así que la distancia entre las dos palabras es 4.</p>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p></p>
+<ol>
+<li>Alineá las dos palabras, que tienen que ser del mismo largo.</li>
+<li>Hacé XOR bit a bit: da 1 donde los bits difieren y 0 donde son iguales.</li>
+<li>Contá los unos. Esa cantidad es la distancia.</li>
+</ol>
+</div>
+<p>La distancia cumple tres propiedades, que las Notas no demuestran:<sup class="footnote-ref"><a href="#fn17" id="fnref17">17</a></sup></p>
+<ol>
+<li><code>d(a,b) = d(b,a)</code>.</li>
+<li><code>d(a,b) = 0</code> si y solo si <code>a = b</code>.</li>
+<li><code>d(a,b) + d(b,c) ≥ d(a,c)</code> (desigualdad triangular).</li>
+</ol>
+<h2 id="la-distancia-de-un-sistema-de-codificación">La distancia de un sistema de codificación</h2>
+<p>La <strong>distancia del código</strong> (o del sistema de codificación) es la mínima distancia que existe entre dos palabras válidas distintas.<sup class="footnote-ref"><a href="#fn18" id="fnref18">18</a></sup> Es un número que resume todo el sistema.</p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"para tener sistemas que sean capaces de manipular errores, tenemos que tener distancia como mínimo 2" — Clase 03 (2014)<sup class="footnote-ref"><a href="#fn19" id="fnref19">19</a></sup></p>
+</div>
+<p>El sentido es el que dice el docente: si basta con que falle un bit para pasar de un objeto válido a otro válido, el sistema no tolera ninguna falla. Por eso un código con todas las tiras posibles tiene distancia 1 y no detecta nada.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La distancia de un código es la <strong>mínima</strong> entre todos los pares de palabras válidas, no la distancia entre dos palabras cualesquiera. Un par muy alejado no mejora el sistema; manda el par más cercano.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Examen febrero 2016, pregunta 1 (primera parte): ¿qué se entiende por distancia entre dos representaciones binarias? Solución en Practicar, capítulo <a href="#capítulo-6--paridad-horizontal-y-vertical">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Sin mirar la tabla, volvé a calcular la distancia entre <code>01101</code> y <code>10110</code> y comprobá que da 4. ¿Por qué hace falta que las dos palabras tengan el mismo largo?</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn15" value="15"><p><code>NOTAS02</code> pág. 3, sec. 2.3. </p>
+</li><li class="footnote-item" id="fn16" value="16"><p><code>NOTAS02</code> pág. 3, sec. 2.3: "tienen una distancia 4 (cuatro)". </p>
+</li><li class="footnote-item" id="fn17" value="17"><p><code>NOTAS02</code> pág. 3, sec. 2.3. </p>
+</li><li class="footnote-item" id="fn18" value="18"><p><code>NOTAS02</code> pág. 4, sec. 2.3. </p>
+</li><li class="footnote-item" id="fn19" value="19"><p>Clase 03 (2014) p001 <code>00:00:18</code>. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-4--detectar-y-corregir">4</a></div><h1 id="capítulo-4--detectar-y-corregir">Detectar y corregir</h1></header>
+<h2 id="esferas-alrededor-de-cada-palabra-válida">Esferas alrededor de cada palabra válida</h2>
+<p>Sea un código de distancia d y dos palabras válidas A y B. Alrededor de cada una se arma el conjunto de tiras que se obtienen cambiando hasta e bits. Las Notas lo visualizan como esferas en un espacio de n dimensiones, siendo n la cantidad de bits.<sup class="footnote-ref"><a href="#fn20" id="fnref20">20</a></sup></p>
+<figure><pre class="cuenta" style="font-size: 9.1pt">        ( A )  &lt;────── d ──────&gt;  ( B )
+
+  Esferas que NO se tocan   →  detecta y además CORRIGE
+  Esferas que se tocan,
+  pero A no cae dentro de B →  solo DETECTA
+  A cae dentro de la esfera
+  de B                      →  un error puede dar otra palabra válida: no detecta
+</pre><figcaption><span class="num">Figura 4</span> las esferas de radio e alrededor de dos palabras válidas A y B</figcaption></figure>
+
+<ul>
+<li>Si las esferas no tienen puntos en común, una tira alterada se puede reconocer como perteneciente a una sola palabra válida: se detecta el error y además se puede corregir.</li>
+<li>Si las esferas se tocan pero la esfera de A no incluye a B, se puede detectar pero no corregir.</li>
+<li>Si la esfera de A incluye a B, un error puede convertir una palabra válida en otra válida y el error pasa inadvertido.<sup class="footnote-ref"><a href="#fn21" id="fnref21">21</a></sup></li>
+</ul>
+<h2 id="las-dos-condiciones">Las dos condiciones</h2>
+<p>De ahí salen las dos condiciones de las Notas:<sup class="footnote-ref"><a href="#fn22" id="fnref22">22</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Para…</th>
+<th>Hace falta</th>
+<th>Dicho de otra forma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Detectar hasta e errores</td>
+<td><code>e &lt; d</code></td>
+<td>se detectan hasta <code>d − 1</code> errores</td>
+</tr>
+<tr>
+<td>Corregir hasta e errores</td>
+<td><code>e &lt; d/2</code></td>
+<td>se corrigen hasta <code>⌊(d − 1)/2⌋</code> errores</td>
+</tr>
+</tbody>
+</table>
+<p>Por ejemplo, para corregir errores de hasta un bit hay que usar un código de distancia 3 por lo menos.<sup class="footnote-ref"><a href="#fn23" id="fnref23">23</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Distancia d</th>
+<th>Detecta hasta</th>
+<th>Corrige hasta</th>
+<th>Ejemplo del curso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>Código binario sin redundancia</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>Paridad, código 2 de 5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>Hamming (7,4)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>Hamming (7,4) con paridad global</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 5</span> qué logra cada distancia, calculado con las dos fórmulas</figcaption></figure>
+
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>Con distancia d se detectan <code>d − 1</code> errores y se corrigen <code>⌊(d − 1)/2⌋</code>. Detectar es más barato que corregir: para corregir un bit hace falta distancia 3, para detectarlo alcanza con 2.</p>
+</div>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>"detectar" y "corregir" son preguntas distintas y se contestan con fórmulas distintas. El examen de julio 2026 (pregunta 4 b) pregunta cuántos errores detecta Hamming (7,4) cuando se usa solo para detectar: la respuesta sale de <code>e &lt; d</code> con <code>d = 3</code>, o sea 2, y no de la cuenta de corregir (capítulo <a href="#capítulo-10--hamming-con-paridad-global-secded">10</a>).<sup class="footnote-ref"><a href="#fn24" id="fnref24">24</a></sup></p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Taller 1 (2026), ejercicio 2: con paridad simple, ¿cuántos errores detecta?, ¿cuántos corrige?, ¿cuál es su distancia? Solución en Practicar, capítulo <a href="#capítulo-6--paridad-horizontal-y-vertical">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>¿por qué un código de distancia 3 detecta 2 errores pero corrige solo 1? Contestá con las dos fórmulas.</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn20" value="20"><p><code>NOTAS02</code> pág. 4, sec. 2.3. </p>
+</li><li class="footnote-item" id="fn21" value="21"><p><code>NOTAS02</code> pág. 4, sec. 2.3: "Si los conjuntos tienen puntos en común no podremos corregir, pero si detectar errores, siempre y cuando dentro del conjunto de puntos asociado al valor A no se incluya al valor B". </p>
+</li><li class="footnote-item" id="fn22" value="22"><p><code>NOTAS02</code> pág. 4, sec. 2.3. La forma equivalente con <code>d − 1</code> y <code>⌊(d − 1)/2⌋</code> está en la misma página. </p>
+</li><li class="footnote-item" id="fn23" value="23"><p><code>NOTAS02</code> pág. 4, sec. 2.3: "para poder corregir errores de hasta un bit, hay que utilizar un código de distancia 3 por lo menos". </p>
+</li><li class="footnote-item" id="fn24" value="24"><p>Examen julio 2026, pregunta 4 b), y primer parcial 2026, pregunta 4 c). Ver el capítulo 10. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-5--paridad">5</a></div><h1 id="capítulo-5--paridad">Paridad</h1></header>
+<h2 id="un-bit-más-para-detectar">Un bit más para detectar</h2>
+<p>La paridad agrega a cada código de n bits un bit nuevo, calculado con los otros, para que la cantidad de unos del código completo sea par (<strong>paridad par</strong>) o impar (<strong>paridad impar</strong>).<sup class="footnote-ref"><a href="#fn25" id="fnref25">25</a></sup></p>
+<p>Con la operación XOR el bit se expresa así:<sup class="footnote-ref"><a href="#fn26" id="fnref26">26</a></sup></p>
+<pre class="cuenta" style="font-size: 9.1pt">P = b0 ⊕ b1 ⊕ … ⊕ bn           (paridad par)
+P = ( b0 ⊕ b1 ⊕ … ⊕ bn )'      (paridad impar)
+
+Al recuperar el código se evalúa (paridad par):
+  P ⊕ b0 ⊕ b1 ⊕ … ⊕ bn         0 → "no hubo error"      1 → "se detectó un error"
+</pre>
+<p>Dos filas de la letra del Taller de preparación 2024 sirven de ejemplo. <code>11010101</code> tiene cinco unos, así que con paridad par su bit de paridad vale 1 y el código completo tiene seis unos. <code>00110101</code> tiene cuatro unos, así que su bit de paridad vale 0.<sup class="footnote-ref"><a href="#fn27" id="fnref27">27</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>La paridad convierte un sistema de distancia 1 en uno de distancia 2: detecta un error de un bit y no puede corregirlo, porque no dice cuál bit falló.</p>
+</div>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"distancia 2 es capaz de detectar el error de un bit" — Clase 03 (2014)<sup class="footnote-ref"><a href="#fn28" id="fnref28">28</a></sup></p>
+</div>
+<h2 id="lo-que-la-paridad-no-ve">Lo que la paridad no ve</h2>
+<p>Aunque el bit recalculado coincida con el recibido, no se puede afirmar que no hubo error. Si cambian a la vez dos bits, o cualquier cantidad par, la paridad no lo reporta.<sup class="footnote-ref"><a href="#fn29" id="fnref29">29</a></sup></p>
+<p>Los sistemas con detección o corrección funcionan bien dentro de ciertos límites, si se cumplen dos hipótesis:<sup class="footnote-ref"><a href="#fn30" id="fnref30">30</a></sup></p>
+<ol>
+<li>La probabilidad de que falle un bit es baja.</li>
+<li>Las fallas de bits son independientes: que un bit falle no tiene relación con la falla de otro.</li>
+</ol>
+<p>Con esas hipótesis la probabilidad de que fallen dos bits a la vez es el cuadrado de la probabilidad de que falle uno, un valor muy bajo, y la paridad funciona bien.</p>
+<table>
+<thead>
+<tr>
+<th>Medio</th>
+<th>¿Se cumple la hipótesis de independencia?</th>
+<th>Qué conviene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memorias RAM de las computadoras modernas</td>
+<td>Sí</td>
+<td>Paridad, Hamming</td>
+</tr>
+<tr>
+<td>Almacenamiento en serie (discos magnéticos y ópticos)</td>
+<td>No: un bit fallado arrastra a su vecino</td>
+<td>Checksum, CRC</td>
+</tr>
+<tr>
+<td>Transmisión de datos en serie</td>
+<td>No</td>
+<td>Checksum, CRC</td>
+</tr>
+</tbody>
+</table>
+<p>En los medios seriales son especialmente relevantes los errores en ráfaga, varios bits contiguos alterados a la vez, para los cuales una sola paridad es insuficiente.<sup class="footnote-ref"><a href="#fn31" id="fnref31">31</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"los códigos de Hamming o la paridad son apropiados para sistemas de bancos de memoria" — Clase 03 (2014)<sup class="footnote-ref"><a href="#fn32" id="fnref32">32</a></sup></p>
+</div>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>"el bit de paridad coincide" no significa "no hubo error". Significa que no se detectó ninguno, que no es lo mismo cuando fallan dos bits.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Parcial 2013, pregunta 1: explicá cómo funciona el bit de paridad y si es apropiado en discos magnéticos. Solución en Practicar, capítulo <a href="#capítulo-6--paridad-horizontal-y-vertical">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Si el bit de paridad recalculado coincide con el recibido, ¿se puede asegurar que no hubo errores? ¿Por qué?</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn25" value="25"><p><code>NOTAS02</code> pág. 5, sec. 2.5. </p>
+</li><li class="footnote-item" id="fn26" value="26"><p><code>NOTAS02</code> pág. 6, sec. 2.5. </p>
+</li><li class="footnote-item" id="fn27" value="27"><p>Taller 110,1 (preparación del primer parcial, 2024), problema 2, pág. 2 (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparacion_Primer_Parcial.pdf</code>): filas <code>11010101</code> con bit de paridad <code>1</code> y <code>00110101</code> con bit de paridad <code>0</code>. </p>
+</li><li class="footnote-item" id="fn28" value="28"><p>Clase 03 (2014) p002 <code>00:05:19</code>. </p>
+</li><li class="footnote-item" id="fn29" value="29"><p><code>NOTAS02</code> pág. 6, sec. 2.5. </p>
+</li><li class="footnote-item" id="fn30" value="30"><p><code>NOTAS02</code> pág. 6, sec. 2.5. </p>
+</li><li class="footnote-item" id="fn31" value="31"><p><code>NOTAS02</code> pág. 6, sec. 2.5; Clase 03 (2014) p002 <code>00:05:19</code>. </p>
+</li><li class="footnote-item" id="fn32" value="32"><p>Clase 03 (2014) p002 <code>00:05:19</code>. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-6--paridad-horizontal-y-vertical">6</a></div><h1 id="capítulo-6--paridad-horizontal-y-vertical">Paridad horizontal y vertical</h1></header>
+<h2 id="corregir-con-filas-y-columnas">Corregir con filas y columnas</h2>
+<p>Cuando se guardan o transmiten varias palabras juntas, cada palabra de n bits lleva su bit de paridad (<strong>paridad horizontal</strong>) y cada n palabras se agrega una palabra de paridad, el XOR bit a bit de todas, incluidos los bits de paridad horizontal (<strong>paridad vertical</strong>).<sup class="footnote-ref"><a href="#fn33" id="fnref33">33</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th></th>
+<th>b0</th>
+<th>b1</th>
+<th>b2</th>
+<th>b3</th>
+<th>b4</th>
+<th>b5</th>
+<th>b6</th>
+<th>b7</th>
+<th>Paridad horizontal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Palabra a</td>
+<td>a0</td>
+<td>a1</td>
+<td>a2</td>
+<td>a3</td>
+<td>a4</td>
+<td>a5</td>
+<td>a6</td>
+<td>a7</td>
+<td>ah</td>
+</tr>
+<tr>
+<td>Palabra b</td>
+<td>b0</td>
+<td>b1</td>
+<td>b2</td>
+<td>b3</td>
+<td>b4</td>
+<td>b5</td>
+<td>b6</td>
+<td>b7</td>
+<td>bh</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>Paridad vertical</td>
+<td>v0</td>
+<td>v1</td>
+<td>v2</td>
+<td>v3</td>
+<td>v4</td>
+<td>v5</td>
+<td>v6</td>
+<td>v7</td>
+<td>vh</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 6</span> bloque de n = 8 palabras con paridad horizontal y vertical</figcaption></figure>
+
+<p>Las fórmulas de las Notas son <code>ah = a0 ⊕ a1 ⊕ … ⊕ a7</code> (y lo mismo para b, c, d, e, f, g y h) y <code>vi = ai ⊕ bi ⊕ … ⊕ hi</code> para <code>i = 0, 1, …, 7, h</code>.<sup class="footnote-ref"><a href="#fn34" id="fnref34">34</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>Si falla la paridad de una sola fila y de una sola columna, el bit erróneo está en la intersección de las dos y se corrige invirtiéndolo.</p>
+</div>
+<p>La respuesta oficial del examen de febrero 2018 lo justifica: si ocurre un error en un bit de datos, el bit de paridad de su fila y el de su columna dan un valor distinto del calculado originalmente, y como el bit con error se eligió al azar, el código corrige cualquier error de un bit.<sup class="footnote-ref"><a href="#fn35" id="fnref35">35</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Eso me da mejor tolerancia a las fallas de más de un bit" — Clase 03 (2014)<sup class="footnote-ref"><a href="#fn36" id="fnref36">36</a></sup></p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Examen febrero 2018, pregunta 3: un código de paridad horizontal+vertical de 6×6 bits de datos, ¿puede corregir errores de 1 bit? Justificá. Solución en Practicar, capítulo <a href="#capítulo-6--paridad-horizontal-y-vertical">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Si falla la paridad de una sola fila y de una sola columna, ¿dónde está el bit erróneo y qué se hace con él?</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn33" value="33"><p><code>NOTAS02</code> págs. 6–7, sec. 2.5. </p>
+</li><li class="footnote-item" id="fn34" value="34"><p><code>NOTAS02</code> pág. 7, sec. 2.5. </p>
+</li><li class="footnote-item" id="fn35" value="35"><p><code>solExAC201802.pdf</code> pág. 3, "Respuesta Pregunta 3" (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2018/</code>). </p>
+</li><li class="footnote-item" id="fn36" value="36"><p>Clase 03 (2014) p002 <code>00:05:19</code>: el docente habla de combinar paridad vertical con paridad horizontal, que "me da mejor tolerancia a las fallas de más de un bit". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-7--el-código-2-de-5">7</a></div><h1 id="capítulo-7--el-código-2-de-5">El código 2 de 5</h1></header>
+<h2 id="palabras-con-exactamente-dos-unos">Palabras con exactamente dos unos</h2>
+<p>Hay otra forma de lograr redundancia: en vez de agregar un bit de control a una representación previa, se define desde el principio un conjunto restringido de palabras válidas. El código 2 de 5 es el ejemplo de esta segunda estrategia.<sup class="footnote-ref"><a href="#fn37" id="fnref37">37</a></sup></p>
+<p>En el 2 de 5 cada palabra válida mide 5 bits y tiene exactamente dos unos. Hay <code>C(5,2) = 10</code> formas de elegir dónde van los dos unos, y alcanzan para los diez dígitos decimales:<sup class="footnote-ref"><a href="#fn38" id="fnref38">38</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Dígito</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Palabra</td>
+<td><code>01100</code></td>
+<td><code>11000</code></td>
+<td><code>10100</code></td>
+<td><code>10010</code></td>
+<td><code>10001</code></td>
+<td><code>01010</code></td>
+<td><code>01001</code></td>
+<td><code>00110</code></td>
+<td><code>00101</code></td>
+<td><code>00011</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 7</span> código 2 de 5 para los dígitos decimales</figcaption></figure>
+
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Que siempre hay dos unos en cualquiera de los códigos posibles. Eso nos otorga la capacidad de tener distancia 2 y, por tanto, es capaz de detectar errores." — Clase 03 (2014)<sup class="footnote-ref"><a href="#fn39" id="fnref39">39</a></sup></p>
+</div>
+<h2 id="por-qué-detecta-y-por-qué-no-corrige">Por qué detecta y por qué no corrige</h2>
+<p>Dos palabras válidas difieren al menos en dos bits (por ejemplo <code>11000</code> y <code>10100</code>), porque para pasar de una a otra hay que cambiar como mínimo un 1 por un 0 y un 0 por un 1. Por eso la distancia es 2.<sup class="footnote-ref"><a href="#fn40" id="fnref40">40</a></sup></p>
+<ul>
+<li>Un error de un solo bit deja una palabra con uno o con tres unos, que no es válida: se detecta.</li>
+<li>El código no corrige, porque la tira recibida no dice cuál de las palabras vecinas era.</li>
+<li>Algunos errores de dos bits convierten una palabra válida en otra válida y no se detectan.</li>
+</ul>
+<p>Ejemplo de las Notas, a partir de <code>10100</code>:<sup class="footnote-ref"><a href="#fn41" id="fnref41">41</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Qué pasa</th>
+<th>Palabra recibida</th>
+<th>Unos</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cambia un bit</td>
+<td><code>11100</code></td>
+<td>3</td>
+<td>Se detecta el error</td>
+</tr>
+<tr>
+<td>Cambian dos bits</td>
+<td><code>10010</code></td>
+<td>2</td>
+<td>Es otra palabra válida (el 3): el error no se detecta</td>
+</tr>
+</tbody>
+</table>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>Distancia 2 no quiere decir "detecta dos errores". Detecta hasta <code>d − 1 = 1</code>. El ejemplo de arriba muestra justamente un error de dos bits que pasa.</p>
+</div>
+<h2 id="código-de-barras-entrelazado-2-de-5">Código de barras Entrelazado 2 de 5</h2>
+<p>Una aplicación práctica es el código de barras Entrelazado 2 de 5. Los dígitos se codifican de a pares: las barras oscuras representan un dígito y los espacios claros intercalados representan el otro. En cada grupo de cinco elementos hay exactamente dos anchos y tres estrechos.<sup class="footnote-ref"><a href="#fn42" id="fnref42">42</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Dígito</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Barras</td>
+<td><code>ffAAf</code></td>
+<td><code>AfffA</code></td>
+<td><code>fAffA</code></td>
+<td><code>AAfff</code></td>
+<td><code>ffAfA</code></td>
+<td><code>AfAff</code></td>
+<td><code>fAAff</code></td>
+<td><code>fffAA</code></td>
+<td><code>AffAf</code></td>
+<td><code>fAfAf</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 8</span> barras de cada dígito, donde f es una barra fina y A es una ancha</figcaption></figure>
+
+<p>Para representar la pareja 12, el dígito 1 se codifica como <code>AfffA</code> en las barras oscuras y el dígito 2 como <code>fAffA</code> en los espacios claros, y se intercalan ambos patrones. Al comienzo del código se alternan barras finas oscuras y claras para indicar el inicio.<sup class="footnote-ref"><a href="#fn43" id="fnref43">43</a></sup></p>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Examen diciembre 2014, pregunta 2.1: ¿qué sistemas corrigen errores? (Hamming, paridad, Entrelazado 2 de 5, paridad horizontal+vertical). Solución en Practicar, capítulo <a href="#capítulo-6--paridad-horizontal-y-vertical">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Explicá con el ejemplo de las Notas por qué, partiendo de <code>10100</code>, el error de un bit (<code>11100</code>) se detecta y el de dos bits (<code>10010</code>) no.</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn37" value="37"><p><code>NOTAS02</code> pág. 7, sec. 2.6. </p>
+</li><li class="footnote-item" id="fn38" value="38"><p><code>NOTAS02</code> pág. 7, sec. 2.6. </p>
+</li><li class="footnote-item" id="fn39" value="39"><p>Clase 03 (2014) p002 <code>00:05:19</code>. </p>
+</li><li class="footnote-item" id="fn40" value="40"><p><code>NOTAS02</code> pág. 7, sec. 2.6. </p>
+</li><li class="footnote-item" id="fn41" value="41"><p><code>NOTAS02</code> pág. 7, sec. 2.6: "10100 es válido. Si un bit cambia y se recibe 11100 [...]. En cambio, si dos bits cambian y se recibe 10010, el resultado vuelve a ser una palabra válida". </p>
+</li><li class="footnote-item" id="fn42" value="42"><p><code>NOTAS02</code> pág. 8, sec. 2.6. </p>
+</li><li class="footnote-item" id="fn43" value="43"><p><code>NOTAS02</code> pág. 8, sec. 2.6. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-8--cuántos-bits-de-redundancia">8</a></div><h1 id="capítulo-8--cuántos-bits-de-redundancia">Cuántos bits de redundancia</h1></header>
+<h2 id="la-condición-2ᵖ--p--k--1">La condición <code>2ᵖ ≥ p + k + 1</code></h2>
+<p>Para generar un código de distancia 3 para objetos representables en k bits hacen falta p bits adicionales, llamados bits de redundancia o de paridad, que cumplan <code>2ᵖ ≥ p + k + 1</code>.<sup class="footnote-ref"><a href="#fn44" id="fnref44">44</a></sup></p>
+<p>El razonamiento es una cuenta de combinaciones:<sup class="footnote-ref"><a href="#fn45" id="fnref45">45</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Qué cuenta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2ᵖ</code></td>
+<td>Las combinaciones que generan los p bits de paridad</td>
+</tr>
+<tr>
+<td><code>p + k</code></td>
+<td>Los bits del código completo (el original más la redundancia): cualquiera puede ser el errado</td>
+</tr>
+<tr>
+<td><code>+ 1</code></td>
+<td>Una combinación más, para indicar que no hay error</td>
+</tr>
+</tbody>
+</table>
+<p>Ejemplo de las Notas, una memoria de 16 bits que corrige errores de 1 bit: <code>2⁵ = 32 ≥ 5 + 16 + 1 = 22</code>, así que se agregan 5 bits de redundancia.<sup class="footnote-ref"><a href="#fn46" id="fnref46">46</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>k (bits de datos)</th>
+<th>p (bits agregados)</th>
+<th>Código completo <code>p + k</code></th>
+<th>Relación p/k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>7</td>
+<td>75 %</td>
+</tr>
+<tr>
+<td>8</td>
+<td>4</td>
+<td>12</td>
+<td>50 %</td>
+</tr>
+<tr>
+<td>16</td>
+<td>5</td>
+<td>21</td>
+<td>31,25 %</td>
+</tr>
+<tr>
+<td>32</td>
+<td>6</td>
+<td>38</td>
+<td>18,75 %</td>
+</tr>
+<tr>
+<td>64</td>
+<td>7</td>
+<td>71</td>
+<td>10,94 %</td>
+</tr>
+<tr>
+<td>128</td>
+<td>8</td>
+<td>136</td>
+<td>6,25 %</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 9</span> bits de paridad p para cada tamaño de dato k</figcaption></figure>
+
+<p>Las columnas k y p son las de la tabla de las Notas. Las otras dos se calcularon acá y se verificaron.<sup class="footnote-ref"><a href="#fn47" id="fnref47">47</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>La cantidad relativa de bits que hay que agregar disminuye al aumentar el tamaño del dato. Por eso en computadoras de 32 o 64 bits es más frecuente encontrar memorias ECC.</p>
+</div>
+<p>Las memorias ECC (<em>Error Correcting Code</em>) detectan y corrigen un bit fallado. Son habituales en servidores, centros de datos y sistemas que priorizan la disponibilidad. Una organización común es SECDED (<em>Single Error Correction, Double Error Detection</em>): corrige un error de un bit y detecta errores de dos bits.<sup class="footnote-ref"><a href="#fn48" id="fnref48">48</a></sup></p>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p></p>
+<ol>
+<li>Tomá k, la cantidad de bits de datos.</li>
+<li>Probá p = 1, 2, 3, … hasta que <code>2ᵖ ≥ p + k + 1</code>.</li>
+<li>El primer p que cumple es la cantidad de bits de paridad.</li>
+<li>El código completo mide <code>p + k</code> bits.</li>
+</ol>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Con k = 16, comprobá que p = 5 alcanza (<code>32 ≥ 22</code>) y que p = 4 no (<code>16 &lt; 21</code>).</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn44" value="44"><p><code>NOTAS02</code> págs. 4–5, sec. 2.4. </p>
+</li><li class="footnote-item" id="fn45" value="45"><p><code>NOTAS02</code> pág. 5, sec. 2.4. </p>
+</li><li class="footnote-item" id="fn46" value="46"><p><code>NOTAS02</code> pág. 5, sec. 2.4 (ejemplo de la memoria de 16 bits). </p>
+</li><li class="footnote-item" id="fn47" value="47"><p>Tabla de k y p: <code>NOTAS02</code> pág. 5, sec. 2.4. Cálculo propio verificado (c): <code>Proyecto/Verificaciones/02_Codigos_y_errores/verif_02.py</code> (el p mínimo de cada k y las relaciones p/k). </p>
+</li><li class="footnote-item" id="fn48" value="48"><p><code>NOTAS02</code> pág. 5, sec. 2.4. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-9--código-de-hamming-74">9</a></div><h1 id="capítulo-9--código-de-hamming-74">Código de Hamming (7,4)</h1></header>
+<h2 id="dónde-va-cada-bit">Dónde va cada bit</h2>
+<p>Los códigos de Hamming son una forma práctica de generar códigos de distancia 3.</p>
+<p>Las Notas los explican con el caso de 16 objetos representados en binario con 4 bits, <code>a4 a3 a2 a1</code>: hacen falta tres bits de redundancia <code>p3 p2 p1</code>, porque <code>2³ = 8 ≥ 3 + 4 + 1 = 8</code>.<sup class="footnote-ref"><a href="#fn49" id="fnref49">49</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Los códigos de Hamming también parten de un sistema de codificación con distancia 1 y lo convierten en un sistema de codificación con distancia 3." — Clase 03 (2014)<sup class="footnote-ref"><a href="#fn50" id="fnref50">50</a></sup></p>
+</div>
+<p>El código completo tiene 7 bits y se arma en este orden:<sup class="footnote-ref"><a href="#fn51" id="fnref51">51</a></sup></p>
+<pre class="cuenta">a4 a3 a2 p3 a1 p2 p1
+</pre>
+<p>Los bits de paridad quedan en las posiciones que son potencias de 2. Contando desde la derecha, <code>p1</code> es la posición 1, <code>p2</code> la 2, <code>a1</code> la 3, <code>p3</code> la 4, <code>a2</code> la 5, <code>a3</code> la 6 y <code>a4</code> la 7.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Posición</th>
+<th>7</th>
+<th>6</th>
+<th>5</th>
+<th>4</th>
+<th>3</th>
+<th>2</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bit</td>
+<td>a4</td>
+<td>a3</td>
+<td>a2</td>
+<td>p3</td>
+<td>a1</td>
+<td>p2</td>
+<td>p1</td>
+</tr>
+<tr>
+<td>s0 (cubre las posiciones con el bit 0 en 1)</td>
+<td>x</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>x</td>
+<td></td>
+<td>x</td>
+</tr>
+<tr>
+<td>s1 (cubre las posiciones con el bit 1 en 1)</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td>x</td>
+<td>x</td>
+<td></td>
+</tr>
+<tr>
+<td>s2 (cubre las posiciones con el bit 2 en 1)</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td>x</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 10</span> posiciones del código y bits que cubre cada ecuación de paridad</figcaption></figure>
+
+<p>La tabla se lee así: si se reemplazan las x por 1 y se lee <code>s2 s1 s0</code> en binario, se obtiene la posición del bit. Esa es la propiedad que hace funcionar al código.<sup class="footnote-ref"><a href="#fn52" id="fnref52">52</a></sup></p>
+<h2 id="codificar">Codificar</h2>
+<p>Los bits de paridad se calculan con XOR de los bits de datos que cubren:<sup class="footnote-ref"><a href="#fn53" id="fnref53">53</a></sup></p>
+<pre class="cuenta">p1 = a4 ⊕ a2 ⊕ a1
+p2 = a4 ⊕ a3 ⊕ a1
+p3 = a4 ⊕ a3 ⊕ a2
+</pre>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p></p>
+<ol>
+<li>Escribí los cuatro bits de datos como <code>a4 a3 a2 a1</code>.</li>
+<li>Calculá <code>p1</code>, <code>p2</code> y <code>p3</code> con las tres ecuaciones.</li>
+<li>Armá la palabra en el orden <code>a4 a3 a2 p3 a1 p2 p1</code>.</li>
+</ol>
+</div>
+<p>Ejemplo resuelto, el del examen de diciembre 2014 (pregunta 2.2): codificar <code>1001</code>. Con <code>a4 a3 a2 a1 = 1 0 0 1</code>:<sup class="footnote-ref"><a href="#fn54" id="fnref54">54</a></sup></p>
+<pre class="cuenta">p1 = a4 ⊕ a2 ⊕ a1 = 1 ⊕ 0 ⊕ 1 = 0
+p2 = a4 ⊕ a3 ⊕ a1 = 1 ⊕ 0 ⊕ 1 = 0
+p3 = a4 ⊕ a3 ⊕ a2 = 1 ⊕ 0 ⊕ 0 = 1
+
+Palabra (a4 a3 a2 p3 a1 p2 p1):  1 0 0 1 1 0 0   →   1001100
+</pre>
+<p>La solución oficial del examen da <code>1001100</code>.</p>
+<h2 id="decodificar-y-corregir">Decodificar y corregir</h2>
+<p>Al recibir la palabra se calculan tres bits de verificación, uno por cada bit de paridad:<sup class="footnote-ref"><a href="#fn55" id="fnref55">55</a></sup></p>
+<pre class="cuenta">s0 = p1 ⊕ a4 ⊕ a2 ⊕ a1
+s1 = p2 ⊕ a4 ⊕ a3 ⊕ a1
+s2 = p3 ⊕ a4 ⊕ a3 ⊕ a2
+S  = s2 s1 s0   (el número S, en binario)
+</pre>
+<p>Si <code>S = 0</code> no hay error (por lo menos para este sistema de codificación). Si <code>S ≠ 0</code>, el número indica la posición del bit errado, <strong>contando desde la derecha y empezando en 1</strong>, o sea <code>p1</code> es la posición 1.</p>
+<p>Para reconstruir el valor correcto se invierte ese bit.<sup class="footnote-ref"><a href="#fn56" id="fnref56">56</a></sup></p>
+<figure><pre class="mermaid">flowchart TD
+    A["Recibir la palabra de 7 bits"] --&gt; B["Calcular s0, s1, s2"]
+    B --&gt; C{{"S = 0 ?"}}
+    C --&gt;|"Sí"| D["No hay error:&lt;br/&gt;los datos son a4 a3 a2 a1"]
+    C --&gt;|"No"| E["Invertir el bit&lt;br/&gt;en la posición S"]
+    E --&gt; F["Tomar a4 a3 a2 a1&lt;br/&gt;de la palabra corregida"]
+</pre><figcaption><span class="num">Figura 11</span> decodificación de una palabra Hamming (7,4)</figcaption></figure>
+
+<p>Ejemplo resuelto, el del examen de julio 2026 (pregunta 4 a): se recibe <code>1011110</code>. Los bits son <code>a4 a3 a2 p3 a1 p2 p1 = 1 0 1 1 1 1 0</code>:<sup class="footnote-ref"><a href="#fn57" id="fnref57">57</a></sup></p>
+<pre class="cuenta">s0 = p1 ⊕ a4 ⊕ a2 ⊕ a1 = 0 ⊕ 1 ⊕ 1 ⊕ 1 = 1
+s1 = p2 ⊕ a4 ⊕ a3 ⊕ a1 = 1 ⊕ 1 ⊕ 0 ⊕ 1 = 1
+s2 = p3 ⊕ a4 ⊕ a3 ⊕ a2 = 1 ⊕ 1 ⊕ 0 ⊕ 1 = 1
+
+S = 111 = 7  →  hay un error en el bit 7 (a4)
+Palabra corregida: 1011110 → 0011110      Datos: a4 a3 a2 a1 = 0011
+</pre>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>El resultado <code>S = 111</code> es 7. La posición 7 es la de <code>a4</code>, el primer bit de la izquierda: se invierte ese bit y los datos son <code>0011</code>.</p>
+</div>
+<h2 id="por-qué-es-de-distancia-3">Por qué es de distancia 3</h2>
+<p>La elección de las posiciones de los bits de datos y de paridad determina las propiedades del código.</p>
+<p>La respuesta oficial del primer parcial 2026 lo explica así: cada bit del mensaje original participa en el cálculo de al menos dos de los bits de paridad, de modo que al cambiar un bit del mensaje cambian al menos tres bits del código (el bit cambiado y al menos dos de paridad).</p>
+<p>Por eso la distancia es 3.<sup class="footnote-ref"><a href="#fn58" id="fnref58">58</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>Hamming (7,4) tiene distancia 3: corrige 1 error y, si se usa solo para detectar, detecta 2.</p>
+</div>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>Cuidado con el orden de los bits. Los datos son <code>a4 a3 a2 a1</code>, pero en la palabra los bits de paridad se intercalan (<code>a4 a3 a2 p3 a1 p2 p1</code>). Si se leen los datos de corrido, saltándose las posiciones 4, 2 y 1, es fácil confundirse.</p>
+</div>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La solución oficial del examen de julio 2025 tiene una errata de rótulo: la segunda codificación se titula <code>H7,4 (0110) = 1010010</code> pero corresponde a la entrada <code>1010</code>. El resultado <code>1010010</code> es el correcto para <code>1010</code>.<sup class="footnote-ref"><a href="#fn59" id="fnref59">59</a></sup></p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Parcial 2017, pregunta 1: se recibe <code>0000101</code> con Hamming (7,4) de un dígito BCD, con a lo sumo un error. ¿Qué dígito se envió? Solución en Practicar, capítulo <a href="#capítulo-6--paridad-horizontal-y-vertical">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Examen diciembre 2021, pregunta 2: decodificar <code>0x12</code>, <code>0x3D</code> y <code>0x52</code> (paquetes Hamming de 4 bits de datos), indicando el dato y la corrección. Solución en Practicar, capítulo <a href="#capítulo-6--paridad-horizontal-y-vertical">6</a>.</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Examen diciembre 2014 (P2.2), febrero 2016 (P1), diciembre 2021 (P2), febrero 2024 (P1), julio 2025 (P2), julio 2026 (P4) y primer parcial 2026 (P4).</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn49" value="49"><p><code>NOTAS02</code> págs. 8–9, sec. 2.7. </p>
+</li><li class="footnote-item" id="fn50" value="50"><p>Clase 03 (2014) p002 <code>00:05:19</code>. </p>
+</li><li class="footnote-item" id="fn51" value="51"><p><code>NOTAS02</code> pág. 9, sec. 2.7. </p>
+</li><li class="footnote-item" id="fn52" value="52"><p><code>NOTAS02</code> pág. 9, sec. 2.7: "la tabla que utilizamos permite reconocer la posición de cada dígito si reemplazamos las x por 1 y leemos el número S2S1S0 en binario". </p>
+</li><li class="footnote-item" id="fn53" value="53"><p><code>NOTAS02</code> pág. 9, sec. 2.7. </p>
+</li><li class="footnote-item" id="fn54" value="54"><p>Letra: <code>letExAC201412.pdf</code> pág. 1, pregunta 2. Solución oficial: <code>solExAC201412.pdf</code> pág. 3, "Utilizando código de Hamming 1001 queda de la siguiente forma: 1001100" (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2014/</code>). El desarrollo de las tres ecuaciones es propio y está verificado en <code>verif_02.py</code>. </p>
+</li><li class="footnote-item" id="fn55" value="55"><p><code>NOTAS02</code> pág. 9, sec. 2.7. </p>
+</li><li class="footnote-item" id="fn56" value="56"><p><code>NOTAS02</code> pág. 9, sec. 2.7: el bit 1 es el de más a la derecha, o sea <code>p1</code>. </p>
+</li><li class="footnote-item" id="fn57" value="57"><p><code>solExAC202607.pdf</code> pág. 7, "Solución Pregunta 4 a)" (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2026/</code>). </p>
+</li><li class="footnote-item" id="fn58" value="58"><p><code>solPrimerParcialAC2026.pdf</code> pág. 6, "Solución Pregunta 4 a)" (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2026/</code>). Distancia mínima comprobada por fuerza bruta en <code>verif_02.py</code>: 3. </p>
+</li><li class="footnote-item" id="fn59" value="59"><p><code>solExAC202507.pdf</code> pág. 4, solución de la pregunta 2 c) (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2025/</code>). La corrección está verificada en <code>verif_02.py</code>. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-10--hamming-con-paridad-global-secded">10</a></div><h1 id="capítulo-10--hamming-con-paridad-global-secded">Hamming con paridad global (SECDED)</h1></header>
+<h2 id="un-bit-más-y-la-distancia-sube-a-4">Un bit más y la distancia sube a 4</h2>
+<p>Si a la palabra de Hamming (7,4) se le agrega un bit de paridad calculado como el XOR de los 7 bits, se obtiene un código de 8 bits. La pregunta es qué distancia tiene el nuevo sistema.</p>
+<p>El primer parcial 2026 la hace en tres partes, y su solución oficial las contesta con este razonamiento.<sup class="footnote-ref"><a href="#fn60" id="fnref60">60</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Parte</th>
+<th>Pregunta</th>
+<th>Respuesta</th>
+<th>Por qué</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a)</td>
+<td>Distancia de Hamming (7,4)</td>
+<td>3</td>
+<td>Al cambiar un bit del mensaje cambian al menos 3 bits del código: el bit cambiado y al menos dos de paridad</td>
+</tr>
+<tr>
+<td>b)</td>
+<td>Distancia con el nuevo bit de paridad (XOR de los 7 bits)</td>
+<td>4</td>
+<td>Cambia al menos un bit más: si se modifica un número impar de bits, el bit de paridad agregado se invierte</td>
+</tr>
+<tr>
+<td>c)</td>
+<td>Errores que detecta, si se usa solo para detectar</td>
+<td>3</td>
+<td>Un código de distancia d detecta hasta <code>d − 1</code> errores</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 12</span> las tres preguntas del primer parcial 2026 (pregunta 4) y su respuesta oficial</figcaption></figure>
+
+<p>La solución agrega un detalle sobre el caso par: aunque cambiaran cuatro bits del código de Hamming (7,4) (el caso en que se invierte <code>a4</code> junto con sus tres bits de paridad), la distancia seguiría siendo cuatro, porque al modificarse un número par de bits no cambia la paridad agregada.<sup class="footnote-ref"><a href="#fn61" id="fnref61">61</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>Agregar un bit de paridad global sube la distancia de 3 a 4. Con distancia 4 y usado solo para detectar, se detectan hasta 3 errores.</p>
+</div>
+<h2 id="qué-es-secded">Qué es SECDED</h2>
+<p>SECDED (<em>Single Error Correction, Double Error Detection</em>) es la organización que las Notas mencionan para las memorias ECC: corrige un error de un bit y detecta errores de dos bits dentro del código.<sup class="footnote-ref"><a href="#fn62" id="fnref62">62</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>No confundir las dos lecturas. Hamming (7,4), de distancia 3, detecta 2 errores si se lo usa solo para detectar (examen julio 2026, pregunta 4 b). SECDED es la organización que, según las Notas, corrige un error de un bit y detecta errores de dos bits.</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Primer parcial 2026, pregunta 4; examen julio 2026, pregunta 4 b) (detección con Hamming (7,4)).</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Primer parcial 2026, pregunta 4: calculá la distancia de Hamming (7,4), la del código con paridad global y cuántos errores detecta. Solución en Practicar, capítulo <a href="#capítulo-6--paridad-horizontal-y-vertical">6</a>.</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn60" value="60"><p><code>solPrimerParcialAC2026.pdf</code> pág. 6, "Solución Pregunta 4" (letra en la pág. 1). La distancia mínima de 3 y la de 4 se comprobaron por fuerza bruta sobre las 16 palabras en <code>verif_02.py</code>. </p>
+</li><li class="footnote-item" id="fn61" value="61"><p><code>solPrimerParcialAC2026.pdf</code> pág. 6, "Solución Pregunta 4 b)". </p>
+</li><li class="footnote-item" id="fn62" value="62"><p><code>NOTAS02</code> pág. 5, sec. 2.4. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-11--checksum">11</a></div><h1 id="capítulo-11--checksum">Checksum</h1></header>
+<h2 id="sumar-para-detectar-ráfagas">Sumar para detectar ráfagas</h2>
+<p>Cuando los errores aparecen varios bits seguidos, la paridad y Hamming no alcanzan, y se usan métodos pensados para errores múltiples o en ráfaga. Un error en ráfaga es que fallen varios bits contiguos en forma simultánea.<sup class="footnote-ref"><a href="#fn63" id="fnref63">63</a></sup></p>
+<p>El más simple es el <strong>código de verificación de suma</strong>, o <em>checksum</em>: al conjunto de códigos binarios que se guardan o transmiten se le agrega un código adicional, la suma binaria de todos, módulo <code>2ⁿ</code>, siendo n la cantidad de bits de cada código.<sup class="footnote-ref"><a href="#fn64" id="fnref64">64</a></sup></p>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p></p>
+<ol>
+<li>Tomá los códigos del bloque, todos de n bits.</li>
+<li>Sumalos como números binarios.</li>
+<li>Descartá los bits que sobran por encima de los n menos significativos (suma módulo <code>2ⁿ</code>).</li>
+<li>Agregá el resultado al final del bloque.</li>
+</ol>
+</div>
+<p>Ejemplo de las Notas: el mensaje <code>Hola!!</code> son seis caracteres en ASCII de 8 bits.<sup class="footnote-ref"><a href="#fn65" id="fnref65">65</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Carácter</th>
+<th>ASCII de 8 bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>H</code></td>
+<td><code>01001000</code></td>
+</tr>
+<tr>
+<td><code>o</code></td>
+<td><code>01101111</code></td>
+</tr>
+<tr>
+<td><code>l</code></td>
+<td><code>01101100</code></td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td><code>01100001</code></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td><code>00100001</code></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td><code>00100001</code></td>
+</tr>
+<tr>
+<td>Suma</td>
+<td><code>111000110</code></td>
+</tr>
+<tr>
+<td>Checksum (8 bits menos significativos)</td>
+<td><code>11000110</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 13</span> checksum del mensaje <code>Hola!!</code></figcaption></figure>
+
+<p>El mensaje transmitido es entonces <code>01001000 01101111 01101100 01100001 00100001 00100001 11000110</code>.<sup class="footnote-ref"><a href="#fn66" id="fnref66">66</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Fíjense en que solamente puedo detectar. Es imposible, mediante esta técnica, corregir" — Clase 03 (2014)<sup class="footnote-ref"><a href="#fn67" id="fnref67">67</a></sup></p>
+</div>
+<p>La suma ayuda con las ráfagas porque los errores se arrastran de una columna a la siguiente: si cambian dos bits de la misma columna, esa columna no cambia, pero se arrastra un 1 a la columna siguiente y el resultado se altera.<sup class="footnote-ref"><a href="#fn68" id="fnref68">68</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El checksum es simple de implementar pero no muy efectivo: hay combinaciones de bits erróneos que dan el mismo checksum.<sup class="footnote-ref"><a href="#fn69" id="fnref69">69</a></sup></p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>¿por qué el checksum detecta pero no corrige?</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn63" value="63"><p><code>NOTAS02</code> págs. 9–10, sec. 2.8. </p>
+</li><li class="footnote-item" id="fn64" value="64"><p><code>NOTAS02</code> pág. 10, sec. 2.8. </p>
+</li><li class="footnote-item" id="fn65" value="65"><p><code>NOTAS02</code> pág. 10, sec. 2.8. Las sumas están verificadas en <code>verif_02.py</code>: los ocho bits menos significativos de <code>111000110</code> son <code>11000110</code>. </p>
+</li><li class="footnote-item" id="fn66" value="66"><p><code>NOTAS02</code> pág. 10, sec. 2.8. </p>
+</li><li class="footnote-item" id="fn67" value="67"><p>Clase 03 (2014) p003 <code>00:10:22</code>. </p>
+</li><li class="footnote-item" id="fn68" value="68"><p>Clase 03 (2014) p003 <code>00:10:22</code>. </p>
+</li><li class="footnote-item" id="fn69" value="69"><p><code>NOTAS02</code> pág. 10, sec. 2.8: "es fácil ver que hay combinaciones de bits erróneos que computan el mismo checksum". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-12--crc">12</a></div><h1 id="capítulo-12--crc">CRC</h1></header>
+<h2 id="división-de-polinomios">División de polinomios</h2>
+<p>El código de redundancia cíclica (CRC) es un código para errores en ráfaga muy difundido, basado en la aritmética de módulo aplicada a polinomios.<sup class="footnote-ref"><a href="#fn70" id="fnref70">70</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Genéricamente lo que hacen es detectar cambios. Por lo tanto, si detectan cambios, detectan errores." — Clase 03 (2014)<sup class="footnote-ref"><a href="#fn71" id="fnref71">71</a></sup></p>
+</div>
+<p>Se arma así:<sup class="footnote-ref"><a href="#fn72" id="fnref72">72</a></sup></p>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p></p>
+<ol>
+<li>Un mensaje de m bits es un polinomio <code>M(x)</code> de grado <code>m − 1</code>, con los bits como coeficientes.</li>
+<li>Se elige un polinomio generador <code>G(x)</code> de grado r, con coeficientes 0 o 1. Es característico del sistema.</li>
+<li>Se divide <code>xʳ·M(x)</code> entre <code>G(x)</code>: <code>xʳ·M(x) = Q(x)·G(x) + R(x)</code>.</li>
+<li>Se transmite <code>T(x) = xʳ·M(x) − R(x)</code>, que es divisible por <code>G(x)</code>.</li>
+<li>El receptor comprueba que <code>T(x)</code> sea divisible por <code>G(x)</code>.</li>
+</ol>
+</div>
+<p>Los primeros m bits de <code>T(x)</code> son los de <code>M(x)</code>, porque <code>R(x)</code> es a lo sumo de grado <code>r − 1</code>. El resto agrega r bits al mensaje y es el CRC.<sup class="footnote-ref"><a href="#fn73" id="fnref73">73</a></sup></p>
+<h2 id="qué-ráfagas-detecta">Qué ráfagas detecta</h2>
+<p>La elección del generador no es un tema menor. Los sistemas CRC con polinomios <code>G(x)</code> de grado r que tienen término independiente pueden detectar errores de ráfagas de hasta r bits.</p>
+<p>Son muy buenos para ráfagas, pero no tanto para errores aislados que aparezcan más de una vez en el mensaje.<sup class="footnote-ref"><a href="#fn74" id="fnref74">74</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Polinomio</th>
+<th>Origen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRC-16-IBM</td>
+<td><code>x¹⁶ + x¹⁵ + x² + 1</code></td>
+<td>IBM, para su protocolo de comunicaciones Bisync</td>
+</tr>
+<tr>
+<td>CRC-16-CCITT</td>
+<td><code>x¹⁶ + x¹² + x⁵ + 1</code></td>
+<td>CCITT (hoy UIT), para el protocolo X.25 entre otros</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 14</span> polinomios generadores que mencionan las Notas</figcaption></figure>
+
+<p>También existen polinomios para calcular CRC de 32 y 64 bits.<sup class="footnote-ref"><a href="#fn75" id="fnref75">75</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>El CRC es una versión más elaborada del checksum. Detecta cambios, es efectivo con errores en ráfaga y pierde efectividad con errores salteados.<sup class="footnote-ref"><a href="#fn76" id="fnref76">76</a></sup></p>
+</div>
+<p>Lo más interesante del método es que, a pesar de las apariencias, es sencillo de implementar, incluso en hardware, porque los coeficientes son binarios.<sup class="footnote-ref"><a href="#fn77" id="fnref77">77</a></sup></p>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>¿qué ráfagas detecta un CRC cuyo generador tiene grado r y término independiente?</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn70" value="70"><p><code>NOTAS02</code> pág. 10, sec. 2.9. </p>
+</li><li class="footnote-item" id="fn71" value="71"><p>Clase 03 (2014) p004 <code>00:15:24</code>. </p>
+</li><li class="footnote-item" id="fn72" value="72"><p><code>NOTAS02</code> págs. 10–11, sec. 2.9. </p>
+</li><li class="footnote-item" id="fn73" value="73"><p><code>NOTAS02</code> pág. 11, sec. 2.9. </p>
+</li><li class="footnote-item" id="fn74" value="74"><p><code>NOTAS02</code> pág. 11, sec. 2.9. </p>
+</li><li class="footnote-item" id="fn75" value="75"><p><code>NOTAS02</code> pág. 11, sec. 2.9. </p>
+</li><li class="footnote-item" id="fn76" value="76"><p>Clase 03 (2014) p004 <code>00:15:24</code>: "Y también son efectivos si los errores son en ráfaga. Si los errores son salteados, pierden la efectividad." </p>
+</li><li class="footnote-item" id="fn77" value="77"><p><code>NOTAS02</code> pág. 11, sec. 2.9. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-13--qué-mecanismo-uso">13</a></div><h1 id="capítulo-13--qué-mecanismo-uso">¿Qué mecanismo uso?</h1></header>
+<h2 id="según-el-patrón-de-fallas">Según el patrón de fallas</h2>
+<p>Los sistemas de protección se eligen según el patrón de fallas que se espera y el nivel de confiabilidad que se necesita.<sup class="footnote-ref"><a href="#fn78" id="fnref78">78</a></sup> La primera pregunta es si los bits fallan de a uno y de forma independiente, o en ráfaga.</p>
+<figure><pre class="mermaid">flowchart TD
+    A["¿Cómo fallan los bits?"] --&gt; B{{"Independientes&lt;br/&gt;y de a uno"}}
+    A --&gt; C{{"En ráfaga"}}
+    B --&gt;|"Alcanza detectar"| P["Paridad o 2 de 5&lt;br/&gt;(d = 2)"]
+    B --&gt;|"Hay que corregir"| H["Hamming (d = 3)&lt;br/&gt;o SECDED (d = 4)"]
+    B --&gt;|"Bloque de palabras"| HV["Paridad horizontal&lt;br/&gt;+ vertical (corrige 1 bit)"]
+    C --&gt;|"Mecanismo simple"| CS["Checksum"]
+    C --&gt;|"Más robusto"| CR["CRC"]
+</pre><figcaption><span class="num">Figura 15</span> qué mecanismo corresponde a cada situación</figcaption></figure>
+
+<h2 id="comparación">Comparación</h2>
+<figure><table>
+<thead>
+<tr>
+<th>Mecanismo</th>
+<th>Idea</th>
+<th>Detecta</th>
+<th>Corrige</th>
+<th>Dónde se usa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paridad simple</td>
+<td>Un bit más para que la cantidad de unos sea par o impar</td>
+<td>1 bit (y cualquier cantidad impar)</td>
+<td>No</td>
+<td>Memorias (fallas independientes)</td>
+</tr>
+<tr>
+<td>Paridad horizontal+vertical</td>
+<td>Paridad por palabra y una palabra de paridad por bloque</td>
+<td>Errores en la fila y columna que fallan</td>
+<td>1 bit (en la intersección)</td>
+<td>Bloques de varias palabras</td>
+</tr>
+<tr>
+<td>2 de 5</td>
+<td>Solo cinco bits con exactamente dos unos</td>
+<td>1 bit</td>
+<td>No</td>
+<td>Dígitos decimales, código de barras</td>
+</tr>
+<tr>
+<td>Hamming (7,4)</td>
+<td>Tres bits de paridad en posiciones potencia de 2</td>
+<td>2 errores si solo detecta</td>
+<td>1 bit</td>
+<td>Memorias</td>
+</tr>
+<tr>
+<td>Hamming con paridad global (SECDED)</td>
+<td>Hamming más un bit de paridad de los 7</td>
+<td>3 errores si solo detecta</td>
+<td>1 bit (y detecta 2)</td>
+<td>Memorias ECC de servidores</td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>Suma de los códigos del bloque, módulo <code>2ⁿ</code></td>
+<td>Ráfagas</td>
+<td>No</td>
+<td>Discos y transmisión</td>
+</tr>
+<tr>
+<td>CRC</td>
+<td>Resto de dividir polinomios</td>
+<td>Ráfagas de hasta r bits</td>
+<td>No</td>
+<td>Discos y transmisión</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 16</span> mecanismos del módulo, qué logran y dónde se usan</figcaption></figure>
+
+<p>Las filas de paridad, 2 de 5 y paridad horizontal+vertical se contestan en el examen de diciembre 2014 (pregunta 2.1): Hamming sí corrige, paridad no, Entrelazado 2 de 5 no y paridad horizontal+vertical sí.<sup class="footnote-ref"><a href="#fn79" id="fnref79">79</a></sup></p>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Para cada fila de la tabla, ¿cuántos bits de error detecta y cuántos corrige, según lo visto en los capítulos <a href="#capítulo-4--detectar-y-corregir">4</a> a 12?</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn78" value="78"><p><code>NOTAS02</code> pág. 6, sec. 2.5: "los sistemas modernos seleccionan mecanismos de protección de acuerdo con el patrón de fallas esperado y el nivel de confiabilidad requerido". </p>
+</li><li class="footnote-item" id="fn79" value="79"><p><code>solExAC201412.pdf</code> pág. 3, solución de la pregunta 2 (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2014/</code>). Dónde se usa cada mecanismo: <code>NOTAS02</code> págs. 5–10, y Clase 03 (2014) p002 y p003. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-14--ficha-de-repaso">14</a></div><h1 id="capítulo-14--ficha-de-repaso">Ficha de repaso</h1></header>
+<h2 id="todo-en-una-página">Todo en una página</h2>
+<figure><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué recordar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distancia entre dos palabras</td>
+<td>Cantidad de unos del XOR bit a bit</td>
+</tr>
+<tr>
+<td>Distancia de un código</td>
+<td>La mínima entre dos palabras válidas</td>
+</tr>
+<tr>
+<td>Detectar e errores</td>
+<td><code>e &lt; d</code> (hasta <code>d − 1</code>)</td>
+</tr>
+<tr>
+<td>Corregir e errores</td>
+<td><code>e &lt; d/2</code> (hasta <code>⌊(d − 1)/2⌋</code>)</td>
+</tr>
+<tr>
+<td>Bits de paridad</td>
+<td><code>2ᵖ ≥ p + k + 1</code></td>
+</tr>
+<tr>
+<td>Paridad simple</td>
+<td><code>d = 2</code>: detecta un bit, no corrige</td>
+</tr>
+<tr>
+<td>2 de 5</td>
+<td>Cinco bits con dos unos, diez palabras, <code>d = 2</code></td>
+</tr>
+<tr>
+<td>Hamming (7,4)</td>
+<td><code>a4 a3 a2 p3 a1 p2 p1</code>, <code>d = 3</code>, corrige 1 y detecta 2 (solo detectando)</td>
+</tr>
+<tr>
+<td>Hamming + paridad global</td>
+<td><code>d = 4</code>, detecta 3 (solo detectando)</td>
+</tr>
+<tr>
+<td>Checksum</td>
+<td>Suma módulo <code>2ⁿ</code> de los códigos; detecta ráfagas, no corrige</td>
+</tr>
+<tr>
+<td>CRC</td>
+<td>Resto polinómico; detecta ráfagas de hasta r bits</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 17</span> las fórmulas y los datos que se usan en el examen</figcaption></figure>
+
+<figure><table>
+<thead>
+<tr>
+<th>Paridad al codificar</th>
+<th>Verificación al recibir</th>
+<th>Posiciones que cubre</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>p1 = a4 ⊕ a2 ⊕ a1</code></td>
+<td><code>s0 = p1 ⊕ a4 ⊕ a2 ⊕ a1</code></td>
+<td>1, 3, 5, 7</td>
+</tr>
+<tr>
+<td><code>p2 = a4 ⊕ a3 ⊕ a1</code></td>
+<td><code>s1 = p2 ⊕ a4 ⊕ a3 ⊕ a1</code></td>
+<td>2, 3, 6, 7</td>
+</tr>
+<tr>
+<td><code>p3 = a4 ⊕ a3 ⊕ a2</code></td>
+<td><code>s2 = p3 ⊕ a4 ⊕ a3 ⊕ a2</code></td>
+<td>4, 5, 6, 7</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 18</span> ecuaciones de Hamming (7,4), con paridad par</figcaption></figure>
+
+<p>Si <code>S = s2 s1 s0 = 0</code> no hay error; si no, se invierte el bit de la posición <code>S</code>, contando desde la derecha y empezando en 1.</p>
+<h2 id="errores-críticos">Errores críticos</h2>
+<figure><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Cómo evitarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decir que la paridad corrige</td>
+<td>Detecta un bit; no sabe cuál falló. Distancia 2.</td>
+</tr>
+<tr>
+<td>Creer que paridad coincidente significa "sin error"</td>
+<td>Dos errores (o cualquier cantidad par) pasan inadvertidos.</td>
+</tr>
+<tr>
+<td>Confundir detectar con corregir</td>
+<td>Detectar <code>d − 1</code>; corregir <code>⌊(d − 1)/2⌋</code>.</td>
+</tr>
+<tr>
+<td>Leer las posiciones de izquierda a derecha</td>
+<td>En Hamming se cuenta desde la derecha empezando en 1: <code>p1</code> es la posición 1.</td>
+</tr>
+<tr>
+<td>Ubicar mal los bits de paridad</td>
+<td>Van en las posiciones 1, 2 y 4 (potencias de 2), no al final.</td>
+</tr>
+<tr>
+<td>Decir que el checksum o el CRC corrigen</td>
+<td>Solo detectan.</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 19</span> los errores que más cuestan y cómo evitarlos</figcaption></figure>
+
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Cerrá este cuadernillo, contestá por escrito las preguntas de autoevaluación de Practicar sin mirar, y recién después compará con las respuestas. Si una no sale, volvé al capítulo que corresponde y repetila más tarde.</p>
+</div>
+
+
+</section>
+</body>
+</html>
