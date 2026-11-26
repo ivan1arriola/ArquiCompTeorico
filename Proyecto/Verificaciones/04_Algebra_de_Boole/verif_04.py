@@ -74,6 +74,7 @@ igual(N(N("a", "a"), N("b", "b")), "a+b", "ab", "NAND: (a#a)#(b#b) = a+b")
 seccion("Notas pág. 11: propiedades para simplificar y ejemplos f1, f2")
 for e1, e2, n in [("g f+g' f", "f", "3"), ("g f+f", "f", "4"), ("f+f' g", "f+g", "5")]:
     igual(e1, e2, "fg", f"propiedad {n}")
+igual("g·x+g·x'", "g", "gx", "propiedad 3 con x la variable que cambia entre celdas vecinas")
 f1 = "a'bc+a'bc'+abc'"
 igual(f1, "a'b+bc'", vs, "f1")
 es_minimo(unos(f1, vs), vs, ["a'b", "bc'"], "f1")
@@ -114,6 +115,34 @@ ok(minimos_pos(m, "xyzw") == [["(y'+z')"]], "Ej. 2 b) agrupando ceros: (y'+z'), 
 es_minimo({0, 2, 4, 6, 9, 11, 13, 15, 17, 21, 25, 27, 29, 30, 31}, "xyzwt", ["yt", "x'y't'", "xw't", "xyzw"], "Ej. 3")
 seccion("Práctico 3 (2025)")
 es_minimo({0, 1, 4, 5, 16, 17, 20, 21}, "abcde", ["b'd'"], "Ej. 14 a)")
+for e1, e2, n in [("a+1", "1", "1 a"), ("a 0", "0", "1 b"), ("a+ab", "a", "1 c"), ("a(a+b)", "a", "1 d"),
+                  ("a+a'b", "a+b", "1 e"), ("ab'+a'b+a'b'", "a'+b'", "2 a"),
+                  ("(a+b'+ab)(ab+bc'+a'c)", "ab+a'b'c", "2 b")]:
+    igual(e1, e2, "abc", f"Ej. {n}")
+ok(unos("x'y'z+xy'z'+xy'z+xyz'", "xyz") == {1, 4, 5, 6}, "Ej. 3 a): f = x'y'z + xy'z' + xy'z + xyz'")
+g = {0, 1, 4, 6, 8, 9, 12, 14}
+ok(unos("w'x'y'z'+w'x'y'z+w'xy'z'+w'xyz'+wx'y'z'+wx'y'z+wxy'z'+wxyz'", "wxyz") == g, "Ej. 3 b): ocho productos canónicos")
+ok(unos("a'b'c'+a'b'c+ab'c'+ab'c", "abc") == {0, 1, 4, 5}, "Ej. 3 c): Π(2,3,6,7) = Σ(0,1,4,5) = a'b'c' + a'b'c + ab'c' + ab'c")
+es_minimo(unos("ab'(a+b')c'+b", "abc"), "abc", ["b", "ac'"], "Ej. 4 a)")
+es_minimo(unos("a+b+(a'+b+c)'", "abc"), "abc", ["a", "b"], "Ej. 4 b)")
+es_minimo(unos("bc+da+c+dc(ab+dc)", "abcd"), "abcd", ["c", "ad"], "Ej. 4 c)")
+pol = "xy'z'+xyzw'+y'z+xyw+xyz'w'"
+ok(sorted(unos(pol, "wxyz")) == [1, 4, 5, 6, 7, 9, 12, 13, 14, 15], "Ej. 5: póliza 22 = Σ(1,4,5,6,7,9,12,13,14,15) con orden w x y z")
+es_minimo(unos(pol, "wxyz"), "wxyz", ["x", "y'z"], "Ej. 5")
+c1 = "(((ab)')((((bc')')d)'))'"      # circuito izquierdo: NAND(a,b), NAND(b,c'), NAND(·,d), NAND final
+c2 = "((ab+b'd+cd)')'"                   # circuito derecho: AND(a,b), AND(b',d), AND(c,d), NOR y NOT
+igual(c1, "ab+b'd+cd", "abcd", "Ej. 7: circuito izquierdo")
+igual(c2, "ab+b'd+cd", "abcd", "Ej. 7: circuito derecho")
+igual("ab+d(b'+c)", "ab+b'd+cd", "abcd", "Ej. 7: forma factorizada")
+ok(len(minimos({0, 1, 5, 8, 10, 12, 14}, "abcd")) == 2, "Ej. 6: f4 de las Notas tiene dos mínimos (sirve de ejemplo)")
+es_minimo([4, 7, 10, 11, 15, 18, 22, 23, 25, 26, 27, 29, 30, 31], "abcde", ["cde", "bc'd", "a'b'cd'e'", "ade'", "abe"], "Ej. 14 b)")
+c_unos = set(range(32)) - {0, 2, 5, 7, 8, 10, 13, 24, 26, 29, 31}
+es_minimo(c_unos, "abcde", ["c'e", "ce'", "a'bde", "ab'"], "Ej. 14 c) en suma de productos")
+lineas.append("     Ej. 14 c) en producto de sumas: " + " | ".join("".join(t) for t in minimos_pos(c_unos, "abcde")))
+d = [0, 1, 3, 5, 10, 11, 14, 15, 16, 17, 18, 19, 21, 26, 27, 30, 31]
+es_minimo(d, "abcde", ["c'de", "b'd'e", "b'c'd'", "bd", "ac'd"], "Ej. 14 d)")
+e = [2, 3, 4, 5, 6, 8, 9, 12, 13, 14, 15, 18, 19, 22, 25, 27, 31]
+es_minimo(e, "abcde", ["b'de'", "b'c'd", "bc'd'e", "a'cd'", "a'bd'", "a'bc", "abde"], "Ej. 14 e)")
 
 # ------------------------------------------------------------------ salida
 salida = "\n".join(lineas) + f"\n\nTotal: {sum(l.startswith('OK') for l in lineas)} OK, {fallas} FALLA\n"
