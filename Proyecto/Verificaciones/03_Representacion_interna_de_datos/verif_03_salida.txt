@@ -1,0 +1,164 @@
+OK   Notas ej. 2 natural: 25 + 234 (8 bits) = ('00000011', 1, '111110000')
+OK   Notas Ca2 ej. 2: 25 + (-22) = ('00000011', 3, 1)
+OK   Notas Ca2 ej. 3: 25 + 114 = ('10001011', -117, 0, '011100000')
+OK   Notas Ca2 ej. 4: -120 + (-22) = ('01110010', 114, 1, '100010000')
+      ERRATA Notas pág. 13, ejemplo 4: la fila de acarreos impresa es 100010100; la correcta es 100010000 (el resultado 01110010 y el carry final 1 son correctos).
+OK   Notas ej. 1: 25 + 74 (valores correctos) = ('01001010', '01100011', 0, '000110000')
+      ERRATA Notas págs. 9 y 12, ejemplo 1: imprime 74 = 01001000 y 99 = 01100001; lo correcto es 01001010 y 01100011.
+OK   Notas: -70 en Ca2 de 8 bits = 10111010
+OK   Notas: 5 y -5 en Ca1 de 8 bits = ('00000101', '11111010')
+OK   Notas: 6 y -6 en valor absoluto y signo de 4 bits = ('0110', '1110')
+OK   Notas: complemento a 2 de 22 y de 117 en 8 bits (2^n - N) = (234, 139)
+OK   Notas: 25·3 y -22·3 en 8 bits = ('01001011', '10111110')
+OK   Notas BCD empaquetado: 12345 positivo = 000100100011010001011100
+OK   Notas punto fijo: 15,25 en 10 bits con 5 fraccionarios = 0111101000
+OK   Notas punto fijo: -15,25 (complemento a 2) = 1000011000
+OK   Notas IEEE: -118,625 en simple = (1, '10000101', '11011010100000000000000')
+OK   P1 Ej. 8: 3EE00000h y 3D800000h = (Fraction(7, 16), Fraction(1, 16))
+OK   P1 Ej. 8: suma = 3F000000
+OK   P1 Ej. 8: campos de 3EE00000h y 3D800000h = ((0, '01111101', '11000000000000000000000'), (0, '01111011', '00000000000000000000000'))
+OK   Parcial 2022 P4: 126, complemento a 1 de 126 y Ca2 de -126 = ('01111110', '10000001', '10000010')
+OK   P1 Ej. 10: 67×2^-7 = (0, '01110', '0000110000')
+OK   P1 Ej. 10: 37×2^7 = (0, '11011', '0010100000')
+OK   P1 Ej. 10: suma (shift out, cortando) = True
+OK   P1 Ej. 10: n1 + n2 da la representación de n2 = (0, '11011', '0010100000')
+      con redondeo al más cercano también: True
+OK   P1 Ej. 10: n1 / n2 (cortando) = (0, '00001', '1100111110')
+      n1/n2 = 67/606208 ≈ 0.00011052312077702702 · coincide con el video (fracción 1100111110)
+      redondeando: (0, '00001', '1100111110')
+      P1 Ej. 9 23×2^24 con 4/20: (0, None, None, 'overflow (no representable)') valor: None
+      P1 Ej. 9 23×2^24 con 8/10: (0, '10011011', '0111000000', 'normalizado') valor: 385875968
+      P1 Ej. 9 23×2^-24 con 4/20: (0, '0000', '00000000000001011100', 'desnormalizado') valor: 23/16777216
+      P1 Ej. 9 23×2^-24 con 8/10: (0, '01101011', '0111000000', 'normalizado') valor: 23/16777216
+      P1 Ej. 9 1049318 con 4/20: (0, None, None, 'overflow (no representable)') valor: None
+      P1 Ej. 9 1049318 con 8/10: (0, '10010011', '0000000000', 'normalizado inexacto') valor: 1048576
+      P1 Ej. 9 104891 con 4/20: (0, None, None, 'overflow (no representable)') valor: None
+      P1 Ej. 9 104891 con 8/10: (0, '10001111', '1001100110', 'normalizado inexacto') valor: 104832
+OK   P1 Ej. 9: 23×2^24 en 8/10 = (0, '10011011', '0111000000')
+OK   P1 Ej. 9: 23×2^-24 en 8/10 = (0, '01101011', '0111000000')
+OK   P1 Ej. 9: 1049318 en 8/10 (cortando) = (0, '10010011', '0000000000')
+OK   P1 Ej. 9: 104891 en 8/10 (cortando) = (0, '10001111', '1001100110')
+OK   P1 Ej. 9: 23×2^24 en 4/20: no entra = overflow (no representable)
+OK   P1 Ej. 9: 23×2^-24 en 4/20: desnormalizado exacto = (0, '0000', '00000000000001011100', 'desnormalizado')
+OK   P1 Ej. 9: 1049318 en 4/20: no entra = overflow (no representable)
+OK   P1 Ej. 9: 104891 en 4/20: no entra = overflow (no representable)
+OK   1049318 en binario = 100000000001011100110
+OK   104891 en binario = 11001100110111011
+OK   Mayor normalizado simple = ('7F7FFFFF', True)
+OK   Menor normalizado simple = 00800000
+OK   Mayor desnormalizado simple = True
+OK   Menor desnormalizado simple = 2^-149 = 1/713623846352979940529142984724747568191373312
+      P1 Ej. 11.2 opción exponente de 9 bits (d = 255): mayor (2 - 2^-23)·2^255, menor desnormalizado 2^-277
+      P1 Ej. 11.2 opción fracción de 24 bits: mayor (2 - 2^-24)·2^127, menor desnormalizado 2^-150
+OK   P1 Ej. 11.2 (9 bits de exponente, calculado desde las tiras 0 111111110 1…1 y 0 000000000 0…01) = (Fraction(115792082335569848633007197573932045576244532214531591869071028845388905840640, 1), Fraction(1, 242833611528216133864932738352939863330300854881517440156476551217363035650651062272))
+      CORRECCIÓN: una versión anterior de este script decía 2^256 para el mayor con 9 bits de exponente; lo correcto es 2^255 (E máx. normal = 510, e = 510 - 255).
+OK   P1 Ej. 11.2 (24 bits de fracción, desde las tiras) = (Fraction(340282356779733661637539395458142568448, 1), Fraction(1, 1427247692705959881058285969449495136382746624))
+OK   P1 Ej. 11.2 (24 bits de fracción): mayor y menor = (Fraction(340282356779733661637539395458142568448, 1), Fraction(1, 1427247692705959881058285969449495136382746624))
+OK   P1 (d): ulp en [1/2,1) = 2^-24 = -24
+OK   P1 (d): ulp en [2,4) = 2^-22 = -22
+OK   P1 (d): ulp en [128,256) = 2^-16 = -16
+OK   P1 (d): ulp en [1048576,2097152) = 2^-3 = -3
+OK   T2 a) i 8 = 41000000
+OK   T2 a) ii 10,5625 = 41290000
+OK   T2 a) iii -17,125 = C1890000
+OK   T2 a) iv 0,03125×2^-121 = 2^-126 = (True, '00800000')
+OK   T2 b) suma = (Fraction(-105, 16), 'C0D20000')
+OK   T2 b) producto = (Fraction(-23153, 128), 'C334E200', 'normalizado')
+OK   P1 Ej. 3: 1023, 45216 en 16 bits = ('0000 0011 1111 1111', '1011 0000 1010 0000')
+OK   P1 Ej. 3: 71822 > 65535 no entra = True
+OK   P1 Ej. 4: valor absoluto y signo = ('0000001000001100', '1000110011000000')
+OK   P1 Ej. 4: complemento a 1 = ('0000001000001100', '1111001100111111')
+OK   P1 Ej. 4: complemento a 2 = ('0000001000001100', '1111001101000000')
+OK   P1 Ej. 4: desplazamiento d = 2^15 = ('1000001000001100', '0111001101000000')
+OK   P1 Ej. 4: desplazamiento d = 4096 (el del video) = ('0001001000001100', '0000001101000000')
+OK   P1 Ej. 5: valores = [30532, 21657, 26504, -21656, -30531, -26503]
+OK   P1 Ej. 5: suma total = 3 = 3
+OK   P1 Ej. 5: orden sin overflow, sumas parciales = ([30532, 1, 21658, 2, 26506, 3], True)
+OK   P1 Ej. 6 a) 0x2977 + 0x5689 = ('8000', {'Z': 0, 'N': 1, 'C': 0, 'V': 1})
+OK   P1 Ej. 6 b) 0xCAFE + 0xB007 = ('7B05', {'Z': 0, 'N': 0, 'C': 1, 'V': 1})
+OK   P1 Ej. 6 c) 0xF21C + 0x0DE4 = ('0000', {'Z': 1, 'N': 0, 'C': 1, 'V': 0})
+OK   P1 Ej. 6 d) 0x5789 - 0x021F (como A + not B + 1) = ('556A', {'Z': 0, 'N': 0, 'C': 1, 'V': 0})
+OK   P1 Ej. 7 a) mayor (16 bits, 6 fraccionarios) = 32767/64
+OK   P1 Ej. 7 b) 5,125 y -8,75 = ('0000 0001 0100 1000', '1111 1101 1101 0000')
+OK   P1 Ej. 7 c) 1100100011000000 con 8 fraccionarios = -221/4
+OK   T1 a) menor representable (VAS, Ca1, Ca2, desp. 8) = (-7, -7, -8, -8)
+OK   T1 a) -3 = ('1011', '1100', '1101', '0101')
+OK   T1 a) 0 = ('0000', '0000', '0000', '1000')
+OK   T1 a) +2 = ('0010', '0010', '0010', '1010')
+OK   T1 a) mayor = 7 = ('0111', '0111', '0111', '1111')
+OK   T1 a) menor: códigos = ('1111', '1000', '1000', '0000')
+OK   T1 c) 0+5 = ('0101', 5, '00', 0, 0)
+OK   T1 c) 5+3 = ('1000', -8, '01', 1, 1)
+OK   T1 c) -1-3 = ('1100', -4, '11', 0, 0)
+OK   T1 c) -5-4 = ('0111', 7, '10', 1, 1)
+OK   T1 d) V = c4 XOR c3 coincide con el overflow real en las 256 sumas de 4 bits = True
+OK   P2 Ej. 1 a) a, b, c = a|b, d = c>>4 = A87B 771C FF7F F7
+OK   P2 Ej. 1 b) a, b, c, d = a<<12 | b<<4 | c = 07 F3 05 FF35
+OK   P2 Ej. 1 c) a, b, res = a + b = FD 80 FF7D -131
+OK   Parcial 2026 P1: A = 9,75 en media = 0 10010 0011100000
+OK   Parcial 2026 P1: B = 1,375 en media = 0 01111 0110000000
+OK   Parcial 2026 P1: A + B = 11,125 = (Fraction(89, 8), '0 10010 0110010000')
+OK   Parcial 2026 P2: tabla |x| = ['000', '001', '010', '011', '100', '011', '010', '001']
+OK   Parcial 2025 P1: A y B = (Fraction(-17, 8), Fraction(15, 8))
+OK   Parcial 2025 P1: C = A + B = (Fraction(-1, 4), '1011 0100 0000 0000')
+OK   Parcial 2016 P1 A) media = -19/2
+OK   Parcial 2016 P1 B) punto fijo 8 frac. = -221/4
+OK   Parcial 2016 P1 C) desplazamiento 2^15 = ('0100100011000000', '48C0', 18624)
+OK   Parcial 2016 P1 B) descomplementado = 0011011101000000
+OK   Desplazamiento d = 4096 en 16 bits: mayor representable = 61439
+OK   Parcial 2023 P4: -128 en media = ('1 10110 0000000000', 'normalizado')
+OK   Parcial 2023 P4: 2^-17 en media = ('0 00000 0010000000', 'desnormalizado')
+OK   Parcial 2022 P4: -126 en VAS, Ca2, desp. 127 = ('11111110', '10000010', '00000001')
+OK   Parcial 2022 P4 b): -128 en VAS, Ca2, desp. 127 = (False, '10000000', None)
+OK   Examen dic. 2023 P1 a): suma natural de 16 bits = ('10001110001111001', True)
+OK   Examen dic. 2023 P1 b): suma en Ca2 = (-21139, 28428, 7289, 7289)
+OK   Examen feb. 2017 P2: pares (C, V) = [(0, 0), (1, 0), (0, 1), (1, 1)]
+OK   Examen dic. 2017 P4: orden original da overflow = True
+OK   Examen dic. 2017 P4: orden 7744, 88BD, 9879, 5499 = ('ED13', False)
+OK   Examen jul. 2015 P2: clasificación = [(1, 'infinito'), (0, 'normalizado'), (1, 'desnormalizado'), (1, 'normalizado')]
+OK   Examen jul. 2015 P2: valores 4140 y 8480 = (Fraction(21, 8), Fraction(-9, 131072), Fraction(-1, 131072))
+OK   Examen feb. 2023 P1: mínimo 2^i normalizado y desnormalizado en simple = ('normalizado', 'desnormalizado', 'desnormalizado', 'underflow (da 0)')
+OK   Parcial 2020 P1: 1/3 en simple (cortando) = (0, '01111101', '01010101010101010101010')
+OK   Parcial 2020 P1: error al cortar = (Fraction(1, 50331648), True)
+OK   Parcial 2020 P1: con redondeo al más cercano = ('01010101010101010101011', Fraction(1, 100663296))
+      NOTA Parcial 2020 P1: la solución oficial escribe la mantisa cortada (…10) pero da como error exacto ⅓·2^-25, que es el error de la mantisa redondeada (…11). Con la mantisa cortada el error es ⅔·2^-25. La cota < 2^-25 vale en ambos casos.
+OK   Examen feb. 2026 P2: 1,0000001b·2^-126 = (0, '00000001', '00000010000000000000000')
+OK   Examen feb. 2026 P2: -1,1111111b·2^-1 = (1, '01111110', '11111110000000000000000')
+OK   Examen feb. 2026 P2: suma (cortando y redondeando) = ((1, '01111110', '11111101111111111111111'), (1, '01111110', '11111110000000000000000'))
+      NOTA Examen feb. 2026 P2: la solución oficial redondea ("Redondear y truncar") y obtiene el segundo sumando; si se corta sin redondear, la mantisa queda 11111101111111111111111. El resultado oficial omite el signo menos en "1,1111111·2^-1" aunque la codificación tiene S = 1.
+      Salida de los programas: ['C 1234C 1234D 32767C 32768D', '01 03 04 06 08 10 00 12 ', '00000/00001 40000/40006 3FFFC/3FFFA 00000/00001 7FE70/7FE74 00600/00600 ', '']
+OK   Examen feb. 2025 P1: short2BCD de 0, 1234, -1234, 32767, -32768 = C 1234C 1234D 32767C 32768D
+OK   Parcial 2026 P3: banderas de 0000 8000 7C00 FC00 7C01 3C00 0001 C040 = 01 03 04 06 08 10 00 12
+      NOTA Examen feb. 2025 P1: para 0 devuelve solo C (ningún dígito); la letra no dice qué hacer con el 0.
+OK   Parcial 2024 Ej. 1: versión corregida coincide con la especificación en 6 casos = ['00001', '40006', '3FFFA', '00001', '7FE74', '00600']
+OK   Parcial 2024 Ej. 1: la versión oficial NO marca Z en 0+0 ni V ni N en 7FFF+1 = ('00000', '40000')
+      ERRATA Parcial 2024 Ej. 1 (solución oficial): (a) sobra un ')' al final del return (no compila tal cual; se probó quitándolo); (b) 'resultado & 0xFFFF == 0' se evalúa como 'resultado & (0xFFFF == 0)' por precedencia, así que Z nunca vale 1, y 'resultado & 0x8000 != 0' es 'resultado & 1', así que N copia el bit 0; (c) como resultado es int, num1 + num2 no desborda y la prueba de V nunca se cumple.
+OK   Presentación P2: num1 = 128 en char vale -128; val con char y con unsigned char = -128 120 100
+OK   [C] P2 Ej. 2: sumaBCD en los 10 000 pares de 0..99
+OK   [C] P2 Ej. 2: 99 + 99 = 0x198
+OK   [C] P2 Ej. 3 a: Ca1 -> VAS en las 65 536 tiras
+OK   [C] P2 Ej. 3 b: Ca2 -> desplazamiento 128 en los 65 536 valores
+OK   [C] P2 Ej. 4: ejemplo de la letra (bits 6..2 de 000111001101)
+OK   [C] P2 Ej. 4: bits 31..28 de 0xF0000000
+OK   [C] P2 Ej. 4: bits 31..0
+OK   [C] P2 Ej. 4: 2000 casos al azar contra extracción bit a bit
+OK   [C] P2 Ej. 5: paridad en 2000 palabras al azar
+OK   [C] P2 Ej. 6: 20 000 sumas (incluye 0+0, 7FFF+1, 8000+FFFF)
+OK   [C] P2 Ej. 6: 0x2977 + 0x5689 (Práctico 1 Ej. 6 a)
+OK   [C] P2 Ej. 7: 0x8001 rotado 1 a la izquierda
+OK   [C] P2 Ej. 7: 0x8001 rotado 1 a la derecha
+OK   [C] P2 Ej. 7: 2000 casos contra rotación de a un bit
+OK   [C] P2 Ej. 8: las 65 536 tiras de media contra la conversión exacta del compilador
+OK   [C] P2 Ej. 9: productos al azar contra el producto exacto en double cortado a 23 bits
+OK   [C] P2 Ej. 9: 41290000 × C1890000 = C334E200
+OK   [C] P2 Ej. 9: 1,5 × -2,75 coincide con float
+OK   [C] T2 Ej. 2 a: Ca2 y VAS de 8 a 16 bits en las 256 tiras
+OK   [C] T2 Ej. 2 a: -3 en VAS (10000011) -> 1000000000000011
+OK   [C] T2 Ej. 2 a: -3 en Ca2 (11111101) -> FFFD
+OK   [C] T2 Ej. 2 b n=8: mensaje codificado se decodifica sin error
+OK   [C] T2 Ej. 2 b n=8: un bit cambiado se detecta
+OK   [C] T2 Ej. 2 b n=4: mensaje codificado se decodifica sin error
+OK   [C] T2 Ej. 2 b n=4: un bit cambiado se detecta
+OK   [C] T2 Ej. 2 b: 2000 mensajes al azar, sin error y con 1 bit cambiado (n = 8 y n = 4)
+
+141 OK, 0 fallas

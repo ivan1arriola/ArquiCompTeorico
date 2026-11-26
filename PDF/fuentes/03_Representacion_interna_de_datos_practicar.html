@@ -1,0 +1,2240 @@
+<!doctype html>
+<html lang="es" data-escala="0.81">
+<head>
+  <meta charset="utf-8">
+  <title>03 · Representación interna de datos · Practicar</title>
+  <link rel="stylesheet" href="../../Herramientas/pdf/plantilla_estudio.css">
+</head>
+<body class="practicar">
+<div class="portada practicar">
+  <svg class="arte" viewBox="0 0 794 1123" preserveAspectRatio="xMidYMid slice" font-family="JetBrains Mono, monospace" font-size="18" fill="#ffffff"><text x="0" y="18">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="44">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="70">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="96">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text><text x="0" y="122">0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0</text><text x="0" y="148">0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1</text><text x="0" y="174">1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1</text><text x="0" y="200">1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0</text><text x="0" y="226">0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1</text><text x="0" y="252">1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1</text><text x="0" y="278">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="304">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="330">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="356">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text><text x="0" y="382">0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0</text><text x="0" y="408">0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1</text><text x="0" y="434">1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1</text><text x="0" y="460">1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0</text><text x="0" y="486">0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1</text><text x="0" y="512">1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1</text><text x="0" y="538">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="564">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="590">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="616">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text><text x="0" y="642">0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0</text><text x="0" y="668">0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1</text><text x="0" y="694">1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1</text><text x="0" y="720">1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0</text><text x="0" y="746">0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1</text><text x="0" y="772">1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1</text><text x="0" y="798">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="824">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="850">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="876">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text></svg>
+  <div class="curso">Arquitectura de Computadoras · Facultad de Ingeniería, UdelaR</div>
+  <div class="numero">03</div>
+  <h1>Representación interna de datos</h1>
+  <div class="edicion">Practicar</div>
+  <p class="bajada">Ejercicios reales de enteros, punto fijo, punto flotante y programas en C, con ayudas decrecientes y soluciones al final.</p>
+  <div class="datos">Edición de estudio derivada del material verificado del módulo. Las fuentes exactas están en las notas al final de cada capítulo.</div>
+</div>
+<nav class="indice"><h2>Contenido</h2><ol><li><a href="#capítulo-1--cómo-usar-este-cuadernillo">Capítulo 1 · Cómo usar este cuadernillo</a><ul><li><a href="#cómo-trabajar">Cómo trabajar</a></li><li><a href="#convenciones-de-este-módulo">Convenciones de este módulo</a></li><li><a href="#qué-hay-en-cada-capítulo">Qué hay en cada capítulo</a></li></ul></li><li><a href="#capítulo-2--práctica-guiada">Capítulo 2 · Práctica guiada</a><ul><li><a href="#nivel-1--resuelto-completo-118625-en-ieee-754-simple">Nivel 1 · Resuelto completo: −118,625 en IEEE 754 simple</a></li><li><a href="#nivel-2--parcialmente-resuelto-parcial-2025-pregunta-1">Nivel 2 · Parcialmente resuelto: Parcial 2025, Pregunta 1</a></li><li><a href="#nivel-3--solo-pistas-práctico-1-2026-ej-6">Nivel 3 · Solo pistas: Práctico 1 (2026), Ej. 6</a></li><li><a href="#nivel-4--una-pista-por-consigna-práctico-1-2026-ej-7">Nivel 4 · Una pista por consigna: Práctico 1 (2026), Ej. 7</a></li><li><a href="#nivel-5--práctica-autónoma-con-pista-mínima">Nivel 5 · Práctica autónoma con pista mínima</a></li></ul></li><li><a href="#capítulo-3--autoevaluación">Capítulo 3 · Autoevaluación</a><ul><li><a href="#pregunta-1">Pregunta 1</a></li><li><a href="#pregunta-2">Pregunta 2</a></li><li><a href="#pregunta-3">Pregunta 3</a></li><li><a href="#pregunta-4">Pregunta 4</a></li><li><a href="#pregunta-5">Pregunta 5</a></li><li><a href="#pregunta-6">Pregunta 6</a></li><li><a href="#pregunta-7">Pregunta 7</a></li><li><a href="#pregunta-8">Pregunta 8</a></li></ul></li><li><a href="#capítulo-4--ejercicios">Capítulo 4 · Ejercicios</a><ul><li><a href="#práctico-1-2026">Práctico 1 (2026)</a><ul><li><a href="#pregunta-teórica-d-">Pregunta teórica (d) ★★★</a></li><li><a href="#ejercicio-3-">Ejercicio 3 ★</a></li><li><a href="#ejercicio-4--en-openfing">Ejercicio 4 ★★ (en OpenFING)</a></li><li><a href="#ejercicio-5-">Ejercicio 5 ★★</a></li><li><a href="#ejercicio-6-">Ejercicio 6 ★★</a></li><li><a href="#ejercicio-7-">Ejercicio 7 ★★</a></li><li><a href="#ejercicio-8-">Ejercicio 8 ★★</a></li><li><a href="#ejercicio-9-">Ejercicio 9 ★★★</a></li><li><a href="#ejercicio-10--en-openfing">Ejercicio 10 ★★★ (en OpenFING)</a></li><li><a href="#ejercicio-11-">Ejercicio 11 ★★★</a></li></ul></li><li><a href="#taller-1-2026">Taller 1 (2026)</a><ul><li><a href="#ejercicio-1-">Ejercicio 1 ★★</a></li></ul></li><li><a href="#taller-2-2026">Taller 2 (2026)</a><ul><li><a href="#ejercicio-1--1">Ejercicio 1 ★★</a></li><li><a href="#ejercicio-2-">Ejercicio 2 ★★★</a></li></ul></li><li><a href="#práctico-2">Práctico 2</a><ul><li><a href="#ejercicio-1--2">Ejercicio 1 ★</a></li><li><a href="#ejercicio-2--1">Ejercicio 2 ★★</a></li><li><a href="#ejercicio-3--1">Ejercicio 3 ★★</a></li><li><a href="#ejercicio-4-">Ejercicio 4 ★★</a></li><li><a href="#ejercicio-5--1">Ejercicio 5 ★</a></li><li><a href="#ejercicio-6--1">Ejercicio 6 ★★★</a></li><li><a href="#ejercicio-7--1">Ejercicio 7 ★★</a></li><li><a href="#ejercicio-8--1">Ejercicio 8 ★★★</a></li><li><a href="#ejercicio-9--1">Ejercicio 9 ★★★</a></li></ul></li><li><a href="#parciales">Parciales</a><ul><li><a href="#primer-parcial-2026-pregunta-1-">Primer parcial 2026, Pregunta 1 ★★</a></li><li><a href="#primer-parcial-2026-pregunta-2-a-">Primer parcial 2026, Pregunta 2 a) ★</a></li><li><a href="#primer-parcial-2026-pregunta-3-">Primer parcial 2026, Pregunta 3 ★★</a></li><li><a href="#primer-parcial-2025-pregunta-1-">Primer parcial 2025, Pregunta 1 ★★</a></li><li><a href="#primer-parcial-2024-pregunta-1-">Primer parcial 2024, Pregunta 1 ★★</a></li><li><a href="#primer-parcial-2024-ejercicio-1-">Primer parcial 2024, Ejercicio 1 ★★★</a></li><li><a href="#parcial-2023-pregunta-4-">Parcial 2023, Pregunta 4 ★★</a></li><li><a href="#primer-parcial-2022-pregunta-4-">Primer parcial 2022, Pregunta 4 ★</a></li><li><a href="#parcial-2020-pregunta-1-">Parcial 2020, Pregunta 1 ★★</a></li><li><a href="#parcial-2016-pregunta-1-">Parcial 2016, Pregunta 1 ★★</a></li></ul></li><li><a href="#exámenes">Exámenes</a><ul><li><a href="#examen-febrero-2026-pregunta-2-">Examen febrero 2026, Pregunta 2 ★★</a></li><li><a href="#examen-febrero-2025-pregunta-1-">Examen febrero 2025, Pregunta 1 ★★★</a></li><li><a href="#examen-diciembre-2024-pregunta-3-">Examen diciembre 2024, Pregunta 3 ★★</a></li><li><a href="#examen-diciembre-2023-pregunta-1-">Examen diciembre 2023, Pregunta 1 ★★</a></li><li><a href="#examen-febrero-2023-pregunta-1-">Examen febrero 2023, Pregunta 1 ★★</a></li><li><a href="#examen-diciembre-2022-pregunta-1-">Examen diciembre 2022, Pregunta 1 ★★</a></li><li><a href="#examen-diciembre-2017-pregunta-4-">Examen diciembre 2017, Pregunta 4 ★★</a></li><li><a href="#examen-febrero-2017-pregunta-2-">Examen febrero 2017, Pregunta 2 ★★</a></li><li><a href="#examen-julio-2015-pregunta-2-">Examen julio 2015, Pregunta 2 ★</a></li></ul></li></ul></li><li><a href="#capítulo-5--simulacro">Capítulo 5 · Simulacro</a></li><li><a href="#capítulo-6--soluciones">Capítulo 6 · Soluciones</a><ul><li><a href="#práctico-1-2026-pregunta-teórica-b">Práctico 1 (2026), pregunta teórica (b)</a><ul><li><a href="#pregunta-b-el-exponente-en-desplazamiento--c-propia-verificada">Pregunta (b): el exponente en desplazamiento — (c) propia verificada</a></li></ul></li><li><a href="#práctico-1-2026-pregunta-teórica-c">Práctico 1 (2026), pregunta teórica (c)</a><ul><li><a href="#pregunta-c-ventajas-y-desventajas-de-los-desnormalizados--c-propia-verificada">Pregunta (c): ventajas y desventajas de los desnormalizados — (c) propia verificada</a></li></ul></li><li><a href="#práctico-1-2026-pregunta-teórica-d">Práctico 1 (2026), pregunta teórica (d)</a><ul><li><a href="#pregunta-d-cotas-del-error--c-propia-verificada">Pregunta (d): cotas del error — (c) propia verificada</a></li></ul></li><li><a href="#práctico-1-2026-ej-3">Práctico 1 (2026), Ej. 3</a><ul><li><a href="#ej-3--c-propia-verificada">Ej. 3 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-1-2026-ej-4">Práctico 1 (2026), Ej. 4</a><ul><li><a href="#valor-y-signo--b-openfing">Valor y signo — (b) OpenFING</a></li><li><a href="#desplazamiento-con-d--4096--b-openfing">Desplazamiento con d = 4096 — (b) OpenFING</a></li><li><a href="#complemento-a-1--b-openfing">Complemento a 1 — (b) OpenFING</a></li><li><a href="#complemento-a-2--c-propia-verificada">Complemento a 2 — (c) propia verificada</a></li><li><a href="#desplazamiento-con-d--215--c-propia-verificada">Desplazamiento con d = 2^15 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-1-2026-ej-5">Práctico 1 (2026), Ej. 5</a><ul><li><a href="#ej-5--c-propia-verificada">Ej. 5 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-1-2026-ej-6">Práctico 1 (2026), Ej. 6</a><ul><li><a href="#ej-6--c-propia-verificada">Ej. 6 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-1-2026-ej-7">Práctico 1 (2026), Ej. 7</a><ul><li><a href="#ej-7--c-propia-verificada">Ej. 7 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-1-2026-ej-8">Práctico 1 (2026), Ej. 8</a><ul><li><a href="#ej-8--c-propia-verificada">Ej. 8 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-1-2026-ej-9">Práctico 1 (2026), Ej. 9</a><ul><li><a href="#ej-9--c-propia-verificada">Ej. 9 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-1-2026-ej-10">Práctico 1 (2026), Ej. 10</a><ul><li><a href="#representación-de-los-dos-números--b-openfing">Representación de los dos números — (b) OpenFING</a></li><li><a href="#suma--b-openfing">Suma — (b) OpenFING</a></li><li><a href="#división--b-openfing">División — (b) OpenFING</a></li></ul></li><li><a href="#práctico-1-2026-ej-11">Práctico 1 (2026), Ej. 11</a><ul><li><a href="#ej-11--c-propia-verificada">Ej. 11 — (c) propia verificada</a></li></ul></li><li><a href="#taller-1-2026-ej-1">Taller 1 (2026), Ej. 1</a><ul><li><a href="#ej-1-a--c-propia-verificada">Ej. 1 (a) — (c) propia verificada</a></li><li><a href="#ej-1-b--c-propia-verificada">Ej. 1 (b) — (c) propia verificada</a></li><li><a href="#ej-1-c--c-propia-verificada">Ej. 1 (c) — (c) propia verificada</a></li><li><a href="#ej-1-d--c-propia-verificada">Ej. 1 (d) — (c) propia verificada</a></li><li><a href="#ej-1-e--c-propia-verificada">Ej. 1 (e) — (c) propia verificada</a></li></ul></li><li><a href="#taller-2-2026-ej-1">Taller 2 (2026), Ej. 1</a><ul><li><a href="#ej-1-a-y-b--c-propia-verificada">Ej. 1 (a) y (b) — (c) propia verificada</a></li><li><a href="#ej-1-c--c-propia-verificada-1">Ej. 1 (c) — (c) propia verificada</a></li><li><a href="#ej-1-d--c-propia-verificada-1">Ej. 1 (d) — (c) propia verificada</a></li></ul></li><li><a href="#taller-2-2026-ej-2">Taller 2 (2026), Ej. 2</a><ul><li><a href="#ej-2-a--c-propia-verificada">Ej. 2 a) — (c) propia verificada</a></li><li><a href="#ej-2-b--c-propia-verificada">Ej. 2 b) — (c) propia verificada</a></li></ul></li><li><a href="#práctico-2-preguntas-teóricas-a-y-b">Práctico 2, preguntas teóricas (a) y (b)</a><ul><li><a href="#pregunta-a-extraer-bits-con--y---c-propia-verificada">Pregunta (a): extraer bits con &amp; y &gt;&gt; — (c) propia verificada</a></li><li><a href="#pregunta-b-extraer-bits-con--y---sin-solución-en-los-archivos">Pregunta (b): extraer bits con / y % — sin solución en los archivos</a></li></ul></li><li><a href="#práctico-2-pregunta-teórica-c">Práctico 2, pregunta teórica (c)</a><ul><li><a href="#pregunta-c-unsigned-char-en-lugar-de-char--c-propia-verificada">Pregunta (c): unsigned char en lugar de char — (c) propia verificada</a></li></ul></li><li><a href="#práctico-2-ej-1">Práctico 2, Ej. 1</a><ul><li><a href="#ej-1--c-propia-verificada">Ej. 1 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-2-ej-2">Práctico 2, Ej. 2</a><ul><li><a href="#ej-2--c-propia-verificada">Ej. 2 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-2-ej-3">Práctico 2, Ej. 3</a><ul><li><a href="#ej-3--c-propia-verificada-1">Ej. 3 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-2-ej-4">Práctico 2, Ej. 4</a><ul><li><a href="#ej-4--c-propia-verificada">Ej. 4 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-2-ej-5">Práctico 2, Ej. 5</a><ul><li><a href="#ej-5--c-propia-verificada-1">Ej. 5 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-2-ej-6">Práctico 2, Ej. 6</a><ul><li><a href="#ej-6--c-propia-verificada-1">Ej. 6 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-2-ej-7">Práctico 2, Ej. 7</a><ul><li><a href="#ej-7--c-propia-verificada-1">Ej. 7 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-2-ej-8">Práctico 2, Ej. 8</a><ul><li><a href="#ej-8--c-propia-verificada-1">Ej. 8 — (c) propia verificada</a></li></ul></li><li><a href="#práctico-2-ej-9">Práctico 2, Ej. 9</a><ul><li><a href="#ej-9--c-propia-verificada-1">Ej. 9 — (c) propia verificada</a></li></ul></li><li><a href="#parcial-2026-pregunta-1">Parcial 2026, Pregunta 1</a><ul><li><a href="#pregunta-1--a-oficial">Pregunta 1 — (a) oficial</a></li></ul></li><li><a href="#parcial-2026-pregunta-2">Parcial 2026, Pregunta 2</a><ul><li><a href="#pregunta-2-a--a-oficial">Pregunta 2 a) — (a) oficial</a></li></ul></li><li><a href="#parcial-2026-pregunta-3">Parcial 2026, Pregunta 3</a><ul><li><a href="#pregunta-3--a-oficial">Pregunta 3 — (a) oficial</a></li></ul></li><li><a href="#parcial-2025-pregunta-1">Parcial 2025, Pregunta 1</a><ul><li><a href="#pregunta-1--a-oficial-1">Pregunta 1 — (a) oficial</a></li></ul></li><li><a href="#parcial-2024-pregunta-1">Parcial 2024, Pregunta 1</a><ul><li><a href="#pregunta-1--a-oficial-2">Pregunta 1 — (a) oficial</a></li></ul></li><li><a href="#parcial-2024-ejercicio-1">Parcial 2024, Ejercicio 1</a><ul><li><a href="#solución-oficial--a-oficial-con-errores">Solución oficial — (a) oficial, con errores</a></li><li><a href="#versión-corregida--c-propia-verificada">Versión corregida — (c) propia verificada</a></li></ul></li><li><a href="#parcial-2023-pregunta-4">Parcial 2023, Pregunta 4</a><ul><li><a href="#pregunta-4--a-oficial">Pregunta 4 — (a) oficial</a></li></ul></li><li><a href="#parcial-2022-pregunta-4">Parcial 2022, Pregunta 4</a><ul><li><a href="#pregunta-4--a-oficial-1">Pregunta 4 — (a) oficial</a></li></ul></li><li><a href="#parcial-2020-pregunta-1">Parcial 2020, Pregunta 1</a><ul><li><a href="#pregunta-1--a-oficial-con-una-nota">Pregunta 1 — (a) oficial, con una nota</a></li></ul></li><li><a href="#parcial-2016-pregunta-1">Parcial 2016, Pregunta 1</a><ul><li><a href="#pregunta-1--a-oficial-3">Pregunta 1 — (a) oficial</a></li></ul></li><li><a href="#examen-febrero-2026-pregunta-2">Examen febrero 2026, Pregunta 2</a><ul><li><a href="#pregunta-2-a--a-oficial-con-nota">Pregunta 2 a) — (a) oficial, con nota</a></li><li><a href="#pregunta-2-b--a-oficial">Pregunta 2 b) — (a) oficial</a></li></ul></li><li><a href="#examen-febrero-2025-pregunta-1">Examen febrero 2025, Pregunta 1</a><ul><li><a href="#pregunta-1--a-oficial-probada">Pregunta 1 — (a) oficial, probada</a></li></ul></li><li><a href="#examen-diciembre-2024-pregunta-3">Examen diciembre 2024, Pregunta 3</a><ul><li><a href="#pregunta-3--a-oficial-1">Pregunta 3 — (a) oficial</a></li></ul></li><li><a href="#examen-diciembre-2023-pregunta-1">Examen diciembre 2023, Pregunta 1</a><ul><li><a href="#pregunta-1--a-oficial-4">Pregunta 1 — (a) oficial</a></li></ul></li><li><a href="#examen-febrero-2023-pregunta-1">Examen febrero 2023, Pregunta 1</a><ul><li><a href="#pregunta-1--a-oficial-5">Pregunta 1 — (a) oficial</a></li></ul></li><li><a href="#examen-diciembre-2022-pregunta-1">Examen diciembre 2022, Pregunta 1</a><ul><li><a href="#pregunta-1--a-oficial-6">Pregunta 1 — (a) oficial</a></li></ul></li><li><a href="#examen-diciembre-2017-pregunta-4">Examen diciembre 2017, Pregunta 4</a><ul><li><a href="#pregunta-4--a-oficial-2">Pregunta 4 — (a) oficial</a></li></ul></li><li><a href="#examen-febrero-2017-pregunta-2">Examen febrero 2017, Pregunta 2</a><ul><li><a href="#pregunta-2--a-oficial">Pregunta 2 — (a) oficial</a></li></ul></li><li><a href="#examen-julio-2015-pregunta-2">Examen julio 2015, Pregunta 2</a><ul><li><a href="#pregunta-2--a-oficial-1">Pregunta 2 — (a) oficial</a></li></ul></li></ul></li><li><a href="#capítulo-7--siglas">Capítulo 7 · Siglas</a></li></ol></nav><section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-1--cómo-usar-este-cuadernillo">1</a></div><h1 id="capítulo-1--cómo-usar-este-cuadernillo">Cómo usar este cuadernillo</h1></header>
+<p>Este cuadernillo trae solo ejercicios reales del curso, con su origen. Las letras van primero y las soluciones al final, separadas, para que se pueda practicar sin verlas.</p>
+<p>En el examen no se puede usar calculadora ni material, y para aprobar hay que contestar correctamente un ejercicio entero y dos preguntas.<sup class="footnote-ref"><a href="#fn1" id="fnref1">1</a></sup></p>
+<h2 id="cómo-trabajar">Cómo trabajar</h2>
+<ol>
+<li>Intentar cada ejercicio antes de mirar la ayuda o la solución.</li>
+<li>Comprobar el resultado antes de ir a las soluciones: una suma se controla con la operación inversa, una conversión se lee al revés (de la tira al número) y un punto flotante se decodifica de nuevo con <code>(-1)^S · 1,F · 2^(E − d)</code>.</li>
+<li>Para recuperar de memoria (capítulo <a href="#capítulo-3--autoevaluación">3</a>): cerrar el módulo, contestar por escrito cada pregunta sin mirar y recién después comparar con la respuesta, anotando qué faltó o qué estaba mal.</li>
+<li>Practicar de manera intercalada: alternar un ejercicio de enteros (complemento a 2, banderas), uno de punto flotante y uno de programas en C en lugar de agotar un tipo antes de pasar al siguiente.</li>
+<li>Cada solución dice de qué tipo es: <strong>(a) oficial</strong> (está en un archivo del curso), <strong>(b) OpenFING</strong> (resuelta en video) o <strong>(c) propia verificada</strong> (elaborada para este material y verificada con <code>verif_03.py</code>).<sup class="footnote-ref"><a href="#fn2" id="fnref2">2</a></sup></li>
+</ol>
+<h2 id="convenciones-de-este-módulo">Convenciones de este módulo</h2>
+<ul>
+<li>En punto flotante, la mantisa se <strong>corta</strong> (se descartan los bits que no entran), como hace el docente en el video de OpenFING del Práctico 1, Ej. 10. Cuando el redondeo daría otra cosa, la solución lo dice.<sup class="footnote-ref"><a href="#fn3" id="fnref3">3</a></sup></li>
+<li>El desplazamiento del exponente es <code>d = 2^(n−1) − 1</code> (n = bits del exponente): 127 en simple precisión y 15 en media precisión.<sup class="footnote-ref"><a href="#fn4" id="fnref4">4</a></sup></li>
+<li>En las banderas, <code>Z</code> es cero, <code>N</code> es negativo, <code>C</code> es acarreo (carry) y <code>V</code> es overflow en complemento a 2. En una resta <code>A − B</code>, <code>C</code> es el acarreo de la suma <code>A + not B + 1</code>.<sup class="footnote-ref"><a href="#fn5" id="fnref5">5</a></sup></li>
+</ul>
+<h2 id="qué-hay-en-cada-capítulo">Qué hay en cada capítulo</h2>
+<figure><table>
+<thead>
+<tr>
+<th>Capítulo</th>
+<th>Qué contiene</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#capítulo-2--práctica-guiada">2 · Práctica guiada</a></td>
+<td>Cinco niveles con ayuda decreciente, sobre consignas reales</td>
+</tr>
+<tr>
+<td><a href="#capítulo-3--autoevaluación">3 · Autoevaluación</a></td>
+<td>Ocho preguntas teóricas para contestar de memoria</td>
+</tr>
+<tr>
+<td><a href="#capítulo-4--ejercicios">4 · Ejercicios</a></td>
+<td>Solo la letra, agrupada por origen: Práctico 1, Taller 1, Taller 2, Práctico 2, parciales y exámenes</td>
+</tr>
+<tr>
+<td><a href="#capítulo-5--simulacro">5 · Simulacro</a></td>
+<td>Cinco consignas reales: dos de desarrollo y tres preguntas</td>
+</tr>
+<tr>
+<td><a href="#capítulo-6--soluciones">6 · Soluciones</a></td>
+<td>Todas las soluciones, en el mismo orden que los ejercicios</td>
+</tr>
+<tr>
+<td><a href="#capítulo-7--siglas">7 · Siglas</a></td>
+<td>Siglas, variables y abreviaturas de rutas</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 1</span> recorrido del cuadernillo, de la ayuda máxima a la práctica sin ayuda.</figcaption></figure>
+
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn1" value="1"><p>Instrucciones de los exámenes: "No puede utilizar material ni calculadora" y "Para aprobar debe contestar correctamente un ejercicio entero y dos preguntas" (EX <code>2026/solExAC202602.pdf</code>, pág. 1; EX <code>2024/solExAC202412.pdf</code>, pág. 1). Abreviaturas de rutas, todas bajo <code>Material_Curso/</code> salvo V03: T03 = <code>Temario/03_Representacion_interna_de_datos/</code>; PA = <code>Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/</code>; EX = <code>Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/</code>; OF = <code>OpenFING/Practico_2020/</code>; V03 = <code>Proyecto/Verificaciones/03_Representacion_interna_de_datos/</code> (en la raíz del repositorio). </p>
+</li><li class="footnote-item" id="fn2" value="2"><p>Los valores de las soluciones (c) están en <code>verif_03_salida.txt</code> (todas las comprobaciones sin fallas) y los programas en C en <code>soluciones_c_03.c</code>, ambos en V03. </p>
+</li><li class="footnote-item" id="fn3" value="3"><p>OF <code>2020_practico_01_ej10.md</code>; criterio de parada "cuando tengo todos los dígitos correspondientes para la representación en la mantiza", bloque <code>00:35:25 – 00:40:29</code>. </p>
+</li><li class="footnote-item" id="fn4" value="4"><p>Notas, pág. 17 (simple y media precisión); Parcial 2023, Pregunta 4, solución oficial: "d = 2^(5−1) − 1 = 15" (PA <code>solParcial2023.pdf</code>, pág. 4). </p>
+</li><li class="footnote-item" id="fn5" value="5"><p>Notas, pág. 12: "A − B = A + (−B) = A + not B + 1". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-2--práctica-guiada">2</a></div><h1 id="capítulo-2--práctica-guiada">Práctica guiada</h1></header>
+<p>La idea es retirar las ayudas de a poco:</p>
+<ul>
+<li><strong>Nivel 1:</strong> se ve cada paso con su razón.</li>
+<li><strong>Nivel 2:</strong> se completa lo que falta.</li>
+<li><strong>Nivel 3:</strong> hay solo pistas.</li>
+<li><strong>Nivel 4:</strong> hay una pista por consigna.</li>
+<li><strong>Nivel 5:</strong> se resuelve una consigna sola.</li>
+</ul>
+<p>En cada nivel conviene intentar antes de mirar la ayuda y comprobar el resultado antes de ir al capítulo <a href="#capítulo-6--soluciones">6</a>.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Nivel</th>
+<th>Ayuda</th>
+<th>Consigna real (origen)</th>
+<th>Solución completa (capítulo 6)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Resuelto completo, con el porqué de cada paso</td>
+<td>Notas de Teórico, ejemplo −118,625 (págs. 18–19)</td>
+<td>Se ve en el propio nivel</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Parcialmente resuelto: primeros pasos y pistas</td>
+<td>Parcial 2025, Pregunta 1</td>
+<td>Parcial 2025, Pregunta 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Solo pistas</td>
+<td>Práctico 1 (2026), Ej. 6</td>
+<td>Práctico 1, Ej. 6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Una pista por consigna</td>
+<td>Práctico 1 (2026), Ej. 7</td>
+<td>Práctico 1, Ej. 7</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sin ayuda, con una pista mínima</td>
+<td>Parcial 2023, Pregunta 4</td>
+<td>Parcial 2023, Pregunta 4</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 2</span> escalera de ayudas de la práctica guiada, con la consigna real de cada nivel.</figcaption></figure>
+
+<h2 id="nivel-1--resuelto-completo-118625-en-ieee-754-simple">Nivel 1 · Resuelto completo: −118,625 en IEEE 754 simple</h2>
+<div class="caja origen">
+<p>Notas de Teórico, sec. 3.6.3.3, ejemplo "−118,625" (págs. 18–19). Es el ejemplo del propio curso.</p>
+</div>
+<p>Consigna: codificar el número decimal −118,625 en el formato IEEE 754 de simple precisión (1 bit de signo, 8 de exponente, 23 de fracción).<sup class="footnote-ref"><a href="#fn6" id="fnref6">6</a></sup></p>
+<p>Primero la idea: un flotante guarda tres cosas, el signo, el exponente (en desplazamiento) y lo que viene después de la coma de la mantisa normalizada <code>1,F</code>. Entonces hay que escribir el número como <code>1,F × 2^e</code> y leer de ahí los tres campos.</p>
+<figure><pre class="cuenta" style="font-size: 7.2pt">Paso 1 · signo:            el número es negativo                          S = 1
+Paso 2 · valor absoluto:   118,625 en base 2                              1110110,101
+Paso 3 · normalizar:       mover la coma hasta dejar un solo 1 a la       1,110110101 × 2^6
+                           izquierda (6 lugares)
+Paso 4 · fracción F:       lo que está a la derecha de la coma,           F = 11011010100000000000000
+                           completado con ceros hasta 23 bits
+Paso 5 · exponente:        e = 6 y en simple d = 127, entonces            E = 6 + 127 = 133 = 10000101
+Paso 6 · armar S | E | F:  1 | 10000101 | 11011010100000000000000
+
+Control: E − 127 = 6;  1,110110101 × 2^6 = 1110110,101;  signo 1 → −118,625 ✔
+</pre><figcaption><span class="num">Figura 3</span> conversión de −118,625 a simple precisión, paso a paso.</figcaption></figure>
+
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La fórmula impresa en la pág. 17 de las Notas, <code>2^(e+127)</code>, hay que leerla con <code>E = e + 127</code>, o sea que el exponente real es <code>E − 127</code>.</p>
+</div>
+<h2 id="nivel-2--parcialmente-resuelto-parcial-2025-pregunta-1">Nivel 2 · Parcialmente resuelto: Parcial 2025, Pregunta 1</h2>
+<div class="caja origen">
+<p>Parcial 2025, Pregunta 1</p>
+</div>
+<p>Consigna: sean las siguientes tiras de bits que representan dos números en punto flotante de media precisión: A = <code>1100 0000 0100 0000</code> y B = <code>0011 1111 1000 0000</code>. Indique qué números representan en decimal.</p>
+<p>Realice la suma C = A + B utilizando el algoritmo de suma de punto flotante. Muestre los cálculos realizados.<sup class="footnote-ref"><a href="#fn7" id="fnref7">7</a></sup></p>
+<figure><pre class="cuenta" style="font-size: 9.9pt">A = 1100 0000 0100 0000   →   S = 1     E = 10000     F = 0001000000
+    exponente real e = E − 15 = ...              A = −1,0001 × 2^... = ...
+
+B = 0011 1111 1000 0000   →   S = 0     E = ...       F = ...
+    exponente real e = ... − 15 = ...            B = 1,... × 2^... = ...
+</pre><figcaption><span class="num">Figura 4</span> decodificación de A y B en media precisión (1/5/10, d = 15), con lo que falta completar.</figcaption></figure>
+
+<p>Después hay que seguir el algoritmo de las Notas: alinear los exponentes llevando el menor al mayor (con el 1 omitido), sumar las mantisas teniendo en cuenta los signos y normalizar.<sup class="footnote-ref"><a href="#fn8" id="fnref8">8</a></sup></p>
+<figure><pre class="cuenta" style="font-size: 7.3pt">Los signos son distintos  →  se resta el módulo menor del mayor y el signo es el del mayor módulo.
+Alinear:       el exponente de A es ...  y el de B es ...  →  B se corre ... lugar(es) a la derecha.
+Restar:        ...,... − ...,... = ...,...
+Normalizar:    ... = 1,... × 2^...        →   E = ... + 15 = ...
+Resultado:     C = S | E | F = ... | ... | ...      (en 16 bits, agrupados de a 4: ...)
+</pre><figcaption><span class="num">Figura 5</span> esqueleto de la suma, para completar.</figcaption></figure>
+
+<p>Pista: si dos números de signo opuesto se restan, el resultado puede quedar con ceros a la izquierda y entonces hay que correr la coma hacia la derecha y <strong>restar</strong> del exponente. Solución en el capítulo <a href="#capítulo-6--soluciones">6</a> (Parcial 2025, Pregunta 1).</p>
+<h2 id="nivel-3--solo-pistas-práctico-1-2026-ej-6">Nivel 3 · Solo pistas: Práctico 1 (2026), Ej. 6</h2>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 6 · <code>T03/Practico01_2026.pdf</code>, pág. 2</p>
+</div>
+<p>Consigna: realizar las siguientes operaciones en complemento a 2, indicando el valor de las banderas (o bits de condición) Z (cero), N (negativo), C (acarreo) y V (overflow).</p>
+<p>Las banderas son indicadores de un solo bit (0 o 1) que registran características del resultado de la última operación matemática de la ALU. a) <code>0x2977 + 0x5689</code>; b) <code>0xCAFE + 0xB007</code>; c) <code>0xF21C + 0x0DE4</code>; d) <code>0x5789 − 0x021F</code>.</p>
+<p>Pistas:</p>
+<ul>
+<li>Pasá cada número hexadecimal a binario de a 4 bits y sumá en columnas, de derecha a izquierda, anotando los acarreos.</li>
+<li><code>Z</code> se mira en el resultado (¿son todos ceros?) y <code>N</code> es el bit más significativo del resultado.</li>
+<li><code>C</code> es el acarreo que sale del bit 15; <code>V</code> vale <code>c16 xor c15</code> (el acarreo que sale del bit 15 contra el acarreo que entra a él), o dicho con los signos: los sumandos tienen el mismo signo y el resultado tiene otro.<sup class="footnote-ref"><a href="#fn9" id="fnref9">9</a></sup></li>
+<li>En la resta <code>A − B</code> calculá <code>A + not B + 1</code> y tomá <code>C</code> de <strong>esa</strong> suma.</li>
+</ul>
+<p>Solución en el capítulo <a href="#capítulo-6--soluciones">6</a> (Práctico 1, Ej. 6).</p>
+<h2 id="nivel-4--una-pista-por-consigna-práctico-1-2026-ej-7">Nivel 4 · Una pista por consigna: Práctico 1 (2026), Ej. 7</h2>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 7 · <code>T03/Practico01_2026.pdf</code>, pág. 2</p>
+</div>
+<p>Consigna: se tiene un número fraccional expresado en punto fijo, asumiendo que se disponen de 16 bits en total y 6 bits para la parte fraccional.</p>
+<ul>
+<li>a) Indique el mayor número representable. Pista: es el mayor entero en complemento a 2 de 16 bits, dividido por <code>2^6</code>.</li>
+<li>b) Represente 5,125 y −8,75. Pista: multiplicá por <code>2^6</code> (o sea, corré la coma 6 lugares), pasá a binario con 16 bits y, para el negativo, complementá a 2.</li>
+<li>c) Dada la siguiente tira de bits: <code>1100100011000000</code>, provea el resultado numérico resultante de interpretar la tira provista como punto fijo (8 bits para la parte fraccionaria en este caso). Pista: la tira es un complemento a 2; el módulo se saca complementando de nuevo y la coma queda 8 lugares desde la derecha.</li>
+</ul>
+<p>Las pistas se apoyan en la regla de las Notas: la representación sale de multiplicar N por <code>2^f</code> y representar el resultado en complemento a 2.<sup class="footnote-ref"><a href="#fn10" id="fnref10">10</a></sup> Solución en el capítulo <a href="#capítulo-6--soluciones">6</a> (Práctico 1, Ej. 7).</p>
+<h2 id="nivel-5--práctica-autónoma-con-pista-mínima">Nivel 5 · Práctica autónoma con pista mínima</h2>
+<div class="caja origen">
+<p>Parcial 2023, Pregunta 4</p>
+</div>
+<p>Consigna: convierta −128 y 2^−17 a punto flotante de media precisión (1 bit de signo, 5 de exponente, 10 de mantisa).<sup class="footnote-ref"><a href="#fn11" id="fnref11">11</a></sup></p>
+<p>Pista: uno de los dos números cae por debajo del menor exponente que se puede guardar en un normalizado de media precisión. Solución en el capítulo <a href="#capítulo-6--soluciones">6</a> (Parcial 2023, Pregunta 4).</p>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn6" value="6"><p>Notas, pág. 18 (letra y primeros pasos) y pág. 19 (fracción, exponente y resultado). Verificado en <code>verif_03_salida.txt</code>: "Notas IEEE: −118,625 en simple = (1, '10000101', '11011010100000000000000')". </p>
+</li><li class="footnote-item" id="fn7" value="7"><p>PA <code>2025/solPrimerParcialAC2025.pdf</code>, pág. 1 (letra). Valores comprobados en <code>verif_03_salida.txt</code>: "Parcial 2025 P1: A y B = (−17/8, 15/8)". </p>
+</li><li class="footnote-item" id="fn8" value="8"><p>Notas, pág. 18, sec. 3.6.3.2: "Para la suma se debe:" [...] "alinear los exponentes (llevando el menor al mayor), adecuando concordamentemente [sic] la mantisa (teniendo en cuenta el 1 omitido)" [...] "sumar las mantisas teniendo en cuenta los signos" [...] "normalizar, acomodando la mantisa y el exponente, si corresponde". </p>
+</li><li class="footnote-item" id="fn9" value="9"><p>Regla deducida en Taller 1, Ej. 1 (d); Notas, pág. 13: "hay que verificar la existencia de acarreo en los dos bits más significativos". Comprobada en las 256 sumas de 4 bits (<code>verif_03_salida.txt</code>, "T1 d)"). </p>
+</li><li class="footnote-item" id="fn10" value="10"><p>Notas, pág. 16, sec. 3.6.2 (ejemplo 15,25 en 10 bits con 5 fraccionarios). </p>
+</li><li class="footnote-item" id="fn11" value="11"><p>PA <code>solParcial2023.pdf</code>, pág. 1 (letra). </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-3--autoevaluación">3</a></div><h1 id="capítulo-3--autoevaluación">Autoevaluación</h1></header>
+<p>Contestá por escrito, sin mirar el módulo. Después compará con la respuesta del capítulo <a href="#capítulo-6--soluciones">6</a>. Si una no sale, volvé al capítulo de Aprender que se indica y repetila más tarde.</p>
+<h2 id="pregunta-1">Pregunta 1</h2>
+<div class="caja origen">
+<p>Práctico 1 (2026), pregunta teórica (b) · <code>T03/Practico01_2026.pdf</code>, pág. 1</p>
+</div>
+<p>¿Por qué en punto flotante IEEE 754 se utiliza la representación con desplazamiento para el exponente?</p>
+<p>Solución: capítulo <a href="#capítulo-6--soluciones">6</a>, Práctico 1 (2026), pregunta teórica (b). Repasar el capítulo 8 de Aprender.</p>
+<h2 id="pregunta-2">Pregunta 2</h2>
+<div class="caja origen">
+<p>Práctico 1 (2026), pregunta teórica (c) · <code>T03/Practico01_2026.pdf</code>, pág. 1</p>
+</div>
+<p>Discuta sobre las ventajas y desventajas de disponer de números desnormalizados.</p>
+<p>Solución: capítulo <a href="#capítulo-6--soluciones">6</a>, Práctico 1 (2026), pregunta teórica (c). Repasar el capítulo 8 de Aprender.</p>
+<h2 id="pregunta-3">Pregunta 3</h2>
+<div class="caja origen">
+<p>Examen diciembre 2022, Pregunta 1 · EX <code>2022/solExAC202212.pdf</code>, pág. 1</p>
+</div>
+<p>Describa el algoritmo para comparar dos números utilizando sus representaciones en Punto Flotante IEEE 754 (normalizados). Justifique el porqué de cada paso del algoritmo.</p>
+<p>Solución: capítulo <a href="#capítulo-6--soluciones">6</a>, Examen diciembre 2022, Pregunta 1. Repasar los capítulos <a href="#capítulo-4--ejercicios">4</a> y 8 de Aprender.</p>
+<h2 id="pregunta-4">Pregunta 4</h2>
+<div class="caja origen">
+<p>Taller 1 (2026), Ejercicio 1 (b) · <code>T03/taller01-letra.pdf</code>, pág. 1</p>
+</div>
+<p>Indicar qué propiedades cumple cada representación (valor absoluto y signo, complemento a 1, complemento a 2, desplazamiento 2^(n−1)): ¿preserva el orden relativo?, ¿tiene única representación para el 0?, ¿preserva la suma?, ¿preserva la multiplicación?</p>
+<p>Solución: capítulo <a href="#capítulo-6--soluciones">6</a>, Taller 1 (2026), Ej. 1. Repasar el capítulo <a href="#capítulo-4--ejercicios">4</a> de Aprender.</p>
+<h2 id="pregunta-5">Pregunta 5</h2>
+<div class="caja origen">
+<p>Taller 1 (2026), Ejercicio 1 (d) · <code>T03/taller01-letra.pdf</code>, pág. 1</p>
+</div>
+<p>Deduzca la regla que determina cuándo existe overflow en la suma de números representados en complemento a 2, a partir de los bits de carry. Reflexione sobre los signos de los operandos y su relación con el overflow.</p>
+<p>Solución: capítulo <a href="#capítulo-6--soluciones">6</a>, Taller 1 (2026), Ej. 1. Repasar el capítulo <a href="#capítulo-5--simulacro">5</a> de Aprender.</p>
+<h2 id="pregunta-6">Pregunta 6</h2>
+<div class="caja origen">
+<p>Práctico 2, preguntas teóricas (a) y (b) · <code>T03/Practico02.pdf</code>, pág. 1</p>
+</div>
+<p>(a) Explique cómo se pueden utilizar los operadores <code>&amp;</code> y <code>&gt;&gt;</code> para extraer un conjunto de bits dentro de una tira. (b) Explique cómo se pueden utilizar las operaciones <code>/</code> (división entera) y <code>%</code> (módulo) para extraer un conjunto de bits dentro de una tira.</p>
+<p>Solución: capítulo <a href="#capítulo-6--soluciones">6</a>, Práctico 2, preguntas teóricas (a) y (b). Repasar el capítulo 11 de Aprender.</p>
+<h2 id="pregunta-7">Pregunta 7</h2>
+<div class="caja origen">
+<p>Práctico 2, pregunta teórica (c) · <code>T03/Practico02.pdf</code>, pág. 1</p>
+</div>
+<p>Explique qué puede cambiar en un programa al definir una variable como <code>unsigned char</code> en lugar de <code>char</code>.</p>
+<p>Solución: capítulo <a href="#capítulo-6--soluciones">6</a>, Práctico 2, pregunta teórica (c). Repasar el capítulo 11 de Aprender.</p>
+<h2 id="pregunta-8">Pregunta 8</h2>
+<div class="caja origen">
+<p>Taller 2 (2026), Ejercicio 1 (d) · <code>T03/2026-Taller02-punto-flotante-y-programas.pdf</code>, pág. 1</p>
+</div>
+<p>Dejando los otros campos sin modificar: (i) ¿qué se gana al agregar bits al exponente? (ii) ¿Qué se gana al agregar bits de la mantisa?</p>
+<p>(iii) Si el estándar IEEE hubiera definido para precisión sencilla 1 bit para el signo, 15 bits para el exponente y los restantes 16 para la mantisa, analice qué se hubiera ganado y/o perdido con respecto a la definición actual.</p>
+<p>Solución: capítulo <a href="#capítulo-6--soluciones">6</a>, Taller 2 (2026), Ej. 1. Repasar el capítulo 8 de Aprender.</p>
+</section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-4--ejercicios">4</a></div><h1 id="capítulo-4--ejercicios">Ejercicios</h1></header>
+<p>Solo las letras. Cada una indica su origen exacto. Las soluciones están en el capítulo <a href="#capítulo-6--soluciones">6</a>, en el mismo orden. Los ejercicios con la marca "(en OpenFING)" tienen su solución resuelta en video.</p>
+<h2 id="práctico-1-2026">Práctico 1 (2026)</h2>
+<p>Las preguntas teóricas (b) y (c) están en el capítulo <a href="#capítulo-3--autoevaluación">3</a> (preguntas 1 y 2). La (a) y los Ej. 1 y 2 son del módulo 02.</p>
+<h3 id="pregunta-teórica-d-">Pregunta teórica (d) ★★★</h3>
+<div class="caja origen">
+<p>Práctico 1 (2026), pág. 1, "Preguntas teóricas" (d) · <code>T03/Practico01_2026.pdf</code></p>
+</div>
+<p>En punto flotante IEEE 754 de simple precisión, indique cotas superiores en el error de representación de números en los rangos [0,1], [2,4], [128,256] y [2^20, 2^21].</p>
+<p>Solución: <a href="#práctico-1-2026-pregunta-teórica-d">capítulo 6, Práctico 1 (2026), pregunta teórica (d)</a>.</p>
+<h3 id="ejercicio-3-">Ejercicio 3 ★</h3>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 3 · pág. 1</p>
+</div>
+<p>Escribir los números (decimales) 1023, 45216 y 71822 en representación de enteros sin signo binario de 16 bits.</p>
+<p>Solución: <a href="#práctico-1-2026-ej-3">capítulo 6, Práctico 1 (2026), Ej. 3</a>.</p>
+<h3 id="ejercicio-4--en-openfing">Ejercicio 4 ★★ (en OpenFING)</h3>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 4 · págs. 1–2 · video en <code>OF 2020_practico_01_ej04.md</code></p>
+</div>
+<p>Representar los números (decimales) 524 y −3264 en los siguientes formatos de enteros con signo de 16 bits:</p>
+<ul>
+<li>a) Valor y signo</li>
+<li>b) Desplazamiento</li>
+<li>c) Complemento a 1</li>
+<li>d) Complemento a 2</li>
+</ul>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La letra no da el desplazamiento <code>d</code>. Hay que elegirlo y decirlo. Se usan dos en la solución: <code>d = 2^15</code> y <code>d = 4096</code>.</p>
+</div>
+<p>Solución: <a href="#práctico-1-2026-ej-4">capítulo 6, Práctico 1 (2026), Ej. 4</a>.</p>
+<h3 id="ejercicio-5-">Ejercicio 5 ★★</h3>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 5 · pág. 2</p>
+</div>
+<p>Considere la suma de los siguientes números hexadecimales que representan números en notación complemento a 2 de 16 bits. Reordénelos de forma de que la suma no produzca overflow. Nota: recuerde que el bit más significativo en complemento a 2 coincide con el signo.</p>
+<p><code>0x7744 + 0x5499 + 0x6788 + 0xAB68 + 0x88BD + 0x9879 = 0003</code></p>
+<p>Solución: <a href="#práctico-1-2026-ej-5">capítulo 6, Práctico 1 (2026), Ej. 5</a>.</p>
+<h3 id="ejercicio-6-">Ejercicio 6 ★★</h3>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 6 · pág. 2</p>
+</div>
+<p>Realizar las siguientes operaciones en complemento a 2, indicando el valor de las banderas (o bits de condición) Z (cero), N (negativo), C (acarreo) y V (overflow).</p>
+<p>Nota: recuerde que las banderas son indicadores de un solo bit (0 o 1) que registran características del resultado de la última operación matemática de la ALU.</p>
+<ul>
+<li>a) <code>0x2977 + 0x5689</code></li>
+<li>b) <code>0xCAFE + 0xB007</code></li>
+<li>c) <code>0xF21C + 0x0DE4</code></li>
+<li>d) <code>0x5789 − 0x021F</code></li>
+</ul>
+<p>Solución: <a href="#práctico-1-2026-ej-6">capítulo 6, Práctico 1 (2026), Ej. 6</a>.</p>
+<h3 id="ejercicio-7-">Ejercicio 7 ★★</h3>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 7 · pág. 2</p>
+</div>
+<p>La letra completa está en el capítulo <a href="#capítulo-2--práctica-guiada">2</a>, Nivel 4.</p>
+<p>Solución: <a href="#práctico-1-2026-ej-7">capítulo 6, Práctico 1 (2026), Ej. 7</a>.</p>
+<h3 id="ejercicio-8-">Ejercicio 8 ★★</h3>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 8 · pág. 2</p>
+</div>
+<p>Sumar los números <code>3EE00000h</code> y <code>3D800000h</code>, representados en punto flotante, formato IEEE de precisión simple (1 bit para el signo, 8 bits para el exponente y 23 bits para la mantisa) y expresar el resultado normalizado en hexadecimal.</p>
+<p>Solución: <a href="#práctico-1-2026-ej-8">capítulo 6, Práctico 1 (2026), Ej. 8</a>.</p>
+<h3 id="ejercicio-9-">Ejercicio 9 ★★★</h3>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 9 · pág. 2</p>
+</div>
+<p>Representar los números 23×2^24, 23×2^−24, 1049318 y 104891 en los siguientes formatos de punto flotante:</p>
+<ul>
+<li>a) 4 bits para el exponente y 20 para la mantisa</li>
+<li>b) 8 bits para el exponente y 10 para la mantisa</li>
+</ul>
+<p>Solución: <a href="#práctico-1-2026-ej-9">capítulo 6, Práctico 1 (2026), Ej. 9</a>.</p>
+<h3 id="ejercicio-10--en-openfing">Ejercicio 10 ★★★ (en OpenFING)</h3>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 10 · pág. 2 · video en <code>OF 2020_practico_01_ej10.md</code></p>
+</div>
+<p>Representar los números 67×2^−7 y 37×2^7 en punto flotante de 16 bits (signo, exponente de 5 bits y mantisa de 10 bits). Sumar ambos números. Dividir el primer número entre el segundo.</p>
+<p>Solución: <a href="#práctico-1-2026-ej-10">capítulo 6, Práctico 1 (2026), Ej. 10</a>.</p>
+<h3 id="ejercicio-11-">Ejercicio 11 ★★★</h3>
+<div class="caja origen">
+<p>Práctico 1 (2026), Ej. 11 · pág. 3</p>
+</div>
+<p>Se desea hacer una modificación a los números de punto flotante de precisión simple del estándar de IEEE (un bit de signo, 8 bits de exponente y 23 de mantisa) para transformarlos a números de punto flotante sin signo.</p>
+<ol>
+<li>Indicar cuál es el número más grande y el menor número mayor que cero en la representación de precisión simple de IEEE.</li>
+<li>Plantear dos posibles formas de modificar el estándar para representar números sin signo (y seguir usando 32 bits), aprovechando el bit que queda disponible. Para cada una de ellas indique el mayor número y el menor número mayor que cero que se puede representar.</li>
+</ol>
+<p>Solución: <a href="#práctico-1-2026-ej-11">capítulo 6, Práctico 1 (2026), Ej. 11</a>.</p>
+<h2 id="taller-1-2026">Taller 1 (2026)</h2>
+<p>Los Ej. 2 y 3 del Taller 1 son del módulo 02.</p>
+<h3 id="ejercicio-1-">Ejercicio 1 ★★</h3>
+<div class="caja origen">
+<p>Taller 1 (2026), Ejercicio 1 · <code>T03/taller01-letra.pdf</code>, pág. 1. La letra trae las tablas de los ítems (a) y (b) para completar; acá van con las casillas vacías.</p>
+</div>
+<p>Representación interna de enteros.</p>
+<p>(a) Para las siguientes representaciones en cuatro bits, contestar las siguientes preguntas:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Valor abs. y signo</th>
+<th>Complemento a 1</th>
+<th>Complemento a 2</th>
+<th>Desplazamiento (2^(n−1))</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menor número representable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Representación de −3</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Representación de 0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Representación de +2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Mayor número representable</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>(b) Indicar qué propiedades cumple cada representación:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Preserva el orden relativo</th>
+<th>Única representación para el 0</th>
+<th>Preserva la suma</th>
+<th>Preserva la multiplicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valor absoluto y signo</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Complemento a 1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Complemento a 2</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Desplazamiento (2^(n−1))</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>(c) Realizar las siguientes operaciones en complemento a 2 de 4 bits, indicando overflow y los 2 bits de carry más significativos (<code>c4 c3</code>, siendo <code>c4 c3 c2 c1 c0</code> los bits de carry): <code>0 + 5</code>, <code>5 + 3</code>, <code>−1 − 3</code>, <code>−5 − 4</code>.</p>
+<p>(d) Deduzca la regla que determina cuándo existe overflow en la suma de números representados en complemento a 2, a partir de los bits de carry. Reflexione sobre los signos de los operandos y su relación con el overflow.</p>
+<p>(e) Se desea tomar un entero de 8 bits y almacenarlo en 16 bits. ¿Cómo lo resolvería si el número se representa: 1. en valor absoluto y signo?, 2. en complemento a dos? Tenga en cuenta que el número puede ser positivo o negativo.</p>
+<p>Solución: <a href="#taller-1-2026-ej-1">capítulo 6, Taller 1 (2026), Ej. 1</a>.</p>
+<h2 id="taller-2-2026">Taller 2 (2026)</h2>
+<h3 id="ejercicio-1--1">Ejercicio 1 ★★</h3>
+<div class="caja origen">
+<p>Taller 2 (2026), Ejercicio 1 · <code>T03/2026-Taller02-punto-flotante-y-programas.pdf</code>, pág. 1</p>
+</div>
+<p>Representación interna de reales.</p>
+<p>a. Convertir los siguientes números a su representación en punto flotante IEEE de precisión sencilla: i. 8; ii. 10,5625; iii. −17,125; iv. 0,03125 × 2^−121.</p>
+<p>b. Sumar y multiplicar en punto flotante 10,5625 y −17,125.</p>
+<p>c.</p>
+<p>Indicar los siguientes números en representación punto flotante IEEE de precisión sencilla: i. el número normalizado más grande representable; ii. el número desnormalizado más grande representable; iii. el número normalizado más pequeño representable en valor absoluto, distinto de cero; iv. el número desnormalizado más pequeño representable en valor absoluto, distinto de cero.</p>
+<p>d. La letra completa de este ítem está en el capítulo <a href="#capítulo-3--autoevaluación">3</a>, pregunta 8.</p>
+<p>Solución: <a href="#taller-2-2026-ej-1">capítulo 6, Taller 2 (2026), Ej. 1</a>.</p>
+<h3 id="ejercicio-2-">Ejercicio 2 ★★★</h3>
+<div class="caja origen">
+<p>Taller 2 (2026), Ejercicio 2 · págs. 1–2. Sin solución oficial en los archivos.</p>
+</div>
+<p>Representación interna de datos en programas.</p>
+<p>a. Para cada una de las siguientes representaciones, escriba un programa en C que convierta un número en dicha representación, en 8 bits, a la misma representación pero utilizando 16 bits: i. complemento a dos; ii. valor absoluto y signo.</p>
+<p>b. La suma de comprobación (checksum) es una técnica simple para detectar errores en bloques de información.</p>
+<p>El método consiste en agrupar el mensaje a transmitir en tiras de n bits, luego se suma cada una de las tiras de n bits y se toma el resultado módulo 2^n. Finalmente se agrega el complemento a dos de ese número al final del mensaje.</p>
+<p>Para decodificar se vuelve a sumar todo incluyendo el checksum y si el resultado no es 0 hubo un error.</p>
+<p>Implemente en C un algoritmo de codificación y decodificación de mensajes utilizando un checksum. La función de codificación deberá calcular el checksum y almacenarlo en la última posición del arreglo, que se encuentra reservada para este fin.</p>
+<p>La función de decodificación deberá devolver 0 si no contiene errores y 1 si se detectó un error, dejando el mensaje sin modificar.</p>
+<p>En ambos casos, la función recibe una cadena de <code>char</code> y un entero largo que indica el largo total del arreglo, incluyendo la posición reservada para el checksum.</p>
+<pre><code class="language-c">void codificar(char* mensaje, int largo)
+char decodificar(char* mensaje, int largo)
+</code></pre>
+<p>Considere los siguientes valores de n: i. para n = 8; ii. para n = 4.</p>
+<p>Solución: <a href="#taller-2-2026-ej-2">capítulo 6, Taller 2 (2026), Ej. 2</a>.</p>
+<h2 id="práctico-2">Práctico 2</h2>
+<p>Las preguntas teóricas (a), (b) y (c) están en el capítulo <a href="#capítulo-3--autoevaluación">3</a> (preguntas 6 y 7). Los programas se escriben en C y se puede asumir que <code>char</code> es de 8 bits, <code>short</code> de 16, <code>int</code> de 32 y <code>long</code> de 64.<sup class="footnote-ref"><a href="#fn12" id="fnref12">12</a></sup></p>
+<h3 id="ejercicio-1--2">Ejercicio 1 ★</h3>
+<div class="caja origen">
+<p>Práctico 2, Ej. 1 · pág. 2</p>
+</div>
+<p>Dados los siguientes programas en C, indique el valor binario que se almacena en cada variable luego de cada asignación:</p>
+<p>(a)</p>
+<pre><code class="language-c">short a = 0xA87B;
+short b = 0x771C;
+short c = a | b;
+char d = c &gt;&gt; 4;
+</code></pre>
+<p>(b)</p>
+<pre><code class="language-c">char a = 7;
+char b = 0xF3;
+char c = 5;
+short d = a &lt;&lt; 12 | b &lt;&lt; 4 | c;
+</code></pre>
+<p>(c)</p>
+<pre><code class="language-c">char a = -3;
+char b = 0x80;
+short res = a + b;
+</code></pre>
+<p>Solución: <a href="#práctico-2-ej-1">capítulo 6, Práctico 2, Ej. 1</a>.</p>
+<h3 id="ejercicio-2--1">Ejercicio 2 ★★</h3>
+<div class="caja origen">
+<p>Práctico 2, Ej. 2 · pág. 2</p>
+</div>
+<p>Escribir un algoritmo que permita sumar dos enteros de hasta 2 dígitos, representados como enteros sin signo empaquetado (BCD). El resultado se expresa también en BCD empaquetado. La función tiene el siguiente encabezado:</p>
+<pre><code class="language-c">short sumaBCD(char num1, char num2);
+</code></pre>
+<p>Solución: <a href="#práctico-2-ej-2">capítulo 6, Práctico 2, Ej. 2</a>.</p>
+<h3 id="ejercicio-3--1">Ejercicio 3 ★★</h3>
+<div class="caja origen">
+<p>Práctico 2, Ej. 3 · pág. 2</p>
+</div>
+<p>Escriba funciones que realicen las siguientes conversiones de enteros de 16 bits: (a) de complemento a 1 a magnitud y signo; (b) de complemento a 2 a desplazamiento, con D = 128.</p>
+<p>Solución: <a href="#práctico-2-ej-3">capítulo 6, Práctico 2, Ej. 3</a>.</p>
+<h3 id="ejercicio-4-">Ejercicio 4 ★★</h3>
+<div class="caja origen">
+<p>Práctico 2, Ej. 4 · pág. 2</p>
+</div>
+<p>Escribir una función con el siguiente encabezado:</p>
+<pre><code class="language-c">int extraerBits(int palabra, int bitAlto, int bitBajo);
+</code></pre>
+<p>que dada una palabra devuelve la tira de bits de la palabra que inicia en el número <code>bitAlto</code> y termina en <code>bitBajo</code>.</p>
+<p>Por ejemplo, si los parámetros son <code>palabra = ...000111001101</code>, <code>bitBajo = 2</code>, <code>bitAlto = 6</code>, entonces la función debe devolver los bits 6..2 → <code>10011</code> (<code>...000111001 101</code>).</p>
+<p>Solución: <a href="#práctico-2-ej-4">capítulo 6, Práctico 2, Ej. 4</a>.</p>
+<h3 id="ejercicio-5--1">Ejercicio 5 ★</h3>
+<div class="caja origen">
+<p>Práctico 2, Ej. 5 · pág. 2</p>
+</div>
+<p>Escribir un programa que calcule la paridad de una palabra de 32 bits.</p>
+<p>Solución: <a href="#práctico-2-ej-5">capítulo 6, Práctico 2, Ej. 5</a>.</p>
+<h3 id="ejercicio-6--1">Ejercicio 6 ★★★</h3>
+<div class="caja origen">
+<p>Práctico 2, Ej. 6 · pág. 3</p>
+</div>
+<p>Escribir un programa que realice la suma entre dos enteros de 16 bits representados en complemento a 2 y devuelva una palabra de 19 bits con el siguiente formato: bit 0: bandera Z; bit 1: bandera V; bit 2: bandera C; bits 18..3: resultado de la suma (16 bits).</p>
+<p>Solución: <a href="#práctico-2-ej-6">capítulo 6, Práctico 2, Ej. 6</a>.</p>
+<h3 id="ejercicio-7--1">Ejercicio 7 ★★</h3>
+<div class="caja origen">
+<p>Práctico 2, Ej. 7 · pág. 3</p>
+</div>
+<p>Escribir una función con el siguiente encabezado:</p>
+<pre><code class="language-c">short rotar(short numero, int cantidad, char sentido);
+</code></pre>
+<p>donde <code>cantidad</code> indica la cantidad de rotaciones de 1 bit a realizar sobre <code>numero</code>, y <code>sentido</code> indica el sentido de la rotación (0 = hacia la derecha, otro valor = hacia la izquierda).</p>
+<p>Solución: <a href="#práctico-2-ej-7">capítulo 6, Práctico 2, Ej. 7</a>.</p>
+<h3 id="ejercicio-8--1">Ejercicio 8 ★★★</h3>
+<div class="caja origen">
+<p>Práctico 2, Ej. 8 · pág. 3</p>
+</div>
+<p>Escriba una función que reciba una tira de 16 bits, representando un número en punto flotante de precisión media (1 bit signo, 5 bits exponente, 10 bits parte fraccional), y devuelva el mismo número representado en punto flotante de precisión simple (1 bit signo, 8 bits exponente, 23 parte fraccional).</p>
+<p>La función tiene el siguiente encabezado:</p>
+<pre><code class="language-c">int mediaASimple(short num);
+</code></pre>
+<p>Solución: <a href="#práctico-2-ej-8">capítulo 6, Práctico 2, Ej. 8</a>.</p>
+<h3 id="ejercicio-9--1">Ejercicio 9 ★★★</h3>
+<div class="caja origen">
+<p>Práctico 2, Ej. 9 · pág. 3</p>
+</div>
+<p>Sin utilizar variables <code>float</code>, escriba una función que multiplique dos números de 32 bits, que representan números normalizados en punto flotante de simple precisión. La función tiene el siguiente encabezado:</p>
+<pre><code class="language-c">int multiplicarPuntoFlotante(int num1, int num2);
+</code></pre>
+<p>Solución: <a href="#práctico-2-ej-9">capítulo 6, Práctico 2, Ej. 9</a>.</p>
+<h2 id="parciales">Parciales</h2>
+<h3 id="primer-parcial-2026-pregunta-1-">Primer parcial 2026, Pregunta 1 ★★</h3>
+<div class="caja origen">
+<p>Primer parcial 2026, Pregunta 1 [4 puntos] · PA <code>2026/solPrimerParcialAC2026.pdf</code>, pág. 1</p>
+</div>
+<p>Sean los siguientes números decimales: A = 9,75 y B = 1,375.</p>
+<p>a) Codifique A y B en punto flotante de media precisión.
+b) Calcule C = A + B aplicando el algoritmo de suma de punto flotante a las representaciones (es decir, no sumando los decimales).</p>
+<p>Solución: <a href="#parcial-2026-pregunta-1">capítulo 6, Parcial 2026, Pregunta 1</a>.</p>
+<h3 id="primer-parcial-2026-pregunta-2-a-">Primer parcial 2026, Pregunta 2 a) ★</h3>
+<div class="caja origen">
+<p>Primer parcial 2026, Pregunta 2 [3 puntos] · PA <code>2026/solPrimerParcialAC2026.pdf</code>, pág. 1. De esta pregunta solo el ítem a) es de este módulo; el b) pide un circuito con decodificadores y es de otro módulo.</p>
+</div>
+<p>Sea x un número entero con signo representado en complemento a dos de 3 bits y la función f(x) = |x| (valor absoluto). Teniendo en cuenta que la salida está expresada en binario natural de 3 bits: a) Dar la tabla de verdad.</p>
+<p>Solución: <a href="#parcial-2026-pregunta-2">capítulo 6, Parcial 2026, Pregunta 2</a>.</p>
+<h3 id="primer-parcial-2026-pregunta-3-">Primer parcial 2026, Pregunta 3 ★★</h3>
+<div class="caja origen">
+<p>Primer parcial 2026, Pregunta 3 [4 puntos] · PA <code>2026/solPrimerParcialAC2026.pdf</code>, pág. 1</p>
+</div>
+<p>Implementar un programa que recibe un número en punto flotante de precisión media y devuelve las banderas de salida.</p>
+<p>Las banderas a considerar son Z (1 si es cero), N (1 si es negativo), Inf (1 si es infinito), NaN (1 si es NaN), Norm (1 si es normalizado).</p>
+<p>La bandera Z se almacena en el bit menos significativo del resultado, luego las otras banderas una a continuación de la otra hacia los bits más significativos en el orden presentado antes.</p>
+<p>Solución: <a href="#parcial-2026-pregunta-3">capítulo 6, Parcial 2026, Pregunta 3</a>.</p>
+<h3 id="primer-parcial-2025-pregunta-1-">Primer parcial 2025, Pregunta 1 ★★</h3>
+<div class="caja origen">
+<p>Primer parcial 2025, Pregunta 1 (4 puntos)</p>
+</div>
+<p>La letra completa está en el capítulo <a href="#capítulo-2--práctica-guiada">2</a>, Nivel 2.</p>
+<p>Solución: <a href="#parcial-2025-pregunta-1">capítulo 6, Parcial 2025, Pregunta 1</a>.</p>
+<h3 id="primer-parcial-2024-pregunta-1-">Primer parcial 2024, Pregunta 1 ★★</h3>
+<div class="caja origen">
+<p>Primer parcial 2024, Pregunta 1 (3 puntos) · PA <code>2024/solPrimerParcialAC2024.pdf</code>, pág. 1</p>
+</div>
+<p>Para las representaciones valor absoluto y signo, complemento a 2 y desplazamiento (d = 2^(n−1)) de n bits: a) Indicar el rango de representación. b) Codificar el cero. Incluir todas las representaciones en caso de tener varias. c) Codificar el menor y el mayor número representable.</p>
+<p>Solución: <a href="#parcial-2024-pregunta-1">capítulo 6, Parcial 2024, Pregunta 1</a>.</p>
+<h3 id="primer-parcial-2024-ejercicio-1-">Primer parcial 2024, Ejercicio 1 ★★★</h3>
+<div class="caja origen">
+<p>Primer parcial 2024, Ejercicio 1 (12 puntos) · PA <code>2024/solPrimerParcialAC2024.pdf</code>, pág. 2</p>
+</div>
+<p>Se desea extender las funcionalidades del lenguaje C para números racionales. Los números racionales son expresados en punto fijo de 16 bits en total y 6 bits para la parte fraccional.</p>
+<p>Escribir una función que realice la suma entre dos números racionales y devuelva una palabra de 19 bits con el siguiente formato:</p>
+<ul>
+<li>bit 0: bandera Z (cero)</li>
+<li>bit 1: bandera V (overflow)</li>
+<li>bit 2: bandera N (negativo)</li>
+<li>bits 18..3: resultado de la suma (16 bits)</li>
+</ul>
+<p>Solución: <a href="#parcial-2024-ejercicio-1">capítulo 6, Parcial 2024, Ejercicio 1</a>.</p>
+<h3 id="parcial-2023-pregunta-4-">Parcial 2023, Pregunta 4 ★★</h3>
+<div class="caja origen">
+<p>Parcial 2023, Pregunta 4</p>
+</div>
+<p>La letra completa está en el capítulo <a href="#capítulo-2--práctica-guiada">2</a>, Nivel 5.</p>
+<p>Solución: <a href="#parcial-2023-pregunta-4">capítulo 6, Parcial 2023, Pregunta 4</a>.</p>
+<h3 id="primer-parcial-2022-pregunta-4-">Primer parcial 2022, Pregunta 4 ★</h3>
+<div class="caja origen">
+<p>Primer parcial 2022, Pregunta 4 · PA <code>solPrimerParcial2022.pdf</code>, pág. 1</p>
+</div>
+<p>a) Representar el número decimal −126 en los siguientes formatos de 8 bits: valor absoluto y signo; complemento a 2; desplazamiento (d = 127).
+b) Para las representaciones indicadas en la parte anterior, indique si el número −128 es representable o justifique por qué no lo es.</p>
+<p>Solución: <a href="#parcial-2022-pregunta-4">capítulo 6, Parcial 2022, Pregunta 4</a>.</p>
+<h3 id="parcial-2020-pregunta-1-">Parcial 2020, Pregunta 1 ★★</h3>
+<div class="caja origen">
+<p>Parcial 2020 (12/12/2020), Pregunta 1 · PA <code>solParcial2020.pdf</code>, pág. 1</p>
+</div>
+<p>Represente ⅓ (un tercio) en punto flotante de precisión simple y acote el error en la representación.</p>
+<p>Solución: <a href="#parcial-2020-pregunta-1">capítulo 6, Parcial 2020, Pregunta 1</a>.</p>
+<h3 id="parcial-2016-pregunta-1-">Parcial 2016, Pregunta 1 ★★</h3>
+<div class="caja origen">
+<p>Parcial 2016, Pregunta 1 · PA <code>solParcial2016.pdf</code>, pág. 1</p>
+</div>
+<p>Dada la siguiente tira de bits: <code>1100100011000000</code>. Para todas las representaciones enumeradas a continuación, provea el resultado numérico resultante de interpretar la tira provista como: A) punto flotante de media precisión; B) punto fijo (8 bits para la parte fraccionaria); C) desplazamiento d = 2^15.</p>
+<p>Solución: <a href="#parcial-2016-pregunta-1">capítulo 6, Parcial 2016, Pregunta 1</a>.</p>
+<h2 id="exámenes">Exámenes</h2>
+<h3 id="examen-febrero-2026-pregunta-2-">Examen febrero 2026, Pregunta 2 ★★</h3>
+<div class="caja origen">
+<p>Examen febrero 2026 (11/02/2026), Pregunta 2 · EX <code>2026/solExAC202602.pdf</code>, pág. 1</p>
+</div>
+<p>a) Dados los siguientes números reales: 1,0000001₂ · 2^−126 y −1,1111111₂ · 2^−1. Representar en IEEE 754 simple precisión y calcular la suma de los mismos usando el algoritmo visto en el curso.
+b) Explique cuál es la utilidad de los números desnormalizados.</p>
+<p>Solución: <a href="#examen-febrero-2026-pregunta-2">capítulo 6, Examen febrero 2026, Pregunta 2</a>.</p>
+<h3 id="examen-febrero-2025-pregunta-1-">Examen febrero 2025, Pregunta 1 ★★★</h3>
+<div class="caja origen">
+<p>Examen febrero 2025 (13/02/2025), Pregunta 1 · EX <code>2025/solExAC202502.pdf</code>, pág. 1</p>
+</div>
+<p>Implementar una función que transforme un <code>short</code> a BCD. El encabezado de la función es: <code>int short2bcd(short number)</code>.</p>
+<p>Nota: el código 1100 (C hexadecimal) indica el fin de un positivo, mientras que el 1101 (D) indica el fin de un negativo, y se ubica en la parte menos significativa del resultado.</p>
+<p>Solución: <a href="#examen-febrero-2025-pregunta-1">capítulo 6, Examen febrero 2025, Pregunta 1</a>.</p>
+<h3 id="examen-diciembre-2024-pregunta-3-">Examen diciembre 2024, Pregunta 3 ★★</h3>
+<div class="caja origen">
+<p>Examen diciembre 2024 (13/12/2024), Pregunta 3 · EX <code>2024/solExAC202412.pdf</code>, pág. 1</p>
+</div>
+<p>Para las representaciones en complemento a 1, complemento a 2 y desplazamiento (d = 2^(n−1)) de n bits: a) Indicar el rango de representación. b) Codificar el cero. c) Codificar el menor y el mayor número representable.</p>
+<p>Solución: <a href="#examen-diciembre-2024-pregunta-3">capítulo 6, Examen diciembre 2024, Pregunta 3</a>.</p>
+<h3 id="examen-diciembre-2023-pregunta-1-">Examen diciembre 2023, Pregunta 1 ★★</h3>
+<div class="caja origen">
+<p>Examen diciembre 2023 (19/12/2023), Pregunta 1 · EX <code>2023/solExAC202312-2.pdf</code>, pág. 1. Este examen pide justificar todas las respuestas.</p>
+</div>
+<p>Considere las siguientes tiras de bits: <code>1010 1101 0110 1101</code> y <code>0110 1111 0000 1100</code>.</p>
+<p>a) Calcule la suma de ambos números interpretándolos como entero sin signo de 16 bits. Indique si el resultado es representable.
+b) Calcule la suma de ambos números interpretándolos como enteros en complemento a 2 de 16 bits. Indique si el resultado es representable.</p>
+<p>Solución: <a href="#examen-diciembre-2023-pregunta-1">capítulo 6, Examen diciembre 2023, Pregunta 1</a>.</p>
+<h3 id="examen-febrero-2023-pregunta-1-">Examen febrero 2023, Pregunta 1 ★★</h3>
+<div class="caja origen">
+<p>Examen febrero 2023 (22/02/2023), Pregunta 1 · EX <code>2023/solExAC202302.pdf</code>, pág. 1</p>
+</div>
+<p>a) Calcular el mínimo entero i tal que 2^i es representable como número normalizado en punto flotante IEEE 754 de simple precisión. Justifique.
+b) Calcular el mínimo entero i tal que 2^i es representable como número desnormalizado en punto flotante IEEE 754 de simple precisión. Justifique.</p>
+<p>Solución: <a href="#examen-febrero-2023-pregunta-1">capítulo 6, Examen febrero 2023, Pregunta 1</a>.</p>
+<h3 id="examen-diciembre-2022-pregunta-1-">Examen diciembre 2022, Pregunta 1 ★★</h3>
+<div class="caja origen">
+<p>Examen diciembre 2022, Pregunta 1</p>
+</div>
+<p>La letra completa está en el capítulo <a href="#capítulo-3--autoevaluación">3</a>, pregunta 3.</p>
+<p>Solución: <a href="#examen-diciembre-2022-pregunta-1">capítulo 6, Examen diciembre 2022, Pregunta 1</a>.</p>
+<h3 id="examen-diciembre-2017-pregunta-4-">Examen diciembre 2017, Pregunta 4 ★★</h3>
+<div class="caja origen">
+<p>Examen diciembre 2017, Pregunta 4 · EX <code>2017/solExAC201712.pdf</code>, pág. 3. Es la misma idea que el Ej. 5 del Práctico 1.</p>
+</div>
+<p>Interpretando los hexadecimales como números representados en notación complemento a 2 de 16 bits, la siguiente secuencia de operaciones produce overflow intermedio. ¿Cómo reordenaría los términos para que en ningún momento se produzca overflow? Justifique.</p>
+<p><code>0x7744 + 0x5499 + 0x88BD + 0x9879</code></p>
+<p>Solución: <a href="#examen-diciembre-2017-pregunta-4">capítulo 6, Examen diciembre 2017, Pregunta 4</a>.</p>
+<h3 id="examen-febrero-2017-pregunta-2-">Examen febrero 2017, Pregunta 2 ★★</h3>
+<div class="caja origen">
+<p>Examen febrero 2017 (16/02/2017), Pregunta 2 · EX <code>2017/solExAC201702.pdf</code>, pág. 1</p>
+</div>
+<p>Dada la instrucción de Intel 8086 <code>ADD AL, BL</code>, indique parejas de valores para AL y BL de forma de lograr las cuatro combinaciones de Carry y Overflow posibles, señalando a cuál corresponde cada una.</p>
+<p>Solución: <a href="#examen-febrero-2017-pregunta-2">capítulo 6, Examen febrero 2017, Pregunta 2</a>.</p>
+<h3 id="examen-julio-2015-pregunta-2-">Examen julio 2015, Pregunta 2 ★</h3>
+<div class="caja origen">
+<p>Examen julio 2015 (24/07/2015), Pregunta 2 · EX <code>2015/solExAC201507.pdf</code>, pág. 1</p>
+</div>
+<p>Clasifique las siguientes representaciones IEEE 754 de media precisión en normalizado, desnormalizado, infinito, cero o NaN: <code>0xFC00</code>, <code>0x4140</code>, <code>0x8080</code> y <code>0x8480</code>.</p>
+<p>Solución: <a href="#examen-julio-2015-pregunta-2">capítulo 6, Examen julio 2015, Pregunta 2</a>.</p>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn12" value="12"><p><code>T03/Practico02.pdf</code>, pág. 1, sec. "Guía": operadores <code>&amp; | ~ ^ &gt;&gt; &lt;&lt;</code> y "Se puede asumir que los programas ejecutan en un contexto donde: las variables char se compilan a 8 bits… short a 16… int a 32… long a 64". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-5--simulacro">5</a></div><h1 id="capítulo-5--simulacro">Simulacro</h1></header>
+<p>Cinco consignas reales de parciales y exámenes anteriores, armadas como un examen: dos ejercicios de desarrollo y tres preguntas. Las instrucciones de esos exámenes dicen "No puede utilizar material ni calculadora"; hacelas sin mirar el módulo.</p>
+<p>Las fuentes no fijan un tiempo para este conjunto, así que no se inventa uno.<sup class="footnote-ref"><a href="#fn13" id="fnref13">13</a></sup></p>
+<p>Ejercicios de desarrollo:</p>
+<ol>
+<li>Primer parcial 2024, Ejercicio 1 (capítulo <a href="#capítulo-4--ejercicios">4</a>): suma de punto fijo en C con las banderas Z, V y N.</li>
+<li>Práctico 1 (2026), Ej. 10 (capítulo <a href="#capítulo-4--ejercicios">4</a>): 67×2^−7 y 37×2^7 en media precisión, suma y división.</li>
+</ol>
+<p>Preguntas:</p>
+<ol start="3">
+<li>Primer parcial 2026, Pregunta 1 (capítulo <a href="#capítulo-4--ejercicios">4</a>): 9,75 y 1,375 en media precisión y su suma.</li>
+<li>Examen diciembre 2023, Pregunta 1 (capítulo <a href="#capítulo-4--ejercicios">4</a>): suma de dos tiras de 16 bits como natural y como complemento a 2.</li>
+<li>Examen diciembre 2024, Pregunta 3 (capítulo <a href="#capítulo-4--ejercicios">4</a>): rangos, cero y extremos en complemento a 1, complemento a 2 y desplazamiento.</li>
+</ol>
+<p>Las soluciones están en el capítulo <a href="#capítulo-6--soluciones">6</a>. Después de resolverlas, revisá cada respuesta con la comprobación del capítulo <a href="#capítulo-1--cómo-usar-este-cuadernillo">1</a> (decodificar de nuevo, operación inversa) y repetí las que no salieron.</p>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn13" value="13"><p>Parcial 2026, <code>solPrimerParcialAC2026.pdf</code>, pág. 1; Examen febrero 2026, <code>solExAC202602.pdf</code>, pág. 1 (formato: "al menos un ejercicio entero y dos preguntas"); Examen diciembre 2023, <code>solExAC202312-2.pdf</code>, pág. 1 ("DEBEN justificarse todas las respuestas"). </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-6--soluciones">6</a></div><h1 id="capítulo-6--soluciones">Soluciones</h1></header>
+<p>Cada solución lleva su tipo:</p>
+<ul>
+<li><strong>(a) oficial</strong>: del archivo de solución del curso;</li>
+<li><strong>(b) OpenFING</strong>: del video de la clase, con archivo, bloque y marca de tiempo;</li>
+<li><strong>(c) propia verificada</strong>: elaborada y verificada acá con <code>verif_03.py</code> (los valores salen de <code>verif_03_salida.txt</code>).</li>
+</ul>
+<p>Cuando una solución oficial tiene un error, se conserva, se señala y se da la corrección. El material de estudiantes no se usó como solución.</p>
+<h2 id="práctico-1-2026-pregunta-teórica-b">Práctico 1 (2026), pregunta teórica (b)</h2>
+<h3 id="pregunta-b-el-exponente-en-desplazamiento--c-propia-verificada">Pregunta (b): el exponente en desplazamiento — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>El desplazamiento conserva el orden de los números: "los códigos conservan el orden de los números, con o sin signo", y además tiene una sola representación para el cero.<sup class="footnote-ref"><a href="#fn14" id="fnref14">14</a></sup></p>
+<p>Eso permite guardar exponentes negativos sin bit de signo propio ("N + d siempre tiene que ser positivo")<sup class="footnote-ref"><a href="#fn15" id="fnref15">15</a></sup> y, sobre todo, comparar dos flotantes positivos con un comparador de binario natural sobre la tira <code>exponente | mantisa</code>: la solución oficial del Examen diciembre 2022 justifica que "el exponente está representado en desplazamiento (el cual conserva el orden y por tanto es válido compararlos con un comparador binario)".<sup class="footnote-ref"><a href="#fn16" id="fnref16">16</a></sup></p>
+<p>Sin solución oficial de esta pregunta en los archivos: la respuesta se arma solo con esas dos fuentes.</p>
+<h2 id="práctico-1-2026-pregunta-teórica-c">Práctico 1 (2026), pregunta teórica (c)</h2>
+<h3 id="pregunta-c-ventajas-y-desventajas-de-los-desnormalizados--c-propia-verificada">Pregunta (c): ventajas y desventajas de los desnormalizados — <span class="tipo propia">(c) propia verificada</span></h3>
+<ul>
+<li><strong>Ventaja:</strong> "sirven para operar con números menores que el menor número normalizado representable".<sup class="footnote-ref"><a href="#fn17" id="fnref17">17</a></sup> Permiten representar exponentes más chicos que los normalizados al eliminar el 1 implícito.<sup class="footnote-ref"><a href="#fn18" id="fnref18">18</a></sup> En simple precisión el menor positivo pasa a ser 2^−149 en lugar de 2^−126.<sup class="footnote-ref"><a href="#fn19" id="fnref19">19</a></sup></li>
+<li><strong>Desventaja:</strong> los desnormalizados asumen un 0 implícito en vez del 1 (valen <code>(−1)^s · 2^−126 · 0,F</code>), así que los primeros bits de la mantisa son ceros y quedan menos cifras significativas.<sup class="footnote-ref"><a href="#fn20" id="fnref20">20</a></sup></li>
+</ul>
+<p>Sin solución oficial en los archivos: lo escrito sale de esas fuentes y las Notas no enumeran desventajas.</p>
+<h2 id="práctico-1-2026-pregunta-teórica-d">Práctico 1 (2026), pregunta teórica (d)</h2>
+<h3 id="pregunta-d-cotas-del-error--c-propia-verificada">Pregunta (d): cotas del error — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>Con la mantisa cortada, el error de representación es menor que el peso del último bit de la mantisa, <code>2^−23</code>, multiplicado por <code>2^e</code>, siendo <code>e</code> el exponente del número: es el mismo razonamiento de la solución oficial del Parcial 2020, Pregunta 1.<sup class="footnote-ref"><a href="#fn21" id="fnref21">21</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Rango</th>
+<th>Exponente <code>e</code></th>
+<th>Cota superior del error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[0, 1]</td>
+<td>el mayor <code>e</code> es −1 (números en [1/2, 1))</td>
+<td>menor que 2^−24; para el resto del rango la cota es menor</td>
+</tr>
+<tr>
+<td>[2, 4]</td>
+<td>1</td>
+<td>menor que 2^−22</td>
+</tr>
+<tr>
+<td>[128, 256]</td>
+<td>7</td>
+<td>menor que 2^−16</td>
+</tr>
+<tr>
+<td>[2^20, 2^21]</td>
+<td>20</td>
+<td>menor que 2^−3</td>
+</tr>
+</tbody>
+</table>
+<p>Control: <code>verif_03.py</code> comprueba el peso del último bit por rango, <code>2^(e−23)</code>: −24, −22, −16 y −3.<sup class="footnote-ref"><a href="#fn22" id="fnref22">22</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La cota crece con la magnitud del número: cuanto más grande es el número, mayor es el error absoluto.</p>
+</div>
+<h2 id="práctico-1-2026-ej-3">Práctico 1 (2026), Ej. 3</h2>
+<h3 id="ej-3--c-propia-verificada">Ej. 3 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio en los archivos. Se usan los 16 bits del binario natural (rango <code>0 ≤ N ≤ 2^n − 1</code>).<sup class="footnote-ref"><a href="#fn23" id="fnref23">23</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Número</th>
+<th>Tira de 16 bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1023</td>
+<td><code>0000 0011 1111 1111</code></td>
+</tr>
+<tr>
+<td>45216</td>
+<td><code>1011 0000 1010 0000</code></td>
+</tr>
+<tr>
+<td>71822</td>
+<td>no entra: es mayor que 65535</td>
+</tr>
+</tbody>
+</table>
+<p>Control: 1023 coincide con el ejemplo de la presentación del práctico.<sup class="footnote-ref"><a href="#fn24" id="fnref24">24</a></sup></p>
+<h2 id="práctico-1-2026-ej-4">Práctico 1 (2026), Ej. 4</h2>
+<h3 id="valor-y-signo--b-openfing">Valor y signo — <span class="tipo openfing">(b) OpenFING</span></h3>
+<p>El video resuelve valor y signo con 16 bits: un bit para el signo (0 positivo, 1 negativo) y 15 para el valor absoluto en binario. Descompone 3264 en potencias de 2 (2^11, 2^10, 2^7 y 2^6).<sup class="footnote-ref"><a href="#fn25" id="fnref25">25</a></sup></p>
+<h3 id="desplazamiento-con-d--4096--b-openfing">Desplazamiento con d = 4096 — <span class="tipo openfing">(b) OpenFING</span></h3>
+<p>La letra no da <code>d</code>; el docente lo elige como "la primera potencia de 2 que sea superior a 3264", es decir 4096. El rango representable queda de −4096 a 2^16 − 1 − 4096 = 61439.</p>
+<p>Entonces: 524 + 4096 = 4620 y −3264 + 4096 = 832, y esos enteros se pasan a binario de 16 bits.<sup class="footnote-ref"><a href="#fn26" id="fnref26">26</a></sup></p>
+<h3 id="complemento-a-1--b-openfing">Complemento a 1 — <span class="tipo openfing">(b) OpenFING</span></h3>
+<p>El positivo se representa en binario y el negativo como el complemento bit a bit del valor absoluto. El docente toma el binario de 3264 de la parte de valor y signo y lo complementa.<sup class="footnote-ref"><a href="#fn27" id="fnref27">27</a></sup></p>
+<h3 id="complemento-a-2--c-propia-verificada">Complemento a 2 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>El video no resuelve el complemento a 2: el docente cierra diciendo que se hicieron valor y signo, complemento a 1 y desplazamiento. Se resuelve con la regla de las Notas: el positivo va en binario y el negativo es el complemento del valor absoluto más uno.<sup class="footnote-ref"><a href="#fn28" id="fnref28">28</a></sup></p>
+<p>Para −3264: el complemento a 1 es <code>1111 0011 0011 1111</code> y sumándole 1 queda <code>1111 0011 0100 0000</code>.</p>
+<h3 id="desplazamiento-con-d--215--c-propia-verificada">Desplazamiento con d = 2^15 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>El <code>d</code> habitual es <code>2^(n−1)</code>, acá 2^15 = 32768.<sup class="footnote-ref"><a href="#fn29" id="fnref29">29</a></sup> Con ese <code>d</code> el rango va de −32768 a 32767.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>524</th>
+<th>−3264</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valor y signo</td>
+<td><code>0000 0010 0000 1100</code></td>
+<td><code>1000 1100 1100 0000</code></td>
+</tr>
+<tr>
+<td>Desplazamiento, d = 4096</td>
+<td><code>0001 0010 0000 1100</code></td>
+<td><code>0000 0011 0100 0000</code></td>
+</tr>
+<tr>
+<td>Desplazamiento, d = 2^15</td>
+<td><code>1000 0010 0000 1100</code></td>
+<td><code>0111 0011 0100 0000</code></td>
+</tr>
+<tr>
+<td>Complemento a 1</td>
+<td><code>0000 0010 0000 1100</code></td>
+<td><code>1111 0011 0011 1111</code></td>
+</tr>
+<tr>
+<td>Complemento a 2</td>
+<td><code>0000 0010 0000 1100</code></td>
+<td><code>1111 0011 0100 0000</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 6</span> resultados finales del Ej. 4, en 16 bits (agrupados de a 4).</figcaption></figure>
+
+<p>Control: <code>verif_03.py</code> comprueba los cinco formatos, incluidos los dos desplazamientos.<sup class="footnote-ref"><a href="#fn30" id="fnref30">30</a></sup></p>
+<h2 id="práctico-1-2026-ej-5">Práctico 1 (2026), Ej. 5</h2>
+<h3 id="ej-5--c-propia-verificada">Ej. 5 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio.</p>
+<p>La idea es la de la solución oficial del Examen diciembre 2017, Pregunta 4: sumar siempre un positivo con un negativo acerca el resultado al centro del rango y evita el overflow, pero hay que mirar también el signo del resultado intermedio.<sup class="footnote-ref"><a href="#fn31" id="fnref31">31</a></sup></p>
+<p>Los seis valores son 7744, 5499 y 6788 (positivos) y AB68, 88BD y 9879 (negativos).</p>
+<p>Un orden sin overflow: <strong>0x7744, 0x88BD, 0x5499, 0xAB68, 0x6788, 0x9879</strong>. Sumas parciales en decimal: 30532, 1, 21658, 2, 26506 y 3; todas caben en el rango −32768 a 32767 y el total es 3, igual que el de la letra (<code>= 0003</code>).<sup class="footnote-ref"><a href="#fn32" id="fnref32">32</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>No alcanza con intercalar positivos y negativos; hay que controlar que cada suma parcial quede dentro del rango.</p>
+</div>
+<h2 id="práctico-1-2026-ej-6">Práctico 1 (2026), Ej. 6</h2>
+<h3 id="ej-6--c-propia-verificada">Ej. 6 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. Los resultados son de 16 bits y las banderas siguen la convención de este módulo: en la resta <code>A − B</code>, <code>C</code> es el acarreo de <code>A + not B + 1</code>.<sup class="footnote-ref"><a href="#fn33" id="fnref33">33</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Resultado</th>
+<th>Z</th>
+<th>N</th>
+<th>C</th>
+<th>V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a) <code>0x2977 + 0x5689</code></td>
+<td><code>0x8000</code></td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>b) <code>0xCAFE + 0xB007</code></td>
+<td><code>0x7B05</code></td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>c) <code>0xF21C + 0x0DE4</code></td>
+<td><code>0x0000</code></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>d) <code>0x5789 − 0x021F</code></td>
+<td><code>0x556A</code></td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 7</span> resultados y banderas del Ej. 6.</figcaption></figure>
+
+<p>Lectura de la tabla: en a) dos positivos dan un negativo, hay overflow (<code>V = 1</code>) pero no acarreo; en b) dos negativos dan un positivo, hay overflow y también acarreo; en c) el resultado es cero y sale acarreo sin overflow; en d) se hace <code>0x5789 + not(0x021F) + 1</code> y el acarreo final es 1.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>En d), con la convención "C es el acarreo de A + not B + 1", la resta sin préstamo da <code>C = 1</code>. En este módulo se usa siempre la convención de arriba.</p>
+</div>
+<p>Control: la suma <code>0x2977 + 0x5689</code> coincide con la que prueba el programa en C del Práctico 2, Ej. 6 (<code>soluciones_c_03.c</code>).</p>
+<h2 id="práctico-1-2026-ej-7">Práctico 1 (2026), Ej. 7</h2>
+<h3 id="ej-7--c-propia-verificada">Ej. 7 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. Se usa la regla de las Notas: se multiplica N por <code>2^f</code> y se representa el resultado en complemento a 2.<sup class="footnote-ref"><a href="#fn34" id="fnref34">34</a></sup></p>
+<ul>
+<li><strong>a)</strong> El mayor número representable es <strong>32767/64</strong>, o sea <code>(2^15 − 1)/2^6</code>: la tira <code>0111 1111 1111 1111</code> con la coma 6 lugares desde la derecha.</li>
+<li><strong>b)</strong> 5,125 es <code>0000 0001 0100 1000</code> y −8,75 es <code>1111 1101 1101 0000</code>.</li>
+<li><strong>c)</strong> La tira <code>1100100011000000</code> con 8 bits fraccionarios vale <strong>−221/4</strong>, es decir −55,25.</li>
+</ul>
+<p>Control: el ítem c) es la misma tira del Parcial 2016, Pregunta 1 B), cuya solución oficial da −55,25.<sup class="footnote-ref"><a href="#fn35" id="fnref35">35</a></sup></p>
+<h2 id="práctico-1-2026-ej-8">Práctico 1 (2026), Ej. 8</h2>
+<h3 id="ej-8--c-propia-verificada">Ej. 8 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. <code>3EE00000h</code> vale 7/16 y <code>3D800000h</code> vale 1/16, y la suma es <strong><code>3F000000</code></strong>.<sup class="footnote-ref"><a href="#fn36" id="fnref36">36</a></sup> El procedimiento es el de las Notas: alinear el exponente menor al mayor, sumar las mantisas y normalizar.<sup class="footnote-ref"><a href="#fn37" id="fnref37">37</a></sup></p>
+<figure><pre class="cuenta" style="font-size: 9.9pt">3EE00000h = 0 01111101 11000000000000000000000      →  7/16 = 1,11 × 2^-2
+3D800000h = 0 01111011 00000000000000000000000      →  1/16 = 1,0  × 2^-4
+
+Alinear (llevar el exponente menor al mayor):   1,0 × 2^-4 = 0,01 × 2^-2
+Sumar mantisas:                                  1,11 + 0,01 = 10,00
+Normalizar:                                      10,00 × 2^-2 = 1,0 × 2^-1
+Resultado:   0 01111110 00000000000000000000000   =   3F000000h
+</pre><figcaption><span class="num">Figura 8</span> pasos de la suma <code>3EE00000h + 3D800000h</code>.</figcaption></figure>
+
+<h2 id="práctico-1-2026-ej-9">Práctico 1 (2026), Ej. 9</h2>
+<h3 id="ej-9--c-propia-verificada">Ej. 9 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. Se usa <code>d = 2^(k−1) − 1</code> para <code>k</code> bits de exponente (7 con 4 bits y 127 con 8 bits) y la mantisa se corta.<sup class="footnote-ref"><a href="#fn38" id="fnref38">38</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Número</th>
+<th>a) 4 bits de exponente, 20 de mantisa</th>
+<th>b) 8 bits de exponente, 10 de mantisa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>23×2^24</td>
+<td>no entra: overflow</td>
+<td><code>0 10011011 0111000000</code> (exacto, vale 385875968)</td>
+</tr>
+<tr>
+<td>23×2^−24</td>
+<td><code>0 0000 00000000000001011100</code> (desnormalizado, exacto)</td>
+<td><code>0 01101011 0111000000</code> (exacto)</td>
+</tr>
+<tr>
+<td>1049318</td>
+<td>no entra: overflow</td>
+<td><code>0 10010011 0000000000</code> (inexacto: queda 1048576)</td>
+</tr>
+<tr>
+<td>104891</td>
+<td>no entra: overflow</td>
+<td><code>0 10001111 1001100110</code> (inexacto: queda 104832)</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 9</span> los cuatro números en los dos formatos (signo | exponente | mantisa).</figcaption></figure>
+
+<p>Lectura: con 4 bits de exponente el mayor exponente real es 7, y 23×2^24, 1049318 y 104891 piden un exponente mayor. 23×2^−24 cae por debajo del menor exponente normalizado de ese formato y entra como desnormalizado.</p>
+<p>Con 10 bits de mantisa, 1049318 y 104891 tienen más bits significativos de los que caben y la mantisa cortada los aproxima.</p>
+<h2 id="práctico-1-2026-ej-10">Práctico 1 (2026), Ej. 10</h2>
+<h3 id="representación-de-los-dos-números--b-openfing">Representación de los dos números — <span class="tipo openfing">(b) OpenFING</span></h3>
+<p>El docente pasa 67 a binario con el polinomio característico (64 + 2 + 1 = <code>1000011</code>), normaliza moviendo la coma 6 lugares y obtiene <code>67×2^−7 = 1,000011 × 2^−1</code>.</p>
+<p>El exponente se guarda en desplazamiento con <code>d = 2^(5−1) − 1 = 15</code>: <code>E = −1 + 15 = 14 = 01110</code>. El resultado es <code>0 01110 0000110000</code>.</p>
+<p>Con el mismo procedimiento, <code>37×2^7</code> queda con exponente real 12, <code>E = 27 = 11011</code>, y es <code>0 11011 0010100000</code>.<sup class="footnote-ref"><a href="#fn39" id="fnref39">39</a></sup></p>
+<h3 id="suma--b-openfing">Suma — <span class="tipo openfing">(b) OpenFING</span></h3>
+<p>Hay que llevar ambos números a un exponente común, el mayor. La diferencia entre los exponentes es 13 y la mantisa tiene solo 10 bits, así que al correr 13 lugares el primer número se vuelve cero: la suma da exactamente la representación del segundo número.</p>
+<p>El docente lo llama <em>shift out</em> y lo relaciona con el épsilon de la máquina.<sup class="footnote-ref"><a href="#fn40" id="fnref40">40</a></sup> Esto es lo mismo que dice la pérdida de precisión de las Notas: el resultado coincide con el mayor de los operandos.<sup class="footnote-ref"><a href="#fn41" id="fnref41">41</a></sup></p>
+<h3 id="división--b-openfing">División — <span class="tipo openfing">(b) OpenFING</span></h3>
+<p>Signo <code>0</code> (ambos positivos). Exponente: se restan los exponentes reales, −1 − 12 = −13, y en desplazamiento <code>E = −13 + 15 = 2</code>.</p>
+<p>Mantisas: se divide <code>1,000011</code> por <code>1,00101</code> en binario con la división larga, hasta tener los 10 dígitos que entran en la mantisa; el cociente queda sin normalizar, se corre la coma una posición, el exponente baja a <code>E = 2 − 1 = 1</code> y el resultado es <strong><code>0 00001 1100111110</code></strong>.<sup class="footnote-ref"><a href="#fn42" id="fnref42">42</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El criterio de parada de la división es la cantidad de dígitos de la mantisa, no que el cociente termine. Hay que calcular un dígito más porque el resultado hay que normalizarlo.</p>
+</div>
+<h2 id="práctico-1-2026-ej-11">Práctico 1 (2026), Ej. 11</h2>
+<h3 id="ej-11--c-propia-verificada">Ej. 11 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio.<sup class="footnote-ref"><a href="#fn43" id="fnref43">43</a></sup></p>
+<ol>
+<li><strong>IEEE simple.</strong> El mayor es <code>(2 − 2^−23) · 2^127</code>, la tira <code>7F7FFFFF</code>. El menor número mayor que cero es el menor desnormalizado, <code>2^−149</code>.</li>
+<li><strong>Dos formas de usar el bit del signo (sin signo):</strong></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Formato</th>
+<th>Mayor número</th>
+<th>Menor número mayor que cero</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un bit más para el exponente</td>
+<td>9 bits de exponente (d = 255), 23 de fracción</td>
+<td><code>(2 − 2^−23) · 2^255</code></td>
+<td><code>2^−277</code> (desnormalizado)</td>
+</tr>
+<tr>
+<td>Un bit más para la fracción</td>
+<td>8 bits de exponente, 24 de fracción</td>
+<td><code>(2 − 2^−24) · 2^127</code></td>
+<td><code>2^−150</code> (desnormalizado)</td>
+</tr>
+</tbody>
+</table>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El mayor de la primera opción sale de la regla: el mayor <code>E</code> normalizado es 2^9 − 2 = 510 y el exponente real es 510 − 255 = 255, no 256.</p>
+</div>
+<h2 id="taller-1-2026-ej-1">Taller 1 (2026), Ej. 1</h2>
+<h3 id="ej-1-a--c-propia-verificada">Ej. 1 (a) — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial del Taller en los archivos. Se resuelve con las definiciones de las Notas (págs. 10–12) y los valores de <code>verif_03_salida.txt</code>.<sup class="footnote-ref"><a href="#fn44" id="fnref44">44</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th></th>
+<th>Valor abs. y signo</th>
+<th>Complemento a 1</th>
+<th>Complemento a 2</th>
+<th>Desplazamiento (8)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menor número representable</td>
+<td>−7 (<code>1111</code>)</td>
+<td>−7 (<code>1000</code>)</td>
+<td>−8 (<code>1000</code>)</td>
+<td>−8 (<code>0000</code>)</td>
+</tr>
+<tr>
+<td>Representación de −3</td>
+<td><code>1011</code></td>
+<td><code>1100</code></td>
+<td><code>1101</code></td>
+<td><code>0101</code></td>
+</tr>
+<tr>
+<td>Representación de 0</td>
+<td><code>0000</code> y también <code>1000</code></td>
+<td><code>0000</code> y también <code>1111</code></td>
+<td><code>0000</code></td>
+<td><code>1000</code></td>
+</tr>
+<tr>
+<td>Representación de +2</td>
+<td><code>0010</code></td>
+<td><code>0010</code></td>
+<td><code>0010</code></td>
+<td><code>1010</code></td>
+</tr>
+<tr>
+<td>Mayor número representable</td>
+<td>+7 (<code>0111</code>)</td>
+<td>+7 (<code>0111</code>)</td>
+<td>+7 (<code>0111</code>)</td>
+<td>+7 (<code>1111</code>)</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 10</span> enteros de 4 bits en las cuatro representaciones (desplazamiento con d = 8).</figcaption></figure>
+
+<h3 id="ej-1-b--c-propia-verificada">Ej. 1 (b) — <span class="tipo propia">(c) propia verificada</span></h3>
+<figure><table>
+<thead>
+<tr>
+<th></th>
+<th>Preserva el orden relativo</th>
+<th>Única representación para el 0</th>
+<th>Preserva la suma</th>
+<th>Preserva la multiplicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valor absoluto y signo</td>
+<td>No</td>
+<td>No (<code>0000</code> y <code>1000</code>)</td>
+<td>No: las operaciones "deben interpretarse en base a los signos relativos"</td>
+<td>Las Notas no lo tratan</td>
+</tr>
+<tr>
+<td>Complemento a 1</td>
+<td>No</td>
+<td>No (<code>0000</code> y <code>1111</code>)</td>
+<td>Las Notas no lo afirman</td>
+<td>Las Notas no lo tratan</td>
+</tr>
+<tr>
+<td>Complemento a 2</td>
+<td>No</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No con el producto de 2n bits; sí al quedarse con los n bits menos significativos (aritmética módulo 2^n)</td>
+</tr>
+<tr>
+<td>Desplazamiento (2^(n−1))</td>
+<td>Sí</td>
+<td>Sí</td>
+<td>No: "los algoritmos de las operaciones usuales son más complejos"</td>
+<td>Las Notas no lo tratan</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 11</span> propiedades de cada representación según las Notas.</figcaption></figure>
+
+<p>Las celdas salen de lo que dicen las Notas.<sup class="footnote-ref"><a href="#fn45" id="fnref45">45</a></sup> El orden de valor y signo se ve con un contraejemplo de las tiras de (a): −3 es <code>1011</code> y +2 es <code>0010</code>, y <code>1011</code> es mayor que <code>0010</code> como binario aunque −3 &lt; +2.</p>
+<h3 id="ej-1-c--c-propia-verificada">Ej. 1 (c) — <span class="tipo propia">(c) propia verificada</span></h3>
+<figure><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Resultado</th>
+<th>Valor leído</th>
+<th><code>c4 c3</code></th>
+<th>Overflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 + 5</td>
+<td><code>0101</code></td>
+<td>5</td>
+<td><code>00</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>5 + 3</td>
+<td><code>1000</code></td>
+<td>−8</td>
+<td><code>01</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td>−1 − 3</td>
+<td><code>1100</code></td>
+<td>−4</td>
+<td><code>11</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>−5 − 4</td>
+<td><code>0111</code></td>
+<td>7</td>
+<td><code>10</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 12</span> sumas de 4 bits en complemento a 2, con los dos acarreos más significativos.</figcaption></figure>
+
+<p>Las restas se hacen sumando el negativo, como dicen las Notas.<sup class="footnote-ref"><a href="#fn46" id="fnref46">46</a></sup></p>
+<h3 id="ej-1-d--c-propia-verificada">Ej. 1 (d) — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>Hay overflow cuando los dos acarreos más significativos son distintos: <strong><code>V = c4 xor c3</code></strong> (en general <code>c_n xor c_(n−1)</code>).</p>
+<p>Con los signos: hay overflow cuando se suman dos números del mismo signo y el resultado tiene el signo contrario; sumar un positivo y un negativo nunca da overflow.<sup class="footnote-ref"><a href="#fn47" id="fnref47">47</a></sup> En la tabla del ítem (c), <code>V = 1</code> es justo cuando <code>c4 c3</code> es <code>01</code> o <code>10</code>.</p>
+<h3 id="ej-1-e--c-propia-verificada">Ej. 1 (e) — <span class="tipo propia">(c) propia verificada</span></h3>
+<ul>
+<li><strong>Valor absoluto y signo:</strong> el bit de signo pasa al bit 15 y la magnitud queda igual, con ceros en el medio. Ejemplo: −3 es <code>10000011</code> y pasa a <code>1000000000000011</code>.</li>
+<li><strong>Complemento a 2:</strong> se hace extensión de signo, es decir, se copia el bit de signo en todos los bits nuevos. Ejemplo: −3 es <code>11111101</code> y pasa a <code>FFFD</code>.</li>
+</ul>
+<p>Es lo que implementan las funciones en C del Taller 2, Ej. 2 a).<sup class="footnote-ref"><a href="#fn48" id="fnref48">48</a></sup></p>
+<h2 id="taller-2-2026-ej-1">Taller 2 (2026), Ej. 1</h2>
+<h3 id="ej-1-a-y-b--c-propia-verificada">Ej. 1 (a) y (b) — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial del Taller en los archivos.<sup class="footnote-ref"><a href="#fn49" id="fnref49">49</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Número</th>
+<th>IEEE 754 simple (hex)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i. 8</td>
+<td><code>41000000</code></td>
+</tr>
+<tr>
+<td>ii. 10,5625</td>
+<td><code>41290000</code></td>
+</tr>
+<tr>
+<td>iii. −17,125</td>
+<td><code>C1890000</code></td>
+</tr>
+<tr>
+<td>iv. 0,03125 × 2^−121</td>
+<td><code>00800000</code> (es 2^−126, el menor normalizado)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Suma:</strong> 10,5625 + (−17,125) = −105/16 (−6,5625), en hexadecimal <strong><code>C0D20000</code></strong>. Los signos son distintos: se restan los módulos, el resultado toma el signo del mayor y se normaliza.</li>
+<li><strong>Producto:</strong> 10,5625 × (−17,125) = −23153/128, en hexadecimal <strong><code>C334E200</code></strong>, normalizado. Se determina el signo por los signos de los operandos, se suman los exponentes, se multiplican las mantisas y se normaliza.<sup class="footnote-ref"><a href="#fn50" id="fnref50">50</a></sup> El producto de las mantisas es exacto, así que cortar no cambia nada (el programa de <code>soluciones_c_03.c</code> da el mismo <code>C334E200</code>).</li>
+</ul>
+<h3 id="ej-1-c--c-propia-verificada-1">Ej. 1 (c) — <span class="tipo propia">(c) propia verificada</span></h3>
+<figure><table>
+<thead>
+<tr>
+<th>Número pedido</th>
+<th>Patrón (S, E, F)</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i. Normalizado más grande</td>
+<td><code>0 11111110 1111…1</code> = <code>7F7FFFFF</code></td>
+<td><code>(2 − 2^−23) · 2^127</code></td>
+</tr>
+<tr>
+<td>ii. Desnormalizado más grande</td>
+<td><code>0 00000000 1111…1</code> = <code>007FFFFF</code></td>
+<td>el mayor <code>0,F · 2^−126</code>, con F todo unos</td>
+</tr>
+<tr>
+<td>iii. Normalizado más chico</td>
+<td><code>0 00000001 0…0</code> = <code>00800000</code></td>
+<td><code>2^−126</code></td>
+</tr>
+<tr>
+<td>iv. Desnormalizado más chico</td>
+<td><code>0 00000000 0…01</code> = <code>00000001</code></td>
+<td><code>2^−149</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 13</span> extremos de IEEE 754 simple precisión.</figcaption></figure>
+
+<p>Los extremos están comprobados: <code>7F7FFFFF</code>, <code>00800000</code>, <code>007FFFFF</code> y <code>2^−149</code>.<sup class="footnote-ref"><a href="#fn51" id="fnref51">51</a></sup></p>
+<h3 id="ej-1-d--c-propia-verificada-1">Ej. 1 (d) — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial en los archivos. Se contesta con lo que dicen las Notas y los ejercicios resueltos del módulo.</p>
+<ul>
+<li><strong>(i) Más bits de exponente:</strong> se amplía el <strong>rango</strong>: se pueden representar números más grandes y más chicos. Ejemplo del Práctico 1, Ej. 11, con 9 bits de exponente: el menor desnormalizado pasa de 2^−149 a 2^−277.<sup class="footnote-ref"><a href="#fn52" id="fnref52">52</a></sup></li>
+<li><strong>(ii) Más bits de mantisa:</strong> se gana <strong>precisión</strong>: el peso del último bit de la fracción es menor y el error de representación baja. Ejemplo del Práctico 1, Ej. 11, con 24 bits de fracción: el menor desnormalizado pasa a 2^−150.<sup class="footnote-ref"><a href="#fn53" id="fnref53">53</a></sup></li>
+<li><strong>(iii) 15 bits de exponente y 16 de mantisa:</strong> se gana rango (más exponentes) y se pierde precisión (menos bits de mantisa, con el error relativo mayor). El formato de precisión extendida de las Notas (1/15/64) muestra el mismo criterio de repartir bits entre exponente y mantisa.<sup class="footnote-ref"><a href="#fn54" id="fnref54">54</a></sup></li>
+</ul>
+<h2 id="taller-2-2026-ej-2">Taller 2 (2026), Ej. 2</h2>
+<h3 id="ej-2-a--c-propia-verificada">Ej. 2 a) — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial del Taller en los archivos. Se asume <code>char</code> con signo de 8 bits y <code>short</code> de 16 (compilado con <code>gcc -fsigned-char</code>).</p>
+<pre><code class="language-c">/* ---------- Taller 2, Ej. 2 a: de 8 a 16 bits ---------- */
+/* extensión de signo (char con signo) */
+short ca2_8a16(char x) { return (short)x; }
+short vas_8a16(char x) {
+    unsigned char u = (unsigned char)x;
+    /* signo al bit 15, magnitud igual */
+    return (short)(((u &amp; 0x80) &lt;&lt; 8) | (u &amp; 0x7F));
+}
+</code></pre>
+<p>Qué se probó: ambas funciones contra la definición en las 256 tiras posibles de 8 bits, y los casos −3 en valor y signo (<code>10000011</code> → <code>1000000000000011</code>) y −3 en complemento a 2 (<code>11111101</code> → <code>FFFD</code>).<sup class="footnote-ref"><a href="#fn55" id="fnref55">55</a></sup></p>
+<h3 id="ej-2-b--c-propia-verificada">Ej. 2 b) — <span class="tipo propia">(c) propia verificada</span></h3>
+<pre><code class="language-c">/* ---------- Taller 2, Ej. 2 b: checksum con n = 8 y n = 4 ---------- */
+/* n = 8: cada char es una tira; el checksum es el complemento a 2 (mod
+ * 256) de la suma. */
+void codificar8(char *mensaje, int largo) {
+    unsigned int suma = 0;
+    for (int i = 0; i &lt; largo - 1; i++) suma += (unsigned char)mensaje[i];
+    mensaje[largo - 1] = (char)((256 - (suma % 256)) % 256);
+}
+char decodificar8(char *mensaje, int largo) {
+    unsigned int suma = 0;
+    for (int i = 0; i &lt; largo; i++) suma += (unsigned char)mensaje[i];
+    return (suma % 256) != 0;
+}
+/* n = 4: cada char aporta dos tiras de 4 bits; el checksum (4 bits) va en
+ * el nibble bajo de la última posición. */
+void codificar4(char *mensaje, int largo) {
+    unsigned int suma = 0;
+    for (int i = 0; i &lt; largo - 1; i++) {
+        unsigned char c = (unsigned char)mensaje[i];
+        suma += (c &gt;&gt; 4) + (c &amp; 0x0F);
+    }
+    mensaje[largo - 1] = (char)((16 - (suma % 16)) % 16);
+}
+char decodificar4(char *mensaje, int largo) {
+    unsigned int suma = 0;
+    for (int i = 0; i &lt; largo; i++) {
+        unsigned char c = (unsigned char)mensaje[i];
+        suma += (c &gt;&gt; 4) + (c &amp; 0x0F);
+    }
+    return (suma % 16) != 0;
+}
+</code></pre>
+<p>Qué se probó: el mensaje <code>"Hola!"</code> codificado se decodifica sin error (devuelve 0) y con un bit cambiado se detecta (devuelve 1), para n = 8 y n = 4, y además 2000 mensajes al azar de 8 caracteres sin error y con un bit cambiado.<sup class="footnote-ref"><a href="#fn56" id="fnref56">56</a></sup></p>
+<p>La decodificación no modifica el mensaje, como pide la letra.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>Un checksum de n bits no detecta todos los errores (por ejemplo, dos errores que se compensan en la suma); la letra pide el método tal cual, y solo se probó que detecta un bit cambiado.</p>
+</div>
+<h2 id="práctico-2-preguntas-teóricas-a-y-b">Práctico 2, preguntas teóricas (a) y (b)</h2>
+<h3 id="pregunta-a-extraer-bits-con--y---c-propia-verificada">Pregunta (a): extraer bits con <code>&amp;</code> y <code>&gt;&gt;</code> — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>Se corre la tira a la derecha con <code>&gt;&gt;</code> hasta que el campo quede en los bits menos significativos y se anula el resto con un <code>&amp;</code> contra una máscara de unos del ancho del campo.</p>
+<p>Es la técnica que describen las Notas para el BCD: "AND con 0x0F" para el nibble inferior y "SHIFT a la derecha (4 bits)" para el superior.<sup class="footnote-ref"><a href="#fn57" id="fnref57">57</a></sup></p>
+<h3 id="pregunta-b-extraer-bits-con--y---sin-solución-en-los-archivos">Pregunta (b): extraer bits con <code>/</code> y <code>%</code> — <strong>sin solución en los archivos</strong></h3>
+<p>Ni las Notas ni las Presentaciones tratan este caso. Lo único que dicen es que la división entre enteros es entera.<sup class="footnote-ref"><a href="#fn58" id="fnref58">58</a></sup></p>
+<h2 id="práctico-2-pregunta-teórica-c">Práctico 2, pregunta teórica (c)</h2>
+<h3 id="pregunta-c-unsigned-char-en-lugar-de-char--c-propia-verificada">Pregunta (c): <code>unsigned char</code> en lugar de <code>char</code> — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>Al declarar la variable sin signo cambian las operaciones y los operadores que exigen interpretación de los datos: las comparaciones, el desplazamiento a la derecha y la extensión al promover a un tipo mayor (con signo se copia el bit de signo; sin signo se agregan ceros).<sup class="footnote-ref"><a href="#fn59" id="fnref59">59</a></sup></p>
+<p>Ejemplo de la presentación: con <code>char num1 = 128; char num2 = 120;</code>, la tira de <code>num1</code> es <code>1000 0000</code>, que con signo es −128 y por lo tanto menor que 120, así que <code>val</code> vale 120; con <code>unsigned</code>, <code>num1</code> vale 128, mayor que 120, y <code>val</code> vale 100.<sup class="footnote-ref"><a href="#fn60" id="fnref60">60</a></sup></p>
+<h2 id="práctico-2-ej-1">Práctico 2, Ej. 1</h2>
+<h3 id="ej-1--c-propia-verificada">Ej. 1 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. Los valores se muestran en hexadecimal (cada dígito son 4 bits).<sup class="footnote-ref"><a href="#fn61" id="fnref61">61</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Ítem</th>
+<th>Variable</th>
+<th>Valor guardado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a)</td>
+<td><code>a</code></td>
+<td><code>A87B</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>b</code></td>
+<td><code>771C</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>c = a | b</code></td>
+<td><code>FF7F</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>d = c &gt;&gt; 4</code></td>
+<td><code>F7</code> (<code>char</code>: se guardan los 8 bits menos significativos de <code>FFF7</code>)</td>
+</tr>
+<tr>
+<td>b)</td>
+<td><code>a</code></td>
+<td><code>07</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>b</code></td>
+<td><code>F3</code> (es negativo como <code>char</code>)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>c</code></td>
+<td><code>05</code></td>
+</tr>
+<tr>
+<td></td>
+<td><code>d = a &lt;&lt; 12 | b &lt;&lt; 4 | c</code></td>
+<td><code>FF35</code></td>
+</tr>
+<tr>
+<td>c)</td>
+<td><code>a</code></td>
+<td><code>FD</code> (−3)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>b</code></td>
+<td><code>80</code> (−128)</td>
+</tr>
+<tr>
+<td></td>
+<td><code>res = a + b</code></td>
+<td><code>FF7D</code> (−131)</td>
+</tr>
+</tbody>
+</table>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>En b) <code>b</code> se promueve a <code>int</code> con extensión de signo antes de desplazar y por eso el resultado empieza con <code>FF</code>; en c) los dos <code>char</code> se extienden con signo y la suma es −3 − 128 = −131.</p>
+</div>
+<h2 id="práctico-2-ej-2">Práctico 2, Ej. 2</h2>
+<h3 id="ej-2--c-propia-verificada">Ej. 2 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. Se trabaja sin signo (son tiras de bits) y se suma dígito a dígito con acarreo decimal, como dicen las Notas para el decimal empaquetado: se obtiene cada dígito con máscara y desplazamiento, y se vuelve a armar el byte.<sup class="footnote-ref"><a href="#fn62" id="fnref62">62</a></sup></p>
+<pre><code class="language-c">/* Práctico 2, Ej. 2: suma de dos BCD empaquetados de 2 dígitos */
+short sumaBCD(char num1, char num2) {
+    /* se trabaja sin signo: son tiras de bits */
+    unsigned char a = (unsigned char)num1, b = (unsigned char)num2;
+    /* suma de las unidades (0..18) */
+    int u = (a &amp; 0x0F) + (b &amp; 0x0F);
+    int acarreo = 0;
+    /* acarreo decimal hacia las decenas */
+    if (u &gt; 9) { u -= 10; acarreo = 1; }
+    /* suma de las decenas (0..19) */
+    int d = (a &gt;&gt; 4) + (b &gt;&gt; 4) + acarreo;
+    int c = 0;
+    /* acarreo decimal hacia las centenas */
+    if (d &gt; 9) { d -= 10; c = 1; }
+    /* resultado: 3 dígitos BCD */
+    return (short)((c &lt;&lt; 8) | (d &lt;&lt; 4) | u);
+}
+</code></pre>
+<p>Qué se probó: los 10 000 pares de 0 a 99, contra el BCD del resultado calculado con enteros, y el caso 99 + 99 = <code>0x198</code>.<sup class="footnote-ref"><a href="#fn63" id="fnref63">63</a></sup></p>
+<h2 id="práctico-2-ej-3">Práctico 2, Ej. 3</h2>
+<h3 id="ej-3--c-propia-verificada-1">Ej. 3 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio.</p>
+<pre><code class="language-c">/* Práctico 2, Ej. 3 a: complemento a 1 a magnitud (valor absoluto) y
+ * signo, 16 bits
+ */
+short ca1AVas(short x) {
+    unsigned short u = (unsigned short)x;
+    /* positivo: la tira es la misma */
+    if ((u &amp; 0x8000) == 0) return x;
+    /* negativo: signo 1 y magnitud = tira invertida */
+    return (short)(0x8000 | (~u &amp; 0x7FFF));
+}
+
+/* Práctico 2, Ej. 3 b: complemento a 2 a desplazamiento con D = 128,
+ * 16 bits.
+ * El desplazamiento con D = 128 en 16 bits representa de -128 a
+ * 65535 - 128 = 65407.
+ * Los valores de complemento a 2 menores que -128 no son representables:
+ * la letra no dice qué devolver, así que la función devuelve -1 (0xFFFF
+ * no es la codificación de ningún valor alcanzable desde Ca2, porque el
+ * máximo de Ca2, 32767, se codifica 32767 + 128 = 0x807F). */
+int ca2ADesp128(short x) {
+    /* no representable */
+    if (x &lt; -128) return -1;
+    /* N + D */
+    return (x + 128) &amp; 0xFFFF;
+}
+</code></pre>
+<p>Qué se probó: (a) las 65 536 tiras de 16 bits contra la definición de complemento a 1 y de valor y signo; (b) los 65 536 valores contra <code>N + 128</code>.<sup class="footnote-ref"><a href="#fn64" id="fnref64">64</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La letra no dice qué hacer con los valores menores que −128, que no se pueden representar con D = 128. La función devuelve −1 por convención propia.</p>
+</div>
+<h2 id="práctico-2-ej-4">Práctico 2, Ej. 4</h2>
+<h3 id="ej-4--c-propia-verificada">Ej. 4 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. Se pasa la palabra a sin signo para que <code>&gt;&gt;</code> meta ceros, se corre hasta <code>bitBajo</code> y se enmascara el ancho del campo.</p>
+<pre><code class="language-c">/* ---------- Práctico 2, Ej. 4: extraer los bits bitAlto..bitBajo ---------- */
+int extraerBits(int palabra, int bitAlto, int bitBajo) {
+    /* sin signo: &gt;&gt; mete ceros */
+    unsigned int p = (unsigned int)palabra;
+    int ancho = bitAlto - bitBajo + 1;
+    unsigned int mascara = (ancho &gt;= 32) ? 0xFFFFFFFFu : ((1u &lt;&lt; ancho) - 1);
+    return (int)((p &gt;&gt; bitBajo) &amp; mascara);
+}
+</code></pre>
+<p>Qué se probó: el ejemplo de la letra (bits 6..2 de <code>000111001101</code> dan <code>10011</code>), los bits 31..28 de <code>0xF0000000</code>, los bits 31..0, y 2000 casos al azar contra una extracción bit a bit.<sup class="footnote-ref"><a href="#fn65" id="fnref65">65</a></sup></p>
+<h2 id="práctico-2-ej-5">Práctico 2, Ej. 5</h2>
+<h3 id="ej-5--c-propia-verificada-1">Ej. 5 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. La paridad es el xor de todos los bits: vale 1 si hay una cantidad impar de unos.</p>
+<pre><code class="language-c">/* Práctico 2, Ej. 5: paridad de una palabra de 32 bits (1 si hay un
+ * número impar de unos)
+ */
+int paridad(int palabra) {
+    unsigned int p = (unsigned int)palabra;
+    int par = 0;
+    /* xor de todos los bits */
+    for (int i = 0; i &lt; 32; i++) par ^= (p &gt;&gt; i) &amp; 1;
+    return par;
+}
+</code></pre>
+<p>Qué se probó: 2000 palabras al azar contra el conteo de unos módulo 2.<sup class="footnote-ref"><a href="#fn66" id="fnref66">66</a></sup></p>
+<h2 id="práctico-2-ej-6">Práctico 2, Ej. 6</h2>
+<h3 id="ej-6--c-propia-verificada-1">Ej. 6 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. La función suma las dos tiras sin signo en 17 bits: el bit 16 es el acarreo <code>C</code>; <code>V</code> es 1 si los sumandos tienen el mismo signo y el resultado otro; <code>Z</code> es 1 si el resultado es cero.</p>
+<p>Devuelve <code>resultado &lt;&lt; 3 | C &lt;&lt; 2 | V &lt;&lt; 1 | Z</code>, como pide la letra.</p>
+<pre><code class="language-c">/* Práctico 2, Ej. 6: suma Ca2 de 16 bits con banderas Z, V, C en 19 bits */
+int sumaFlags(short a, short b) {
+    unsigned int ua = (unsigned short)a, ub = (unsigned short)b;
+    /* hasta 17 bits */
+    unsigned int s = ua + ub;
+    /* resultado de 16 bits */
+    unsigned int r = s &amp; 0xFFFF;
+    /* acarreo saliente del bit 15 */
+    int C = (s &gt;&gt; 16) &amp; 1;
+    int sa = ua &gt;&gt; 15, sb = ub &gt;&gt; 15, sr = r &gt;&gt; 15;
+    /* mismos signos y resultado de otro signo */
+    int V = (sa == sb) &amp;&amp; (sr != sa);
+    int Z = (r == 0);
+    return (int)((r &lt;&lt; 3) | (C &lt;&lt; 2) | (V &lt;&lt; 1) | Z);
+}
+</code></pre>
+<p>Qué se probó: 20 000 sumas contra la definición con enteros (incluidas <code>0 + 0</code>, <code>0x7FFF + 1</code> y <code>0x8000 + 0xFFFF</code>) y el caso <code>0x2977 + 0x5689</code>, que es el del Práctico 1, Ej. 6 a).<sup class="footnote-ref"><a href="#fn67" id="fnref67">67</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>A diferencia del Parcial 2024, Ej. 1, acá la suma se hace con enteros sin signo de 32 bits y por eso <code>C</code> y <code>V</code> se pueden calcular; hacer <code>num1 + num2</code> en un <code>int</code> oculta el overflow.</p>
+</div>
+<h2 id="práctico-2-ej-7">Práctico 2, Ej. 7</h2>
+<h3 id="ej-7--c-propia-verificada-1">Ej. 7 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. Se rota combinando un corrimiento y el corrimiento opuesto del complemento a 16, y la cantidad se reduce módulo 16.</p>
+<pre><code class="language-c">/* ---------- Práctico 2, Ej. 7: rotar un short ---------- */
+short rotar(short numero, int cantidad, char sentido) {
+    unsigned short u = (unsigned short)numero;
+    /* 16 rotaciones dejan la tira igual */
+    int k = cantidad % 16;
+    if (k &lt; 0) k += 16;
+    if (k == 0) return numero;
+    /* derecha */
+    if (sentido == 0) u = (unsigned short)((u &gt;&gt; k) | (u &lt;&lt; (16 - k)));
+    /* izquierda */
+    else              u = (unsigned short)((u &lt;&lt; k) | (u &gt;&gt; (16 - k)));
+    return (short)u;
+}
+</code></pre>
+<p>Qué se probó: <code>0x8001</code> rotado un lugar a la izquierda (<code>0x0003</code>) y a la derecha (<code>0xC000</code>), y 2000 casos al azar contra la rotación repetida de a un bit.<sup class="footnote-ref"><a href="#fn68" id="fnref68">68</a></sup></p>
+<h2 id="práctico-2-ej-8">Práctico 2, Ej. 8</h2>
+<h3 id="ej-8--c-propia-verificada-1">Ej. 8 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. Los casos: infinito o NaN (exponente todo unos), cero, desnormalizado de media (que en simple es normalizado y hay que normalizar a mano) y normalizado (se cambia el desplazamiento de 15 a 127 y la fracción se alarga con ceros).</p>
+<pre><code class="language-c">/* Práctico 2, Ej. 8: media precisión (1/5/10) a simple (1/8/23) */
+int mediaASimple(short num) {
+    unsigned int u = (unsigned short)num;
+    unsigned int s = u &gt;&gt; 15, E = (u &gt;&gt; 10) &amp; 0x1F, F = u &amp; 0x3FF;
+    /* infinito o NaN */
+    if (E == 0x1F) return (int)((s &lt;&lt; 31) | (0xFFu &lt;&lt; 23) | (F &lt;&lt; 13));
+    if (E == 0) {
+        /* cero con su signo */
+        if (F == 0) return (int)(s &lt;&lt; 31);
+        /* desnormalizado: 0,F × 2^-14 */
+        int e = -14;
+        /* normalizar: buscar el primer 1 */
+        while ((F &amp; 0x400) == 0) { F &lt;&lt;= 1; e--; }
+        /* sacar el 1 que queda implícito */
+        F &amp;= 0x3FF;
+        return (int)((s &lt;&lt; 31) | ((unsigned)(e + 127) &lt;&lt; 23) | (F &lt;&lt; 13));
+    }
+    /* normalizado: cambiar el desplazamiento */
+    return (int)((s &lt;&lt; 31) | ((E - 15 + 127) &lt;&lt; 23) | (F &lt;&lt; 13));
+}
+</code></pre>
+<p>Qué se probó: las 65 536 tiras de media precisión contra la conversión exacta del compilador (de <code>_Float16</code> a <code>float</code>); para los NaN se comprueba que el resultado sea NaN del mismo signo.<sup class="footnote-ref"><a href="#fn69" id="fnref69">69</a></sup></p>
+<h2 id="práctico-2-ej-9">Práctico 2, Ej. 9</h2>
+<h3 id="ej-9--c-propia-verificada-1">Ej. 9 — <span class="tipo propia">(c) propia verificada</span></h3>
+<p>No hay solución oficial de este ejercicio. Sigue los pasos de las Notas para la multiplicación: signo por xor, suma de los exponentes reales, producto de las mantisas y normalización.<sup class="footnote-ref"><a href="#fn70" id="fnref70">70</a></sup></p>
+<pre><code class="language-c">/* Práctico 2, Ej. 9: producto de dos simples normalizados sin float
+ * (mantisa cortada)
+ */
+int multiplicarPuntoFlotante(int num1, int num2) {
+    unsigned int a = (unsigned int)num1, b = (unsigned int)num2;
+    /* signo: xor */
+    unsigned int s = (a &gt;&gt; 31) ^ (b &gt;&gt; 31);
+    /* exponentes reales sumados */
+    int e = (int)((a &gt;&gt; 23) &amp; 0xFF) - 127 + (int)((b &gt;&gt; 23) &amp; 0xFF) - 127;
+    /* 1,F de 24 bits */
+    unsigned long ma = (a &amp; 0x7FFFFF) | 0x800000;
+    unsigned long mb = (b &amp; 0x7FFFFF) | 0x800000;
+    /* producto de 48 bits: 1,x o 1x,x con 46 decimales */
+    unsigned long p = ma * mb;
+    /* si quedó 1x,xxx se corre una posición */
+    if (p &amp; (1ul &lt;&lt; 47)) { p &gt;&gt;= 1; e++; }
+    /* 23 bits de fracción, se cortan los demás */
+    unsigned int F = (unsigned int)((p &gt;&gt; 23) &amp; 0x7FFFFF);
+    /* overflow: infinito */
+    if (e &gt; 127) return (int)((s &lt;&lt; 31) | (0xFFu &lt;&lt; 23));
+    /* underflow: se da cero (simplificación) */
+    if (e &lt; -126) return (int)(s &lt;&lt; 31);
+    return (int)((s &lt;&lt; 31) | ((unsigned)(e + 127) &lt;&lt; 23) | F);
+}
+</code></pre>
+<p>Qué se probó: 20 000 productos al azar de normalizados contra el producto exacto en <code>double</code> cortado a 23 bits, el producto <code>41290000 × C1890000 = C334E200</code> (el del Taller 2, Ej. 1 b) y <code>1,5 × −2,75</code> contra la multiplicación en <code>float</code>.<sup class="footnote-ref"><a href="#fn71" id="fnref71">71</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La función corta la mantisa (no redondea) y simplifica el underflow devolviendo cero; la letra pide números normalizados y no dice qué hacer en esos casos.</p>
+</div>
+<h2 id="parcial-2026-pregunta-1">Parcial 2026, Pregunta 1</h2>
+<h3 id="pregunta-1--a-oficial">Pregunta 1 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn72" id="fnref72">72</a></sup></p>
+<p><strong>a)</strong> <code>9,75 = 1001,11b = 1,00111 × 2^3</code> y <code>1,375 = 1,011b = 1,011 × 2^0</code>. En media precisión <code>d = 2^4 − 1 = 15</code>.</p>
+<pre class="cuenta" style="font-size: 8.1pt">A:  signo 0, exponente 3 + 15 = 18 = 10010b, mantisa 0011100000     A = 0 10010 0011100000
+B:  signo 0, exponente 0 + 15 = 15 = 01111b, mantisa 0110000000     B = 0 01111 0110000000
+</pre>
+<p><strong>b)</strong> Los dos números son positivos, así que el resultado es positivo. Se alinean los exponentes llevando el menor al mayor:</p>
+<pre class="cuenta" style="font-size: 9.5pt">A = 1,00111  × 2^3
+B = 1,011    × 2^0 = 0,001011 × 2^3
+
+  1,001110
++ 0,001011
+-----------
+  1,011001        ya está normalizado
+
+A + B = 1,011001 × 2^3  →  exponente 15 + 3 = 18 = 10010b, mantisa 0110010000
+A + B = 0 10010 0110010000
+</pre>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La solución oficial escribe "Exponente: 15 = 1111b", que son 4 bits; en el campo de 5 bits va <code>01111</code>. La codificación final <code>0 01111 0110000000</code> es la correcta.</p>
+</div>
+<h2 id="parcial-2026-pregunta-2">Parcial 2026, Pregunta 2</h2>
+<h3 id="pregunta-2-a--a-oficial">Pregunta 2 a) — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial de la tabla de verdad (el ítem b), con decodificadores, es de otro módulo):<sup class="footnote-ref"><a href="#fn73" id="fnref73">73</a></sup></p>
+<table>
+<thead>
+<tr>
+<th><code>x</code> (Ca2, 3 bits)</th>
+<th><code>f(x) = |x|</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>000</code></td>
+<td><code>000</code></td>
+</tr>
+<tr>
+<td><code>001</code></td>
+<td><code>001</code></td>
+</tr>
+<tr>
+<td><code>010</code></td>
+<td><code>010</code></td>
+</tr>
+<tr>
+<td><code>011</code></td>
+<td><code>011</code></td>
+</tr>
+<tr>
+<td><code>100</code></td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td><code>101</code></td>
+<td><code>011</code></td>
+</tr>
+<tr>
+<td><code>110</code></td>
+<td><code>010</code></td>
+</tr>
+<tr>
+<td><code>111</code></td>
+<td><code>001</code></td>
+</tr>
+</tbody>
+</table>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p><code>100</code> es −4 en complemento a 2 y su valor absoluto, 4, es <code>100</code> en binario natural de 3 bits; no se puede representar como un número positivo en Ca2 de 3 bits, pero la salida está en binario natural y sí entra.</p>
+</div>
+<h2 id="parcial-2026-pregunta-3">Parcial 2026, Pregunta 3</h2>
+<h3 id="pregunta-3--a-oficial">Pregunta 3 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial (el programa se probó):<sup class="footnote-ref"><a href="#fn74" id="fnref74">74</a></sup></p>
+<pre><code class="language-c">char calcular_banderas(short num) {
+       char res = 0;
+       unsigned char signo = (num &gt;&gt; 15) &amp; 1;
+       char exp = (num &amp; 0x7C00) &gt;&gt; 10; // 0x7C00 = 0111 1100 0000 0000b
+       short mant = num &amp; 0x03FF; // 0x03FF = 0000 0011 1111 1111b
+
+      if (exp == 0 &amp;&amp; mant == 0)
+              res = res | 0x1; // cero
+      if (signo == 1)
+              res = res | 0x2; // negativo
+      if (exp == 0x1F &amp;&amp; mant == 0)
+              res = res | 0x4; // infinito
+      if (exp == 0x1F &amp;&amp; mant != 0)
+              res = res | 0x8; // NaN
+      if (exp &gt; 0 &amp;&amp; exp &lt; 0x1F)
+              res = res | 0x10; // normalizado
+
+      return res;
+}
+</code></pre>
+<p>Qué se probó: el programa se compiló y se ejecutó con ocho tiras de media precisión; las banderas dieron:</p>
+<table>
+<thead>
+<tr>
+<th>Tira</th>
+<th>Banderas</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0000</code></td>
+<td><code>01</code></td>
+<td>cero</td>
+</tr>
+<tr>
+<td><code>8000</code></td>
+<td><code>03</code></td>
+<td>cero negativo</td>
+</tr>
+<tr>
+<td><code>7C00</code></td>
+<td><code>04</code></td>
+<td>infinito</td>
+</tr>
+<tr>
+<td><code>FC00</code></td>
+<td><code>06</code></td>
+<td>infinito negativo</td>
+</tr>
+<tr>
+<td><code>7C01</code></td>
+<td><code>08</code></td>
+<td>NaN</td>
+</tr>
+<tr>
+<td><code>3C00</code></td>
+<td><code>10</code></td>
+<td>normalizado</td>
+</tr>
+<tr>
+<td><code>0001</code></td>
+<td><code>00</code></td>
+<td>desnormalizado (no tiene bandera propia)</td>
+</tr>
+<tr>
+<td><code>C040</code></td>
+<td><code>12</code></td>
+<td>normalizado negativo</td>
+</tr>
+</tbody>
+</table>
+<h2 id="parcial-2025-pregunta-1">Parcial 2025, Pregunta 1</h2>
+<h3 id="pregunta-1--a-oficial-1">Pregunta 1 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn75" id="fnref75">75</a></sup></p>
+<pre class="cuenta" style="font-size: 7.6pt">Media precisión: 1 bit de signo, 5 de exponente, 10 de fracción. Desplazamiento 15.
+
+A = 1100 0000 0100 0000:  exponente real 16 − 15 = 1,  A = −1,0001b × 2 = −10,001b = −2,125
+B = 0011 1111 1000 0000:  exponente real 15 − 15 = 0,  B = 1,111b = 1,875
+
+Signos opuestos: se resta el menor módulo del mayor y el signo es el del mayor módulo (negativo).
+
+ 01 1
+ 10,001
+-01,111
+=========
+ 00,010
+
+C = −0,01 = −1,0 × 2^-2 = −0,25
+Exponente desplazado E = 15 − 2 = 13   →   C = 1011 0100 0000 0000
+</pre>
+<h2 id="parcial-2024-pregunta-1">Parcial 2024, Pregunta 1</h2>
+<h3 id="pregunta-1--a-oficial-2">Pregunta 1 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial, para <code>n</code> bits:<sup class="footnote-ref"><a href="#fn76" id="fnref76">76</a></sup></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Valor absoluto y signo</th>
+<th>Complemento a 2</th>
+<th>Desplazamiento (d = 2^(n−1))</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a) Rango</td>
+<td>−(2^(n−1) − 1) ≤ X ≤ 2^(n−1) − 1</td>
+<td>−2^(n−1) ≤ X ≤ 2^(n−1) − 1</td>
+<td>−2^(n−1) ≤ X ≤ 2^n − 1 − 2^(n−1)</td>
+</tr>
+<tr>
+<td>b) Cero</td>
+<td>dos: <code>1 0…0</code> y <code>0 0…0</code></td>
+<td>una: <code>0 0…0</code> (n ceros)</td>
+<td>una: <code>1 0…0</code> (un 1 y n−1 ceros)</td>
+</tr>
+<tr>
+<td>c) Menor</td>
+<td><code>1 1…1</code></td>
+<td><code>1 0…0</code></td>
+<td><code>0 0…0</code></td>
+</tr>
+<tr>
+<td>c) Mayor</td>
+<td><code>0 1…1</code></td>
+<td><code>0 1…1</code></td>
+<td><code>1 1…1</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="parcial-2024-ejercicio-1">Parcial 2024, Ejercicio 1</h2>
+<h3 id="solución-oficial--a-oficial-con-errores">Solución oficial — <span class="tipo oficial">(a) oficial, con errores</span></h3>
+<p>La solución oficial es la siguiente, copiada tal cual:<sup class="footnote-ref"><a href="#fn77" id="fnref77">77</a></sup></p>
+<pre><code class="language-c">int suma (short num1, short num2) {
+        char flag_Z = 0;
+        char flag_V = 0;
+        char flag_N = 0;
+        int resultado = num1 + num2;
+        if (num1 * num2 &gt; 0) {          // los números tienen el mismo signo
+           if (num1 * resultado &lt; 0) { // y el resultado signo opuesto
+              // hay overflow
+              flag_V = 1;
+           }
+        }
+        if (resultado &amp; 0xFFFF == 0)
+           flag_Z = 1;
+        if (resultado &amp; 0x8000 != 0)
+           flag_N = 1;
+        return (0xFFFF &amp; resultado) &lt;&lt; 3 | flag_N &lt;&lt; 2 | flag_V &lt;&lt; 1 |
+               flag_Z);
+}
+</code></pre>
+<p>Observación de la solución oficial: en la representación de punto fijo se opera directamente con las representaciones y la suma es consistente. Es decir, se suman las tiras como enteros.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La solución oficial tiene tres errores. (1) Sobra un <code>)</code> al final del <code>return</code>, así que no compila. (2) <code>resultado &amp; 0xFFFF == 0</code> se evalúa como <code>resultado &amp; (0xFFFF == 0)</code> por la precedencia de operadores, de modo que <code>Z</code> nunca vale 1; y <code>resultado &amp; 0x8000 != 0</code> es <code>resultado &amp; 1</code>, o sea que <code>N</code> copia el bit 0. (3) Como <code>resultado</code> es <code>int</code>, <code>num1 + num2</code> no desborda y la prueba de <code>V</code> mira otra cosa. Se verificó que, quitando el <code>)</code>, la versión oficial no marca <code>Z</code> en <code>0 + 0</code> ni <code>V</code> ni <code>N</code> en <code>0x7FFF + 1</code>.</p>
+</div>
+<h3 id="versión-corregida--c-propia-verificada">Versión corregida — <span class="tipo propia">(c) propia verificada</span></h3>
+<pre><code class="language-c">int suma_corregida(short num1, short num2) {
+ short r = (short)(num1 + num2);
+ int V = ((num1 &lt; 0) == (num2 &lt; 0)) &amp;&amp; ((r &lt; 0) != (num1 &lt; 0));
+ int Z = (r == 0); int N = (r &lt; 0);
+ return ((r &amp; 0xFFFF) &lt;&lt; 3) | (N &lt;&lt; 2) | (V &lt;&lt; 1) | Z; }
+</code></pre>
+<p>El resultado se trunca a <code>short</code> para trabajar con los 16 bits, <code>V</code> es "mismos signos y resultado de otro signo", y <code>Z</code> y <code>N</code> se calculan con comparaciones (sin los problemas de precedencia).<sup class="footnote-ref"><a href="#fn78" id="fnref78">78</a></sup></p>
+<p>Los seis casos coinciden con la especificación de la letra (por ejemplo, <code>0 + 0</code> da <code>00001</code> con <code>Z = 1</code> y <code>0x7FFF + 1</code> da <code>40006</code> con <code>N = 1</code> y <code>V = 1</code>).</p>
+<h2 id="parcial-2023-pregunta-4">Parcial 2023, Pregunta 4</h2>
+<h3 id="pregunta-4--a-oficial">Pregunta 4 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn79" id="fnref79">79</a></sup></p>
+<ul>
+<li><strong>−128:</strong> signo <code>1</code> (negativo). 128 = <code>1000 0000</code>₂, por lo que el exponente real es 7 y la mantisa es 0. Exponente en desplazamiento (<code>d = 2^(5−1) − 1 = 15</code>): <code>7 + 15 = 22 = 10110</code>. Resultado: <code>1 10110 0000000000</code>.</li>
+<li><strong>2^−17:</strong> signo <code>0</code>. El exponente −17 no se puede representar como normalizado con <code>d = 15</code>, entonces se usa un desnormalizado, que vale <code>(−1)^s · 2^−14 · 0,f</code>. <code>2^−17 = 2^−14 · 0,001</code>, de donde <code>f = 00 1000 0000</code>. Resultado: <code>0 00000 0010000000</code>.</li>
+</ul>
+<h2 id="parcial-2022-pregunta-4">Parcial 2022, Pregunta 4</h2>
+<h3 id="pregunta-4--a-oficial-1">Pregunta 4 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn80" id="fnref80">80</a></sup></p>
+<p><strong>a)</strong> 126 = <code>1111110</code>₂.</p>
+<table>
+<thead>
+<tr>
+<th>Formato de 8 bits</th>
+<th>−126</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valor absoluto y signo</td>
+<td><code>11111110</code></td>
+</tr>
+<tr>
+<td>Complemento a 2</td>
+<td><code>10000010</code></td>
+</tr>
+<tr>
+<td>Desplazamiento (d = 127)</td>
+<td><code>00000001</code> (−126 + 127)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>b)</strong> ¿Se puede representar −128?</p>
+<ul>
+<li><strong>Valor absoluto y signo:</strong> no, el rango es −(2^7 − 1) ≤ N ≤ 2^7 − 1 y −128 es menor que −127.</li>
+<li><strong>Complemento a 2:</strong> sí, <code>10000000</code>.</li>
+<li><strong>Desplazamiento (d = 127):</strong> no, el rango es −d ≤ N ≤ 2^8 − d − 1 y −128 es menor que −127.</li>
+</ul>
+<h2 id="parcial-2020-pregunta-1">Parcial 2020, Pregunta 1</h2>
+<h3 id="pregunta-1--a-oficial-con-una-nota">Pregunta 1 — <span class="tipo oficial">(a) oficial, con una nota</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn81" id="fnref81">81</a></sup> 1/3 = 0,010101… = 1,010101… × 2^−2. La representación es <code>S = 0</code>, <code>exp = 127 − 2 = 125 = 01111101b</code> y <code>m = 01010101…10</code> (23 dígitos binarios).</p>
+<p>Como el último bit de la mantisa vale 2^−23 y el exponente vale 2^−2, el error es <strong>menor a 2^−25</strong>. Como la mantisa es periódica, se puede dar el error exacto, que la solución oficial escribe como ⅓ · 2^−25.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La solución oficial escribe la mantisa cortada (<code>…10</code>) pero da como error exacto ⅓ · 2^−25, que es el error de la mantisa <strong>redondeada</strong> (<code>…11</code>). Con la mantisa cortada el error exacto es ⅔ · 2^−25 (1/50331648). La cota "menor a 2^−25" vale en los dos casos.</p>
+</div>
+<h2 id="parcial-2016-pregunta-1">Parcial 2016, Pregunta 1</h2>
+<h3 id="pregunta-1--a-oficial-3">Pregunta 1 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial de la tira <code>1100100011000000</code>:<sup class="footnote-ref"><a href="#fn82" id="fnref82">82</a></sup></p>
+<ul>
+<li><strong>A) Media precisión:</strong> signo 1, exponente <code>10010</code> (d = 15) y mantisa <code>0011000000</code>. El número es −1,0011 · 2^3 = −1001,1b = <strong>−9,5</strong>.</li>
+<li><strong>B) Punto fijo (8 bits fraccionarios):</strong> está en complemento a 2. Al descomplementar se obtiene <code>0011011101000000</code>, y con los 8 bits menos significativos como parte fraccionaria el resultado es −110111,01b = <strong>−55,25</strong>.</li>
+<li><strong>C) Desplazamiento d = 2^15:</strong> el código representa un número positivo; se le resta el desplazamiento <code>1000000000000000</code> y el resultado es <code>100100011000000</code>b = <strong>18624</strong>.</li>
+</ul>
+<h2 id="examen-febrero-2026-pregunta-2">Examen febrero 2026, Pregunta 2</h2>
+<h3 id="pregunta-2-a--a-oficial-con-nota">Pregunta 2 a) — <span class="tipo oficial">(a) oficial, con nota</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn83" id="fnref83">83</a></sup></p>
+<pre class="cuenta" style="font-size: 6.2pt">1,0000001b · 2^-126:  S = 0,  exp = −126 + 127 = 1 = 00000001b,  mantisa 00000010000000000000000
+                      →  0 00000001 00000010000000000000000
+−1,1111111b · 2^-1:   S = 1,  exp = −1 + 127 = 126 = 01111110b,  mantisa 11111110000000000000000
+                      →  1 01111110 11111110000000000000000
+
+Suma: se iguala al mayor exponente (−1): 1,0000001b · 2^-126 = 0,0000…0001b · 2^-1 (125 desplazamientos a la derecha).
+Suma de mantisas:  −1,1111111b + 0,0000…00001b = −1,111111011111111111…1
+Redondear y truncar a 23 bits:  −1,1111111000000000000…0
+Resultado:  1 01111110 11111110000000000000000
+</pre>
+<p>Observación oficial: el resultado vuelve a ser uno de los números originales, porque el segundo sumando tiene módulo muy chico y la diferencia no se puede representar con el formato.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La solución oficial redondea ("Redondear y truncar"). Con la convención de este módulo, cortando sin redondear, la mantisa queda <code>11111101111111111111111</code> y no <code>11111110000000000000000</code>. Además, la solución oficial escribe el resultado como "1,1111111 · 2^−1" sin el signo menos, aunque la codificación tiene <code>S = 1</code>.</p>
+</div>
+<h3 id="pregunta-2-b--a-oficial">Pregunta 2 b) — <span class="tipo oficial">(a) oficial</span></h3>
+<p>"Los números desnormalizados permiten representar números muy pequeños. Al eliminar el uno implícito, permite representar números de menor exponente que con números normalizados."<sup class="footnote-ref"><a href="#fn84" id="fnref84">84</a></sup></p>
+<h2 id="examen-febrero-2025-pregunta-1">Examen febrero 2025, Pregunta 1</h2>
+<h3 id="pregunta-1--a-oficial-probada">Pregunta 1 — <span class="tipo oficial">(a) oficial, probada</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn85" id="fnref85">85</a></sup></p>
+<pre><code class="language-c">int short2BCD(short num){
+  // se usa int para no tener problemas de módulo cuando num vale 1000…0000
+  int abs = num;
+  int bcd = 0xC;
+  if(abs &lt; 0){
+    abs = -abs; // Convertimos el numero positivo para procesarlo
+    bcd++; // fin BCD negativo
+  }
+  for(short shift = 4; abs &gt; 0; shift += 4){
+    // Colocamos el ultimo digito decimal de num en el resultado
+    bcd += ((abs % 10)&lt;&lt;shift);
+    abs /= 10; // Eliminamos el ultimo digito
+  }
+  return bcd;
+}
+</code></pre>
+<p>Qué se probó: la función se compiló y se ejecutó, y dio <code>0xC</code> para 0, <code>0x1234C</code> para 1234, <code>0x1234D</code> para −1234, <code>0x32767C</code> para 32767 y <code>0x32768D</code> para −32768.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>Para 0 la función devuelve solo <code>C</code> (ningún dígito); la letra no dice qué hacer con el 0. El caso −32768 es el motivo de usar <code>int</code> para <code>abs</code>.</p>
+</div>
+<h2 id="examen-diciembre-2024-pregunta-3">Examen diciembre 2024, Pregunta 3</h2>
+<h3 id="pregunta-3--a-oficial-1">Pregunta 3 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial, para <code>n</code> bits:<sup class="footnote-ref"><a href="#fn86" id="fnref86">86</a></sup></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Complemento a 1</th>
+<th>Complemento a 2</th>
+<th>Desplazamiento (d = 2^(n−1))</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a) Rango</td>
+<td>−(2^(n−1) − 1) ≤ X ≤ 2^(n−1) − 1</td>
+<td>−2^(n−1) ≤ X ≤ 2^(n−1) − 1</td>
+<td>−2^(n−1) ≤ X ≤ 2^n − 1 − 2^(n−1)</td>
+</tr>
+<tr>
+<td>b) Cero</td>
+<td>dos: <code>00…0</code> y <code>11…1</code></td>
+<td>una: <code>00…0</code></td>
+<td>una: <code>1 0…0</code></td>
+</tr>
+<tr>
+<td>c) Menor</td>
+<td><code>1 0…0</code></td>
+<td><code>1 0…0</code></td>
+<td><code>0 0…0</code></td>
+</tr>
+<tr>
+<td>c) Mayor</td>
+<td><code>0 1…1</code></td>
+<td><code>0 1…1</code></td>
+<td><code>1 1…1</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="examen-diciembre-2023-pregunta-1">Examen diciembre 2023, Pregunta 1</h2>
+<h3 id="pregunta-1--a-oficial-4">Pregunta 1 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn87" id="fnref87">87</a></sup></p>
+<pre class="cuenta">a)   1010 1101 0110 1101
+   + 0110 1111 0000 1100
+   ----------------------
+   1 0001 1100 0111 1001
+</pre>
+<p>El resultado consta de 17 bits (hay carry), por lo cual <strong>no es representable</strong> como entero sin signo de 16 bits.</p>
+<p>b) El resultado se mantiene (complemento a 2 preserva la suma). Es <strong>representable</strong>, ya que la suma de un número negativo (<code>1010 1101 0110 1101</code>, −21139) con uno positivo (<code>0110 1111 0000 1100</code>, 28428) en complemento a 2 siempre es representable; el resultado es 7289.</p>
+<h2 id="examen-febrero-2023-pregunta-1">Examen febrero 2023, Pregunta 1</h2>
+<h3 id="pregunta-1--a-oficial-5">Pregunta 1 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn88" id="fnref88">88</a></sup></p>
+<ul>
+<li><strong>a) Normalizado:</strong> el menor positivo normalizado es <code>00000000100000000000000000000000</code> (<code>s = 0</code>, <code>E = 00000001</code>, mantisa 0), de la forma 1,0…0 × 2^e. Como <code>E = e + d</code> con <code>d = 2^(n−1) − 1 = 127</code>, queda <code>1 = e + 127</code>, o sea <code>e = −126</code> y <strong>i = −126</strong>.</li>
+<li><strong>b) Desnormalizado:</strong> el menor positivo desnormalizado es <code>00000000000000000000000000000001</code> (<code>E = 0</code>, mantisa 0…01). Vale 0,0…01 × 2^−126, es decir <code>2^(−126 − 23)</code>, y <strong>i = −149</strong>.</li>
+</ul>
+<h2 id="examen-diciembre-2022-pregunta-1">Examen diciembre 2022, Pregunta 1</h2>
+<h3 id="pregunta-1--a-oficial-6">Pregunta 1 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn89" id="fnref89">89</a></sup></p>
+<ol>
+<li>Se comparan los signos. Si un número es positivo y el otro negativo, ya se tiene el resultado.</li>
+<li>Si los signos son iguales, se compara el resto de la tira (<code>exponente | mantisa</code>) con un comparador de binario natural. Es válido porque el exponente está en desplazamiento, que conserva el orden, y porque por construcción <code>1,F</code> es siempre menor que 2: cualquier diferencia de exponente pesa más que la mayor diferencia posible entre mantisas. Si los exponentes son iguales, decide la comparación de mantisas, que ya está incluida en la comparación binaria de la tira.</li>
+<li>Si los dos son positivos, el de mayor tira <code>exponente | mantisa</code> es el mayor; si los dos son negativos, es el menor.</li>
+</ol>
+<p>Nota oficial: se omiten los casos de infinito y NaN; se asume que los números son normalizados, desnormalizados o cero.</p>
+<h2 id="examen-diciembre-2017-pregunta-4">Examen diciembre 2017, Pregunta 4</h2>
+<h3 id="pregunta-4--a-oficial-2">Pregunta 4 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn90" id="fnref90">90</a></sup> Una forma sencilla de evitar el overflow es sumar siempre positivos con negativos: el resultado se acerca al centro del rango. Pero no alcanza con intercalar: hay que mirar también los resultados intermedios. <code>0x7744</code> y <code>0x5499</code> son positivos; <code>0x88BD</code> y <code>0x9879</code> son negativos (empiezan con 1).</p>
+<pre class="cuenta">0x7744 + 0x88BD = 0x0001           (positivo)
+0x0001 + 0x9879 = 0x987A           (negativo)
+0x987A + 0x5499 = 0xED13           (resultado final, negativo)
+</pre>
+<p>El orden propuesto es <strong>0x7744 + 0x88BD + 0x9879 + 0x5499</strong>. En el orden original ya la primera suma, <code>0x7744 + 0x5499</code>, da overflow, aunque el resultado total es representable.</p>
+<h2 id="examen-febrero-2017-pregunta-2">Examen febrero 2017, Pregunta 2</h2>
+<h3 id="pregunta-2--a-oficial">Pregunta 2 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn91" id="fnref91">91</a></sup></p>
+<table>
+<thead>
+<tr>
+<th><code>AL</code></th>
+<th><code>BL</code></th>
+<th>Carry</th>
+<th>Overflow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td><code>0x00</code></td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>0xFF</code></td>
+<td><code>0x01</code></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>0x40</code></td>
+<td><code>0x40</code></td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>0x80</code></td>
+<td><code>0x80</code></td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="examen-julio-2015-pregunta-2">Examen julio 2015, Pregunta 2</h2>
+<h3 id="pregunta-2--a-oficial-1">Pregunta 2 — <span class="tipo oficial">(a) oficial</span></h3>
+<p>Solución oficial:<sup class="footnote-ref"><a href="#fn92" id="fnref92">92</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Número</th>
+<th>S</th>
+<th>E</th>
+<th>M</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0xFC00</code></td>
+<td>1</td>
+<td><code>11111</code></td>
+<td><code>0000000000</code></td>
+<td>menos infinito</td>
+</tr>
+<tr>
+<td><code>0x4140</code></td>
+<td>0</td>
+<td><code>10000</code></td>
+<td><code>0101000000</code></td>
+<td>normalizado positivo</td>
+</tr>
+<tr>
+<td><code>0x8080</code></td>
+<td>1</td>
+<td><code>00000</code></td>
+<td><code>0010000000</code></td>
+<td>desnormalizado negativo</td>
+</tr>
+<tr>
+<td><code>0x8480</code></td>
+<td>1</td>
+<td><code>00001</code></td>
+<td><code>0010000000</code></td>
+<td>normalizado negativo</td>
+</tr>
+</tbody>
+</table>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn14" value="14"><p>Notas, pág. 11, sec. 3.5.3. </p>
+</li><li class="footnote-item" id="fn15" value="15"><p><code>T03/Presentacion-practico1.pdf</code>, pág. 9. </p>
+</li><li class="footnote-item" id="fn16" value="16"><p>EX <code>2022/solExAC202212.pdf</code>, pág. 3, "Respuesta Pregunta 1". </p>
+</li><li class="footnote-item" id="fn17" value="17"><p>Notas, pág. 18. </p>
+</li><li class="footnote-item" id="fn18" value="18"><p>Examen febrero 2026, Pregunta 2 b), solución oficial: EX <code>2026/solExAC202602.pdf</code>, pág. 5. </p>
+</li><li class="footnote-item" id="fn19" value="19"><p><code>verif_03_salida.txt</code>: "Menor desnormalizado simple = 2^−149"; "Menor normalizado simple = 00800000", que es 2^−126. </p>
+</li><li class="footnote-item" id="fn20" value="20"><p>Notas, pág. 18. Que se pierden cifras significativas es una consecuencia de esa fórmula; las Notas no enumeran desventajas. </p>
+</li><li class="footnote-item" id="fn21" value="21"><p>PA <code>solParcial2020.pdf</code>, pág. 1: "el último bit vale 2^−23 … pero como además el exponente vale 2^−2 el error en la representación es menor a 2^−25". </p>
+</li><li class="footnote-item" id="fn22" value="22"><p><code>verif_03_salida.txt</code>: "P1 (d): ulp en [1/2,1) = 2^−24", "[2,4) = 2^−22", "[128,256) = 2^−16", "[1048576,2097152) = 2^−3". </p>
+</li><li class="footnote-item" id="fn23" value="23"><p>Notas, pág. 9, sec. 3.4.1. Valores: <code>verif_03_salida.txt</code>, "P1 Ej. 3". </p>
+</li><li class="footnote-item" id="fn24" value="24"><p><code>T03/Presentacion-practico1.pdf</code>, pág. 4: "1023₁₀ = 0000 0011 1111 1111₂ (16 bits)". </p>
+</li><li class="footnote-item" id="fn25" value="25"><p>OF <code>2020_practico_01_ej04.md</code>, bloques <code>00:00:01 – 00:05:03</code> (definición) y <code>00:10:10 – 00:15:12</code> (524 y −3264). En el video el docente lo anuncia como "ejercicio 2" (numeración del curso 2020). La transcripción automática del tramo de 524 es confusa; el patrón sale de 524 = 2^9 + 2^3 + 2^2 y está verificado. </p>
+</li><li class="footnote-item" id="fn26" value="26"><p>OF <code>2020_practico_01_ej04.md</code>, bloques <code>00:15:12 – 00:20:12</code> y <code>00:20:13 – 00:25:04</code>. </p>
+</li><li class="footnote-item" id="fn27" value="27"><p>OF <code>2020_practico_01_ej04.md</code>, bloques <code>00:25:15 – 00:30:24</code> y <code>00:30:24 – 00:33:20</code>. </p>
+</li><li class="footnote-item" id="fn28" value="28"><p>Notas, pág. 11, sec. 3.5.4; el video termina en <code>00:33:20</code> sin tratarlo. </p>
+</li><li class="footnote-item" id="fn29" value="29"><p>Notas, pág. 11: "en general para representar 2^n números diferentes, se asigna a d el valor 2^(n−1), o 2^(n−1)−1". </p>
+</li><li class="footnote-item" id="fn30" value="30"><p><code>verif_03_salida.txt</code>, "P1 Ej. 4": valor absoluto y signo, complemento a 1, complemento a 2, desplazamiento d = 2^15 y desplazamiento d = 4096 (el del video). </p>
+</li><li class="footnote-item" id="fn31" value="31"><p>EX <code>2017/solExAC201712.pdf</code>, pág. 3, "Respuesta". </p>
+</li><li class="footnote-item" id="fn32" value="32"><p><code>verif_03_salida.txt</code>: "P1 Ej. 5: valores = [30532, 21657, 26504, −21656, −30531, −26503]"; "suma total = 3"; "orden sin overflow, sumas parciales = ([30532, 1, 21658, 2, 26506, 3], True)". </p>
+</li><li class="footnote-item" id="fn33" value="33"><p>Notas, pág. 12 ("A − B = A + (−B) = A + not B + 1"). Valores: <code>verif_03_salida.txt</code>, "P1 Ej. 6 a) … d)". </p>
+</li><li class="footnote-item" id="fn34" value="34"><p>Notas, pág. 16, sec. 3.6.2. Valores: <code>verif_03_salida.txt</code>, "P1 Ej. 7 a), b), c)". </p>
+</li><li class="footnote-item" id="fn35" value="35"><p>PA <code>solParcial2016.pdf</code>, pág. 1, "B) … −110111,01b = −55,25". </p>
+</li><li class="footnote-item" id="fn36" value="36"><p><code>verif_03_salida.txt</code>: "P1 Ej. 8: 3EE00000h y 3D800000h = (7/16, 1/16)"; "suma = 3F000000". </p>
+</li><li class="footnote-item" id="fn37" value="37"><p>Notas, pág. 18, sec. 3.6.3.2. </p>
+</li><li class="footnote-item" id="fn38" value="38"><p>Valores: <code>verif_03_salida.txt</code>, "P1 Ej. 9" (líneas de 23×2^24, 23×2^−24, 1049318 y 104891 con 4/20 y con 8/10). Binarios: 1049318 = <code>100000000001011100110</code> y 104891 = <code>11001100110111011</code>. </p>
+</li><li class="footnote-item" id="fn39" value="39"><p>OF <code>2020_practico_01_ej10.md</code>, bloques <code>00:00:00 – 00:05:02</code>, <code>00:05:02 – 00:10:05</code> y <code>00:10:05 – 00:15:05</code>. Valores verificados: <code>verif_03_salida.txt</code>, "P1 Ej. 10: 67×2^−7 = (0, '01110', '0000110000')" y "37×2^7 = (0, '11011', '0010100000')". </p>
+</li><li class="footnote-item" id="fn40" value="40"><p>OF <code>2020_practico_01_ej10.md</code>, bloques <code>00:15:09 – 00:20:13</code> y <code>00:20:14 – 00:25:20</code>. Verificado: "P1 Ej. 10: suma (shift out, cortando) = True", "n1 + n2 da la representación de n2 = (0, '11011', '0010100000')"; con redondeo al más cercano también da lo mismo. </p>
+</li><li class="footnote-item" id="fn41" value="41"><p>Notas, pág. 19, sec. 3.6.3.4. </p>
+</li><li class="footnote-item" id="fn42" value="42"><p>OF <code>2020_practico_01_ej10.md</code>, bloques <code>00:25:20 – 00:30:23</code>, <code>00:30:23 – 00:35:22</code>, <code>00:35:25 – 00:40:29</code> y <code>00:40:30 – 00:41:37</code>. Verificado: "P1 Ej. 10: n1 / n2 (cortando) = (0, '00001', '1100111110')", valor aproximado 67/606208 ≈ 0,00011052…; "coincide con el video"; redondeando da lo mismo. </p>
+</li><li class="footnote-item" id="fn43" value="43"><p>Valores: <code>verif_03_salida.txt</code>, "Mayor normalizado simple = ('7F7FFFFF', True)", "Menor desnormalizado simple = 2^−149", "P1 Ej. 11.2 opción fracción de 24 bits" y "P1 Ej. 11.2 opción exponente de 9 bits (d = 255)". </p>
+</li><li class="footnote-item" id="fn44" value="44"><p>Notas, págs. 10–11. Valores: <code>verif_03_salida.txt</code>, "T1 a) menor representable (VAS, Ca1, Ca2, desp. 8) = (−7, −7, −8, −8)", "−3 = ('1011', '1100', '1101', '0101')", "0 = ('0000', '0000', '0000', '1000')", "+2 = ('0010', '0010', '0010', '1010')", "mayor = 7 = ('0111', '0111', '0111', '1111')", "menor: códigos = ('1111', '1000', '1000', '0000')". Los segundos ceros: VAS <code>1000</code> (Notas, pág. 10) y Ca1 <code>1111</code> (Notas, pág. 11). </p>
+</li><li class="footnote-item" id="fn45" value="45"><p>Notas: valor y signo, pág. 10 (dos ceros, operaciones sobre signos relativos); complemento a 1, pág. 11 ("el orden en binario … no corresponde al orden de los números que representa", dos ceros); desplazamiento, pág. 11 (conserva el orden, un cero, algoritmos más complejos); complemento a 2, págs. 12–14 (mantiene la suma, cero único, "se pierde la relación de orden", multiplicación "paradójica" y vínculo con la aritmética del módulo). </p>
+</li><li class="footnote-item" id="fn46" value="46"><p>Notas, pág. 12. Valores: <code>verif_03_salida.txt</code>, "T1 c) 0+5 = ('0101', 5, '00', 0, 0)", "5+3 = ('1000', −8, '01', 1, 1)", "−1−3 = ('1100', −4, '11', 0, 0)", "−5−4 = ('0111', 7, '10', 1, 1)". </p>
+</li><li class="footnote-item" id="fn47" value="47"><p>Notas, pág. 13: "para saber si hubo overflow … hay que verificar la existencia de acarreo en los dos bits más significativos". Comprobación: <code>verif_03_salida.txt</code>, "T1 d) V = c4 XOR c3 coincide con el overflow real en las 256 sumas de 4 bits = True". </p>
+</li><li class="footnote-item" id="fn48" value="48"><p><code>verif_03_salida.txt</code>: "[C] T2 Ej. 2 a: −3 en VAS (10000011) → 1000000000000011" y "−3 en Ca2 (11111101) → FFFD". Extensión de signo en C: <code>T03/Presentacion-practico2-2026.pdf</code>, pág. 5 ("Si faltan bits, se agregan bits según el signo del resultado"). </p>
+</li><li class="footnote-item" id="fn49" value="49"><p>Valores: <code>verif_03_salida.txt</code>, "T2 a) i 8 = 41000000", "ii 10,5625 = 41290000", "iii −17,125 = C1890000", "iv 0,03125×2^−121 = 2^−126 = (True, '00800000')", "T2 b) suma = (−105/16, 'C0D20000')", "T2 b) producto = (−23153/128, 'C334E200', 'normalizado')". </p>
+</li><li class="footnote-item" id="fn50" value="50"><p>Notas, pág. 18: pasos de la suma y de la multiplicación. </p>
+</li><li class="footnote-item" id="fn51" value="51"><p><code>verif_03_salida.txt</code>: "Mayor normalizado simple = ('7F7FFFFF', True)", "Menor normalizado simple = 00800000", "Mayor desnormalizado simple = True" (comparado con <code>007FFFFF</code>), "Menor desnormalizado simple = 2^−149". </p>
+</li><li class="footnote-item" id="fn52" value="52"><p><code>verif_03_salida.txt</code>, "P1 Ej. 11.2 (9 bits de exponente)". </p>
+</li><li class="footnote-item" id="fn53" value="53"><p><code>verif_03_salida.txt</code>, "P1 Ej. 11.2 (24 bits de fracción)"; peso del último bit y error: ver la solución de la pregunta teórica (d) del Práctico 1. </p>
+</li><li class="footnote-item" id="fn54" value="54"><p>Notas, pág. 17 (tabla de formatos). El análisis es cualitativo; no se calcularon cotas numéricas para el formato 1/15/16. </p>
+</li><li class="footnote-item" id="fn55" value="55"><p><code>soluciones_c_03.c</code> y <code>verif_03_salida.txt</code>, "[C] T2 Ej. 2 a". Extensión de signo: <code>T03/Presentacion-practico2-2026.pdf</code>, pág. 5. </p>
+</li><li class="footnote-item" id="fn56" value="56"><p><code>soluciones_c_03.c</code> y <code>verif_03_salida.txt</code>, "[C] T2 Ej. 2 b n=8", "n=4" y "2000 mensajes al azar". </p>
+</li><li class="footnote-item" id="fn57" value="57"><p>Notas, pág. 15, sec. 3.5.6. El mismo esquema, <code>(p &gt;&gt; bitBajo) &amp; máscara</code>, es el de <code>extraerBits</code> en el Práctico 2, Ej. 4 de este capítulo. </p>
+</li><li class="footnote-item" id="fn58" value="58"><p><code>T03/Presentacion-practico2-2026.pdf</code>, pág. 9 ("Importante! Recordar que la división es ENTERA"). </p>
+</li><li class="footnote-item" id="fn59" value="59"><p><code>T03/Presentacion-practico2-2026.pdf</code>, pág. 6 ("Modifica las operaciones y operadores que exigen interpretación de los datos") y pág. 5 (extensión de signo). </p>
+</li><li class="footnote-item" id="fn60" value="60"><p>La presentación plantea la pregunta ("¿Qué guarda val?") sin dar la respuesta; el valor −128 de <code>10000000</code> en complemento a 2 está en el Parcial 2022, Pregunta 4 b), solución oficial (PA <code>solPrimerParcial2022.pdf</code>, pág. 4). Los dos valores de <code>val</code> (120 con <code>char</code>, 100 con <code>unsigned char</code>) se comprobaron compilando el ejemplo con gcc (<code>verif_03_salida.txt</code>, "Presentación P2: num1 = 128 en char vale -128"). </p>
+</li><li class="footnote-item" id="fn61" value="61"><p><code>verif_03_salida.txt</code>: "P2 Ej. 1 a) a, b, c = a|b, d = c&gt;&gt;4 = A87B 771C FF7F F7", "b) a, b, c, d = 07 F3 05 FF35", "c) a, b, res = a + b = FD 80 FF7D −131". Promoción de tipos y extensión de signo: <code>T03/Presentacion-practico2-2026.pdf</code>, págs. 5 y 10. </p>
+</li><li class="footnote-item" id="fn62" value="62"><p>Notas, pág. 15, sec. 3.5.6. </p>
+</li><li class="footnote-item" id="fn63" value="63"><p><code>soluciones_c_03.c</code> y <code>verif_03_salida.txt</code>, "[C] P2 Ej. 2". </p>
+</li><li class="footnote-item" id="fn64" value="64"><p><code>soluciones_c_03.c</code> y <code>verif_03_salida.txt</code>, "[C] P2 Ej. 3 a" y "[C] P2 Ej. 3 b". Complemento a 1: Notas, pág. 10; desplazamiento: Notas, pág. 11. </p>
+</li><li class="footnote-item" id="fn65" value="65"><p><code>soluciones_c_03.c</code> y <code>verif_03_salida.txt</code>, "[C] P2 Ej. 4". </p>
+</li><li class="footnote-item" id="fn66" value="66"><p><code>soluciones_c_03.c</code> y <code>verif_03_salida.txt</code>, "[C] P2 Ej. 5". </p>
+</li><li class="footnote-item" id="fn67" value="67"><p><code>soluciones_c_03.c</code> y <code>verif_03_salida.txt</code>, "[C] P2 Ej. 6". La regla de <code>V</code>: Taller 1, Ej. 1 (d) y Notas, pág. 13. </p>
+</li><li class="footnote-item" id="fn68" value="68"><p><code>soluciones_c_03.c</code> y <code>verif_03_salida.txt</code>, "[C] P2 Ej. 7". </p>
+</li><li class="footnote-item" id="fn69" value="69"><p><code>soluciones_c_03.c</code> y <code>verif_03_salida.txt</code>, "[C] P2 Ej. 8". Formatos y desnormalizados: Notas, págs. 17–18. </p>
+</li><li class="footnote-item" id="fn70" value="70"><p>Notas, pág. 18, sec. 3.6.3.2. </p>
+</li><li class="footnote-item" id="fn71" value="71"><p><code>soluciones_c_03.c</code> y <code>verif_03_salida.txt</code>, "[C] P2 Ej. 9". </p>
+</li><li class="footnote-item" id="fn72" value="72"><p>PA <code>2026/solPrimerParcialAC2026.pdf</code>, págs. 3–4, "Solución Pregunta 1". Verificado en <code>verif_03_salida.txt</code>: "Parcial 2026 P1: A = 9,75 en media = 0 10010 0011100000", "B = 1,375 en media = 0 01111 0110000000" y "A + B = 11,125 = (89/8, '0 10010 0110010000')". </p>
+</li><li class="footnote-item" id="fn73" value="73"><p>PA <code>2026/solPrimerParcialAC2026.pdf</code>, pág. 4, "Solución Pregunta 2". Verificado: <code>verif_03_salida.txt</code>, "Parcial 2026 P2: tabla |x| = ['000', '001', '010', '011', '100', '011', '010', '001']". </p>
+</li><li class="footnote-item" id="fn74" value="74"><p>PA <code>2026/solPrimerParcialAC2026.pdf</code>, pág. 5, "Solución Pregunta 3". Probado en <code>verif_03.py</code>: "Parcial 2026 P3: banderas de 0000 8000 7C00 FC00 7C01 3C00 0001 C040 = 01 03 04 06 08 10 00 12". </p>
+</li><li class="footnote-item" id="fn75" value="75"><p>PA <code>2025/solPrimerParcialAC2025.pdf</code>, pág. 3, "Solución, Pregunta 1". Verificado: <code>verif_03_salida.txt</code>, "Parcial 2025 P1: A y B = (−17/8, 15/8)" y "C = A + B = (−1/4, '1011 0100 0000 0000')". </p>
+</li><li class="footnote-item" id="fn76" value="76"><p>PA <code>2024/solPrimerParcialAC2024.pdf</code>, pág. 3, "Respuesta Pregunta 1". </p>
+</li><li class="footnote-item" id="fn77" value="77"><p>PA <code>2024/solPrimerParcialAC2024.pdf</code>, pág. 6, "Solución Problema 1". Prueba: <code>verif_03_salida.txt</code>, "Parcial 2024 Ej. 1: la versión oficial NO marca Z en 0+0 ni V ni N en 7FFF+1" y la línea ERRATA. </p>
+</li><li class="footnote-item" id="fn78" value="78"><p>Corregida en <code>verif_03.py</code> (función <code>suma_corregida</code>), probada en 6 casos: <code>verif_03_salida.txt</code>, "Parcial 2024 Ej. 1: versión corregida coincide con la especificación en 6 casos = ['00001', '40006', '3FFFA', '00001', '7FE74', '00600']". Los casos son <code>0+0</code>, <code>0x7FFF+1</code>, <code>0x8000+0xFFFF</code>, <code>100+(−100)</code>, <code>−100+50</code> y <code>0x40+0x80</code>. </p>
+</li><li class="footnote-item" id="fn79" value="79"><p>PA <code>solParcial2023.pdf</code>, pág. 4, "Respuesta Pregunta 4". Verificado: <code>verif_03_salida.txt</code>, "Parcial 2023 P4: −128 en media = ('1 10110 0000000000', 'normalizado')" y "2^−17 en media = ('0 00000 0010000000', 'desnormalizado')". </p>
+</li><li class="footnote-item" id="fn80" value="80"><p>PA <code>solPrimerParcial2022.pdf</code>, págs. 3–4, "Respuesta Pregunta 4". Verificado: <code>verif_03_salida.txt</code>, "Parcial 2022 P4: −126 en VAS, Ca2, desp. 127 = ('11111110', '10000010', '00000001')" y "P4 b): −128 en VAS, Ca2, desp. 127 = (False, '10000000', None)". </p>
+</li><li class="footnote-item" id="fn81" value="81"><p>PA <code>solParcial2020.pdf</code>, pág. 1, "Respuesta". Verificado: <code>verif_03_salida.txt</code>, "Parcial 2020 P1: 1/3 en simple (cortando) = (0, '01111101', '01010101010101010101010')", "error al cortar = (1/50331648, True)" y "con redondeo al más cercano = ('01010101010101010101011', 1/100663296)". </p>
+</li><li class="footnote-item" id="fn82" value="82"><p>PA <code>solParcial2016.pdf</code>, pág. 1, "Solución". Verificado: <code>verif_03_salida.txt</code>, "Parcial 2016 P1 A) media = −19/2", "B) punto fijo 8 frac. = −221/4" y "C) desplazamiento 2^15 = 18624". </p>
+</li><li class="footnote-item" id="fn83" value="83"><p>EX <code>2026/solExAC202602.pdf</code>, págs. 4–5, "Solución Pregunta 2". Verificado: <code>verif_03_salida.txt</code>, "Examen feb. 2026 P2: 1,0000001b·2^−126 = (0, '00000001', '00000010000000000000000')", "−1,1111111b·2^−1 = (1, '01111110', '11111110000000000000000')", "suma (cortando y redondeando)" y la línea NOTA. </p>
+</li><li class="footnote-item" id="fn84" value="84"><p>EX <code>2026/solExAC202602.pdf</code>, pág. 5. </p>
+</li><li class="footnote-item" id="fn85" value="85"><p>EX <code>2025/solExAC202502.pdf</code>, pág. 3, "Solución, Pregunta 1". Probada en <code>verif_03.py</code>: <code>verif_03_salida.txt</code>, "Examen feb. 2025 P1: short2BCD de 0, 1234, −1234, 32767, −32768 = C 1234C 1234D 32767C 32768D" y la línea NOTA. </p>
+</li><li class="footnote-item" id="fn86" value="86"><p>EX <code>2024/solExAC202412.pdf</code>, págs. 3–4, "Pregunta 3". </p>
+</li><li class="footnote-item" id="fn87" value="87"><p>EX <code>2023/solExAC202312-2.pdf</code>, pág. 1, "Respuesta". Verificado: <code>verif_03_salida.txt</code>, "Examen dic. 2023 P1 a): suma natural de 16 bits = ('10001110001111001', True)" y "b): suma en Ca2 = (−21139, 28428, 7289, 7289)". </p>
+</li><li class="footnote-item" id="fn88" value="88"><p>EX <code>2023/solExAC202302.pdf</code>, pág. 3, "Pregunta 1". Verificado: <code>verif_03_salida.txt</code>, "Examen feb. 2023 P1: mínimo 2^i normalizado y desnormalizado en simple". </p>
+</li><li class="footnote-item" id="fn89" value="89"><p>EX <code>2022/solExAC202212.pdf</code>, pág. 3, "Respuesta Pregunta 1". </p>
+</li><li class="footnote-item" id="fn90" value="90"><p>EX <code>2017/solExAC201712.pdf</code>, pág. 3, "Respuesta". Verificado: <code>verif_03_salida.txt</code>, "Examen dic. 2017 P4: orden original da overflow = True" y "orden 7744, 88BD, 9879, 5499 = ('ED13', False)". </p>
+</li><li class="footnote-item" id="fn91" value="91"><p>EX <code>2017/solExAC201702.pdf</code>, pág. 3, "Respuesta 2". Verificado: <code>verif_03_salida.txt</code>, "Examen feb. 2017 P2: pares (C, V) = [(0, 0), (1, 0), (0, 1), (1, 1)]". </p>
+</li><li class="footnote-item" id="fn92" value="92"><p>EX <code>2015/solExAC201507.pdf</code>, pág. 3, "Pregunta 2". Verificado: <code>verif_03_salida.txt</code>, "Examen jul. 2015 P2: clasificación = [(1, 'infinito'), (0, 'normalizado'), (1, 'desnormalizado'), (1, 'normalizado')]". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-7--siglas">7</a></div><h1 id="capítulo-7--siglas">Siglas</h1></header>
+<figure><table>
+<thead>
+<tr>
+<th>Sigla / variable</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bit</strong></td>
+<td><em>binary digit</em>: dígito binario (0 o 1)</td>
+</tr>
+<tr>
+<td><strong>BCD</strong></td>
+<td><em>Binary Coded Decimal</em>: decimal codificado en binario (4 bits por dígito)</td>
+</tr>
+<tr>
+<td><strong>VAS</strong></td>
+<td>Valor absoluto y signo</td>
+</tr>
+<tr>
+<td><strong>Ca1, Ca2</strong></td>
+<td>Complemento a 1 y complemento a 2</td>
+</tr>
+<tr>
+<td><strong>Z, N, C, V</strong></td>
+<td>Banderas: cero, negativo, acarreo (carry) y overflow</td>
+</tr>
+<tr>
+<td><strong>c4 c3</strong></td>
+<td>Los dos acarreos más significativos de una suma de 4 bits</td>
+</tr>
+<tr>
+<td><strong>IEEE 754</strong></td>
+<td>Estándar de punto flotante</td>
+</tr>
+<tr>
+<td><strong>NaN</strong></td>
+<td><em>Not a Number</em>: no es un número</td>
+</tr>
+<tr>
+<td><strong>S, E, F</strong></td>
+<td>Signo, exponente (en desplazamiento) y fracción de la mantisa</td>
+</tr>
+<tr>
+<td><strong>e</strong></td>
+<td>Exponente real; <code>E = e + d</code></td>
+</tr>
+<tr>
+<td><strong>d</strong></td>
+<td>Desplazamiento del exponente (127 en simple, 15 en media)</td>
+</tr>
+<tr>
+<td><strong>n</strong></td>
+<td>Cantidad de bits</td>
+</tr>
+<tr>
+<td><strong>f</strong></td>
+<td>Cantidad de bits de la parte fraccional (punto fijo)</td>
+</tr>
+<tr>
+<td><strong>msb, lsb</strong></td>
+<td>Bit más significativo y menos significativo</td>
+</tr>
+<tr>
+<td><strong>ulp</strong></td>
+<td>Peso del último bit de la mantisa (<code>2^(e−23)</code> en simple)</td>
+</tr>
+<tr>
+<td><strong>media, simple, doble</strong></td>
+<td>Precisión de 16, 32 y 64 bits (1/5/10, 1/8/23 y 1/11/52)</td>
+</tr>
+<tr>
+<td><strong>T03</strong></td>
+<td><code>Material_Curso/Temario/03_Representacion_interna_de_datos/</code></td>
+</tr>
+<tr>
+<td><strong>PA</strong></td>
+<td><code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/</code></td>
+</tr>
+<tr>
+<td><strong>EX</strong></td>
+<td><code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/</code></td>
+</tr>
+<tr>
+<td><strong>OF</strong></td>
+<td><code>Material_Curso/OpenFING/Practico_2020/</code></td>
+</tr>
+<tr>
+<td><strong>V03</strong></td>
+<td><code>Proyecto/Verificaciones/03_Representacion_interna_de_datos/</code></td>
+</tr>
+<tr>
+<td><strong>Notas</strong></td>
+<td><code>T03/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 14</span> siglas, variables y abreviaturas usadas en el cuadernillo.</figcaption></figure>
+
+
+
+</section>
+</body>
+</html>

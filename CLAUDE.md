@@ -75,9 +75,9 @@ La guía inicial, las actividades con apoyo decreciente y la síntesis de repaso
 ## Reparto de modelos
 
 - **Lectura y exploración → Haiku 5.5.** Buscar, leer y resumir archivos (`Material_Curso/`, `Laboratorio1/`, PDFs, `.vtt`, `.jsonl`) lo hace el agente `explorador` (`.claude/agents/explorador.md`, `model: haiku`). Devuelve hallazgos con rutas exactas, no volcados de archivos.
-- **Escritura y revisión → Opus 5.5.** Redactar o editar contenido (`Material_Estudio_Personalizado/`, `Proyecto/`, guías, correcciones, `README.md`) lo hace la sesión principal, que debe correr con Opus 5.5 (`/model opus`). Se elige Opus porque el material tiene que ser fiable para estudiar.
-- Si la sesión principal está en otro modelo y hay que escribir, cambiar a Opus antes de empezar. No escribir material de estudio con Haiku.
-- **Delegación a Sonnet 5.5.** Las tareas de escritura acotadas (un archivo o un conjunto de archivos ya identificados, con fuentes claras) se pueden delegar al agente `redactor` (`.claude/agents/redactor.md`, `model: sonnet`). Opus revisa lo que devuelve antes de darlo por bueno. Las decisiones de contenido, las correcciones de rigor y la coherencia entre módulos quedan en la sesión principal (Opus).
+- **Escritura → Sonnet 5.5.** Redactar o editar contenido (`Material_Estudio_Personalizado/`, `Proyecto/`, guías, correcciones, `README.md`) lo hace el agente `redactor` (`.claude/agents/redactor.md`, `model: sonnet`), a partir de un plan con fuentes y decisiones ya fijadas.
+- **Análisis y calidad → Opus 5.5.** La sesión principal corre con Opus 5.5 (`/model opus`): analiza, planifica, toma las decisiones de contenido, corrige el rigor, mantiene la coherencia entre módulos, verifica los cálculos y audita con la rúbrica lo que devuelve el `redactor` antes de darlo por bueno. Se elige Opus para esto porque el material tiene que ser fiable para estudiar.
+- No escribir material de estudio con Haiku.
 - **Idioma de la delegación.** La sesión principal escribe en inglés los prompts e instrucciones a los subagentes (`explorador`, `redactor` y cualquier otro). Esto solo afecta al prompt de delegación: el material de estudio, los archivos del repo y las respuestas al usuario siguen en español rioplatense, así que el prompt debe pedir explícitamente al agente que escriba en español todo lo que produzca para el repo.
 
 ## Flujo de trabajo

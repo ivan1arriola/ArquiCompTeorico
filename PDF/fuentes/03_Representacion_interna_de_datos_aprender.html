@@ -1,0 +1,2745 @@
+<!doctype html>
+<html lang="es" data-escala="0.81">
+<head>
+  <meta charset="utf-8">
+  <title>03 · Representación interna de datos · Aprender</title>
+  <link rel="stylesheet" href="../../Herramientas/pdf/plantilla_estudio.css">
+</head>
+<body class="aprender">
+<div class="portada aprender">
+  <svg class="arte" viewBox="0 0 794 1123" preserveAspectRatio="xMidYMid slice" font-family="JetBrains Mono, monospace" font-size="18" fill="#ffffff"><text x="0" y="18">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="44">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="70">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="96">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text><text x="0" y="122">0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0</text><text x="0" y="148">0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1</text><text x="0" y="174">1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1</text><text x="0" y="200">1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0</text><text x="0" y="226">0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1</text><text x="0" y="252">1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1</text><text x="0" y="278">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="304">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="330">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="356">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text><text x="0" y="382">0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0</text><text x="0" y="408">0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1</text><text x="0" y="434">1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1</text><text x="0" y="460">1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0</text><text x="0" y="486">0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1</text><text x="0" y="512">1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1</text><text x="0" y="538">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="564">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="590">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="616">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text><text x="0" y="642">0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0</text><text x="0" y="668">0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1</text><text x="0" y="694">1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1</text><text x="0" y="720">1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0</text><text x="0" y="746">0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1</text><text x="0" y="772">1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1</text><text x="0" y="798">1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0</text><text x="0" y="824">0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1</text><text x="0" y="850">1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0</text><text x="0" y="876">0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 0</text></svg>
+  <div class="curso">Arquitectura de Computadoras · Facultad de Ingeniería, UdelaR</div>
+  <div class="numero">03</div>
+  <h1>Representación interna de datos</h1>
+  <div class="edicion">Aprender</div>
+  <p class="bajada">Cómo se representan en bits los caracteres, los enteros, los decimales y los reales: ASCII y Unicode, VAS, Ca1, desplazamiento, Ca2, BCD, punto fijo, IEEE 754 y su aritmética.</p>
+  <div class="datos">Edición de estudio derivada del material verificado del módulo. Las fuentes exactas están en las notas al final de cada capítulo.</div>
+</div>
+<nav class="indice"><h2>Contenido</h2><ol><li><a href="#capítulo-0--antes-de-empezar">Capítulo 0 · Antes de empezar</a><ul><li><a href="#para-qué-sirve-este-tema">Para qué sirve este tema</a></li><li><a href="#qué-tenés-que-lograr">Qué tenés que lograr</a></li><li><a href="#qué-se-pregunta-en-los-exámenes">Qué se pregunta en los exámenes</a></li><li><a href="#qué-tenés-que-saber-de-antes">Qué tenés que saber de antes</a></li><li><a href="#el-mapa-del-módulo">El mapa del módulo</a></li></ul></li><li><a href="#capítulo-1--caracteres">Capítulo 1 · Caracteres</a><ul><li><a href="#un-carácter-también-es-un-número">Un carácter también es un número</a></li><li><a href="#ascii">ASCII</a></li><li><a href="#las-tablas-de-8-bits">Las tablas de 8 bits</a></li><li><a href="#unicode">Unicode</a></li></ul></li><li><a href="#capítulo-2--strings">Capítulo 2 · Strings</a><ul><li><a href="#una-sucesión-de-caracteres-y-dónde-termina">Una sucesión de caracteres, ¿y dónde termina?</a></li></ul></li><li><a href="#capítulo-3--números-naturales">Capítulo 3 · Números naturales</a><ul><li><a href="#la-representación-más-simple">La representación más simple</a></li><li><a href="#sumar-naturales-dos-ejemplos-de-las-notas">Sumar naturales: dos ejemplos de las Notas</a></li><li><a href="#cuando-el-natural-no-entra">Cuando el natural no entra</a></li></ul></li><li><a href="#capítulo-4--enteros-con-signo">Capítulo 4 · Enteros con signo</a><ul><li><a href="#el-problema-de-los-negativos">El problema de los negativos</a></li><li><a href="#valor-absoluto-y-signo-vas">Valor absoluto y signo (VAS)</a></li><li><a href="#complemento-a-1-ca1">Complemento a 1 (Ca1)</a></li><li><a href="#desplazamiento">Desplazamiento</a><ul><li><a href="#qué-d-elegir">Qué d elegir</a></li></ul></li><li><a href="#complemento-a-2-ca2">Complemento a 2 (Ca2)</a></li><li><a href="#las-cuatro-lado-a-lado">Las cuatro, lado a lado</a></li><li><a href="#un-ejemplo-completo-126-y-128-en-8-bits">Un ejemplo completo: −126 y −128 en 8 bits</a></li></ul></li><li><a href="#capítulo-5--complemento-a-2-a-fondo">Capítulo 5 · Complemento a 2 a fondo</a><ul><li><a href="#por-qué-es-el-estándar">Por qué es el estándar</a></li><li><a href="#negar-un-número">Negar un número</a></li><li><a href="#sumar-y-restar">Sumar y restar</a></li><li><a href="#carry-no-es-overflow">Carry no es overflow</a><ul><li><a href="#la-misma-suma-dos-lecturas">La misma suma, dos lecturas</a></li></ul></li><li><a href="#banderas-z-n-c-y-v">Banderas Z, N, C y V</a></li><li><a href="#extensión-de-signo">Extensión de signo</a></li><li><a href="#multiplicar-en-ca2">Multiplicar en Ca2</a><ul><li><a href="#el-vínculo-con-el-módulo">El vínculo con el módulo</a></li></ul></li></ul></li><li><a href="#capítulo-6--decimal-y-bcd">Capítulo 6 · Decimal y BCD</a><ul><li><a href="#cuando-no-se-puede-perder-precisión">Cuando no se puede perder precisión</a></li><li><a href="#sumar-dígito-a-dígito">Sumar dígito a dígito</a></li><li><a href="#decimal-empaquetado-bcd">Decimal empaquetado (BCD)</a></li></ul></li><li><a href="#capítulo-7--punto-fijo">Capítulo 7 · Punto fijo</a><ul><li><a href="#la-coma-queda-en-un-lugar-fijo">La coma queda en un lugar fijo</a></li><li><a href="#cómo-se-obtiene-la-representación">Cómo se obtiene la representación</a></li><li><a href="#operar-en-punto-fijo">Operar en punto fijo</a></li><li><a href="#rango-y-error">Rango y error</a></li></ul></li><li><a href="#capítulo-8--punto-flotante-ieee-754">Capítulo 8 · Punto flotante IEEE 754</a><ul><li><a href="#de-la-notación-científica-a-la-computadora">De la notación científica a la computadora</a></li><li><a href="#el-estándar-ieee-754">El estándar IEEE 754</a></li><li><a href="#el-1-implícito-y-el-exponente-en-desplazamiento">El 1 implícito y el exponente en desplazamiento</a><ul><li><a href="#por-qué-desplazamiento-para-el-exponente">Por qué desplazamiento para el exponente</a></li></ul></li><li><a href="#las-cinco-clases-de-valores">Las cinco clases de valores</a><ul><li><a href="#desnormalizados">Desnormalizados</a></li></ul></li><li><a href="#codificar-paso-a-paso-118625-en-simple-precisión">Codificar paso a paso: −118,625 en simple precisión</a></li><li><a href="#otro-ejemplo-128-y-2¹⁷-en-media-precisión">Otro ejemplo: −128 y 2⁻¹⁷ en media precisión</a></li></ul></li><li><a href="#capítulo-9--operaciones-en-flotante-y-pérdida-de-precisión">Capítulo 9 · Operaciones en flotante y pérdida de precisión</a><ul><li><a href="#los-algoritmos">Los algoritmos</a></li><li><a href="#sumar-práctico-1-ejercicio-8">Sumar: Práctico 1, ejercicio 8</a></li><li><a href="#multiplicar-y-dividir-práctico-1-ejercicio-10">Multiplicar y dividir: Práctico 1, ejercicio 10</a></li><li><a href="#la-pérdida-de-precisión">La pérdida de precisión</a></li><li><a href="#error-de-representación">Error de representación</a><ul><li><a href="#un-ejemplo-con-su-error-13-en-simple-precisión">Un ejemplo con su error: 1/3 en simple precisión</a></li><li><a href="#cuando-cortar-o-redondear-cambia-el-resultado">Cuando cortar o redondear cambia el resultado</a></li></ul></li></ul></li><li><a href="#capítulo-10--tipo-moneda">Capítulo 10 · Tipo moneda</a><ul><li><a href="#punto-fijo-pero-en-base-10">Punto fijo, pero en base 10</a></li><li><a href="#por-qué-no-punto-flotante">Por qué no punto flotante</a></li></ul></li><li><a href="#capítulo-11--representación-en-c">Capítulo 11 · Representación en C</a><ul><li><a href="#lo-que-el-compilador-hace-con-los-bits">Lo que el compilador hace con los bits</a></li><li><a href="#asignar-a-una-variable-más-chica-o-más-grande">Asignar a una variable más chica o más grande</a></li><li><a href="#con-signo-y-sin-signo">Con signo y sin signo</a></li><li><a href="#operaciones">Operaciones</a></li><li><a href="#extraer-bits-de-una-tira">Extraer bits de una tira</a></li><li><a href="#un-ejemplo-práctico-2-ejercicio-1-c">Un ejemplo: Práctico 2, ejercicio 1 c)</a></li><li><a href="#banderas-en-c-el-parcial-2024-ejercicio-1">Banderas en C: el Parcial 2024, ejercicio 1</a></li></ul></li><li><a href="#capítulo-12--qué-representación-uso">Capítulo 12 · ¿Qué representación uso?</a><ul><li><a href="#el-código-no-dice-qué-es">El código no dice qué es</a></li><li><a href="#elegir-según-el-dato">Elegir según el dato</a></li><li><a href="#la-misma-tira-tres-lecturas">La misma tira, tres lecturas</a></li></ul></li><li><a href="#capítulo-13--ficha-de-repaso">Capítulo 13 · Ficha de repaso</a><ul><li><a href="#todo-en-una-página">Todo en una página</a></li><li><a href="#errores-críticos">Errores críticos</a></li></ul></li></ol></nav><section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-0--antes-de-empezar">0</a></div><h1 id="capítulo-0--antes-de-empezar">Antes de empezar</h1></header>
+<h2 id="para-qué-sirve-este-tema">Para qué sirve este tema</h2>
+<p>Una computadora no guarda números, letras ni imágenes: guarda tiras de bits. Este tema responde una pregunta que parece simple y no lo es: dada una tira de bits, ¿qué representa?</p>
+<p>Y al revés: dado un dato, ¿qué tira de bits lo representa y qué pasa cuando no entra?</p>
+<p>El docente avisa desde la primera clase que el tema cuesta:</p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"es uno de los temas complejos que tiene este curso" — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn1" id="fnref1">1</a></sup></p>
+</div>
+<p>La dificultad que señala es una sola, y atraviesa todo el módulo: no es lo mismo un número que la representación de ese número en la computadora.</p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"lo que es un número y lo que es la representación de un número en la computadora" — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn2" id="fnref2">2</a></sup></p>
+</div>
+<p>Las Notas lo plantean como el estudio de cómo se construyen las representaciones de los distintos tipos de datos a partir de códigos binarios, o sea, de estructuras de bits.<sup class="footnote-ref"><a href="#fn3" id="fnref3">3</a></sup></p>
+<p>Los errores de transmisión del módulo anterior no se tratan acá: el docente aclara que de ahora en más se piensa siempre en sistemas de distancia 1.<sup class="footnote-ref"><a href="#fn4" id="fnref4">4</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Dónde</th>
+<th>Qué se usa de este tema</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Módulo 02, Códigos y errores</td>
+<td>Es el puente: el módulo 02 agrega redundancia a un código; este módulo define los códigos de base (caracteres, enteros, reales).<sup class="footnote-ref"><a href="#fn5" id="fnref5">5</a></sup></td>
+</tr>
+<tr>
+<td>Módulos siguientes de la CPU</td>
+<td>El hardware calcula siempre las banderas carry y overflow, sin saber qué representación estás usando. Interpretarlas es tarea del programador (capítulo <a href="#capítulo-5--complemento-a-2-a-fondo">5</a>).<sup class="footnote-ref"><a href="#fn6" id="fnref6">6</a></sup></td>
+</tr>
+<tr>
+<td>Programas en C</td>
+<td>El Práctico 2 y el Taller 2 piden manipular la representación interna desde C, con <code>char</code>, <code>short</code>, <code>int</code> y operadores de bits (capítulo <a href="#capítulo-11--representación-en-c">11</a>).<sup class="footnote-ref"><a href="#fn7" id="fnref7">7</a></sup></td>
+</tr>
+<tr>
+<td>Módulo de Memorias</td>
+<td>Hay problemas de ROM cuyo contenido es una representación (Examen julio 2025, problema 1; Parcial 2023, pregunta 1). Se nombran acá y se resuelven en ese módulo.<sup class="footnote-ref"><a href="#fn8" id="fnref8">8</a></sup></td>
+</tr>
+</tbody>
+</table>
+<h2 id="qué-tenés-que-lograr">Qué tenés que lograr</h2>
+<p>El bloque "Representación interna de datos" de los objetivos oficiales es de nivel [Evaluación], y tiene siete objetivos. Dicho en llano, al terminar tenés que poder:<sup class="footnote-ref"><a href="#fn9" id="fnref9">9</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>N.º</th>
+<th>Objetivo</th>
+<th>Verbo</th>
+<th>Capítulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Reconocer ASCII y Unicode y saber para qué sirve cada uno</td>
+<td>[Recordar]</td>
+<td><a href="#capítulo-1--caracteres">1</a></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Explicar los enteros BCD, valor absoluto y signo (VAS), desplazamiento, complemento a 1 (Ca1) y complemento a 2 (Ca2): su rango, si el cero es único y si conservan el orden</td>
+<td>[Comprender]</td>
+<td><a href="#capítulo-4--enteros-con-signo">4</a>, <a href="#capítulo-5--complemento-a-2-a-fondo">5</a>, <a href="#capítulo-6--decimal-y-bcd">6</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Hacer aritmética con enteros: sumar, restar, multiplicar y detectar overflow</td>
+<td>[Aplicar]</td>
+<td><a href="#capítulo-3--números-naturales">3</a>, <a href="#capítulo-5--complemento-a-2-a-fondo">5</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Recordar los algoritmos de punto fijo y del estándar IEEE 754</td>
+<td>[Recordar]</td>
+<td><a href="#capítulo-7--punto-fijo">7</a>, <a href="#capítulo-8--punto-flotante-ieee-754">8</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Calcular el error de representación en punto fijo y en punto flotante</td>
+<td>[Aplicar]</td>
+<td><a href="#capítulo-7--punto-fijo">7</a>, <a href="#capítulo-9--operaciones-en-flotante-y-pérdida-de-precisión">9</a></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sumar, restar, multiplicar y dividir en punto flotante</td>
+<td>[Aplicar]</td>
+<td><a href="#capítulo-9--operaciones-en-flotante-y-pérdida-de-precisión">9</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Convertir entre representaciones</td>
+<td>[Aplicar]</td>
+<td><a href="#capítulo-3--números-naturales">3</a>, <a href="#capítulo-4--enteros-con-signo">4</a>, <a href="#capítulo-5--complemento-a-2-a-fondo">5</a>, <a href="#capítulo-7--punto-fijo">7</a>, <a href="#capítulo-8--punto-flotante-ieee-754">8</a>, <a href="#capítulo-12--qué-representación-uso">12</a></td>
+</tr>
+</tbody>
+</table>
+<p>Los objetivos [Aplicar] se practican: los capítulos de cálculo terminan con ejercicios reales del curso (los recuadros Probá vos), y todos tienen su solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+<h2 id="qué-se-pregunta-en-los-exámenes">Qué se pregunta en los exámenes</h2>
+<p>El tema aparece en parciales y exámenes de muchos años, en preguntas y en problemas. Esta es la lista de ítems reales que se trabajan en este módulo; en Practicar están con su letra y su solución.<sup class="footnote-ref"><a href="#fn10" id="fnref10">10</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Examen o parcial</th>
+<th>Qué pide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parcial 2026, pregunta 1</td>
+<td>Punto flotante de media precisión: 9,75 + 1,375.</td>
+</tr>
+<tr>
+<td>Parcial 2026, pregunta 2</td>
+<td>Valor absoluto de un número de 3 bits en Ca2 (de este módulo, solo la tabla).</td>
+</tr>
+<tr>
+<td>Parcial 2026, pregunta 3</td>
+<td>Banderas de un número de media precisión, en C.</td>
+</tr>
+<tr>
+<td>Parcial 2025, pregunta 1</td>
+<td>Tiras de media precisión y su suma.</td>
+</tr>
+<tr>
+<td>Parcial 2024, pregunta 1</td>
+<td>Rangos de VAS, Ca2 y desplazamiento.</td>
+</tr>
+<tr>
+<td>Parcial 2024, ejercicio 1</td>
+<td>Suma de punto fijo en C con las banderas Z, V y N.</td>
+</tr>
+<tr>
+<td>Parcial 2023, pregunta 4</td>
+<td>Representar −128 y 2⁻¹⁷ en media precisión.</td>
+</tr>
+<tr>
+<td>Parcial 2022, pregunta 4</td>
+<td>Representar −126 en VAS, Ca2 y desplazamiento, y ver si −128 entra.</td>
+</tr>
+<tr>
+<td>Parcial 2020, pregunta 1</td>
+<td>La fracción 1/3 en punto flotante y su error.</td>
+</tr>
+<tr>
+<td>Parcial 2016, pregunta 1</td>
+<td>Interpretar la tira <code>1100100011000000</code> de varias maneras.</td>
+</tr>
+<tr>
+<td>Examen febrero 2026, pregunta 2</td>
+<td>Suma en IEEE de simple precisión; desnormalizados.</td>
+</tr>
+<tr>
+<td>Examen febrero 2025, pregunta 1</td>
+<td>La función <code>short2BCD</code>, en C.</td>
+</tr>
+<tr>
+<td>Examen diciembre 2024, pregunta 3</td>
+<td>Rangos de Ca1, Ca2 y desplazamiento.</td>
+</tr>
+<tr>
+<td>Examen diciembre 2023, pregunta 1</td>
+<td>Una suma de 16 bits como natural y como Ca2.</td>
+</tr>
+<tr>
+<td>Examen febrero 2023, pregunta 1</td>
+<td>El mínimo 2ⁱ representable.</td>
+</tr>
+<tr>
+<td>Examen diciembre 2022, pregunta 1</td>
+<td>Comparar números IEEE.</td>
+</tr>
+<tr>
+<td>Examen diciembre 2017, pregunta 4</td>
+<td>Reordenar una suma en Ca2.</td>
+</tr>
+<tr>
+<td>Examen febrero 2017, pregunta 2</td>
+<td>Los bits C y V con <code>ADD AL, BL</code>.</td>
+</tr>
+<tr>
+<td>Examen julio 2015, pregunta 2</td>
+<td>Clasificar números de media precisión.</td>
+</tr>
+</tbody>
+</table>
+<p>Las instrucciones de los exámenes dicen que no se puede usar material ni calculadora.<sup class="footnote-ref"><a href="#fn11" id="fnref11">11</a></sup> Por eso las cuentas de este módulo se hacen a mano.</p>
+<h2 id="qué-tenés-que-saber-de-antes">Qué tenés que saber de antes</h2>
+<table>
+<thead>
+<tr>
+<th>Lo que ya sabés</th>
+<th>Para qué lo vas a usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pasar entre decimal, binario y hexadecimal (módulo 01)</td>
+<td>Todas las representaciones son tiras de bits que se escriben en hexa.</td>
+</tr>
+<tr>
+<td>Sumar y restar en base 2, con acarreo y préstamo (módulo 01)</td>
+<td>Es el algoritmo que usa el hardware para todo.</td>
+</tr>
+<tr>
+<td>Multiplicar por la base corre la coma (módulo 01)</td>
+<td>Es la base del punto fijo y del punto flotante.</td>
+</tr>
+<tr>
+<td>Pasar fracciones a binario con multiplicaciones sucesivas (módulo 01)</td>
+<td>Sirve para escribir la mantisa.</td>
+</tr>
+<tr>
+<td>AND, OR, XOR y NOT bit a bit</td>
+<td>Se usan en el complemento y en los programas en C.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="el-mapa-del-módulo">El mapa del módulo</h2>
+<figure><pre class="mermaid">flowchart TD
+    B["Tira de bits"] --&gt; C["Caracteres:&lt;br/&gt;ASCII, tablas de 8 bits, Unicode"]
+    C --&gt; S["Strings"]
+    B --&gt; N["Naturales"]
+    N --&gt; E["Enteros con signo:&lt;br/&gt;VAS, Ca1, desplazamiento, Ca2"]
+    E --&gt; D["Decimal y BCD"]
+    E --&gt; F["Punto fijo"]
+    E --&gt;|"exponente"| P["Punto flotante IEEE 754"]
+    F --&gt; M["Moneda"]
+    P --&gt; O["Operaciones y pérdida de precisión"]
+    E --&gt; A["Aritmética y banderas&lt;br/&gt;C, V, Z, N"]
+</pre><figcaption><span class="num">Figura 1</span> mapa conceptual del módulo</figcaption></figure>
+
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn1" value="1"><p>Clase 03 (2022) p001 (<code>00:00:01 – 00:05:00</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_03_representacion_interna_datos_1.md</code>. </p>
+</li><li class="footnote-item" id="fn2" value="2"><p>Clase 03 (2022) p001 (<code>00:00:01 – 00:05:00</code>), mismo archivo. </p>
+</li><li class="footnote-item" id="fn3" value="3"><p><code>NOTAS03</code> pág. 2, sec. 3.1 (<code>Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf</code>). </p>
+</li><li class="footnote-item" id="fn4" value="4"><p>Clase 03 (2022) p001 (<code>00:00:01 – 00:05:00</code>): "vamos siempre a considerar que son sistemas de distancia 1". </p>
+</li><li class="footnote-item" id="fn5" value="5"><p><code>NOTAS03</code> pág. 2, sec. 3.1; módulo 02 de esta edición, capítulo 0. </p>
+</li><li class="footnote-item" id="fn6" value="6"><p>Clase 04 (2022) p006 (<code>00:25:14 – 00:30:14</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md</code>: "la CPU en particular que vamos a presentarles dentro de unas clases". </p>
+</li><li class="footnote-item" id="fn7" value="7"><p><code>Practico02.pdf</code> y <code>2026-Taller02-punto-flotante-y-programas.pdf</code>, ambos en <code>Material_Curso/Temario/03_Representacion_interna_de_datos/</code>. </p>
+</li><li class="footnote-item" id="fn8" value="8"><p><code>Proyecto/Verificaciones/03_Representacion_interna_de_datos/plan_edicion_03.md</code> §8: Examen julio 2025, problema 1, y Parcial 2023, pregunta 1. </p>
+</li><li class="footnote-item" id="fn9" value="9"><p><code>Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.pdf</code>, pág. 1, bloque "Representación interna de datos [Evaluación]". La columna de capítulos es de esta edición. </p>
+</li><li class="footnote-item" id="fn10" value="10"><p>Letras y soluciones en <code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/</code> y <code>.../Letras y soluciones - Exámenes Anteriores-20261125/</code>. Archivos y páginas exactos en Practicar, capítulo 4. El detalle de cada ítem está en <code>plan_edicion_03.md</code> §7. </p>
+</li><li class="footnote-item" id="fn11" value="11"><p>Por ejemplo <code>solExAC202602.pdf</code> (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2026/</code>), pág. 1: "No puede utilizar material ni calculadora". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-1--caracteres">1</a></div><h1 id="capítulo-1--caracteres">Caracteres</h1></header>
+<h2 id="un-carácter-también-es-un-número">Un carácter también es un número</h2>
+<p>Las Notas llaman caracteres a los símbolos del lenguaje natural escrito: letras, números, signos de puntuación y símbolos especiales. Para guardarlos hace falta un acuerdo que asigne a cada símbolo una tira de bits.</p>
+<p>Ese acuerdo es un sistema de codificación de caracteres, y ha habido muchos, porque dependen de los idiomas y de las regiones donde se usan.<sup class="footnote-ref"><a href="#fn12" id="fnref12">12</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>Un carácter se guarda como un número, su código. Qué letra se ve depende de la tabla que se use para leer ese número.</p>
+</div>
+<p>Las Notas cuentan la historia en tres etapas, que conviene tener ordenadas:<sup class="footnote-ref"><a href="#fn13" id="fnref13">13</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Código</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Origen</td>
+<td>ASCII, 7 bits</td>
+<td>Inglés norteamericano, números y símbolos</td>
+</tr>
+<tr>
+<td>Años 80 y 90</td>
+<td>Tablas de 8 bits: IBM437, ISO-8859-1</td>
+<td>Los primeros 128 valores son el ASCII; los otros 128 llevan los caracteres de cada región</td>
+</tr>
+<tr>
+<td>Hoy</td>
+<td>Unicode (ISO 10646), con UTF-8 y UTF-16</td>
+<td>Un solo código para todos los idiomas escritos</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ascii">ASCII</h2>
+<p>El ASCII (<em>American Standard Code for Information Interchange</em>) es un código de 7 bits, o sea 128 valores posibles. Especifica las letras y los símbolos del inglés norteamericano, más los números.<sup class="footnote-ref"><a href="#fn14" id="fnref14">14</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Cantidad</th>
+<th>Códigos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caracteres de control</td>
+<td>32 (los primeros)</td>
+<td><code>00h</code> a <code>1Fh</code></td>
+</tr>
+<tr>
+<td>Símbolos especiales</td>
+<td>34</td>
+<td>espacio, <code>!</code>, <code>#</code>, <code>$</code>, <code>%</code>, <code>/</code>, <code>&amp;</code>, <code>+</code>, <code>-</code>, <code>*</code>, etc.</td>
+</tr>
+<tr>
+<td>Dígitos decimales</td>
+<td>10</td>
+<td><code>30h</code> a <code>39h</code></td>
+</tr>
+<tr>
+<td>Letras mayúsculas</td>
+<td>26</td>
+<td><code>41h</code> a <code>5Ah</code></td>
+</tr>
+<tr>
+<td>Letras minúsculas</td>
+<td>26</td>
+<td><code>61h</code> a <code>7Ah</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 2</span> cómo se reparten los 128 valores del ASCII</figcaption></figure>
+
+<p>Los caracteres de control no se imprimen: se usan en la comunicación de datos y para dar formato a textos en impresoras y pantallas.<sup class="footnote-ref"><a href="#fn15" id="fnref15">15</a></sup> Las Notas listan algunos:</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Nombre</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>00h</code></td>
+<td>NUL</td>
+<td>Ausencia de información; carácter de relleno</td>
+</tr>
+<tr>
+<td><code>02h</code> / <code>03h</code></td>
+<td>STX / ETX</td>
+<td>Comienzo y fin de un texto</td>
+</tr>
+<tr>
+<td><code>06h</code> / <code>15h</code></td>
+<td>ACK / NAK</td>
+<td>Respuesta afirmativa o negativa en comunicaciones</td>
+</tr>
+<tr>
+<td><code>0Ah</code></td>
+<td>LF</td>
+<td>Pasar a la línea siguiente</td>
+</tr>
+<tr>
+<td><code>0Ch</code></td>
+<td>FF</td>
+<td>Pasar a la página siguiente</td>
+</tr>
+<tr>
+<td><code>0Dh</code></td>
+<td>CR</td>
+<td>Volver a la primera posición de la línea</td>
+</tr>
+<tr>
+<td><code>11h</code> / <code>12h</code></td>
+<td>DC1 / DC2</td>
+<td>Dispositivo libre / ocupado</td>
+</tr>
+<tr>
+<td><code>1Bh</code></td>
+<td>ESC</td>
+<td>Comienzo de una secuencia de escape</td>
+</tr>
+</tbody>
+</table>
+<p>Para leer la tabla del ASCII, las columnas son los 3 bits más significativos del código y las filas son los 4 bits menos significativos. El código de un carácter es entonces el número de su columna seguido del de su fila.</p>
+<p>Así se muestran, en general, todos los sistemas de codificación de caracteres.<sup class="footnote-ref"><a href="#fn16" id="fnref16">16</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Parte del código</th>
+<th>Se lee en</th>
+<th>Ejemplo con los dígitos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 bits más significativos</td>
+<td>La columna</td>
+<td>Los dígitos están en la columna <code>3</code></td>
+</tr>
+<tr>
+<td>4 bits menos significativos</td>
+<td>La fila</td>
+<td>El <code>0</code> está en la fila <code>0</code> y el <code>9</code> en la fila <code>9</code></td>
+</tr>
+<tr>
+<td>Código completo</td>
+<td>Columna y fila juntas</td>
+<td><code>30h</code> a <code>39h</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 3</span> cómo se arma el código de un carácter con la tabla de las Notas</figcaption></figure>
+
+<p>Los dígitos tienen una regla útil: en 8 bits, el <code>0</code> se codifica <code>00110000</code>, el <code>1</code> se codifica <code>00110001</code> y así hasta el <code>9</code>, que se codifica <code>00111001</code>.<sup class="footnote-ref"><a href="#fn17" id="fnref17">17</a></sup> Esto es lo que usa la representación decimal del capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Pero la gracia es que el ASCII es lo más universal que existe." — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn18" id="fnref18">18</a></sup></p>
+</div>
+<p>Lo dice a propósito de los RFC de Internet, que por definición se escriben solo en ASCII.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El ASCII no tiene la Ñ, ni las letras acentuadas, ni los signos "¿" y "¡".<sup class="footnote-ref"><a href="#fn19" id="fnref19">19</a></sup> Esa es la limitación que llevó a las tablas de 8 bits.</p>
+</div>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>En la Tabla 1 de las Notas, la columna 7 empieza bien con <code>p</code> (<code>70h</code>), pero en las filas 1 a A muestra mayúsculas (<code>Q</code> a <code>Z</code>) donde van minúsculas. El texto de la misma página dice que las minúsculas van de <code>61h</code> a <code>7Ah</code>, así que de <code>71h</code> a <code>7Ah</code> son <code>q</code> a <code>z</code>.<sup class="footnote-ref"><a href="#fn20" id="fnref20">20</a></sup></p>
+</div>
+<h2 id="las-tablas-de-8-bits">Las tablas de 8 bits</h2>
+<p>Para atacar el problema de los idiomas se propusieron dos mecanismos:<sup class="footnote-ref"><a href="#fn21" id="fnref21">21</a></sup></p>
+<ol>
+<li>Modificar el ASCII de 7 bits adaptándolo a cada lengua, sustituyendo algunos símbolos por los que faltan. EPSON lo hizo en sus impresoras y se volvió un estándar de facto: hay un "ASCII español", uno "francés", uno "inglés de Inglaterra".</li>
+<li>Usar un código de 8 bits cuyos primeros 128 valores coincidan con el ASCII y cuyos 128 restantes representen caracteres de varios idiomas.</li>
+</ol>
+<p>Dos ejemplos de la segunda familia están en las Notas:</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Qué agrega en los 128 valores más altos</th>
+<th>Dónde se usó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IBM437 (CP437, <em>Code Page 437</em>)</td>
+<td>Letras y símbolos de otros idiomas y caracteres gráficos para dibujar recuadros</td>
+<td>Primeras computadoras personales de IBM; es la versión usada en la mayoría de los idiomas de Occidente<sup class="footnote-ref"><a href="#fn22" id="fnref22">22</a></sup></td>
+</tr>
+<tr>
+<td>ISO-8859-1</td>
+<td>Caracteres de los idiomas de Europa Occidental; las filas <code>80</code> y <code>90</code> las agrega Windows-1252 (Windows Latin-1)</td>
+<td>Forma más difundida en los 80 y los 90, adoptada por la IANA y usada en UNIX; Windows-1252 se usó en Windows hasta Windows 95<sup class="footnote-ref"><a href="#fn23" id="fnref23">23</a></sup></td>
+</tr>
+</tbody>
+</table>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>En las tablas de 8 bits el ASCII queda adentro sin cambios: un texto solo en inglés se codifica igual. Lo que cambia es qué significan los códigos con el bit más significativo en 1.</p>
+</div>
+<h2 id="unicode">Unicode</h2>
+<p>Hoy la tendencia es el UCS (<em>Universal Character Set</em>), la parte de caracteres del proyecto Unicode, que la ISO adoptó como ISO 10646. Pretende codificar texto y toda clase de símbolos (matemáticas, lingüística, lenguajes de programación) y da soporte a casi todos los lenguajes escritos conocidos.<sup class="footnote-ref"><a href="#fn24" id="fnref24">24</a></sup></p>
+<p>El UCS asocia a cada carácter un <strong>punto de código</strong> (<em>code point</em>), que es un valor numérico. Los primeros 127 coinciden con el ASCII original.<sup class="footnote-ref"><a href="#fn25" id="fnref25">25</a></sup></p>
+<p>El punto de código es una cosa y su codificación en bytes es otra: se codifica de varias formas, y las más usadas son UTF-16 y UTF-8.</p>
+<table>
+<thead>
+<tr>
+<th>Codificación</th>
+<th>Largo</th>
+<th>Detalle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UTF-16</td>
+<td>Variable: 2 o 4 bytes (mínimo 16 bits)</td>
+<td>Es la que usa Windows en sus versiones actuales</td>
+</tr>
+<tr>
+<td>UTF-8</td>
+<td>Variable: de 1 a 6 bytes (en la práctica hasta 3); mínimo 8 bits</td>
+<td>Compatible con ASCII; es obligatoria en sitios y navegadores de Internet</td>
+</tr>
+</tbody>
+</table>
+<p>El UTF-8 asigna bytes según el rango del punto de código. Los puntos de código del ASCII ocupan un solo byte, y por eso un texto que solo tenga caracteres ASCII tiene la misma representación en ASCII que en UTF-8.<sup class="footnote-ref"><a href="#fn26" id="fnref26">26</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Rango de puntos de código</th>
+<th>Bytes</th>
+<th>Patrón de bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>U-00000000</code> a <code>U-0000007F</code></td>
+<td>1</td>
+<td><code>0xxxxxxx</code></td>
+</tr>
+<tr>
+<td><code>U-00000080</code> a <code>U-000007FF</code></td>
+<td>2</td>
+<td><code>110xxxxx 10xxxxxx</code></td>
+</tr>
+<tr>
+<td><code>U-00000800</code> a <code>U-0000FFFF</code></td>
+<td>3</td>
+<td><code>1110xxxx 10xxxxxx 10xxxxxx</code></td>
+</tr>
+<tr>
+<td><code>U-00010000</code> a <code>U-001FFFFF</code></td>
+<td>4</td>
+<td><code>11110xxx 10xxxxxx 10xxxxxx 10xxxxxx</code></td>
+</tr>
+<tr>
+<td><code>U-00200000</code> a <code>U-03FFFFFF</code></td>
+<td>5</td>
+<td><code>111110xx 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx</code></td>
+</tr>
+<tr>
+<td><code>U-04000000</code> a <code>U-7FFFFFFF</code></td>
+<td>6</td>
+<td><code>1111110x 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 4</span> codificación UTF-8 de los puntos de código (<code>x</code> es un bit del punto de código)</figcaption></figure>
+
+<p>El primer byte dice cuántos bytes tiene el carácter: empieza con <code>0</code> si es uno, y con tantos unos seguidos como bytes tenga si son más. Los bytes siguientes siempre empiezan con <code>10</code>.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El ASCII y el UTF-8 coinciden solo para los caracteres del ASCII. Un carácter como la Ñ no es ASCII: en UTF-8 ocupa más de un byte.</p>
+</div>
+<div class="caja profundizar"><span class="etiqueta">Para profundizar</span>
+<p>Las Notas muestran, a modo de ejemplo, la tabla de Unicode para la lengua tibetana (Tabla 4), con los dígitos más significativos del punto de código en las columnas. No hace falta memorizarla: es el mismo esquema de columnas y filas del ASCII.<sup class="footnote-ref"><a href="#fn27" id="fnref27">27</a></sup></p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Presentación del Práctico 2, diapositiva "Asignaciones": ¿qué valor binario se guarda en <code>char num = 97;</code> y en <code>char letra = 'a';</code>? Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Sin mirar, ¿cuántos bits tiene el ASCII y cuántos valores distintos permite? ¿Qué parte del código dice que algo es un dígito, una mayúscula o una minúscula?</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Ninguno de los ítems de exámenes elegidos para este módulo pregunta ASCII o Unicode de forma directa. El objetivo oficial es [Recordar].</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn12" value="12"><p><code>NOTAS03</code> pág. 2, sec. 3.2.1. </p>
+</li><li class="footnote-item" id="fn13" value="13"><p><code>NOTAS03</code> pág. 2, sec. 3.2.1 (ISO-8859-1 en los 80 y 90; tendencia al UCS) y págs. 3–4, sec. 3.2.2 y 3.2.3. </p>
+</li><li class="footnote-item" id="fn14" value="14"><p><code>NOTAS03</code> pág. 2, sec. 3.2.2. </p>
+</li><li class="footnote-item" id="fn15" value="15"><p><code>NOTAS03</code> págs. 2–3, sec. 3.2.2: 10 dígitos (<code>30h</code> a <code>39h</code>), 26 mayúsculas (<code>41h</code> a <code>5Ah</code>), 26 minúsculas (<code>61h</code> a <code>7Ah</code>), 34 símbolos especiales y 32 caracteres de control. </p>
+</li><li class="footnote-item" id="fn16" value="16"><p><code>NOTAS03</code> pág. 3, sec. 3.2.2 (Tabla 1 - Código ASCII). </p>
+</li><li class="footnote-item" id="fn17" value="17"><p><code>NOTAS03</code> pág. 14, sec. 3.5.5. </p>
+</li><li class="footnote-item" id="fn18" value="18"><p>Clase 03 (2022) p007 (<code>00:30:12 – 00:35:12</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_03_representacion_interna_datos_1.md</code>. </p>
+</li><li class="footnote-item" id="fn19" value="19"><p><code>NOTAS03</code> pág. 3, sec. 3.2.2. </p>
+</li><li class="footnote-item" id="fn20" value="20"><p><code>NOTAS03</code> pág. 3, Tabla 1 (columna 7) y texto de la misma página: "26 para letras minúsculas (del 61h al 7Ah)". La corrección es de esta edición, por comparación entre la tabla y el texto. </p>
+</li><li class="footnote-item" id="fn21" value="21"><p><code>NOTAS03</code> págs. 3–4, sec. 3.2.2. </p>
+</li><li class="footnote-item" id="fn22" value="22"><p><code>NOTAS03</code> pág. 4, sec. 3.2.3 (la Tabla 2, con el código Unicode asociado, está en las págs. 4–5). </p>
+</li><li class="footnote-item" id="fn23" value="23"><p><code>NOTAS03</code> pág. 2, sec. 3.2.1, y pág. 6, sec. 3.2.4 (Tabla 3). </p>
+</li><li class="footnote-item" id="fn24" value="24"><p><code>NOTAS03</code> págs. 2 y 6, sec. 3.2.1 y 3.2.5. </p>
+</li><li class="footnote-item" id="fn25" value="25"><p><code>NOTAS03</code> pág. 6, sec. 3.2.5 ("punto de código"), y pág. 7 ("los primeros 127 caracteres coinciden con los definidos en el ASCII original"). </p>
+</li><li class="footnote-item" id="fn26" value="26"><p><code>NOTAS03</code> pág. 8, sec. 3.2.5: UTF-16, UTF-8, tabla de rangos y propiedad de compatibilidad con ASCII. La paginación es la del PDF, donde esta tabla está en la pág. 8. </p>
+</li><li class="footnote-item" id="fn27" value="27"><p><code>NOTAS03</code> págs. 6–7, sec. 3.2.5 (Tabla 4). </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-2--strings">2</a></div><h1 id="capítulo-2--strings">Strings</h1></header>
+<h2 id="una-sucesión-de-caracteres-y-dónde-termina">Una sucesión de caracteres, ¿y dónde termina?</h2>
+<p>El tipo string es una sucesión de caracteres. Hay varias formas de representarlo adentro de la computadora, y lo principal que hay que saber de cada una es dónde termina la sucesión.<sup class="footnote-ref"><a href="#fn28" id="fnref28">28</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Cómo se sabe dónde termina</th>
+<th>Comentario de las Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Largo fijo</td>
+<td>Todos los strings miden lo mismo</td>
+<td>Demasiado rígida</td>
+</tr>
+<tr>
+<td>Código especial de fin</td>
+<td>Un carácter reservado marca el final; no puede formar parte del string</td>
+<td>C usa NULL; combinado con ASCII se llama ASCIIZ</td>
+</tr>
+<tr>
+<td>Registro (largo + contenido)</td>
+<td>El primer campo guarda el largo y el segundo el contenido</td>
+<td>En BASIC hay ejemplos</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 5</span> las tres formas de marcar el final de un string</figcaption></figure>
+
+<p>El docente agrega un detalle útil sobre el carácter NULL:</p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"todos tienen el carácter null, el codificado de la misma manera. Es todos ceros." — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn29" id="fnref29">29</a></sup></p>
+</div>
+<p>Se refiere a ASCII, IBM, ISO 8859 y UTF-8: en todos, el NULL son todos ceros. Por eso un string de C termina igual aunque los caracteres estén en otro código distinto del ASCII.</p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>En un string ASCIIZ la longitud no se guarda: se descubre recorriendo hasta encontrar el NULL. En el string tipo registro la longitud se guarda al principio.</p>
+</div>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El NULL del final ocupa un lugar. Un string de <code>n</code> caracteres en ASCIIZ necesita <code>n</code> más el NULL, y el NULL no puede aparecer en el medio del string.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>¿qué forma de representar un string permite que el contenido incluya el código cero? ¿Y cuál obliga a recorrerlo para saber el largo?</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn28" value="28"><p><code>NOTAS03</code> pág. 8, sec. 3.3. </p>
+</li><li class="footnote-item" id="fn29" value="29"><p>Clase 03 (2022) p012 (<code>00:55:38 – 01:00:36</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_03_representacion_interna_datos_1.md</code>. El docente también dice que C usa la cadena terminada en NULL y que Pascal usa el formato de pareja largo-cadena. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-3--números-naturales">3</a></div><h1 id="capítulo-3--números-naturales">Números naturales</h1></header>
+<h2 id="la-representación-más-simple">La representación más simple</h2>
+<p>Los naturales, o enteros sin signo, son siempre positivos o cero. Su código es directamente su expresión en base 2, restringida a una cantidad fija de bits. Se usan para contadores, direcciones y punteros, y para derivar otros tipos.<sup class="footnote-ref"><a href="#fn30" id="fnref30">30</a></sup></p>
+<p>Las operaciones elementales son las cuatro usuales (suma, resta, producto y división). Para la suma se aplica el algoritmo de siempre en binario, que ya conocés del módulo 01.<sup class="footnote-ref"><a href="#fn31" id="fnref31">31</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Bits</th>
+<th>Valores representables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n (en general)</td>
+<td><code>0 ≤ N ≤ 2ⁿ − 1</code></td>
+</tr>
+<tr>
+<td>8 (byte)</td>
+<td>0 a 255</td>
+</tr>
+<tr>
+<td>16 (palabra de 2 bytes)</td>
+<td>0 a <code>2¹⁶ − 1</code></td>
+</tr>
+<tr>
+<td>32 (palabra de 4 bytes)</td>
+<td>0 a <code>2³² − 1</code></td>
+</tr>
+<tr>
+<td>64 (palabra de 8 bytes)</td>
+<td>0 a <code>2⁶⁴ − 1</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 6</span> rango de un natural de n bits y tamaños usuales</figcaption></figure>
+
+<p>El problema de toda representación de tamaño fijo es que una operación puede dar un resultado que no entra. Si no entra, hay <strong>desbordamiento</strong>.</p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>En los naturales, el carry final de la suma dice por sí solo si el resultado es válido: carry 0 está bien, carry 1 está mal.</p>
+</div>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Si carry es 0, está bien. Si carry es 1, está mal." — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn32" id="fnref32">32</a></sup></p>
+</div>
+<h2 id="sumar-naturales-dos-ejemplos-de-las-notas">Sumar naturales: dos ejemplos de las Notas</h2>
+<p>En los ejemplos se escribe arriba la fila de bits de acarreo. Tiene un dígito más que los operandos, y el dígito de más a la izquierda es el carry final de la operación.<sup class="footnote-ref"><a href="#fn33" id="fnref33">33</a></sup></p>
+<p>Ejemplo 1, con 8 bits: <code>25 + 74</code>. En la letra de las Notas el 74 y el resultado están impresos con un error (ver el recuadro "Ojo"); acá va la versión corregida.</p>
+<pre class="cuenta">acarreos:  000110000      carry final = 0
+    25      00011001
+  + 74      01001010
+  ----------------------
+    99      01100011      representación correcta
+</pre>
+<p>Ejemplo 2, con 8 bits: <code>25 + 234</code>.</p>
+<pre class="cuenta">acarreos:  111110000      carry final = 1
+    25      00011001
+  + 234     11101010
+  ----------------------
+   259      00000011      la representación no es correcta
+</pre>
+<p>En el segundo ejemplo el resultado verdadero, 259, no entra en 8 bits. Lo que queda en el registro es <code>00000011</code>, que vale 3: el carry final en 1 avisa que hubo desbordamiento.<sup class="footnote-ref"><a href="#fn34" id="fnref34">34</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>Las Notas imprimen <code>74 = 01001000</code> y el resultado <code>99 = 01100001</code>. Está mal: 74 es <code>01001010</code> y 99 es <code>01100011</code>, que es lo que se muestra arriba. Lo mismo pasa en el ejemplo 1 de complemento a 2 (capítulo <a href="#capítulo-5--complemento-a-2-a-fondo">5</a>). Las filas de acarreos sí están bien.<sup class="footnote-ref"><a href="#fn35" id="fnref35">35</a></sup></p>
+</div>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El carry final en 1 no es lo mismo que "el resultado está mal" en cualquier representación. En complemento a 2 se mira otro bit, el overflow (capítulo <a href="#capítulo-5--complemento-a-2-a-fondo">5</a>).</p>
+</div>
+<h2 id="cuando-el-natural-no-entra">Cuando el natural no entra</h2>
+<p>La Presentación del Práctico 1 trae dos ejemplos de conversión a 16 bits: <code>1023</code> se escribe <code>0000 0011 1111 1111</code>, y <code>100.000</code> en binario es <code>11000011010100000</code>, que tiene 17 cifras. Como 16 bits solo llegan hasta <code>2¹⁶ − 1</code>, el segundo no se puede escribir en 16 bits.<sup class="footnote-ref"><a href="#fn36" id="fnref36">36</a></sup></p>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p>Representar un natural en n bits</p>
+<ol>
+<li>Pasá el número a base 2, con el método de divisiones o con el polinomio característico (módulo 01).</li>
+<li>Si tiene más de n cifras, no entra: el rango es <code>0 ≤ N ≤ 2ⁿ − 1</code>.</li>
+<li>Si tiene menos, completá con ceros a la izquierda hasta n bits.</li>
+</ol>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 1, ejercicio 3: escribir 1023, 45216 y 71822 como enteros sin signo de 16 bits. ¿Alguno no entra? Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>En la suma de naturales de 8 bits, ¿qué indica un carry final en 1? ¿Qué número queda guardado en el ejemplo 2?</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Examen diciembre 2023, pregunta 1 (la misma suma de 16 bits leída como natural y como Ca2).</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn30" value="30"><p><code>NOTAS03</code> pág. 9, sec. 3.4.1. </p>
+</li><li class="footnote-item" id="fn31" value="31"><p><code>NOTAS03</code> pág. 9, sec. 3.4.1. </p>
+</li><li class="footnote-item" id="fn32" value="32"><p>Clase 03 (2022) p016 (<code>01:15:49 – 01:20:50</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_03_representacion_interna_datos_1.md</code>. </p>
+</li><li class="footnote-item" id="fn33" value="33"><p><code>NOTAS03</code> pág. 9, sec. 3.4.1. </p>
+</li><li class="footnote-item" id="fn34" value="34"><p><code>NOTAS03</code> pág. 9, sec. 3.4.1. Comprobado en <code>Proyecto/Verificaciones/03_Representacion_interna_de_datos/verif_03_salida.txt</code> (<code>VERIF03</code>): "Notas ej. 2 natural: 25 + 234 (8 bits)". </p>
+</li><li class="footnote-item" id="fn35" value="35"><p><code>NOTAS03</code> págs. 9 y 12, ejemplo 1. Corrección comprobada en <code>VERIF03</code>: "ERRATA Notas págs. 9 y 12, ejemplo 1". </p>
+</li><li class="footnote-item" id="fn36" value="36"><p><code>Presentacion-practico1.pdf</code> (<code>Material_Curso/Temario/03_Representacion_interna_de_datos/</code>), diapositiva "Tipo natural (enteros sin signo)". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-4--enteros-con-signo">4</a></div><h1 id="capítulo-4--enteros-con-signo">Enteros con signo</h1></header>
+<h2 id="el-problema-de-los-negativos">El problema de los negativos</h2>
+<p>Con n bits hay <code>2ⁿ</code> tiras. Para representar enteros con signo hay que decidir qué tira vale qué número, y las Notas presentan cuatro maneras de decidirlo: valor absoluto y signo (VAS), complemento a 1 (Ca1), desplazamiento y complemento a 2 (Ca2).<sup class="footnote-ref"><a href="#fn37" id="fnref37">37</a></sup></p>
+<p>Para compararlas, el docente propone siempre las mismas preguntas sobre cada una:<sup class="footnote-ref"><a href="#fn38" id="fnref38">38</a></sup></p>
+<ol>
+<li>¿Qué rango tiene?</li>
+<li>¿Cuántas representaciones tiene el cero?</li>
+<li>¿Conserva el orden? Es decir, ¿comparar los códigos como si fueran naturales es lo mismo que comparar los números?</li>
+<li>¿Conserva las operaciones? Es decir, ¿sumar los códigos con la aritmética binaria da el código de la suma?</li>
+</ol>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>A la pregunta 4 siempre hay que agregarle una condición implícita: el resultado tiene que ser representable. Si no entra, no se puede esperar que los códigos den el resultado.<sup class="footnote-ref"><a href="#fn39" id="fnref39">39</a></sup></p>
+</div>
+<h2 id="valor-absoluto-y-signo-vas">Valor absoluto y signo (VAS)</h2>
+<p>Se usa un bit para el signo y los n − 1 restantes para el valor absoluto del número en binario. Si el bit más significativo es 1, el número es negativo; si es 0, es positivo.<sup class="footnote-ref"><a href="#fn40" id="fnref40">40</a></sup></p>
+<pre class="cuenta">Formato:   b(n-1)   b(n-2) ... b1 b0
+           signo    valor absoluto
+
+Ejemplo (4 bits):   0110  →   6
+                    1110  →  -6
+</pre>
+<p>Rango para n bits: <code>−(2ⁿ⁻¹ − 1) ≤ N ≤ 2ⁿ⁻¹ − 1</code>. El cero tiene dos formas, <code>0000</code> y <code>1000</code> (para n = 4). Además las operaciones no trabajan directamente con la representación: hay que interpretar los signos relativos.<sup class="footnote-ref"><a href="#fn41" id="fnref41">41</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Dos representaciones de cero, no conserva el orden, no conserva las operaciones. Pero tiene la virtud de ser muy sencilla." — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn42" id="fnref42">42</a></sup></p>
+</div>
+<h2 id="complemento-a-1-ca1">Complemento a 1 (Ca1)</h2>
+<p>Los positivos se representan en binario; los negativos como el valor absoluto complementado bit a bit. El rango es el mismo que en VAS.<sup class="footnote-ref"><a href="#fn43" id="fnref43">43</a></sup></p>
+<p>Ejemplo de las Notas con n = 8: el 5 es <code>0000 0101</code> y el −5 es <code>1111 1010</code>. La Presentación del Práctico 1 lo hace con −13: el 13 es <code>0000 1101</code> y, complementado bit a bit, <code>1111 0010</code>.<sup class="footnote-ref"><a href="#fn44" id="fnref44">44</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>N</th>
+<th>Código</th>
+<th>N</th>
+<th>Código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−7</td>
+<td><code>1000</code></td>
+<td>0</td>
+<td><code>0000</code></td>
+</tr>
+<tr>
+<td>−6</td>
+<td><code>1001</code></td>
+<td>1</td>
+<td><code>0001</code></td>
+</tr>
+<tr>
+<td>−5</td>
+<td><code>1010</code></td>
+<td>2</td>
+<td><code>0010</code></td>
+</tr>
+<tr>
+<td>−4</td>
+<td><code>1011</code></td>
+<td>3</td>
+<td><code>0011</code></td>
+</tr>
+<tr>
+<td>−3</td>
+<td><code>1100</code></td>
+<td>4</td>
+<td><code>0100</code></td>
+</tr>
+<tr>
+<td>−2</td>
+<td><code>1101</code></td>
+<td>5</td>
+<td><code>0101</code></td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>1110</code></td>
+<td>6</td>
+<td><code>0110</code></td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>1111</code></td>
+<td>7</td>
+<td><code>0111</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 7</span> Ca1 con n = 4, tabla de las Notas</figcaption></figure>
+
+<p>Leído en binario, el orden de los códigos no coincide con el orden de los números que representan, y hay dos representaciones del cero, <code>0000</code> y <code>1111</code>.<sup class="footnote-ref"><a href="#fn45" id="fnref45">45</a></sup></p>
+<h2 id="desplazamiento">Desplazamiento</h2>
+<p>Se corren todos los valores una cantidad fija d, el <strong>desplazamiento</strong>, y se representa en binario <code>N + d</code> con n bits. Como <code>N + d</code> tiene que valer entre 0 y <code>2ⁿ − 1</code>, se pueden representar los valores desde <code>−d</code> hasta <code>2ⁿ − d − 1</code>.</p>
+<p>Para representar <code>2ⁿ</code> números distintos se elige d igual a <code>2ⁿ⁻¹</code> o a <code>2ⁿ⁻¹ − 1</code>.<sup class="footnote-ref"><a href="#fn46" id="fnref46">46</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>N</th>
+<th>Código (<code>N + 8</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−8</td>
+<td><code>0000</code></td>
+</tr>
+<tr>
+<td>−7</td>
+<td><code>0001</code></td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>−1</td>
+<td><code>0111</code></td>
+</tr>
+<tr>
+<td>0</td>
+<td><code>1000</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>1001</code></td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>1111</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 8</span> desplazamiento con n = 4 y d = 8, tabla de las Notas</figcaption></figure>
+
+<p>La Presentación del Práctico 1 hace la cuenta de dos: <code>−7 + 8 = 1</code>, que es <code>0001</code>; y <code>1 + 8 = 9</code>, que es <code>1001</code>.<sup class="footnote-ref"><a href="#fn47" id="fnref47">47</a></sup></p>
+<p>Es la única de las cuatro que conserva el orden: toda representación de un número negativo es menor que cualquiera de un número positivo, y el cero tiene una sola representación. El inconveniente es que los algoritmos de las operaciones son más complejos.<sup class="footnote-ref"><a href="#fn48" id="fnref48">48</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"comparar las representaciones es lo mismo que comparar los números." — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn49" id="fnref49">49</a></sup></p>
+</div>
+<p>Por qué no conserva la suma: sumar los códigos de n1 y n2 da <code>n1 + n2 + 2d</code>, y el código de la suma debería ser <code>n1 + n2 + d</code>.</p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Y me está dando n1 más n2 más 2d. Eso está mal." — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn50" id="fnref50">50</a></sup></p>
+</div>
+<h3 id="qué-d-elegir">Qué d elegir</h3>
+<p>Las dos elecciones de d mueven el cero. Con <code>d = 2ⁿ⁻¹</code>, el código del cero es un 1 seguido de todos ceros, y se parece a los positivos (que tienen el bit más significativo en 1).</p>
+<p>Con <code>d = 2ⁿ⁻¹ − 1</code>, el código del cero es un 0 seguido de todos unos, y se parece a los negativos.<sup class="footnote-ref"><a href="#fn51" id="fnref51">51</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Y la respuesta, debo elegir aquel que haga que el d tenga un 1 seguido de todos 0." — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn52" id="fnref52">52</a></sup></p>
+</div>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La letra del Práctico 1, ejercicio 4, no da el desplazamiento. En esta edición se usan dos: <code>d = 2¹⁵</code>, el habitual (<code>2ⁿ⁻¹</code> con n = 16), y <code>d = 4096</code>, el que elige el docente en el video, que es la primera potencia de 2 mayor que 3264. En cualquier caso tiene que cumplirse que <code>N + d</code> sea positivo y entre en n bits.<sup class="footnote-ref"><a href="#fn53" id="fnref53">53</a></sup></p>
+</div>
+<h2 id="complemento-a-2-ca2">Complemento a 2 (Ca2)</h2>
+<p>Los positivos se representan directamente en binario. Para el código de un negativo se complementa el valor absoluto y se le suma uno.<sup class="footnote-ref"><a href="#fn54" id="fnref54">54</a></sup></p>
+<pre class="cuenta">N ≥ 0:   código = N en base 2
+N &lt; 0:   código = not( |N| en base 2 ) + 1
+</pre>
+<p>Ejemplo de las Notas con 8 bits, el −70:</p>
+<pre class="cuenta"> 70   =  01000110
+ not  =  10111001      (complemento a 1)
+ + 1  =  10111010      (-70 en Ca2)
+</pre>
+<p>El rango, según la clase, es <code>−2ⁿ⁻¹ ≤ N ≤ 2ⁿ⁻¹ − 1</code>; con n = 4 va de −8 a 7.</p>
+<p>El código <code>1000</code> podría ser el 8 o el −8: por convención es el −8, y así todos los negativos tienen el bit más significativo en 1.<sup class="footnote-ref"><a href="#fn55" id="fnref55">55</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"el menos 8 es menos 8 y no 8." — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn56" id="fnref56">56</a></sup></p>
+</div>
+<p>El cero tiene una sola representación. Las propiedades y la aritmética de Ca2 se desarrollan en el capítulo <a href="#capítulo-5--complemento-a-2-a-fondo">5</a>.</p>
+<h2 id="las-cuatro-lado-a-lado">Las cuatro, lado a lado</h2>
+<figure><table>
+<thead>
+<tr>
+<th></th>
+<th>VAS</th>
+<th>Ca1</th>
+<th>Desplazamiento</th>
+<th>Ca2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positivos</td>
+<td>binario</td>
+<td>binario</td>
+<td><code>N + d</code></td>
+<td>binario</td>
+</tr>
+<tr>
+<td>Negativos</td>
+<td>signo 1 y valor absoluto</td>
+<td>valor absoluto complementado</td>
+<td><code>N + d</code></td>
+<td>complemento del valor absoluto, más uno</td>
+</tr>
+<tr>
+<td>Rango (n bits)</td>
+<td><code>−(2ⁿ⁻¹ − 1)</code> a <code>2ⁿ⁻¹ − 1</code></td>
+<td><code>−(2ⁿ⁻¹ − 1)</code> a <code>2ⁿ⁻¹ − 1</code></td>
+<td><code>−d</code> a <code>2ⁿ − d − 1</code></td>
+<td><code>−2ⁿ⁻¹</code> a <code>2ⁿ⁻¹ − 1</code></td>
+</tr>
+<tr>
+<td>Representaciones del cero</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Los códigos conservan el orden</td>
+<td>No</td>
+<td>No</td>
+<td>Sí</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Operaciones con aritmética binaria</td>
+<td>No</td>
+<td>Las Notas no lo analizan</td>
+<td>No (da <code>n1 + n2 + 2d</code>)</td>
+<td>La suma sí</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 9</span> comparación de las cuatro representaciones de enteros con signo</figcaption></figure>
+
+<p>Una misma tira cambia de valor según la representación. Con n = 4:</p>
+<figure><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Como natural</th>
+<th>En Ca2</th>
+<th>En desplazamiento (d = 8)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0000</code></td>
+<td>0</td>
+<td>0</td>
+<td>−8</td>
+</tr>
+<tr>
+<td><code>0111</code></td>
+<td>7</td>
+<td>7</td>
+<td>−1</td>
+</tr>
+<tr>
+<td><code>1000</code></td>
+<td>8</td>
+<td>−8</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>1111</code></td>
+<td>15</td>
+<td>−1</td>
+<td>7</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 10</span> cuatro códigos de 4 bits leídos como natural, como Ca2 y como desplazamiento con d = 8</figcaption></figure>
+
+<p>Las lecturas en Ca2 salen de la clase y de las Notas;<sup class="footnote-ref"><a href="#fn57" id="fnref57">57</a></sup> las de desplazamiento, de la tabla de las Notas. Fijate qué bit cambia entre las dos últimas columnas.</p>
+<h2 id="un-ejemplo-completo-126-y-128-en-8-bits">Un ejemplo completo: −126 y −128 en 8 bits</h2>
+<p>El Parcial 2022, pregunta 4, pide el −126 en VAS, Ca2 y desplazamiento 127, y pregunta si el −128 se puede representar en esas tres.<sup class="footnote-ref"><a href="#fn58" id="fnref58">58</a></sup></p>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p></p>
+<ol>
+<li>VAS: <code>126</code> en 7 bits es <code>1111110</code>; con el bit de signo en 1 queda <code>11111110</code>.</li>
+<li>Ca2: <code>126</code> es <code>01111110</code>; complementado es <code>10000001</code>; sumando uno es <code>10000010</code>.</li>
+<li>Desplazamiento 127: <code>−126 + 127 = 1</code>, que en 8 bits es <code>00000001</code>.</li>
+<li>El −128 en VAS no entra: el rango llega solo hasta −127. En desplazamiento 127 tampoco: el menor es <code>−d = −127</code>. En Ca2 sí entra y es <code>10000000</code>.</li>
+</ol>
+</div>
+<p>La verificación del módulo reproduce estos resultados: <code>11111110</code>, <code>10000010</code> y <code>00000001</code> para el −126, y para el −128 solo <code>10000000</code> en Ca2.<sup class="footnote-ref"><a href="#fn59" id="fnref59">59</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>Confundir el rango de VAS o Ca1 (<code>−(2ⁿ⁻¹ − 1)</code> a <code>2ⁿ⁻¹ − 1</code>) con el de Ca2 (<code>−2ⁿ⁻¹</code> a <code>2ⁿ⁻¹ − 1</code>). Ca2 tiene un negativo más, justamente el −128 en 8 bits.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Taller 1, ejercicio 1 (a) y (b): para 4 bits, completar la tabla de menor número, representación del −3, del 0, del +2 y del mayor en VAS, Ca1, Ca2 y desplazamiento, y decir qué propiedades cumple cada una. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 1, ejercicio 4 (en OpenFING): representar 524 y −3264 en 16 bits en VAS, desplazamiento, Ca1 y Ca2. El video de 2020 resuelve VAS, Ca1 y desplazamiento, y no resuelve Ca2. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Sin mirar la tabla, ¿cuál de las cuatro representaciones tiene un solo cero y conserva el orden? ¿Cuál tiene un negativo más que positivos?</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Parcial 2024, pregunta 1 (rangos de VAS, Ca2 y desplazamiento); Examen diciembre 2024, pregunta 3 (rangos de Ca1, Ca2 y desplazamiento); Parcial 2022, pregunta 4 (−126 y −128).</p>
+</div>
+<div class="caja profundizar"><span class="etiqueta">Para profundizar</span>
+<p>El video de 2020 del Práctico 1, ejercicio 4, repasa VAS, desplazamiento y Ca1 antes de resolver. Dice que en esa clase, cuando la letra no da d, "lo vamos a elegir nosotros".<sup class="footnote-ref"><a href="#fn60" id="fnref60">60</a></sup></p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn37" value="37"><p><code>NOTAS03</code> págs. 9–11, sec. 3.5. </p>
+</li><li class="footnote-item" id="fn38" value="38"><p>Clase 03 (2022) p015 a p018 (<code>01:10:45 – 01:30:50</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_03_representacion_interna_datos_1.md</code>: el docente repasa rango, representaciones del cero, orden y operaciones en cada representación. </p>
+</li><li class="footnote-item" id="fn39" value="39"><p>Clase 03 (2022) p015 (<code>01:10:45 – 01:15:47</code>): "No es posible esperar que se conserve una operación si el resultado no es representable". </p>
+</li><li class="footnote-item" id="fn40" value="40"><p><code>NOTAS03</code> págs. 9–10, sec. 3.5.1. </p>
+</li><li class="footnote-item" id="fn41" value="41"><p><code>NOTAS03</code> pág. 10, sec. 3.5.1. </p>
+</li><li class="footnote-item" id="fn42" value="42"><p>Clase 03 (2022) p018 (<code>01:25:50 – 01:30:50</code>). </p>
+</li><li class="footnote-item" id="fn43" value="43"><p><code>NOTAS03</code> pág. 10, sec. 3.5.2. </p>
+</li><li class="footnote-item" id="fn44" value="44"><p><code>NOTAS03</code> pág. 10, sec. 3.5.2 (ejemplo con n = 8); <code>Presentacion-practico1.pdf</code>, diapositiva "Complemento a uno" (ejemplo −13). Comprobado en <code>VERIF03</code>: "Notas: 5 y -5 en Ca1 de 8 bits". </p>
+</li><li class="footnote-item" id="fn45" value="45"><p><code>NOTAS03</code> págs. 10–11, sec. 3.5.2. </p>
+</li><li class="footnote-item" id="fn46" value="46"><p><code>NOTAS03</code> pág. 11, sec. 3.5.3. </p>
+</li><li class="footnote-item" id="fn47" value="47"><p><code>Presentacion-practico1.pdf</code>, diapositiva "Desplazamiento". </p>
+</li><li class="footnote-item" id="fn48" value="48"><p><code>NOTAS03</code> pág. 11, sec. 3.5.3. </p>
+</li><li class="footnote-item" id="fn49" value="49"><p>Clase 03 (2022) p020 (<code>01:35:52 – 01:40:58</code>). </p>
+</li><li class="footnote-item" id="fn50" value="50"><p>Clase 03 (2022) p020 (<code>01:35:52 – 01:40:58</code>), y p021 (<code>01:40:58 – 01:45:58</code>) para la cuenta con <code>2d</code>. </p>
+</li><li class="footnote-item" id="fn51" value="51"><p>Clase 03 (2022) p019 (<code>01:30:51 – 01:35:51</code>) y p020 (<code>01:35:52 – 01:40:58</code>). </p>
+</li><li class="footnote-item" id="fn52" value="52"><p>Clase 03 (2022) p019 (<code>01:30:51 – 01:35:51</code>). </p>
+</li><li class="footnote-item" id="fn53" value="53"><p><code>Practico01_2026.pdf</code>, ejercicio 4 (<code>Material_Curso/Temario/03_Representacion_interna_de_datos/</code>); <code>Material_Curso/OpenFING/Practico_2020/2020_practico_01_ej04.md</code> p003 y p004 (<code>00:10:10 – 00:20:12</code>): "elegir un desplazamiento" y "la primera potencia de 2 que sea superior a 3.264, que es 4.096"; <code>Presentacion-practico1.pdf</code>: "N+d siempre tiene que ser positivo". Convención fijada en <code>plan_edicion_03.md</code> §5. </p>
+</li><li class="footnote-item" id="fn54" value="54"><p><code>NOTAS03</code> pág. 11, sec. 3.5.4. </p>
+</li><li class="footnote-item" id="fn55" value="55"><p>Clase 03 (2022) p024 (<code>01:56:04 – 02:01:08</code>). </p>
+</li><li class="footnote-item" id="fn56" value="56"><p>Clase 03 (2022) p024 (<code>01:56:04 – 02:01:08</code>). </p>
+</li><li class="footnote-item" id="fn57" value="57"><p>Clase 03 (2022) p023 y p024 (<code>01:51:04 – 02:01:08</code>): <code>1111</code> es el −1 y <code>1000</code> es el −8; <code>NOTAS03</code> pág. 10, sec. 3.5.2, para los positivos. </p>
+</li><li class="footnote-item" id="fn58" value="58"><p><code>solPrimerParcial2022.pdf</code> pág. 1 (letra) y págs. 3–4 (solución) en <code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/</code>. La letra está resumida según <code>plan_edicion_03.md</code> §7. </p>
+</li><li class="footnote-item" id="fn59" value="59"><p><code>VERIF03</code>: "Parcial 2022 P4: -126 en VAS, Ca2, desp. 127" y "Parcial 2022 P4 b): -128 en VAS, Ca2, desp. 127". </p>
+</li><li class="footnote-item" id="fn60" value="60"><p><code>Material_Curso/OpenFING/Practico_2020/2020_practico_01_ej04.md</code> p003 (<code>00:10:10 – 00:15:12</code>): "En la realidad del ejercicio no nos dan el desplazamiento, lo vamos a elegir nosotros". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-5--complemento-a-2-a-fondo">5</a></div><h1 id="capítulo-5--complemento-a-2-a-fondo">Complemento a 2 a fondo</h1></header>
+<h2 id="por-qué-es-el-estándar">Por qué es el estándar</h2>
+<p>El Ca2 tiene una propiedad que lo vuelve imbatible: el algoritmo para sumar es el mismo con signo que sin signo. La suma de las representaciones da la representación de la suma, sean los números positivos o negativos.<sup class="footnote-ref"><a href="#fn61" id="fnref61">61</a></sup> Por eso lo usa todo el mundo.</p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"En el 100% de los lenguajes de programación y en el 100% de las arquitecturas de hardware disponibles." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn62" id="fnref62">62</a></sup></p>
+</div>
+<p>Dicho sobre el complemento a 2 como forma de representar enteros con signo.</p>
+<h2 id="negar-un-número">Negar un número</h2>
+<p>Hay tres maneras de obtener el Ca2 de un código, y dan lo mismo:</p>
+<table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Cómo se hace</th>
+<th>Fuente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Definición</td>
+<td>Complemento a 1 (cambiar unos por ceros y ceros por unos) y sumar 1</td>
+<td>Notas</td>
+</tr>
+<tr>
+<td>Regla práctica</td>
+<td>De derecha a izquierda, copiar hasta el primer 1 inclusive, y cambiar todo lo que sigue</td>
+<td>Clase 03</td>
+</tr>
+<tr>
+<td>Resta del módulo</td>
+<td>El Ca2 de N es lo que le falta a N para llegar a <code>2ⁿ</code></td>
+<td>Notas</td>
+</tr>
+</tbody>
+</table>
+<p>Siempre se trabaja con los n bits de la representación: un resultado que sobra de n bits se descarta.<sup class="footnote-ref"><a href="#fn63" id="fnref63">63</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"comienzo de derecha a izquierda y copio hasta encontrar el primer uno, que lo copio. Y luego cambio unos por ceros y ceros por unos." — Clase 03 (2022)<sup class="footnote-ref"><a href="#fn64" id="fnref64">64</a></sup></p>
+</div>
+<p>Con la tercera forma, las Notas dan dos ejemplos de 8 bits: el Ca2 de 22 es 234 y el Ca2 de 117 es 139.<sup class="footnote-ref"><a href="#fn65" id="fnref65">65</a></sup></p>
+<p>Se comprueba con el complemento a 1: para n bits, <code>N + not N = 2ⁿ − 1</code>, y entonces <code>N + not N + 1 = 2ⁿ</code>.</p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>Niego con "complemento y sumo uno", y negar dos veces devuelve el número original. Así se pasa de <code>70</code> a <code>−70</code> y de vuelta.<sup class="footnote-ref"><a href="#fn66" id="fnref66">66</a></sup></p>
+</div>
+<p>Así se hace en 4 bits el −4, que el docente corrige en clase: el 4 es <code>0100</code> y su Ca2 es <code>1100</code>.<sup class="footnote-ref"><a href="#fn67" id="fnref67">67</a></sup></p>
+<h2 id="sumar-y-restar">Sumar y restar</h2>
+<p>Sumar en Ca2 es sumar en binario y quedarse con los n bits. Restar también se reduce a sumar: se suma el negativo del sustraendo.<sup class="footnote-ref"><a href="#fn68" id="fnref68">68</a></sup></p>
+<pre class="cuenta">A − B  =  A + (−B)  =  A + not B + 1
+</pre>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>El hardware no sabe si los números son naturales o Ca2. Suma bits y calcula siempre dos indicadores, el carry y el overflow. Cuál de los dos mirar lo decide quien programa.</p>
+</div>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"La computadora no sabe si yo estoy sumando números representados en binario o números representados en complemento a 2." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn69" id="fnref69">69</a></sup></p>
+</div>
+<p>Si se trabaja con naturales en binario, interesa el carry. Si se trabaja con enteros en Ca2, interesa el overflow.<sup class="footnote-ref"><a href="#fn70" id="fnref70">70</a></sup></p>
+<h2 id="carry-no-es-overflow">Carry no es overflow</h2>
+<p>En los naturales, un carry en 1 significa que el resultado no entra. En Ca2 eso ya no vale: el bit de carry no indica por sí solo el overflow.<sup class="footnote-ref"><a href="#fn71" id="fnref71">71</a></sup> Las Notas muestran cuatro casos, de 8 bits, que cubren las cuatro combinaciones posibles.</p>
+<p>Ejemplo 1: <code>25 + 74</code>, se mostró en el capítulo <a href="#capítulo-3--números-naturales">3</a> y da <code>01100011</code> (99), representación correcta.</p>
+<p>Ejemplo 2: <code>25 + (−22)</code>.</p>
+<pre class="cuenta">acarreos:  111110000      carry final = 1
+    25      00011001
+ + -22      11101010
+  -------------------
+     3      00000011      representación correcta (overflow = 0)
+</pre>
+<p>Ejemplo 3: <code>25 + 114</code>.</p>
+<pre class="cuenta" style="font-size: 10.2pt">acarreos:  011100000      carry final = 0
+    25      00011001
+ + 114      01110010
+  -------------------
+   139      10001011      -117: representación incorrecta (overflow = 1)
+</pre>
+<p>Ejemplo 4: <code>−120 + (−22)</code>.</p>
+<pre class="cuenta" style="font-size: 10.3pt">acarreos:  100010000      carry final = 1
+  -120      10001000
+ + -22      11101010
+  -------------------
+  -142      01110010      114: representación incorrecta (overflow = 1)
+</pre>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La fila de acarreos del ejemplo 4 está mal impresa en las Notas: dice <code>100010100</code>. La correcta es <code>100010000</code>. El resultado <code>01110010</code> y el carry final en 1 sí son correctos. Es el ejemplo de la pág. 13.<sup class="footnote-ref"><a href="#fn72" id="fnref72">72</a></sup></p>
+</div>
+<p>Las Notas indican cómo saber si hubo overflow: hay que verificar el acarreo en los dos bits más significativos, y dejan al lector la expresión lógica.<sup class="footnote-ref"><a href="#fn73" id="fnref73">73</a></sup> La expresión es la que sigue.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Ejemplo</th>
+<th><code>c8</code></th>
+<th><code>c7</code></th>
+<th><code>c8 ⊕ c7</code></th>
+<th>Overflow según las Notas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. <code>25 + 74</code></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2. <code>25 + (−22)</code></td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>3. <code>25 + 114</code></td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4. <code>−120 + (−22)</code></td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 11</span> carry y overflow en los cuatro ejemplos. <code>c8</code> es el carry final y <code>c7</code> el acarreo hacia el último bit</figcaption></figure>
+
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p><code>V = cₙ ⊕ cₙ₋₁</code>. Hay overflow cuando el acarreo que sale del último bit es distinto del que entra al último bit.<sup class="footnote-ref"><a href="#fn74" id="fnref74">74</a></sup></p>
+</div>
+<p>Hay una forma equivalente de verlo con los signos. En los ejemplos que dan overflow (3 y 4) se suman dos números del mismo signo y el resultado cambia de signo. Si los sumandos tienen signos distintos, como en el ejemplo 2, no hay overflow.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El carry final en 1 del ejemplo 2 no es overflow, y el carry final en 0 del ejemplo 3 no quiere decir que esté bien. Nunca mires solo el carry para decidir si un Ca2 se salió de rango.</p>
+</div>
+<h3 id="la-misma-suma-dos-lecturas">La misma suma, dos lecturas</h3>
+<p>El Examen diciembre 2023, pregunta 1, pide una suma de 16 bits como natural y como Ca2. Como natural la suma de 16 bits da 17 bits, <code>10001110001111001</code>, o sea que hay carry y no entra.</p>
+<p>Como Ca2 los valores son −21139, 28428 y el resultado 7289, que es correcto.<sup class="footnote-ref"><a href="#fn75" id="fnref75">75</a></sup> Los mismos bits, y una lectura dice "mal" y la otra "bien".</p>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Examen febrero 2017, pregunta 2: los bits C y V con <code>ADD AL, BL</code>. La verificación del módulo muestra que las cuatro combinaciones de (C, V) son posibles. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<h2 id="banderas-z-n-c-y-v">Banderas Z, N, C y V</h2>
+<p>Las banderas son indicadores de un solo bit que registran características del resultado de la última operación de la ALU.<sup class="footnote-ref"><a href="#fn76" id="fnref76">76</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Bandera</th>
+<th>Significado</th>
+<th>Cuándo vale 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Z</td>
+<td>Cero</td>
+<td>El resultado es cero</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Negativo</td>
+<td>El bit más significativo del resultado es 1</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Acarreo (carry)</td>
+<td>Salió un acarreo del último bit</td>
+</tr>
+<tr>
+<td>V</td>
+<td>Overflow</td>
+<td><code>cₙ ⊕ cₙ₋₁ = 1</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 12</span> las cuatro banderas de la letra del Práctico 1, ejercicio 6</figcaption></figure>
+
+<p>Ejemplo del Práctico 1, ejercicio 6 a): <code>0x2977 + 0x5689</code> en 16 bits. El resultado es <code>0x8000</code>: no hay acarreo de salida y sí hay acarreo hacia el último bit, así que Z = 0, N = 1, C = 0 y V = 1.</p>
+<p>Se suman dos positivos y da negativo, lo que es un overflow. El resultado se comprueba en la verificación del módulo.<sup class="footnote-ref"><a href="#fn77" id="fnref77">77</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>En la resta, C es el acarreo de la suma <code>A + not B + 1</code>. Es la convención con la que se verifica el ejercicio 6 d) en este material.<sup class="footnote-ref"><a href="#fn78" id="fnref78">78</a></sup></p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 1, ejercicio 6 b), c) y d): <code>0xCAFE + 0xB007</code>, <code>0xF21C + 0x0DE4</code> y <code>0x5789 − 0x021F</code>, con las banderas Z, N, C y V. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Taller 1, ejercicio 1 (c) y (d): operaciones en Ca2 de 4 bits con los carries <code>c4 c3</code> y deducir la regla del overflow. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<h2 id="extensión-de-signo">Extensión de signo</h2>
+<p>Al pasar un entero a más bits hay que conservar su valor. En C, si el resultado ocupa menos bits que la variable, se agregan bits según el signo del resultado: es la <strong>extensión de signo</strong>.<sup class="footnote-ref"><a href="#fn79" id="fnref79">79</a></sup></p>
+<pre class="cuenta">char  var8bits  = -3;          1111 1101
+short var16bits = var8bits;    1111 1111 1111 1101
+</pre>
+<p>Si sobran bits, pasa lo contrario: se guardan los n bits menos significativos. La Presentación del Práctico 2 muestra <code>char var8bits = 253 + 61;</code>, que vale 314, es decir <code>1 0011 1010</code>, y se guarda como <code>0011 1010</code>, o sea 58.<sup class="footnote-ref"><a href="#fn80" id="fnref80">80</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>En Ca2, extender es copiar el bit de signo hacia la izquierda. Para los naturales se completa con ceros.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Taller 1, ejercicio 1 (e): pasar un entero de 8 a 16 bits si está en VAS y si está en Ca2, teniendo en cuenta que puede ser negativo. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<h2 id="multiplicar-en-ca2">Multiplicar en Ca2</h2>
+<p>Para el producto las Notas plantean algo paradójico: la representación Ca2 mantiene la multiplicación, pero la forma usual de implementarla no lo hace.<sup class="footnote-ref"><a href="#fn81" id="fnref81">81</a></sup></p>
+<p>Dos ejemplos de 8 bits, ambos con representación correcta:</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Resultado</th>
+<th>Código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>25 × 3</code></td>
+<td>75</td>
+<td><code>01001011</code></td>
+</tr>
+<tr>
+<td><code>−22 × 3</code></td>
+<td>−66</td>
+<td><code>10111110</code></td>
+</tr>
+</tbody>
+</table>
+<p>El problema es que la multiplicación binaria se implementa dando el resultado en el doble de bits que los operandos: de n bits a 2n. Al extender el resultado a 2n bits, el Ca2 deja de cumplir la propiedad.</p>
+<p>Por eso se dice, no del todo exactamente, que el Ca2 mantiene la suma pero no la multiplicación.<sup class="footnote-ref"><a href="#fn82" id="fnref82">82</a></sup></p>
+<h3 id="el-vínculo-con-el-módulo">El vínculo con el módulo</h3>
+<p>Si N es positivo, <code>N = 0·2ⁿ + N</code>; si es negativo, <code>−N = −1·2ⁿ + N</code>. En ambos casos la representación coincide con el resto de dividir el número entre <code>2ⁿ</code>.</p>
+<p>La aritmética del resto mantiene la suma y el producto siempre que se tome el módulo de la operación, o sea que se queden con los n bits menos significativos.</p>
+<p>En la práctica eso se hace con la suma, pero no con la multiplicación, que se extiende a 2n bits.<sup class="footnote-ref"><a href="#fn83" id="fnref83">83</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"en la práctica no se conserva, aunque la teoría podría hacerse." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn84" id="fnref84">84</a></sup></p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>¿por qué se dice que el Ca2 "mantiene la suma pero no la multiplicación"? ¿Qué habría que hacer para que también conservara el producto?</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 1, ejercicio 5: reordenar la suma <code>0x7744 + 0x5499 + 0x6788 + 0xAB68 + 0x88BD + 0x9879</code> de 16 bits en Ca2 para que no haya overflow. Pista: pensá qué suma parcial puede salirse del rango según los signos de los sumandos. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Examen diciembre 2017, pregunta 4: reordenar una suma de varios números en Ca2 para evitar el overflow. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Examen febrero 2017, pregunta 2; Examen diciembre 2017, pregunta 4; Examen diciembre 2023, pregunta 1; Parcial 2026, pregunta 2 (la tabla del valor absoluto en Ca2 de 3 bits).</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn61" value="61"><p><code>NOTAS03</code> pág. 12, sec. 3.5.4. </p>
+</li><li class="footnote-item" id="fn62" value="62"><p>Clase 04 (2022) p002 (<code>00:05:04 – 00:10:06</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md</code>. </p>
+</li><li class="footnote-item" id="fn63" value="63"><p>Clase 03 (2022) p021 y p022 (<code>01:40:58 – 01:51:01</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_03_representacion_interna_datos_1.md</code>: el Ca2 se define como el Ca1 más uno, "siempre me quedo con los n bits". </p>
+</li><li class="footnote-item" id="fn64" value="64"><p>Clase 03 (2022) p022 (<code>01:46:01 – 01:51:01</code>). </p>
+</li><li class="footnote-item" id="fn65" value="65"><p><code>NOTAS03</code> pág. 14, sec. 3.5.4 ("el complemento a 2 de 22 es 234, el complemento a 2 de 117 es 139"). Comprobado en <code>VERIF03</code>: "complemento a 2 de 22 y de 117 en 8 bits (2^n - N)". </p>
+</li><li class="footnote-item" id="fn66" value="66"><p><code>NOTAS03</code> págs. 11–12, sec. 3.5.4 (ejemplo −70, comprobado en <code>VERIF03</code>); Clase 03 (2022) p021: "el complemento a 2 del complemento a 2 da la identidad". </p>
+</li><li class="footnote-item" id="fn67" value="67"><p>Clase 04 (2022) p002 (<code>00:05:04 – 00:10:06</code>). </p>
+</li><li class="footnote-item" id="fn68" value="68"><p><code>NOTAS03</code> pág. 12, sec. 3.5.4. </p>
+</li><li class="footnote-item" id="fn69" value="69"><p>Clase 04 (2022) p006 (<code>00:25:14 – 00:30:14</code>). </p>
+</li><li class="footnote-item" id="fn70" value="70"><p>Clase 04 (2022) p006 (<code>00:25:14 – 00:30:14</code>): "si estoy trabajando con enteros positivos y representando en binario, me va a interesar el carry [...] Me va a interesar el overflow". </p>
+</li><li class="footnote-item" id="fn71" value="71"><p><code>NOTAS03</code> pág. 12, sec. 3.5.4. </p>
+</li><li class="footnote-item" id="fn72" value="72"><p><code>NOTAS03</code> págs. 12–13, ejemplos 2 a 4. Cálculo comprobado en <code>VERIF03</code>: "Notas Ca2 ej. 2", "ej. 3" y "ej. 4", y "ERRATA Notas pág. 13, ejemplo 4". </p>
+</li><li class="footnote-item" id="fn73" value="73"><p><code>NOTAS03</code> pág. 13, sec. 3.5.4: "hay que verificar la existencia de acarreo en los dos bits más significativos". </p>
+</li><li class="footnote-item" id="fn74" value="74"><p>Expresión comprobada en <code>VERIF03</code>: "T1 d) V = c4 XOR c3 coincide con el overflow real en las 256 sumas de 4 bits". Los valores de <code>c8</code> y <code>c7</code> de la tabla se leen de las filas de acarreos de las Notas, págs. 12–13 (con la fila corregida del ejemplo 4). </p>
+</li><li class="footnote-item" id="fn75" value="75"><p><code>solExAC202312-2.pdf</code> pág. 1, en <code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2023/</code>. Valores en <code>VERIF03</code>: "Examen dic. 2023 P1 a)" y "b)". </p>
+</li><li class="footnote-item" id="fn76" value="76"><p><code>Practico01_2026.pdf</code>, ejercicio 6 (<code>Material_Curso/Temario/03_Representacion_interna_de_datos/</code>). </p>
+</li><li class="footnote-item" id="fn77" value="77"><p><code>Practico01_2026.pdf</code>, ejercicio 6 a); <code>VERIF03</code>: "P1 Ej. 6 a) 0x2977 + 0x5689". </p>
+</li><li class="footnote-item" id="fn78" value="78"><p><code>VERIF03</code>: "P1 Ej. 6 d) 0x5789 - 0x021F (como A + not B + 1)"; convención fijada en <code>plan_edicion_03.md</code> §5. </p>
+</li><li class="footnote-item" id="fn79" value="79"><p><code>Presentacion-practico2-2026.pdf</code> (<code>Material_Curso/Temario/03_Representacion_interna_de_datos/</code>), diapositiva "Asignaciones (2)". </p>
+</li><li class="footnote-item" id="fn80" value="80"><p><code>Presentacion-practico2-2026.pdf</code>, diapositiva "Asignaciones (2)". </p>
+</li><li class="footnote-item" id="fn81" value="81"><p><code>NOTAS03</code> pág. 13, sec. 3.5.4. </p>
+</li><li class="footnote-item" id="fn82" value="82"><p><code>NOTAS03</code> pág. 13, sec. 3.5.4. Productos comprobados en <code>VERIF03</code>: "Notas: 25·3 y -22·3 en 8 bits". </p>
+</li><li class="footnote-item" id="fn83" value="83"><p><code>NOTAS03</code> págs. 13–14, sec. 3.5.4. </p>
+</li><li class="footnote-item" id="fn84" value="84"><p>Clase 04 (2022) p002 (<code>00:05:04 – 00:10:06</code>). </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-6--decimal-y-bcd">6</a></div><h1 id="capítulo-6--decimal-y-bcd">Decimal y BCD</h1></header>
+<h2 id="cuando-no-se-puede-perder-precisión">Cuando no se puede perder precisión</h2>
+<p>La representación decimal se usa para sumar cantidades de muchos dígitos donde no se puede perder precisión, como en las aplicaciones comerciales.</p>
+<p>Tiene el largo que se quiera: se guarda internamente como un string con los dígitos de la expresión en base 10, y con el signo "−" al comienzo si es negativo.<sup class="footnote-ref"><a href="#fn85" id="fnref85">85</a></sup></p>
+<p>La codificación típica usa ASCII para los dígitos, el signo y el punto:</p>
+<table>
+<thead>
+<tr>
+<th>Carácter</th>
+<th>Código</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td><code>00110000</code></td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td><code>00110001</code></td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td><code>00111001</code></td>
+</tr>
+</tbody>
+</table>
+<p>El defecto es obvio: para los dígitos se usan 10 de los 256 códigos de 8 bits. Es muy ineficiente.<sup class="footnote-ref"><a href="#fn86" id="fnref86">86</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>Un dígito decimal necesita 4 bits, no 8. De ahí sale el decimal empaquetado.</p>
+</div>
+<h2 id="sumar-dígito-a-dígito">Sumar dígito a dígito</h2>
+<p>Los algoritmos son los de la suma a mano en decimal.<sup class="footnote-ref"><a href="#fn87" id="fnref87">87</a></sup></p>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p>Sumar dos números en representación decimal</p>
+<ol>
+<li>Alineá los strings con los finales enfrentados, y rellená con <code>0</code> a la izquierda el más corto.</li>
+<li>Recorré de derecha a izquierda. Obtené el valor de cada dígito a partir de su carácter: con ASCII, aplicá un AND con <code>0x0F</code> o restá el carácter <code>'0'</code>.</li>
+<li>Hacé la operación con cada pareja, considerando los signos. Si el resultado de una suma pasa de 9, restá 10 y acarreá 1. Si el de una resta es menor que cero, sumá 10 y acarreá −1.</li>
+<li>Al final, quitá los ceros a la izquierda del string resultado.</li>
+</ol>
+</div>
+<p>Cuando el número tiene parte fraccional (decimal con parte fraccional), se agrega el carácter "." y el algoritmo es análogo: se alinean los strings con los puntos decimales enfrentados y se rellena con <code>0</code> a la derecha y a la izquierda.<sup class="footnote-ref"><a href="#fn88" id="fnref88">88</a></sup></p>
+<h2 id="decimal-empaquetado-bcd">Decimal empaquetado (BCD)</h2>
+<p>En la representación decimal se emplean 8 bits por lugar cuando alcanzan 4. El <strong>decimal empaquetado</strong>, o <em>Packed BCD</em> (<em>Binary Coded Decimal</em>), codifica cada dígito con 4 bits, un <strong>nibble</strong>. Un nibble es un conjunto de 4 bits.<sup class="footnote-ref"><a href="#fn89" id="fnref89">89</a></sup></p>
+<p>Ejemplo de las Notas, el número 12345 positivo:</p>
+<pre class="cuenta">12345  =&gt;  0001 0010 0011 0100 0101 1100
+            1    2    3    4    5    +
+</pre>
+<p>El nibble más a la derecha es una marca de fin que además da el signo:</p>
+<figure><table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Hexa</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>1100</code></td>
+<td><code>C</code></td>
+<td>Fin de un número positivo</td>
+</tr>
+<tr>
+<td><code>1101</code></td>
+<td><code>D</code></td>
+<td>Fin de un número negativo</td>
+</tr>
+<tr>
+<td><code>1111</code></td>
+<td><code>F</code></td>
+<td>A veces se usa para el fin; sería sin signo, o sea positivo</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 13</span> el último nibble del BCD empaquetado</figcaption></figure>
+
+<p>Para operar se alinean los números y se suma dígito a dígito, teniendo en cuenta el signo. Los dígitos de un byte se obtienen con operaciones de máscara y desplazamiento, y se reconstruye el byte juntándolos.<sup class="footnote-ref"><a href="#fn90" id="fnref90">90</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Qué se quiere</th>
+<th>Operación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dígito del nibble inferior</td>
+<td>AND con <code>0x0F</code></td>
+</tr>
+<tr>
+<td>Dígito del nibble superior</td>
+<td>Desplazar 4 bits a la derecha (SHIFT)</td>
+</tr>
+<tr>
+<td>Armar el byte</td>
+<td>Desplazar 4 bits a la izquierda el dígito alto y hacer OR con el dígito bajo</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 14</span> cómo se separan y se vuelven a juntar los dos dígitos de un byte BCD</figcaption></figure>
+
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>BCD no es lo mismo que binario. El número 12345 en binario puro no se parece a <code>0001 0010 0011 0100 0101</code>: BCD usa solo diez de las dieciséis combinaciones de cada nibble. A cambio, cada dígito decimal se lee a simple vista en la tira.</p>
+</div>
+<div class="caja profundizar"><span class="etiqueta">Para profundizar</span>
+<p>El docente habla de por qué algunos números fraccionarios se pueden expresar de forma exacta y otros no. Su ejemplo es 1/3, que no es exacto en base 10 y sí en base 3.<sup class="footnote-ref"><a href="#fn91" id="fnref91">91</a></sup> Es el mismo problema que reaparece con el punto flotante (capítulo <a href="#capítulo-9--operaciones-en-flotante-y-pérdida-de-precisión">9</a>).</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 2, ejercicio 2: escribir <code>short sumaBCD(char num1, char num2)</code>, que suma dos enteros de hasta 2 dígitos, sin signo, en BCD empaquetado. Se resuelve con los operadores del capítulo <a href="#capítulo-11--representación-en-c">11</a>. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Examen febrero 2025, pregunta 1: la función <code>short2BCD</code>, en C. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>¿por qué en BCD empaquetado el 12345 ocupa 24 bits, y cuántos ocuparía en la representación decimal con ASCII?</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Examen febrero 2025, pregunta 1 (<code>short2BCD</code>).</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn85" value="85"><p><code>NOTAS03</code> pág. 14, sec. 3.5.5. </p>
+</li><li class="footnote-item" id="fn86" value="86"><p><code>NOTAS03</code> pág. 14, sec. 3.5.5. </p>
+</li><li class="footnote-item" id="fn87" value="87"><p><code>NOTAS03</code> págs. 14–15, sec. 3.5.5. </p>
+</li><li class="footnote-item" id="fn88" value="88"><p><code>NOTAS03</code> pág. 15, sec. 3.6.1. </p>
+</li><li class="footnote-item" id="fn89" value="89"><p><code>NOTAS03</code> pág. 15, sec. 3.5.6. </p>
+</li><li class="footnote-item" id="fn90" value="90"><p><code>NOTAS03</code> pág. 15, sec. 3.5.6. Codificación de 12345 comprobada en <code>VERIF03</code>: "Notas BCD empaquetado: 12345 positivo". </p>
+</li><li class="footnote-item" id="fn91" value="91"><p>Clase 04 (2022) p015 (<code>01:10:42 – 01:15:43</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md</code>: "el fraccional 1 tercio no es representable en forma exacta en base 10. Pero 1 tercio en base 3 se puede representar en forma exacta". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-7--punto-fijo">7</a></div><h1 id="capítulo-7--punto-fijo">Punto fijo</h1></header>
+<h2 id="la-coma-queda-en-un-lugar-fijo">La coma queda en un lugar fijo</h2>
+<p>Para representar números con parte fraccional se puede usar un número fijo de bits (por ejemplo 16, 32 o 64), asignando un cierto número de bits a la parte entera y el resto a la parte fraccional. La parte entera siempre ocupa los bits más significativos del código.<sup class="footnote-ref"><a href="#fn92" id="fnref92">92</a></sup></p>
+<p>La idea es aprovechar lo que ya sabés de enteros: se guarda como entero el número multiplicado por <code>2ᶠ</code>, siendo f la cantidad de bits dedicados a la parte fraccional.</p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>La representación de punto fijo de N es la representación en Ca2 del número N multiplicado por <code>2ᶠ</code>. Multiplicar por <code>2ᶠ</code> en binario es "correr la coma" f lugares a la derecha.<sup class="footnote-ref"><a href="#fn93" id="fnref93">93</a></sup></p>
+</div>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"yo opero con números fraccionales usando el mismo hardware del enteros." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn94" id="fnref94">94</a></sup></p>
+</div>
+<h2 id="cómo-se-obtiene-la-representación">Cómo se obtiene la representación</h2>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p>Representar un número en punto fijo de n bits con f fraccionarios</p>
+<ol>
+<li>Pasá el número a base 2 (parte entera y parte fraccional).</li>
+<li>Multiplicá por <code>2ᶠ</code>: corré la coma f lugares a la derecha.</li>
+<li>Quedate con la parte entera de lo que resulta.</li>
+<li>Completá con ceros a la izquierda hasta n bits.</li>
+<li>Si el número es negativo, hacé el Ca2 del resultado del paso 4.</li>
+</ol>
+</div>
+<p>Ejemplo de las Notas: pasar <code>15,25</code> a punto fijo de 10 bits, con 5 bits fraccionarios, o sea f = 5.<sup class="footnote-ref"><a href="#fn95" id="fnref95">95</a></sup></p>
+<pre class="cuenta">15,25(10) = 1111,01(2)
+1111,01 × 2^5  →  se corre la coma 5 lugares  →  111101000
+se completa con ceros a la izquierda hasta 10 bits  →  0111101000
+</pre>
+<p>Para el −15,25 basta con hacer el complemento a 2 del resultado anterior, y da <code>1000011000</code>.<sup class="footnote-ref"><a href="#fn96" id="fnref96">96</a></sup></p>
+<p>La Presentación del Práctico 1 resume el mismo procedimiento: convertir a base 2, multiplicar por <code>2ᶠ</code>, y completar con ceros a la izquierda hasta los bits que pide la letra.<sup class="footnote-ref"><a href="#fn97" id="fnref97">97</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p><code>n</code> es el total de bits y <code>f</code> los fraccionarios. La parte entera tiene <code>n − f</code> bits. Confundir <code>f</code> con <code>n − f</code> es el error más común en estos ejercicios.</p>
+</div>
+<h2 id="operar-en-punto-fijo">Operar en punto fijo</h2>
+<p>Sumar y restar se hace directamente con las representaciones, y el resultado es consistente. La multiplicación necesita una corrección: el resultado hay que dividirlo entre <code>2ᶠ</code>. En la división se hace al revés: se multiplica el resultado por <code>2ᶠ</code>.<sup class="footnote-ref"><a href="#fn98" id="fnref98">98</a></sup></p>
+<p>La razón de la corrección es la que sale de la definición: cada operando está multiplicado por <code>2ᶠ</code>. Al sumar, el resultado queda multiplicado por <code>2ᶠ</code>, que es lo que se quiere. Al multiplicar, queda multiplicado por <code>2ᶠ</code> dos veces.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Qué se hace con las representaciones</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Suma y resta</td>
+<td>Se operan directamente</td>
+<td>Ninguna</td>
+</tr>
+<tr>
+<td>Producto</td>
+<td>Se multiplican</td>
+<td>Dividir el resultado entre <code>2ᶠ</code></td>
+</tr>
+<tr>
+<td>División</td>
+<td>Se dividen</td>
+<td>Multiplicar el resultado por <code>2ᶠ</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 15</span> operaciones en punto fijo</figcaption></figure>
+
+<h2 id="rango-y-error">Rango y error</h2>
+<p>Dos límites, que son los que preguntan los problemas:</p>
+<ol>
+<li><strong>El rango se achica.</strong> El docente lo dice así: ya hay un rango limitado por los n bits de Ca2, y "además ahora le saco Q" (la cantidad de bits fraccionarios). La parte entera pierde f bits de rango.<sup class="footnote-ref"><a href="#fn99" id="fnref99">99</a></sup></li>
+<li><strong>Hay error de representación.</strong> Para representar N se multiplica por <code>2ᶠ</code> y se toma la parte entera. Lo que sobra a la derecha se pierde: no entran fracciones más chicas que el último bit fraccionario.<sup class="footnote-ref"><a href="#fn100" id="fnref100">100</a></sup></li>
+</ol>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Pero tiene la gran ventaja de usar aritmética entera, aritmética binaria entera." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn101" id="fnref101">101</a></sup></p>
+</div>
+<p>El docente destaca que esa ventaja es muy útil en aplicaciones embebidas y de control, con procesadores de poca potencia.</p>
+<p>Los números que sí son exactos son los que tienen una parte fraccional que termina en la base 2 dentro de los f bits. Por ejemplo el <code>15,25</code> de las Notas es exacto con f = 5 porque <code>0,25</code> se escribe <code>0,01</code> en binario.</p>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 1, ejercicio 7: con 16 bits y 6 fraccionarios, el mayor número representable; representar 5,125 y −8,75; interpretar <code>1100100011000000</code> con 8 bits fraccionarios. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>En el ejemplo de las Notas, ¿cuántos bits tiene la parte entera y cuántos la fraccional? ¿Por qué se multiplicó por <code>2⁵</code>?</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Parcial 2024, ejercicio 1 (suma de punto fijo en C con Z, V y N); Parcial 2016, pregunta 1 (la tira <code>1100100011000000</code> leída como punto fijo con 8 fraccionarios).</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn92" value="92"><p><code>NOTAS03</code> pág. 16, sec. 3.6.2. </p>
+</li><li class="footnote-item" id="fn93" value="93"><p><code>NOTAS03</code> pág. 16, sec. 3.6.2; Clase 04 (2022) p015 y p016 (<code>01:10:42 – 01:20:50</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md</code>: el docente define la representación como la parte entera de <code>2ᶠ·N</code>, en Ca2. (El docente usa la letra Q para la cantidad de bits fraccionarios.) </p>
+</li><li class="footnote-item" id="fn94" value="94"><p>Clase 04 (2022) p016 (<code>01:15:43 – 01:20:50</code>). </p>
+</li><li class="footnote-item" id="fn95" value="95"><p><code>NOTAS03</code> pág. 16, sec. 3.6.2. Comprobado en <code>VERIF03</code>: "Notas punto fijo: 15,25 en 10 bits con 5 fraccionarios = 0111101000". </p>
+</li><li class="footnote-item" id="fn96" value="96"><p><code>NOTAS03</code> pág. 16, sec. 3.6.2. Comprobado en <code>VERIF03</code>: "Notas punto fijo: -15,25 (complemento a 2) = 1000011000". </p>
+</li><li class="footnote-item" id="fn97" value="97"><p><code>Presentacion-practico1.pdf</code> (<code>Material_Curso/Temario/03_Representacion_interna_de_datos/</code>), diapositiva "Representación Punto fijo". </p>
+</li><li class="footnote-item" id="fn98" value="98"><p><code>NOTAS03</code> pág. 16, sec. 3.6.2.1. </p>
+</li><li class="footnote-item" id="fn99" value="99"><p>Clase 04 (2022) p016 (<code>01:15:43 – 01:20:50</code>): "el inconveniente que tiene esta representación es que es limitada en rango". </p>
+</li><li class="footnote-item" id="fn100" value="100"><p>Clase 04 (2022) p016: "yo me voy a quedar solamente con la parte entera de esto"; la consecuencia sobre el error es de esta edición. </p>
+</li><li class="footnote-item" id="fn101" value="101"><p>Clase 04 (2022) p016 (<code>01:15:43 – 01:20:50</code>). </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-8--punto-flotante-ieee-754">8</a></div><h1 id="capítulo-8--punto-flotante-ieee-754">Punto flotante IEEE 754</h1></header>
+<h2 id="de-la-notación-científica-a-la-computadora">De la notación científica a la computadora</h2>
+<p>El punto flotante es la notación científica llevada a la computadora. Todas las arquitecturas usaron representaciones para números reales basadas en la misma fórmula:<sup class="footnote-ref"><a href="#fn102" id="fnref102">102</a></sup></p>
+<pre class="cuenta" style="font-size: 10.5pt">N = (−1)^s · b^e · M
+
+s: signo     e: exponente     M: mantisa     b: base de representación
+</pre>
+<p>Las bases usadas fueron normalmente 10 y 2. Como esta forma es ambigua (un mismo número tiene varias representaciones), se usa una versión restringida, la <strong>normalizada</strong>: el bit más significativo de la mantisa es distinto de cero, o lo que es equivalente, la mantisa es máxima.<sup class="footnote-ref"><a href="#fn103" id="fnref103">103</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>El punto flotante guarda tres cosas, el signo, el exponente y la mantisa. La coma "flota" porque el exponente dice dónde está.</p>
+</div>
+<h2 id="el-estándar-ieee-754">El estándar IEEE 754</h2>
+<p>Para poder intercambiar números en punto flotante entre arquitecturas distintas se creó el estándar IEEE 754, que define el formato y las operaciones. Usa base 2 y mantisa normalizada de la forma <code>1,F</code>. Guarda tres campos:<sup class="footnote-ref"><a href="#fn104" id="fnref104">104</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué guarda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S</code></td>
+<td>El signo (0 es positivo, 1 es negativo)</td>
+</tr>
+<tr>
+<td><code>E</code></td>
+<td>El exponente, codificado en desplazamiento</td>
+</tr>
+<tr>
+<td><code>F</code></td>
+<td>La parte fraccional de la mantisa, lo que está después de la coma binaria, en binario</td>
+</tr>
+</tbody>
+</table>
+<figure><table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>S (bits)</th>
+<th>E (bits)</th>
+<th>F (bits)</th>
+<th>Total (bytes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Media (la del curso)</td>
+<td>1</td>
+<td>5</td>
+<td>10</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Simple</td>
+<td>1</td>
+<td>8</td>
+<td>23</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Doble</td>
+<td>1</td>
+<td>11</td>
+<td>52</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Extendida</td>
+<td>1</td>
+<td>15</td>
+<td>64</td>
+<td>10</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 16</span> formatos del estándar y la media precisión que usa el curso</figcaption></figure>
+
+<p>La precisión extendida se usa para resultados intermedios de las operaciones, no para almacenamiento permanente. La media precisión no se usa en la práctica: es del curso, y sirve para que las cuentas a mano sean más cortas.<sup class="footnote-ref"><a href="#fn105" id="fnref105">105</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Nosotros en el curso en su momento, desde el año 89 más o menos, agregamos la media que es 5 10 para un total de 16." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn106" id="fnref106">106</a></sup></p>
+</div>
+<p>El docente agrega que la versión de 2008 del estándar incorporó ese mismo formato (1, 5 y 10).</p>
+<p>En el formato de doble precisión las Notas muestran la tira numerada de 63 a 0: el bit 63 es el signo, los bits 62 a 52 son el exponente (11 bits) y los bits 51 a 0 son la mantisa (52 bits).<sup class="footnote-ref"><a href="#fn107" id="fnref107">107</a></sup></p>
+<h2 id="el-1-implícito-y-el-exponente-en-desplazamiento">El 1 implícito y el exponente en desplazamiento</h2>
+<p>Todos los números normalizados tienen un 1 en el bit más significativo de la mantisa, así que no hace falta guardarlo. El estándar define una representación que omite ese bit: un 1 implícito, una coma implícita y después la parte fraccional.<sup class="footnote-ref"><a href="#fn108" id="fnref108">108</a></sup></p>
+<p>El exponente se guarda en desplazamiento. Si <code>e</code> es el exponente real y <code>E</code> el campo guardado, entonces <code>E = e + d</code>.</p>
+<figure><table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Desplazamiento <code>d</code></th>
+<th>Valor del número normalizado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple</td>
+<td>127</td>
+<td><code>(−1)^S · 1,F · 2^(E − 127)</code></td>
+</tr>
+<tr>
+<td>Doble</td>
+<td>1023</td>
+<td><code>(−1)^S · 1,F · 2^(E − 1023)</code></td>
+</tr>
+<tr>
+<td>Media</td>
+<td>15</td>
+<td><code>(−1)^S · 1,F · 2^(E − 15)</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 17</span> el desplazamiento de cada formato</figcaption></figure>
+
+<p>El 127 y el 1023 están en las Notas. El 15 de la media sale de la regla <code>d = 2ⁿ⁻¹ − 1</code> con n = 5 bits de exponente, que usa el docente en el video del Práctico 1, ejercicio 10.<sup class="footnote-ref"><a href="#fn109" id="fnref109">109</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>Las Notas imprimen la fórmula como <code>N = (−1)^s · 2^(e+127) · (1,F)</code>. Hay que leerla con <code>E = e + 127</code>, el campo guardado, o sea <code>2^(E−127)</code> como en la tabla de arriba. El exponente real es <code>E − 127</code>.<sup class="footnote-ref"><a href="#fn110" id="fnref110">110</a></sup></p>
+</div>
+<h3 id="por-qué-desplazamiento-para-el-exponente">Por qué desplazamiento para el exponente</h3>
+<p>El desplazamiento conserva el orden de los códigos. Como en la tira el exponente va antes que la fracción, comparar dos números positivos se reduce a comparar sus códigos como naturales, sin hacer ningún algoritmo.</p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Mucho más sencillo, comparando directamente los códigos binarios sin el bit más significativo." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn111" id="fnref111">111</a></sup></p>
+</div>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>El desplazamiento conserva el orden (capítulo <a href="#capítulo-4--enteros-con-signo">4</a>), y la parte fraccional, al ser <code>1,F</code>, también compara bien. Por eso un número IEEE se compara sin decodificarlo.</p>
+</div>
+<h2 id="las-cinco-clases-de-valores">Las cinco clases de valores</h2>
+<p>El conjunto de valores se divide en cero, normalizados, desnormalizados, infinitos y NaN (<em>Not a Number</em>: la raíz cuadrada de un número negativo, por ejemplo). Las clases se distinguen por el campo <code>E</code>, modificado por el campo <code>F</code>.<sup class="footnote-ref"><a href="#fn112" id="fnref112">112</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Clase</th>
+<th><code>E</code> (exponente)</th>
+<th><code>F</code> (fracción)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normalizados</td>
+<td>Entre <code>00…0</code> y <code>11…1</code>, sin incluirlos</td>
+<td>Cualquier combinación</td>
+</tr>
+<tr>
+<td>Desnormalizados</td>
+<td><code>00…0</code></td>
+<td>Distinta de 0</td>
+</tr>
+<tr>
+<td>Cero</td>
+<td><code>00…0</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Infinito</td>
+<td><code>11…1</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>NaN</td>
+<td><code>11…1</code></td>
+<td>Distinta de 0</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 18</span> clases de valores según <code>E</code> y <code>F</code></figcaption></figure>
+
+<pre class="mermaid">flowchart TD
+    A["Mirar el campo E"] --&gt; B{{"E"}}
+    B --&gt;|"todos ceros"| C{{"F"}}
+    B --&gt;|"todos unos"| D{{"F"}}
+    B --&gt;|"en el medio"| N["Normalizado:&lt;br/&gt;1,F · 2^(E − d)"]
+    C --&gt;|"F = 0"| Z["Cero"]
+    C --&gt;|"F ≠ 0"| DN["Desnormalizado:&lt;br/&gt;0,F · 2^(1 − d)"]
+    D --&gt;|"F = 0"| I["Infinito"]
+    D --&gt;|"F ≠ 0"| NA["NaN"]
+</pre>
+<h3 id="desnormalizados">Desnormalizados</h3>
+<p>Sirven para operar con números menores que el menor normalizado representable. Asumen un 0 implícito en lugar del 1 implícito. En simple precisión representan:<sup class="footnote-ref"><a href="#fn113" id="fnref113">113</a></sup></p>
+<pre class="cuenta">(−1)^S · 2^(−126) · (0,F)
+</pre>
+<p>El exponente coincide con el del normalizado más negativo. La Presentación del Práctico 1 lo escribe en general como <code>(−1)^s · 0,F · 2^(−desp + 1)</code>.<sup class="footnote-ref"><a href="#fn114" id="fnref114">114</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"la idea no es trabajar con números desnormalizados. Pero sí admitir que una operación te pueda dar un número de este tipo." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn115" id="fnref115">115</a></sup></p>
+</div>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El campo <code>E</code> de un desnormalizado es <code>00…0</code>, pero su exponente real no es <code>0 − d</code>: es <code>1 − d</code> (en simple, −126). Si lo olvidás, los desnormalizados te dan la mitad del valor correcto.</p>
+</div>
+<h2 id="codificar-paso-a-paso-118625-en-simple-precisión">Codificar paso a paso: −118,625 en simple precisión</h2>
+<p>El ejemplo de las Notas pasa un decimal a punto flotante normalizado.<sup class="footnote-ref"><a href="#fn116" id="fnref116">116</a></sup></p>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p></p>
+<ol>
+<li>Signo: el número es negativo, así que <code>S = 1</code>.</li>
+<li>Pasá el número sin signo a base 2: <code>118,625</code> es <code>1110110,101</code>.</li>
+<li>Normalizá, moviendo la coma hasta dejar un solo dígito a la izquierda: <code>1110110,101 = 1,110110101 × 2⁶</code>.</li>
+<li><code>F</code> es la parte a la derecha de la coma, rellenada con ceros a la derecha hasta los 23 bits: <code>11011010100000000000000</code>.</li>
+<li>Exponente: <code>e = 6</code>, y <code>E = 6 + 127 = 133</code>, que en binario es <code>10000101</code>.</li>
+</ol>
+</div>
+<pre class="cuenta">S   E          F
+1   10000101   11011010100000000000000
+</pre>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>Si la fracción tiene más bits de los que entran en <code>F</code>, en este curso se corta (se descartan los bits que sobran). Es la convención del docente. El estándar IEEE usa por defecto el redondeo al más cercano, y a veces el resultado difiere en el último bit (capítulo <a href="#capítulo-9--operaciones-en-flotante-y-pérdida-de-precisión">9</a>).</p>
+</div>
+<h2 id="otro-ejemplo-128-y-2¹⁷-en-media-precisión">Otro ejemplo: −128 y 2⁻¹⁷ en media precisión</h2>
+<p>El Parcial 2023, pregunta 4, pide −128 y 2⁻¹⁷ en media precisión, con 1 bit de signo, 5 de exponente y 10 de fracción.<sup class="footnote-ref"><a href="#fn117" id="fnref117">117</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Número</th>
+<th>Pasos</th>
+<th>Representación <code>S E F</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−128</td>
+<td><code>S = 1</code>; <code>128 = 1,0 × 2⁷</code>; <code>E = 7 + 15 = 22 = 10110</code>; <code>F = 0000000000</code></td>
+<td><code>1 10110 0000000000</code> (normalizado)</td>
+</tr>
+<tr>
+<td>2⁻¹⁷</td>
+<td>Es menor que el menor normalizado, que es <code>2⁻¹⁴</code>. Se escribe <code>0,001 × 2⁻¹⁴</code>; <code>E = 00000</code>; <code>F = 0010000000</code></td>
+<td><code>0 00000 0010000000</code> (desnormalizado)</td>
+</tr>
+</tbody>
+</table>
+<p>El menor normalizado de la media es <code>2⁻¹⁴</code> por la fórmula de la Presentación, <code>2^(−desp + 1)</code> con <code>desp = 15</code>. Los dos resultados coinciden con los de la verificación del módulo.<sup class="footnote-ref"><a href="#fn118" id="fnref118">118</a></sup></p>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Taller 2, ejercicio 1 a): pasar 8, 10,5625, −17,125 y 0,03125 × 2⁻¹²¹ a IEEE de simple precisión. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Taller 2, ejercicio 1 c) y d), y Práctico 1, ejercicio 11: el mayor y el menor normalizado y desnormalizado de simple precisión; qué se gana al agregar bits al exponente o a la mantisa. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 1, ejercicio 9: representar <code>23 × 2²⁴</code>, <code>23 × 2⁻²⁴</code>, <code>1049318</code> y <code>104891</code> con 4 bits de exponente y 20 de mantisa, y con 8 bits de exponente y 10 de mantisa. Hay números que no entran, otros que quedan desnormalizados y otros inexactos. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 1, teóricas (b) y (c): por qué se usa desplazamiento para el exponente, y ventajas y desventajas de los desnormalizados. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>¿qué valor tiene <code>E</code> en un número normalizado de simple precisión con exponente real 6? ¿Y en un infinito? ¿Y en un desnormalizado?</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Parcial 2023, pregunta 4; Parcial 2025, pregunta 1; Examen julio 2015, pregunta 2 (clasificar números de media precisión); Examen febrero 2023, pregunta 1 (el mínimo 2ⁱ); Examen diciembre 2022, pregunta 1 (comparar números IEEE).</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn102" value="102"><p><code>NOTAS03</code> pág. 16, sec. 3.6.3. </p>
+</li><li class="footnote-item" id="fn103" value="103"><p><code>NOTAS03</code> pág. 16, sec. 3.6.3. </p>
+</li><li class="footnote-item" id="fn104" value="104"><p><code>NOTAS03</code> págs. 16–17, sec. 3.6.3.1. </p>
+</li><li class="footnote-item" id="fn105" value="105"><p><code>NOTAS03</code> pág. 17, sec. 3.6.3.1 (tabla de formatos, "Precisión Extendida" y "Media Precisión"). </p>
+</li><li class="footnote-item" id="fn106" value="106"><p>Clase 04 (2022) p019 (<code>01:30:55 – 01:35:57</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md</code>. La versión de 2008 se menciona en el mismo bloque. </p>
+</li><li class="footnote-item" id="fn107" value="107"><p><code>NOTAS03</code> pág. 17, figura "Los números se almacenan de la siguiente forma" (formato de 64 bits). </p>
+</li><li class="footnote-item" id="fn108" value="108"><p><code>NOTAS03</code> pág. 17, sec. 3.6.3.1. </p>
+</li><li class="footnote-item" id="fn109" value="109"><p><code>NOTAS03</code> pág. 17 (127 y 1023); <code>Material_Curso/OpenFING/Practico_2020/2020_practico_01_ej10.md</code> p002 (<code>00:05:02 – 00:10:05</code>): "el valor utilizado para el desplazamiento es D igual 2 a la n-1 menos 1. Siendo n el número de dígitos para el exponente"; la cuenta con n = 5 da 15 en el mismo bloque. </p>
+</li><li class="footnote-item" id="fn110" value="110"><p><code>NOTAS03</code> pág. 17, sec. 3.6.3.1. Corrección fijada en <code>plan_edicion_03.md</code> §4. El mismo cálculo con E = e + 127 se ve en el ejemplo de la pág. 19 (6 + 127 = 133). </p>
+</li><li class="footnote-item" id="fn111" value="111"><p>Clase 04 (2022) p028 (<code>02:16:29 – 02:21:33</code>). </p>
+</li><li class="footnote-item" id="fn112" value="112"><p><code>NOTAS03</code> págs. 17–18, sec. 3.6.3.1 (tabla de clases en la pág. 18; en la tabla impresa la columna <code>F</code> lleva "≠ 0" en desnormalizados y NaN). </p>
+</li><li class="footnote-item" id="fn113" value="113"><p><code>NOTAS03</code> pág. 18, sec. 3.6.3.1. </p>
+</li><li class="footnote-item" id="fn114" value="114"><p><code>Presentacion-practico1.pdf</code>, diapositiva "IEEE 754 de punto flotante". </p>
+</li><li class="footnote-item" id="fn115" value="115"><p>Clase 04 (2022) p020 (<code>01:35:57 – 01:40:50</code>). </p>
+</li><li class="footnote-item" id="fn116" value="116"><p><code>NOTAS03</code> págs. 18–19, sec. 3.6.3.3. Comprobado en <code>VERIF03</code>: "Notas IEEE: -118,625 en simple". </p>
+</li><li class="footnote-item" id="fn117" value="117"><p><code>solParcial2023.pdf</code> págs. 1 (letra) y 4 (solución), en <code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/</code>. Letra resumida según <code>plan_edicion_03.md</code> §7. </p>
+</li><li class="footnote-item" id="fn118" value="118"><p><code>VERIF03</code>: "Parcial 2023 P4: -128 en media" y "Parcial 2023 P4: 2^-17 en media". Fórmula del desnormalizado: <code>Presentacion-practico1.pdf</code>. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-9--operaciones-en-flotante-y-pérdida-de-precisión">9</a></div><h1 id="capítulo-9--operaciones-en-flotante-y-pérdida-de-precisión">Operaciones en flotante y pérdida de precisión</h1></header>
+<h2 id="los-algoritmos">Los algoritmos</h2>
+<p>Las operaciones en punto flotante se realizan con algoritmos especializados para la representación.<sup class="footnote-ref"><a href="#fn119" id="fnref119">119</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Suma</th>
+<th>Multiplicación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Alinear los exponentes, llevando el menor al mayor y adecuando la mantisa (con el 1 omitido en cuenta)</td>
+<td>1. Determinar el signo según los signos de los operandos</td>
+</tr>
+<tr>
+<td>2. Sumar las mantisas teniendo en cuenta los signos</td>
+<td>2. Sumar los exponentes</td>
+</tr>
+<tr>
+<td>3. Normalizar, acomodando mantisa y exponente si corresponde</td>
+<td>3. Multiplicar las mantisas</td>
+</tr>
+<tr>
+<td></td>
+<td>4. Normalizar, acomodando mantisa y exponente si corresponde</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 19</span> los algoritmos de las Notas</figcaption></figure>
+
+<p>En el video del Práctico 1, ejercicio 10, el docente explica la división con la misma lógica: al dividir se restan los exponentes y se dividen las mantisas. Con la suma, conviene llevar el número de exponente menor al exponente mayor, porque así el resultado queda ya normalizado.<sup class="footnote-ref"><a href="#fn120" id="fnref120">120</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>En la suma lo que se alinea son los exponentes y lo que se corre es la mantisa del número menor. En el producto no se alinea nada: los exponentes se suman. En la división se restan.</p>
+</div>
+<p>Los resultados finales de una operación se deben normalizar siempre que se pueda.<sup class="footnote-ref"><a href="#fn121" id="fnref121">121</a></sup></p>
+<h2 id="sumar-práctico-1-ejercicio-8">Sumar: Práctico 1, ejercicio 8</h2>
+<p>La letra pide sumar <code>3EE00000h</code> y <code>3D800000h</code>, en IEEE de simple precisión, y expresar el resultado normalizado en hexadecimal.<sup class="footnote-ref"><a href="#fn122" id="fnref122">122</a></sup></p>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p></p>
+<ol>
+<li>Decodificá cada tira en <code>S</code>, <code>E</code> y <code>F</code>.</li>
+<li>Alineá: llevá el menor exponente al mayor, corriendo la mantisa a la derecha.</li>
+<li>Sumá las mantisas (con el 1 implícito escrito).</li>
+<li>Normalizá y recalculá <code>E</code>.</li>
+</ol>
+</div>
+<figure><table>
+<thead>
+<tr>
+<th>Tira</th>
+<th><code>S</code></th>
+<th><code>E</code></th>
+<th><code>F</code></th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3EE00000</code></td>
+<td>0</td>
+<td><code>01111101</code> (125)</td>
+<td><code>11</code> seguido de ceros</td>
+<td><code>1,11 × 2⁻²</code> = 7/16</td>
+</tr>
+<tr>
+<td><code>3D800000</code></td>
+<td>0</td>
+<td><code>01111011</code> (123)</td>
+<td>todo ceros</td>
+<td><code>1,0 × 2⁻⁴</code> = 1/16</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 20</span> los dos sumandos del ejercicio 8 en simple precisión</figcaption></figure>
+
+<p>El exponente menor es −4, y hay que llevarlo a −2: la mantisa se corre 2 lugares a la derecha, y <code>1,0</code> pasa a <code>0,01</code>.</p>
+<pre class="cuenta">   1,11  × 2^-2
++  0,01  × 2^-2          (el segundo, corrido dos lugares)
+  -------------
+  10,00  × 2^-2          →  normalizado:  1,0 × 2^-1
+</pre>
+<p>El exponente real es −1, así que <code>E = −1 + 127 = 126 = 01111110</code>, y <code>F</code> es todo ceros. La tira <code>0 01111110 00…0</code> en hexa es <code>3F000000</code>, que vale 1/2: justo 7/16 + 1/16.<sup class="footnote-ref"><a href="#fn123" id="fnref123">123</a></sup></p>
+<h2 id="multiplicar-y-dividir-práctico-1-ejercicio-10">Multiplicar y dividir: Práctico 1, ejercicio 10</h2>
+<p>El ejercicio pide representar <code>67 × 2⁻⁷</code> y <code>37 × 2⁷</code> en punto flotante de 16 bits (1 de signo, 5 de exponente y 10 de mantisa), sumarlos y dividir el primero entre el segundo. El video de 2020 lo resuelve. La primera parte es codificar.<sup class="footnote-ref"><a href="#fn124" id="fnref124">124</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Número</th>
+<th>Binario normalizado</th>
+<th>Exponente <code>e</code></th>
+<th><code>E = e + 15</code></th>
+<th><code>S E F</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>67 × 2⁻⁷</code></td>
+<td><code>1,000011 × 2⁶ × 2⁻⁷</code></td>
+<td>−1</td>
+<td>14 = <code>01110</code></td>
+<td><code>0 01110 0000110000</code></td>
+</tr>
+<tr>
+<td><code>37 × 2⁷</code></td>
+<td><code>1,00101 × 2⁵ × 2⁷</code></td>
+<td>12</td>
+<td>27 = <code>11011</code></td>
+<td><code>0 11011 0010100000</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 21</span> codificación de los dos números del ejercicio 10 (media precisión, <code>d = 15</code>)</figcaption></figure>
+
+<p>Para la <strong>división</strong> el docente resta los exponentes y divide las mantisas: el signo es positivo porque ambos lo son, el exponente da <code>−1 − 12 = −13</code>, que en el campo es <code>−13 + 15 = 2</code>.</p>
+<p>Después divide <code>1,000011</code> entre <code>1,00101</code> en binario, calculando solo los dígitos que entran en la mantisa. El cociente es menor que 1, así que hay que normalizarlo corriendo la coma un lugar, y el exponente baja en uno: el campo <code>E</code> queda en <code>1</code>.<sup class="footnote-ref"><a href="#fn125" id="fnref125">125</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"la detención se realiza cuando tengo todos los dígitos correspondientes para la representación en la mantiza." — Práctico 1, ej. 10 (OpenFING 2020)<sup class="footnote-ref"><a href="#fn126" id="fnref126">126</a></sup></p>
+</div>
+<p>El resultado es <code>0 00001 1100111110</code>.<sup class="footnote-ref"><a href="#fn127" id="fnref127">127</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>Al dividir, mirá cuántos dígitos pide la mantisa y calculá uno más para poder normalizar. Es el criterio de parada que ya viste en el módulo 01.</p>
+</div>
+<h2 id="la-pérdida-de-precisión">La pérdida de precisión</h2>
+<p>El conjunto de números que se pueden representar no es continuo: tiene "huecos" importantes. Por eso, en una suma puede pasar que el resultado coincida con el mayor de los operandos.</p>
+<p>Es fácil de ver: si hay que correr tantos bits a la derecha para alinear los exponentes que el bit más significativo de la mantisa menor pasa a ser menos significativo que el último bit de la otra, al sumar y tomar los bits más significativos solo se consideran los bits de la mantisa del número mayor.<sup class="footnote-ref"><a href="#fn128" id="fnref128">128</a></sup></p>
+<p>Es lo que pasa en la suma del ejercicio 10: los exponentes son −1 y 12, y la distancia entre ellos es 13. La mantisa del primer número tendría que correrse 13 lugares, pero la representación solo tiene 10 bits para la mantisa.</p>
+<p>Se pierden todos sus dígitos y el resultado de la suma es igual al segundo número.</p>
+<figure><table>
+<thead>
+<tr>
+<th></th>
+<th><code>S E F</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>n1 = <code>67 × 2⁻⁷</code></td>
+<td><code>0 01110 0000110000</code></td>
+</tr>
+<tr>
+<td>n2 = <code>37 × 2⁷</code></td>
+<td><code>0 11011 0010100000</code></td>
+</tr>
+<tr>
+<td>n1 + n2</td>
+<td><code>0 11011 0010100000</code> (igual a n2)</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 22</span> la suma del ejercicio 10</figcaption></figure>
+
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"la representación de punto flotante de x más y es igual a la representación de punto flotante de X siempre que X sea mucho menor que Y." — Práctico 1, ej. 10 (OpenFING 2020)<sup class="footnote-ref"><a href="#fn129" id="fnref129">129</a></sup></p>
+</div>
+<p>El docente le pone nombre al fenómeno, <em>shift out</em>, aclara que su formalización (con el épsilon de la máquina) no es parte del curso, y agrega que ocurre cuando se suma un número muy grande con uno muy pequeño: la operación queda fuera de la precisión del sistema de representación.</p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>La suma de punto flotante no es una suma "exacta con redondeo al final". Si los órdenes de magnitud son muy distintos, el sumando chico desaparece.</p>
+</div>
+<h2 id="error-de-representación">Error de representación</h2>
+<p>Cuando un número no entra exacto en los bits de <code>F</code>, se pierde información y aparece un error de representación. Con la mantisa <code>1,F</code>, los números normalizados entre <code>2ᵏ</code> y <code>2ᵏ⁺¹</code> están separados por pasos iguales, de tamaño <code>2^(k−23)</code> en simple precisión, por los 23 bits de <code>F</code>.</p>
+<p>Ese paso es lo máximo que se puede equivocar al cortar.<sup class="footnote-ref"><a href="#fn130" id="fnref130">130</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>El error absoluto máximo crece con la magnitud del número: cerca de 0 los "huecos" son diminutos y para números grandes son enormes.</p>
+</div>
+<p>Con la convención del curso, que corta la mantisa, el error es menor que un paso. Con el redondeo al más cercano, que es el valor por defecto del estándar, es a lo sumo medio paso.<sup class="footnote-ref"><a href="#fn131" id="fnref131">131</a></sup></p>
+<h3 id="un-ejemplo-con-su-error-13-en-simple-precisión">Un ejemplo con su error: 1/3 en simple precisión</h3>
+<p>El Parcial 2020, pregunta 1, pide la fracción 1/3 en IEEE de simple precisión y su error de representación. Como <code>1/3 = 0,010101… = 1,0101… × 2⁻²</code>, resulta:<sup class="footnote-ref"><a href="#fn132" id="fnref132">132</a></sup></p>
+<pre class="cuenta">S = 0
+E = −2 + 127 = 125 = 01111101
+F = 01010101010101010101010          (23 bits, cortando)
+</pre>
+<figure><table>
+<thead>
+<tr>
+<th>Cómo se pasa a 23 bits</th>
+<th><code>F</code></th>
+<th>Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cortando (convención del curso)</td>
+<td><code>01010101010101010101010</code></td>
+<td><code>⅔ · 2⁻²⁵</code></td>
+</tr>
+<tr>
+<td>Redondeando al más cercano</td>
+<td><code>01010101010101010101011</code></td>
+<td><code>⅓ · 2⁻²⁵</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 23</span> el error de 1/3 según se corte o se redondee</figcaption></figure>
+
+<p>En los dos casos el error es menor que <code>2⁻²⁵</code>, y esa es la cota que pide la pregunta.</p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La solución oficial escribe la mantisa cortada (<code>…10</code>) pero da como error exacto <code>⅓ · 2⁻²⁵</code>, que es el error de la mantisa redondeada (<code>…11</code>). Con la mantisa cortada el error es <code>⅔ · 2⁻²⁵</code>. La cota <code>&lt; 2⁻²⁵</code> vale en ambos casos.<sup class="footnote-ref"><a href="#fn133" id="fnref133">133</a></sup></p>
+</div>
+<h3 id="cuando-cortar-o-redondear-cambia-el-resultado">Cuando cortar o redondear cambia el resultado</h3>
+<p>El Examen febrero 2026, pregunta 2, suma en IEEE de simple precisión dos números: <code>1,0000001b × 2⁻¹²⁶</code> (un normalizado en el límite inferior) y <code>−1,1111111b × 2⁻¹</code>. Los codifica así: el primero es <code>0 00000001 00000010000000000000000</code> y el segundo <code>1 01111110 11111110000000000000000</code>.</p>
+<p>En la suma, si el resultado exacto se corta, la mantisa queda <code>11111101111111111111111</code>; si se redondea, queda <code>11111110000000000000000</code>, o sea el segundo sumando.<sup class="footnote-ref"><a href="#fn134" id="fnref134">134</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>La solución oficial redondea ("Redondear y truncar") y llega al segundo sumando. Si se corta sin redondear, la mantisa es <code>11111101111111111111111</code>. Además, omite el signo menos en "1,1111111·2⁻¹", aunque su codificación sí tiene <code>S = 1</code>. En el examen, justificá qué convención usás.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Parcial 2026, pregunta 1: media precisión, <code>9,75 + 1,375</code>. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Taller 2, ejercicio 1 b): sumar y multiplicar en punto flotante <code>10,5625</code> y <code>−17,125</code>. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 1, teórica (d): indicar cotas superiores del error de representación en simple precisión en los rangos <code>[0, 1]</code>, <code>[2, 4]</code>, <code>[128, 256]</code> y <code>[2²⁰, 2²¹]</code>. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>¿por qué desaparece un sumando cuando los exponentes son muy distintos? ¿Qué pasa con la mantisa del número menor si hay que correrla 13 lugares y la representación solo guarda 10 bits?</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Parcial 2026, pregunta 1; Parcial 2025, pregunta 1; Parcial 2020, pregunta 1; Examen febrero 2026, pregunta 2.</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn119" value="119"><p><code>NOTAS03</code> pág. 18, sec. 3.6.3.2. </p>
+</li><li class="footnote-item" id="fn120" value="120"><p><code>Material_Curso/OpenFING/Practico_2020/2020_practico_01_ej10.md</code> p004 y p005 (<code>00:15:09 – 00:25:20</code>): "La opción más conveniente es llevar al exponente mayor porque el número ya me quedará normalizado"; en p005, "División de potencias de igual base se restan los exponentes". </p>
+</li><li class="footnote-item" id="fn121" value="121"><p><code>NOTAS03</code> pág. 18, sec. 3.6.3.3. </p>
+</li><li class="footnote-item" id="fn122" value="122"><p><code>Practico01_2026.pdf</code>, ejercicio 8 (<code>Material_Curso/Temario/03_Representacion_interna_de_datos/</code>). </p>
+</li><li class="footnote-item" id="fn123" value="123"><p>Valores 7/16, 1/16 y <code>3F000000</code> en <code>VERIF03</code>: "P1 Ej. 8: 3EE00000h y 3D800000h" y "suma = 3F000000". Los campos <code>S</code>, <code>E</code> y <code>F</code> y la alineación se decodificaron a mano a partir de las tiras hexa y coinciden con esos valores. </p>
+</li><li class="footnote-item" id="fn124" value="124"><p><code>Practico01_2026.pdf</code>, ejercicio 10; <code>Material_Curso/OpenFING/Practico_2020/2020_practico_01_ej10.md</code> p001 a p003 (<code>00:00:00 – 00:15:05</code>). En el video el ejercicio se anuncia como "ejercicio 1 del práctico 2", numeración de 2020. </p>
+</li><li class="footnote-item" id="fn125" value="125"><p><code>Material_Curso/OpenFING/Practico_2020/2020_practico_01_ej10.md</code> p006 a p008 (<code>00:25:20 – 00:40:29</code>). </p>
+</li><li class="footnote-item" id="fn126" value="126"><p><code>2020_practico_01_ej10.md</code> p008 (<code>00:35:25 – 00:40:29</code>). </p>
+</li><li class="footnote-item" id="fn127" value="127"><p><code>VERIF03</code>: "P1 Ej. 10: 67×2^-7", "37×2^7" y "n1 / n2 (cortando)", este último coincide con el video; el redondeo al más cercano da la misma tira. </p>
+</li><li class="footnote-item" id="fn128" value="128"><p><code>NOTAS03</code> pág. 19, sec. 3.6.3.4. </p>
+</li><li class="footnote-item" id="fn129" value="129"><p><code>2020_practico_01_ej10.md</code> p005 (<code>00:20:14 – 00:25:20</code>). La suma comprobada en <code>VERIF03</code>: "P1 Ej. 10: suma (shift out, cortando)" y "n1 + n2 da la representación de n2". </p>
+</li><li class="footnote-item" id="fn130" value="130"><p><code>NOTAS03</code> pág. 19, sec. 3.6.3.4 ("huecos" importantes). La fórmula del paso es de esta edición y está comprobada en <code>VERIF03</code> ("P1 (d): ulp en …"); sale de los 23 bits de <code>F</code>. </p>
+</li><li class="footnote-item" id="fn131" value="131"><p>Convención del curso: la del docente en el video del ejercicio 10 (<code>2020_practico_01_ej10.md</code> p008), fijada en <code>plan_edicion_03.md</code> §5. El redondeo al más cercano como valor por defecto del estándar IEEE 754 no está en las Notas; es un dato general. </p>
+</li><li class="footnote-item" id="fn132" value="132"><p><code>solParcial2020.pdf</code> pág. 1 (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/</code>). Valores comprobados en <code>VERIF03</code>: "Parcial 2020 P1: 1/3 en simple (cortando)", "error al cortar" y "con redondeo al más cercano". </p>
+</li><li class="footnote-item" id="fn133" value="133"><p><code>solParcial2020.pdf</code> pág. 1; nota en <code>VERIF03</code> ("NOTA Parcial 2020 P1") y <code>plan_edicion_03.md</code> §4. </p>
+</li><li class="footnote-item" id="fn134" value="134"><p><code>solExAC202602.pdf</code> págs. 4–5 (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2026/</code>). Valores en <code>VERIF03</code>: "Examen feb. 2026 P2" (los dos sumandos y la suma cortando y redondeando) y su NOTA. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-10--tipo-moneda">10</a></div><h1 id="capítulo-10--tipo-moneda">Tipo moneda</h1></header>
+<h2 id="punto-fijo-pero-en-base-10">Punto fijo, pero en base 10</h2>
+<p>Para representar cantidades monetarias se suele usar una representación de punto fijo, con un número suficiente de dígitos luego del punto fraccional para tener precisión en las operaciones financieras hasta el nivel de los centavos.<sup class="footnote-ref"><a href="#fn135" id="fnref135">135</a></sup></p>
+<p>Una forma alternativa de verlo: lo que se almacena es la parte entera de la cantidad multiplicada por una potencia de 10.</p>
+<p>El ejemplo de las Notas es el tipo <code>currency</code> del BASIC de Microsoft, un entero de 64 bits que resulta de multiplicar la cantidad original por 10.000.<sup class="footnote-ref"><a href="#fn136" id="fnref136">136</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th></th>
+<th>Punto fijo del capítulo 7</th>
+<th>Tipo moneda</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qué se guarda</td>
+<td>Parte entera de <code>N × 2ᶠ</code>, en Ca2</td>
+<td>Parte entera de <code>M × 10.000</code>, como entero de 64 bits</td>
+</tr>
+<tr>
+<td>La coma "se corre"</td>
+<td>f lugares en binario</td>
+<td>4 lugares en decimal</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 24</span> la misma idea, en base 2 y en base 10</figcaption></figure>
+
+<p>El docente lo resume así: a diferencia del punto fijo binario que se vio antes, el de la moneda es un punto fijo decimal.<sup class="footnote-ref"><a href="#fn137" id="fnref137">137</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>El dinero se guarda como un entero de unidades chicas (centavos o menos), no como un real. Así se conserva la precisión hasta el nivel de los centavos.</p>
+</div>
+<h2 id="por-qué-no-punto-flotante">Por qué no punto flotante</h2>
+<p>Las Notas lo dicen sin vueltas: las representaciones con precisión variable, como el punto flotante, no son buenas para este tipo de información.<sup class="footnote-ref"><a href="#fn138" id="fnref138">138</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"No se les ocurra usar punto flotante. Implementen un punto fijo a mano, aunque sea." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn139" id="fnref139">139</a></sup></p>
+</div>
+<p>El argumento del docente es el de la pérdida de precisión (capítulo <a href="#capítulo-9--operaciones-en-flotante-y-pérdida-de-precisión">9</a>): para cantidades muy grandes de dinero, los huecos entre números representables son enormes y un sumando chico puede no alterar el resultado.</p>
+<p>También aclara que no conoce ningún hardware con soporte para el tipo moneda: lo dan algunos lenguajes de programación, sobre todo orientados a los negocios.<sup class="footnote-ref"><a href="#fn140" id="fnref140">140</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>"punto fijo" y "moneda" no son lo mismo. El punto fijo del capítulo <a href="#capítulo-7--punto-fijo">7</a> es binario (<code>2ᶠ</code>) y el de la moneda es decimal (una potencia de 10).</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Según las Notas, ¿por qué es mala idea guardar dinero en punto flotante? ¿Qué se guarda en el tipo <code>currency</code> del BASIC de Microsoft?</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Ninguno de los ítems de pruebas elegidos para este módulo pregunta el tipo moneda de forma directa. Tampoco hay un ejercicio sobre este tema en los Prácticos ni en los Talleres del módulo.</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn135" value="135"><p><code>NOTAS03</code> pág. 19, sec. 3.7. </p>
+</li><li class="footnote-item" id="fn136" value="136"><p><code>NOTAS03</code> pág. 19, sec. 3.7. </p>
+</li><li class="footnote-item" id="fn137" value="137"><p>Clase 04 (2022) p028 (<code>02:16:29 – 02:21:33</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md</code>: "esto da una razonable precisión cuando opero con cantidades monetarias". </p>
+</li><li class="footnote-item" id="fn138" value="138"><p><code>NOTAS03</code> pág. 19, sec. 3.7. </p>
+</li><li class="footnote-item" id="fn139" value="139"><p>Clase 04 (2022) p029 (<code>02:21:33 – 02:22:50</code>). </p>
+</li><li class="footnote-item" id="fn140" value="140"><p>Clase 04 (2022) p028 (<code>02:16:29 – 02:21:33</code>): "No conozco ningún hardware que tenga soporte por hardware del tipo moneda"; y p029: "si encima me suman algún millón y ni siquiera se aumenta, sería horrible". </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-11--representación-en-c">11</a></div><h1 id="capítulo-11--representación-en-c">Representación en C</h1></header>
+<h2 id="lo-que-el-compilador-hace-con-los-bits">Lo que el compilador hace con los bits</h2>
+<p>El Práctico 2 y el Taller 2 piden escribir programas en C para manipular la representación interna. El objetivo es favorecer la comprensión de cómo se almacenan los distintos tipos y cómo la computadora los manipula.<sup class="footnote-ref"><a href="#fn141" id="fnref141">141</a></sup></p>
+<p>Las convenciones de la Presentación del Práctico 2 son estas:<sup class="footnote-ref"><a href="#fn142" id="fnref142">142</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Tamaño</th>
+<th>Representación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>char</code></td>
+<td>8 bits</td>
+<td>Entero con signo, Ca2</td>
+</tr>
+<tr>
+<td><code>short</code></td>
+<td>16 bits</td>
+<td>Entero con signo, Ca2</td>
+</tr>
+<tr>
+<td><code>int</code></td>
+<td>32 bits</td>
+<td>Entero con signo, Ca2</td>
+</tr>
+<tr>
+<td><code>long</code></td>
+<td>64 bits</td>
+<td>Entero con signo, Ca2</td>
+</tr>
+<tr>
+<td><code>float</code></td>
+<td>32 bits</td>
+<td>IEEE 754 de simple precisión</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>64 bits</td>
+<td>IEEE 754 de doble precisión</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 25</span> tipos de C que se usan en el curso</figcaption></figure>
+
+<p>El tipo <code>bool</code> no está permitido en el curso: en los tipos enteros, cualquier valor positivo vale como verdadero. Los <code>float</code> y <code>double</code> en general no se usan, salvo en los ejercicios 8 y 9 del Práctico 2, que piden interpretar variables <code>int</code> como si fueran <code>float</code>.<sup class="footnote-ref"><a href="#fn143" id="fnref143">143</a></sup></p>
+<h2 id="asignar-a-una-variable-más-chica-o-más-grande">Asignar a una variable más chica o más grande</h2>
+<p>Los resultados se ajustan al tamaño de la variable, y hay dos casos:<sup class="footnote-ref"><a href="#fn144" id="fnref144">144</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Regla</th>
+<th>Ejemplo de la Presentación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sobran bits</td>
+<td>Se guardan los n bits menos significativos</td>
+<td><code>char var8bits = 253 + 61;</code> (314) es <code>1 0011 1010</code> y queda <code>0011 1010</code>, o sea 58</td>
+</tr>
+<tr>
+<td>Faltan bits</td>
+<td>Se agregan bits según el signo (extensión de signo)</td>
+<td><code>char var8bits = -3;</code> es <code>1111 1101</code>; en un <code>short</code> queda <code>1111 1111 1111 1101</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 26</span> qué pasa al asignar</figcaption></figure>
+
+<h2 id="con-signo-y-sin-signo">Con signo y sin signo</h2>
+<p>Los tipos <code>unsigned char</code>, <code>unsigned short</code>, <code>unsigned int</code> y <code>unsigned long</code> almacenan enteros sin signo. Lo que cambia son las operaciones y los operadores que exigen interpretar los datos, como las comparaciones.<sup class="footnote-ref"><a href="#fn145" id="fnref145">145</a></sup></p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"se va a fijar en el bit que corresponda al tipo que ustedes declararon." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn146" id="fnref146">146</a></sup></p>
+</div>
+<p>Es la idea del capítulo <a href="#capítulo-5--complemento-a-2-a-fondo">5</a>: la computadora siempre suma igual y genera carry y overflow; el compilador elige cuál mirar según el tipo declarado.</p>
+<p>La Presentación propone esta pregunta, que es una forma de responder la teórica (c) del Práctico 2:</p>
+<pre><code class="language-c">char num1 = 128;
+char num2 = 120;
+char val = num1 &gt; num2 ? 100 : 120;
+</code></pre>
+<p>¿Qué guarda <code>val</code>? ¿Qué pasaría si las variables fueran <code>unsigned</code>? Pensala con el rango de <code>char</code> en Ca2 (capítulo <a href="#capítulo-4--enteros-con-signo">4</a>).</p>
+<h2 id="operaciones">Operaciones</h2>
+<ul>
+<li>El operador menos entre enteros hace el complemento a dos: con <code>char num = 18;</code> (<code>0001 0010</code>), <code>char neg = -num;</code> guarda <code>1110 1110</code>, que es −18.<sup class="footnote-ref"><a href="#fn147" id="fnref147">147</a></sup></li>
+<li>La suma y la resta se implementan con el algoritmo clásico de Ca2.</li>
+<li>La división es <strong>entera</strong>: con <code>short dividendo = 4; short divisor = 5;</code> el resultado de <code>dividendo / divisor</code> es 0.<sup class="footnote-ref"><a href="#fn148" id="fnref148">148</a></sup></li>
+<li>Si se opera con variables de distinta precisión, los operandos de menor precisión se promueven al tipo de mayor precisión (<code>char → short → int → long</code>, <code>float → double</code>), y lo hace el compilador.<sup class="footnote-ref"><a href="#fn149" id="fnref149">149</a></sup></li>
+</ul>
+<figure><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Operación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>AND bit a bit</td>
+</tr>
+<tr>
+<td><code>|</code></td>
+<td>OR bit a bit</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>XOR bit a bit</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>Negación bit a bit</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Desplazamiento a la derecha</td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code></td>
+<td>Desplazamiento a la izquierda</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 27</span> los operadores de bits de C</figcaption></figure>
+
+<h2 id="extraer-bits-de-una-tira">Extraer bits de una tira</h2>
+<p>El Práctico 2, ejercicio 4, pide <code>int extraerBits(int palabra, int bitAlto, int bitBajo)</code>, que devuelve los bits desde <code>bitAlto</code> hasta <code>bitBajo</code>. El ejemplo de la letra: con <code>palabra = ...000111001101</code>, <code>bitBajo = 2</code> y <code>bitAlto = 6</code>, devuelve los bits 6..2, que son <code>10011</code>.<sup class="footnote-ref"><a href="#fn150" id="fnref150">150</a></sup></p>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p>Extraer los bits <code>bitAlto..bitBajo</code></p>
+<ol>
+<li>Desplazá la palabra a la derecha <code>bitBajo</code> lugares, con <code>&gt;&gt;</code>: el bit <code>bitBajo</code> pasa a ser el bit 0.</li>
+<li>Armá una máscara con tantos unos como bits se extraen (<code>bitAlto − bitBajo + 1</code>).</li>
+<li>Hacé un AND, <code>&amp;</code>, entre lo desplazado y la máscara.</li>
+</ol>
+</div>
+<p>Con la división entera es lo mismo. Dividir entre <code>2ᵏ</code> corre los bits k lugares a la derecha, y el resto de dividir entre <code>2ᵏ</code> es quedarse con los k bits menos significativos.</p>
+<p>Esa es la equivalencia entre <code>&gt;&gt;</code> y <code>/</code>, y entre <code>&amp;</code> y <code>%</code>, para números sin signo, que pregunta la teórica (b).<sup class="footnote-ref"><a href="#fn151" id="fnref151">151</a></sup></p>
+<h2 id="un-ejemplo-práctico-2-ejercicio-1-c">Un ejemplo: Práctico 2, ejercicio 1 c)</h2>
+<pre><code class="language-c">char a = -3;
+char b = 0x80;
+short res = a + b;
+</code></pre>
+<div class="caja pasos"><span class="etiqueta">Paso a paso</span>
+<p></p>
+<ol>
+<li><code>a = −3</code> en 8 bits es <code>FD</code>.</li>
+<li><code>b = 0x80</code> en <code>char</code> es <code>10000000</code>, que en Ca2 vale −128.</li>
+<li>La suma se hace con promoción a un tipo más grande: <code>−3 + (−128) = −131</code>.</li>
+<li>En el <code>short</code> queda <code>FF7D</code>, la representación de −131 en 16 bits.</li>
+</ol>
+</div>
+<p>Los valores <code>FD</code>, <code>80</code>, <code>FF7D</code> y −131 son los de la verificación del módulo.<sup class="footnote-ref"><a href="#fn152" id="fnref152">152</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El signo se propaga en las promociones. Si <code>b</code> no fuera un <code>char</code> con signo, el <code>0x80</code> no valdría −128 y el resultado cambiaría.</p>
+</div>
+<h2 id="banderas-en-c-el-parcial-2024-ejercicio-1">Banderas en C: el Parcial 2024, ejercicio 1</h2>
+<p>El ejercicio pide sumar números de punto fijo en C y devolver las banderas Z, V y N. La solución oficial tiene errores, y vale la pena conocerlos porque son fáciles de cometer al escribir C a mano:<sup class="footnote-ref"><a href="#fn153" id="fnref153">153</a></sup></p>
+<ol>
+<li>Sobra un <code>)</code> al final del <code>return</code>: no compila tal cual.</li>
+<li><code>resultado &amp; 0xFFFF == 0</code> se evalúa como <code>resultado &amp; (0xFFFF == 0)</code> por la precedencia de los operadores: la comparación se hace antes que el <code>&amp;</code>. Z nunca vale 1. Lo mismo pasa con <code>resultado &amp; 0x8000 != 0</code>, que es <code>resultado &amp; 1</code>, y N copia el bit 0.</li>
+<li>Como <code>resultado</code> es <code>int</code>, la suma <code>num1 + num2</code> no desborda, y la prueba de V nunca se cumple.</li>
+</ol>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>En C, poné paréntesis siempre que mezcles <code>&amp;</code> con <code>==</code> o <code>!=</code>. Y calculá el overflow con un tipo del tamaño de los operandos, no con uno más grande.</p>
+</div>
+<figure><table>
+<thead>
+<tr>
+<th>Ejercicio</th>
+<th>Qué pide</th>
+<th>Capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Práctico 2, ej. 1</td>
+<td>Valor de variables tras asignaciones</td>
+<td><a href="#capítulo-5--complemento-a-2-a-fondo">5</a> y <a href="#capítulo-11--representación-en-c">11</a></td>
+</tr>
+<tr>
+<td>Práctico 2, ej. 2</td>
+<td><code>sumaBCD</code></td>
+<td><a href="#capítulo-6--decimal-y-bcd">6</a></td>
+</tr>
+<tr>
+<td>Práctico 2, ej. 3</td>
+<td>Ca1 a VAS, y Ca2 a desplazamiento con D = 128</td>
+<td><a href="#capítulo-4--enteros-con-signo">4</a></td>
+</tr>
+<tr>
+<td>Práctico 2, ej. 4</td>
+<td><code>extraerBits</code></td>
+<td><a href="#capítulo-11--representación-en-c">11</a></td>
+</tr>
+<tr>
+<td>Práctico 2, ej. 5</td>
+<td>Paridad de una palabra de 32 bits</td>
+<td><a href="#capítulo-11--representación-en-c">11</a> (y módulo <a href="#capítulo-2--strings">02</a>)</td>
+</tr>
+<tr>
+<td>Práctico 2, ej. 6</td>
+<td>Suma de 16 bits con banderas Z, V y C</td>
+<td><a href="#capítulo-5--complemento-a-2-a-fondo">5</a></td>
+</tr>
+<tr>
+<td>Práctico 2, ej. 7</td>
+<td><code>rotar</code></td>
+<td><a href="#capítulo-11--representación-en-c">11</a></td>
+</tr>
+<tr>
+<td>Práctico 2, ej. 8</td>
+<td><code>mediaASimple</code></td>
+<td><a href="#capítulo-8--punto-flotante-ieee-754">8</a></td>
+</tr>
+<tr>
+<td>Práctico 2, ej. 9</td>
+<td><code>multiplicarPuntoFlotante</code> sin usar <code>float</code></td>
+<td><a href="#capítulo-9--operaciones-en-flotante-y-pérdida-de-precisión">9</a></td>
+</tr>
+<tr>
+<td>Taller 2, ej. 2</td>
+<td>Ca2 y VAS de 8 a 16 bits; checksum</td>
+<td><a href="#capítulo-5--complemento-a-2-a-fondo">5</a> (y módulo <a href="#capítulo-2--strings">02</a>)</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 28</span> los ejercicios de C del módulo y el capítulo que los prepara</figcaption></figure>
+
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 2, ejercicio 1 a) y b): valor binario de cada variable luego de cada asignación. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 2, ejercicio 6: suma de dos enteros de 16 bits en Ca2 que devuelve una palabra de 19 bits con Z, V, C y el resultado. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Práctico 2, teóricas (a), (b) y (c). Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>¿qué relación hay entre <code>&gt;&gt; 4</code> y <code>/ 16</code> al extraer un nibble? ¿Para qué números se planteó esa equivalencia?</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Parcial 2024, ejercicio 1; Parcial 2026, pregunta 3 (banderas de media precisión, en C); Examen febrero 2025, pregunta 1 (<code>short2BCD</code>).</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn141" value="141"><p><code>Practico02.pdf</code>, objetivos (<code>Material_Curso/Temario/03_Representacion_interna_de_datos/</code>). </p>
+</li><li class="footnote-item" id="fn142" value="142"><p><code>Practico02.pdf</code>, guía; <code>Presentacion-practico2-2026.pdf</code>, diapositivas "Tipos de datos enteros" y "Punto Flotante". </p>
+</li><li class="footnote-item" id="fn143" value="143"><p><code>Presentacion-practico2-2026.pdf</code>, diapositivas "Tipos de datos enteros" y "Punto Flotante". </p>
+</li><li class="footnote-item" id="fn144" value="144"><p><code>Presentacion-practico2-2026.pdf</code>, diapositiva "Asignaciones (2)". </p>
+</li><li class="footnote-item" id="fn145" value="145"><p><code>Presentacion-practico2-2026.pdf</code>, diapositiva "Tipos entero sin signo". </p>
+</li><li class="footnote-item" id="fn146" value="146"><p>Clase 04 (2022) p006 (<code>00:25:14 – 00:30:14</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md</code>. </p>
+</li><li class="footnote-item" id="fn147" value="147"><p><code>Presentacion-practico2-2026.pdf</code>, diapositiva "Operaciones (1)". </p>
+</li><li class="footnote-item" id="fn148" value="148"><p><code>Presentacion-practico2-2026.pdf</code>, diapositiva "Operaciones (2)". </p>
+</li><li class="footnote-item" id="fn149" value="149"><p><code>Presentacion-practico2-2026.pdf</code>, diapositivas "Coerción implícita (Promoción de tipos)" y "Operadores binarios". </p>
+</li><li class="footnote-item" id="fn150" value="150"><p><code>Practico02.pdf</code>, ejercicio 4. Ejemplo comprobado en <code>VERIF03</code>: "[C] P2 Ej. 4: ejemplo de la letra". </p>
+</li><li class="footnote-item" id="fn151" value="151"><p><code>Practico02.pdf</code>, teórica (a) y (b). La equivalencia entre el resto y quedarse con los n bits menos significativos está en <code>NOTAS03</code> pág. 14, sec. 3.5.4; el desplazamiento para obtener el nibble superior, en <code>NOTAS03</code> pág. 15, sec. 3.5.6. El cociente y el resto con potencias de 2, aplicado a la extracción, es el razonamiento de esta edición. </p>
+</li><li class="footnote-item" id="fn152" value="152"><p><code>Practico02.pdf</code>, ejercicio 1 c); <code>VERIF03</code>: "P2 Ej. 1 c) a, b, res = a + b = FD 80 FF7D -131". </p>
+</li><li class="footnote-item" id="fn153" value="153"><p><code>solPrimerParcialAC2024.pdf</code> págs. 2 (letra) y 6 (solución), en <code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/</code>. Los tres errores en <code>VERIF03</code>: "ERRATA Parcial 2024 Ej. 1 (solución oficial)"; la versión corregida (c) está en Practicar. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-12--qué-representación-uso">12</a></div><h1 id="capítulo-12--qué-representación-uso">¿Qué representación uso?</h1></header>
+<h2 id="el-código-no-dice-qué-es">El código no dice qué es</h2>
+<p>Una tira de bits no trae escrito qué representa. El docente lo dice sin vueltas: la computadora no sabe si está sumando naturales o Ca2, y decidir qué significa un código no es un problema de la máquina.</p>
+<div class="caja cita"><span class="etiqueta">El docente</span>
+<p>"Es una responsabilidad de quien la programa." — Clase 04 (2022)<sup class="footnote-ref"><a href="#fn154" id="fnref154">154</a></sup></p>
+</div>
+<p>La decisión la toma el programador. Cuando en un lenguaje se define una variable <code>int</code> o <code>unsigned int</code>, se está eligiendo la representación y condicionando qué hará el compilador para detectar un desborde.<sup class="footnote-ref"><a href="#fn155" id="fnref155">155</a></sup></p>
+<div class="caja idea"><span class="etiqueta">Idea clave</span>
+<p>Antes de calcular nada, preguntate qué representación pide la letra. La misma tira da valores distintos según cómo se lea.</p>
+</div>
+<h2 id="elegir-según-el-dato">Elegir según el dato</h2>
+<pre class="mermaid">flowchart TD
+    Q["¿Qué dato hay que guardar?"] --&gt; T{{"Texto"}}
+    Q --&gt; E{{"Entero"}}
+    Q --&gt; R{{"Número fraccionario"}}
+    T --&gt; C["Caracteres: ASCII, UTF-8&lt;br/&gt;String: ASCIIZ o largo + contenido"]
+    E --&gt;|"Sin signo:&lt;br/&gt;contador, dirección, puntero"| N["Natural"]
+    E --&gt;|"Con signo"| CA2["Ca2"]
+    E --&gt;|"Dígitos decimales&lt;br/&gt;sin perder precisión"| BCD["Decimal o BCD"]
+    R --&gt;|"Dinero"| M["Punto fijo decimal&lt;br/&gt;(tipo moneda)"]
+    R --&gt;|"Rango chico,&lt;br/&gt;hardware simple"| PF["Punto fijo"]
+    R --&gt;|"Rango grande"| FL["Punto flotante IEEE 754"]
+</pre>
+<figure><table>
+<thead>
+<tr>
+<th>La letra dice</th>
+<th>Representación</th>
+<th>Capítulo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Texto", "letras", "carácter"</td>
+<td>ASCII o UTF-8</td>
+<td><a href="#capítulo-1--caracteres">1</a></td>
+</tr>
+<tr>
+<td>"Cadena", "string"</td>
+<td>ASCIIZ o largo más contenido</td>
+<td><a href="#capítulo-2--strings">2</a></td>
+</tr>
+<tr>
+<td>"Contador", "dirección", "sin signo"</td>
+<td>Natural</td>
+<td><a href="#capítulo-3--números-naturales">3</a></td>
+</tr>
+<tr>
+<td>"Entero con signo", "Ca2", "complemento a 2"</td>
+<td>Ca2 (la que usan los lenguajes y el hardware)</td>
+<td><a href="#capítulo-4--enteros-con-signo">4</a> y <a href="#capítulo-5--complemento-a-2-a-fondo">5</a></td>
+</tr>
+<tr>
+<td>"Desplazamiento", "exponente"</td>
+<td>Desplazamiento (exponente de IEEE)</td>
+<td><a href="#capítulo-4--enteros-con-signo">4</a> y <a href="#capítulo-8--punto-flotante-ieee-754">8</a></td>
+</tr>
+<tr>
+<td>"Decimal", "BCD", "empaquetado"</td>
+<td>Un dígito por nibble</td>
+<td><a href="#capítulo-6--decimal-y-bcd">6</a></td>
+</tr>
+<tr>
+<td>"n bits y f fraccionarios"</td>
+<td>Punto fijo</td>
+<td><a href="#capítulo-7--punto-fijo">7</a></td>
+</tr>
+<tr>
+<td>"Precisión simple, doble, media", "IEEE"</td>
+<td>Punto flotante</td>
+<td><a href="#capítulo-8--punto-flotante-ieee-754">8</a> y <a href="#capítulo-9--operaciones-en-flotante-y-pérdida-de-precisión">9</a></td>
+</tr>
+<tr>
+<td>"Cantidad monetaria"</td>
+<td>Punto fijo decimal</td>
+<td><a href="#capítulo-10--tipo-moneda">10</a></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 29</span> la letra dice… y qué representación corresponde</figcaption></figure>
+
+<p>Las razones que dan las Notas y las clases, resumidas:<sup class="footnote-ref"><a href="#fn156" id="fnref156">156</a></sup></p>
+<table>
+<thead>
+<tr>
+<th>Representación</th>
+<th>Para qué conviene</th>
+<th>Su inconveniente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natural</td>
+<td>Contadores, direcciones, punteros; es la más simple</td>
+<td>No hay negativos; el carry avisa el desborde</td>
+</tr>
+<tr>
+<td>VAS</td>
+<td>Es muy sencilla</td>
+<td>Dos ceros; no conserva orden ni operaciones</td>
+</tr>
+<tr>
+<td>Ca1</td>
+<td>Los negativos se arman complementando bit a bit</td>
+<td>Dos ceros; el orden de los códigos no coincide</td>
+</tr>
+<tr>
+<td>Desplazamiento</td>
+<td>Conserva el orden; un solo cero; sirve para el exponente</td>
+<td>Los algoritmos de las operaciones son más complejos</td>
+</tr>
+<tr>
+<td>Ca2</td>
+<td>Suma con el mismo algoritmo con y sin signo; un solo cero; es el estándar</td>
+<td>No conserva el orden; hay un negativo más que positivos</td>
+</tr>
+<tr>
+<td>Decimal y BCD</td>
+<td>No se pierde precisión con dígitos decimales</td>
+<td>El decimal con ASCII usa 10 de 256 códigos; BCD usa 4 bits por dígito</td>
+</tr>
+<tr>
+<td>Punto fijo</td>
+<td>Usa el mismo hardware que los enteros</td>
+<td>Rango limitado</td>
+</tr>
+<tr>
+<td>Punto flotante</td>
+<td>Rango muy grande; estándar de intercambio</td>
+<td>Huecos y pérdida de precisión</td>
+</tr>
+<tr>
+<td>Moneda (punto fijo decimal)</td>
+<td>Precisión hasta el centavo</td>
+<td>No hay soporte de hardware; lo dan algunos lenguajes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="la-misma-tira-tres-lecturas">La misma tira, tres lecturas</h2>
+<p>El Parcial 2016, pregunta 1, es el mejor ejemplo del capítulo. Da la tira <code>1100100011000000</code> y pide su valor leída como tres cosas distintas.<sup class="footnote-ref"><a href="#fn157" id="fnref157">157</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Lectura</th>
+<th>Cómo se llega</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Media precisión (<code>S E F</code>)</td>
+<td><code>1 10010 0011000000</code>: <code>S = 1</code>; <code>E = 18</code>, o sea <code>e = 18 − 15 = 3</code>; <code>1,0011 × 2³ = 1001,1</code></td>
+<td>−19/2</td>
+</tr>
+<tr>
+<td>Punto fijo, 16 bits y 8 fraccionarios</td>
+<td>Es negativo (bit de signo en 1): el Ca2 da <code>0011011101000000</code>, que vale 55,25</td>
+<td>−221/4</td>
+</tr>
+<tr>
+<td>Desplazamiento <code>d = 2¹⁵</code>, como entero</td>
+<td>El valor es el código menos <code>2¹⁵</code>: queda <code>0100100011000000</code>, es decir <code>48C0</code></td>
+<td>18624</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 30</span> <code>1100100011000000</code> leída de tres maneras</figcaption></figure>
+
+<p>Los tres valores, −19/2, −221/4 y 18624, son los de la verificación del módulo, y la lectura como punto fijo es la del Práctico 1, ejercicio 7 c).<sup class="footnote-ref"><a href="#fn158" id="fnref158">158</a></sup></p>
+<div class="caja ojo"><span class="etiqueta">Ojo</span>
+<p>El bit más significativo vale 1 en las tres lecturas y significa cosas distintas. En la media precisión y en el punto fijo es el signo negativo. En el desplazamiento no es un signo: indica que el código es mayor o igual que <code>d</code>, o sea que el número es positivo o cero.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Parcial 2016, pregunta 1: la tira <code>1100100011000000</code> en media precisión, en punto fijo con 8 fraccionarios y en desplazamiento. Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja proba"><span class="etiqueta">Probá vos</span>
+<p>Examen julio 2015, pregunta 2: clasificar números de media precisión (normalizado, desnormalizado, infinito, etc.). Solución en Practicar, capítulo <a href="#capítulo-6--decimal-y-bcd">6</a>.</p>
+</div>
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Para cada fila de la tabla de razones, ¿en qué situación elegirías esa representación y cuál es su inconveniente principal?</p>
+</div>
+<div class="caja preguntado"><span class="etiqueta">Preguntado en</span>
+<p>Parcial 2016, pregunta 1; Parcial 2024, pregunta 1; Examen diciembre 2024, pregunta 3; Examen julio 2015, pregunta 2.</p>
+</div>
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn154" value="154"><p>Clase 04 (2022) p006 (<code>00:25:14 – 00:30:14</code>), <code>Material_Curso/OpenFING/Teorico_2022/2022_clase_04_representacion_interna_datos_2.md</code>. </p>
+</li><li class="footnote-item" id="fn155" value="155"><p>Clase 04 (2022) p006: "Como ustedes en un lenguaje de programación definen variables enteras, las int, o definen las unsigned int, están tomando una decisión". </p>
+</li><li class="footnote-item" id="fn156" value="156"><p>Resumen de este cuadernillo a partir de <code>NOTAS03</code> págs. 9–19 y de Clase 03 (2022) p018 a p020 y Clase 04 (2022) p002, p016 y p029. </p>
+</li><li class="footnote-item" id="fn157" value="157"><p><code>solParcial2016.pdf</code> pág. 1 (<code>Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/</code>). El enunciado se resume según <code>plan_edicion_03.md</code> §7. </p>
+</li><li class="footnote-item" id="fn158" value="158"><p><code>VERIF03</code>: "Parcial 2016 P1 A) media = -19/2", "B) punto fijo 8 frac. = -221/4" y "C) desplazamiento 2^15 = 18624"; "P1 Ej. 7 c) 1100100011000000 con 8 fraccionarios". Los pasos intermedios (<code>E = 18</code>, <code>0011011101000000</code>, <code>48C0</code>) se hicieron a mano y coinciden con esos valores. </p>
+</li></ol></aside></section>
+<section class="capitulo"><header class="apertura"><div class="cap-num">Capítulo <a href="#capítulo-13--ficha-de-repaso">13</a></div><h1 id="capítulo-13--ficha-de-repaso">Ficha de repaso</h1></header>
+<h2 id="todo-en-una-página">Todo en una página</h2>
+<p>Esta ficha resume los capítulos <a href="#capítulo-1--caracteres">1</a> a 12; el origen de cada dato está en las notas de esos capítulos.<sup class="footnote-ref"><a href="#fn159" id="fnref159">159</a></sup></p>
+<figure><table>
+<thead>
+<tr>
+<th>Representación</th>
+<th>Rango (n bits)</th>
+<th>Ceros</th>
+<th>Conserva el orden</th>
+<th>Suma con aritmética binaria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natural</td>
+<td><code>0</code> a <code>2ⁿ − 1</code></td>
+<td>1</td>
+<td>Sí</td>
+<td>Sí (carry en 1: no entra)</td>
+</tr>
+<tr>
+<td>VAS</td>
+<td><code>−(2ⁿ⁻¹ − 1)</code> a <code>2ⁿ⁻¹ − 1</code></td>
+<td>2</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Ca1</td>
+<td><code>−(2ⁿ⁻¹ − 1)</code> a <code>2ⁿ⁻¹ − 1</code></td>
+<td>2</td>
+<td>No</td>
+<td>Las Notas no lo analizan</td>
+</tr>
+<tr>
+<td>Desplazamiento</td>
+<td><code>−d</code> a <code>2ⁿ − d − 1</code></td>
+<td>1</td>
+<td>Sí</td>
+<td>No (da <code>n1 + n2 + 2d</code>)</td>
+</tr>
+<tr>
+<td>Ca2</td>
+<td><code>−2ⁿ⁻¹</code> a <code>2ⁿ⁻¹ − 1</code></td>
+<td>1</td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 31</span> rango y propiedades de los enteros</figcaption></figure>
+
+<figure><table>
+<thead>
+<tr>
+<th>Tema</th>
+<th>Qué recordar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Natural</td>
+<td><code>0 ≤ N ≤ 2ⁿ − 1</code>; carry final en 1 es desbordamiento</td>
+</tr>
+<tr>
+<td>Ca2, negar</td>
+<td>Complemento a 1 más 1; copiar hasta el primer 1 y cambiar el resto; <code>2ⁿ − N</code></td>
+</tr>
+<tr>
+<td>Ca2, resta</td>
+<td><code>A − B = A + not B + 1</code></td>
+</tr>
+<tr>
+<td>Overflow en Ca2</td>
+<td><code>V = cₙ ⊕ cₙ₋₁</code>; dos sumandos del mismo signo con resultado de signo distinto</td>
+</tr>
+<tr>
+<td>Banderas</td>
+<td>Z (resultado cero), N (bit más significativo), C (carry), V (overflow)</td>
+</tr>
+<tr>
+<td>Extensión de signo</td>
+<td>En Ca2, copiar el bit de signo a la izquierda</td>
+</tr>
+<tr>
+<td>Multiplicación en Ca2</td>
+<td>Resultado en <code>2n</code> bits; se pierde la propiedad de conservar el producto</td>
+</tr>
+<tr>
+<td>BCD</td>
+<td>4 bits por dígito; último nibble: <code>C</code> positivo, <code>D</code> negativo, <code>F</code> sin signo</td>
+</tr>
+<tr>
+<td>Punto fijo</td>
+<td>Parte entera de <code>N × 2ᶠ</code>, en Ca2; producto: dividir entre <code>2ᶠ</code></td>
+</tr>
+<tr>
+<td>UTF-8</td>
+<td>1 a 6 bytes; ASCII en 1 byte <code>0xxxxxxx</code></td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 32</span> fórmulas y reglas para el examen</figcaption></figure>
+
+<figure><table>
+<thead>
+<tr>
+<th>Formato</th>
+<th><code>S</code></th>
+<th><code>E</code></th>
+<th><code>F</code></th>
+<th><code>d</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Media (curso)</td>
+<td>1</td>
+<td>5</td>
+<td>10</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Simple</td>
+<td>1</td>
+<td>8</td>
+<td>23</td>
+<td>127</td>
+</tr>
+<tr>
+<td>Doble</td>
+<td>1</td>
+<td>11</td>
+<td>52</td>
+<td>1023</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 33</span> punto flotante IEEE 754</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>Clase</th>
+<th><code>E</code></th>
+<th><code>F</code></th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normalizado</td>
+<td>ni todo 0 ni todo 1</td>
+<td>cualquiera</td>
+<td><code>(−1)^S · 1,F · 2^(E − d)</code></td>
+</tr>
+<tr>
+<td>Desnormalizado</td>
+<td>todo 0</td>
+<td>distinta de 0</td>
+<td><code>(−1)^S · 0,F · 2^(1 − d)</code></td>
+</tr>
+<tr>
+<td>Cero</td>
+<td>todo 0</td>
+<td>0</td>
+<td>±0</td>
+</tr>
+<tr>
+<td>Infinito</td>
+<td>todo 1</td>
+<td>0</td>
+<td>±∞</td>
+</tr>
+<tr>
+<td>NaN</td>
+<td>todo 1</td>
+<td>distinta de 0</td>
+<td>no es un número</td>
+</tr>
+</tbody>
+</table>
+<p>Para codificar un real: signo, pasar a binario, normalizar a <code>1,F × 2ᵉ</code>, completar <code>F</code> (cortando, en el curso) y calcular <code>E = e + d</code>. Para sumar: alinear al exponente mayor, sumar mantisas, normalizar. Para multiplicar: sumar exponentes, multiplicar mantisas, normalizar.</p>
+<h2 id="errores-críticos">Errores críticos</h2>
+<figure><table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Cómo evitarlo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mirar solo el carry en Ca2</td>
+<td>El overflow es <code>cₙ ⊕ cₙ₋₁</code>; en naturales, el carry.</td>
+</tr>
+<tr>
+<td>Dar el rango de Ca2 como el de VAS</td>
+<td>Ca2 llega a <code>−2ⁿ⁻¹</code>; VAS y Ca1, solo a <code>−(2ⁿ⁻¹ − 1)</code>.</td>
+</tr>
+<tr>
+<td>Creer que desplazamiento y Ca2 son lo mismo</td>
+<td>Desplazamiento conserva el orden y suma mal; Ca2 suma bien y no conserva el orden.</td>
+</tr>
+<tr>
+<td>Olvidar que <code>1000…0</code> es el negativo en Ca2</td>
+<td>Por convención es <code>−2ⁿ⁻¹</code>, no <code>+2ⁿ⁻¹</code>.</td>
+</tr>
+<tr>
+<td>Leer la fórmula de las Notas <code>2^(e+127)</code></td>
+<td>Es <code>2^(E − 127)</code>, con <code>E = e + 127</code> guardado.</td>
+</tr>
+<tr>
+<td>Usar <code>E − d</code> para los desnormalizados</td>
+<td>Su exponente es <code>1 − d</code>, no <code>0 − d</code>.</td>
+</tr>
+<tr>
+<td>Sumar números muy distintos y esperar el resultado exacto</td>
+<td>Hay <em>shift out</em>: el chico desaparece.</td>
+</tr>
+<tr>
+<td>Confundir <code>f</code> con <code>n − f</code> en punto fijo</td>
+<td><code>f</code> es la cantidad de bits fraccionarios; la parte entera tiene <code>n − f</code>.</td>
+</tr>
+<tr>
+<td>Cortar o redondear sin decirlo</td>
+<td>En el curso se corta; el estándar redondea. Si cambia el resultado, aclararlo.</td>
+</tr>
+<tr>
+<td><code>a &amp; b == 0</code> en C</td>
+<td><code>==</code> va antes que <code>&amp;</code>: poner paréntesis.</td>
+</tr>
+<tr>
+<td>Guardar dinero en flotante</td>
+<td>Usar punto fijo decimal.</td>
+</tr>
+</tbody>
+</table><figcaption><span class="num">Figura 34</span> los errores que más cuestan y cómo evitarlos</figcaption></figure>
+
+<div class="caja control"><span class="etiqueta">Control</span>
+<p>Cerrá este cuadernillo, contestá por escrito las preguntas de autoevaluación de Practicar (capítulo <a href="#capítulo-3--números-naturales">3</a>) sin mirar, y recién después compará con las respuestas. Si una no sale, volvé al capítulo que corresponde y repetila más tarde.</p>
+</div>
+
+
+<aside class="fuentes"><h4>Fuentes del capítulo</h4><ol><li class="footnote-item" id="fn159" value="159"><p>Capítulos 1 a 12 de este cuadernillo, con sus fuentes (<code>NOTAS03</code>, Clase 03 y Clase 04 de 2022, Prácticos, Talleres y pruebas anteriores) y <code>Proyecto/Verificaciones/03_Representacion_interna_de_datos/verif_03_salida.txt</code>. </p>
+</li></ol></aside></section>
+</body>
+</html>

@@ -91,7 +91,7 @@ Los 8 PDFs fueron generados en **Estilo v2** el **24/11/2026 (~22:15 UY)** a par
 - Git: repo local creado; remoto privado `https://github.com/ivan1arriola/ArquiCompTeorico`. `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023` es un **submódulo** (solo referencia, no se modifica).
 
 ### Agentes y reglas (`CLAUDE.md`)
-- Reparto de modelos: sesión principal **Opus** (revisa); `redactor` = **Sonnet** (escribe); `explorador` = **Haiku** (lee).
+- Reparto de modelos (Iván, 26/11/2026): leer con **Haiku** (`explorador`), escribir con **Sonnet** (`redactor`), analizar y mantener la calidad con **Opus** (sesión principal). `CLAUDE.md` actualizado.
 - Los prompts de delegación y las definiciones de los agentes van **en inglés**; el contenido del repo y las respuestas, en español rioplatense.
 
 ### Documentos rectores y bibliografía
@@ -139,10 +139,33 @@ Los 8 PDFs fueron generados en **Estilo v2** el **24/11/2026 (~22:15 UY)** a par
 | Elemento | Estado |
 |---|---|
 | Marco didáctico y documentos transversales | Versiones de integración preparadas para incorporar al repositorio local. |
-| Módulo 01 | Piloto v4 pendiente de auditoría, implementación, comprobaciones y revisión del usuario. |
+| Módulo 01 | **Piloto v4 implementado y auditado (26/11/2026)**, en revisión del usuario. Ver §8. |
 | Módulo 00 | Conservar su estado real; sin migración v4 en esta tarea. |
 | Módulos 02–15 | Pendientes de revisión según §6; no migrar en bloque. |
 | README de `Material_Estudio_Personalizado/` | No facilitado en esta revisión; comprobar y armonizar localmente cuando proceda. |
 | Scripts de verificación | Establecer ubicación permanente y recuperar los existentes si están disponibles; no se ejecutaron comprobaciones matemáticas de módulos en esta integración. |
 
 **No confundir preparación documental con ejecución:** esta revisión de los Markdown compartidos no modifica el repositorio local o remoto, no acredita una migración de módulos ni comprueba los PDF, las transcripciones, el código o las soluciones originales. Claude Code debe confirmar el estado real, ejecutar el piloto y registrar los resultados antes de marcarlo completo. Los puntos de auditoría del marco son cuestiones a comprobar, no correcciones ya efectuadas.
+
+---
+
+## 8. Piloto v4 del módulo 01 — 26/11/2026
+
+- `01_Sistemas_de_Numeracion.md` reescrito en v4 (estado "piloto v4 — en revisión del usuario"). Rúbrica: 68 → 93/100. Detalle en `Proyecto/Verificaciones/01_Sistemas_de_Numeracion/auditoria_final.md`.
+- Verificación: `verif_01_v4.py` (354 OK, 0 discrepancias) y `check_md_01.py` (0 fallas), con sus salidas, en la misma carpeta.
+- Fuente nueva: Examen diciembre 2023, Pregunta 1 a) (`solExAC202312-2.pdf`, pág. 1): suma binaria sin signo de 16 bits, con solución oficial. El ítem b) (complemento a 2) va al módulo 03.
+- El objetivo 3 (aritmética en base b) queda **parcial**: no hay ejercicios reales de resta, multiplicación ni división directas en base 2.
+- Para el módulo 03: errata de `Notas 03 v5` pág. 9 (74 = 01001010, 99 = 01100011) y Mano 3-15.
+- **PDF "libro"** (pedido de Iván: sin las anotaciones del `.md`, con ilustraciones, colores y buen uso del espacio): se genera desde el `.md` con `Herramientas/pdf/md_a_html.py` + `plantilla_libro.css` + `ilustraciones.py` (SVG calculados). Ver `Herramientas/pdf/COMPONENTES.md`. El PDF no se versiona; sí el HTML de `PDF/fuentes/`.
+- No se migraron 00 ni 02–15: esperan la revisión del piloto.
+- **Edición de estudio (26/11/2026):** Iván encontró demasiado denso el PDF libro y eligió reemplazarlo por dos PDF: "Aprender" (41 págs., teoría por concepto: idea clave → ejemplo ilustrado → Probá vos → control; fuentes como notas al final de cada capítulo) y "Practicar" (23 págs., práctica guiada, autoevaluación, ejercicios, simulacro y soluciones). Fuentes en `PDF/ediciones/01_Sistemas_de_Numeracion/`; plan, control y auditoría en `Proyecto/Verificaciones/01_Sistemas_de_Numeracion/` (`plan_edicion_estudio.md`, `check_ediciones_01.py`, `auditoria_edicion_estudio.md`). Pendiente: que Iván la revise antes de usar el formato en otros módulos.
+- **Ajustes de formato de la edición de estudio (26/11/2026, pedidos de Iván):** letra más grande y sin renglones; tablas de verdad en lugar de texto plano; saltos de línea y listas; hipervínculos en índices y referencias; letras de los libros traducidas. Las reglas están en `Proyecto/Verificaciones/01_Sistemas_de_Numeracion/plan_edicion_estudio.md`, sec. 6, y valen para los demás módulos.
+
+## Muestra en Typst (26/11/2026)
+Prueba de motor alternativo pedida por Iván: `Herramientas/pdf/md_a_typst.py` + `compilar_typst.py` convierten el capítulo 1 de Aprender (hasta "Por qué las computadoras son binarias") a Typst; resultado en `PDF/prueba_typst/muestra.pdf` (4 págs.). Notas al pie reales, ilustración SVG calculada, cajas por tipo, tablas. La fuente variable no sirve en Typst: se generaron instancias estáticas en `tipografias/estaticas/`. El diagrama Mermaid de la muestra está dibujado a mano en la plantilla (Typst no lo renderiza). El HTML sigue siendo el motor vigente hasta que Iván decida.
+
+## Edición de estudio del módulo 02 (26/11/2026)
+Por pedido de Iván ("seguimos con html, genera la 02") se hizo la edición Aprender/Practicar del módulo 02 con el mismo formato que el 01: `PDF/ediciones/02_Codigos_y_errores/`, HTML en `PDF/fuentes/`, PDF en `PDF/`. Verificaciones en `Proyecto/Verificaciones/02_Codigos_y_errores/` (`verif_02.py` 50 OK, `check_ediciones_02.py` 127 OK). El `.md` v2 del módulo no se migró; ASCII/UTF-8 quedan para el 03. El motor de impresión sigue siendo HTML + Chrome: la muestra en Typst (`PDF/prueba_typst/`) no gustó.
+
+## Edición de estudio del módulo 03 (26/11/2026)
+Por pedido de Iván ("queria el 03 en realidad") se hizo la edición Aprender/Practicar del módulo 03 con el mismo formato que 01 y 02: `PDF/ediciones/03_Representacion_interna_de_datos/`, HTML en `PDF/fuentes/`, PDF en `PDF/` (Aprender 55 págs., Practicar 48). Plan fijado en `Proyecto/Verificaciones/03_Representacion_interna_de_datos/plan_edicion_03.md` (19 ítems de parciales y exámenes elegidos). Verificaciones: `verif_03.py` (141 OK, incluye compilar con gcc los programas C oficiales y propios), `soluciones_c_03.c` (soluciones propias probadas del Práctico 2 Ej. 2–9 y Taller 2 Ej. 2), `check_ediciones_03.py` (497 OK: citas, notas, números y tiras binarias con respaldo). Convención: mantisa cortada, como el docente en OpenFING P1 Ej. 10. Erratas registradas: Notas págs. 3 (Tabla 1 ASCII, columna 7), 9/12, 13 y 17; soluciones oficiales del Parcial 2020 P1, Parcial 2024 Ej. 1 (no compila y las banderas fallan), Parcial 2026 P1 y Examen feb. 2026 P2. El `.md` v2 del módulo 03 no se migró.
