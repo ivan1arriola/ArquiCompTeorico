@@ -71,6 +71,10 @@ párrafos largos sin tocar las palabras; `enlazar_referencias` convierte "capít
 solución en enlaces; el índice llega hasta los h3. Las reglas de formato están en
 `plan_edicion_estudio.md`, sec. 6.
 
+`imprimir.mjs` lee `<html data-escala="0.81">` y lo aplica como escala de impresión (las ediciones de
+estudio la usan para dar la letra aprobada por Iván: 11,4 pt de la plantilla × 0,81), y avisa si algo
+sobresale del ancho útil, porque Chrome achica entonces todo el documento.
+
 `check_ediciones_01.py` comprueba que la edición no agregue citas, cuentas ni números que no estén en
 el `.md` del módulo.
 

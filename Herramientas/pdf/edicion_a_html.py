@@ -409,7 +409,7 @@ def convertir(md_path, html_path):
         "</div>\n"
     )
     html = (
-        "<!doctype html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"utf-8\">\n"
+        "<!doctype html>\n<html lang=\"es\" data-escala=\"0.81\">\n<head>\n  <meta charset=\"utf-8\">\n"
         f"  <title>{titulo_doc}</title>\n"
         '  <link rel="stylesheet" href="../../Herramientas/pdf/plantilla_estudio.css">\n'
         "</head>\n"

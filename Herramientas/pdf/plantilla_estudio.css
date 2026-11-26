@@ -107,7 +107,7 @@ li::marker { color: var(--azul); font-weight: 600; }
 
 .portada {
   position: relative;
-  height: 255mm;
+  height: 314mm; /* 255 mm útiles / escala 0,81 */
   box-sizing: border-box;
   border-radius: 12px;
   padding: 0 16mm 30mm;
@@ -370,3 +370,9 @@ p.dificultad { font-family: "Inter", Arial, sans-serif; font-size: 9.6pt; color:
 /* Casillas vacías (tablas para completar): alto suficiente para escribir a mano. */
 td:empty { height: 2.1em; min-width: 2.3em; }
 table td:first-child, table th:first-child { font-weight: 650; }
+
+/* Nada puede ensanchar la página: Chrome achica todo el documento para que entre lo que
+   sobresale, y la letra queda más chica que en el resto. Rutas largas y tablas cortan línea. */
+code { overflow-wrap: anywhere; }
+td code { white-space: normal; }
+table { max-width: 100%; }

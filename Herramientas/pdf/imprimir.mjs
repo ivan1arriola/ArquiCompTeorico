@@ -72,10 +72,27 @@ try {
     });
   }
 
+  // Aviso: si algo sobresale del ancho útil, Chrome achica todo el documento al imprimir y la
+  // letra queda más chica que la definida en la plantilla. 635 px = A4 menos 21 mm de margen.
+  // Escala de impresión: el HTML puede pedirla con <html data-escala="0.81"> (las ediciones de
+  // estudio la usan para que la letra salga del tamaño que se aprobó). El ancho útil de
+  // maquetación pasa a ser 635 / escala.
+  const escala = Number(await pagina.evaluate(() => document.documentElement.dataset.escala || 1));
+  await pagina.setViewport({ width: Math.round(635 / escala), height: 1123 });
+  await pagina.emulateMediaType("print");
+  const sobran = await pagina.evaluate(() => {
+    const ancho = document.documentElement.clientWidth;
+    return [...document.querySelectorAll("body *:not(.portada):not(.portada *)")]
+      .filter((el) => el.getBoundingClientRect().right > ancho + 2 && el.getBoundingClientRect().width > 20)
+      .slice(0, 5)
+      .map((el) => `${el.tagName.toLowerCase()}.${el.className.baseVal ?? el.className}: ${el.textContent.slice(0, 40).replace(/\s+/g, " ")}`);
+  });
+  if (sobran.length) console.warn("AVISO: sobresalen del ancho útil (se achica toda la página):", sobran);
   await pagina.pdf({
     path: salida,
     printBackground: true,
     preferCSSPageSize: true,
+    scale: escala,
     displayHeaderFooter: true,
     headerTemplate:
       '<div style="width:100%;font-size:7.5pt;color:#8a94a6;text-align:right;' +
