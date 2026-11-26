@@ -204,7 +204,7 @@
 </div>
 <h2 id="el-polinomio-característico">El polinomio característico</h2>
 <p>Un número escrito en base <code>b</code> es un polinomio: los coeficientes son los dígitos y la variable es la base. El dígito de más a la derecha de la parte entera multiplica a <code>b⁰ = 1</code>, el siguiente a <code>b¹</code>, y así hacia la izquierda. A la derecha de la coma los exponentes son negativos.</p>
-<pre class="cuenta">N = aₙ·bⁿ + … + a₁·b¹ + a₀·b⁰ + a₋₁·b⁻¹ + a₋₂·b⁻² + …
+<pre class="cuenta" style="font-size: 10.5pt">N = aₙ·bⁿ + … + a₁·b¹ + a₀·b⁰ + a₋₁·b⁻¹ + a₋₂·b⁻² + …
 
   aᵢ = símbolo del sistema, llamado dígito       0 ≤ aᵢ &lt; b
   b  = base = cantidad de símbolos del sistema
@@ -392,7 +392,7 @@ n        9    10    11    12    13     14     15     16
 </ol>
 </div>
 <p>Veamos el ejemplo de las Notas: <code>A2Fh</code> a decimal.</p>
-<pre class="cuenta">Posición:     2   1   0
+<pre class="cuenta" style="font-size: 9.8pt">Posición:     2   1   0
 Dígito:       A   2   F
 Dígito (10):  10  2   15
 
@@ -402,7 +402,7 @@ A2Fh = 10·16² + 2·16¹ + 15·16⁰ = 10·256 + 2·16 + 15 = 2560 + 32 + 15 = 
 <p>Con binario, la cuenta es la misma. Estos son los ejemplos de las Notas y de la Clase 02 (2022):</p>
 <pre class="cuenta">1101₂    = 1·2³ + 1·2² + 0·2¹ + 1·2⁰                     = 13
 1011,11₂ = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ + 1·2⁻¹ + 1·2⁻²     = 11,75
-101₂     = 1·2² + 0·2¹ + 1·2⁰                              = 5
+101₂     = 1·2² + 0·2¹ + 1·2⁰                            = 5
 </pre>
 <p>Para el decimal, el docente muestra que es el caso <code>b = 10</code> del mismo polinomio: <code>123 = 1·10² + 2·10¹ + 3·10⁰ = 100 + 20 + 3</code>.<sup class="footnote-ref"><a href="#fn39" id="fnref39">39</a></sup></p>
 <div class="caja cita"><span class="etiqueta">El docente</span>
@@ -529,7 +529,7 @@ a₀   N₁ | b
 <h2 id="cuándo-cortar-y-el-caso-n--0">Cuándo cortar, y el caso N = 0</h2>
 <p>Las fuentes cortan las divisiones de dos maneras que dan el mismo resultado. Las Notas y <code>PRES25</code> paran cuando aparece un cociente menor que <code>b</code> ("cociente &lt; b") y lo toman como el dígito más significativo. La Clase 02 (2022) y el Práctico 0 (2020) siguen dividiendo "hasta que me dé 0".<sup class="footnote-ref"><a href="#fn51" id="fnref51">51</a></sup></p>
 <p>Dan lo mismo porque, si el último cociente <code>Nₙ</code> es menor que <code>b</code>, una división más da <code>Nₙ = b·0 + Nₙ</code>: cociente 0 y resto <code>Nₙ</code>, que es el mismo dígito. Es lo que muestra la última fila de la tabla anterior.</p>
-<pre class="cuenta">653 a base 5: el último cociente es 1, y 1 &lt; 5.
+<pre class="cuenta" style="font-size: 8.1pt">653 a base 5: el último cociente es 1, y 1 &lt; 5.
   Criterio de las Notas ("cociente &lt; b"):  a₄ = 1, el último cociente.
   Criterio "hasta cociente 0":             1 = 5·0 + 1  →  cociente 0, resto 1  →  a₄ = 1.
   Los dos dan 10103₅.
@@ -597,7 +597,7 @@ N = 0 (cualquier base b):  0 = b·0 + 0  →  resto 0  →  el numeral es 0.
 </table>
 <h2 id="caso-a-polinomio-auxiliar">Caso A: polinomio auxiliar</h2>
 <p>Es el mismo polinomio característico, ahora con exponentes negativos. Las Notas lo escriben como <code>P(x) = A₋₁x + A₋₂x² + … + A₋ₘxᵐ</code>, que se evalúa en <code>x = B⁻¹</code>. De esa manera la parte fraccionaria queda como un polinomio común en <code>x</code>. En el ejemplo, la base de origen es 8, así que <code>x = 1/8 = 0.125</code>.<sup class="footnote-ref"><a href="#fn58" id="fnref58">58</a></sup></p>
-<pre class="cuenta">0.213₈:  N    = 2·8⁻¹ + 1·8⁻² + 3·8⁻³      →   P(x) = 3·x³ + x² + 2·x
+<pre class="cuenta" style="font-size: 9.5pt">0.213₈:  N    = 2·8⁻¹ + 1·8⁻² + 3·8⁻³      →   P(x) = 3·x³ + x² + 2·x
                                                 con x = 8⁻¹ = 1/8 = 0.125
 
 P(x) = 3·0.125³ + 0.125² + 2·0.125 = 0.005859375 + 0.015625 + 0.25 = 0.27148…
@@ -809,7 +809,7 @@ Control:  0·2⁻¹ + 1·2⁻² = 1/4 = 0,25
 </div>
 <h2 id="por-qué-agrupar-funciona">Por qué agrupar funciona</h2>
 <p>Agrupar bits no es un truco: es el polinomio característico con los términos reordenados. Sea <code>B = 2ᴷ</code>. Un grupo de K bits consecutivos que empieza en la posición <code>K·j</code> aporta lo siguiente, y sacando factor común queda:</p>
-<pre class="cuenta">a_{Kj+K-1}·2^{Kj+K-1} + … + a_{Kj}·2^{Kj}
+<pre class="cuenta" style="font-size: 9.4pt">a_{Kj+K-1}·2^{Kj+K-1} + … + a_{Kj}·2^{Kj}
   = Bʲ · ( a_{Kj+K-1}·2^{K-1} + … + a_{Kj} )        porque 2^{Kj} = (2ᴷ)ʲ = Bʲ
 </pre>
 <p>El paréntesis es un número entre 0 y <code>2ᴷ − 1 = B − 1</code>: exactamente un dígito de la base B. Y <code>Bʲ</code> es el peso de la posición <code>j</code> en base B. Por lo tanto, cada grupo de K bits es un dígito de base <code>2ᴷ</code>, sin cuentas intermedias. Para base 8 es <code>K = 3</code> y para base 16 es <code>K = 4</code>.<sup class="footnote-ref"><a href="#fn84" id="fnref84">84</a></sup></p>
@@ -817,7 +817,7 @@ Control:  0·2⁻¹ + 1·2⁻² = 1/4 = 0,25
 <p>El docente del Práctico 0 (2020) lo dice con otras palabras. Cuando la base de destino es un exponente de la base de origen, "simplemente puedo agrupar los valores, los dígitos". Agrupa de a cuatro "porque 16 es 2 a la 4", y en la parte fraccionaria completa con ceros a la derecha de la coma: <code>1011,01₂ = 1011,0100₂</code> ("eso no afecta al valor del número").<sup class="footnote-ref"><a href="#fn85" id="fnref85">85</a></sup></p>
 <h2 id="base-8-grupos-de-3-bits">Base 8: grupos de 3 bits</h2>
 <p>La regla es la misma con <code>K = 3</code>. De binario a octal, dividís en grupos de 3 bits a partir del punto binario y le asignás a cada grupo su dígito octal. De octal a binario, convertís cada dígito a 3 bits, sin olvidar los ceros a la izquierda: cada dígito ocupa siempre 3 bits, aunque el primero sea 0.<sup class="footnote-ref"><a href="#fn86" id="fnref86">86</a></sup></p>
-<pre class="cuenta">11001010011.111110011₂ a base 8 (Notas, pág. 6)
+<pre class="cuenta" style="font-size: 8.4pt">11001010011.111110011₂ a base 8 (Notas, pág. 6)
 
 Parte entera (desde el punto hacia la izquierda):   011 | 001 | 010 | 011   →   3 1 2 3
 Parte fraccionaria (desde el punto hacia la derecha): 111 | 110 | 011        →   7 6 3
@@ -903,7 +903,7 @@ Resultado: 3123.763₈
 <h2 id="una-base-y-su-potencia-el-caso-general">Una base y su potencia: el caso general</h2>
 <p>La demostración de arriba no usa nada propio del 2: vale para cualquier base <code>g</code> y su potencia <code>gᵏ</code>. Cada grupo de K dígitos de base <code>g</code> es un dígito de base <code>gᵏ</code>. Las Notas desarrollan solo <code>8 = 2³</code> y <code>16 = 2⁴</code>, pero la formulación general se pide como pregunta en el Taller 0 y en Stallings 19.15.<sup class="footnote-ref"><a href="#fn94" id="fnref94">94</a></sup></p>
 <p>Estos son los pares que aparecen en el curso.</p>
-<pre class="cuenta">base 8  = 2³  →  3 bits por dígito       base 16 = 2⁴  →  4 bits por dígito
+<pre class="cuenta" style="font-size: 8.3pt">base 8  = 2³  →  3 bits por dígito       base 16 = 2⁴  →  4 bits por dígito
 base 64 = 2⁶  →  6 bits por dígito       base 9  = 3²  →  2 dígitos de base 3 por dígito
 base 16 = 4²  →  2 dígitos de base 4 por dígito
 </pre>
@@ -945,7 +945,7 @@ base 16 = 4²  →  2 dígitos de base 4 por dígito
 <p>Para operar en una base distinta de la decimal hay dos formas. Una es usar una tabla de adición y otra de multiplicación de esa base, escritas en la misma base. La otra es trabajar directamente con el valor decimal de cada dígito, como pide Bryant, sin pasar por el decimal del número completo.<sup class="footnote-ref"><a href="#fn100" id="fnref100">100</a></sup></p>
 <h2 id="suma-y-resta-en-hexadecimal">Suma y resta en hexadecimal</h2>
 <p>Bryant plantea sumas y restas de hexadecimales "sin convertir a decimal ni a binario", y la solución del libro muestra cómo se lleva y cómo se toma prestado. Estos son dos de los cuatro ítems.<sup class="footnote-ref"><a href="#fn101" id="fnref101">101</a></sup></p>
-<pre class="cuenta">A.  0x605C + 0x5  = 0x6061     C (12) + 5 = 17 = 1·16 + 1: se escribe 1 y se lleva 1.
+<pre class="cuenta" style="font-size: 8.3pt">A.  0x605C + 0x5  = 0x6061     C (12) + 5 = 17 = 1·16 + 1: se escribe 1 y se lleva 1.
 
 D.  0x60FA − 0x605C = 0x9E     C (12) no cabe en A (10): se toma prestado 16 del segundo
                                dígito (F, 15, queda E, 14).
@@ -987,7 +987,7 @@ D.  0x60FA − 0x605C = 0x9E     C (12) no cabe en A (10): se toma prestado 16 d
 </div>
 <h2 id="multiplicar-y-dividir-por-la-base-la-coma-se-corre">Multiplicar y dividir por la base: la coma se corre</h2>
 <p>Como la base se escribe <code>10</code> en su propio sistema, multiplicar por <code>10</code> en base <code>b</code> corre la coma un lugar a la derecha, y dividir por <code>10</code> la corre un lugar a la izquierda. Con un entero equivale a agregar un cero a la derecha, o quitarlo.<sup class="footnote-ref"><a href="#fn108" id="fnref108">108</a></sup></p>
-<pre class="cuenta">Base 2 (sobre el ejemplo de las Notas, pág. 3):
+<pre class="cuenta" style="font-size: 10.2pt">Base 2 (sobre el ejemplo de las Notas, pág. 3):
   1011,11₂ × 10₂ = 10111,1₂      (la coma corre un lugar a la derecha)
   1011,11₂ ÷ 10₂ = 101,111₂      (la coma corre un lugar a la izquierda)
 
@@ -1019,7 +1019,7 @@ Base 3 (paso 1 del método del Ej. 7):
 </ol>
 </div>
 <p>Un ejemplo, el ítem b) del Ej. 6, <code>41 / 3 = 13</code>:</p>
-<pre class="cuenta">Dígitos usados: 4, 1, 3        ⇒   b &gt; 4
+<pre class="cuenta" style="font-size: 8.2pt">Dígitos usados: 4, 1, 3        ⇒   b &gt; 4
 41ᵦ = 4b + 1      13ᵦ = b + 3      3 vale 3 en cualquier base
 
 (4b + 1) / 3 = b + 3   ⇒   4b + 1 = 3b + 9   ⇒   b = 8
@@ -1335,7 +1335,7 @@ Comprobación: 41₈ = 33 ; 33 / 3 = 11 ; 13₈ = 8 + 3 = 11   ✔   y 8 está e
 </tbody>
 </table>
 <h2 id="potencias-de-2-y-tabla-1">Potencias de 2 y Tabla 1</h2>
-<pre class="cuenta">n      0  1  2  3   4   5   6    7    8
+<pre class="cuenta" style="font-size: 8.9pt">n      0  1  2  3   4   5   6    7    8
 2ⁿ     1  2  4  8  16  32  64  128  256
 
 n        9    10    11    12    13     14     15     16
@@ -1343,7 +1343,7 @@ n        9    10    11    12    13     14     15     16
 
 Atajos:  2¹⁴ = 16 · 1024     2¹⁶ = 256 · 256     2²⁰ = (2¹⁰)²     2¹⁰ = 1024 ("K")
 </pre>
-<pre class="cuenta">0000 0     0100 4     1000 8     1100 C
+<pre class="cuenta" style="font-size: 8.8pt">0000 0     0100 4     1000 8     1100 C
 0001 1     0101 5     1001 9     1101 D
 0010 2     0110 6     1010 A     1110 E
 0011 3     0111 7     1011 B     1111 F

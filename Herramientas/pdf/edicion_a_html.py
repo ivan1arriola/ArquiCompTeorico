@@ -69,6 +69,11 @@ def convertir(md_path, html_path):
         else:
             pre["class"] = "cuenta"
             code.unwrap()
+            # Una cuenta larga achica solo su propio bloque para entrar en el ancho de la caja
+            # (unos 440 pt útiles; cada carácter monoespaciado ocupa 0,6 em).
+            largo = max((len(ln) for ln in pre.get_text().splitlines()), default=0)
+            if largo and 440 / (0.6 * largo) < 10.6:
+                pre["style"] = f"font-size: {440 / (0.6 * largo):.1f}pt"
 
     # Recuadros.
     n_fig = 0

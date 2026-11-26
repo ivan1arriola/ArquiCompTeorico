@@ -7,6 +7,22 @@
   margin: 20mm 21mm 21mm 21mm;
 }
 
+/* Letra del texto: Source Serif 4 (licencia OFL, en tipografias/). Va incluida porque Chrome no
+   usa Charter en formato Type 1 y caía en una serif angosta y difícil de leer. */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("tipografias/SourceSerif4.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("tipografias/SourceSerif4-Italic.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: italic;
+}
+
 :root {
   --tinta: #1d2433;
   --suave: #5f6b7d;
@@ -27,7 +43,7 @@
 }
 
 html {
-  font-family: "Charter", "Bitstream Charter", "Cambria", "Georgia", serif;
+  font-family: "Source Serif 4", "Georgia", serif;
   font-size: 11.4pt;
   line-height: 1.62;
   color: var(--tinta);
@@ -223,17 +239,17 @@ body.practicar header.apertura {
 .caja.proba .etiqueta { color: var(--verde); }
 .caja.proba .etiqueta::before { content: "✎ "; }
 
-.caja.control { background: #fff; border: 1px dashed #9fb8d8; font-size: 10.6pt; }
+.caja.control { background: #fff; border: 1px dashed #9fb8d8; }
 .caja.control .etiqueta { color: var(--azul); }
 .caja.control .etiqueta::before { content: "✔ "; }
 
-.caja.preguntado { background: var(--rojo-claro); border-left: 6px solid var(--rojo); font-size: 10.4pt; }
+.caja.preguntado { background: var(--rojo-claro); border-left: 6px solid var(--rojo); }
 .caja.preguntado .etiqueta { color: var(--rojo); }
 .caja.preguntado .etiqueta::before { content: "⚑ "; }
 
 .caja.profundizar {
   background: var(--violeta-claro);
-  font-size: 10.2pt;
+  font-size: 11pt;
   color: #3b3150;
 }
 .caja.profundizar .etiqueta { color: var(--violeta); }
@@ -242,18 +258,18 @@ body.practicar header.apertura {
 .caja.origen {
   margin: -0.3em 0 0.8em;
   padding: 0;
-  font-size: 8.8pt;
+  font-size: 10pt;
   color: var(--suave);
   border-radius: 0;
 }
 
-.caja.nota { background: var(--gris-claro); font-size: 10.4pt; }
+.caja.nota { background: var(--gris-claro); }
 
 /* ---------- Figuras, tablas y cuentas ---------- */
 
 figure { margin: 1.3em 0; text-align: center; break-inside: avoid; }
 figure > table, figure > pre { margin-left: auto; margin-right: auto; text-align: left; }
-figcaption { font-size: 9pt; color: var(--suave); margin-top: 0.5em; }
+figcaption { font-size: 9.8pt; color: var(--suave); margin-top: 0.5em; }
 figcaption .num { font-weight: 700; color: var(--azul); margin-right: 0.4em; }
 
 pre.mermaid { background: none; border: 0; padding: 0; white-space: normal; text-align: center; }
@@ -264,8 +280,8 @@ table {
   border-collapse: separate;
   border-spacing: 0;
   margin: 0.8em 0;
-  font-size: 9.8pt;
-  line-height: 1.42;
+  font-size: 10.6pt;
+  line-height: 1.45;
   border: 1px solid var(--linea);
   border-radius: 8px;
   overflow: hidden;
@@ -273,14 +289,16 @@ table {
 }
 th, td { padding: 0.42em 0.7em; vertical-align: top; border-bottom: 1px solid var(--linea); text-align: left; }
 tr:last-child td { border-bottom: 0; }
-th { background: var(--azul); color: #fff; font-weight: 600; font-size: 9.4pt; }
+th { background: var(--azul); color: #fff; font-weight: 600; font-size: 10pt; }
 tbody tr:nth-child(even) td { background: var(--gris-claro); }
 td code { white-space: nowrap; }
 
 pre {
-  font-family: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
-  font-size: 9pt;
-  line-height: 1.55;
+  /* DejaVu Sans Mono cubre los superíndices y subíndices que le faltan a JetBrains Mono
+     (⁻, ⁿ, ᴷ, ₙ…) con el mismo ancho, para que las columnas de las cuentas no se corran. */
+  font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  font-size: 10.2pt;
+  line-height: 1.6;
   background: #f7f9fc;
   border: 1px solid var(--linea);
   border-left: 4px solid var(--celeste);
@@ -291,7 +309,7 @@ pre {
   break-inside: avoid;
 }
 
-code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 88%; color: #1d3f6e; }
+code { font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace; font-size: 90%; color: #1d3f6e; }
 pre code { color: inherit; }
 pre code.hljs { background: transparent; padding: 0; }
 
@@ -304,8 +322,8 @@ aside.fuentes {
   margin-top: 2.2em;
   padding-top: 0.8em;
   border-top: 1px solid var(--linea);
-  font-size: 8pt;
-  line-height: 1.4;
+  font-size: 8.8pt;
+  line-height: 1.45;
   color: var(--suave);
   columns: 2;
   column-gap: 7mm;
@@ -340,3 +358,21 @@ aside.fuentes code { font-size: 95%; color: inherit; }
 .tipo.propia { background: #6b7688; }
 
 hr { border: 0; border-top: 1px solid var(--linea); margin: 1.6em 0; }
+
+/* El cuadernillo se usa con lápiz en mano: letra un poco más grande que en Aprender. */
+body.practicar { font-size: 12pt; line-height: 1.65; }
+body.practicar pre { font-size: 10.6pt; }
+body.practicar table { font-size: 11pt; }
+
+/* Cuentas con renglones, como en un cuaderno: una línea suave bajo cada renglón. El alto del
+   renglón (line-height) y el de la trama (background-size) son el mismo, en em del bloque. */
+pre.cuenta {
+  line-height: 1.75em;
+  padding: 0.35em 1.05em 0.5em;
+  background-color: #fbfcfe;
+  background-image: linear-gradient(to bottom, transparent calc(1.75em - 1px), #d6e1ee calc(1.75em - 1px));
+  background-size: 100% 1.75em;
+  background-origin: content-box;
+  background-clip: content-box;
+  background-repeat: repeat-y;
+}

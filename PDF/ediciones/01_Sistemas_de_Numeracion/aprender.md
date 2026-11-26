@@ -329,7 +329,7 @@ Con binario, la cuenta es la misma. Estos son los ejemplos de las Notas y de la 
 ```text
 1101₂    = 1·2³ + 1·2² + 0·2¹ + 1·2⁰                     = 13
 1011,11₂ = 1·2³ + 0·2² + 1·2¹ + 1·2⁰ + 1·2⁻¹ + 1·2⁻²     = 11,75
-101₂     = 1·2² + 0·2¹ + 1·2⁰                              = 5
+101₂     = 1·2² + 0·2¹ + 1·2⁰                            = 5
 ```
 
 Para el decimal, el docente muestra que es el caso `b = 10` del mismo polinomio: `123 = 1·10² + 2·10¹ + 3·10⁰ = 100 + 20 + 3`.[^39]
