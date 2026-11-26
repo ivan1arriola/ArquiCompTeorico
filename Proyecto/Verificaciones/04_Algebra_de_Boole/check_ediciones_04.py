@@ -27,7 +27,10 @@ verif = "".join(p.read_text(encoding="utf-8") for p in AQUI.glob("verif_04*.txt"
 verif += "".join(p.read_text(encoding="utf-8") for p in AQUI.glob("verif_04*.py"))
 verif_plano = re.sub(r"[\s·*]+", "", verif)
 plano_fuentes = re.sub(r"\s+", "", fuentes)
-EXCEPCIONES = {}
+EXCEPCIONES = {
+    "una función f de n variables x1 xn booleanas es una aplicación del espacio g sobre el espacio g":
+        "Notas pág. 7: pdftotext separa subíndices y exponentes ('x 1 ... x n', 'G n')",
+}
 ok = fallas = 0
 salida = []
 for ed in ("aprender", "practicar"):
@@ -51,8 +54,14 @@ for ed in ("aprender", "practicar"):
             else: fallas += 1; salida.append("  CITA DE NOTA NO ENCONTRADA: " + q[:90])
     # (4) expresiones booleanas con complemento
     sin = []
-    for code in set(re.findall(r"`([^`\n]*'[^`\n]*)`", md)):
-        for lado in re.split(r"=|\(la .*|→", code):
+    from markdown_it import MarkdownIt
+    spans = set()
+    for tok in MarkdownIt("commonmark").enable("table").parse(md):
+        for ch in (tok.children or []):
+            if ch.type == "code_inline" and "'" in ch.content: spans.add(ch.content)
+    for code in spans:
+        code = re.sub(r"\((por|la|las|del|de|propiedad|axioma)[^)]*\)", "", code)
+        for lado in re.split(r"=|⇒|→", code):
             e = re.sub(r"[\s·*]+", "", lado)
             e = re.sub(r"^f\d?(\([a-z,]+\))?$", "", e)
             if len(e) < 3 or not re.search(r"[a-z]'", e): continue

@@ -65,7 +65,7 @@ Prefijos: EX = `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámene
 | Examen feb. 2026, Preg. 1 | EX `2026/solExAC202602.pdf` | 1 / 3–4 | tabla y Karnaugh de 5 variables |
 | Examen jul. 2026, Preg. 1 | EX `2026/solExAC202607.pdf` | 1 / 4–5 | Karnaugh de 5 variables (detector de primos) |
 | Examen jul. 2025, Preg. 3 | EX `2025/solExAC202507.pdf` | 1 / 4–5 | AND, OR y NOT solo con NAND |
-| Examen feb. 2025, Preg. 1 | EX `2025/solExAC202502.pdf` | 1 / 4 | Karnaugh de Σ(0,1,2,7,8,9,10,13,14,15) |
+| Examen feb. 2025, Preg. 4 | EX `2025/solExAC202502.pdf` | 1 / 4 | Karnaugh de Σ(0,1,2,7,8,9,10,13,14,15) |
 | Parcial 2024, Preg. 2 | PA `2024/solPrimerParcialAC2024.pdf` | 1 / 3–4 | SOP canónica, mínimos SOP y POS |
 | Examen feb. 2024, Preg. 2 | EX `2024/solExAC202402.pdf` | 1 / 3 | mínimo en dos niveles de un circuito |
 | Examen jul. 2023, Preg. 4 | EX `2023/solExAC202307.pdf` | 2 / 2 | función de 4 variables con 8 canónicos no minimizable |

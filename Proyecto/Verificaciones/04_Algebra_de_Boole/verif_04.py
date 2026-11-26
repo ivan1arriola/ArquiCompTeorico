@@ -43,6 +43,16 @@ for e1, e2, n in [("a+(b c)", "(a+b)(a+c)", "5a"), ("a(b+c)", "ab+ac", "5b"), ("
                   ("(a+b+c)'", "a'b'c'", "De Morgan 3 variables"), ("(abc)'", "a'+b'+c'", "De Morgan 3 variables")]:
     igual(e1, e2, "abc", n)
 
+pasos = [("(a+a)·1", "idempotencia, paso 1 (3b)"), ("(a+a)·(a+a')", "idempotencia, paso 2 (6)"),
+         ("a+(a·a')", "idempotencia, paso 3 (5a)"), ("a+0", "idempotencia, paso 4 (6)")]
+for e, n in pasos:
+    igual(e, "a+a", "a", n)
+for e, n in [("a+(a+a')", "neutros cruzados, paso 1 (6)"), ("(a+a)+a'", "neutros cruzados, paso 2 (asociativa)"),
+             ("a+a'", "neutros cruzados, paso 3 (idempotencia)")]:
+    igual(e, "a+1", "a", n)
+igual("f·f'", "0", "f", "propiedad 1 (pág. 11)")
+igual("f+f'", "1", "f", "propiedad 2 (pág. 11)")
+
 seccion("Notas pág. 8: conectivas binarias y XOR")
 tabla = {"OR": "a+b", "AND": "ab", "XOR": "a^b", "NOR": "(a+b)'", "NAND": "(ab)'", "Equiv.": "(a^b)'"}
 cols = {"OR": "0111", "AND": "0001", "XOR": "0110", "NOR": "1000", "NAND": "1110", "Equiv.": "1001"}
@@ -59,6 +69,7 @@ seccion("Notas págs. 8-9: Σ, Π y suma de productos canónicos")
 vs = "abc"
 ok(unos("a'b'c+ab'c'+ab'c+abc", vs) == {1, 4, 5, 7}, "tabla pág. 8: f = Σ(1,4,5,7)")
 ok(set(range(8)) - {1, 4, 5, 7} == {0, 2, 3, 6}, "tabla pág. 8: f = Π(0,2,3,6)")
+igual("(a·c)+(a·b')+(a'·b'·c)", "a'b'c+ab'c'+ab'c+abc", vs, "expresión pág. 8 con paréntesis")
 igual("ac+ab'+a'b'c", "a'b'c+ab'c'+ab'c+abc", vs, "expresión pág. 8 (barras leídas de la imagen)")
 ok(unos("a'b'c+a'bc+ab'c'", vs) == {1, 3, 4}, "tabla pág. 9: f = a'b'c + a'bc + ab'c' = Σ(1,3,4)")
 igual("(a+b+c)(a+b'+c)(a'+b+c')(a'+b'+c)(a'+b'+c')", "a'b'c+a'bc+ab'c'", vs,
@@ -76,6 +87,8 @@ for e1, e2, n in [("g f+g' f", "f", "3"), ("g f+f", "f", "4"), ("f+f' g", "f+g",
     igual(e1, e2, "fg", f"propiedad {n}")
 igual("g·x+g·x'", "g", "gx", "propiedad 3 con x la variable que cambia entre celdas vecinas")
 f1 = "a'bc+a'bc'+abc'"
+igual("(a'bc+a'bc')+(a'bc'+abc')", f1, vs, "f1: el término del medio usado dos veces (idempotencia)")
+igual("(a'·b)+(b·c')", f1, vs, "f1 resultado")
 igual(f1, "a'b+bc'", vs, "f1")
 es_minimo(unos(f1, vs), vs, ["a'b", "bc'"], "f1")
 f2 = "a'b'c+ab'c+ab'c'+a'bc"
