@@ -15,6 +15,7 @@ GRUPOS = ["#e8f0fa", "#e9f5ee", "#fcf3e3", "#f1ebf8", "#fcecea", "#e6f4f8"]
 BORDES = [AZUL, VERDE, AMBAR, VIOLETA, ROJO, "#1d7f99"]
 D = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 SANS = "Inter, Segoe UI, Arial, sans-serif"
+SERIF = "Source Serif 4, Georgia, serif"
 MONO = "JetBrains Mono, Cascadia Mono, Consolas, monospace"
 
 
@@ -253,12 +254,153 @@ def suma_columnas(a, b, base):
     return _svg(w, h, "".join(p))
 
 
+# ---------------------------------------------------------------- Karnaugh
+GRAY = {1: ["0", "1"], 2: ["00", "01", "11", "10"]}
+
+
+def _cubo(termino, variables):
+    """'ab'c' -> {'a':1,'b':0,'c':1}. Un término es un producto de literales con apóstrofo."""
+    cubo, i = {}, 0
+    while i < len(termino):
+        v = termino[i]
+        neg = i + 1 < len(termino) and termino[i + 1] in "'’"
+        if v not in variables:
+            raise ValueError(f"karnaugh: variable {v!r} no está en {variables}")
+        cubo[v] = 0 if neg else 1
+        i += 2 if neg else 1
+    return cubo
+
+
+def _etiqueta_svg(cubo, variables, suma):
+    """Producto (o suma complementada, para agrupar ceros) con barras reales en SVG."""
+    partes = []
+    for v in variables:
+        if v not in cubo:
+            continue
+        barra = (cubo[v] == 0) != suma          # en la suma de un grupo de ceros se invierte
+        deco = ' text-decoration="overline"' if barra else ""
+        partes.append(f'<tspan{deco}>{v}</tspan>')
+    if not suma:                     # un espacio fino entre literales separa las barras
+        return '<tspan>\u2009</tspan>'.join(partes) or "1"
+    if suma:
+        return "(" + "<tspan> + </tspan>".join(partes) + ")"
+    return "".join(partes) or "1"
+
+
+def karnaugh(*args):
+    """karnaugh vars=abcd filas=cd cols=ab [mapa=a] m=0,1,5 [x=2,3] [g=a'c';bc'd] [ceros]
+
+    m: puntos donde f vale 1 (índice con `vars` en orden, el primero es el más significativo).
+    x: indiferentes. g: grupos, cada uno como producto (el cubo que cubre). Con `ceros` se
+    marcan los 0, los grupos tienen que cubrir ceros y se rotulan como suma (forma POS).
+    El dibujo comprueba que cada grupo cubra solo 1 (o 0, con `ceros`) e indiferentes."""
+    op = dict(a.split("=", 1) for a in args if "=" in a)
+    ceros = "ceros" in args
+    vs = op["vars"]
+    filas, cols, mapa = op["filas"], op["cols"], op.get("mapa", "")
+    if sorted(filas + cols + mapa) != sorted(vs):
+        raise ValueError("karnaugh: filas + cols + mapa tienen que ser las variables")
+    lista = lambda k: [int(t) for t in op.get(k, "").split(",") if t]
+    unos, indif = set(lista("m")), set(lista("x"))
+    grupos = [_cubo(t, vs) for t in op.get("g", "").split(";") if t]
+    n = len(vs)
+
+    def indice(asig):
+        return sum(asig[v] << (n - 1 - k) for k, v in enumerate(vs))
+
+    def valor(asig):
+        i = indice(asig)
+        return "X" if i in indif else ("1" if i in unos else "0")
+
+    cel, cab = 44, 46
+    gf, gc = GRAY[len(filas)], GRAY[len(cols)]
+    ancho_mapa = cab + cel * len(gc)
+    alto_mapa = cab + cel * len(gf)
+    mapas = [{}] if not mapa else [{mapa: 0}, {mapa: 1}]
+    sep = 34
+    tit = 22 if mapa else 0
+    W = ancho_mapa * len(mapas) + sep * (len(mapas) - 1) + 8
+    leyenda_y = tit + alto_mapa + 26
+    H = leyenda_y + 22 * ((len(grupos) + 1) // 2) + 6
+    out = []
+    for gi, g in enumerate(grupos):                       # validar cada grupo
+        for k in range(2 ** n):
+            asig = {v: (k >> (n - 1 - j)) & 1 for j, v in enumerate(vs)}
+            if all(asig[v] == b for v, b in g.items()):
+                val = valor(asig)
+                if val == ("1" if ceros else "0"):
+                    raise ValueError(f"karnaugh: el grupo {gi + 1} cubre un {val} (punto {k})")
+    for mi, fijo in enumerate(mapas):
+        ox = mi * (ancho_mapa + sep) + 4
+        oy = tit
+        if mapa:
+            out.append(_t(ox + ancho_mapa / 2, 15, f"{mapa} = {fijo[mapa]}", 13, AZUL_OSC, 700))
+        # encabezado diagonal
+        out.append(f'<line x1="{ox}" y1="{oy}" x2="{ox + cab}" y2="{oy + cab}" stroke="{LINEA}"/>')
+        out.append(_t(ox + cab - 6, oy + 16, cols, 12, SUAVE, 600, "end", italic=True))
+        out.append(_t(ox + 6, oy + cab - 7, filas, 12, SUAVE, 600, "start", italic=True))
+        for j, c in enumerate(gc):
+            out.append(_t(ox + cab + cel * j + cel / 2, oy + cab - 10, c, 13, AZUL_OSC, 700, font=MONO))
+        for i, f in enumerate(gf):
+            out.append(_t(ox + cab - 10, oy + cab + cel * i + cel / 2 + 5, f, 13, AZUL_OSC, 700, "end", font=MONO))
+        for i, f in enumerate(gf):
+            for j, c in enumerate(gc):
+                x, y = ox + cab + cel * j, oy + cab + cel * i
+                asig = dict(fijo)
+                asig.update({v: int(b) for v, b in zip(filas, f)})
+                asig.update({v: int(b) for v, b in zip(cols, c)})
+                val = valor(asig)
+                out.append(f'<rect x="{x}" y="{y}" width="{cel}" height="{cel}" fill="white" stroke="{LINEA}"/>')
+                ver = val if (val != "0" or ceros) else ""
+                if val == "X" or (ceros and val == "1"):
+                    color = SUAVE
+                else:
+                    color = TINTA
+                if ver:
+                    out.append(_t(x + cel / 2, y + cel / 2 + 6, ver, 17, color, 600, font=MONO))
+                out.append(_t(x + cel - 4, y + cel - 4, indice(asig), 8, "#9aa5b5", 400, "end"))
+        # grupos: rectángulos por tramos contiguos (el mapa es circular)
+        for gi, g in enumerate(grupos):
+            if mapa and mapa in g and g[mapa] != fijo[mapa]:
+                continue
+            def tramos(etqs, vars_):
+                idx = [k for k, e in enumerate(etqs) if all(g.get(v, int(b)) == int(b) for v, b in zip(vars_, e))]
+                runs, run = [], []
+                for k in idx:
+                    if run and k != run[-1] + 1:
+                        runs.append(run); run = []
+                    run.append(k)
+                if run:
+                    runs.append(run)
+                return runs
+            ins = 4 + 3 * (gi % 4)
+            col = BORDES[gi % len(BORDES)]
+            for rf in tramos(gf, filas):
+                for rc in tramos(gc, cols):
+                    x = ox + cab + cel * rc[0] + ins
+                    y = oy + cab + cel * rf[0] + ins
+                    w = cel * len(rc) - 2 * ins
+                    h = cel * len(rf) - 2 * ins
+                    out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="9" fill="{col}" '
+                               f'fill-opacity="0.10" stroke="{col}" stroke-width="2.2"/>')
+    for gi, g in enumerate(grupos):                        # leyenda
+        col = BORDES[gi % len(BORDES)]
+        x = 8 + (gi % 2) * (W / 2)
+        y = leyenda_y + 22 * (gi // 2)
+        out.append(f'<rect x="{x}" y="{y - 11}" width="14" height="14" rx="4" fill="{col}" '
+                   f'fill-opacity="0.15" stroke="{col}" stroke-width="2"/>')
+        out.append(f'<text x="{x + 22}" y="{y + 1}" font-size="15" fill="{TINTA}" font-family="{SERIF}" '
+                   f'font-style="italic">{_etiqueta_svg(g, vs, ceros)}</text>')
+    return _svg(W, H, "".join(out))
+
+
 GENERADORES = {
     "pesos": lambda numeral, base: pesos(numeral, int(base)),
     "divisiones": lambda n, base: divisiones(int(n), int(base)),
     "multiplicaciones": lambda f, base, pasos: multiplicaciones(f, int(base), int(pasos)),
     "agrupacion": lambda binario, k: agrupacion(binario, int(k)),
     "suma": lambda a, b, base: suma_columnas(a, b, int(base)),
+    "karnaugh": karnaugh,
 }
 
 

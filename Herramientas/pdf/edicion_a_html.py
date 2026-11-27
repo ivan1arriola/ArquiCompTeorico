@@ -107,28 +107,28 @@ def enlazar_referencias(capitulos, salida):
                                     td.append(enlace(int(m3.group()), m3.group()))
                                 else:
                                     td.append(NavigableString(m3.group()))
-    # "Solución: capítulo 6, <ejercicio>": se enlaza el ejercicio a su encabezado de solución.
-    if 6 in ids:
-        soluciones = [(norm(h.get_text()), h) for h in ids[6][1].find_all(["h2", "h3"])]
-        for cap in capitulos:
-            for p in cap.find_all("p"):
-                txt = p.get_text()
-                m = re.match(r"^Solución:\s*capítulo\s+6,\s*(.+?)\.\s*$", txt)
-                if not m:
-                    continue
-                candidatos = [norm(m.group(1)), norm(m.group(1).split(", ")[-1])]
-                for objetivo in candidatos:
-                    h = next((h for clave, h in soluciones if objetivo and clave.startswith(objetivo)), None)
-                    if h is not None:
-                        break
+    # "Solución: capítulo N, <ejercicio>": se enlaza el ejercicio a su encabezado de solución
+    # (el capítulo de soluciones es el 6 en los módulos 01 a 03 y el 5 en el 04).
+    for cap in capitulos:
+        for p in cap.find_all("p"):
+            txt = p.get_text()
+            m = re.match(r"^Solución:\s*capítulo\s+(\d+),\s*(.+?)\.\s*$", txt)
+            if not m or int(m.group(1)) not in ids:
+                continue
+            n_sol = int(m.group(1))
+            soluciones = [(norm(h.get_text()), h) for h in ids[n_sol][1].find_all(["h2", "h3"])]
+            candidatos = [norm(m.group(2)), norm(m.group(2).split(", ")[-1])]
+            for objetivo in candidatos:
+                h = next((h for clave, h in soluciones if objetivo and clave.startswith(objetivo)), None)
                 if h is not None:
-                    p.clear()
-                    p.append(NavigableString("Solución: "))
-                    a = salida.new_tag("a", href=f"#{h['id']}")
-                    a.string = f"capítulo 6, {m.group(1)}"
-                    p.append(a)
-                    p.append(NavigableString("."))
-
+                    break
+            if h is not None:
+                p.clear()
+                p.append(NavigableString("Solución: "))
+                a = salida.new_tag("a", href=f"#{h['id']}")
+                a.string = f"capítulo {n_sol}, {m.group(2)}"
+                p.append(a)
+                p.append(NavigableString("."))
 
 ABREVIATURAS = {"ej", "sec", "pág", "págs", "cap", "p", "vs", "etc", "nº", "aprox", "fig"}
 
@@ -174,11 +174,54 @@ def partir_parrafos(texto, maximo=48):
     return "\n".join(salida)
 
 
+def barras(texto):
+    """Pasa la notación con apóstrofo (a', (a+b)', x1'') a HTML con barra encima (span.neg)."""
+    from html import escape as esc
+    pila = [[]]          # cada nivel: lista de (es_atomo, html)
+    i = 0
+    while i < len(texto):
+        ch = texto[i]
+        if ch == "(":
+            pila.append([])
+        elif ch == ")" and len(pila) > 1:
+            dentro = "".join(h for _, h in pila.pop())
+            pila[-1].append((True, f"({dentro})"))
+        elif ch in "'’":
+            nivel = pila[-1]
+            if nivel and nivel[-1][0]:
+                nivel[-1] = (True, f'<span class="neg">{nivel[-1][1]}</span>')
+            else:
+                nivel.append((False, esc(ch)))
+        elif ch.isalpha():
+            j = i + 1
+            while j < len(texto) and (texto[j].isdigit() or texto[j] in "₀₁₂₃₄₅₆₇₈₉"):
+                j += 1
+            pila[-1].append((True, esc(texto[i:j])))
+            i = j
+            continue
+        else:
+            pila[-1].append((False, esc(ch)))
+        i += 1
+    while len(pila) > 1:
+        dentro = "".join(h for _, h in pila.pop())
+        pila[-1].append((False, "(" + dentro))
+    return "".join(h for _, h in pila[0])
+
+
 def convertir(md_path, html_path):
     meta, texto = leer(md_path)
     texto = partir_parrafos(texto)
     md = MarkdownIt("commonmark", {"html": True}).enable("table").use(footnote_plugin)
     cuerpo = BeautifulSoup(md.render(texto), "html.parser")
+
+    # Complementos con barra (módulos de lógica, front matter `barras: "si"`): en el código en línea
+    # y en los bloques ```bool, `a'` se imprime como a con barra y `(a+b)'` con la barra sobre todo.
+    if meta.get("barras") == "si":
+        for code in cuerpo.find_all("code"):
+            if code.parent.name != "pre" and "'" in code.get_text():
+                texto_code = code.get_text()
+                code.clear()
+                code.append(BeautifulSoup(barras(texto_code), "html.parser"))
 
     # Anclas de encabezados.
     vistos = {}
@@ -206,7 +249,10 @@ def convertir(md_path, html_path):
             code["class"] = f"language-{lenguaje}"
         else:
             pre["class"] = "cuenta"
-            code.unwrap()
+            if lenguaje == "bool" and meta.get("barras") == "si":
+                code.replace_with(BeautifulSoup(barras(code.get_text()), "html.parser"))
+            else:
+                code.unwrap()
             # Una cuenta larga achica solo su propio bloque para entrar en el ancho de la caja
             # (unos 440 pt útiles; cada carácter monoespaciado ocupa 0,6 em).
             largo = max((len(ln) for ln in pre.get_text().splitlines()), default=0)

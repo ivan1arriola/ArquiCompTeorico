@@ -1,0 +1,151 @@
+
+== Notas 04 v4.4: axiomas y propiedades (págs. 2-5) en el modelo binario
+OK   5a: a+(b c) = (a+b)(a+c)
+OK   5b: a(b+c) = ab+ac
+OK   6: a a' = 0
+OK   6: a+a' = 1
+OK   idempotencia: a+a = a
+OK   idempotencia: a a = a
+OK   neutros cruzados: a+1 = 1
+OK   neutros cruzados: a 0 = 0
+OK   complemento de complemento: a'' = a
+OK   absorción: a+ab = a
+OK   absorción: a(a+b) = a
+OK   pág. 5: a+a'b = a+b
+OK   pág. 5: a(a'+b) = ab
+OK   De Morgan: (a+b)' = a'b'
+OK   De Morgan: (ab)' = a'+b'
+OK   De Morgan 3 variables: (a+b+c)' = a'b'c'
+OK   De Morgan 3 variables: (abc)' = a'+b'+c'
+OK   idempotencia, paso 1 (3b): (a+a)·1 = a+a
+OK   idempotencia, paso 2 (6): (a+a)·(a+a') = a+a
+OK   idempotencia, paso 3 (5a): a+(a·a') = a+a
+OK   idempotencia, paso 4 (6): a+0 = a+a
+OK   neutros cruzados, paso 1 (6): a+(a+a') = a+1
+OK   neutros cruzados, paso 2 (asociativa): (a+a)+a' = a+1
+OK   neutros cruzados, paso 3 (idempotencia): a+a' = a+1
+OK   propiedad 1 (pág. 11): f·f' = 0
+OK   propiedad 2 (pág. 11): f+f' = 1
+
+== Notas pág. 8: conectivas binarias y XOR
+OK   columna OR = 0111
+OK   columna AND = 0001
+OK   columna XOR = 0110
+OK   columna NOR = 1000
+OK   columna NAND = 1110
+OK   columna Equiv. = 1001
+OK   hay 16 funciones de dos variables
+OK   definición XOR: a^b = a'b+ab'
+OK   XOR asociativa: a^(b^c) = (a^b)^c
+OK   XOR conmutativa: a^b = b^a
+OK   XOR distributiva: a(b^c) = ab^ac
+OK   XOR 4: a^0 = a
+OK   XOR 5: a^1 = a'
+OK   XOR 6: a^a = 0
+
+== Notas págs. 8-9: Σ, Π y suma de productos canónicos
+OK   tabla pág. 8: f = Σ(1,4,5,7)
+OK   tabla pág. 8: f = Π(0,2,3,6)
+OK   expresión pág. 8 con paréntesis: (a·c)+(a·b')+(a'·b'·c) = a'b'c+ab'c'+ab'c+abc
+OK   expresión pág. 8 (barras leídas de la imagen): ac+ab'+a'b'c = a'b'c+ab'c'+ab'c+abc
+OK   tabla pág. 9: f = a'b'c + a'bc + ab'c' = Σ(1,3,4)
+OK   pág. 10 (método dual, sumas canónicas de los ceros 0,2,5,6,7): (a+b+c)(a+b'+c)(a'+b+c')(a'+b'+c)(a'+b'+c') = a'b'c+a'bc+ab'c'
+
+== Notas pág. 10: operadores lógicamente completos
+OK   AND con OR y NOT: (a'+b')' = ab
+OK   NAND: a#a = a': ((a)(a))' = a'
+OK   NAND: (a#b)#(a#b) = ab: ((((a)(b))')(((a)(b))'))' = ab
+OK   NAND: (a#a)#(b#b) = a+b: ((((a)(a))')(((b)(b))'))' = a+b
+
+== Notas pág. 11: propiedades para simplificar y ejemplos f1, f2
+OK   propiedad 3: g f+g' f = f
+OK   propiedad 4: g f+f = f
+OK   propiedad 5: f+f' g = f+g
+OK   propiedad 3 con x la variable que cambia entre celdas vecinas: g·x+g·x' = g
+OK   f1: el término del medio usado dos veces (idempotencia): (a'bc+a'bc')+(a'bc'+abc') = a'bc+a'bc'+abc'
+OK   f1 resultado: (a'·b)+(b·c') = a'bc+a'bc'+abc'
+OK   f1: a'bc+a'bc'+abc' = a'b+bc'
+OK   f1: a'b + bc' es mínimo · mínimos: bc' + a'b
+OK   f2 = Σ(1,3,4,5) (coincide con el mapa de la pág. 13)
+OK   f2 paso 1: b'c+ab'c'+a'bc = a'b'c+ab'c+ab'c'+a'bc
+OK   f2 paso 2: b'(c+ac')+a'bc = a'b'c+ab'c+ab'c'+a'bc
+OK   f2 paso 3: b'(c+a)+a'bc = a'b'c+ab'c+ab'c'+a'bc
+OK   f2 paso 4: c(b'+a'b)+ab' = a'b'c+ab'c+ab'c'+a'bc
+OK   f2 paso 5: c(a'+b')+ab' = a'b'c+ab'c+ab'c'+a'bc
+OK   f2 paso 6: ab'+a'c+b'c = a'b'c+ab'c+ab'c'+a'bc
+OK   f2 (pág. 11 y pág. 13): a'c + ab' es mínimo · mínimos: a'c + ab'
+OK   f2 tiene un único mínimo; b'c sobra (es el consenso)
+
+== Notas págs. 12-14: diagramas de Karnaugh
+OK   f3: celdas marcadas = {0,1,4,5,13}
+OK   f3: a'c' + bc'd es mínimo · mínimos: bc'd + a'c'
+OK   f4: celdas marcadas
+OK   f4: ad' + a'b'c' + a'c'd es mínimo · mínimos: b'c'd' + a'c'd + ad' | a'c'd + a'b'c' + ad'
+OK   5 variables: la expresión de las Notas cubre el mapa: b'de+ab'c'e+abce+a'c'de+a'cd'e+a'b'c'd = a'b'c'de'+a'b'c'de+a'b'cd'e+a'b'cde+a'bc'de+a'bcd'e+ab'c'd'e+ab'c'de+ab'cde+abcd'e+abcde
+     mínimos de 5 variables: b'de + a'c'de + a'cd'e + a'b'c'd + ab'c'e + abce
+OK   5 variables: el mínimo tiene 6 términos, como el de las Notas
+OK   5 variables: mismo número de literales (23)
+
+== Taller 3 (2026), Parte A
+OK   Ej. 1: x + z' vale 1 en 0,2,4,5,6,7 (orden x y z; el complemento de z se leyó de la imagen de la letra)
+OK   Ej. 1: x + z' es mínimo · mínimos: z' + x
+OK   Ej. 2 b) agrupando unos: y' + z' es mínimo · mínimos: z' + y'
+OK   Ej. 2 b) agrupando ceros: (y'+z'), igual que y' + z' por De Morgan
+OK   Ej. 3: yt + x'y't' + xw't + xyzw es mínimo · mínimos: yt + x'y't' + xw't + xyzw
+
+== Práctico 3 (2025)
+OK   Ej. 14 a): b'd' es mínimo · mínimos: b'd'
+OK   Ej. 1 a: a+1 = 1
+OK   Ej. 1 b: a 0 = 0
+OK   Ej. 1 c: a+ab = a
+OK   Ej. 1 d: a(a+b) = a
+OK   Ej. 1 e: a+a'b = a+b
+OK   Ej. 2 a: ab'+a'b+a'b' = a'+b'
+OK   Ej. 2 b: (a+b'+ab)(ab+bc'+a'c) = ab+a'b'c
+OK   Ej. 3 a): f = x'y'z + xy'z' + xy'z + xyz'
+OK   Ej. 3 b): ocho productos canónicos
+OK   Ej. 3 c): Π(2,3,6,7) = Σ(0,1,4,5) = a'b'c' + a'b'c + ab'c' + ab'c
+OK   Ej. 4 a): b + ac' es mínimo · mínimos: b + ac'
+OK   Ej. 4 b): a + b es mínimo · mínimos: b + a
+OK   Ej. 4 c): c + ad es mínimo · mínimos: c + ad
+OK   Ej. 5: póliza 22 = Σ(1,4,5,6,7,9,12,13,14,15) con orden w x y z
+OK   Ej. 5: x + y'z es mínimo · mínimos: y'z + x
+OK   Ej. 7: circuito izquierdo: (((ab)')((((bc')')d)'))' = ab+b'd+cd
+OK   Ej. 7: circuito derecho: ((ab+b'd+cd)')' = ab+b'd+cd
+OK   Ej. 7: forma factorizada: ab+d(b'+c) = ab+b'd+cd
+OK   Ej. 6: f4 de las Notas tiene dos mínimos (sirve de ejemplo)
+OK   Ej. 14 b): cde + bc'd + a'b'cd'e' + ade' + abe es mínimo · mínimos: cde + bc'd + a'b'cd'e' + ade' + abe
+OK   Ej. 14 c) en suma de productos: c'e + ce' + a'bde + ab' es mínimo · mínimos: c'e + ce' + a'bde + ab' | c'e + ce' + a'bcd + ab'
+     Ej. 14 c) en producto de sumas: (b'+c+e)(b'+c'+d+e')(a+c+e)(a+b+c'+e')(a'+b'+c'+e') | (b'+c+e)(a+c+e)(a+c'+d+e')(a+b+c'+e')(a'+b'+c'+e')
+OK   Ej. 14 d): c'de + b'd'e + b'c'd' + bd + ac'd es mínimo · mínimos: c'de + b'd'e + b'c'd' + bd + ac'd | c'de + b'd'e + b'c'd' + bd + ab'c' | b'd'e + b'c'e + b'c'd' + bd + ac'd | b'd'e + b'c'e + b'c'd' + bd + ab'c'
+OK   Ej. 14 e): b'de' + b'c'd + bc'd'e + a'cd' + a'bd' + a'bc + abde es mínimo · mínimos: b'de' + b'c'd + bc'd'e + a'cd' + a'bd' + a'bc + abde | b'de' + b'c'd + bcde + a'ce' + a'cd' + a'bd' + abc'e | b'de' + b'c'd + bcde + a'cd' + a'bd' + a'bc + abc'e | b'de' + b'c'd + a'cd' + a'bd' + a'bc + abde + abc'e
+
+== Pasos intermedios de las soluciones de Practicar (cada uno igual a la expresión de la que sale)
+OK   Ej. 2 b) reordenar: ((a+a·b)+b')·(a·b+b·c'+a'·c) = (a+b'+ab)(ab+bc'+a'c)
+OK   Ej. 2 b) absorción: (a+b')·(a·b+b·c'+a'·c) = (a+b'+ab)(ab+bc'+a'c)
+OK   Ej. 2 b) distributiva: a·a·b+a·b·c'+a·a'·c+b'·a·b+b'·b·c'+b'·a'·c = (a+b'+ab)(ab+bc'+a'c)
+OK   Ej. 2 b) complemento: a·b+a·b·c'+0+0+0+a'·b'·c = (a+b'+ab)(ab+bc'+a'c)
+OK   Ej. 2 b) neutro: a·b+a·b·c'+a'·b'·c = (a+b'+ab)(ab+bc'+a'c)
+OK   Ej. 2 b) factor común: ab(c+c') = ab
+OK   complemento: c+c' = 1
+OK   complemento: b'·b = 0
+OK   Ej. 2 a) distributiva: a·b'+a'·(b+b') = ab'+a'b+a'b'
+OK   Ej. 2 a) complemento: a·b'+a'·1 = ab'+a'b+a'b'
+OK   Ej. 2 a) paso final: a'+a·b' = a'+b'
+OK   Ej. 1 e) distributiva 5a: (a+a')·(a+b) = a+a'b
+OK   Ej. 1 b) asociativa: (a·a)·a' = a·0
+OK   Ej. 1 b) complemento: a·(a·a') = a·0
+OK   propiedad a + a'b: x+x'y = x+y
+OK   complemento de complemento: x'' = x
+OK   Ej. 4 a) absorción: a(a+b') = a
+OK   Ej. 4 a): ab'c'+b = ab'(a+b')c'+b
+OK   Ej. 4 b) De Morgan: a+b+ab'c' = a+b+(a'+b+c)'
+OK   Ej. 4 b) absorción: a+ab'c' = a
+OK   OR con NAND: a''+b'' = a+b
+OK   Ej. 7 compuerta intermedia: ((bc')'·d)' = bc'+d'
+OK   Ej. 7 De Morgan: (b'+a'c)' = b·(a'c)'
+OK   Ej. 7 De Morgan: b·(a'c)' = b(a+c')
+OK   Taller 3 Ej. 1, agrupando ceros: (x+z') = x+z'
+OK   propiedad 3 (cita de la solución del Parcial 2011): f g+f'g = g
+
+Total: 129 OK, 0 FALLA
