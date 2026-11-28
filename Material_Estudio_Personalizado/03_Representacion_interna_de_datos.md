@@ -20,6 +20,7 @@ fuentes_complementarias:
   - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
   - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
   - "Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
 ---
 
 # 03 · Representación Interna de Datos
@@ -633,6 +634,21 @@ char decodificar8(char* mensaje, int largo) {
 ```
 
 ---
+---
+
+## 7. Profundización bibliográfica (Morris Mano, Stallings y CS:APP)
+
+> **Siglas de esta sección**
+- **Ca1 / Ca2**: complemento a 1 / complemento a 2
+- **IEEE** (*Institute of Electrical and Electronics Engineers*): estándar 754 de punto flotante
+
+> **Fuente (bibliografía complementaria):** Morris Mano (3.ª ed., Cap. 3, sec. 3-2 a 3-4, págs. 74–84; Cap. 10, sec. 10-3, pág. 345), William Stallings (8.ª ed., Cap. 9, págs. 307–342) y Bryant & O'Hallaron (CS:APP 3.ª ed., Cap. 2, págs. 67–162).
+
+| Tema | Síntesis de Morris Mano (3.ª ed.) | Contraste con CS:APP / Stallings |
+|---|---|---|
+| **Complemento a `(r-1)` vs. `r`** | Define la regla general en base `r`: en Ca1 existen dos ceros (`+0` y `-0`) y sirve como operación lógica bit a bit; en Ca2 la resta se reduce a sumar el Ca2 del sustraendo descartando el acarreo saliente (*sec. 3-2 y 3-3, págs. 75, 79–80*). | CS:APP (sec. 2.2.3, pág. 100) formaliza la asimetría del rango `[-2^(w-1), 2^(w-1)-1]`, clave para entender `0x8000 = -32768` en Lab 1. |
+| **Punto fijo implícito** | Aclara que el punto binario no existe físicamente en el registro: se asume en el extremo derecho (enteros) o izquierdo (fracciones) según convención (*sec. 3-3, pág. 78*). | Stallings (Cap. 9) y `Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf` amplían al caso general `Qn.m`. |
+| **Normalización en flotante** | Muestra que desplazar la mantisa `k` bits a la izquierda equivale a multiplicar por `2^k` y obliga a restar `k` al exponente; `0` no puede normalizarse (*sec. 3-4, págs. 83–84*). | CS:APP (sec. 2.4, pág. 148) detalla los números subnormales y casos `NaN`/`Inf` de IEEE 754. |
 
 ---
 
@@ -690,3 +706,4 @@ char decodificar8(char* mensaje, int largo) {
 | `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 2, 6 |
 | `Laboratorio1/Documentacion/CONCEPTOS_DE_8086.md` | Guía puente Lab 1 | Sección 4 |
 | `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm` | Proyecto propio | Sección 4 |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Complemento bibliográfico (Cap. 3, sec. 3-2 a 3-4, págs. 74–84) |

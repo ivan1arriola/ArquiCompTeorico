@@ -32,6 +32,8 @@ fuentes_complementarias:
   - "Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm"
   - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_11/Ejercicios Resueltos.pdf"
   - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
+  - "Material_Curso/Bibliografia/Computer Architecture, Sixth Edition_ A Quantitative Approach ( PDFDrive ).pdf"
 ---
 
 # 13 · Jerarquía de Memoria, Caché, Coherencia y Memoria Virtual
@@ -829,7 +831,23 @@ Reemplazo: misma LÍNEA (bits 13..5), distinto TAG (modificar bit 14 = +0x4000):
 - [ ] Trazo paso a paso lecturas y escrituras en `2` vías con `write-back` y `LRU`/`FIFO`.
 - [ ] Explico los escenarios de coherencia (`DMA` y multiprocesador con `WT` y `WB`), *bus snooping* y los `4` estados `MESI`.
 - [ ] Explico paginación, tabla de páginas, fallo de página, `TLB` y su interacción secuencial con la caché física.
+---
 
+## 9. Profundización bibliográfica (Morris Mano, Stallings y CS:APP)
+
+> **Siglas de esta sección**
+- **RAM / ROM**: memoria principal de lectura-escritura / solo lectura
+- **TLB** (*Translation Lookaside Buffer*): caché asociativa de traducción de páginas
+
+> **Fuente (bibliografía complementaria):** Morris Mano (3.ª ed., Cap. 12, sec. 12-1 a 12-6, págs. 447–478), William Stallings (8.ª ed., Cap. 4, 6, 8 y 17.3) y CS:APP (3.ª ed., Cap. 6 y 9).
+
+| Nivel / Mecanismo | Aporte de Morris Mano (3.ª ed.) | Conexión con el curso |
+|---|---|---|
+| **Mapa de direcciones y *bootstrap*** | Muestra con tabla binaria de líneas de bus cómo se reparten rangos hexadecimales entre chips `RAM` y `ROM`, y cómo al encender el `PC` apunta al *bootstrap loader* en `ROM` (*sec. 12-2, págs. 451, 472*). | Complementa el diseño de decodificación de direcciones en memoria principal. |
+| **Memoria asociativa (`A` y `K`)** | Explica la búsqueda paralela por contenido usando un registro argumento `A` y un registro máscara clave `K` (`1` = bits comparados) (*sec. 12-4, pág. 460*). | Fundamento hardware exacto de las cachés totalmente asociativas y de la `TLB`. |
+| **Mapeo directo vs. asociativo y páginas** | Ejemplifica en octal cómo colisionan bloques en mapeo directo (`00777` y `02777` al índice `777`) cuando no coincide el *tag*, y justifica usar hardware asociativo (`TLB`) para evitar doble acceso a memoria al traducir páginas (*sec. 12-5 y 12-6, págs. 466–474*). | Refuerza las cuentas de *hits/misses*, bits `tag/index/offset` y penalización de traducción. |
+
+| **Apoyo extra: H&P 6.ª ed. (fuera de bibliografía básica)** | Formaliza `AMAT`, separación caché de instrucciones/datos (`I-cache`/`D-cache`) y las 6 optimizaciones básicas de caché + memoria virtual (*Apéndice B, B.1–B.5, págs. B-2–B-56*). | Refuerza cálculo de tiempo medio de acceso y trade-offs asociatividad vs. tiempo de acierto. |
 ---
 
 ## Anexo A: Siglas y variables de este documento
@@ -903,3 +921,5 @@ Reemplazo: misma LÍNEA (bits 13..5), distinto TAG (modificar bit 14 = +0x4000):
 | `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm` | Proyecto propio (MOAB) | Sección 1 (`Laboratorio1/Documentacion/ARQUITECTURA_DEL_PROGRAMA.md`) |
 | `Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_11/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de jerarquía de memoria (edición 2023; contrastar con 2026) |
 | `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 6 (The Memory Hierarchy) y Cap. 9 (Virtual Memory) |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Complemento bibliográfico (Cap. 12, sec. 12-1 a 12-6, págs. 447–478) |
+| `Material_Curso/Bibliografia/Computer Architecture, Sixth Edition_ A Quantitative Approach ( PDFDrive ).pdf` | Apoyo bibliográfico extra | Apoyo extra fuera del programa básico (Apéndice B, sec. B.1–B.5, págs. B-2–B-56) |

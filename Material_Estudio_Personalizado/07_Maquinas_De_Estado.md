@@ -15,6 +15,7 @@ fuentes_complementarias:
   - "Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf"
   - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
   - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
 ---
 
 # 07 · Máquinas de Estado Finito (MEF)
@@ -189,6 +190,21 @@ flowchart LR
     M["Modelo Moore: salida Z = f(Estado actual)"] --> C["Cambios sincronizados al reloj"]
     MY["Modelo Mealy: salida Z = f(Estado, Entrada)"] --> C
 ```
+---
+
+## 3. Profundización bibliográfica (Morris Mano, Stallings y CS:APP)
+
+> **Siglas de esta sección**
+- **MEF** (*Finite State Machine*): máquina de estados finitos
+- **FF** (*Flip-Flop*): biestable de almacenamiento de estado
+
+> **Fuente (bibliografía complementaria):** Morris Mano (3.ª ed., Cap. 1, sec. 1-7, págs. 29–37) y Bryant & O'Hallaron (CS:APP 3.ª ed., Cap. 4, sec. 4.2.5, pág. 417).
+
+| Concepto | Aporte de Morris Mano (3.ª ed.) | Aplicación en diseño de MEF |
+|---|---|---|
+| **Condiciones *don't-care* en excitación** | Justifica por qué las tablas de excitación de `SR` y `JK` tienen `X`: por ejemplo, pasar `0 → 0` en un `JK` se logra con `J=0, K=0` (sin cambio) o `J=0, K=1` (reset), dejando `K = X` (*sec. 1-7, pág. 29*). | Permite simplificar mucho más los mapas de Karnaugh frente a usar flip-flops `D`. |
+| **Ecuaciones de entrada a flip-flops** | Adopta la notación `D_A`, `J_A`, `K_A` para las funciones combinacionales que alimentan cada biestable y construye la tabla de estados con todas las combinaciones `estado presente + entradas` (*sec. 1-7, págs. 31–32*). | Coincide paso a paso con la metodología oficial de la asignatura. |
+| **Diagrama de estados equivalente** | Representa cada estado como un círculo y las transiciones mediante arcos dirigidos etiquetados con `entrada / salida`, manteniendo equivalencia 1 a 1 con la tabla de estados (*sec. 1-7, pág. 33*). | Base directa para resolver ejercicios de reconocedores de secuencia y controladores (como ENVARQUI). |
 
 ---
 
@@ -255,3 +271,4 @@ flowchart LR
 | `Material_Curso/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf` | Apunte oficial | Sección 5 |
 | `Material_Curso/OpenFING/Teorico_2022/2022_clase_10_circuitos_secuenciales_3_contadores_ram.md` | Transcripción clase | Portada, Secciones 1, 2, 5, 6, 8, 9 |
 | `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf` | Guía previa v2 | Portada, Secciones 1–9, Anexo A |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Complemento bibliográfico (Cap. 1, sec. 1-7, págs. 29–37) |

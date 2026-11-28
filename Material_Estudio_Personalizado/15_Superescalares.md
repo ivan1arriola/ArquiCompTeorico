@@ -20,6 +20,8 @@ fuentes_complementarias:
   - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf"
   - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
   - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
+  - "Material_Curso/Bibliografia/Computer Architecture, Sixth Edition_ A Quantitative Approach ( PDFDrive ).pdf"
 ---
 
 # 15 · Procesadores Superescalares y Ejecución Fuera de Orden
@@ -751,7 +753,23 @@ I3:            IF  ID   I  EX MEM  WB  [espera ROB]             C (tras I2!)
 - [ ] Explico qué son las interrupciones precisas y cómo las garantizan el **ROB**, la etapa `commit` y la separación entre banco físico y banco de la arquitectura.
 - [ ] Trazo paso a paso el **renombrado de registros** sobre 2 o 3 instrucciones usando la tabla de renombrado.
 - [ ] Explico cómo protege el **ROB** la **ejecución especulativa** y en qué se diferencia un superescalar de **VLIW / IA-64**.
+---
 
+## 10. Profundización bibliográfica (Morris Mano, Stallings y CS:APP)
+
+> **Siglas de esta sección**
+- **ILP** (*Instruction-Level Parallelism*): paralelismo a nivel de instrucción
+- **SIMD / MIMD**: única/múltiple instrucción sobre múltiples datos (taxonomía de Flynn)
+
+> **Fuente (bibliografía complementaria):** Morris Mano (3.ª ed., Cap. 9, sec. 9-1 y 9-6, págs. 304, 326–328), William Stallings (8.ª ed., Cap. 14, pág. 522) y CS:APP (3.ª ed., Cap. 5, sec. 5.7–5.11, págs. 553–589).
+
+| Concepto | Aporte de Morris Mano (3.ª ed.) y libros | Alcance en la asignatura |
+|---|---|---|
+| **Entrelazado de memoria (*memory interleaving*)** | Explica cómo dividir la memoria en `2^k` módulos independientes (ej. direcciones pares e impares usando los bits menos significativos) permite atender accesos simultáneos de pipelines y procesadores vectoriales (*Mano sec. 9-6, pág. 327*). | Explica el soporte de memoria necesario para alimentar múltiples unidades funcionales en paralelo. |
+| **Emisión múltiple vs. supercomputadoras** | Diferencia el paralelismo de instrucciones dentro de una CPU (*superscalar*) de arquitecturas vectoriales y `SIMD`/`MIMD` (*Mano sec. 9-1 y 9-6, págs. 304, 327–328*). | Se complementa con `Stallings Cap. 14` (ventana de instrucciones y `ROB`) y `CS:APP sec. 5.7` (unidades funcionales). |
+| **Límite de evaluación** | Aunque algunos textos cubren planificación dinámica avanzada con *scoreboard* o algoritmo de **Tomasulo**, en este curso **Tomasulo no se evalúa** (confirmado en foro EVA). | Priorizar dependencias `RAW/WAR/WAW`, renombrado de registros, emisión en/fuera de orden y `ROB` (`Clase 21 (2022)`). |
+
+| **Apoyo extra: H&P 6.ª ed. (fuera de bibliografía básica)** | Desarrolla `ILP`, predictores de 2 bits/correlacionados (sec. 3.3, págs. 182–191), especulación por hardware y emisión múltiple (*Cap. 3, sec. 3.1, 3.3, 3.6–3.8, págs. 168–227*; **omitir sec. 3.4–3.5 Tomasulo**). | Coincide con la referencia citada en `Temario/15_Superescalares/superescalares.md`. |
 ---
 
 ## Anexo A: Siglas y variables de este documento
@@ -809,3 +827,5 @@ I3:            IF  ID   I  EX MEM  WB  [espera ROB]             C (tras I2!)
 | `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2024/Taller_Preparación_Segundo_Parcial.pdf` | Taller oficial | Secciones 2, 4, 8.3 |
 | `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía de referencia | Secciones 1, 2, 3, 4, 5, 6.2 |
 | `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 5 sec. 5.7–5.11 (Understanding Modern Processors, ILP) |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Complemento bibliográfico (Cap. 9, sec. 9-1 y 9-6, págs. 304, 326–328) |
+| `Material_Curso/Bibliografia/Computer Architecture, Sixth Edition_ A Quantitative Approach ( PDFDrive ).pdf` | Apoyo bibliográfico extra | Apoyo extra fuera del programa básico (Cap. 3, sec. 3.1, 3.3, 3.6–3.8, págs. 168–227; sin Tomasulo) |

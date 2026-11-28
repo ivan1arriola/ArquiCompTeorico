@@ -16,6 +16,7 @@ fuentes_complementarias:
   - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_03/Ejercicios Resueltos.pdf"
   - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
   - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
 ---
 
 # 05 · Circuitos Combinatorios y Bloques Constructivos
@@ -366,6 +367,21 @@ void cargarROM_set_clear(void) {
   - La `ROM` recibe `CS = op1`, `OE = VCC`, `A16 = op0`, `A[15..8] = operA`, `A[7..0] = operB` (cuando `op1 = 0`, la `ROM` saca `0x00` por `CS = 0`).
   - Un selector con `AND`/`OR` de 8 bits elige entre la salida de la `ROM` (`op1 = 1`), `operA` habilitado por `op1'·op0` (`TEST`, `01`) y el sumador `Y` habilitado por `op1'·op0'` (`SUMA`, `00`), obteniendo `r[7..0]`.
   - Banderas finales: `N = r7`, `Z = NOR(r0..r7)`, `P = NOT(r0 ⊕ r1 ⊕ ... ⊕ r7)`, `C = Cout_sumador`, `V = Cout_sumador ⊕ C_{n-1}`.
+---
+
+## 4. Profundización bibliográfica (Morris Mano, Stallings y CS:APP)
+
+> **Siglas de esta sección**
+- **CMOS / TTL / ECL**: familias lógicas semiconductoras
+- **DEC / ENC / MUX**: decodificador / codificador / multiplexor
+
+> **Fuente (bibliografía complementaria):** Morris Mano (3.ª ed., Cap. 1, sec. 1-5, págs. 20–22; Cap. 2, sec. 2-1 a 2-3, págs. 41–49) y Bryant & O'Hallaron (CS:APP 3.ª ed., Cap. 4, sec. 4.2.1–4.2.3, págs. 409–416).
+
+| Bloque / Tema | Aporte de Morris Mano (3.ª ed.) | Relevancia para el curso |
+|---|---|---|
+| **Combinacional vs. secuencial** | Define formalmente circuito combinacional como aquel **sin realimentación ni memoria**, cuyas salidas dependen solo de las entradas presentes (*sec. 1-5, pág. 20*). | Frontera conceptual exacta frente a los módulos `06`–`08`. |
+| **Comparativa `TTL`, `ECL` y `CMOS`** | Resume retardo típico y disipación: `TTL` (`10 ns`, `10 mW`), `ECL` (`2 ns`, `40 mW`, alta velocidad) y `CMOS` (`25 ns`, muy baja disipación y alto *fan-out*) (*sec. 2-1, pág. 43*). | Complementa el estudio de familias lógicas de [`Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf`](../Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf). |
+| **Sumador completo y codificadores** | Deriva `S = x ⊕ y ⊕ z` y `C = xy + (x ⊕ y)z` a partir de dos semisumadores, y define el codificador (`2^n` líneas a `n` salidas) como inverso del decodificador (*sec. 1-5, pág. 22; sec. 2-2, pág. 47*). | Base directa para bloques aritméticos y decodificación de direcciones. |
 
 ---
 
@@ -418,3 +434,4 @@ void cargarROM_set_clear(void) {
 | `Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf` | Apunte oficial | Portada, Secciones 3, 4, 5, Anexo A |
 | `Material_Curso/OpenFING/Teorico_2022/2022_clase_06_circuitos_combinatorios_1.md` | Transcripción clase | Portada, Secciones 3, 4, 5 |
 | `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 1, 3, 4, 5, 6, Anexo A |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Complemento bibliográfico (Cap. 1, sec. 1-5, págs. 20–22; Cap. 2, sec. 2-1 a 2-3, págs. 41–49) |

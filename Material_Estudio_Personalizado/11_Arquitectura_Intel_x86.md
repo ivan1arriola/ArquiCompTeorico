@@ -25,6 +25,7 @@ fuentes_complementarias:
   - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_07/Ejercicios Resueltos.pdf"
   - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_08/Ejercicios Resueltos.pdf"
   - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
 ---
 
 # 11 · Microprocesador Intel 8086 y Programación en Ensamblador
@@ -1148,6 +1149,21 @@ Stack mínimo para 255 nodos (índices 1..255, peor caso lista + llamada con 0):
 | `JG`/`JL` con direcciones/tamaños | Comparación sin signo evaluada con flags con signo | Usar `JA`/`JB`/`JAE`/`JBE` sin signo |
 | `DIV CX` tras `MUL` o con signo negativo | `DX` contiene basura alta | `XOR DX, DX` si es sin signo |
 | Olvidar el `+1` en cálculo de stack | Se ignora el marco del caso base `NULL` | Contar `(N + 1) × tamaño_marco` |
+---
+
+## 11. Profundización bibliográfica (Morris Mano, Stallings y CS:APP)
+
+> **Siglas de esta sección**
+- **RISC / CISC**: computadora de repertorio reducido / complejo
+- **SP** (*Stack Pointer*): puntero de pila
+
+> **Fuente (bibliografía complementaria):** Morris Mano (3.ª ed., Cap. 8, sec. 8-3, 8-5 y 8-7, págs. 249–253, 262–266, 280–283), William Stallings (8.ª ed., Cap. 10–12 y Ap. 10A–10B, págs. 390–399) y CS:APP (3.ª ed., Cap. 3, sec. 3.7, pág. 274 — nota: x86-64).
+
+| Aspecto arquitectónico | Referencia en Morris Mano (3.ª ed.) | Contraste con Intel 8086 del curso |
+|---|---|---|
+| **Organización de pila y `SP`** | Modela la pila en memoria con `SP` apuntando al tope y muestra cómo `CALL` guarda la dirección de retorno en pila para habilitar subrutinas anidadas y recursión (*sec. 8-3 y 8-7, págs. 251, 280*). | En 8086 la pila crece hacia direcciones **menores** (`SP ← SP - 2` en `PUSH`/`CALL`), usando `SS:SP` y marco con `BP`. |
+| **Modos de direccionamiento** | Sistematiza inmediato, directo, indirecto, por registro, relativo al `PC` e indexado con ejemplo numérico completo (*sec. 8-5, págs. 262–266*). | Equivale a los 4 modos del curso (*registro, inmediato, directo, indirecto* + variante indizada `[BX+SI+desp]`). |
+| **Saltos condicionales (`BE`/`BZ`, `BNE`/`BNZ`)** | Señala que los mnemónicos `BE`/`BZ` y `BNE`/`BNZ` comparten código de máquina porque ambos evalúan la bandera `Z`, y distingue comparaciones sin signo de con signo (*sec. 8-7, pág. 280*). | En 8086 pasa lo mismo con `JE`/`JZ` y `JNE`/`JNZ`, además de `JA`/`JB` (sin signo) frente a `JG`/`JL` (con signo) en `cartillaIntel.pdf`. |
 
 ---
 
@@ -1233,3 +1249,4 @@ Stack mínimo para 255 nodos (índices 1..255, peor caso lista + llamada con 0):
 | `Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_07/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de assembler 8086 |
 | `Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_08/Ejercicios Resueltos.pdf` | Práctico resuelto (no oficial) | Complemento práctico de recursión y pila en 8086 |
 | `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 3 (pila, procedimientos y recursión en x86-64 como referencia) |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Complemento bibliográfico (Cap. 8, sec. 8-3, 8-5 y 8-7, págs. 249–253, 262–266, 280–283) |

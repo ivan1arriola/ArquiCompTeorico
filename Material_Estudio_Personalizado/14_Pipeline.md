@@ -25,6 +25,8 @@ fuentes_complementarias:
   - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf"
   - "Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExAC20130222.pdf"
   - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
+  - "Material_Curso/Bibliografia/Computer Architecture, Sixth Edition_ A Quantitative Approach ( PDFDrive ).pdf"
 ---
 
 # 14 · Pipeline: Rendimiento, Etapas y Riesgos (*Hazards*)
@@ -782,7 +784,23 @@ Se produce un riesgo **WAR** si la segunda instrucción escribe `r2` antes de qu
 - Poner ejemplos de `WAR` o `WAW` diciendo que ocurren en el *pipeline* clásico en orden de 5 etapas (solo ocurre `RAW`).
 - Olvidar el ciclo de burbuja en el caso *load-use* al explicar *forwarding*.
 - Afirmar que el compilador puede arreglar un conflicto estructural `IF`/`MEM` de memoria única insertando un `NOP` (en `IF` igualmente no puede leer el `NOP` porque el bus está ocupado; requiere *stall* por hardware o arquitectura Harvard).
+---
 
+## 8. Profundización bibliográfica (Morris Mano, Stallings y CS:APP)
+
+> **Siglas de esta sección**
+- **EX / FO / DA / FI**: etapas de ejecución, búsqueda de operandos, decodificación y búsqueda de instrucción
+- **RISC** (*Reduced Instruction Set Computer*): arquitectura de repertorio reducido
+
+> **Fuente (bibliografía complementaria):** Morris Mano (3.ª ed., Cap. 9, sec. 9-2 a 9-5, págs. 304–320), William Stallings (8.ª ed., Cap. 12.4 y 13.5) y CS:APP (3.ª ed., Cap. 4, sec. 4.4–4.5, págs. 448–504).
+
+| Tema | Aporte de Morris Mano (3.ª ed.) | Contraste con el curso |
+|---|---|---|
+| **Pipeline aritmético (flotante)** | Descompone suma/resta en punto flotante en 4 segmentos (comparar exponentes, alinear mantisas, sumar/restar, normalizar) separados por registros intermedios (*sec. 9-3, pág. 311–312*). | Ilustra que el *pipelining* aplica tanto a unidades funcionales como a la ejecución de instrucciones. |
+| **Pipeline de instrucciones y conflictos** | Detalla el pipeline de 4–6 etapas (`FI`, `DA`, `FO`, `EX`) y muestra cómo un salto o una dependencia de datos impide avanzar al ritmo ideal de 1 instrucción/ciclo (*sec. 9-4, págs. 313–316*). | Equivalente conceptual directo a `IF/ID/EX/MEM/WB` y los riesgos `RAW`/control vistos en `Notas_18_Pipeline_2025_v4.3c.pdf`. |
+| **Mitigación de saltos y *delayed branch*** | Describe la prebúsqueda dual (*prefetch* de la instrucción siguiente y de la dirección destino del salto) y los esquemas RISC de *delayed load* y *delayed branch* (*sec. 9-5, págs. 317–320*). | Complementa el análisis de predicción de saltos y ranuras de retardo del curso. |
+
+| **Apoyo extra: H&P 6.ª ed. (fuera de bibliografía básica)** | Analiza el *pipeline* clásico RISC de 5 etapas, riesgos de datos con *forwarding* (`C-12–C-17`, `C-36–C-37`) y predicción de saltos con *branch-prediction buffers* (*Apéndice C, C.1–C.5, págs. C-2–C-54*). | Coincide con la referencia citada en el tema 15 del EVA para *Pipeline*. |
 ---
 
 ## Anexo A: Siglas y variables de este documento
@@ -846,3 +864,5 @@ Se produce un riesgo **WAR** si la segunda instrucción escribe `r2` antes de qu
 | `Material_Curso/Pruebas_anteriores/Letras y soluciones - Parciales Anteriores-20261125/2025/solSegundoParcialAC2025.pdf` | Parcial oficial | Secciones 5, 7 |
 | `Material_Curso/Pruebas_anteriores/Letras y soluciones - Exámenes Anteriores-20261125/2013/solExAC20130222.pdf` | Examen oficial | Secciones 5, 7 |
 | `Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf` | Bibliografía | Cap. 4 sec. 4.4–4.5 (Pipelining y Pipeline Hazards) |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Complemento bibliográfico (Cap. 9, sec. 9-2 a 9-5, págs. 304–320) |
+| `Material_Curso/Bibliografia/Computer Architecture, Sixth Edition_ A Quantitative Approach ( PDFDrive ).pdf` | Apoyo bibliográfico extra | Apoyo extra fuera del programa básico (Apéndice C, sec. C.1–C.5, págs. C-2–C-54) |

@@ -24,6 +24,7 @@ fuentes_complementarias:
   - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_05/Ejercicios Resueltos.pdf"
   - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
   - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
 ---
 
 # 06 · Memorias (ROM, Flip-Flops, Contadores y RAM)
@@ -700,6 +701,21 @@ Análisis de capacidad y organización:
    - Par 2K×4:       OE_2K4   = OE · A12' · A11'
    - Todas las salidas [7..0] de los tres bloques se cablean juntas a S[7..0].
 ```
+---
+
+## 8. Profundización bibliográfica (Morris Mano, Stallings y CS:APP)
+
+> **Siglas de esta sección**
+- **FF** (*Flip-Flop*): biestable síncrono
+- **RAM / ROM** (*Random Access / Read-Only Memory*): memoria de acceso aleatorio / solo lectura
+
+> **Fuente (bibliografía complementaria):** Morris Mano (3.ª ed., Cap. 1, sec. 1-6, págs. 24–28; Cap. 2, sec. 2-4 a 2-7, págs. 50–62), William Stallings (8.ª ed., Cap. 5, pág. 158; revisar `COA-Errata/Errata-COA8e-0911.pdf` pág. 167 Fig. 5.5) y CS:APP (3.ª ed., Cap. 6, sec. 6.1.1, pág. 617).
+
+| Elemento | Aporte de Morris Mano (3.ª ed.) | Conexión con el curso |
+|---|---|---|
+| **Disparo por flanco (*edge-triggered*)** | Explica por qué el FF bloquea nuevas entradas tras cruzar el umbral del pulso de reloj hasta el siguiente ciclo, evitando oscilaciones (*sec. 1-6, pág. 27*). | Evita la condición de carrera en contadores y registros. |
+| **Registros con carga paralela y *shift*** | Muestra registros de 4 bits con selección `S1 S0` (retener, desplazar derecha/izquierda o cargar paralelo) y contadores síncronos con `load` e `increment` (*sec. 2-4 a 2-6, págs. 50–57*). | Modela exactamente los contadores cargables evaluados en Práctico 5 y Taller 5. |
+| **Ciclo de lectura/escritura en RAM y tipos de ROM** | Formaliza la secuencia de dirección + señal `Read`/`Write` en unidad de memoria y distingue ROM de máscara, PROM, EPROM y EEPROM (*sec. 2-7, págs. 59–62*). | Nota: en Stallings 8e pág. 167 (Fig. 5.5), `Errata-COA8e-0911.pdf` corrige la etiqueta del chip inferior a `Chip #8`. |
 
 ---
 
@@ -798,3 +814,4 @@ Análisis de capacidad y organización:
 | `Material_Curso/OpenFING/Teorico_2022/2022_clase_11_maquinas_de_estado_y_diseno_secuencial.md` | Transcripción clase | Portada, Secciones 3, 6, 8, 9 |
 | `Material_Curso/OpenFING/Teorico_2014/2014_clase_09_memorias_1.md` | Transcripción clase | Sección 4 |
 | `Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/2026_guia_p2_01_circuitos_secuenciales.pdf` | Guía previa v2 | Portada, Secciones 1–9, Anexo A |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Complemento bibliográfico (Cap. 1, sec. 1-6, págs. 24–28; Cap. 2, sec. 2-4 a 2-7, págs. 50–62) |

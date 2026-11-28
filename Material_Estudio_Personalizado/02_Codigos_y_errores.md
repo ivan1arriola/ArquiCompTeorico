@@ -16,6 +16,7 @@ fuentes_complementarias:
   - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_01/Ejercicios Resueltos.pdf"
   - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
   - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
 ---
 
 # 02 · Códigos y Detección/Corrección de Errores
@@ -288,6 +289,22 @@ flowchart LR
     S -->|"Síndrome != 0 y paridad impar"| COR["Error simple corregible (flip bit síndrome)"]
     S -->|"Síndrome != 0 y paridad par"| DED["Doble error detectado (no corregible)"]
 ```
+---
+
+## 4. Profundización bibliográfica (Morris Mano, Stallings y CS:APP)
+
+> **Siglas de esta sección**
+- **ASCII** (*American Standard Code for Information Interchange*): código alfanumérico de 7 bits
+- **BCD** (*Binary-Coded Decimal*): decimal codificado en binario
+- **XOR** (*Exclusive-OR*): compuerta lógica O-exclusiva
+
+> **Fuente (bibliografía complementaria):** Morris Mano (3.ª ed., Cap. 3, sec. 3-5 y 3-6, págs. 84–89), William Stallings (8.ª ed., Cap. 5, sec. 5.2, pág. 169) y Bryant & O'Hallaron (CS:APP 3.ª ed., Cap. 2, sec. 2.1.4, pág. 85).
+
+| Concepto | Aporte de Morris Mano (3.ª ed.) | Conexión con el curso |
+|---|---|---|
+| **Código Gray y transición única** | Explica que al pasar de `9` (`1101`) a `0` (`0000`) en los primeros 10 valores de Gray cambiarían 3 bits; por eso en aplicaciones decimales se toman las 10 entradas centrales (`0010` a `1100`) (*sec. 3-5, pág. 87*). | Refuerza por qué Gray se usa en ejes de codificación física y mapas de Karnaugh donde solo debe cambiar 1 bit por paso. |
+| **Generación de paridad con `XOR`** | Formaliza que `P(even)` es el `XOR` de las variables de datos (`P = x ⊕ y ⊕ z`), mientras que `P(odd)` es su complemento (*sec. 3-6, pág. 89*). | Base circuital directa de los bits de paridad en Hamming `(7,4)` y `SECDED`. |
+| **Retransmisión vs. corrección** | Distingue detección con retransmisión (cuando los errores son infrecuentes) frente a códigos autocorrectores cuando el canal no puede retransmitir (*sec. 3-6, pág. 88*). | Complementa el análisis de distancia mínima de Hamming en [`Notas_02_Codigos_y_Errores_2026_v4.5.pdf`](../Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf). |
 
 ---
 
@@ -344,3 +361,4 @@ flowchart LR
 | `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 2, 6 |
 | `Laboratorio1/Documentacion/CONCEPTOS_DE_8086.md` | Guía puente Lab 1 | Sección 4 |
 | `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/obligatorio.asm` | Proyecto propio | Sección 4 |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Complemento bibliográfico (Cap. 3, sec. 3-5 y 3-6, págs. 84–89) |

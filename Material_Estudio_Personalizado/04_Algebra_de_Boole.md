@@ -17,6 +17,7 @@ fuentes_complementarias:
   - "Material_Curso/Material_Complementario_No_Oficial/Practicos_Resueltos_Estudiantes/Practico_03/Ejercicios Resueltos.pdf"
   - "Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf"
   - "Material_Curso/Bibliografia/Bryant_OHallaron_Computer_Systems_A_Programmers_Perspective_3rd_Ed_2016.pdf"
+  - "Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf"
 ---
 
 # 04 · Álgebra de Boole, Formas Canónicas y Karnaugh
@@ -408,6 +409,21 @@ Implicantes primos esenciales (los 4 son esenciales y cubren los 15 minitérmino
 
 Expresión mínima en 2 niveles:  f(x,y,z,w,t) = y·t + x'·y'·t' + x·w'·t + x·y·z·w
 ```
+---
+
+## 5. Profundización bibliográfica (Morris Mano, Stallings y CS:APP)
+
+> **Siglas de esta sección**
+- **NAND / NOR**: compuertas universales NO-Y / NO-O
+- **POS / SOP** (*Product of Sums / Sum of Products*): producto de sumas / suma de productos
+
+> **Fuente (bibliografía complementaria):** Morris Mano (3.ª ed., Cap. 1, sec. 1-2 a 1-4, págs. 7–18), William Stallings (8.ª ed., Cap. 20 online) y Bryant & O'Hallaron (CS:APP 3.ª ed., Cap. 2, sec. 2.1.6, pág. 86).
+
+| Concepto | Aporte de Morris Mano (3.ª ed.) | Aplicación práctica |
+|---|---|---|
+| **Álgebra de conmutación `B2`** | Precisa que el álgebra booleana usada en hardware es el caso binario `B2` con `{0, 1}` y que el *buffer* lógico no cambia el valor binario sino que amplifica potencia eléctrica (*sec. 1-2 y 1-3, págs. 7–8*). | Explica la diferencia entre función lógica ideal y capacidad de corriente (*fan-out*) en circuitos reales. |
+| **Simplificación algebraica vs. mapa** | Compara una expresión de 6 compuertas reducida a 4 manteniendo idéntica tabla de verdad y presenta el mapa de Karnaugh como disposición pictórica de la tabla (*sec. 1-3 y 1-4, págs. 12–13, 16*). | Permite verificar rápidamente agrupamientos de esquinas (`B'D'`) y términos *don't-care* en 4 variables. |
+| **Implementación `NAND` / `NOR`** | Muestra la equivalencia gráfica de dos niveles `AND-OR` convertida a `NAND-NAND` usando el símbolo alternativo `OR` con entradas negadas (*sec. 1-4, pág. 18*). | Método directo para pasar de `SOP` o `POS` a un único tipo de compuerta universal en parciales. |
 
 ---
 
@@ -461,3 +477,4 @@ Expresión mínima en 2 niveles:  f(x,y,z,w,t) = y·t + x'·y'·t' + x·w'·t + 
 | `Material_Curso/OpenFING/Teorico_2022/2022_clase_05_algebra_de_boole.md` | Transcripción clase | Portada, Secciones 1, 2, 3 |
 | `Material_Curso/OpenFING/Teorico_2022/2022_clase_06_circuitos_combinatorios_1.md` | Transcripción clase | Portada, Secciones 3, 4, 5 |
 | `Material_Curso/Bibliografia/William_Stallings_Computer_Organization_and_Architecture_8th_Ed_2010.pdf` | Bibliografía | Secciones 1, 3, 4, 5, 6, Anexo A |
+| `Material_Curso/Bibliografia/Morris_Mano_Computer_System_Architecture_3rd_Ed.pdf` | Bibliografía | Complemento bibliográfico (Cap. 1, sec. 1-2 a 1-4, págs. 7–18) |
