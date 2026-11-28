@@ -22,19 +22,14 @@ No modificar las fuentes originales ni el laboratorio. No inventar ejercicios, p
 
 La lista canónica, sus fuentes principales y las reglas de frontera se encuentran en `SEGMENTACION_DOCUMENTOS_V5.md`. Resumen:
 
-- 00 — Introducción breve basada en las primeras dos clases teóricas.
 - 01–16 — Un documento por cada Nota de Teórico numerada correspondiente.
 - 18 y 19 — Documentos independientes, conservando sus números oficiales.
 - X86 — Arquitectura Intel 8086, documento curricular especial sin nota numerada equivalente.
 - SUP — Superescalares, documento curricular especial sin número de nota equivalente.
 
-El inventario suma 21 documentos. No hay una Nota 17 identificada: no inventarla ni renumerar las existentes. El antiguo tema 06 se divide en ROM, Flip-Flops, Contadores y RAM; el antiguo 09 se divide en Máquina Lógica General y Von Neumann; el antiguo 12 se divide en Entrada/Salida e Interrupciones.
+El inventario suma 20 documentos. No hay una Nota 17 identificada: no inventarla ni renumerar las existentes. El antiguo tema 06 se divide en ROM, Flip-Flops, Contadores y RAM; el antiguo 09 se divide en Máquina Lógica General y Von Neumann; el antiguo 12 se divide en Entrada/Salida e Interrupciones.
 
 La secuencia de estudio debe respetar el cronograma 2026. Por ello, conservar el identificador de nota, pero estudiar 19 antes de 18 si así lo establece el recorrido vigente. X86 se ubica después de Organización de CPU y antes de E/S e Interrupciones.
-
-### 1.1. Regla especial del documento 00
-
-El documento 00 será una síntesis breve en texto de las primeras dos clases teóricas: OpenFING 2022, clases 01 y 02, contrastadas con las clases 01 y 02 de 2014. No debe ser una transcripción literal ni reproducir los desarrollos de 01 Sistemas de Numeración y 02 Códigos y Errores. De la segunda clase solo se toma la visión introductoria y el mapa de los problemas que luego se desarrollan en esos documentos. No lleva Construir ni Practicar. Su función es presentar el curso, su contexto histórico y el recorrido conceptual de la asignatura.
 
 ## 2. Fuentes y jerarquía académica
 
@@ -208,7 +203,7 @@ Por cada documento:
 - matriz de cobertura y fuentes;
 - registro de verificaciones, erratas, discrepancias y faltantes.
 
-Además, un índice maestro que enlace los 21 documentos y muestre su estado. No crear PDF independientes Aprender/Construir/Practicar.
+Además, un índice maestro que enlace los 20 documentos y muestre su estado. No crear PDF independientes Aprender/Construir/Practicar.
 
 ### 10.1. Puertas obligatorias de aceptación
 
@@ -229,6 +224,6 @@ Estados: `inventariado`, `fuentes_en_revision`, `redactado`, `verificado_tecnica
 
 ## 11. Documento piloto y adopción
 
-El documento 10 (Máquinas de Estado) puede servir como piloto de la nueva estructura porque permite evaluar teoría, modelos, diagramas, procedimientos, ejercicios y soluciones. Si el piloto necesita validar el tratamiento de la CPU, el 14 puede ser una segunda prueba técnica. El documento 00 no sirve como piloto general por ser deliberadamente corto.
+El documento 10 (Máquinas de Estado) es el piloto completo de la nueva estructura porque permite evaluar teoría, modelos, diagramas, procedimientos, ejercicios y soluciones. Si el piloto necesita validar el tratamiento de la CPU, el 14 puede ser una segunda prueba técnica. El documento 00 queda fuera del alcance de producción.
 
-Una vez aprobado el formato, reconstruir los 21 documentos uno a uno siguiendo el orden de estudio definido en `SEGMENTACION_DOCUMENTOS_V5.md`. No iniciar la producción masiva antes de validar el piloto y no mantener instrucciones contradictorias en `CLAUDE.md`, `CONTEXTO_DEL_PROYECTO.md`, `GLOSARIO.md` o `PLAN_DE_ESTUDIO.md`.
+Una vez aprobado el formato, reconstruir los 20 documentos uno a uno siguiendo el orden de estudio definido en `SEGMENTACION_DOCUMENTOS_V5.md`. No iniciar la producción masiva antes de validar el piloto y no mantener instrucciones contradictorias en `CLAUDE.md`, `CONTEXTO_DEL_PROYECTO.md`, `GLOSARIO.md` o `PLAN_DE_ESTUDIO.md`.
