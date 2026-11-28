@@ -1,5 +1,7 @@
 # Memoria de Trabajo — Estado del Proyecto
 
+> **Actualización 28/11/2026:** la antigua organización de 16 módulos 00–15 queda como antecedente. La segmentación de trabajo vigente es la colección de 21 documentos definida en V5; ver la sección 9. Las secciones anteriores conservan el registro histórico de decisiones y estados previos.
+
 > Consolidación persistente de `MEMORY.md`, `ivan-arqcomp-parcial.md` y las reorganizaciones realizadas entre el **24/11/2026** y el **25/11/2026**.
 
 ---
@@ -172,4 +174,21 @@ Por pedido de Iván ("queria el 03 en realidad") se hizo la edición Aprender/Pr
 
 ## Edición de estudio del módulo 04 (26/11/2026)
 Iván aprobó el capítulo de muestra (Karnaugh) y se hizo la edición Aprender (51 págs.) y Practicar (50) del módulo 04, Álgebra de Boole, con el formato de 01–03: `PDF/ediciones/04_Algebra_de_Boole/`, HTML en `PDF/fuentes/`, PDF en `PDF/`. Novedades de herramientas: el complemento se escribe `a'` en el `.md` y se imprime con barra (front matter `barras: "si"`); los mapas de Karnaugh se dibujan con `<!-- ilustracion: karnaugh … -->`, que valida cada grupo. Verificaciones en `Proyecto/Verificaciones/04_Algebra_de_Boole/` (`boole.py`, `verif_04.py` 129 OK, `verif_04_items.py` 35 OK, `check_ediciones_04.py` 608 OK, `auditoria_edicion_estudio.md`, `consumo_tokens.md`). Erratas registradas: Examen jul. 2025 P3, Examen feb. 2024 P2, Parcial 2011 P2. Taller 3 A Ej. 1 es `x + z'`. El `.md` v2 del módulo 04 no se migró.
+
+
+## 9. Redefinición de la colección documental — V5 (28/11/2026)
+
+Se establece una nueva arquitectura documental para preparar el examen del 15/12/2026. La unidad de producción deja de ser el módulo pedagógico anterior 00–15 y pasa a ser cada Nota de Teórico oficial. Cada nota se convierte en un único documento integral, autosuficiente y verificable.
+
+- **Estándar vigente:** [MARCO_DIDACTICO_V5.md](MARCO_DIDACTICO_V5.md).
+- **Segmentación canónica:** [SEGMENTACION_DOCUMENTOS_V5.md](SEGMENTACION_DOCUMENTOS_V5.md).
+- **Diagnóstico de material previo:** [AUDITORIA_RETROSPECTIVA_00_10.md](AUDITORIA_RETROSPECTIVA_00_10.md), limitado a las ediciones antiguas 00–10; no certifica la colección completa.
+- **Colección:** 21 documentos: 00; notas 01–16, 18 y 19; y documentos curriculares especiales X86 (Arquitectura Intel 8086) y SUP (Superescalares). No existe una Nota 17 identificada y no debe inventarse.
+- **Documento 00:** síntesis breve en texto de las primeras dos clases teóricas, sin duplicar el desarrollo completo de 01 Sistemas de Numeración y 02 Códigos y Errores.
+- **Formato de entrega:** un documento integral por tema, con fuente editable canónica y un PDF. No se generan tres PDF separados Aprender/Construir/Practicar; teoría, procedimientos, práctica y soluciones se integran en el mismo documento.
+- **Fuentes:** Notas de Teórico como columna vertebral, con objetivos y programa 2026, aportes docentes/OpenFING de años y modalidades pertinentes, libros, prácticos, talleres, parciales y exámenes, con trazabilidad exacta.
+- **Antecedentes:** la carpeta Material_Estudio_Personalizado conserva los 16 módulos y ediciones anteriores. Se utilizan como cantera de contenido y diagnóstico, no como segmentación canónica ni autoridad por sí solos. No se eliminan ni sobrescriben en esta actualización.
+- **Piloto:** el documento 10 (Máquinas de Estado) valida la estructura integral; el 00 es una pieza breve especial y no sustituye al piloto completo.
+- **Estado de publicación:** los tres documentos V5 y las referencias de navegación se incorporan al repositorio. La producción de los 21 documentos de estudio todavía no está completada; no declarar autosuficiencia de la colección hasta terminar y auditar cada documento.
+- **Ubicación de los nuevos PDF y fuentes editables:** queda pendiente definir el destino definitivo antes de iniciar la producción, para no mezclar la colección nueva con los archivos históricos.
 
