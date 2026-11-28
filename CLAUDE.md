@@ -41,8 +41,6 @@ Preparar el **examen del curso del 15/12/2026**. El resultado buscado es una col
 
 ## Reparto de modelos
 
-## Reparto de modelos
-
 - **Lectura y exploración → Haiku 5.5.** Buscar, leer y resumir archivos (`Material_Curso/`, `Laboratorio1/`, PDFs, `.vtt`, `.jsonl`) lo hace el agente `explorador` (`.claude/agents/explorador.md`, `model: haiku`). Devuelve hallazgos con rutas exactas, no volcados de archivos.
 - **Escritura → Sonnet 5.5.** Redactar o editar contenido (`Material_Estudio_Personalizado/`, `Proyecto/`, guías, correcciones, `README.md`) lo hace el agente `redactor` (`.claude/agents/redactor.md`, `model: sonnet`), a partir de un plan con fuentes y decisiones ya fijadas.
 - **Análisis y calidad → Opus 5.5.** La sesión principal corre con Opus 5.5 (`/model opus`): analiza, planifica, toma las decisiones de contenido, corrige el rigor, mantiene la coherencia entre módulos, verifica los cálculos y audita con la rúbrica lo que devuelve el `redactor` antes de darlo por bueno. Se elige Opus para esto porque el material tiene que ser fiable para estudiar.
