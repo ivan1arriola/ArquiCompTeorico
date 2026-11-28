@@ -1,6 +1,6 @@
 # Glosario — Arquitectura de Computadoras y Lab 1 (MOAB)
 
-Referencia unificada de siglas (con significado en inglés y español) y conceptos técnicos respaldados por `Material_Curso/` y [`../Laboratorio1/Documentacion/`](../Laboratorio1/Documentacion/).
+Referencia unificada de siglas (con significado en inglés y español) y conceptos técnicos respaldados por `Material_Curso/` y [`../Laboratorio1/Documentacion/`](../Laboratorio1/Documentacion/). Las rutas temáticas que aparecen en este glosario pueden conservar nombres de la organización histórica; la segmentación vigente de documentos de estudio está en [`SEGMENTACION_DOCUMENTOS_V5.md`](SEGMENTACION_DOCUMENTOS_V5.md).
 
 ---
 
