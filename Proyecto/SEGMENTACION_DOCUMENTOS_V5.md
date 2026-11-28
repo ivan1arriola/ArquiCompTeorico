@@ -21,7 +21,6 @@ El orden de lectura respeta el recorrido del curso 2026. Los identificadores de 
 
 | Orden | ID documental | Documento de estudio | Fuente principal identificada | Observación de alcance |
 |---:|---|---|---|---|
-| 00 | `00` | Introducción al curso e historia de las computadoras | OpenFING Teórico, clases 01 y 02 (2022); clases 01 y 02 (2014) como contraste histórico | Documento deliberadamente corto. Condensa las primeras dos clases; no reemplaza el desarrollo completo de 01 y 02. |
 | 01 | `01` | Sistemas de numeración | `Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf` | Conversiones, bases, polinomio, divisiones/multiplicaciones sucesivas y aritmética. |
 | 02 | `02` | Códigos y errores | `Notas_02_Codigos_y_Errores_2026_v4.5.pdf` | Redundancia, distancia, detección y corrección, paridad, Hamming, checksum y CRC según alcance de la nota. |
 | 03 | `03` | Representación interna de datos | `Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf` | Caracteres, enteros, BCD, punto fijo, IEEE 754 y operaciones/conversiones incluidas en el programa. |
@@ -43,7 +42,7 @@ El orden de lectura respeta el recorrido del curso 2026. Los identificadores de 
 | 18 | `18` | Pipeline | `Notas_18_Pipeline_2025_v4.3c.pdf` | Rendimiento, etapas, dependencias, hazards y predicción según el programa. |
 | SUP | `SUP` | Superescalares | `Notas_Superescalares_2025.pdf` y diapositivas del curso 2026 | Documento temático obligatorio sin número de nota oficial identificado. Mantenerlo separado de Pipeline. |
 
-**Total propuesto: 21 documentos de estudio**: 18 documentos correspondientes a notas numeradas (01–16, 18 y 19), más el documento 00 de introducción y los dos documentos curriculares sin nota numerada (X86 y SUP).
+**Total vigente: 20 documentos de estudio**: 18 documentos correspondientes a notas numeradas (01–16, 18 y 19), más los dos documentos curriculares sin nota numerada (X86 y SUP). El documento 00 de introducción queda excluido del alcance de producción V5 por decisión del proyecto; los materiales históricos relacionados se conservan.
 
 El índice maestro será un recurso de navegación, no un documento temático adicional.
 
@@ -51,7 +50,7 @@ El índice maestro será un recurso de navegación, no un documento temático ad
 
 | Organización anterior | Nueva organización |
 |---|---|
-| 00 Introducción | 00 Introducción breve, basada en las primeras dos clases. |
+| 00 Introducción | Excluido de la colección de producción V5; se conservan los antecedentes históricos sin producir un documento nuevo. |
 | 01 Sistemas de numeración | 01 Sistemas de numeración. |
 | 02 Códigos y errores | 02 Códigos y errores. |
 | 03 Representación interna | 03 Representación interna. |
@@ -70,29 +69,7 @@ El índice maestro será un recurso de navegación, no un documento temático ad
 
 Los materiales anteriores 00–10 se conservan como antecedentes y cantera de explicaciones, ejemplos, diagramas y verificaciones. No determinan la nueva segmentación ni sustituyen las fuentes originales.
 
-## 4. Documento 00: alcance especial
-
-El documento 00 debe ser una **síntesis escrita breve de las primeras dos clases teóricas**, no una transcripción literal ni un tercer desarrollo de los temas 01 y 02.
-
-Fuentes centrales:
-
-- OpenFING Teórico 2022, Clase 01: presentación e introducción al curso, duración 02:02:52.
-- OpenFING Teórico 2022, Clase 02: sistemas de numeración y codificación, duración 02:15:19.
-- Contraste histórico: OpenFING Teórico 2014, clases 01 y 02.
-- Presentación de Laboratorio 2023, solo para el contexto general que aporte y siga vigente.
-
-Contenido recomendado:
-
-1. Qué estudia Arquitectura de Computadoras y por qué importa para comprender la ejecución de programas en máquinas físicas.
-2. Evolución histórica de las computadoras y de las tecnologías que las hicieron posibles, según el hilo de la primera clase.
-3. Ideas arquitectónicas iniciales que permiten entender el recorrido posterior del curso.
-4. Presentación breve del problema de representar información mediante números y códigos, como anticipo de 01 y 02.
-5. Mapa del recorrido de la asignatura: información → lógica → circuitos → estado y memoria → máquina programable → CPU/8086 → E/S → jerarquía y rendimiento.
-6. Síntesis final y referencias a las fuentes de las dos clases.
-
-La parte de la Clase 02 dedicada a conversiones, redundancia, distancia, paridad y códigos se menciona solo como motivación y mapa. Su explicación completa pertenece a 01 y 02. No se incorporan ejercicios, sección Construir ni sección Practicar en 00. Extensión objetivo: breve, aproximadamente 3–6 páginas, ajustable a la claridad y no a una cuota rígida.
-
-## 5. Reglas de frontera entre documentos
+## 4. Reglas de frontera entre documentos
 
 1. **Una nota, un documento.** No fusionar notas oficiales solo porque compartan una carpeta temática o conceptos relacionados.
 2. **Conservar el contexto mínimo.** Cada documento debe explicar los prerrequisitos que necesita, aunque hayan sido desarrollados en otro documento. La recapitulación será suficiente para comprender el tema sin releer otro PDF.
@@ -105,7 +82,7 @@ La parte de la Clase 02 dedicada a conversiones, redundancia, distancia, paridad
 9. **Separar Pipeline de Superescalares.** 18 desarrolla segmentación de ejecución; SUP desarrolla emisión múltiple, ejecución fuera de orden y estructuras asociadas, sin adelantar contenido no evaluable.
 10. **No inventar una Nota 17.** Mantener el salto documental existente.
 
-## 6. Fuentes transversales que deben integrarse
+## 5. Fuentes transversales que deben integrarse
 
 - **Notas de Teórico:** fuente básica principal y límite de cobertura conceptual.
 - **Programa vigente y Objetivos de Aprendizaje 2026:** control de alcance, nivel y resultados esperados.
@@ -117,13 +94,12 @@ La parte de la Clase 02 dedicada a conversiones, redundancia, distancia, paridad
 
 Las transcripciones automáticas se cotejan contra notas, letras, diapositivas y, cuando sea posible, audio. Una transcripción no corregida no es prueba de una fórmula o afirmación técnica.
 
-## 7. Uso de fuentes por documento
+## 6. Uso de fuentes por documento
 
 No es obligatorio que todos los documentos citen todos los libros o todas las modalidades de OpenFING. Sí es obligatorio revisar el inventario pertinente y registrar qué se consultó, qué aportó y qué no aplica. No se agregan citas decorativas para cumplir una cuota.
 
 | Documento | OpenFING/recursos de especial interés identificados |
 |---|---|
-| 00 | Teórico 2014/2022, clases 01–02; presentación de laboratorio 2023 si aporta. |
 | 01 | Teórico 2014 clase 02; 2022 clase 02 (tramo inicial); Práctico 2020, Práctico 0, ejercicio de conversión. |
 | 02 | Teórico 2014 clases 02–03; 2022 clase 02 (tramo de códigos y errores). |
 | 03 | Teórico 2014 clases 04–05; 2022 clases 03–04; Práctico 2020, Práctico 1. |
@@ -147,7 +123,7 @@ No es obligatorio que todos los documentos citen todos los libros o todas las mo
 
 Esta tabla es una guía inicial de localización, no sustituye la lectura de las fuentes ni certifica que cada clase completa sea aplicable. Las marcas temporales y apartados se registran en la matriz de fuentes de cada documento.
 
-## 8. Entregables por documento
+## 7. Entregables por documento
 
 Cada tema produce:
 
@@ -158,9 +134,9 @@ Cada tema produce:
 
 No se producen PDF independientes Aprender/Construir/Practicar. Sus funciones se integran dentro del mismo documento y solo aparecen cuando corresponden al contenido real. Las consignas se ubican antes de sus soluciones; las soluciones se mantienen en una sección final del mismo PDF o anexo interno claramente separado, para permitir practicar sin verlas.
 
-Debe existir un índice maestro con el orden de estudio, enlaces a los 21 documentos y estado de revisión de cada uno. El índice no sustituye ningún contenido.
+Debe existir un índice maestro con el orden de estudio, enlaces a los 20 documentos y estado de revisión de cada uno. El índice no sustituye ningún contenido.
 
-## 9. Criterio de suficiencia para estudiar sin otras fuentes
+## 8. Criterio de suficiencia para estudiar sin otras fuentes
 
 Un estudiante que use exclusivamente los documentos del proyecto debe poder:
 
@@ -174,6 +150,6 @@ Un estudiante que use exclusivamente los documentos del proyecto debe poder:
 
 Las referencias a libros, videos y notas originales se conservan por trazabilidad y ampliación, pero no se utilizan para dejar fuera del documento una explicación necesaria para el examen.
 
-## 10. Revisión de vigencia
+## 9. Revisión de vigencia
 
 Antes de publicar cada documento, comprobar la versión de la nota oficial, objetivos 2026, cronograma y evaluaciones recientes. Si una clase antigua contradice una convención actual, explicar la diferencia y adoptar la convención vigente para el examen. Si una fuente no se pudo consultar, marcar el faltante. No declarar que se revisaron todas las modalidades o años si solo se consultó una parte.
