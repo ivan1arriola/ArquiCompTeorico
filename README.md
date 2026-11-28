@@ -10,10 +10,10 @@ Espacio local autónomo y memoria persistente del proyecto de estudio de **Arqui
 
 ## Cómo continuar en cualquier sesión futura
 
-1. Leer [`CLAUDE.md`](CLAUDE.md), [`Proyecto/CONTEXTO_DEL_PROYECTO.md`](Proyecto/CONTEXTO_DEL_PROYECTO.md), [`Proyecto/MARCO_DIDACTICO_V5.md`](Proyecto/MARCO_DIDACTICO_V5.md) y [`Proyecto/SEGMENTACION_DOCUMENTOS_V5.md`](Proyecto/SEGMENTACION_DOCUMENTOS_V5.md): reglas operativas, convenciones, metodología y estructura vigente de los 21 documentos.
+1. Leer [`CLAUDE.md`](CLAUDE.md), [`Proyecto/CONTEXTO_DEL_PROYECTO.md`](Proyecto/CONTEXTO_DEL_PROYECTO.md), [`Proyecto/MARCO_DIDACTICO_V5.md`](Proyecto/MARCO_DIDACTICO_V5.md) y [`Proyecto/SEGMENTACION_DOCUMENTOS_V5.md`](Proyecto/SEGMENTACION_DOCUMENTOS_V5.md): reglas operativas, convenciones, metodología y estructura vigente de los 20 documentos.
 2. Leer [`Proyecto/MEMORIA_DE_TRABAJO.md`](Proyecto/MEMORIA_DE_TRABAJO.md) para conocer el estado actual del proyecto, correcciones ya aplicadas y decisiones tomadas.
 3. Usar [`Material_Curso/`](Material_Curso/) para consultar el material oficial del curso organizado en `Temario/00..15/` (con enlaces directos a OpenFING y bibliografía), `OpenFING/`, `Bibliografia/`, `Pruebas_anteriores/` y `Material_Complementario_No_Oficial/`.
-4. Consultar [`Proyecto/SEGMENTACION_DOCUMENTOS_V5.md`](Proyecto/SEGMENTACION_DOCUMENTOS_V5.md) para la nueva colección de **21 documentos integrales**. [`Material_Estudio_Personalizado/`](Material_Estudio_Personalizado/) conserva los 16 módulos anteriores como antecedentes; no define las fronteras V5 ni se considera automáticamente material vigente para estudiar.
+4. Consultar [`Proyecto/SEGMENTACION_DOCUMENTOS_V5.md`](Proyecto/SEGMENTACION_DOCUMENTOS_V5.md) para la nueva colección de **20 documentos integrales**. [`Material_Estudio_Personalizado/`](Material_Estudio_Personalizado/) conserva los 16 módulos anteriores como antecedentes; no define las fronteras V5 ni se considera automáticamente material vigente para estudiar.
 5. Conectar los conceptos de arquitectura (8086, segmentos, pila, recursión, `IN`/`OUT`) con el caso de estudio propio en [`Laboratorio1/Documentacion/`](Laboratorio1/Documentacion/) y el código fuente en [`Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/`](Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/).
 
 ---
@@ -32,9 +32,9 @@ Espacio local autónomo y memoria persistente del proyecto de estudio de **Arqui
 
 ## Estado de la evolución didáctica
 
-El estándar vigente es **V5**: una Nota de Teórico oficial se transforma en un documento integral y autosuficiente, con teoría, aportes del docente y de la bibliografía, procedimientos, práctica auténtica, soluciones verificadas y trazabilidad. La colección propuesta contiene 21 documentos: 00, notas 01–16, 18 y 19, más X86 y SUP. No se producen PDF separados Aprender/Construir/Practicar.
+El estándar vigente es **V5**: una Nota de Teórico oficial se transforma en un documento integral y autosuficiente, con teoría, aportes del docente y de la bibliografía, procedimientos, práctica auténtica, soluciones verificadas y trazabilidad. La colección contiene 20 documentos: notas 01–16, 18 y 19, más X86 y SUP. El documento 00 de introducción queda excluido de producción. No se producen PDF separados Aprender/Construir/Practicar.
 
-El marco V4 y los módulos anteriores se conservan como antecedentes históricos; no gobiernan la nueva producción cuando contradicen V5. El documento 00 es deliberadamente breve; el documento 10 es el piloto completo para validar la estructura antes de producir en masa.
+El marco V4 y los módulos anteriores se conservan como antecedentes históricos; no gobiernan la nueva producción cuando contradicen V5. El documento 10 es el piloto completo para validar la estructura antes de producir en masa; la producción de contenidos comienza por el documento 01.
 
 Ver [`Proyecto/MARCO_DIDACTICO_V5.md`](Proyecto/MARCO_DIDACTICO_V5.md), [`Proyecto/SEGMENTACION_DOCUMENTOS_V5.md`](Proyecto/SEGMENTACION_DOCUMENTOS_V5.md) y [`Proyecto/AUDITORIA_RETROSPECTIVA_00_10.md`](Proyecto/AUDITORIA_RETROSPECTIVA_00_10.md).
 
