@@ -1,5 +1,7 @@
 # Material de Estudio en Markdown (maquetación de la información)
 
+> **Estado histórico:** esta colección de 16 módulos 00–15 antecede a la redefinición V5 del 28/11/2026. Se conserva como cantera de contenido y registro de trabajo; ya no define la segmentación canónica ni el formato de entrega. La nueva colección se rige por [`../Proyecto/MARCO_DIDACTICO_V5.md`](../Proyecto/MARCO_DIDACTICO_V5.md) y [`../Proyecto/SEGMENTACION_DOCUMENTOS_V5.md`](../Proyecto/SEGMENTACION_DOCUMENTOS_V5.md). No borrar ni sobrescribir estos archivos durante la reconstrucción sin autorización expresa.
+
 > **Propósito:** Esta carpeta reúne **16 archivos Markdown (`.md`)**, uno por cada una de las 16 carpetas oficiales de [`Material_Curso/Temario/`](../Material_Curso/Temario/). Siguen el **Estilo v3** y sirven para **maquetar la información**: ordenarla, estructurarla y verificarla. Con ese contenido se arman después los documentos de estudio (PDF o EPUB) para el **examen del 15/12/2026**. **Estos `.md` no se compilan.**
 
 ---
