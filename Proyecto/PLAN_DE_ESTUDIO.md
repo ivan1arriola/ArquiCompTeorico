@@ -2,7 +2,7 @@
 
 Este plan conserva dos horizontes: el histórico del segundo parcial y el vigente del examen.
 1. **Horizonte A (Histórico, terminado):** Preparación enfocada para el **Segundo Parcial (25/11/2026, 13:00–16:00 UY)**.
-2. **Horizonte B (Vigente, estudio profundo):** Estudio integral desde cero hacia el **Examen Final (15/12/2026)**, utilizando la colección V5 de 21 documentos definida en [`SEGMENTACION_DOCUMENTOS_V5.md`](SEGMENTACION_DOCUMENTOS_V5.md). Los 16 módulos de [`../Material_Estudio_Personalizado/`](../Material_Estudio_Personalizado/) quedan como antecedentes.
+2. **Horizonte B (Vigente, estudio profundo):** Estudio integral desde cero hacia el **Examen Final (15/12/2026)**, utilizando la colección V5 de 20 documentos definida en [`SEGMENTACION_DOCUMENTOS_V5.md`](SEGMENTACION_DOCUMENTOS_V5.md). Los 16 módulos de [`../Material_Estudio_Personalizado/`](../Material_Estudio_Personalizado/) quedan como antecedentes.
 
 ---
 
@@ -33,7 +33,7 @@ Este plan conserva dos horizontes: el histórico del segundo parcial y el vigent
 
 ## Horizonte B — Plan de estudio profundo (desde cero hacia el Examen del 15/12/2026)
 
-**Objetivo vigente:** dominar los 21 documentos de la colección V5. Aplicar [MARCO_DIDACTICO_V5.md](MARCO_DIDACTICO_V5.md) y respetar la [segmentación documental](SEGMENTACION_DOCUMENTOS_V5.md). La colección aún está en producción: no considerar un documento terminado hasta que cumpla las puertas de aceptación. Los módulos previos son antecedentes; comenzar por los documentos V5 disponibles y registrar los faltantes.
+**Objetivo vigente:** dominar los 20 documentos de la colección V5. Aplicar [MARCO_DIDACTICO_V5.md](MARCO_DIDACTICO_V5.md) y respetar la [segmentación documental](SEGMENTACION_DOCUMENTOS_V5.md). La colección aún está en producción: no considerar un documento terminado hasta que cumpla las puertas de aceptación. Los módulos previos son antecedentes; comenzar por los documentos V5 disponibles y registrar los faltantes.
 
 ### Ruta documental V5
 
@@ -41,27 +41,26 @@ La secuencia de estudio, los identificadores, los nombres, las fuentes principal
 
 | Orden | ID | Documento |
 |---:|---|---|
-| 1 | 00 | Introducción breve e historia de las computadoras |
-| 2 | 01 | Sistemas de numeración |
-| 3 | 02 | Códigos y errores |
-| 4 | 03 | Representación interna de datos |
-| 5 | 04 | Álgebra de Boole |
-| 6 | 05 | Circuitos combinatorios |
-| 7 | 06 | Memorias ROM |
-| 8 | 07 | Flip-Flops |
-| 9 | 08 | Contadores |
-| 10 | 09 | Memorias RAM |
-| 11 | 10 | Máquinas de estado |
-| 12 | 11 | Circuitos secuenciales |
-| 13 | 12 | Máquina lógica general |
-| 14 | 13 | Arquitectura Von Neumann |
-| 15 | 14 | Organización de la CPU |
-| 16 | X86 | Arquitectura Intel 8086 |
-| 17 | 15 | Entrada y salida |
-| 18 | 16 | Interrupciones |
-| 19 | 19 | Jerarquía de memoria |
-| 20 | 18 | Pipeline |
-| 21 | SUP | Superescalares |
+| 1 | 01 | Sistemas de numeración |
+| 2 | 02 | Códigos y errores |
+| 3 | 03 | Representación interna de datos |
+| 4 | 04 | Álgebra de Boole |
+| 5 | 05 | Circuitos combinatorios |
+| 6 | 06 | Memorias ROM |
+| 7 | 07 | Flip-Flops |
+| 8 | 08 | Contadores |
+| 9 | 09 | Memorias RAM |
+| 10 | 10 | Máquinas de estado |
+| 11 | 11 | Circuitos secuenciales |
+| 12 | 12 | Máquina lógica general |
+| 13 | 13 | Arquitectura Von Neumann |
+| 14 | 14 | Organización de la CPU |
+| 15 | X86 | Arquitectura Intel 8086 |
+| 16 | 15 | Entrada y salida |
+| 17 | 16 | Interrupciones |
+| 18 | 19 | Jerarquía de memoria |
+| 19 | 18 | Pipeline |
+| 20 | SUP | Superescalares |
 
 El orden de estudio respeta el cronograma 2026. Se conservan los identificadores oficiales aunque 19 se estudie antes que 18. X86 y SUP son documentos curriculares especiales, no números de Nota de Teórico.
 
@@ -81,8 +80,8 @@ Usar repasos a 1, 3 y 7 días como orientación, con un repaso adicional a 14 d�
 
 | Período | Objetivo de estudio | Práctica |
 |---|---|---|
-| 28/11–30/11 | Documentos 00–05: introducción, numeración, códigos, representación y lógica combinatoria. | Prácticos y preguntas auténticas de esos temas; recuperar aprendizajes previos. |
-| 01/12–05/12 | Documentos 06–11: ROM, Flip-Flops, contadores, RAM, máquinas de estado y circuitos secuenciales. | Ejercicios oficiales, diseño y problemas acumulativos de 00–05. |
+| 28/11–30/11 | Documentos 01–05: numeración, códigos, representación y lógica combinatoria. | Prácticos y preguntas auténticas de esos temas; recuperar aprendizajes previos. |
+| 01/12–05/12 | Documentos 06–11: ROM, Flip-Flops, contadores, RAM, máquinas de estado y circuitos secuenciales. | Ejercicios oficiales, diseño y problemas acumulativos de 01–05. |
 | 06/12–10/12 | Documentos 12–16 y X86: máquina lógica, Von Neumann, CPU, 8086, E/S e interrupciones. | Trazas de código, ejercicios del curso y repaso de 06–11. |
 | 11/12–13/12 | Documentos 19, 18 y SUP; integración de toda la asignatura. | Jerarquía de memoria, Pipeline, Superescalares y simulacros con pruebas reales y soluciones ocultas. |
 | 14/12 | Repaso selectivo. | Recuperación activa, fórmulas y errores persistentes; evitar releer todo. |
