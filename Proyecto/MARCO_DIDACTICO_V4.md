@@ -1,5 +1,7 @@
 # Marco didáctico y prompt maestro — Arquitectura de Computadoras (Estilo v4)
 
+> **ESTADO HISTÓRICO — SUPERSEDIDO:** desde el 28/11/2026, el estándar vigente es [MARCO_DIDACTICO_V5.md](MARCO_DIDACTICO_V5.md) y la segmentación vigente es [SEGMENTACION_DOCUMENTOS_V5.md](SEGMENTACION_DOCUMENTOS_V5.md). Este archivo se conserva como registro de evolución. No seguir instrucciones de producción de V4 que contradigan V5.
+
 > **Destino propuesto:** `Proyecto/MARCO_DIDACTICO_V4.md`.
 > **Estado:** marco pedagógico v4 preparado para integración documental; aplicación inicial al módulo 01, aún pendiente de implementación, auditoría y revisión. Los demás módulos mantienen su estado real hasta autorización.
 > **Ámbito:** material de estudio personalizado de Arquitectura de Computadoras, FING, UdelaR, módulos 00–15.
