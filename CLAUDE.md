@@ -9,11 +9,10 @@ Preparar el **examen del curso del 15/12/2026**. El resultado buscado es una col
 ## Estándar documental V5 — obligatorio
 
 - Aplicar [Proyecto/MARCO_DIDACTICO_V5.md](Proyecto/MARCO_DIDACTICO_V5.md) y respetar [Proyecto/SEGMENTACION_DOCUMENTOS_V5.md](Proyecto/SEGMENTACION_DOCUMENTOS_V5.md). Son las especificaciones vigentes para la nueva colección.
-- La colección tiene **21 documentos**: 00; las notas numeradas 01–16, 18 y 19; y los documentos curriculares especiales X86 (Arquitectura Intel 8086) y SUP (Superescalares). Conservar los identificadores originales. No inventar una Nota 17.
+- La colección tiene **20 documentos**: las notas numeradas 01–16, 18 y 19; y los documentos curriculares especiales X86 (Arquitectura Intel 8086) y SUP (Superescalares). El documento 00 de introducción queda excluido de producción.  Conservar los identificadores originales. No inventar una Nota 17.
 - La regla de segmentación es **una Nota de Teórico oficial = un documento integral de estudio**. No agrupar notas porque compartan una carpeta antigua ni dividir una nota en tres PDF Aprender/Construir/Practicar.
-- El documento 00 será una síntesis breve, escrita y didáctica de las primeras dos clases teóricas, con contraste histórico 2014/2022. No duplicar los desarrollos completos de Sistemas de Numeración (01) ni Códigos y Errores (02).
 - X86 y SUP son documentos curriculares especiales sin número de Nota de Teórico equivalente. No presentarlos como notas oficiales numeradas.
-- El documento 10 (Máquinas de Estado) es el piloto completo de la estructura V5. El 00 es deliberadamente breve y no sustituye al piloto. No iniciar una reconstrucción masiva antes de revisar el piloto.
+- El documento 10 (Máquinas de Estado) es el piloto completo de la estructura V5. La producción de contenidos comienza por el documento 01 (Sistemas de Numeración). No iniciar una reconstrucción masiva antes de revisar el piloto.
 - Los documentos anteriores 00–15 y las ediciones Aprender/Construir/Practicar son antecedentes. Recuperar sus aportes solo después de contrastarlos con las fuentes primarias. No borrarlos, renumerarlos ni sobrescribirlos sin autorización expresa.
 - Cada documento debe ser autosuficiente: explicar los prerrequisitos mínimos, desarrollar la teoría, incorporar los aportes pertinentes del docente y los libros, enseñar procedimientos, incluir práctica auténtica y ofrecer soluciones verificadas. Las secciones se adaptan al tema; no crear apartados vacíos.
 - No producir documentos de estudio que obliguen a consultar un video, libro o nota original para entender una explicación esencial. Las referencias externas se conservan para trazabilidad y profundización.
@@ -61,4 +60,4 @@ Preparar el **examen del curso del 15/12/2026**. El resultado buscado es una col
 - Enlaces relativos desde la raíz del repo.
 - No modificar `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/`: es un clon de solo lectura.
 - No tocar los PDF de `Material_Curso/` ni `Bibliografia/`.
-- `Material_Estudio_Personalizado/` conserva la colección histórica de 16 módulos 00–15; usarla como antecedente y no como segmentación canónica. La nueva colección sigue los 21 documentos de V5. No borrar ni sobrescribir la colección anterior sin autorización expresa.
+- `Material_Estudio_Personalizado/` conserva la colección histórica de 16 módulos 00–15; usarla como antecedente y no como segmentación canónica. La nueva colección sigue los 20 documentos de V5. No borrar ni sobrescribir la colección anterior sin autorización expresa.
