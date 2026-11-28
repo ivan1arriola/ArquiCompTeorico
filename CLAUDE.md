@@ -1,76 +1,45 @@
 # Reglas del repositorio
 
-Repo de estudio de Arquitectura de Computadoras (FING, UdelaR), de Iván Arriola. El punto de entrada es [README.md](README.md). Antes de escribir material, leer [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md) (convenciones editoriales y reglas de rigor), [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md) (estado actual) y [Proyecto/MARCO_DIDACTICO_V4.md](Proyecto/MARCO_DIDACTICO_V4.md) (metodología pedagógica v4). Consultar también el plan y el glosario cuando correspondan.
+Repo de estudio de Arquitectura de Computadoras (FING, UdelaR), de Iván Arriola. El punto de entrada es [README.md](README.md). Antes de producir o modificar material, leer [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md), [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md), [Proyecto/MARCO_DIDACTICO_V5.md](Proyecto/MARCO_DIDACTICO_V5.md) y [Proyecto/SEGMENTACION_DOCUMENTOS_V5.md](Proyecto/SEGMENTACION_DOCUMENTOS_V5.md). Consultar [Proyecto/AUDITORIA_RETROSPECTIVA_00_10.md](Proyecto/AUDITORIA_RETROSPECTIVA_00_10.md) como diagnóstico histórico, además del plan y el glosario cuando correspondan.
 
 ## Objetivo
 
-Preparar el **examen del curso del 15/12/2026**. Los `.md` de `Material_Estudio_Personalizado/` no se compilan. Sirven para maquetar la información: ordenar, estructurar y verificar el contenido antes de armar con él el PDF o EPUB de estudio. Un error en el `.md` pasa al documento final y se estudia mal. Por eso:
+Preparar el **examen del curso del 15/12/2026**. El resultado buscado es una colección de documentos integrales V5 que permita estudiar toda la asignatura sin depender de las notas originales, los videos o los libros para completar explicaciones esenciales. Cada documento tendrá una fuente editable canónica y un PDF integral. El material anterior de Material_Estudio_Personalizado se conserva como antecedente y cantera de contenido; no determina la nueva segmentación.
 
-- Todo dato técnico (definición, tabla, cálculo, diagrama, instrucción 8086) lleva su `> **Fuente (...):**` con archivo exacto y página o marca de tiempo, como pide [Material_Estudio_Personalizado/README.md](Material_Estudio_Personalizado/README.md).
-- Los ejercicios resueltos se verifican paso a paso antes de escribirlos. Si no se pudo verificar, se marca como no verificado.
-- La estructura del `.md` (títulos, orden de secciones, tablas, ejemplos) es la propuesta de maquetación del documento final. Ordenarla pensando en cómo se va a estudiar.
+## Estándar documental V5 — obligatorio
 
-## Marco didáctico v4 — obligatorio en el piloto
+- Aplicar [Proyecto/MARCO_DIDACTICO_V5.md](Proyecto/MARCO_DIDACTICO_V5.md) y respetar [Proyecto/SEGMENTACION_DOCUMENTOS_V5.md](Proyecto/SEGMENTACION_DOCUMENTOS_V5.md). Son las especificaciones vigentes para la nueva colección.
+- La colección tiene **21 documentos**: 00; las notas numeradas 01–16, 18 y 19; y los documentos curriculares especiales X86 (Arquitectura Intel 8086) y SUP (Superescalares). Conservar los identificadores originales. No inventar una Nota 17.
+- La regla de segmentación es **una Nota de Teórico oficial = un documento integral de estudio**. No agrupar notas porque compartan una carpeta antigua ni dividir una nota en tres PDF Aprender/Construir/Practicar.
+- El documento 00 será una síntesis breve, escrita y didáctica de las primeras dos clases teóricas, con contraste histórico 2014/2022. No duplicar los desarrollos completos de Sistemas de Numeración (01) ni Códigos y Errores (02).
+- X86 y SUP son documentos curriculares especiales sin número de Nota de Teórico equivalente. No presentarlos como notas oficiales numeradas.
+- El documento 10 (Máquinas de Estado) es el piloto completo de la estructura V5. El 00 es deliberadamente breve y no sustituye al piloto. No iniciar una reconstrucción masiva antes de revisar el piloto.
+- Los documentos anteriores 00–15 y las ediciones Aprender/Construir/Practicar son antecedentes. Recuperar sus aportes solo después de contrastarlos con las fuentes primarias. No borrarlos, renumerarlos ni sobrescribirlos sin autorización expresa.
+- Cada documento debe ser autosuficiente: explicar los prerrequisitos mínimos, desarrollar la teoría, incorporar los aportes pertinentes del docente y los libros, enseñar procedimientos, incluir práctica auténtica y ofrecer soluciones verificadas. Las secciones se adaptan al tema; no crear apartados vacíos.
+- No producir documentos de estudio que obliguen a consultar un video, libro o nota original para entender una explicación esencial. Las referencias externas se conservan para trazabilidad y profundización.
 
-- Aplicar [Proyecto/MARCO_DIDACTICO_V4.md](Proyecto/MARCO_DIDACTICO_V4.md): Chevallard, Ausubel, Sweller, Mayer, Merrill, 4C/ID, Biggs, Bloom, andamiaje y recuperación activa con práctica espaciada e intercalada.
-- Transformar las fuentes en explicaciones progresivas desde cero: activar conocimientos previos, motivar, explicar intuitivamente, representar visualmente, formalizar, demostrar, practicar con apoyos decrecientes y transferir al examen y al laboratorio.
-- Mantener los objetivos oficiales, la procedencia de las consignas, las referencias exactas, la separación de soluciones y la protección de los originales. No crear preguntas, ejemplos, ejercicios ni datos propios; usar los existentes con ayudas didácticas explícitas. Las soluciones propias verificadas y los visuales derivados de fuentes siguen permitidos.
-- Conservar las tres partes y anexos; añadir guía de aprendizaje, práctica guiada, autoevaluación, resumen y transferencia según el marco. Diferenciar contenido esencial, comprensión profunda y profundización complementaria.
-- El módulo 01 es el piloto autorizado para aplicar v4 cuando se ejecute la tarea. No migrar masivamente 00 ni 02–15 hasta la revisión del piloto por el usuario. Los módulos no migrados conservan su estilo y estado reales. No cambiar `estilo` o `estado` solo por haber actualizado estas instrucciones.
-- Mantener las reglas editoriales heredadas de v3 descritas en el contexto; si surge una incompatibilidad de rigor o alcance, registrarla y preservar la restricción existente. El marco v4 gobierna las decisiones pedagógicas del piloto.
-- Usar la matriz de objetivos, la rúbrica y los criterios de aceptación del marco. Guardar scripts y resultados de verificación reproducible en una ubicación permanente del repositorio. No afirmar que se ejecutaron pruebas inexistentes.
+## Alcance y fuentes
 
-## Modelo a seguir y alcance
+- Los documentos rectores del curso son el programa vigente en Material_Curso/General/programa-arqcomp-2024_vigente.pdf y los Objetivos de Aprendizaje 2026 en Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.pdf. Cada documento identifica sus objetivos, verbos y categorías oficiales Familiaridad/Uso/Evaluación; no equipararlas mecánicamente con Bloom.
+- La Nota de Teórico correspondiente es la columna vertebral y determina el alcance conceptual. Leerla completa, incluidas figuras, tablas, pies y ejemplos.
+- Investigar aportes docentes y OpenFING en todos los años y modalidades pertinentes disponibles: teóricos 2014 y 2022, prácticos 2020, laboratorio 2023 y otros materiales del curso. Registrar año, modalidad, sección y marca temporal; no asumir que todas las ediciones son idénticas.
+- Integrar prácticos, talleres, parciales y exámenes con consignas auténticas. Consultar las letras originales y soluciones disponibles; el índice por temas solo sirve para localizar. Incorporar también evaluaciones 2025 y 2026 que estén disponibles.
+- Bibliografía del programa: Morris Mano 3.ª edición, William Stallings 8.ª edición y Bryant & O'Hallaron 3.ª edición. Verificar edición, capítulo, página impresa y fe de erratas con Material_Curso/Bibliografia/README_bibliografia.md. Hennessy & Patterson es apoyo complementario fuera de la bibliografía básica y debe identificarse como tal.
+- Material no oficial y documentos personalizados anteriores: sirven como antecedentes, alertas o cantera, nunca como autoridad independiente. Las guías Guia_Segundo_Parcial_2026 están identificadas como falibles y no son fuente de contenido.
+- Si un libro o una clase antigua contradice la nota o el criterio vigente del curso, registrar la discrepancia y justificar qué convención se adopta. No resolver contradicciones en silencio.
 
-- **Referencia de formato, nunca de contenido:** las guías de [Guia_Segundo_Parcial_2026/](Material_Curso/Material_Complementario_No_Oficial/Guia_Segundo_Parcial_2026/) (`2026_guia_p2_01..08`). Esas guías inventaban datos, así que no se usan como fuente y no se copia contenido de ellas: solo se toma su organización. Cada guía tiene:
-  - una portada con "Qué cae / Dónde está" y el índice de secciones;
-  - recuadros "Lo que dijo el docente (clase N)" y "El hilo del PDF";
-  - tablas y diagramas de ciclos;
-  - un cierre con errores frecuentes y autoevaluación.
+## Estructura del documento integral
 
-  De ellas no se toma la regla de siglas por sección: el material usa un único anexo final de siglas. Las reglas editoriales heredadas del `Estilo v3` (índices con hipervínculos, recuadros por origen, visual declarado, bloques que no se cortan, "Preguntado en", sin avisos temporales) están en [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md), sección 3.
-- **Alcance nuevo:** el curso completo (`00`–`15`), no solo el 2.º parcial, para el examen del 15/12/2026.
-- **Documentos rectores:** el programa vigente `Material_Curso/General/programa-arqcomp-2024_vigente.pdf` (su texto no se puede extraer: leerlo como imagen) y los objetivos de aprendizaje `Material_Curso/General/ObjetivosdeaprendizajeArquitectura2026.pdf`. Cada módulo arranca listando los objetivos de su tema con su nivel ([Familiaridad]/[Uso]/[Evaluación]) y verbo ([Recordar]/[Comprender]/[Aplicar]/[Analizar]/[Crear]). La profundidad se ajusta a eso: cada objetivo queda cubierto por teoría y, si es [Aplicar] o más, también por ejercicios.
-- **Formato del examen** (programa, pág. PDF 6): dos ejercicios de desarrollo más preguntas de teórico o teórico-prácticas. Se aprueba con suficiencia en un ejercicio de desarrollo y la mitad de las preguntas. Por eso cada módulo incluye las dos clases de práctica, ejercicios de desarrollo y preguntas cortas de teórico, ambas sacadas de los archivos.
-- **Fuentes, por prioridad** (según el programa):
-  1. material oficial del curso: las Notas de Teórico (`Temario/NN/Notas_*.pdf`, bibliografía básica del programa), clases con año, prácticos, parciales y exámenes con solución;
-  2. bibliografía complementaria del programa, en [Bibliografia/](Material_Curso/Bibliografia/): Stallings 8e, Bryant & O'Hallaron 3e y Mano 3e, para profundizar y completar huecos, usando el mapeo y las advertencias de [README_bibliografia.md](Material_Curso/Bibliografia/README_bibliografia.md). Hennessy & Patterson no está en el programa: solo como apoyo extra, marcado. Según los docentes (Clase 01 (2022), p007), Mano para los primeros temas del curso y Stallings por amplitud; ver la sección 5 de `README_bibliografia.md`;
-  3. material no oficial de estudiantes, siempre marcado como tal. Quedan excluidas las guías de `Guia_Segundo_Parcial_2026/`.
-- Si un libro contradice al curso, manda el curso. La diferencia se anota.
-- Los libros se citan con página impresa. En Stallings 8e, la página del visor PDF es aproximadamente la impresa + 23. Antes de citar Stallings, revisar la fe de erratas en `COA-Errata/`.
+- Un solo documento por tema: una fuente editable, un PDF integral y los activos necesarios para reproducir diagramas, tablas y código. La explicación, los procedimientos, la práctica y las soluciones viven dentro del mismo documento.
+- Orientar al estudiante con propósito, prerrequisitos, objetivos y mapa conceptual; desarrollar la teoría desde la intuición hasta la formalización; explicar por qué funcionan los métodos; incluir ejemplos pertinentes, verificaciones, errores frecuentes y conexiones con otros temas.
+- Las consignas aparecen antes de las soluciones y se mantienen separadas visualmente o en una sección final del mismo documento para permitir práctica autónoma. Cada consigna conserva año, tipo, número, apartado, archivo y condiciones.
+- Cada solución se identifica como oficial, docente/OpenFING o propia. Las soluciones propias deben resolver una consigna auténtica y verificarse de forma independiente. Nunca presentar una solución propia como oficial.
+- No inventar preguntas de examen, ejercicios, enunciados, datos numéricos, resultados, citas, páginas, clases ni marcas temporales. Se permiten explicaciones propias, derivaciones demostrables y diagramas reconstruidos si se identifican y verifican.
+- Cada afirmación, figura, procedimiento y ejercicio debe tener una referencia breve cercana y una ficha completa en Fuentes y Trazabilidad. Distinguir contenido oficial, aporte docente, bibliografía, solución oficial, solución propia y profundización no evaluable.
+- Aplicar la progresión didáctica y las puertas de aceptación del marco V5: cobertura curricular, fidelidad a la nota, integración de fuentes, autosuficiencia, exactitud, navegación, accesibilidad y reproducibilidad.
 
-## Estructura del material final: teórico-práctico
 
-**Regla central: no se inventa nada.** Ninguna pregunta teórica, ejercicio, ejemplo, dato numérico ni tabla de ejemplo es propio. Todo sale de un archivo del repo y lleva su ruta. Si para un tema no hay ejercicio o pregunta en los archivos, se deja anotado que falta y no se rellena.
-
-Cada módulo se organiza en tres partes:
-
-1. **Teoría.** Explicación del tema con fuentes.
-2. **Cómo resolver los ejercicios.** Método paso a paso para cada tipo de ejercicio que se toma, con los errores frecuentes. El ejemplo resuelto tiene que ser un ejercicio real de los archivos, con su origen. El método sale de cómo lo resuelven las soluciones oficiales, las clases o los prácticos.
-3. **Ejercicios para hacer.** Solo la letra, sin solución. Incluye preguntas teóricas, y esas preguntas también salen de parciales y exámenes.
-
-Las soluciones van en un **anexo de soluciones** al final del módulo, separadas de la letra para que se pueda practicar sin verlas.
-
-**Origen de los ejercicios.** Usar ejercicios reales de:
-- `Pruebas_anteriores/` (parciales y exámenes);
-- `Prácticos 2023-20261125/`;
-- `Material_Curso_Anterior/`;
-- `OpenFING/` (clases y prácticos resueltos en video);
-- la bibliografía.
-
-**Reglas para los ejercicios:**
-- Cada ejercicio indica su origen exacto: tipo, año, número de ejercicio y archivo (ej. `Examen julio 2024, ej. 3`, `Práctico 08 (2023), ej. 2`, `Stallings 8e, problema 4.5`).
-- Cada solución declara su tipo:
-  - **(a) oficial:** del archivo de solución del curso, con su ruta;
-  - **(b) de OpenFING:** con clase, año y marca de tiempo;
-  - **(c) propia:** elaborada acá, y antes de escribirla se verifica paso a paso.
-- Si una solución propia no se pudo verificar, se marca **no verificada**. Nunca se presenta una solución propia como oficial.
-- Si la solución oficial tiene un error, se conserva, se señala el error y se explica la corrección.
-- Los ejercicios resueltos en OpenFING (marcados "(en OpenFing)" en las letras y listados en `Material_Curso/OpenFING/Practico_2020/README_ejercicios.md`) van SÍ O SÍ en el módulo correspondiente, con su letra, la referencia al video (archivo + marca de tiempo) y la solución en el anexo.
-- Si el ejercicio sale de un libro, se aclara cuando su notación o arquitectura difiere del curso (por ejemplo, x86-64 frente a 8086).
-- Elegir los ejercicios según lo que se toma en el examen. Priorizar los tipos que más se repiten en parciales y exámenes recientes. [indice_por_temas_parciales_examenes.md](Material_Curso/Pruebas_anteriores/indice_por_temas_parciales_examenes.md) muestra qué tipos se repiten.
-
-La guía inicial, las actividades con apoyo decreciente y la síntesis de repaso del piloto v4 se integran en esta estructura sin duplicar explicaciones ni mezclar las soluciones de los ejercicios autónomos con las letras. Ver la plantilla de §5 del marco didáctico.
+## Reparto de modelos
 
 ## Reparto de modelos
 
@@ -85,7 +54,7 @@ La guía inicial, las actividades con apoyo decreciente y la síntesis de repaso
 1. Para preguntas del tipo "dónde está", "qué dice X", "compará Y con Z", delegar la búsqueda al `explorador` y trabajar con su resumen.
 2. Para escribir, leer primero el archivo a editar y las fuentes que cita (con la sesión de origen y el año, según la regla de rigor de `CONTEXTO_DEL_PROYECTO.md`).
 3. No inventar fuentes, páginas, fechas ni clases. Si un dato no está en el material, decirlo.
-4. Para el piloto v4, seguir el flujo de inspección, diagnóstico, planificación, implementación, verificación y auditoría del marco didáctico. Registrar hallazgos, cobertura de objetivos y pruebas realmente ejecutadas.
+4. Para cada documento V5, seguir el flujo de inventario de fuentes, matriz de cobertura, diagnóstico, planificación, implementación, verificación académica/técnica y auditoría del marco V5. Registrar hallazgos, objetivos cubiertos, fuentes no consultadas y pruebas realmente ejecutadas.
 5. Al cerrar un cambio de contenido, actualizar [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md) con la decisión tomada.
 
 ## Convenciones
@@ -94,4 +63,4 @@ La guía inicial, las actividades con apoyo decreciente y la síntesis de repaso
 - Enlaces relativos desde la raíz del repo.
 - No modificar `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/`: es un clon de solo lectura.
 - No tocar los PDF de `Material_Curso/` ni `Bibliografia/`.
-- Los archivos de `Material_Estudio_Personalizado/` se mantienen en correspondencia 1 a 1 con `Material_Curso/Temario/00..15`.
+- `Material_Estudio_Personalizado/` conserva la colección histórica de 16 módulos 00–15; usarla como antecedente y no como segmentación canónica. La nueva colección sigue los 21 documentos de V5. No borrar ni sobrescribir la colección anterior sin autorización expresa.
