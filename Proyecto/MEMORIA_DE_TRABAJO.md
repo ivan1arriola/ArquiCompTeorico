@@ -1,6 +1,6 @@
 # Memoria de Trabajo — Estado del Proyecto
 
-> **Actualización 28/11/2026:** la antigua organización de 16 módulos 00–15 queda como antecedente. La segmentación de trabajo vigente es la colección de 21 documentos definida en V5; ver la sección 9. Las secciones anteriores conservan el registro histórico de decisiones y estados previos.
+> **Actualización 28/11/2026:** la antigua organización de 16 módulos 00–15 queda como antecedente. Por decisión de Iván, el documento 00 de introducción se excluye de la colección V5 de producción; la colección vigente queda en 20 documentos. La producción comienza por 01 Sistemas de Numeración. Ver la sección 9; las secciones anteriores conservan el registro histórico de decisiones y estados previos.
 
 > Consolidación persistente de `MEMORY.md`, `ivan-arqcomp-parcial.md` y las reorganizaciones realizadas entre el **24/11/2026** y el **25/11/2026**.
 
@@ -183,12 +183,11 @@ Se establece una nueva arquitectura documental para preparar el examen del 15/12
 - **Estándar vigente:** [MARCO_DIDACTICO_V5.md](MARCO_DIDACTICO_V5.md).
 - **Segmentación canónica:** [SEGMENTACION_DOCUMENTOS_V5.md](SEGMENTACION_DOCUMENTOS_V5.md).
 - **Diagnóstico de material previo:** [AUDITORIA_RETROSPECTIVA_00_10.md](AUDITORIA_RETROSPECTIVA_00_10.md), limitado a las ediciones antiguas 00–10; no certifica la colección completa.
-- **Colección:** 21 documentos: 00; notas 01–16, 18 y 19; y documentos curriculares especiales X86 (Arquitectura Intel 8086) y SUP (Superescalares). No existe una Nota 17 identificada y no debe inventarse.
-- **Documento 00:** síntesis breve en texto de las primeras dos clases teóricas, sin duplicar el desarrollo completo de 01 Sistemas de Numeración y 02 Códigos y Errores.
+- **Colección vigente:** 20 documentos: notas 01–16, 18 y 19; y documentos curriculares especiales X86 (Arquitectura Intel 8086) y SUP (Superescalares). El documento 00 de introducción queda fuera de producción. No existe una Nota 17 identificada y no debe inventarse.
 - **Formato de entrega:** un documento integral por tema, con fuente editable canónica y un PDF. No se generan tres PDF separados Aprender/Construir/Practicar; teoría, procedimientos, práctica y soluciones se integran en el mismo documento.
 - **Fuentes:** Notas de Teórico como columna vertebral, con objetivos y programa 2026, aportes docentes/OpenFING de años y modalidades pertinentes, libros, prácticos, talleres, parciales y exámenes, con trazabilidad exacta.
 - **Antecedentes:** la carpeta Material_Estudio_Personalizado conserva los 16 módulos y ediciones anteriores. Se utilizan como cantera de contenido y diagnóstico, no como segmentación canónica ni autoridad por sí solos. No se eliminan ni sobrescriben en esta actualización.
-- **Piloto:** el documento 10 (Máquinas de Estado) valida la estructura integral; el 00 es una pieza breve especial y no sustituye al piloto completo.
-- **Estado de publicación:** los tres documentos V5 y las referencias de navegación se incorporan al repositorio. La producción de los 21 documentos de estudio todavía no está completada; no declarar autosuficiencia de la colección hasta terminar y auditar cada documento.
+- **Piloto:** el documento 10 (Máquinas de Estado) valida la estructura integral. La producción de contenidos comienza por el documento 01 (Sistemas de Numeración), sin alterar la función metodológica del piloto 10.
+- **Estado de publicación:** los tres documentos V5 y las referencias de navegación se incorporan al repositorio. La producción de los 20 documentos de estudio todavía no está completada; no declarar autosuficiencia de la colección hasta terminar y auditar cada documento.
 - **Ubicación de los nuevos PDF y fuentes editables:** queda pendiente definir el destino definitivo antes de iniciar la producción, para no mezclar la colección nueva con los archivos históricos.
 
