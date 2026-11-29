@@ -153,3 +153,11 @@ Las referencias a libros, videos y notas originales se conservan por trazabilida
 ## 9. Revisión de vigencia
 
 Antes de publicar cada documento, comprobar la versión de la nota oficial, objetivos 2026, cronograma y evaluaciones recientes. Si una clase antigua contradice una convención actual, explicar la diferencia y adoptar la convención vigente para el examen. Si una fuente no se pudo consultar, marcar el faltante. No declarar que se revisaron todas las modalidades o años si solo se consultó una parte.
+
+## 10. Documento piloto y secuencia de producción
+
+El **documento 01 — Sistemas de Numeración** sustituye al documento 10 como piloto metodológico de la colección V5. Es el primer documento que se reconstruirá y debe validar el proceso completo de producción: inventario y trazabilidad de fuentes, cobertura de objetivos, integración de aportes docentes y bibliográficos, progresión didáctica, precisión técnica, práctica auténtica, soluciones verificadas, recursos visuales, fuente editable y PDF final.
+
+El documento 01 no será una muestra descartable ni un entregable paralelo: una vez aprobado, será el documento definitivo 01 de la colección. No se inicia la producción de los documentos siguientes hasta que el piloto supere las puertas de aceptación del Marco Didáctico V5.
+
+Después de aprobar el 01, se continúa con los otros 19 documentos en el orden de estudio establecido en esta segmentación. El documento 10 —Máquinas de Estado— deja de ser piloto y se produce en su lugar ordinario dentro de la secuencia.
