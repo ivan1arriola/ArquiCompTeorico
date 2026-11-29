@@ -189,5 +189,11 @@ Se establece una nueva arquitectura documental para preparar el examen del 15/12
 - **Antecedentes:** la carpeta Material_Estudio_Personalizado conserva los 16 módulos y ediciones anteriores. Se utilizan como cantera de contenido y diagnóstico, no como segmentación canónica ni autoridad por sí solos. No se eliminan ni sobrescriben en esta actualización.
 - **Piloto V5 vigente:** el documento 01 (Sistemas de Numeración) sustituye al documento 10 como piloto metodológico único. Es el primer documento que se producirá y, una vez aprobado, será la versión definitiva del documento 01; no es una muestra descartable. No iniciar los otros 19 documentos hasta que supere las puertas de aceptación del Marco Didáctico V5. El documento 10 se producirá en su orden ordinario.
 - **Estado de publicación:** los tres documentos V5 y las referencias de navegación se incorporan al repositorio. La producción de los 20 documentos de estudio todavía no está completada; no declarar autosuficiencia de la colección hasta terminar y auditar cada documento.
-- **Ubicación de los nuevos PDF y fuentes editables:** queda pendiente definir el destino definitivo antes de iniciar la producción, para no mezclar la colección nueva con los archivos históricos.
+- **Ubicación canónica:** `Material_Estudio_V5/`, separada de la colección histórica. El Markdown inicial del documento 01 está publicado en `Material_Estudio_V5/01_Sistemas_de_Numeracion/`; commit `879f7d196a206b16589e31901c26cec617441b61`.
+
+### Aprobación editorial del piloto 01 (28/11/2026)
+
+El usuario aprobó expresamente la edición `01_Sistemas_de_Numeracion_V5_Libro.pdf` (23 páginas A4), después de corregir la portada, contraste, ilustraciones, tablas y presentación de aportes docentes y bibliográficos. La edición Libro constituye la referencia visual para el resto de V5; se conservan los requisitos de §7.1 del Marco Didáctico V5. SHA-256 del PDF aprobado: `eba6097c2f1d80aa07bb7270f084940db9a11c0a406b3b85cd836060c7990408`. Paquete editable `01_Sistemas_de_Numeracion_V5_Libro_Fuentes.zip`, SHA-256 `b5a1e2e4f2c9e174d1ffc0f85d37cd3031b8d7fc226f7b90c0657b12aae7fc40`.
+
+**Estado:** diseño editorial aprobado por el usuario; auditoría académica y técnica integral aún pendiente. La edición revisada del Markdown, los activos vectoriales, el generador Libro y el PDF todavía requieren publicación y lectura de vuelta en GitHub. No confundir esta aprobación editorial con la aprobación completa del piloto ni iniciar los otros documentos sin superar las puertas restantes.
 
