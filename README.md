@@ -34,7 +34,7 @@ Espacio local autónomo y memoria persistente del proyecto de estudio de **Arqui
 
 El estándar vigente es **V5**: una Nota de Teórico oficial se transforma en un documento integral y autosuficiente, con teoría, aportes del docente y de la bibliografía, procedimientos, práctica auténtica, soluciones verificadas y trazabilidad. La colección contiene 20 documentos: notas 01–16, 18 y 19, más X86 y SUP. El documento 00 de introducción queda excluido de producción. No se producen PDF separados Aprender/Construir/Practicar.
 
-El marco V4 y los módulos anteriores se conservan como antecedentes históricos; no gobiernan la nueva producción cuando contradicen V5. El documento 10 es el piloto completo para validar la estructura antes de producir en masa; la producción de contenidos comienza por el documento 01.
+El marco V4 y los módulos anteriores se conservan como antecedentes históricos; no gobiernan la nueva producción cuando contradicen V5. El documento 01 —Sistemas de Numeración— es el piloto metodológico único y el primer documento de producción. Una vez aprobado, será el documento definitivo 01; recién entonces se continuará con los otros 19 documentos. El documento 10 se produce en su orden ordinario.
 
 Ver [`Proyecto/MARCO_DIDACTICO_V5.md`](Proyecto/MARCO_DIDACTICO_V5.md), [`Proyecto/SEGMENTACION_DOCUMENTOS_V5.md`](Proyecto/SEGMENTACION_DOCUMENTOS_V5.md) y [`Proyecto/AUDITORIA_RETROSPECTIVA_00_10.md`](Proyecto/AUDITORIA_RETROSPECTIVA_00_10.md).
 
