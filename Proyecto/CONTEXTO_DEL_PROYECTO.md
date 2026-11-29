@@ -16,9 +16,10 @@
 4. Diseñar la enseñanza para comprensión profunda, aplicación y resolución autónoma, no para memorización superficial.
 5. Aplicar el [Marco Didáctico V5](MARCO_DIDACTICO_V5.md) como estándar pedagógico y técnico vigente. La [Segmentación Documental V5](SEGMENTACION_DOCUMENTOS_V5.md) determina la unidad y las fronteras de cada documento.
 6. La colección V5 comprende 20 documentos: notas 01–16, 18 y 19, y documentos curriculares especiales X86 y SUP. El documento 00 queda excluido de la producción. Una Nota de Teórico oficial produce un único documento integral.
-7. Cada documento debe poder estudiarse de forma autónoma: integrar explicaciones del docente, OpenFING de los años y modalidades pertinentes, bibliografía, prácticos, talleres, parciales y exámenes. Las referencias externas se conservan para trazabilidad, no para dejar explicaciones esenciales pendientes.
-8. No producir PDF separados Aprender/Construir/Practicar. Las funciones de teoría, procedimientos, práctica y soluciones se integran en un solo documento; cada sección se incluye solo cuando corresponde.
-9. Los materiales previos 00–15 y sus ediciones Aprender/Construir/Practicar se conservan como antecedentes. No determinan la segmentación V5 ni se sobrescriben sin autorización.
+7. El documento 01 —Sistemas de Numeración— sustituye al 10 como piloto metodológico V5. Es el primer documento a producir y, una vez aprobado, será el documento definitivo 01. No comenzar los otros 19 hasta que supere las puertas de aceptación. El documento 10 se desarrollará en su orden ordinario.
+8. Cada documento debe poder estudiarse de forma autónoma: integrar explicaciones del docente, OpenFING de los años y modalidades pertinentes, bibliografía, prácticos, talleres, parciales y exámenes. Las referencias externas se conservan para trazabilidad, no para dejar explicaciones esenciales pendientes.
+9. No producir PDF separados Aprender/Construir/Practicar. Las funciones de teoría, procedimientos, práctica y soluciones se integran en un solo documento; cada sección se incluye solo cuando corresponde.
+10. Los materiales previos 00–15 y sus ediciones Aprender/Construir/Practicar se conservan como antecedentes. No determinan la segmentación V5 ni se sobrescriben sin autorización.
 
 ## 3. Convenciones editoriales vigentes
 
