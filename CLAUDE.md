@@ -27,6 +27,10 @@ Preparar el **examen del curso del 15/12/2026**. El resultado buscado es una col
 - Material no oficial y documentos personalizados anteriores: sirven como antecedentes, alertas o cantera, nunca como autoridad independiente. Las guías Guia_Segundo_Parcial_2026 están identificadas como falibles y no son fuente de contenido.
 - Si un libro o una clase antigua contradice la nota o el criterio vigente del curso, registrar la discrepancia y justificar qué convención se adopta. No resolver contradicciones en silencio.
 
+## Estándar editorial aprobado
+
+- Aplicar el estilo Libro del piloto 01, aprobado por el usuario el 28/11/2026, conforme a §7.1 de `Proyecto/MARCO_DIDACTICO_V5.md`. Portada independiente, jerarquía tipográfica de libro, tablas completas por página, diagramas vectoriales en vez de texto plano, figuras con sus pies inseparables, aportes docentes y bibliográficos claramente identificados, navegación y revisión de todas las páginas. Conservar la identidad visual entre temas. La aprobación visual no equivale a auditoría académica ni autoriza producción masiva antes de completar las puertas de aceptación.
+
 ## Estructura del documento integral
 
 - Un solo documento por tema: una fuente editable, un PDF integral y los activos necesarios para reproducir diagramas, tablas y código. La explicación, los procedimientos, la práctica y las soluciones viven dentro del mismo documento.
