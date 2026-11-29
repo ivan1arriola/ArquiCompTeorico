@@ -224,6 +224,8 @@ Estados: `inventariado`, `fuentes_en_revision`, `redactado`, `verificado_tecnica
 
 ## 11. Documento piloto y adopción
 
-El documento 10 (Máquinas de Estado) es el piloto completo de la nueva estructura porque permite evaluar teoría, modelos, diagramas, procedimientos, ejercicios y soluciones. Si el piloto necesita validar el tratamiento de la CPU, el 14 puede ser una segunda prueba técnica. El documento 00 queda fuera del alcance de producción.
+El **documento 01 — Sistemas de Numeración** es el piloto metodológico único de la colección V5 y el primer documento que se produce. Debe validar el proceso integral: relevamiento y trazabilidad de fuentes, cobertura curricular, progresión didáctica, integración de aportes docentes y bibliográficos, precisión técnica, ejercicios auténticos, soluciones verificadas, diseño visual, fuente editable y PDF final.
 
-Una vez aprobado el formato, reconstruir los 20 documentos uno a uno siguiendo el orden de estudio definido en `SEGMENTACION_DOCUMENTOS_V5.md`. No iniciar la producción masiva antes de validar el piloto y no mantener instrucciones contradictorias en `CLAUDE.md`, `CONTEXTO_DEL_PROYECTO.md`, `GLOSARIO.md` o `PLAN_DE_ESTUDIO.md`.
+El piloto 01 es también el documento definitivo 01 de la colección; no se crea una muestra descartable ni una edición paralela. No iniciar la producción de los otros 19 documentos hasta que el 01 supere todas las puertas de aceptación de este marco. Una vez aprobado, continuar en el orden de estudio definido en `SEGMENTACION_DOCUMENTOS_V5.md`. El documento 10 —Máquinas de Estado— deja de ser piloto y se produce en su lugar ordinario. El documento 00 queda fuera del alcance de producción.
+
+No mantener instrucciones contradictorias en `CLAUDE.md`, `CONTEXTO_DEL_PROYECTO.md`, `GLOSARIO.md` o `PLAN_DE_ESTUDIO.md`.
