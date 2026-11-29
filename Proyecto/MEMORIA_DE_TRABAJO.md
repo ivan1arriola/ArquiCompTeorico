@@ -1,6 +1,6 @@
 # Memoria de Trabajo — Estado del Proyecto
 
-> **Actualización 28/11/2026:** la antigua organización de 16 módulos 00–15 queda como antecedente. Por decisión de Iván, el documento 00 de introducción se excluye de la colección V5 de producción; la colección vigente queda en 20 documentos. La producción comienza por 01 Sistemas de Numeración. Ver la sección 9; las secciones anteriores conservan el registro histórico de decisiones y estados previos.
+> **Actualización 28/11/2026:** la antigua organización de 16 módulos 00–15 queda como antecedente. Por decisión de Iván, el documento 00 de introducción se excluye de la colección V5 de producción; la colección vigente queda en 20 documentos. El documento 01 —Sistemas de Numeración— sustituye al 10 como piloto metodológico único y primer documento de producción; una vez aprobado será el documento definitivo 01. El documento 10 se producirá en su orden ordinario. Ver la sección 9; las secciones anteriores conservan el registro histórico de decisiones y estados previos.
 
 > Consolidación persistente de `MEMORY.md`, `ivan-arqcomp-parcial.md` y las reorganizaciones realizadas entre el **24/11/2026** y el **25/11/2026**.
 
@@ -187,7 +187,7 @@ Se establece una nueva arquitectura documental para preparar el examen del 15/12
 - **Formato de entrega:** un documento integral por tema, con fuente editable canónica y un PDF. No se generan tres PDF separados Aprender/Construir/Practicar; teoría, procedimientos, práctica y soluciones se integran en el mismo documento.
 - **Fuentes:** Notas de Teórico como columna vertebral, con objetivos y programa 2026, aportes docentes/OpenFING de años y modalidades pertinentes, libros, prácticos, talleres, parciales y exámenes, con trazabilidad exacta.
 - **Antecedentes:** la carpeta Material_Estudio_Personalizado conserva los 16 módulos y ediciones anteriores. Se utilizan como cantera de contenido y diagnóstico, no como segmentación canónica ni autoridad por sí solos. No se eliminan ni sobrescriben en esta actualización.
-- **Piloto:** el documento 10 (Máquinas de Estado) valida la estructura integral. La producción de contenidos comienza por el documento 01 (Sistemas de Numeración), sin alterar la función metodológica del piloto 10.
+- **Piloto V5 vigente:** el documento 01 (Sistemas de Numeración) sustituye al documento 10 como piloto metodológico único. Es el primer documento que se producirá y, una vez aprobado, será la versión definitiva del documento 01; no es una muestra descartable. No iniciar los otros 19 documentos hasta que supere las puertas de aceptación del Marco Didáctico V5. El documento 10 se producirá en su orden ordinario.
 - **Estado de publicación:** los tres documentos V5 y las referencias de navegación se incorporan al repositorio. La producción de los 20 documentos de estudio todavía no está completada; no declarar autosuficiencia de la colección hasta terminar y auditar cada documento.
 - **Ubicación de los nuevos PDF y fuentes editables:** queda pendiente definir el destino definitivo antes de iniciar la producción, para no mezclar la colección nueva con los archivos históricos.
 
