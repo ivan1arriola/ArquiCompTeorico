@@ -159,6 +159,18 @@ Gramática mínima:
 
 No presentar un diagrama abstracto como circuito implementable. No dibujar compuertas mediante cajas arbitrarias si se requiere simbología lógica. Cotejar las figuras originales; la extracción textual de un PDF no basta para certificar un diagrama.
 
+### 7.1. Identidad editorial aprobada (28/11/2026)
+
+La edición **Libro** del documento 01, de 23 páginas A4, fue aprobada visualmente por el usuario. Es la referencia editorial para toda la colección V5, no una aprobación académica automática.
+
+- Portada independiente, sin cabecera ni pie, con identificación de la asignatura e institución, número de documento, título dominante, subtítulo, una figura conceptual pertinente y ficha discreta. Evitar estética de interfaz web, tarjetas innecesarias, superposiciones y contraste insuficiente.
+- Interior de libro universitario: Noto Sans 10,8 pt, interlineado 1,52; Lato para títulos, numeración y navegación. Márgenes A4 de 19 mm laterales y superior, 20 mm inferior. Paleta sobria: tinta #143946, acento #176875, gris #52636a y ocre #996b29 para aportes bibliográficos. Adaptar la portada y los diagramas a cada tema, manteniendo la identidad.
+- Contenido navegable en dos columnas cuando resulte legible, marcadores PDF, cabeceras corrientes y folios; títulos de sección numerados y jerarquía consistente.
+- Ninguna tabla debe dividirse por un salto de página. Si una tabla excede la altura disponible de una página completa, rediseñarla en tablas autónomas con encabezados y alcance explícitos, sin reducir la letra hasta volverla ilegible.
+- Los diagramas se entregan como activos vectoriales verificables, no como esquemas de caracteres en texto plano. Las figuras y sus pies permanecen juntas y próximas a su explicación.
+- Aportes docentes y bibliográficos sustantivos, integrados en el desarrollo y destacados mediante etiquetas inequívocas, con año/clase/tiempo o edición/página y referencia exacta al final. No repetir rótulos ni limitarse a mencionar una fuente.
+- Revisar todas las páginas renderizadas, incluida la portada, y comprobar tablas completas, ausencia de superposiciones, contraste, enlaces y figuras antes de declarar aprobación visual. La aprobación del estilo no sustituye las demás puertas de aceptación.
+
 ## 8. Verificación académica y técnica
 
 Cada afirmación importante debe poder rastrearse a una fuente o derivación. Las comprobaciones deben corresponder al objeto que dicen verificar:
