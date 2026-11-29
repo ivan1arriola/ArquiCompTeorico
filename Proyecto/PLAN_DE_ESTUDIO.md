@@ -64,6 +64,8 @@ La secuencia de estudio, los identificadores, los nombres, las fuentes principal
 
 El orden de estudio respeta el cronograma 2026. Se conservan los identificadores oficiales aunque 19 se estudie antes que 18. X86 y SUP son documentos curriculares especiales, no números de Nota de Teórico.
 
+**Secuencia de producción editorial:** el documento 01 —Sistemas de Numeración— es el piloto metodológico único. Se produce y audita primero; solo después de su aprobación se continúa con los otros 19 documentos. El documento 10 no es piloto y se desarrollará en su posición ordinaria.
+
 
 
 ### Método para cada sesión
