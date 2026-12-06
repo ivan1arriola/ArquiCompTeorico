@@ -1,14 +1,16 @@
 # Capítulo 06 · Memorias ROM {#cap-06}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_06_Memorias_ROM_2026_v5
 
 Origen: Material_Curso/Temario/06_Memorias/Notas_06_Memorias_ROM_2026_v5.pdf (blob 2a8b2c1b2fc6c26be68025cbe36d2682956ffda7).
 
-### Página PDF 1
+### Página PDF 1 {#nota-06-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-06-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -68,6 +72,8 @@ Características
 
 La tabla de verdad de un circuito ROM está formado por 2m filas y m+n columnas:
 
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](diagramas/06-n01-p002-visual-03.png)
+
 | Entradas |  |  |  |  |  |  | Salidas |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Am-1 | Am-2 | Am-3 | …. | …. | A2 | A1 |  | A0 | Dn-1 | Dn-2 | … | D1 | D0 |
@@ -81,6 +87,126 @@ La tabla de verdad de un circuito ROM está formado por 2m filas y m+n columnas:
 | 1 | 1 | 1 | …. | …. | 1 | 1 |  | 1 | 1 | 1 | …. | 1 | 1 |
 
 [Datos CSV](tablas/06-n01-p002-tabla-01.csv)
+
+Entradas
+Salidas
+Am-1
+Am-2
+Am-3
+….
+….
+A2
+A1
+A0
+Dn-1
+Dn-2
+…
+D1
+D0
+0
+0
+0
+….
+….
+0
+0
+0
+0
+0
+….
+0
+0
+0
+0
+0
+….
+….
+0
+0
+1
+1
+0
+….
+1
+0
+0
+0
+0
+….
+….
+0
+1
+0
+0
+0
+….
+0
+0
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+….
+1
+1
+1
+….
+….
+1
+0
+1
+1
+1
+….
+1
+1
+1
+1
+1
+….
+….
+1
+1
+0
+0
+1
+….
+0
+1
+1
+1
+1
+….
+….
+1
+1
+1
+1
+1
+….
+1
+1
 
 La colección de 0 y 1 que hemos colocado en las columnas de salidas es una 
 cualquiera de las posibles. De hecho podemos representar genéricamente una de las 
@@ -97,7 +223,9 @@ Esta tabla de verdad puede verse como la descripción del contenido de un "array
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-06-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -144,7 +272,9 @@ constantes, por lo que es poco práctico (y poco rentable) tener que producir nu
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-06-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -202,7 +332,9 @@ Esa ventana expone el propio chip de silicio, de forma de poder irradiar
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-06-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -262,7 +394,9 @@ el proceso de borrado y el destello del flash de una cámara de fotos.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-06-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -337,7 +471,9 @@ este mismo capítulo. Por ahora consideremos que son entradas que existen en tod
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-06-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -371,7 +507,9 @@ representado por el diagrama esquemático a continuación:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-06-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -416,7 +554,9 @@ Nota: esta ROM NO provee funcionalidad de OE en la salida y por
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-06-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -463,7 +603,9 @@ descriptos donde las salidas pasan a estado lógico 0.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-06-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -509,7 +651,9 @@ salida está en estado lógico 0 ó 1.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-06-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -545,7 +689,9 @@ de palabras utilizando multiplexores tal como fue presentado en la sección 6.6.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-06-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/06-n01-p012-pagina.jpg)
 
 Arquitectura de Computadoras
  

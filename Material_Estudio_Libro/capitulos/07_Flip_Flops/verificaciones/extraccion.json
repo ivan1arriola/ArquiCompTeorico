@@ -3,7 +3,9 @@
     "fuente": "Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf",
     "pagina_pdf": 1,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/07-n01-p001-pagina.jpg",
+    "texto_original": "Departamento de Arquitectura      Instituto de Computación\n\n               Universidad de la República\n\n                 Montevideo - Uruguay\n\n\n\n\n\n         Notas de Teórico\n\n\n              Flip-Flops\n\n\n\n          Arquitectura de Computadoras\n                         (Versión 5 - 2026)"
   },
   {
     "fuente": "Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf",
@@ -20,7 +22,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/07-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     7     FLIP-FLOPS\n\n      7.1   Introducción\n\n     En este capítulo comenzaremos a analizar los circuitos secuenciales, circuitos\nque, a diferencia de los combinatorios, determinan el valor de sus salidas no solo en función\ndel valor actual de sus entradas sino que también en función de los valores anteriores de las\nmismas.\n\n      Comenzaremos por estudiar un caso particular de circuitos secuenciales: los Flip-\nFlops, para luego introducirnos al diseño de circuitos secuenciales con el caso particular de\nlos circuitos contadores, para finalmente incursionar en el tema de Máquinas de Estado\ncomo herramienta de especificación y síntesis de circuitos secuenciales generales.\n\n      7.2   Flip-Flop\n\n     Como ya se adelantó el Flip-Flop es un caso particular de circuito secuencial y se lo\npuede ver como un \"elemento de memoria\", un circuito que tiene la capacidad de \"recordar\"\nun valor de la entrada previo al actual.\n       Existen distintos tipos de flip-flops como veremos a continuación.\n\n       7.2.1  Flip-Flop R-S Asíncrono\n\n       El Flip-Flop (FF) R-S Asíncrono (también denominado Latch) es un circuito que tiene\nla forma:\n\n\n\n\n\n                                       _\n       Tiene dos salidas que se denominan Q y Q (que anotaremos en adelante Q'), y dos\nentradas R y S (nombres determinados por sus características, que veremos al analizar el\ncomportamiento del circuito).\n      Es sencillo comprobar que si los valores a la entrada son R=1 y S=0, entonces las\nsalidas serán Q=0 y Q'=1. Esto es porque R=1 fuerza la salida del NOR de arriba a 0 y\nentonces ambas entradas del NOR de abajo serán 0 y su salida quedará en 1.\n      Por un razonamiento análogo se puede ver que si R=0 y S=1, entonces las salidas\nserán inversas, Q=1 y Q'=0.\n      Ahora si las entradas son R=0 y S=0, resulta que los valores de las salidas no\nquedan totalmente determinados, ya que tanto Q=0 y Q'=1 como Q=1 y Q'=0 son\ncombinaciones válidas (notar que no son válidas Q=Q', ya sea ambos 0 ó ambos 1, porque\nal ser R=S=0 las salidas quedan obligadas a ser complementarias por la topología del\ncircuito). Para saber cual de las combinaciones de salidas se produce debemos analizar\ncuales eran los valores anteriores de R y S.\n       Si se llega a R=S=0 desde R=1 y S=0 resulta que las salidas serán Q=0 y Q'=1, pero\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              2"
   },
   {
     "fuente": "Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf",
@@ -45,9 +49,21 @@
           310.6000061035156,
           587.9007568359375
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/07-n01-p003-visual-02.png",
+        "bbox": [
+          212.14999389648438,
+          388.30078125,
+          290.29998779296875,
+          461.85076904296875
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/07-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nsi antes las entradas estaban en R=0 y S=1 al pasar a R=S=0 las salidas serán Q=1 y Q'=0.\nEsta propiedad permite afirmar que al pasar sus entradas a 0 el circuito \"recuerda\" cual fue\nla última entrada en 1. Este es el concepto de memoria asociado al hecho que la salida del\ncircuito no depende solamente del valor actual de las entradas sino que también de los\nvalores anteriores.\n\n     Queda por analizar el caso de las entradas R=S=1. En este caso las salidas son\nambas 0 (Q=Q'=0) ya que ambos NORs tienen al menos una entrada en 1. Esto en principio\nno es problema. Pero si analizamos que pasa cuando las entradas dejan de ser ambas 1\nveremos que aparece un problema con el comportamiento del circuito. Si R pasa de 1 a 0,\nmientras S permanece en 1, el circuito pasará a tener salidas Q=1, Q'=0. Si la que pasa a 0\nes la entrada S, entonces las salidas pasan a Q=0, Q'=1. Pero, ¿qué pasa si ambas pasan\nsimultáneamente a 0?. En ese caso el valor de las salidas no quedan determinados, pueden\nser indistintamente Q=1, Q'=0 ó Q=0 y Q'=1 (notar que otra combinación es inválida para la\ntopología del circuito). ¿Cuál de las dos combinaciones posibles será la que adopte el\ncircuito?. En principio no se sabe, se trata de una indeterminación. En la práctica lo que\nsucede es que una de las entradas cambiará antes que la otra (aunque sea por un tiempo\nsumamente pequeño de diferencia), por lo que estaremos en uno de los casos anteriores.\n\n       El problema es que a todos los efectos el comportamiento en este caso sigue siendo\nno determinísta y por tanto  la combinación R=S=1 es \"prohibida\" (se debe evitar su\naparición a la entrada de un latch tipo R-S).\n\n      La tabla de verdad de este circuito se representa de la siguiente forma:\n\n                 R  S                             Qn+1\n                        0  0   Qn\n                        0  1    1\n                        1  0    0\n                        1  1      -\n\n      Por su parte el símbolo que se utiliza para representar el bloque de circuito es:\n\n\n\n\n\n       7.2.2  Flip-Flop R-S Sincrónico\n\n     Uno de los problemas que se presentan al intentar utilizar este tipo de circuitos como\nelementos de memoria es el hecho que las funciones que generan los valores de las\nseñales R y S pueden variar en momentos no deseados y el flip-flop responderá a esos\ncambios según su tabla de verdad.\n\n      Para evitar esta situación se introduce una señal de sincronismo para el circuito (la\nhabilitación ó el reloj) que indicará cuando son válidos los valores de R y S y cualquier otra\nseñal significativa para el circuito completo. Esta entrada de control puede actuar de\ndistintas maneras como veremos más adelante.\n\n       El circuito interno de un flip-flop R-S sincrónico es:\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              3"
   },
   {
     "fuente": "Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf",
@@ -84,7 +100,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/07-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n      Cuando la entrada de control (G en el esquema) está en 1, las entradas R y S\naparecen a la entrada de los NOR, pero si la entrada de control está en 0 entonces las\nentradas asociadas en los NOR serán 0, lo que asegura que las salidas del flip-flop se\nmantendrán incambiadas por más que los valores de R y/o S puedan cambiar.\n\n     En este caso donde las entradas se consideran mientras la entrada de control esté\nen 1, se dice que el sistema trabaja \"por nivel\", ya que lo que interesa es el estado de la\nseñal de control: si vale 1 entonces el resto de las señales serán válidas y si vale 0 no lo\nserán. Esta modalidad de funcionamiento se denomina \"control por compuerta\", \"control por\nhabilitación\" ó \"control por nivel\".\n\n       El otro caso corresponde a un circuito donde lo que interesa es la transición de 0 a 1\nde la entrada de control. En este caso se dice que se trabaja con un \"reloj (clock) por\nflanco\".\n\n      Normalmente en  el curso trabajaremos con  flip-flops R-S que funcionan en  la\nmodalidad \"por nivel\" (habilitación, señal G), mientras que en los restantes flip-flops lo\nhabitual será trabajar con los dispositivos que funcionan en modalidad \"por flanco\" (reloj ó\nclock, señal CLK).\n\n      Los símbolos de este flip-flop son:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              4"
   },
   {
     "fuente": "Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf",
@@ -109,9 +127,21 @@
           465.4499816894531,
           302.60076904296875
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/07-n01-p005-visual-02.png",
+        "bbox": [
+          212.14999389648438,
+          388.4007568359375,
+          269.29998779296875,
+          435.1507568359375
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/07-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n       7.2.3  Flip-Flop D\n\n       Este flip-flop puede verse como una variante del flip-flop R-S, que tiene el siguiente\ncircuito interno (en la modalidad de control por nivel):\n\n\n\n\n\n       Este circuito se comporta como el R-S para cuando sistemáticamente R y S toman\nlos valores opuestos. Es decir que las únicas combinaciones válidas son R=D’=1 y S=D=0 ó\nR=D’=0 y S=D=1.\n\n       Esto lleva a que la tabla de verdad de un flip-flop de este tipo es:\n\n                 D                          Qn+1\n                        0    0\n                        1    1\n\n     Y su ecuación característica es:\n\n                     Qn+1 = Dn\n\n     En otras palabras lo que indica la ecuación característica o su tabla de verdad\nequivalente es que el nuevo valor de la salida Q (identificado con el subíndice n+1)\ncorresponde al valor actual de la entrada D (identificado con el subíndice n). Los subíndices\nen las ecuaciones caracteristicas se interpretan de la siguiente manera, n representa el\ninstante o estado actual, mientras que n+1 representa el instante o estado siguiente,\ncorrespondiente al siguiente evento de sincronización del circuito.\n\n      Para ser más precisos: en el caso de los flip-flops con entrada de control por nivel, el\nnuevo valor de la salida corresponde al valor de la entrada D mientras la señal de control\n(G) está en 1. Mientras la señal de control G está en 0 la salida mantiene el valor de la\nentrada D inmediatamente antes de la transición de 1 a 0 de la entrada G.\n\n     En el caso de los flip-flops con entrada de control por flanco, el nuevo valor de la\nsalida corresponde al valor de la entrada D al momento de la transición de la entrada de\nreloj (CLK) de 0 a 1 (es decir el \"flanco ascendente\"). Este nuevo valor de la salida es\nadoptado inmediatamente después de ocurrido dicho flanco.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              5"
   },
   {
     "fuente": "Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf",
@@ -166,9 +196,21 @@
           319.04998779296875,
           311.25079345703125
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/07-n01-p006-visual-06.png",
+        "bbox": [
+          212.14999389648438,
+          387.9007568359375,
+          269.29998779296875,
+          434.6507568359375
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/07-n01-p006-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n      Los símbolos de este flip-flop son:\n\n\n\n\n\n       7.2.4  Flip-Flop T\n\n       El flip-flop T (Toggle) tiene el siguiente símbolo:\n\n\n\n\n\n       y la siguiente ecuación característica:\n\n                       Qn+1 = QnTn' + Qn' Tn\n\n      que corresponde a la siguiente tabla de verdad reducida:\n\n                    T                          Qn+1\n                        0   Qn\n                        1   Q'n\n\n       Notar que tanto la tabla como la ecuación describen un circuito que o bien mantiene\nsu salida incambiada en el tiempo (cuando T = 0) o bien la invierte en cada flanco\n(ascendente) de su entrada de control (cuando T = 1).\n\n       7.2.5  Flip-Flop J-K\n\n       Este flip-flop busca resolver definitivamente el problema del flip-flop R-S. Consiste en\ndos flip-flops R-S sincrónicos por nivel conectados en \"cascada\" y realimentados de la\nsiguiente manera:\n\n\n\n\n\n      Analicemos el comportamiento de este circuito para deducir tabla de verdad y su\necuación característica.\n      Lo primero a resaltar del circuito es que la entrada de habilitación del segundo FF es\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              6"
   },
   {
     "fuente": "Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf",
@@ -183,9 +225,21 @@
           315.875,
           741.30078125
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/07-n01-p007-visual-01.png",
+        "bbox": [
+          212.14999389648438,
+          616.80078125,
+          316.29998779296875,
+          741.6507568359375
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/07-n01-p007-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nnegada respecto al primero. Esto implica que las entradas al segundo FF no cambiarán\nmientras su entrada de control esté en 1, ya que son las salidas del primer FF cuya entrada\nde habilitación está, por consiguiente, en 0.\n\n     Veamos ahora el comportamiento de las distintas combinaciones de valores de las\nentradas J y K.\n\n       Si las entradas J y K están ambas en 0 el primer FF tendrá sus entradas R y S en 0.\nEsto significa que dicho FF mantendrá sus salidas incambiadas. Por tanto las entradas al\nsegundo FF se mantendrán o bien en R = 0, S = 1 ó bien en R = 1, S = 0, forzando en\nambos casos  la salida a un valor determinado y que, por tanto, también permanece\nincambiado.\n\n       Si la entrada J está en 0 y la entrada K está en 1 resulta que la entrada R del primer\nFF está en 0 y la entrada S coincide con el valor de la salida Q del segundo FF. Notar que\nesto produce el siguiente efecto: si Q (segundo FF) = 0, entonces S (primer FF) = 0 y por\ntanto se mantiene el valor y nada cambia por lo que Q (segundo FF) queda en 0. Pero si Q\n(segundo FF) = 1, entonces S (primer FF) = 1, lo que provoca que Q (primer FF) pase a 1 y\nesto represente un 1 en la entrada R (segundo FF) lo que lleva la salida Q (segundo FF) a\n0.\n\n      Ahora si suponemos J en 1 y K en 0, resulta que la entrada S del primer FF está en\n0 y la entrada R coincide con el valor de la salida Q' (Q negada) del segundo FF. Esto\nproduce el siguiente efecto: si Q (segundo FF) = 1 entonces Q' (segundo FF) = 0 y por tanto\nR (primer FF) = 0 y entonces se mantienen todos los valores. Pero si Q (segundo FF) = 0\nentonces Q' (segundo FF) = 1 y por tanto la entrada R (primer FF) queda en 1 provocando\nun \"Reset\" que lleva Q (primer FF) a 0, Q' (primer FF) a 1 y como consecuencia la salida Q\n(segundo FF) pasará a 1.\n\n       Finalmente si consideramos el caso J = K = 1 resulta que las entradas R y S del\nprimer FF serán coincidentes con Q' y Q del segundo FF. Notar que esto implica que R y S\ndel primer FF son opuestas y, por tanto, tampoco en este caso pueden llegar a adoptar la\ncombinación prohibida de ambos valores en 1. Si Q (segundo FF) = 0, con lo que Q'\n(segundo FF) = 1, resulta R (primer FF) = 1 y S (primer FF) = 0 por lo que la salida Q\n(primer FF) pasa a 0, lo que hace que las entradas R y S del segundo FF queden en R = 0,\nS = 1 y esto produce que Q (segundo FF) pase a 1. Si por el contrario Q (segundo FF) = 1,\ny por tanto Q' (segundo FF) = 0, resulta R (primer FF) = 0 y S (primer FF) = 1 y esto lleva Q\n(primer FF) a 1, lo que a su vez implica R (segundo FF) = 1 y S (segundo FF) = 0, que\ntermina generando una salida Q (segundo FF) = 0. Por tanto el efecto neto cuando J = K = 1\nes que el flip-flop complementa su salida.\n\n       Si escribimos todas estas relaciones en una tabla de verdad resulta:\n\n                         J K  Qn  Qn+1\n                        0  0   0    0\n                        0  0   1    1\n                        0  1   0    0\n                        0  1   1    0\n                        1  0   0    1\n                        1  0   1    1\n                        1  1   0    1\n                        1  1   1    0\n       Si minimizamos Qn+1 queda:\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              7"
   },
   {
     "fuente": "Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf",
@@ -230,9 +284,21 @@
           393.04998779296875,
           131.35076904296875
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/07-n01-p008-visual-03.png",
+        "bbox": [
+          212.14999389648438,
+          233.70074462890625,
+          298.3999938964844,
+          304.95074462890625
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/07-n01-p008-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n                       Qn \\JK 00 01 11 10\n                          0           1  1\n                          1    1         1\n\n      Por lo que la ecuación característica del flip-flop J-K es:\n\n                           Qn+1 = J n Q'n + Kn'Qn\n\n       Así mismo se puede escribir su tabla de verdad en forma reducida de la siguiente\nforma:\n\n                         J K   Qn+1\n                        0  0   Qn\n                        0  1    0\n                        1  0    1\n                        1  1    Q'n\n\n      Notemos que en este caso el funcionamiento del flip-flop respecto a su entrada de\ncontrol es siempre del tipo \"sincrónico por flanco\", ya que por más que CLK esté en 1 y las\nentradas cambien, las salidas no acompañan ese cambio. Las salidas sólo responden al\nvalor de las entradas al momento del flanco descendente de la entrada de control (cuando\npasa de 1 a 0, en realidad el valor existente inmediatamente antes de iniciar el cambio). Si\nquisiéramos tener un flip-flop J-K con control por flanco ascendente (transición de 0 a 1 de\nla entrada de reloj) bastaría con agregar una compuerta NOT a la entrada CLK).\n\n       El símbolo de este flip-flop es:\n\n\n\n\n\n       El flip-flop J-K es denominado muchas veces el flip-flop universal, ya que con él se\npueden \"emular\" los demás flip-flops:\n\n       R-S: si hacemos J = S y K = R resulta un R-S con la ventaja de aceptar la\n          combinación R=S = 1.\n       D: si hacemos K' = J = D, se comporta como un D (verificarlo en la tabla de\n          verdad reducida)\n       T: si hacemos K = J = T, se comporta como un T\n\n       7.2.6  Entradas asíncronas Set y Clear\n\n     Las implementaciones prácticas de los flip-flops sincrónicos con activación por flanco\nusualmente disponen de dos entradas de control adicionales las cuales actúan en forma\nasíncrona (actúan por nivel) y sirven para poner a 1 (Set ó Preset) ó a 0 (Clear) el circuito\nindependientemente de la señal de reloj.\n\n     Los símbolos de estos flip-flops con entradas asíncronas son:\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              8"
   },
   {
     "fuente": "Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf",
@@ -269,6 +335,8 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/07-n01-p009-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n       7.2.7  Entrada de Clock Enable\n\n     Especialmente para el caso de los flip-flops D usados como \"bits de memoria\" surge el\nproblema de cómo almacenar en el FF solamente cuando interesa y no cada vez que el\nreloj genera un flanco, ya que normalmente se usa un reloj de onda cuadrada que cambia\nconstantemente.\n\n    Una solución posible sería hacer un AND a la entrada de CLK del FF entre el reloj del\nsistema y una señal de activación que pase a \"alto\" cuando interesa escribir el valor en el\nflip-flop. Esto potencialmente genera problemas de falsos pulso de reloj aplicados al flip-flop\nsi esta señal de activación no está perfectamente sincronizada con el reloj general. Para ello\nalgunos flip-flops implementan una entrada adicional llamada Clock Enable, que funciona\ncomo un habilitador de la señal del clock hacia dentro del flip-flop, aunque en realidad la\nimplementación interna más común está esquematizada por el circuito:\n\n\n\n\n\nLos símbolos que se utilizan para este tipo de flip-flops son:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              9"
   }
 ]

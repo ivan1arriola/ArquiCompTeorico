@@ -1,14 +1,16 @@
 # Capítulo 13 · Arquitectura Von Neumann {#cap-13}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_13_Arquitectura_Von_Neumann_2025_v4.3a
 
 Origen: Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf (blob 58b129435aac723753ed677c5d32b15f2a5a1a38).
 
-### Página PDF 1
+### Página PDF 1 {#nota-13-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/13-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-13-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/13-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -102,7 +106,9 @@ de datos, de dirección y de control.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-13-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/13-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -179,7 +185,9 @@ almacenamiento de direcciones de operandos).
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-13-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/13-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -250,7 +258,9 @@ la instrucción, otros indican los operandos a utilizar y sus direcciones, así 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-13-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/13-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -321,7 +331,9 @@ Inmediato: en este modo en la instrucción se encuentra el propio operando (su
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-13-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/13-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -398,7 +410,9 @@ instrucciones:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-13-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/13-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  

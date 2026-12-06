@@ -3,7 +3,9 @@
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
     "pagina_pdf": 1,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p001-pagina.jpg",
+    "texto_original": "Departamento de Arquitectura         Instituto de Computación\n\n                 Universidad de la República\n\n                  Montevideo - Uruguay\n\n\n\n\n\n         Notas de Teórico\n\n\n        Circuitos Combinatorios\n\n\n\n           Arquitectura de Computadoras\n                          (Versión 5 - 2026)"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -50,7 +52,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n     5    CIRCUITOS COMBINATORIOS\n\n      5.1   Introducción\n\n     En este capítulo presentaremos los elementos básicos para la implementación en\nhardware de las funciones lógicas y ejemplos de cómo se pueden sintetizar funciones más\ncomplejas en base a operaciones más simples disponibles como \"bloques\".\n\n     En general trabajaremos con los \"Circuitos Combinatorios\", que los definimos como\naquellos cuya salida está determinada, en todo instante, por el valor actual de sus entradas.\n\n      Antes de presentar la forma de representar las funciones lógicas básicas, veremos\nbrevemente como se implementan las mismas en términos electrónicos.\n\n      5.2   Transistores\n\n     Ya dijimos que el Modelo Circuital del Álgebra de Boole permite la construcción\nmediante \"llaves eléctricas\" de un álgebra isomórfica con el Modelo Binario. Para ello\nnecesitamos que estas llaves puedan ser controladas (es decir accionadas) por los valores\nque adoptan las variables (que en el modelo están representados por 0 = no circula\ncorriente y 1 = circula corriente).\n\n      Para ello el primer mecanismo que se usó (de hecho en la computadora MARK I en\nla década del 40) fue el relé (llave electromagnética). El diagrama de un dispositivo de estas\ncaracterísticas es:\n\n                                               I\n                 i\n\n\n\n\n\n       Al circular una corriente i por el circuito de la izquierda, la bobina genera un campo\nelectromagnético que acciona el interruptor, el cuál permite el pasaje de la corriente I por el\ncircuito de la derecha. Este esquema corresponde a un relé \"normalmente abierto\". Existen\ntambién los relés \"normalmente cerrados\", en los cuales el mecanismo electromagnético\nfunciona a la inversa: la inducción de la bobina provoca la apertura del interruptor.\n\n\n\n\n\n                   Relé con llave abierta       Relé con llave cerrada\n\n       Si en un sistema con relés tomamos el estado \"circula corriente\" como 1 y \"no circula\ncorriente\" como 0, es directo observar que un relé normalmente cerrado implementa la\nfunción NOT.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              2"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -107,7 +111,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     En ese modelo también es sencillo de observar que el siguiente circuito implementa\nla función AND entre dos corrientes ia e ib:\n                                           I                   ia\n\n\n\n\n\n                   ib\n\n\n\n\n      Los relés fueron luego reemplazados por las válvulas de vacío. Estos dispositivos\nfueron los primeros completamente electrónicos utilizados en una computadora: la ENIAC.\n\n\n\n\n\n          Tomado de Virtual Valve Museum                  Tomado de Wikipedia\n          (http://en.wikipedia.org/wiki/Image:Triode.jpg)\n\n     En el caso de la válvula de vacío tipo \"Triodo\" (como la mostrada en el diagrama) la\ndiferencia de potencial entre la \"rejilla\" y el \"cátodo\" controlan el pasaje de electrones entre\nel \"ánodo\" y el \"cátodo\", con lo cual el triodo es una llave controlada por diferencia de\npotencial (ó \"tensión\", ó \"voltaje\").\n\n     A fines de la década del 50 se inventa el transistor, el cuál, con algunas variantes, es\nel que se utiliza hasta ahora y que ha permitido alcanzar densidades de miles de millones\nde unidades por centímetro cuadrado.\n\n\n\n\n\n                          Distintos encapsulados de transistores (Tomado de Wikipedia)\n                             (http://es.wikipedia.org/wiki/Imagen:Transistor-photo.jpg)\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              3"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -154,13 +160,17 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       El funcionamiento de un transistor bipolar aplicado a la lógica digital es básicamente\nel de una llave electrónica muy similar a un relé.\n\n                                  C\n                          B\n                                           I\n                     i\n                                  E\n\n\n      Los transistores se pueden definir, en principio, como \"amplificadores de corriente\"\nya que al circular una corriente i entre la base (B) y el emisor (E) del transistor se produce\nla circulación de una corriente I entre el colector (C) y el emisor (E), cumpliendo la relación:\n\n                        I = hFE * i\n\n       siendo hFE una constante típica de cada modelo de transistor. Esta relación de\nproporcionalidad es válida en el denominado modo de funcionamiento \"lineal\" y es utilizada\npor ejemplo en los dispositivos que trabajan con señales analógicas, como equipos de\naudio, televisores, etc. El funcionamiento en modo  \"lineal\" depende, básicamente, del\ncircuito donde el transistor se coloca.\n       Sin embargo en las aplicaciones de lógica digital a los transistores se los hace\ntrabajar en el modo de funcionamiento \"saturación\", donde la corriente I alcanza su valor\nmáximo (determinado por otros parámetros del circuito).\n      Por otra parte, y al igual que en las aplicaciones analógicas, la magnitud eléctrica\nque se considera es la diferencia de potencial (ΔV) eléctrico (o \"voltaje\") en lugar de la\ncorriente. Dada la conocida relación entre diferencia de potencial y corriente eléctrica dada\npor la Ley de Ohm:\n\n                        ΔV = R * I\n\n     Como muchas veces se consideran las diferencias de potencial con respecto a una\nreferencia común (denominada \"tierra lógica\") es que se aplica la relación anterior en la\nforma:\n\n                         V = R * I\n\n      Entonces veamos como queda el transistor cuando agregamos resistencias en su\nbase y en su colector:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              4"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
     "pagina_pdf": 5,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       El modo de funcionamiento de saturación se alcanza cuando  el  valor de Ve\n(diferencia de potencial o voltaje de entrada) es tal que la corriente entre base y emisor (I BE)\ngenera una corriente entre colector y emisor  (ICE)  tal que la caída de potencial en la\nresistencia RC colocada entre  el colector y  la fuente de alimentación coincide con  la\ndiferencia de potencial de ésta. Esto equivale a decir que la diferencia de potencial entre\ncolector y emisor es 0. En realidad en la práctica dicha diferencia nunca puede llegar a ser\nmenor que un cierto valor denominado \"voltaje de saturación colector emisor\" (VCEsat), por lo\nque la condición de saturación se da cuando se cumple la relación:\n\n                     VCC - VCEsat = RC * hFE * IBE\n\n       El valor de VCEsat es aproximadamente 0,2 Volts, pero a los efectos se toma como 0.\n\n      Por su lado la corriente IBE circula cuando Ve > VBE siendo VBE una diferencia de\npotencial que se produce entre base y emisor de un transistor y cuyo valor un parámetro\ncaracterístico de los mismos y vale aproximadamente 0,6 Volts. Por ley de Ohm la corriente\nde base cumple:\n\n                         Ve - VBE = RB * IBE\n\n      despejando IBE y sustituyendo resulta:\n\n              VCC - VCEsat = RC * hFE * (Ve - VBE) / RB\n\n     En definitiva si se eligen correctamente los valores de las resistencias de base y\ncolector para que el sistema funcione en saturación para cuando el valor de la entrada sea\nVe = VCC se cumplirá que:\n                           si Ve = VCC entonces Vs = 0\n\n      Por otra parte si no circula corriente entre base y emisor tampoco circulará corriente\nentre colector y emisor. Esto significa que no circulará corriente por la resistencia de\ncolector y, de acuerdo a la ley de Ohm, no habrá entonces caída de potencial entre los\nextremos de la misma, por lo que se cumplirá que:\n\n                           si Ve = 0 entonces Vs = VCC\n\n       Si consideramos que el voltaje 0 corresponde a un 0 lógico y el voltaje igual al de la\nfuente VCC corresponde a un 1 entonces vemos que el circuito anterior implementa la\noperación NOT.\n\n      5.3   Lógicas\n\n       5.3.1  Lógica RTL\n\n     En base a las ideas manejadas en el circuito del NOT hecho en base a un transistor\ny resistencias se pueden construir las demás conectivas binarias. En particular dado que el\nNOR es un operador lógicamente completo alcanza con mostrar como se puede construir\ncon transistores y resistencias para poder afirmar que es posible construir cualquier función\nlógica binaria de esta forma.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              5"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -177,7 +187,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p006-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n      La construcción de funciones lógicas con esta técnica, empleando transistores y\nresistencias, se denomina RTL (Resistor Transistor Logic). Veamos el siguiente circuito en\nRTL:\n\n\n\n\n\n      La conducción de cualquiera de los dos transistores provocará que la caída de\npotencial en la resistencia de colector lleve el voltaje de salida a 0. Es simple de verificar\nque el circuito cumple que:\n\n                           si Va = 0 y Vb = 0 entonces Vs = VCC\n                           si Va = 0 y Vb = VCC entonces Vs = 0\n                           si Va = VCC y Vb = 0 entonces Vs = 0\n                           si Va = VCC y Vb = VCC entonces Vs = 0\n\n      Dicho comportamiento en voltajes equivale a la tabla de verdad del NOR. Por tanto\nhemos logrado mostrar que es posible construir cualquier función lógica en base a un\ndiseño RTL.\n\n       5.3.2  Lógica TTL\n\n     En la práctica la lógica RTL no se usa porque la utilización de las resistencias en la\nforma que aparecen en el circuito genera una disipación de calor muy grande (la energía\ndisipada por una resistencia es proporcional al valor de ésta y al cuadrado de la corriente\nque circula por ella de acuerdo a la Ley de Joule).\n\n      Para mejorar la situación se busca agregar transistores de forma de  utilizar la\ncapacidad de amplificar corriente que poseen para disminuir la corriente circulante por las\nresistencias.  Esta  técnica  si  bien  sigue  empleando  resistencias,  tiene  una  fuerte\ndependencia de los transistores para lograr su cometido por lo que se denomina tecnología\nTTL (Transistor Transistor Logic).\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              6"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -194,7 +206,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p007-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       El circuito del NOR queda de la siguiente manera en TTL:\n\n\n\n\n\n                     Tomado de la Hoja de Datos de SN7402 de Texas Instruments\n\n      La más famosa  familia de  circuitos integrados construidos con lógica TTL se\nidentificó con números de cuatro ó cinco dígitos que comienzan con 74.\n       Ejemplos:\n            7400 -> circuito integrado con 4 circuitos NAND de dos entradas\n            7402 -> circuito integrado con 4 circuitos NOR de dos entradas\n            7406 -> circuito integrado con 6 circuitos NOT\n            7408 -> circuito integrado con 4 circuitos AND de dos entradas\n            7432 -> circuito integrado con 4 circuitos OR de dos entradas\n            74193 -> circuito contador sincrónico de 4 bits\n\n       5.3.3  Lógicas TTL S/LS/ALS\n\n     Uno de los problemas de la lógica TTL sigue siendo el relativo alto consumo de\nenergía y su relativa baja performance en alta frecuencia. Esto se mejoró con la utilización\nde transistores de mejores prestaciones, denominados Schottky (en honor a su inventor).\nEsto dio lugar a variantes de la familia 74, conocidas como 74S, 74LS y 74ALS. Las letras\nadicionales significan:\n      S = Schottky\n       LS = Low power Schottky\n       ALS = Advanced Low power Schottky\n\n       5.3.4  Tecnología CMOS\n\n      La tecnología Schottky no modificó  el hecho que siguieran siendo transistores\nbipolares, los cuales tienen una característica inherente de consumir energía aún cuando\nestán en reposo (sus corrientes de \"fuga\" son relativamente elevadas). También el hecho de\nposeer una resistencia interna equivalente cuando está en modo conducción genera una\ndisipación de calor alta dependiendo del estado de la salida (es decir cuando conducen no\nson un conductor perfecto y presentan una resistencia significativa al pasaje de corriente).\n      Por eso luego de algunas décadas de predominancia de este tipo de transistores en\nlos circuitos integrados, los mismos fueron reemplazados por transistores FET (Field Effect\nTransistor)  construidos en base a  tecnología CMOS  (Complementary  Metal  Oxide\nSemiconductor).\n      Los  transistores  construidos  con  esta  tecnología  tienen  corrientes  de  fuga\nprácticamente nulas por lo que su consumo es despreciable en reposo, y por la forma que\nse construyen los circuitos con ellos sólo disipan energía cuando conmutan (sus salidas\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              7"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -231,7 +245,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p008-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\npasan de un valor a otro respondiendo al cambio de sus entradas). Por otro lado su\nresistencia interna es prácticamente nula en modo de conducción. La desventaja inicial que\ntenían de mala respuesta a cambios rápidos de sus entradas (o sea mala respuesta en\nfrecuencia) fue superada con el tiempo con lo que han terminado por reemplazar totalmente\na los transistores bipolares.\n\n     Un transistor IGFET (Insulated Gate Field Effect Transistor, también conocido como\nMOSFET) se puede considerar como una llave electrónica controlada por voltaje casi\nperfecta, cuyo símbolo es:\n\n\n\n\n\n       Otros símbolos posibles son:\n\n\n\n\n\n                        Tomado de www.learnabout-electronics.org\n\n      Los MOSFET de canal-n tienen \"lógica positiva\", mientras que los canal-p tienen\n\"lógica negativa\", ya que funcionan de acuerdo al siguiente esquema:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              8"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -258,7 +274,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p009-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     Con esta tecnología el circuito del NOT se construye con un MOSFET de canal-n\n(inferior) y uno canal-p (superior) de la siguiente manera:\n\n\n\n\n\n      La característica señalada de disipar energía solamente en la conmutación (cambio\nde estado) se puede observar analizando en el circuito del NOT. Como el voltaje de entrada\nno cambia inmediatamente de 0 a Vcc o viceversa, hay una fracción de tiempo durante la\ncual el voltaje está en valores intermedios que hacen conducir simultáneamente a ambos\ntransistores. Ese estado de conducción intermedio presenta valores de resistencia interna\nbajos (aunque superiores a la resistencia casi nula de la conducción plena). Este fenómeno\ngenera picos importantes de corriente, los cuales circulan por los transistores en un modo\nde conducción intermedio, lo que representa, en definitiva, la generación de calor. Este\nfenómeno hace que los circuitos integrados fabricados con CMOS tengan una disipación de\ncalor proporcional a la frecuencia de trabajo del circuito.\n\n      Por su lado el circuito del NOR es:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              9"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -285,7 +303,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p010-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n      5.4   Compuertas\n\n      La implementación en circuitos de las conectivas binarias básicas se denominan\nhabitualmente \"compuertas\". Así tendremos compuertas AND, OR, NAND, NOR, XOR y\nNOT.\n      Las compuertas se representan por símbolos gráficos. Existen dos grandes familias\nde símbolos, los tradicionales (símbolos \"redondeados\") y los propuestos por el estándar\nANSI/IEEE 91-1984 / IEC Publication 617-12 (símbolos \"rectangulares\").\n\n\n\n\n\n      5.5   Circuitos Lógicos Combinatorios\n\n      Los circuitos lógicos combinatorios, o simplemente circuitos combinatorios, son\ncircuitos elaborados a partir de compuertas o de otros circuitos del mismo tipo (usados\ncomo \"bloque constructivo\") cuya salida es una función lógica de sus entradas y por tanto\nlas salidas actuales sólo dependen del valor actual de las entradas.\n\n      Los circuitos combinatorios son, en definitiva, la implementación en hardware de\nfunciones lógicas (funciones booleanas). Los circuitos se representan como \"cajas negras\"\nde las cuales se especifican las entradas, las salidas y la función booleana que las vincula.\n\n      5.6   Síntesis de Circuitos Combinatorios\n\n     Una forma sistemática siempre aplicable (aunque en algunos casos más trabajosa)\npara construir un circuito lógico parte de la función booleana a implementar representada,\npor ejemplo, mediante su tabla de verdad. A partir de ella y mediante diagramas de\nKarnaugh (u otro método) se realiza la minimización (en dos niveles) de la misma. De esa\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              10"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -320,9 +340,31 @@
           444.6999816894531,
           730.7507934570312
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p011-visual-02.png",
+        "bbox": [
+          212.14999389648438,
+          274.4007568359375,
+          294.5,
+          395.7507629394531
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p011-visual-03.png",
+        "bbox": [
+          176.14999389648438,
+          433.7007751464844,
+          300.0,
+          479.35076904296875
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p011-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nforma se llega a una expresión de la función en base a operaciones NOT y ANDs y ORs\n(multipuerta).\n\n     Una alternativa es identificar partes del circuito que se puedan realizar con otros\n\"bloques constructivos\", tales como sumadores de n bits, multiplexores, decodificadores,\ncomparadores o selectores. Luego se reúnen y conectan adecuadamente estos bloques\nminimizando, de ser necesario, la lógica de dichas conexiones mediante diagramás de\nKarnaugh.\n\n      Veremos a continuación un par de ejemplos de aplicación de  la metodología\nsistemática.\n\n       5.6.1  Circuito Mayoría\n\n      Consideremos la función booleana mayoría determinada por la tabla de verdad:\n\n                        a  b   c M\n                        0  0  0  0\n                        0  0  1  0\n                        0  1  0  0\n                        0  1  1  1\n                        1  0  0  0\n                        1  0  1  1\n                        1  1  0  1\n                        1  1  1  1\n\n       El diagrama de Karnaugh correspondiente resulta:\n\n                   c\\ab 00 01 11 10\n                 0          1\n                 1      1  1  1\n\n      La función minimizada queda:\n\n           M = ab + ac + bc\n\n      Entonces el circuito en base a compuertas AND, OR y NOT tiene la forma:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              11"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -349,17 +391,41 @@
         ]
       },
       {
-        "tipo": "tabla",
-        "archivo": "tablas/05-n01-p012-tabla-03.csv",
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p012-visual-01.png",
+        "bbox": [
+          212.14999389648438,
+          164.00079345703125,
+          363.0,
+          396.05078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p012-visual-02.png",
+        "bbox": [
+          156.75,
+          462.7007751464844,
+          319.79998779296875,
+          540.4007568359375
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p012-visual-03.png",
         "bbox": [
           139.8000030517578,
-          555.8507690429688,
+          546.8507690429688,
           347.95001220703125,
-          665.367431640625
+          666.1007690429688
         ]
       }
     ],
-    "alertas": []
+    "alertas": [
+      "Candidato a tabla rechazado 3; conservar texto y referencia visual"
+    ],
+    "referencia_visual": "verificaciones/paginas/05-n01-p012-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n       5.6.2  Circuito Semi-sumador de 2 bits\n\n      Consideremos ahora la función booleana determinada por la tabla de verdad, donde\ns1s0 representa la suma en binario de las entradas a1a0 y b1b0. La salida c es el Carry\n(acarreo):\n\n                            a1  a0  b1  b0   s1   s0   c\n                        0  0  0  0   0   0  0\n                        0  0  0  1   0   1  0\n                        0  0  1  0   1   0  0\n                        0  0  1  1   1   1  0\n                        0  1  0  0   0   1  0\n                        0  1  0  1   1   0  0\n                        0  1  1  0   1   1  0\n                        0  1  1  1   0   0  1\n                        1  0  0  0   1   0  0\n                        1  0  0  1   1   1  0\n                        1  0  1  0   0   0  1\n                        1  0  1  1   0   1  1\n                        1  1  0  0   1   1  0\n                        1  1  0  1   0   0  1\n                        1  1  1  0   0   1  1\n                        1  1  1  1   1   0  1\n\n      Los diagramas de Karnaugh correspondientes con:\n\n       s1\n\n                   b1b0\\ a1a0  00  01  11  10\n                00             1   1\n                01         1       1\n                11     1       1\n                10     1   1\n\n       s0\n\n                   b1b0\\ a1a0  00  01  11  10\n                00         1   1\n                01     1          1\n                11     1          1\n                10         1   1\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              12"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -394,9 +460,21 @@
           495.9499816894531,
           703.250732421875
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p013-visual-03.png",
+        "bbox": [
+          156.75,
+          97.30078125,
+          319.79998779296875,
+          173.60076904296875
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p013-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       c\n\n                   b1b0\\ a1a0  00  01  11  10\n                00\n                01             1\n                11         1   1   1\n                10             1   1\n\n\n      Por lo que las expresiones mínimas de las salidas son:\n                                                        b   v\n      s1 = a1b1b0 + a1a0b1 + a1a0b1b0 + a1a0b1b0 + a1a0b1 + a1b1b0\n      s0 = a0 0 +  0b0\n      s0 = a0b0 + a0b0\n\n     c = a1a0b0 + a0b1b0 + a1b1\n\n      Los esquemas de los circuitos basados en compuertas para las tres salidas en\nfunción de sus expresiones mínimas se presentan a continuación.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              13"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -423,7 +501,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p014-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n     Dado que los tres circuitos corresponden al mismo sistema y tienen las mismas\nentradas, también puede considerarse un circuito que reutiliza las compuertas NOT y\ngenera las tres salidas como en el siguiente esquema.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              14"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -448,9 +528,21 @@
           390.3499755859375,
           398.5007629394531
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p015-visual-02.png",
+        "bbox": [
+          185.0500030517578,
+          421.0007629394531,
+          434.1000061035156,
+          543.4508056640625
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p015-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n      5.7   Bloques Constructivos\n\n     A continuación veremos algunos ejemplos de circuitos combinatorios útiles para ser\nutilizados como parte de diseños más complejos. De hecho estos circuitos, o algunas\nvariantes de ellos, están disponibles como circuitos integrados independientes, pensando\nen dicho propósito. Conforman la base del concepto de re-utilización que introdujo la\nelectrónica digital hace más de cuatro décadas y que la industria del software también utiliza\nbajo los conceptos de modularidad, re-usabilidad de código y orientación a objetos.\n\n       5.7.1  Circuito Decodificador\n\n       El circuito decodificador es un circuito con N entradas y 2N salidas. Para el caso de N\n= 3 tiene el siguiente símbolo\n\n\n\n\n\n     Su tabla de verdad es:\n\n              A B C  Y7 Y6 Y5 Y4 Y3 Y2 Y1 Y0\n                    0  0  0   0   0   0   0   0   0   0   1\n                    0  0  1   0   0   0   0   0   0   1   0\n                    0  1  0   0   0   0   0   0   1   0   0\n                    0  1  1   0   0   0   0   1   0   0   0\n                    1  0  0   0   0   0   1   0   0   0   0\n                    1  0  1   0   0   1   0   0   0   0   0\n                    1  1  0   0   1   0   0   0   0   0   0\n                    1  1  1   1   0   0   0   0   0   0   0\n\n\n      es decir dada una combinación de unos y ceros a la entrada todas las salidas\nestarán en 0 salvo la que corresponda al número binario coincidente con la combinación de\nentradas.\n\n     En la práctica este circuito está disponible con lógica negativa (las salidas son 1\nsalvo la seleccionada) y con entradas adicionales funcionando como un demultiplexor\n(circuito que veremos más adelante).\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              15"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -485,9 +577,21 @@
           368.0,
           590.750732421875
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p016-visual-03.png",
+        "bbox": [
+          248.85000610351562,
+          629.000732421875,
+          334.70001220703125,
+          751.4507446289062
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p016-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       El circuito \"interno\" de un decodificador es simple:\n\n\n\n\n\n       5.7.2  Circuito Multiplexor\n\n       El circuito multiplexor es un circuito con N + 2N entradas y 1 salida. Para el caso de\nN = 3 tiene el siguiente símbolo:\n\n\n\n\n\n     Su tabla de verdad es:\n\n                     A B C  Y\n                              0  0  0  D0\n                              0  0  1  D1\n                              0  1  0  D2\n                              0  1  1  D3\n                              1  0  0  D4\n                              1  0  1  D5\n                              1  1  0  D6\n                              1  1  1  D7\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              16"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -512,9 +616,21 @@
           408.6499938964844,
           448.4007568359375
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p017-visual-02.png",
+        "bbox": [
+          241.75,
+          473.9007568359375,
+          324.1000061035156,
+          596.4508056640625
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p017-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n      es decir que la salida Y toma el valor de la entrada D cuyo índice coincida con el\nnúmero binario representado por las entradas A, B y C. Las entradas A, B y C se llaman\nentradas de \"control\" y las entradas D se llaman de \"datos\".\n\n     Se denomina multiplexor porque es capaz de presentar en una sola variable Y\ncualquiera de las 2N  entradas. Esto tiene aplicaciones cuando la salida Y es un \"canal\nprincipal  de  comunicación\",    mientras  que  las  entradas D  son  \"sub-canales  de\ncomunicación\". Este circuito permite que variando en el tiempo las entradas de control\nlogremos dividir la utilización del canal principal entre los sub-canales. Esta técnica se\ndenomina TDM (Time Division Multiplexing). De allí que el circuito se denomine multiplexor.\n\n     Una característica  distintiva del  circuito multiplexor es su aplicabilidad para  la\nrealización de funciones lógicas. Consideremos el siguiente circuito basado en un multilexor\n8 a 1:\n\n\n\n\n\n       Si escribimos la tabla de verdad de este circuito nos queda:\n\n                              a  b   c M\n                             0  0  0  0\n                             0  0  1  0\n                             0  1  0  0\n                             0  1  1  1\n                             1  0  0  0\n                             1  0  1  1\n                             1  1  0  1\n                             1  1  1  1\n\n      que coincide con la tabla de verdad del circuito Mayoría (a, b, c).\n\n       Si observamos nuevamente la tabla de verdad resumida del circuito multiplexor\nconstataremos que asignando un valor apropiado a cada una de las entradas del datos D,\nestamos en condiciones de generar el valor 0 ó 1 correspondiente a cada una de las\ncombinaciones de los bits de control (entradas A, B, C). Esto permite construir cualquier\nfunción lógica de n variables con un multiplexor de n entradas de control.\n\n      Los circuitos integrados disponibles (como el 74251) disponen de salida \"tri-state\" (el\nconcepto de tri-state se verá más adelante) controlada por una entrada adicional G y una\nsalida de lógica invertida W:\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              17"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -549,9 +665,21 @@
           409.1499938964844,
           505.20074462890625
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p018-visual-03.png",
+        "bbox": [
+          185.0500030517578,
+          540.1007690429688,
+          434.1000061035156,
+          662.6507568359375
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p018-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n      Por más información ver la hoja de datos del circuito integrado1.\n\n       5.7.3  Circuito Demultiplexor\n\n       El circuito demultiplexor realiza la tarea inversa al multiplexor. Posee una entrada de\ndatos, N entradas de control y 2N salidas, según el símbolo:\n\n\n\n\n\n     Su tabla de verdad es muy similar a la del decodificador, con la diferencia que el\nvalor de la salida seleccionada depende de la entrada G:\n\n              A B C  Y7 Y6 Y5 Y4 Y3 Y2 Y1 Y0\n                    0  0  0   0   0   0   0   0   0   0  G\n                    0  0  1   0   0   0   0   0   0  G  0\n                    0  1  0   0   0   0   0   0  G   0   0\n                    0  1  1   0   0   0   0  G   0   0   0\n                    1  0  0   0   0   0  G   0   0   0   0\n                    1  0  1   0   0  G   0   0   0   0   0\n                    1  1  0   0  G   0   0   0   0   0   0\n                    1  1  1  G   0   0   0   0   0   0   0\n\n\n\n\n\n1 https://web.archive.org/web/20060602133510/http://www.fairchildsemi.com/ds/DM/DM74ALS251.pdf\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              18"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -578,7 +706,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p019-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       El circuito interno equivalente de un demultiplexor es:\n\n\n\n\n\n     En la práctica solamente se consiguen circuitos integrados demultiplexores y no\nexisten decodificadores \"puros\", ya que con ellos es muy simple construir un decodificador\n(basta poner la entrada G en 1). Es el caso, por ejemplo, del circuito 74138, el cual tiene las\nsalidas con lógica negada y además posee dos entradas adicionales de lógica negada (que\nestán en AND con la entrada de lógica directa):\n\n\n\n\n\nPor más información ver la hoja de datos del circuito integado2.\n\n2 https://www.alldatasheet.com/datasheet-pdf/view/50935/FAIRCHILD/DM74ALS138.html\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              19"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -613,9 +743,41 @@
           361.0500081380208,
           506.9132614135742
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p020-visual-01.png",
+        "bbox": [
+          241.75,
+          185.9007568359375,
+          348.8999938964844,
+          310.6507568359375
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p020-visual-02.png",
+        "bbox": [
+          227.64999389648438,
+          373.9007568359375,
+          361.6000061035156,
+          420.6507568359375
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/05-n01-p020-visual-03.png",
+        "bbox": [
+          227.64999389648438,
+          462.0007629394531,
+          361.6000061035156,
+          508.7507629394531
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p020-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n       5.7.4  Circuito Sumador Completo de 1 bit\n\n      Veremos a  continuación un  circuito que puede  ser  utilizado  para  construir\nsumadores de n bits, mediante su conexión en \"cascada\". Para ello deberemos construir un\nsumador de dos números de un bit cada uno con entrada y salida de acarreo (carry).\n\n      La tabla de verdad de este circuito es:\n\n                              a  b   cin S  cout\n                             0  0  0  0   0\n                             0  0  1  1   0\n                             0  1  0  1   0\n                             0  1  1  0   1\n                             1  0  0  1   0\n                             1  0  1  0   1\n                             1  1  0  0   1\n                             1  1  1  1   1\n\n      Minimizando usando Diagrama de Karnaugh:\n\n     S\n\n                                       cin \\ab 00 01 11 10\n                          0       1      1\n                          1    1      1\n\n         cout\n\n                                       cin \\ab 00 01 11 10\n                          0           1\n                          1       1  1  1\n\n       (Nota: observar que cout tiene el mismo diagrama que el circuito Mayoría)\n\n     Con esto quedan las ecuaciones:\n     S =         cin +  b  in + abcin + a   in v\n           S = abcin + abcin + abcin + abcin\n\n                cout = ab + acin + bcin\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              20"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -632,7 +794,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p021-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       El circuito que se obtiene sería entonces:\n\n\n\n\n\n       Este es un caso donde se puede observar que el método de Karnaugh permite hallar\nun circuito mínimo en dos niveles, pero no necesariamente el circuito que tenga el menor\nnúmero de compuertas.\n       Si observamos la expresión de S:\n           S =   cin +  b  in + abcin + a   in v\n           S = abcin + abcin + abcin + abcin\n\n       y trabajamos con ella resulta:\n           S =    cin +       b     i   in v\n           S = (ab+ab)cin + (ab+ab)cin\n\n       El segundo paréntesis corresponde a la expresión del xor entre a y b. El primero a la\nnegación de dicho exor:\n           S =     b                     in v\n           S = (ab)cin + (ab)cin\n\n     Podemos observar en la expresión anterior que ahora queda el exor entre el exor de\na y b con cin.\n\n           S = (ab)cin\n\n      Por otra parte la expresión del carry de salida es:\n\n                cout = ab + acin + bcin\n\n      que podemos agrupar como:\n\n                cout = ab + (a+b)cin\n\n       y esto es equivalente a:\n\n                cout = ab + (ab)cin\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              21"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -659,7 +823,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p022-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n       (esto se debe a que el único caso donde a+b es distinto de ab es cuando a y b son\n1 simultáneamente y allí ab es 1 y por tanto el or general da 1 de todos modos).\n\n       El circuito que resulta de estas nuevas expresiones es:\n\n\n\n\n\n       que, como se puede observar directamente, posee muchas menos compuertas que\nla versión anterior. Como nada es \"gratis\" también se observa que el circuito tiene un nivel\nmás de compuertas (normalmente el nivel de compuertas \"not\" no se cuenta, por lo que el\ncircuito original tiene 2 niveles y este tiene 3).\n\n       Esto desde el punto de vista lógico no presenta dificultades. Pero en la práctica\nexiste un fenómeno (tiempo de setup o propagación) que desaconseja el incorporar más\nniveles de compuertas en los circuitos. Este fenómeno lo estudiaremos más detenidamente\nen el siguiente punto.\n\n      Antes de pasar a él veamos como quedaría un sumador de 4 bits en base a\nsumadores de 1 bit:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              22"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
@@ -686,12 +852,16 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p023-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n      5.8   Tiempo de Propagación\n\n     En los circuitos electrónicos, las señales no se propagan de manera instantánea,\nsino que requieren un tiempo para atravesar los distintos componentes y etapas del circuito.\nEste tiempo de propagación, también denominado retardo de propagación, determina\ncuánto demora un cambio en la entrada en producir un cambio correspondiente en la salida.\nSu análisis es fundamental para comprender el comportamiento temporal de los circuitos,\nespecialmente en sistemas digitales, donde estos retardos condicionan la velocidad máxima\nde operación y pueden afectar la correcta sincronización de las señales.\n\n      Desde el punto de vista lógico el siguiente circuito tiene su salida siempre en 0.\n\n\n              E\n                                                      S\n\n\n\n\n       Sin embargo dicho comportamiento teórico no se cumple en la realidad, ya que los\ncircuitos electrónicos que implementan las distintas compuertas (y en el caso particular el\nNOT) no cambian su salida en forma instantánea frente a un cambio en su(s) entrada(s).\nExiste un cierto tiempo que se requiere para que las distintas etapas del circuito se\nacomoden al nuevo estado de conducción y generen las magnitudes (voltaje, corriente)\nnecesarias para llevar la salida al nivel lógico acorde a la expresión lógica.\n       Este tiempo recibe distintos nombres, tales como \"tiempo de propagación\", \"retardo\nde propagación\",  \"retardo de conmutación\" o \"tiempo de setup\". Este tiempo puede ir de\nmenos de 1 ns (nanosegundo, 1 ns = 10E-9 segundos) a más de 1 μs (microsegundo, 1μs =\n10E-6 segundos), dependiendo de la tecnología y características de los circuitos de las\ncompuertas.\n\n       El efecto que produce el fenómeno se puede visualizar en el siguiente diagrama de\ntiempo:\n\n                              Tp\n\n\n\n\n          S\n\n\n                                                                                                                                                 t\n\n         E\n\n\n\n                                                                                                                                                 t\n     En el diagrama se ha omitido considerar el retardo de propagación de la compuerta\nAND, porque de hecho no interesa a los efectos de analizar el problema. El retardo de\npropagación en la compuerta NOT produce que cuando la entrada E cambia a 1, la salida\ndel NOT demora en pasar a 0 un cierto tiempo Tp. Durante ese tiempo ambas entradas del\nAND están en 1 con lo cual su salida pasará a 1 (en vez de quedarse en 0 que sería su\nestado lógico de acuerdo al circuito, si éste fuera ideal). Recién cuando la salida del NOT\ncambie la salida del AND irá a su valor correcto. El fenómeno produjo un \"pulso\" a la salida\nque no debería haber existido. El fenómeno se puede compensar con técnicas apropiadas\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              23"
   },
   {
     "fuente": "Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf",
     "pagina_pdf": 24,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/05-n01-p024-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nde diseño de los circuitos lógicos, las que se basan en compensación de recorridos de las\ndistintas señales y en agregar compuertas, asociadas a rectángulos redundantes en los\ndiagramas de Karnaugh, de modo de evitar la generación de estas salidas espúreas. Estos\nfenómenos se denominan genéricamente \"azares estáticos\".\n\n      Por este fenómeno es que normalmente se prefieren circuitos con pocos niveles de\ncompuertas entre sus entradas y sus salidas. Si pensamos que el circuito de sumador\ncompleto de 1 bit que usamos para generar el circuito sumador de 4 bits tiene un retardo\nTp, entonces el sumador de 4 bits tendrá 4xTp, o en general NxTp, siendo N el número de\nbloques en cascada que se conecten. Al crecer el retardo de propagación, las salidas\ndemoran más en ser válidas y poder ser consideradas como entradas para etapas\nsiguientes. Además la velocidad a la que podemos cambiar las señales (frecuencia de\nconmutación) estará en relación inversa al tiempo de propagación, ya que cuanto más alto\neste tiempo menor será la velocidad a la que podré cambiar las entradas (para darle tiempo\na que las salidas se estabilicen antes de cambiar nuevamente las entradas).\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              24"
   }
 ]

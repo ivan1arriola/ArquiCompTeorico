@@ -1,14 +1,16 @@
 # Capítulo 19 · Jerarquia de Memoria {#cap-19}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_19_Jerarquia_de_Memoria_2026_v4.5
 
 Origen: Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf (blob f2f2c87df9a06948186d83d9af35e6b15c4bdc6e).
 
-### Página PDF 1
+### Página PDF 1 {#nota-19-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-19-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -162,7 +166,9 @@ una ventaja de 25 a 1 a la memoria RAM. Si lo miramos en velocidad de acceso el 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-19-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -208,7 +214,9 @@ la mayoría de los programas (al menos dentro de ciertos límites). Esta propied
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-19-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -286,7 +294,9 @@ jerarquía en que se lo busca.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-19-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -348,7 +358,9 @@ mejorar la tasa se puede trabajar sobre la arquitectura del sistema de memoria.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-19-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -382,16 +394,30 @@ forma parte del tiempo de ciclo), solapándolo con el tiempo de acceso, utilizan
 denominada de “entrelazado” (interleaved) que consiste en separar la memoria en bancos 
 que puedan ser accedidos en forma independiente.
 
-| CPU<br>0<br>0 |  |
-| --- | --- |
-| Memoria 1 | Memoria 2 |
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](diagramas/19-n01-p006-visual-03.png)
 
-[Datos CSV](tablas/19-n01-p006-tabla-01.csv)
+CPU
+
+CPU
+
+0
+0
+
+0
+0
+
+Memoria 2
+Memoria 1
+
+Memoria 2
+Memoria 1
 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-19-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -430,7 +456,9 @@ logra con un entrelazado con 4 (cuatro) bancos:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-19-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -477,7 +505,9 @@ siguiente diagrama de flujo:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-19-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -563,7 +593,9 @@ probable es que ocurra un “hit” por la estrategia de mover bloques (y no pal
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-19-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -630,7 +662,9 @@ reemplazar su contenido en caso que no haya lugares libres, lo que va a ser la s
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-19-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -693,16 +727,29 @@ Byte o Palabra: son los bits menos significativos de la dirección e identifican
 o a la palabra individual dentro de la línea de cache o el bloque de memoria. Para el caso 
 son 2 bits (en general w bits).
 
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](diagramas/19-n01-p011-visual-01.png)
+
 | TAG | LINEA | BYTE |
 | --- | --- | --- |
 | 23 16 15 2 1 0 |  |  |
 
 [Datos CSV](tablas/19-n01-p011-tabla-01.csv)
 
+23
+16 15
+2
+1
+0
+TAG
+LINEA
+BYTE
+
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-19-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p012-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -722,6 +769,8 @@ Por tanto la correspondencia directa determina en qué línea del cache se puede
 almacenar cada bloque de memoria. Si m = cantidad de líneas de cache y B = número total 
 de bloques de memoria (que es 2s), queda:
 
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/19-n01-p012-visual-02.png)
+
 | Línea de Cache | Bloque contenido |
 | --- | --- |
 | 0 | 0, m, 2m, 3m…B-m |
@@ -730,6 +779,17 @@ de bloques de memoria (que es 2s), queda:
 | m-1 | m-1, 2m-1,3m-1…B-1 |
 
 [Datos CSV](tablas/19-n01-p012-tabla-01.csv)
+
+Línea de Cache Bloque contenido
+
+0
+0, m, 2m, 3m…B-m 
+1
+1,m+1, 2m+1…B-m+1 
+……….
+……………………………………
+m-1
+m-1, 2m-1,3m-1…B-1
 
 Como vemos en la tabla, dado un bloque de memoria cualquiera existe solamente 
 una línea de cache en la que puede almacenarse. Para mayor claridad veamos un 
@@ -750,7 +810,9 @@ memoria principal y las líneas de la memoria cache:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 12
 
-### Página PDF 13
+### Página PDF 13 {#nota-19-n01-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p013-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -784,7 +846,9 @@ WORD. Cada TAG identifica en forma unívoca a un bloque de memoria dentro de la 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 13
 
-### Página PDF 14
+### Página PDF 14 {#nota-19-n01-p014}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p014-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -793,11 +857,6 @@ Arquitectura de Computadoras
                                                                                         
  
  Notas de Teórico
-
-| TAG | BYTE |
-| --- | --- |
-
-[Datos CSV](tablas/19-n01-p014-tabla-01.csv)
 
 23
 2
@@ -839,7 +898,9 @@ asociativa con contenidos de la memoria principal y la memoria cache:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 14
 
-### Página PDF 15
+### Página PDF 15 {#nota-19-n01-p015}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p015-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -875,7 +936,9 @@ o a la palabra individual dentro de la línea de cache o el bloque de memoria. P
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 15
 
-### Página PDF 16
+### Página PDF 16 {#nota-19-n01-p016}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p016-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -887,11 +950,22 @@ Arquitectura de Computadoras
 
 son 2 bits (en general w bits).
 
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/19-n01-p016-visual-03.png)
+
 | TAG | CONJUNTO | BYTE |
 | --- | --- | --- |
 | 23 15 14 2 1 0 |  |  |
 
 [Datos CSV](tablas/19-n01-p016-tabla-01.csv)
+
+23
+15 14
+2
+1
+0
+BYTE
+TAG
+CONJUNTO
 
 El esquema de funcionamiento de la memoria caché en este caso es:
 
@@ -904,7 +978,9 @@ Y el ejemplo con datos queda:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 16
 
-### Página PDF 17
+### Página PDF 17 {#nota-19-n01-p017}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p017-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -966,7 +1042,9 @@ aleatoria (normalmente pseudo-aleatoria por razones de implementación).
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 17
 
-### Página PDF 18
+### Página PDF 18 {#nota-19-n01-p018}
+
+[Referencia visual de la página original](verificaciones/paginas/19-n01-p018-pagina.jpg)
 
 Arquitectura de Computadoras
  

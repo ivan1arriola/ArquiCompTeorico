@@ -1,14 +1,16 @@
 # Capítulo 10 · Maquinas de Estado {#cap-10}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_10_Maquinas_de_Estado_2026_v4.4
 
 Origen: Material_Curso/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf (blob 485d1374c801a6d482e0d6f9d0a0960a5748dc38).
 
-### Página PDF 1
+### Página PDF 1 {#nota-10-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/10-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-10-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/10-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -108,7 +112,9 @@ del sistema para entradas posteriores, ya que dicho comportamiento es siempre el
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-10-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/10-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -155,6 +161,8 @@ Consideremos ahora el siguiente ejemplo M = ({e0, e1, e2}, {0, 1}, {y, n}, δ, �
 donde δ y λ vienen dadas por la siguientes tablas, el cual emite "y" cuando el símbolo actual 
 repite al anterior, siendo e1 = "el último símbolo fue 0" y e2 = "el último símbolo fue 1".
 
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/10-n01-p003-visual-01.png)
+
 | δ | 0 | 1 |
 | --- | --- | --- |
 | e<br>0 | e<br>1 | e<br>2 |
@@ -162,6 +170,24 @@ repite al anterior, siendo e1 = "el último símbolo fue 0" y e2 = "el último s
 | e<br>2 | e<br>1 | e<br>2 |
 
 [Datos CSV](tablas/10-n01-p003-tabla-01.csv)
+
+δ
+0
+1
+
+e0
+e1
+e2
+
+e1
+e1
+e2
+
+e2
+e1
+e2
+
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/10-n01-p003-visual-02.png)
 
 | λ | 0 | 1 |
 | --- | --- | --- |
@@ -171,6 +197,22 @@ repite al anterior, siendo e1 = "el último símbolo fue 0" y e2 = "el último s
 
 [Datos CSV](tablas/10-n01-p003-tabla-02.csv)
 
+λ
+0
+1
+
+e0
+n
+n
+
+e1
+y
+n
+
+e2
+n
+y
+
 A la primera de las tablas (que especifica la función δ) se la conoce como Tabla de 
 Transición (o Tabla de Transiciones) y a la segunda (que especifica la función λ) como 
 Tabla de Salida (o Tabla de Transferencia).
@@ -178,7 +220,9 @@ Tabla de Salida (o Tabla de Transferencia).
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-10-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/10-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -219,7 +263,9 @@ salida, δ : ExΣ → E es la función de transición y λ : E → Δ es la func
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-10-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/10-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  

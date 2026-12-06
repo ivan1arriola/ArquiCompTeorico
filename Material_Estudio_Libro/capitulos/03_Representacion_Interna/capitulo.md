@@ -1,14 +1,16 @@
 # Capítulo 03 · Representacion Interna {#cap-03}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_03_Representacion_Interna_de_Datos_2026_v5
 
 Origen: Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf (blob e714adcb8c654dd23766478e633afc90a0ef39c2).
 
-### Página PDF 1
+### Página PDF 1 {#nota-03-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p001-pagina.jpg)
 
 Departamento de Arquitectura             Instituto de Computación
 
@@ -24,7 +26,9 @@ Arquitectura de Computadoras
 
 (Versión 5 - 2026)
 
-### Página PDF 2
+### Página PDF 2 {#nota-03-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p002-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -101,7 +105,9 @@ De los 128 valores posibles del código (7 bits) 10 se utilizan para los dígito
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-03-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p003-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -149,6 +155,8 @@ sistemas de codificación de caracteres, es a través de una matriz cuyas column
 asociadas a los 3 bits más significativos (a la izquierda de la tira) del código, y sus filas a los 
 4 bits menos significativos (a la derecha de la tira) tal como se muestra en la siguiente tabla:
 
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/03-n01-p003-visual-01.png)
+
 |  | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | NUL | DLE | SP | 0 | @ | P | ` | p |
@@ -170,6 +178,159 @@ asociadas a los 3 bits más significativos (a la izquierda de la tira) del códi
 
 [Datos CSV](tablas/03-n01-p003-tabla-01.csv)
 
+0
+1
+2
+3
+4
+5
+6
+7
+0
+NUL
+DLE
+SP
+0
+@
+P
+`
+p
+1
+SOH
+DC1
+!
+1
+A
+Q
+a
+Q
+2
+STX
+DC2
+"
+2
+B
+R
+b
+R
+3
+ETX
+DC
+#
+3
+C
+S
+c
+S
+4
+EOT
+DC4
+$
+4
+D
+T
+d
+T
+5
+ENQ
+NAK
+%
+5
+E
+U
+e
+U
+6
+ACK
+SYN
+&
+6
+F
+V
+f
+V
+7
+BEL
+ETB
+'
+7
+G
+W
+g
+W
+8
+BS
+CAN
+(
+8
+H
+X
+h
+X
+9
+HT
+EM
+)
+9
+I
+Y
+i
+Y
+A
+LF
+SUB
+*
+:
+J
+Z
+j
+Z
+B
+VT
+ESC
++
+;
+K
+[
+k
+{
+C
+FF
+FS
+,
+<
+L
+\
+l
+|
+D
+CR
+GS
+-
+=
+M
+]
+m
+}
+E
+SO
+RS
+.
+>
+N
+^
+n
+~
+F
+SI
+US
+/
+?
+O
+_
+o
+DEL
+
 Tabla 1 - Código ASCII
 
 Como ya hemos establecido, el ASCII codifica los caracteres utilizados para escribir 
@@ -186,7 +347,9 @@ el ASCII de 7 bits adaptándolo a cada lengua; el otro fue utilizar un código d
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-03-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p004-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -223,7 +386,9 @@ muestran los caracteres "agregados" al ASCII (incompleta) para esta variante.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-03-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p005-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -238,7 +403,9 @@ Tabla 2 - Código IBM437 de 8 bits (con código Unicode asociado).
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-03-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p006-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -281,7 +448,9 @@ lengua tibetana
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-03-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p007-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -306,7 +475,9 @@ UTF-16 y el UTF-8.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-03-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p008-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -329,6 +500,8 @@ La siguiente tabla muestra los rangos de “puntos de código” (indicados por 
 hhhhhhhh, donde hhhhhhhh son 8 dígitos hexadecimales) y su respectiva codificación 
 según este algoritmo:
 
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/03-n01-p008-visual-01.png)
+
 | U-00000000 – U-0000007F: | 0xxxxxxx |
 | --- | --- |
 | U-00000080 – U-000007FF: | 110xxxxx 10xxxxxx |
@@ -338,6 +511,24 @@ según este algoritmo:
 | U-04000000 – U-7FFFFFFF: | 1111110x 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx |
 
 [Datos CSV](tablas/03-n01-p008-tabla-01.csv)
+
+U-00000000 – U-0000007F:
+0xxxxxxx
+
+U-00000080 – U-000007FF:
+110xxxxx 10xxxxxx
+
+U-00000800 – U-0000FFFF:
+1110xxxx 10xxxxxx 10xxxxxx
+
+U-00010000 – U-001FFFFF:
+11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
+
+U-00200000 – U-03FFFFFF:
+111110xx 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx
+
+U-04000000 – U-7FFFFFFF:
+1111110x 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx
 
 El UTF-8 tiene la interesante propiedad que los “puntos de código” correspondientes 
 al ASCII se codifican en solo 1 byte, con lo que un texto que contenga solamente caracteres 
@@ -372,7 +563,9 @@ pueden encontrar ejemplos de esta representación.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-03-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p009-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -450,7 +643,9 @@ representa el valor absoluto del número en binario (expresión del numero en ba
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-03-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p010-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -462,10 +657,13 @@ Arquitectura del Computador 1
 
         Msb1                             lsb
 
-| b<br>n-1 | b<br>n-2 | ... | b<br>1 | b<br>0 |
-| --- | --- | --- | --- | --- |
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/03-n01-p010-visual-01.png)
 
-[Datos CSV](tablas/03-n01-p010-tabla-01.csv)
+bn-1
+bn-2
+...
+b1
+b0
 
 bn-1 = Signo. 
 bn-2 ... b1 b0 = Valor absoluto
@@ -502,6 +700,8 @@ Para n bits el rango del número representado es:
 
 si n = 8
 
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/03-n01-p010-visual-02.png)
+
 |  | msb | Lsb |
 | --- | --- | --- |
 | 5  | 0000 0101 |  |
@@ -509,7 +709,16 @@ si n = 8
 
 [Datos CSV](tablas/03-n01-p010-tabla-02.csv)
 
+msb
+Lsb
+5  0000 0101
+-5 1111 1010
+
 Ejemplo: (n = 4)
+
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/03-n01-p010-visual-03.png)
+
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/03-n01-p010-visual-04.png)
 
 | -7 | 1000 |
 | --- | --- |
@@ -535,13 +744,49 @@ Ejemplo: (n = 4)
 
 [Datos CSV](tablas/03-n01-p010-tabla-04.csv)
 
+-7 
+ 1000
+ -6 
+ 1001
+ -5 
+ 1010
+ -4 
+ 1011
+ -3 
+ 1100
+ -2 
+ 1101
+ -1 
+ 1110
+ 0 
+ 1111
+
+ 0 
+ 0000
+ 1 
+ 0001
+ 2 
+ 0010
+ 3 
+ 0011
+ 4 
+ 0100
+ 5 
+ 0101
+ 6 
+ 0110
+ 7 
+ 0111
+
 1
 MSB (Most Significant Bit). lsb (least significant bit).
 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-03-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p011-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -609,7 +854,9 @@ bit a bit) de esta configuración y luego le sumo uno, luego:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-03-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p012-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -708,7 +955,9 @@ Ejemplo 3:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 12
 
-### Página PDF 13
+### Página PDF 13 {#nota-03-n01-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p013-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -786,7 +1035,9 @@ numero cumple con:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 13
 
-### Página PDF 14
+### Página PDF 14 {#nota-03-n01-p014}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p014-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -855,7 +1106,9 @@ los strings de modo que los finales estén enfrentados. Se deben rellenar hacia 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 14
 
-### Página PDF 15
+### Página PDF 15 {#nota-03-n01-p015}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p015-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -930,7 +1183,9 @@ descripto para la representación Decimal.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 15
 
-### Página PDF 16
+### Página PDF 16 {#nota-03-n01-p016}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p016-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -1005,7 +1260,9 @@ operaciones con estos. El estándar IEEE 754 usa la base 2 (b = 2) y su mantisa
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 16
 
-### Página PDF 17
+### Página PDF 17 {#nota-03-n01-p017}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p017-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -1023,6 +1280,8 @@ binarios S (codificación del signo),E (codificación del exponente en desplazam
 
   El estándar define tres formatos (en función de la cantidad de bits utilizados):
 
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/03-n01-p017-visual-02.png)
+
 |  | S (bits) | E (bits) | F (bits) | Total (bytes) |
 | --- | --- | --- | --- | --- |
 | Simple Precisión | 1 | 8 | 23 | 4 |
@@ -1030,6 +1289,26 @@ binarios S (codificación del signo),E (codificación del exponente en desplazam
 | Precisión Extendida | 1 | 15 | 64 | 10 |
 
 [Datos CSV](tablas/03-n01-p017-tabla-01.csv)
+
+S (bits)
+E  (bits)
+F (bits) 
+Total (bytes)
+Simple Precisión
+1
+8
+23
+4
+Doble Precisión
+1
+11
+52
+8
+Precisión Extendida
+1
+15
+64
+10
 
 La “Precisión Extendida” se usa para resultados intermedios de operaciones, pero 
 no para almacenamiento permanente.
@@ -1041,11 +1320,23 @@ Los números se almacenan de la siguiente forma :
 En el curso usaremos también la "Media Precisión" (no se usa en la práctica) que 
 tiene:
 
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/03-n01-p017-visual-04.png)
+
 |  | S (bits) | E (bits) | F (bits) | Total (bytes) |
 | --- | --- | --- | --- | --- |
 | Media Precisión | 1 | 5 | 10 | 2 |
 
 [Datos CSV](tablas/03-n01-p017-tabla-02.csv)
+
+S (bits)
+E  (bits)
+F (bits) 
+Total (bytes)
+Media Precisión
+1
+5
+10
+2
 
 Los números normalizados son de la forma : (-1)s 1,F 2e, donde el bit más 
 significativo de la mantisa es un 1. Como todos los números normalizados tienen un uno en 
@@ -1080,7 +1371,9 @@ siguientes rangos de valores:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 17
 
-### Página PDF 18
+### Página PDF 18 {#nota-03-n01-p018}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p018-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -1089,6 +1382,8 @@ Arquitectura del Computador 1
                                                                                         
  
  Notas de Teórico
+
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](diagramas/03-n01-p018-visual-01.png)
 
 |  | E (Exponente) | F (Fracción) |
 | --- | --- | --- |
@@ -1099,6 +1394,24 @@ Arquitectura del Computador 1
 | Not a Number | 1111..................................1 |  0 |
 
 [Datos CSV](tablas/03-n01-p018-tabla-01.csv)
+
+E (Exponente)
+F (Fracción)
+Normalizados
+ 0000….0 < Exp < 1111….1
+Cualquier combinación
+Desnormalizados
+0000………………………..0
+                 0
+Cero
+0000………………………..0
+                 0
+Infinito
+1111..................................1
+                 0 
+Not a Number
+1111..................................1
+                 0
 
 Los números desnormalizados sirven para operar con números menores que el 
 menor número normalizado representable. Estos números asumen un 0 implícito en vez del 
@@ -1163,7 +1476,9 @@ un dígito a su izquierda.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 18
 
-### Página PDF 19
+### Página PDF 19 {#nota-03-n01-p019}
+
+[Referencia visual de la página original](verificaciones/paginas/03-n01-p019-pagina.jpg)
 
 Arquitectura del Computador 1
  
@@ -1187,11 +1502,21 @@ E = 10000101
 
 El numero queda entonces:
 
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](diagramas/03-n01-p019-visual-01.png)
+
 | S | E | F |
 | --- | --- | --- |
 | 1 | 10000101 | 11011010100000000000000 |
 
 [Datos CSV](tablas/03-n01-p019-tabla-01.csv)
+
+S
+E
+F
+
+1
+10000101
+11011010100000000000000
 
 3.6.3.4
 Perdida de Precisión

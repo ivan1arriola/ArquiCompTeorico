@@ -1,14 +1,16 @@
 # Capítulo 14 · Organizacion de la CPU {#cap-14}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_14_Organizacion_de_la_CPU_2025_v4.3b
 
 Origen: Material_Curso/Temario/10_CPU/Notas_14_Organizacion_de_la_CPU_2025_v4.3b.pdf (blob aa676b5898638d610219c343914a3352253019c7).
 
-### Página PDF 1
+### Página PDF 1 {#nota-14-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-14-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -114,7 +118,9 @@ ejecutar las instrucciones. Almacenan constantes, el estado de la CU, la
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-14-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -189,7 +195,9 @@ registro interno IR (Instruction Register) y coloca en el bus de control de la m
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-14-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -245,11 +253,6 @@ M0
 F
 Bus Direcciones
 
-| Bus | Direcciones |
-| --- | --- |
-
-[Datos CSV](tablas/14-n01-p004-tabla-01.csv)
-
 L0
 L1
 
@@ -260,21 +263,15 @@ MAR
 
 MBR
 
-|  |  | Datos |
-| --- | --- | --- |
-|  |  |  |
-| RD |  |  |
-|  |  |  |
-|  |  |  |
-| WR |  |  |
-
-[Datos CSV](tablas/14-n01-p004-tabla-02.csv)
+Bus Datos
 
 A Mux
 
 X0
 
 M1, M2, M3
+
+RD
 
 N
 Z
@@ -291,7 +288,9 @@ S0, S1
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-14-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -378,7 +377,9 @@ distintos pasos del ciclo de instrucción visto.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-14-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -472,7 +473,9 @@ seleccionar cargar el ALatch (L1 = 1)
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-14-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -566,7 +569,9 @@ no corresponde que exista un paso de write.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-14-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -636,7 +641,9 @@ bits de control sin codificar. Para el caso del ejemplo se requerirían 16 bits 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-14-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -698,7 +705,9 @@ será:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-14-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -731,7 +740,9 @@ propagación de la señal):
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-14-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -773,7 +784,9 @@ microinstrucciones necesarias para controlar las señales deseadas.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-14-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p012-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -785,6 +798,8 @@ Arquitectura de Computadoras
 
 Por ejemplo:
 
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/14-n01-p012-visual-01.png)
+
 | AMUX | COND | ALU | SH | MBR | MAR | RD | WR | ENC | C | B | A | ADDR |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 00 | 10 | 00 | 0 | 1 | 1 | 0 | 0 | 0000 | 0000 | 0000 | 00000000 | 0x10c00000 |
@@ -793,6 +808,69 @@ Por ejemplo:
 | 0 | 00 | 00 | 00 | 0 | 0 | 0 | 0 | 1 | 0000 | 0110 | 0000 | 00000000 | 0x00106000 |
 
 [Datos CSV](tablas/14-n01-p012-tabla-01.csv)
+
+AMUX
+
+COND
+
+ADDR
+
+ALU
+
+MBR
+
+MAR
+
+ENC
+
+SH
+
+RD
+
+WR
+
+C
+
+B
+
+A
+
+0
+00 10 00
+0
+1
+1
+0
+0
+0000 0000 0000 00000000
+0x10c00000
+0
+00 10 00
+0
+0
+1
+0
+0
+0000 0000 0000 00000000
+0x10400000
+1
+00 10 00
+0
+0
+0
+0
+1
+0011 0000 0000 00000000
+0x90130000
+0
+00 00 00
+0
+0
+0
+0
+1
+0000 0110 0000 00000000
+0x00106000
 
 Al igual que para el caso de las instrucciones, “programar” en códigos binarios es un 
 tanto engorroso. Por eso se desarrollan lenguajes “ensambladores” que permiten utilizar 
@@ -815,11 +893,49 @@ función identidad y el Shifter no desplaza.
 
 La codificación de esta microinstrucción sería:
 
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/14-n01-p012-visual-02.png)
+
 | AMUX | COND | ALU | SH | MBR | MAR | RD | WR | ENC | C | B | A | ADDR |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 00 | 10 | 00 | 0 | 0 | 0 | 0 | 1 | 0000 | 0000 | 1101 | 00000000 | 0x10100d00 |
 
 [Datos CSV](tablas/14-n01-p012-tabla-02.csv)
+
+AMUX
+
+COND
+
+ADDR
+
+ALU
+
+MBR
+
+MAR
+
+ENC
+
+SH
+
+RD
+
+WR
+
+C
+
+B
+
+A
+
+0
+00 10 00
+0
+0
+0
+0
+1
+0000 0000 1101 00000000
+0x10100d00
 
 Las cuatro operaciones de la ALU se representan así (los registros usados son a 
 modo de ejemplo):
@@ -849,7 +965,9 @@ microinstrucción del microprograma a la que se quiere ir (se puede asumir que e
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 12
 
-### Página PDF 13
+### Página PDF 13 {#nota-14-n01-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p013-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -912,7 +1030,9 @@ el formato de instrucción que está representado en la siguiente tabla:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 13
 
-### Página PDF 14
+### Página PDF 14 {#nota-14-n01-p014}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p014-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -951,7 +1071,9 @@ MIC-1.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 14
 
-### Página PDF 15
+### Página PDF 15 {#nota-14-n01-p015}
+
+[Referencia visual de la página original](verificaciones/paginas/14-n01-p015-pagina.jpg)
 
 Arquitectura de Computadoras
  

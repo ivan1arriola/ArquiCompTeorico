@@ -1,14 +1,16 @@
 # Capítulo 08 · Contadores {#cap-08}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_08_Contadores_2026_v5
 
 Origen: Material_Curso/Temario/06_Memorias/Notas_08_Contadores_2026_v5.pdf (blob 630db06bd9f7d0a13a45bf6828c4de413ceb8930).
 
-### Página PDF 1
+### Página PDF 1 {#nota-08-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/08-n01-p001-pagina.jpg)
 
 Departamento de Arquitectura         Instituto de Computación
 
@@ -24,7 +26,9 @@ Arquitectura de Computadoras
 
 (Versión 5 - 2026)
 
-### Página PDF 2
+### Página PDF 2 {#nota-08-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/08-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -68,12 +72,29 @@ ascendente en la entrada de reloj del segundo flip-flop, llevando su salida Q1 a
 genera otro flanco en el tercer flip-flop y algo análogo ocurre con el cuarto flip-flop. Esto 
 quiere decir que la situación luego del primer flanco es:
 
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](diagramas/08-n01-p002-visual-02.png)
+
 |  | Q3 | Q2 | Q1 | Q0 |
 | --- | --- | --- | --- | --- |
 | Inicial | 0 | 0 | 0 | 0 |
 | Primer flanco | 1 | 1 | 1 | 1 |
 
 [Datos CSV](tablas/08-n01-p002-tabla-01.csv)
+
+Q3
+Q2
+Q1
+Q0
+Inicial
+0
+0
+0
+0
+Primer flanco
+1
+1
+1
+1
 
 Al ocurrir el segundo flanco el primer flip-flop vuelve a cambiar, pero no genera un 
 flanco ascendente en la entrada de reloj del segundo, por lo que éste queda incambiado, lo 
@@ -82,7 +103,9 @@ mismo que el resto de la cascada.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-08-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/08-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -94,6 +117,8 @@ Arquitectura de Computadoras
 
 Hasta entonces la secuencia es:
 
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/08-n01-p003-visual-01.png)
+
 |  | Q3 | Q2 | Q1 | Q0 |
 | --- | --- | --- | --- | --- |
 | Inicial | 0 | 0 | 0 | 0 |
@@ -102,10 +127,32 @@ Hasta entonces la secuencia es:
 
 [Datos CSV](tablas/08-n01-p003-tabla-01.csv)
 
+Q3
+Q2
+Q1
+Q0
+Inicial
+0
+0
+0
+0
+Primer flanco
+1
+1
+1
+1
+Segundo flanco
+1
+1
+1
+0
+
 Al llegar el tercer flanco en la entrada ENT el primer flip-flop vuelve a cambiar su 
 salida, la que pasa a 1. Esto sí genera un nuevo flanco ascendente en el segundo flip-flop 
 que lleva a cambiar su salida Q1 de 1 a 0. Como esto no genera un flanco ascendente, el 
 resto de los flip-flops permanece igual.
+
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/08-n01-p003-visual-02.png)
 
 |  | Q3 | Q2 | Q1 | Q0 |
 | --- | --- | --- | --- | --- |
@@ -116,11 +163,38 @@ resto de los flip-flops permanece igual.
 
 [Datos CSV](tablas/08-n01-p003-tabla-02.csv)
 
+Q3
+Q2
+Q1
+Q0
+Inicial
+0
+0
+0
+0
+Primer flanco
+1
+1
+1
+1
+Segundo flanco
+1
+1
+1
+0
+Tercer flanco
+1
+1
+0
+1
+
 En el siguiente flanco ascendente (cuarto) de la entrada ENT vuelve a cambiar Q0, 
 pero como pasa de 1 a 0 el resto sigue igual. Pero al próximo (quinto) Q0 pasa de 0 a 1, 
 generando un flanco a la entrada del segundo flip-flop, lo que mueve a Q1 de 0 a 1 y esto 
 representa un flanco ascendente en la entrada del tercer flip-flop que, entonces, cambia de 
 1 a 0. Notar que el cuarto flip-flop no se modifica.
+
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/08-n01-p003-visual-03.png)
 
 |  | Q3 | Q2 | Q1 | Q0 |
 | --- | --- | --- | --- | --- |
@@ -133,7 +207,44 @@ representa un flanco ascendente en la entrada del tercer flip-flop que, entonces
 
 [Datos CSV](tablas/08-n01-p003-tabla-03.csv)
 
+Q3
+Q2
+Q1
+Q0
+Inicial
+0
+0
+0
+0
+Primer flanco
+1
+1
+1
+1
+Segundo flanco
+1
+1
+1
+0
+Tercer flanco
+1
+1
+0
+1
+Cuarto flanco
+1
+1
+0
+0
+Quinto flanco
+1
+0
+1
+1
+
 El análisis continúa de la misma manera hasta llegar al dieciseisavo flanco quedando:
+
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/08-n01-p003-visual-04.png)
 
 |  | Q3 | Q2 | Q1 | Q0 |
 | --- | --- | --- | --- | --- |
@@ -251,7 +362,9 @@ Notemos que al cabo de 16 flancos llegamos a la misma condición inicial, por lo
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-08-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/08-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -313,7 +426,9 @@ Para ello veamos como se va construyendo un código Gray:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-08-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/08-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -422,7 +537,9 @@ cambie un bit.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-08-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/08-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -440,6 +557,8 @@ necesarios para lograr la transición deseada.
 
 Tenemos entonces la siguiente tabla de verdad del circuito combinatorio:
 
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](diagramas/08-n01-p006-visual-01.png)
+
 | Q3 | Q2 | Q1 | Q0 | D3 | D2 | D1 | D0 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 1 |
@@ -455,35 +574,154 @@ Tenemos entonces la siguiente tabla de verdad del circuito combinatorio:
 
 [Datos CSV](tablas/08-n01-p006-tabla-01.csv)
 
+Q3
+Q2
+Q1
+Q0
+D3
+D2
+D1
+D0
+0
+0
+0
+1
+0
+0
+1
+1
+0
+0
+1
+1
+0
+0
+1
+0
+0
+0
+1
+0
+0
+1
+1
+0
+0
+1
+1
+0
+0
+1
+1
+1
+0
+1
+1
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+1
+0
+0
+0
+1
+0
+0
+1
+1
+0
+0
+1
+1
+0
+0
+1
+1
+0
+1
+1
+1
+0
+1
+1
+1
+1
+1
+1
+1
+1
+1
+0
+0
+0
+1
+
 El siguiente paso consiste en minimizar las expresiones de las ecuaciones de los Dj 
 utilizando Karnaugh. Usaremos comodines ("don't care") en las cuentas que no son 
 alcanzadas (0, y 11 a 15).
 
 D3
 
-| Q Q /<br>3 2<br>Q Q<br>1 0 | 00 |  | 01 |  | 11 | 10 |  |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |
-| 00 | X |  | 1 |  | 1 | X |  |
-| 01 |  |  |  |  | 1 | X |  |
-| 11 |  |  |  |  |  | X |  |
-| 10 |  |  |  |  | X | X |  |
-| Q Q / 00 01 11 10<br>3 2<br>Q Q<br>1 0<br>00 X 1 1 X<br>01 1 1 X<br>11 1 X<br>10 1 1 X X |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
-| Q Q /<br>3 2<br>Q Q<br>1 0 | 00 |  | 01 |  | 11 | 10 |  |
-| 00 | X |  | 1 |  | 1 | X |  |
-| 01 |  |  | 1 |  | 1 | X |  |
-|  |  |  |  |  |  |  |  |
-| 11 |  |  | 1 |  |  | X |  |
-|  |  |  |  |  |  |  |  |
-| 10 | 1 |  | 1 |  | X | X |  |
-|  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](diagramas/08-n01-p006-visual-02.png)
 
-[Datos CSV](tablas/08-n01-p006-tabla-02.csv)
+00
+01
+11
+10
+
+Q3Q2 /
+
+Q1Q0
+
+00
+X
+1
+1
+X
+01
+1
+X
+11
+X
+10
+X
+X
 
 D2
+
+00
+01
+11
+10
+
+Q3Q2 /
+
+Q1Q0
+
+00
+X
+1
+1
+X
+01
+1
+1
+X
+11
+1
+X
+10
+1
+1
+X
+X
 
 D1
 
@@ -499,10 +737,37 @@ D1
 
 [Datos CSV](tablas/08-n01-p006-tabla-03.csv)
 
+00
+01
+11
+10
+
+Q3Q2 /
+
+Q1Q0
+
+00
+X
+X
+01
+1
+1
+X
+11
+1
+X
+10
+1
+1
+X
+X
+
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-08-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/08-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -526,6 +791,32 @@ D0
 
 [Datos CSV](tablas/08-n01-p007-tabla-01.csv)
 
+00
+01
+11
+10
+
+Q3Q2 /
+
+Q1Q0
+
+00
+X
+1
+X
+01
+1
+1
+X
+11
+1
+1
+X
+10
+1
+X
+X
+
 Las ecuaciones resultantes son:
 
 D3 = Q1'Q0' + Q3Q1'
@@ -546,7 +837,9 @@ caso, el reset llevará al circuito al estado 0111, desde donde comenzará la se
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-08-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/08-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  

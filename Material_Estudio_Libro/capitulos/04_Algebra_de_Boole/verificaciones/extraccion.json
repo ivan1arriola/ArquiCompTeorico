@@ -3,25 +3,33 @@
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
     "pagina_pdf": 1,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p001-pagina.jpg",
+    "texto_original": "Departamento de Arquitectura         Instituto de Computación\n\n                Universidad de la República\n\n                  Montevideo - Uruguay\n\n\n\n\n\n         Notas de Teórico\n\n\n          Álgebra de Boole\n\n\n\n          Arquitectura de Computadoras\n                         (Versión 4.4 - 2026)"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
     "pagina_pdf": 2,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n4  ALGEBRA DE BOOLE\n\n4.1  Introducción.\n\n       El álgebra de Boole es una herramienta de fundamental importancia en el mundo de\nla computación. Las propiedades que se verifican en ella sirven de base al diseño y la\nconstrucción de las computadoras que trabajan con objetos cuyos valores son discretos, es\ndecir las computadoras digitales, en particular las binarias (en las cuales los objetos básicos\ntienen solo dos valores posibles) las que son, en definitiva, la totalidad de las computadoras\nde uso corriente.\n\n      Desde ya adelantemos que no se verán aquí detalles formales de la construcción\nalgebraica, ni todas las propiedades que se verifican, así como tampoco todos los métodos\nde síntesis de funciones booleanas que habitualmente se incluyen en este tema en cursos\nde lógica y/o diseño lógico.\n\n     Como toda álgebra, la de Boole parte de un cuerpo axiomático, el cual puede\nadquirir diversas formas, variando la cantidad y calidad de los axiomas. Aquí en particular\ntomaremos uno:  el propuesto por Huntington en 1904 que  tiene  la ventaja de ser\nconsistente e independiente.\n\n4.2  Axiomas.\n\n    1.  Existe un conjunto G de objetos, sujetos a una relación de equivalencia, denotada\n       por \"=\" que satisface el principio de sustitución.\n\n       Esto significa que si a = b, b puede sustituir a a en cualquier expresión que la\n       contenga, sin alterar la validez de la expresión.\n\n    2.  (a) Se define una regla de combinación \"+\" en tal forma que a + b está en G siempre\n      que tanto a como b lo estén.\n        (b) Se define una regla de combinación \"\" en tal forma que a  b está en G siempre\n      que tanto a como b lo estén.\n\n    3.  Neutros.\n        (a) Existe un elemento 0 en G tal que para cada a de G: a + 0 = a\n        (b) Existe un elemento 1 en G tal que para cada a de G: a  1 = a\n\n    4.  Conmutativos.\n      Para todo par de elementos a y b pertenecientes a G se cumple:\n\n        (a) a + b = b + a\n        (b) a  b = b  a\n\n    5.  Distributivos.\n      Para toda terna de elementos a, b, c pertenecientes a G se cumple:\n\n        (a) a + (b  c) = (a + b)  (a + c)\n        (b) a  (b + c) = a . b + a  c\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              2"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
     "pagina_pdf": 3,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n    6. Complemento.\n      Para cada elemento a de G existe un elemento a tal que:\n\n            a   a = 0\n\n            a + a = 1\n\n    7.  Existen por lo menos dos elementos x, y en G tal que x <> y\n\n        Existe similitud de muchos de estos postulados con los del álgebra común. Sin\nembargo,  la primera de  las reglas  distributivas (sobre  la suma) y  la  existencia  del\ncomplemento diferencian en forma fundamental esta álgebra de la común.\n\n4.3  Modelo aritmético.\n\n       El ejemplo más simple del álgebra de Boole se compone de un conjunto G de dos\nelementos: \"0\" y \"1\". Como es natural estos dos elementos deben coincidir con los neutros\nde las reglas de combinación para satisfacer el axioma 3. Las reglas de combinación\ndebemos definirlas de manera de satisfacer los axiomas.\n\n       Así de acuerdo al axioma 3 :\n\n            0 + 0 = 0          0  1 = 0\n            1 + 0 = 1          1  1 = 1\n\n      de acuerdo al axioma 4\n\n            0 + 1 = 1          1  0 = 0\n\n       y teniendo presente el axioma 5 :\n\n            1 + (1  0) = (1 + 1)  (1 + 0) (5a con a=1, b=1, c=0)\n                  1 + 0 = (1 + 1)  1\n                     1 = 1 + 1             (por axioma 3)\n\n\n\n            0  (0 + 1) = 0  0 + 0  1     (5b con a=0, b=0, c=1)\n                 0 1 = 0 0 + 0\n                  0 = 0  0                   (por axioma 3)\n\n\n      Por lo tanto las reglas completas son:\n\n                           0 + 0 = 0         0 0 = 0\n                           0 + 1 = 1         0 1 = 0\n                           1 + 0 = 1         1 0 = 0\n                           1 + 1 = 1         1 1 = 1\n\n       Nosotros usaremos esta versión \"binaria\" del álgebra de Boole.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              3"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
     "pagina_pdf": 4,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n4.4  Propiedades.\n\n       Dualidad\n\n       Si analizamos los postulados veremos que los mismos se presentan de a pares y en\ntal forma que uno de la pareja se obtiene de otro cambiando \"0\" por \"1\" junto con \"+\" por \"\"\n(y viceversa). Esto asegura que cada propiedad que se demuestre en esta Álgebra tiene\nuna  \"dual\" que también es  cierta  (para demostrar  la  dual  bastaría con  repetir  la\ndemostración realizada sustituyendo cada postulado o propiedad utilizada por su dual).\n\n        Asociativa\n\n        (a) a + (b + c) = (a + b) + c\n         (b) a (b c) = (ab) c\n\n       Si bien  las leyes  asociativas son muchas veces  incluidas dentro  del cuerpo\naxiomático, de hecho son demostrables a  partir de  los axiomas  aquí presentados\n(demostración que no haremos) por lo cual las presentamos como propiedades.\n\n       Idempotencia\n      Para todo elemento en G se cumple:\n\n            a + a = a\n            a a = a\n\n       Demostración:\n\n            a + a = (a + a) 1           (3b)\n            a + a = (a + a) (a + a)     (6)\n            a + a = a + (a  a)          (5a)\n            a + a = a + 0                 (6)\n             => a + a = a\n\n             => a  a = a         (Dualidad)\n\n\n       Neutros Cruzados\n\n      Para todo elemento en G se cumple\n\n            a + 1 = 1\n            a  0 = 0\n\n       Demostración:\n            a + 1 = a + (a + a)           (6)\n            a + 1 = (a + a) + a          (asociativa)\n            a + 1 = a + a               (idempotencia)\n             => a + 1 = 1\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              4"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
@@ -46,15 +54,39 @@
           370.51666259765625,
           305.8757629394531
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p005-visual-01.png",
+        "bbox": [
+          212.14999389648438,
+          236.70074462890625,
+          278.79998779296875,
+          306.05078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p005-visual-02.png",
+        "bbox": [
+          307.54998779296875,
+          236.70074462890625,
+          370.79998779296875,
+          306.05078125
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n             => a  0 = 0         (Dualidad)\n\n\n\n      Entonces los axiomas 1, 2, 3, 4, 5 y 7 se satisfacen por definición y es fácil verificar\nque el G (complemento, axioma 6) también es cierto.\n\n      Construimos por lo tanto un modelo \"aritmético\" de álgebra de Boole que podemos\ndenominar \"binario\" y es en definitiva con la que trabajaremos.\n\n      Muchas veces las reglas de combinación se presentan como tablas (como las\nfunciones booleanas más generales que veremos más tarde)\n\n                        a  b  a+b       a  b  ab\n                        0  0   0        0  0   0\n                        0  1   1        0  1   0\n                        1  0   1        1  0   0\n                        1  1   1        1  1   1\n\n     En  general notaremos  ab como  ab, además  la operación  “”  tendrá mayor\nprecedencia que la operación “+”.\n\n       Complemento de complemento\n\n      Para cada elemento de G se cumple : a = a\n\n      Para todo par de elementos de G se cumple :\n\n            a + ab = a\n            a (a + b) = a\n\n      Para todo par de elementos de G se cumple :\n\n            a + ab = a + b\n\n            a (a + b) = ab\n\n\n       Ley de De Morgan\n\n      Para todo par de elementos de G se cumple :\n\n              (a + b) = a b\n\n              (ab) = a + b\n\n\n       Estas reglas de De Morgan pueden generarse para cualquier número de variables.\n\n                (a1 + a2 + … + an ) = a1 a2 … an\n\n                (a1 a2 … an ) = a1 + a2 +…+ an\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              5"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
     "pagina_pdf": 6,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p006-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n4.5  Modelo lógico.\n\n      Los valores que pueden asignarse a un juicio, desde el punto de vista lógico, son\ndos: verdadero (V) o falso (F).\n\n     Un juicio al cual se le aplica el operador lógico no (negación) forma un nuevo juicio.\n\n      Dos juicios pueden combinarse para formar un tercero mediante los operadores\nlógicos \"o\" e \"y\".\n\n       Si vinculamos  los  valores booleanos 0 y 1 con  los  valores  lógicos F y V\nrespectivamente, encontramos que las operaciones del álgebra de Boole \"binaria\" asigna\ncorrectamente los valores lógicos del juicio combinación.\n\n       Esto se comprueba observando que:\n\n         verdadero o verdadero es verdadero\n         verdadero o falso es verdadero\n          falso o verdadero es verdadero\n          falso o falso es falso\n\n         verdadero y verdadero es verdadero\n         verdadero y falso es falso\n          falso y verdadero es falso\n          falso y falso es falso\n\n      Por lo cual se puede concluir que el modelo \"lógico\" es isomorfo con el \"aritmético\"\n(binario) realizando la correspondencia.\n\n     F ⇔ 0\n      V ⇔ 1\n   ∨⇔ +\n   ∧⇔ ·\n      ¬ ⇔ ¯\n\n      Es posiblemente consecuencia de este isomorfismo que las reglas de combinación\n\"+\" y \".\" del álgebra de Boole reciban los nombres de OR (\"o\" en inglés) y AND (\"y\" en\ninglés) respectivamente.\n\n4.6  Modelo circuital.\n\n       Otro modelo posible es el que surge de considerar llaves eléctricas y asociar el valor\nA (abierto) a la llave abierta (no pasa corriente, circuito abierto) y el valor C (cerrado) con la\nllave cerrada (pasa corriente, circuito cerrado).\n\n      Es fácil comprobar que la combinación de llaves en paralelo o en serie cumplen las\nmismas reglas definidas en el modelo aritmético para \"+\" y \".\" respectivamente.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              6"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
@@ -99,9 +131,31 @@
           264.6499938964844,
           167.85076904296875
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p007-visual-03.png",
+        "bbox": [
+          140.14999389648438,
+          204.30078125,
+          292.20001220703125,
+          272.05078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p007-visual-04.png",
+        "bbox": [
+          307.25,
+          204.30078125,
+          455.20001220703125,
+          272.05078125
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p007-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n               en paralelo                 en serie\n            LL1  LL2  Circuito Paralelo    LL1  LL2    Circuito Serie\n           A   A       A         A   A       A\n           A   C       C         A   C       A\n          C   A       C         C   A       A\n          C   C       C         C   C      C\n\n      Entonces existe también un isomorfismo entre el modelo \"circuital\" y el \"aritmético\" si\nhacemos la asociación\n\n          A ⇔ 0\n         C ⇔ 1\n               paralelo ⇔ +\n               serie ⇔ \n\n       Este isomorfismo es de fundamental importancia para la construcción práctica de las\ncomputadoras binarias.\n\n4.7  Expresiones booleanas.\n\n      Llamamos constante a todo elemento del conjunto G que define al álgebra. Las\nvariables podrán tomar como valor cualquier elemento de G ( 0 o 1 en el caso en que\ntrabajamos).\n     Una expresión la podemos definir recursivamente como\n\n               1) las constantes y las variables\n               2) el complemento de una expresión booleana\n               3) el OR (+) o el AND () de dos expresiones booleanas.\n\n4.8  Funciones booleanas.\n\n     Una función \"F\" de n variables x1 ... x n booleanas es una aplicación del espacio Gn\nsobre el espacio G de tal forma que para cada valor posible de la n-upla x 1 ... x n, donde\ncada variable puede tomar cualquier valor del conjunto (en nuestro caso {0, 1}), se asocia\nun valor del recorrido G.\n\n     Una de las formas de expresar F es a través de las denominadas tablas de verdad\nque indican el resultado de F para cada valor posible de la n-upla; por ejemplo:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              7"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
@@ -126,9 +180,31 @@
           470.8000030517578,
           533.0757446289062
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p008-visual-01.png",
+        "bbox": [
+          212.14999389648438,
+          72.00079345703125,
+          294.5,
+          183.05078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p008-visual-02.png",
+        "bbox": [
+          124.3499984741211,
+          465.5007629394531,
+          471.0,
+          533.250732421875
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p008-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n                              a   b    c  F\n                           0   0   0   0\n                           0   0   1   1\n                           0   1   0   0\n                           0   1   1   0\n                           1   0   0   1\n                           1   0   1   1\n                           1   1   0   0\n                           1   1   1   1\n\n       Otras formas de representar F incluyen el método de indicar sólo los puntos en los\ncuales F vale 1 o sólo  los puntos en  los cuales vale 0 (representaciones  y \nrespectivamente). Para indicar los puntos en que la función vale 1 puede usarse la notación\n en lugar de .\n\n      Por ejemplo, la función anterior se puede expresar:\n\n                f(a, b, c) = (1, 4, 5, 7) o f(a, b, c) = (0, 2, 3, 6)\n\n       Otra forma de expresar las funciones es a través de expresiones; ejemplo, la función\nanterior sería:\n\n           f = ac + ab + a b c\n\n4.8.1  Conectivas binarias.\n\n   Un caso interesante de estudiar es el de las funciones booleanas de dos variables. Por\nser dos variables las combinaciones posibles son cuatro, es decir \"F\" tiene cuatro duplas\n(cuatro puntos) por tanto existen 16 funciones booleanas de dos variables posibles. Algunas\nde ellas no son de interés, veamos las tablas de verdad de las más útiles.\n\n          a  b OR  AND XOR NOR NAND  Equiv. Idemp  Tautol.\n          0  0   0    0     0     1     1      1      0       1\n          0  1   1    0     1     0     1      0      0       1\n          1  0   1    0     1     0     1      0      0       1\n          1  1   1    1     0     0     0      1      0       1\n\n      Nota :\n           la NOR es el complemento de la OR\n           la NAND es el complemento de AND\n           la XOR (\"O\" exclusivo) puede definirse como: a b = ab + ab\n\n4.8.2 OR exclusivo.\n\n       El XOR es una función muy importante (es la suma aritmética binaria módulo 2) y\ncumple las propiedades :\n               1) Asociativa\n               2) Conmutativa\n               3) Distributiva: a(b c) = ab ac\n               4) a 0 = a\n               5) a 1 = a\n               6) a a= 0\n               7) Cancelativa: a b = a c => b = c\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              8"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
@@ -143,9 +219,21 @@
           309.71666463216144,
           698.2757873535156
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p009-visual-01.png",
+        "bbox": [
+          236.64999389648438,
+          571.9007568359375,
+          310.0,
+          698.4508056640625
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p009-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n4.8.3  Suma de productos canónicos.\n\n       Desarrollaremos a continuación un método sistemático para encontrar una expresión\nalgebraica para una función cualquiera dada.\n\n      Definamos producto canónico de n variables x1 ... xn al producto de todas ellas en el\ncual cada variable aparece una y sólo una vez, en forma simple o complementada. Una\nsuma de productos canónicos es una expresión formada sumando productos canónicos.\n\n       Existe un teorema (que no demostraremos) que afirma que toda función  f de n\nvariables puede expresarse como:\n\n           f (x1, x2, … , xn) = x1  x2  x3  …  xn  f(1,1,1,…,1) +\n                             x1  x2  x3  …  xn  f(0,1,1,…,1) +\n                             x1  x2  x3  …  xn  f(1,0,1,…,1) +\n                                …….. +\n                            x1  x2  x3  …  xn  f(0,0,0,…,0) +\n\n      Es decir toda función de n variables puede expresarse como la suma de todos sus\nproductos canónicos afectado cada producto canónico por un coeficiente. Este coeficiente\nes el valor de la función evaluado en el punto tal que las variables que en el producto\ncanónico asociado aparecen simples tengan el valor 1 y las que aparecen complementadas\nel valor 0.\n\n       Este teorema, de fundamental importancia nos permite enunciar un método de\nconstrucción de una expresión que represente una función dada. El método es el siguiente:\nse tienen en cuenta sólo los puntos en los que la función vale 1 (por el teorema los\nproductos asociados con los puntos en los que la función vale 0 desaparecen por estar\nafectados por un coeficiente nulo: el propio valor de la función); en esos puntos se busca el\nproducto canónico asociado que es aquel donde la variable aparece simple si en el punto\nvale 1 o complementada si vale 0. De esta manera la función puede expresarse como suma\nde los productos canónicos así elegidos.\n\n      Por ejemplo sea la función de tres variables:\n\n                            a  b  c F\n                            0  0  0  0\n                            0  0  1  1  a bc\n                            0  1  0  0\n                            0  1  1  1  abc\n                            1  0  0  1  abc\n                            1  0  1  0\n                            1  1  0  0\n                            1  1  1  0\n\n      Entonces f puede expresarse como f (a,b,c) = abc+ a  bc + a bc\n\n4.8.4  Productos de sumas canónicas.\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              9"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
@@ -172,7 +260,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p010-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     Como todo en el álgebra de Boole, existe un método dual del anterior: el producto de\nsumas canónicas. En este caso deben considerarse los puntos en los que la función vale 0\ny buscar las sumas canónicas asociadas que son aquellas en las que la variable aparece\nsimple si tiene valor 0 y complementada si tiene valor 1.\n\n4.9  Operadores lógicamente completos.\n\n     Un conjunto de operadores se llama lógicamente completo  si cualquier función\nbooleana puede expresarse mediante los mismos.\n\n       Del teorema de los productos canónicos, ya enunciado, se extrae una conclusión\nfundamental tanto del punto de vista lógico como del circuital: el conjunto de operadores +, .\ny ' es lógicamente completo.\n\n        Otra consecuencia es que para probar que un cierto conjunto de operadores es\nlógicamente completo, alcanza con probar que con ellos se pueden implementar el OR, el\nAND y el NOT (complemento).\n\n      Es fácil probar que el conjunto OR, NOT es lógicamente completo notando que el\nAND se puede construir como:\n\n         ( ab )  a  b   (por De Morgan)  a  b  ( a  b )\n\n     Más  interesante aún es mostrar que un  solo operador, como  el NAND, es\nlógicamente completo. Debemos ver como implementar  el NOT y  el AND y  el OR\n(representaremos con # el NAND):\n\n\n\n\n\n      Por lo cual el NAND es lógicamente completo.\n\n4.10 Simplificación.\n\n      Hasta ahora hemos  visto un método  sistemático de  expresar  las  funciones\nbooleanas como expresión de sus variables. Pero este método no asegura que la expresión\nlograda sea la más simple posible. El hecho que la expresión de una función sea lo más\nsimple posible no es algo  trivial o caprichoso, es de fundamental importancia en  la\nconstrucción práctica de circuitos lógicos, por eso analizaremos algunos métodos para\nsimplificar expresiones booleanas, de manera de aplicarlos a las expresiones obtenidas\ncomo sumas de productos canónicos.\n\n4.10.1 Método algebraico.\n\n       El método consiste en la aplicación, más o menos ingeniosa, de transformaciones\nalgebraicas de manera de lograr expresiones más sencillas. Por supuesto que este no es un\nmétodo sistemático, pero es la base, al fin, de los métodos sistemáticos.\n\n     Resumamos aquí algunas propiedades vistas del álgebra que serán de utilidad en la\ntarea de simplificar:\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              10"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
@@ -219,7 +309,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p011-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n               1)   f  f = 0\n              2)   f + f = 1\n               3) g f + g f = f\n               4) g f +  f = f\n               5)  f +  f g = f + g\n\n\n     Veamos un par de ejemplos de como se aplican estas propiedades para reducir\nexpresiones:\n          a) Sea  f1 = abc + abc + abc\n\n      Por la aplicación de la propiedad 3 a los primeros dos términos y a los dos últimos\nqueda\n\n                     f1 = ab + bc\n\n\n          b) Sea  f2 = abc + abc + abc + abc\n\n       Aplicando la propiedad 3 a los dos primeros términos queda\n                       f 2  bc  a b c  abc\n                       f 2  b ( c  a c )  abc  (por la propiedad distributiva)\n                       f 2  b ( c  a )  abc   (por la propiedad 5 al paréntesis)\n                       f 2  c (b  ab )  a b   (por distributiva aplicada dos veces)\n                       f 2  c ( a  b )  a b    (por propiedad 5 al paréntesis)\n\n         Entonces la expresión de f2 a la que llegamos es:\n\n                    f 2  a b  ac  bc\n\n       Esta sin embargo no es la expresión más reducida de  f2. Vemos como hubiera\nquedado aplicando la propiedad 3 al primer y cuarto miembro y al segundo y tercero\n\n                       f 2  ac  a b\n       siendo esta sí, la expresión más reducida.\n\n     Como vemos entonces el procedimiento descrito no asegura reducir la expresión a\nun mínimo ya que depende de como se elijan las propiedades a aplicar y los términos sobre\nlos que se aplican.\n\n4.10.2  Métodos sistemáticos.\n\n      Los modelos sistemáticos se basan en la propiedad 3\n                                   g  f  g f   f\n       y son básicamente uno  gráfico (Diagrama de Karnaugh) y  otro algorítmico o\nnumérico (Método de Quine-McKlusky). A continuación se presenta el método gráfico.\n\n4.10.3 Diagrama de Karnaugh.\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              11"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
@@ -264,9 +356,51 @@
           461.40000915527344,
           490.97576904296875
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p012-visual-01.png",
+        "bbox": [
+          140.14999389648438,
+          199.70074462890625,
+          282.29998779296875,
+          247.55078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p012-visual-02.png",
+        "bbox": [
+          140.14999389648438,
+          289.00079345703125,
+          283.79998779296875,
+          362.4507751464844
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p012-visual-03.png",
+        "bbox": [
+          140.14999389648438,
+          417.7007751464844,
+          283.79998779296875,
+          491.1507568359375
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p012-visual-04.png",
+        "bbox": [
+          319.75,
+          417.7007751464844,
+          461.6000061035156,
+          491.1507568359375
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/04-n01-p012-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       Este método consiste en representar en forma gráfica una función como suma de\nproductos canónicos y hacerlo de tal forma que sea sencillo establecer procedimientos\nsistemáticos para hallar las agrupaciones de términos más convenientes para simplificar la\nexpresión. Esto se logra utilizando una cuadrícula en la cual a cada cuadrado elemental\ncorresponde un producto canónico posible y tal que al pasar de uno a otro cualquiera de\nsus adyacentes (cuatro adyacentes para el mapa de 4 variables),  solo cambie el valor de\nuna de las variables1 en juego.\n\n      Por ejemplo para tres variables la cuadrícula es:\n\n             c\\ab  00  01  11 10\n           0\n           1\n\n      Para cuatro variables:\n\n             cd\\ab  00  01  11  10\n            00\n            01\n            11\n            10\n\n      Para cinco variables:\n\n                      e = 0                       e = 1\n             cd\\ab  00  01  11  10        cd\\ab  00  01  11  10\n            00                         00\n            01                         01\n            11                         11\n            10                         10\n\n     En esta cuadrícula se marcan con \"1\" los lugares para los cuales la combinación de\nvalores de las variables hace que la función valga 1 y el método consiste en buscar agrupar\nlos \"unos\" formando los rectángulos más grandes posibles (que tengan todos 1 en su\ninterior), repitiendo este proceso hasta que todos los puntos donde la función vale \"1\" estén\ncomprendidos en algún rectángulo (siendo la cantidad total de rectángulos utilizados la\nmenor posible). Es necesario aclarar que la cantidad de elementos agrupados debe ser una\npotencia de 2.\n\n       Nota: el diagrama es circular (los elementos de cada borde son adyacentes con los\ndel borde simétrico)\n\n\n\n\n\n1 Código de Gray o código binario reflejado es un sistema de numeración binaria en el que dos\nvalores sucesivos difieren en un solo bit.\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              12"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
@@ -284,22 +418,32 @@
       },
       {
         "tipo": "tabla",
-        "archivo": "tablas/04-n01-p013-tabla-02.csv",
-        "bbox": [
-          176.3249969482422,
-          186.96744791666666,
-          318.75624084472656,
-          278.2132873535156
-        ]
-      },
-      {
-        "tipo": "tabla",
         "archivo": "tablas/04-n01-p013-tabla-03.csv",
         "bbox": [
           176.3249969482422,
           492.40077209472656,
           297.59999084472656,
           536.3174641927084
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p013-visual-01.png",
+        "bbox": [
+          176.14999389648438,
+          97.30078125,
+          319.79998779296875,
+          170.85076904296875
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p013-visual-03.png",
+        "bbox": [
+          176.14999389648438,
+          186.05078125,
+          321.04998779296875,
+          278.75079345703125
         ]
       },
       {
@@ -314,6 +458,16 @@
       },
       {
         "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p013-visual-05.png",
+        "bbox": [
+          176.14999389648438,
+          492.2007751464844,
+          297.79998779296875,
+          536.55078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
         "archivo": "diagramas/04-n01-p013-visual-06.png",
         "bbox": [
           244.0,
@@ -323,22 +477,16 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [
+      "Candidato a tabla rechazado 2; conservar texto y referencia visual"
+    ],
+    "referencia_visual": "verificaciones/paginas/04-n01-p013-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       Ejemplos:\n\n                   cd\\ab  00  01  11  10\n                  00   1   1\n                  01   1   1   1\n                  11\n                  10\n\n\n                   cd\\ab  00  01  11  10\n                  00   1       1   1\n                  01   1   1\n                  11\n                  10           1   1\n\n     Una vez realizado el proceso anterior la mínima expresión de la función se obtiene\nsumando los términos asociados a cada rectángulo los cuales son el producto de las\nvariables (simples o complementadas) cuyo valor no cambia en él.\n\n         Por ejemplo en los diagramas anteriores sería\n\n             1)  f3 = a c + bcd\n             2)  f4 = a d + a b c + a c d\n\n        Veamos como se aplica el método al caso ya visto de la función:\n\n                       f 2  a bc  a bc  a b c  abc\n\n\n           El diagrama de Karnaugh correspondiente es\n\n                   c\\ab 00 01 11 10\n                0              1\n                1    1  1      1\n\n      Entonces la función queda  f 2  ac  a b la cual coincide, como era de esperar, con\nla expresión más reducida hallada por el método \"algebraico\".\n\n      La primer expresión de f2 hallada con dicho método tenía además el término bc que\ncorresponde al rectángulo formado por los dos extremos inferiores del diagrama que aquí\nqueda evidente que no era necesario puesto que con los otros dos términos cubrimos todos\nlos puntos donde la función vale \"1\".\n\n\nPara finalizar, veamos un ejemplo de un mapa de Karnaugh de 5 variables:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              13"
   },
   {
     "fuente": "Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf",
     "pagina_pdf": 14,
     "recursos": [
-      {
-        "tipo": "tabla",
-        "archivo": "tablas/04-n01-p014-tabla-01.csv",
-        "bbox": [
-          72.0,
-          126.85076904296875,
-          385.5,
-          230.35076904296875
-        ]
-      },
       {
         "tipo": "tabla",
         "archivo": "tablas/04-n01-p014-tabla-02.csv",
@@ -350,56 +498,35 @@
         ]
       },
       {
-        "tipo": "tabla",
-        "archivo": "tablas/04-n01-p014-tabla-03.csv",
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p014-visual-01.png",
         "bbox": [
-          72.0,
-          443.90077718098956,
-          96.3499984741211,
-          456.2507629394531
+          71.75,
+          126.60076904296875,
+          385.75,
+          238.9007568359375
         ]
       },
       {
-        "tipo": "tabla",
-        "archivo": "tablas/04-n01-p014-tabla-04.csv",
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/04-n01-p014-visual-02.png",
         "bbox": [
-          108.9000015258789,
-          443.90077718098956,
-          141.84999084472656,
-          456.2507629394531
-        ]
-      },
-      {
-        "tipo": "tabla",
-        "archivo": "tablas/04-n01-p014-tabla-05.csv",
-        "bbox": [
-          196.8000030517578,
-          443.90077718098956,
-          230.3000030517578,
-          456.2507629394531
-        ]
-      },
-      {
-        "tipo": "tabla",
-        "archivo": "tablas/04-n01-p014-tabla-06.csv",
-        "bbox": [
-          242.3000030517578,
-          443.90077718098956,
-          275.1499938964844,
-          456.2507629394531
-        ]
-      },
-      {
-        "tipo": "tabla",
-        "archivo": "tablas/04-n01-p014-tabla-07.csv",
-        "bbox": [
-          288.20001220703125,
-          443.90077718098956,
-          315.5272743918679,
-          456.2507629394531
+          71.75,
+          285.10076904296875,
+          385.75,
+          389.10076904296875
         ]
       }
     ],
-    "alertas": []
+    "alertas": [
+      "Candidato a tabla rechazado 1; conservar texto y referencia visual",
+      "Candidato a tabla rechazado 3; conservar texto y referencia visual",
+      "Candidato a tabla rechazado 4; conservar texto y referencia visual",
+      "Candidato a tabla rechazado 5; conservar texto y referencia visual",
+      "Candidato a tabla rechazado 6; conservar texto y referencia visual",
+      "Candidato a tabla rechazado 7; conservar texto y referencia visual"
+    ],
+    "referencia_visual": "verificaciones/paginas/04-n01-p014-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\na = 0\n\n      de       00       01        11        10\nbc\n      00                          1         1\n         01‍                1         1\n      11                1\n      10                          1\n\n\n\na = 1\n\n      de\nbc             00       01       11        10\n      00                 1        1\n         01‍                          1\n      11                 1        1\n      10\n\n\n\nLuego, la ecuación para f es:\n\nb.d.e + a.b.c.e +a.b.c.e + a.c.d.e + a.c.d.e + a.b.c.d\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              14"
   }
 ]

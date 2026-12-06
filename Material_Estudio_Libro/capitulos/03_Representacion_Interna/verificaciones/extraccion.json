@@ -3,13 +3,17 @@
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
     "pagina_pdf": 1,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p001-pagina.jpg",
+    "texto_original": "Departamento de Arquitectura         Instituto de Computación\n\n                 Universidad de la República\n\n                  Montevideo - Uruguay\n\n\n\n\n\n         Notas de Teórico\n\n\n   Representación Interna de Datos\n\n\n\n           Arquitectura de Computadoras\n                          (Versión 5 - 2026)"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
     "pagina_pdf": 2,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n3  REPRESENTACIÓN INTERNA DE DATOS\n\n3.1  Introducción\n\n     Como ya adelantamos en este capítulo analizaremos como se construyen las\nrepresentaciones de los  distintos  tipos de datos en función de los códigos  binarios,\nformados por estructuras de bits.\n\n3.2  Tipo Carácter\n\n3.2.1  Introducción\n\n      Comenzaremos viendo cómo se representan  los caracteres mediante códigos\nbinarios. Entendemos por caracteres los símbolos que se utilizan en el lenguaje natural\nescrito: letras, números, símbolos de puntuación, símbolos especiales, entre otros.\n\n      La forma en que se codifican los caracteres ha ido evolucionando con el tiempo y\nhan existido, y existen actualmente, múltiples formas distintas de hacerlo. Los sistemas de\ncodificación de caracteres muchas veces dependen de los idiomas y por tanto difieren\nsegún  las geografías donde se apliquen y su popularidad depende en parte de  la\nimportancia geopolítica y económica de dichas regiones.\n\n      Durante los 80 y los 90 la forma más difundida de representar estos símbolos es la\nestablecida por el denominado código ISO-8859-1 para los idiomas de Europa Occidental.\nEste código fue diseñado por la International Standard Organization (ISO) en forma original\ncomo ISO/IEC 8859-1 (que tenía menos caracteres definidos), adoptado en forma oficial por\nla  Internet Assigned Numbers Authority (IANA, organismo que regula actualmente  la\nactividad en internet) y fue utilizado por los sistemas operativos UNIX (o derivados).\n     Una variante del ISO/IEC 8859-1 es el Windows-1252, utilizado por el sistema\noperativo Windows en sus primeras versiones (hasta Windows 95).\n\n      Actualmente la tendencia es hacia la utilización del Universal Character Set (UCS),\nque es la parte de especificación de caracteres del proyecto Unicode, el cuál se diseño para\nser un estándar universal de cómo representar texto en múltiples idiomas y de múltiples\ntipos (ej: fórmulas matemáticas) en las computadoras. El Unicode fue adoptado por la ISO\nbajo la denominación ISO 10646.\n       Existen distintos sistemas de codificación del Unicode/ISO 10646. El más difundido\nes el UTF-8 ya que ha sido adoptado como de soporte obligatorio en sitios y navegadores\nde Internet y el UTF-16 usado por las versiones actuales de Windows (de XP en adelante)\nen forma nativa. También existe el UTF-32.\n       El UTF-8 es un sistema de codificación de largo variable, compatible con el ASCII\n(American Standard Code for Information Interchange), origen también del ISO-8859 y\nmuchos otros sistemas de codificación de caracteres.\n\n3.2.2  Representación ASCII\n\n       El ASCII es un código de 7 bits que especifica la representación de las letras y\nsímbolos especiales usados en el idioma Inglés (más exactamente Inglés norteamericano)\nademás de los números, y es muy similar  al alfabeto número 5 del CCITT (Comité\nConsultivo  Internacional  sobre  Telefonía  y  Telecomunicaciones),  actualmente  ITU\n(International Telecomunication Union), organismo que, entre otras funciones, establece\npropuestas de estandarización en materia de comunicaciones.\n\n     De los 128 valores posibles del código (7  bits) 10 se utilizan para los dígitos\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              2"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -24,9 +28,21 @@
           434.2833251953125,
           617.6174112955729
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/03-n01-p003-visual-01.png",
+        "bbox": [
+          160.3000030517578,
+          406.4007568359375,
+          435.04998779296875,
+          618.3507690429688
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\ndecimales (del 30h al 39h), 26 para las letras mayúsculas (del 41h al 5Ah), 26 para letras\nminúsculas (del 61h al 7Ah), 34 para símbolos especiales (espacio, !, #,$,%,/,&,+,-,*, etc.) y\nlos 32 primeros se denominan genéricamente  \"caracteres de  control\" y se  utilizan\nbásicamente en la comunicación de datos y con fines de dar formato a los textos en\nimpresoras y pantallas de video.\nAlgunos de estos caracteres de control son:\n     •  00h  NUL (Null) Es la ausencia de información, se utiliza como carácter de relleno.\n     •  02h  STX (Start of Text) Muchos protocolos de comunicación lo utilizan para\n        indicar el comienzo de un texto.\n     •  03h  ETX (End of Text) Idem para fin de texto.\n     •  06h  ACK  (Acknowledge) Se   utiliza  en  comunicaciones  para  contestar\n       afirmativamente la recepción correcta de un mensaje.\n     •  15h  NAK (Negative acknowledge) Idem para recepción incorrecta.\n     •  0Ah  LF (Line Feed) Indica pasar a la siguiente línea (en una impresora o\n        pantalla).\n     •  0Ch  FF (Form Feed) Indica pasar a página siguiente.\n     •  0Dh  CR (Carriage Return) Indica volver a la primera posición dentro de la línea.\n     •  11h  DC1 (Data Control 1) Indica dispositivo libre (disponible).\n     •  12h  DC2 (Data Control 2) Indica dispositivo ocupado (no disponible).\n     •  1Bh  ESC (Escape) Indica el comienzo de una \"secuencia de escape\".\n\n      La forma más habitual de representar el código ASCII, y en general todos los\nsistemas de codificación de caracteres, es a través de una matriz cuyas columnas están\nasociadas a los 3 bits más significativos (a la izquierda de la tira) del código, y sus filas a los\n4 bits menos significativos (a la derecha de la tira) tal como se muestra en la siguiente tabla:\n\n                        0      1     2    3    4    5    6    7\n                  0   NUL   DLE   SP   0  @   P       `    p\n                  1   SOH   DC1         !    1   A   Q    a   Q\n                  2   STX   DC2       \"    2   B   R    b   R\n                  3   ETX   DC     #    3   C   S    c    S\n                  4   EOT   DC4    $    4   D   T    d    T\n                  5   ENQ   NAK  %    5   E   U    e   U\n                  6   ACK   SYN   &    6   F   V        f    V\n                  7   BEL   ETB             '    7  G  W    g  W\n                  8   BS   CAN       (    8   H   X    h   X\n                  9   HT   EM        )    9        I   Y          i    Y\n               A    LF   SUB      *         :    J    Z          j    Z\n               B    VT   ESC    +        ;   K        [     k        {\n              C    FF    FS          ,    <    L        \\           l          |\n              D   CR   GS        -    =  M        ]   m       }\n               E   SO    RS          .    >   N    ^    n    ~\n                F     SI    US          /    ?  O    _    o   DEL\n\n                               Tabla 1 - Código ASCII\n\n     Como ya hemos establecido, el ASCII codifica los caracteres utilizados para escribir\ntextos en idioma Inglés y los signos de puntuación y símbolos especiales propios de dicha\nlengua. ¿Qué pasa entonces con otras lenguas como el español? Como se puede observar,\nla Ñ, por ejemplo, no está codificada, tampoco las letras acentuadas, así como signos de\npuntuación característicos de nuestro idioma como \"¿\" y \"¡\". La situación en este campo fue\nconfusa hasta  la última década del pasado siglo y existieron distintas propuestas de\ncodificación aceptadas.\n     Se propusieron dos mecanismos básicos para atacar el problema: uno fue modificar\nel ASCII de 7 bits adaptándolo a cada lengua; el otro fue utilizar un código de 8 bits, que en\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              3"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -43,13 +59,17 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\nsus primeros 128 valores coincidiera con el ASCII y los restantes utilizarlos para representar\nlos caracteres propios de un conjunto relativamente grande de idiomas.\n     Un ejemplo del mecanismo de modificación del ASCII es el que fue utilizado por\nEPSON en sus impresoras y que se convirtió en un \"estándar de facto\" en el mundo de las\ncomputadoras personales al ser aceptado y soportado por la casi totalidad de los otros\nfabricantes de impresoras. El mecanismo consiste en  sustituir caracteres (en general\nsímbolos especiales) por los caracteres que le \"faltan\" al ASCII para adaptarse a cada\nlengua en particular. Así tenemos un \"ASCII español\", un \"ASCII francés\", un \"ASCII inglés\n(de Inglaterra)\", etc.\n\n3.2.3  Representación IBM437\n\n     Un ejemplo de código de 8  bits es  el que  utilizó por IBM en sus primeras\ncomputadoras personales, el cual puede considerarse también un \"estándar de facto\".\nUtiliza los 128 valores más altos para letras y símbolos de otros idiomas y para caracteres\ngráficos (que permiten  dibujar recuadros y cosas  similares). Posee también algunas\nversiones adaptadas a distintas regiones del mundo. La utilizada para la mayoría de los\nidiomas de Occidente es la IBM437 (o CP437, por Code Page 437). En la tabla 2 se\nmuestran los caracteres \"agregados\" al ASCII (incompleta) para esta variante.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              4"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
     "pagina_pdf": 5,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n         Tabla 2 - Código IBM437 de 8 bits (con código Unicode asociado).\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              5"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -66,7 +86,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p006-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n3.2.4  Representación ISO-8859-1\n\n       El código ISO-8859-1 está representado en la tabla 3, incluyendo los caracteres\nagregados por la codificación Windows-1252 (también conocida como Windows Latin-1).\n\n\n\n\n\n     Tabla 3 - ISO-8859-1 (en las filas 80 y 90 están los caracteres agregados por\n                               Windows-1252).\n\n3.2.5  Representación ISO 10646\n\n       El ISO 10646 es un estándar de representación de caracteres propuesto por la ISO\nque coincide con  la parte de representación de caracteres del UCS (Universal Code\nCharacter Set) del Proyecto Unicode. El UCS de Unicode pretende codificar texto (no\nsolamente caracteres) y toda clase de símbolos dando soporte a áreas tales como las\nmatemáticas,  la lingüística y los lenguajes de programación, entre otras. Una de las\nventajas de  la representación Unicode es que incluye a todos los lenguajes escritos\nconocidos (o al menos a casi todos).\n\n       El sistema de representación de caracteres asocia a cada carácter/símbolo un\n“punto de código” (“code point”) es decir un valor numérico. En la página unicode.org se\nencuentran los “charts” que muestran la expresión gráfica de cada punto de código.\n\n     En la tabla 4 se muestran los caracteres previstos en Unicode/ISO 10646 para la\nlengua tibetana\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              6"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -83,7 +105,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p007-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n\n\n\nTabla 4 - Unicode/ISO 10646 para la lengua tibetana. Nota: la tabla presenta los dígitos\n          más significativos del “punto de código” en las columnas.\n\n       El UCS se definió de tal modo que los primeros 127 caracteres coinciden con los\ndefinidos en el ASCII original.\n\n      Los “puntos de código” se codifican de distintas formas. Las más utilizadas con el\nUTF-16 y el UTF-8.\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              7"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -98,30 +122,34 @@
           518.9749755859375,
           385.22576904296875
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/03-n01-p008-visual-01.png",
+        "bbox": [
+          68.25,
+          249.10076904296875,
+          519.3499755859375,
+          385.60076904296875
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p008-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n\n       El UTF-16 es un sistema de codificación de “puntos de código” del UCS de largo\nvariable, que utiliza 2 o 4 bytes para representar los “puntos de código”. Es decir que la\nmínima cantidad de bits usada para representar un carácter es 16. Es el sistema utilizado\npor Windows en sus versiones actuales.\n\n       El UTF-8 es también un sistema de codificación de los “puntos de código” del UCS\nde largo variable, con la diferencia que utiliza de 1 a 6 bytes (aunque en la práctica se usa\nhasta 3 bytes) por lo que el mínimo requerido son 8 bits.\n\n      La siguiente tabla muestra los rangos de “puntos de código” (indicados por U-\nhhhhhhhh, donde hhhhhhhh son 8 dígitos hexadecimales) y su respectiva codificación\nsegún este algoritmo:\n\n\nU-00000000 – U-0000007F:   0xxxxxxx\n\nU-00000080 – U-000007FF:   110xxxxx 10xxxxxx\n\nU-00000800 – U-0000FFFF:   1110xxxx 10xxxxxx 10xxxxxx\n\nU-00010000 – U-001FFFFF:   11110xxx 10xxxxxx 10xxxxxx 10xxxxxx\n\nU-00200000 – U-03FFFFFF:   111110xx 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx\n\nU-04000000 – U-7FFFFFFF:   1111110x 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx 10xxxxxx\n\n       El UTF-8 tiene la interesante propiedad que los “puntos de código” correspondientes\nal ASCII se codifican en solo 1 byte, con lo que un texto que contenga solamente caracteres\nrepresentables en ASCII tendrá la misma representación en ASCII que en UTF-8.\n       El UTF-8 es el sistema de codificación del UCS que se está convirtiendo en el\nestándar universal, ya que está adoptado en forma obligatoria por los sitios y navegadores\nde Internet.\n\n3.3  Tipo String\n\n       El tipo string es una sucesión de caracteres. Existen varias formas de representación\ninterna. Lo principal a saber es dónde termina la sucesión.\n\n       Una primera manera es emplear largo fijo. Esta representación es demasiado\n            rígida.\n\n       Una segunda manera es reservar un código especial para fin de string. Este\n          código especial no podrá formar parte del string. Por ejemplo, el lenguaje \"C\"\n             utiliza el NULL para fin de string. Cuando se utiliza combinado con codificación la\n           codificación de los caracteres en ASCII (u otro sistema de representación de\n           caracteres similar). Esta representación recibe el nombre de ASCIIZ.\n\n       Una tercera manera consiste en convertir los strings en un registro donde el\n          primer campo tiene el largo y el segundo tiene el contenido. En BASIC se\n         pueden encontrar ejemplos de esta representación.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              8"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
     "pagina_pdf": 9,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p009-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n3.4  Tipo Natural (entero sin signo)\n\n3.4.1  Representación Binaria\n\n      Los enteros sin signo (siempre positivos, incluyendo el 0) poseen la representación\nmás simple: su código binario coincide con su expresión en base 2 restringida a un número\nfijo de bits. Se utilizan para contadores, direcciones, punteros y para derivar otros tipos.\n\n       Las operaciones elementales de este tipo son las cuatro usuales para los números\nenteros (+ - * / ).\n\n      Por ejemplo en la suma de 2 enteros sin signo, se aplica el algoritmo usual para los\nnúmeros binarios. Veamos un par de casos considerando representaciones de 8 bits\n\n\n      Ejemplo 1:\n\n            000110000 ← bits de acarreo, carry final = 0\n       25   00011001\n     + 74   01001000\n\n       99   01100001\n\n      Ejemplo 2:\n\n            111110000 ← bits de acarreo, carry final = 1\n       25   00011001\n     +234   11101010\n\n      259   00000011   la representación no es correcta\n\n      Los bits de carry (acarreo) de las operaciones anteriores (000110000 y 111110000)\nse presentan en la primera línea de la operación. Notar que si el último bit de acarreo (es el\ndenominado bit de acarreo o carry de la operación) es 1, el código binario resultante no\nrepresenta  al resultado de  la operación. En ese caso  (carry =  1) ha sucedido un\ndesbordamiento, lo que indica que nos hemos salido del rango de la representación.\n\n       El problema principal en esta representación, que es común a todas las basadas en\nun tamaño fijo de palabra, es que estamos restringidos en el tamaño y las operaciones\npueden, por tanto, generar un desbordamiento (en este caso indicado por el carry en 1).\n\n      Los tamaños usuales para esta representación son: el byte (0 a 255 ), la palabra de\n2 bytes (16 bits, 0 a 216-1), la palabra de 4 bytes (32 bits, 0 a 232-1) y, actualmente, la\npalabra de 8 bytes (64 bits, 0 a 264-1). En general el rango de la representación para n bits\nserá:\n      0 ≤ N ≤ 2n -1\n\n3.5  Tipo Entero (con signo)\n\n3.5.1  Representación Valor Absoluto y Signo\n\n       Si tenemos n bits para representar el número, tomamos uno para el signo y el resto\nrepresenta el valor absoluto del número en binario (expresión del numero en base 2).\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              9"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
     "pagina_pdf": 10,
     "recursos": [
-      {
-        "tipo": "tabla",
-        "archivo": "tablas/03-n01-p010-tabla-01.csv",
-        "bbox": [
-          240.68999938964845,
-          83.9007568359375,
-          356.8999938964844,
-          98.50079345703125
-        ]
-      },
       {
         "tipo": "tabla",
         "archivo": "tablas/03-n01-p010-tabla-02.csv",
@@ -151,9 +179,53 @@
           305.0,
           742.0757751464844
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/03-n01-p010-visual-01.png",
+        "bbox": [
+          238.0500030517578,
+          83.50079345703125,
+          357.29998779296875,
+          98.85076904296875
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/03-n01-p010-visual-02.png",
+        "bbox": [
+          140.14999389648438,
+          542.9007568359375,
+          242.5,
+          587.1507568359375
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/03-n01-p010-visual-03.png",
+        "bbox": [
+          139.75,
+          625.1007690429688,
+          204.89999389648438,
+          742.2507934570312
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/03-n01-p010-visual-04.png",
+        "bbox": [
+          240.0500030517578,
+          625.1007690429688,
+          305.20001220703125,
+          742.2507934570312
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [
+      "Candidato a tabla rechazado 1; conservar texto y referencia visual"
+    ],
+    "referencia_visual": "verificaciones/paginas/03-n01-p010-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n                               Msb1                   lsb\n                                           bn-1   bn-2    ...  b1   b0\n\n                                              bn-1 = Signo.\n                                               bn-2 ... b1 b0 = Valor absoluto\n\n       Si bn-1 = 1 entonces el número es negativo.\n\n       Si bn-1 = 0 entonces es positivo.\n\nEjemplo: (en 4 bits)\n\n            0110 6\n            1110 -6\n\n      Para n bits el rango del número representado es:\n\n                  - (2n-1 – 1) ≤ N ≤ 2n-1 - 1\n\n\n     En esta representación tenemos dos formas de representar el cero, 1000 y 0000\n(para n=4). Esto puede verse como un inconveniente. Además las operaciones no trabajan\ndirectamente con la representación sino que deben interpretarse en base a los signos\nrelativos.\n\n3.5.2  Representación Complemento a Uno\n\n      Los números positivos se representan en binario, y los números negativos se\nrepresentan como el valor absoluto complementado bit a bit.\n\n      Para n bits el rango del número representado es:\n\n                    - (2n-1 – 1) ≤ N ≤ 2n-1 - 1\n\n         si n = 8\n\n               msb  Lsb\n            5 0000 0101\n              -5 1111 1010\n\n       Ejemplo: (n = 4)\n\n              -7   1000        0    0000\n               -6   1001        1    0001\n               -5   1010        2    0010\n               -4   1011        3    0011\n               -3   1100        4    0100\n               -2   1101        5    0101\n               -1   1110        6    0110\n            0    1111        7    0111\n\n\n1  MSB (Most Significant Bit). lsb (least significant bit).\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              10"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -170,7 +242,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p011-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n       El orden en binario (interpretando los códigos como si fueran números en base 2,\naunque no  lo son) no corresponde  al orden de  los números que representa. Otra\ndesventaja, es que hay dos representaciones distintas para el cero (0000 y 1111).\n\n3.5.3  Representación Desplazamiento\n\n      La representación por desplazamiento supone un corrimiento de los valores a\nrepresentar según un valor d (llamado desplazamiento), y posteriormente se la aplica el\nmódulo para que se pueda almacenar en el tamaño de la representación deseada. Para el\ndesplazamiento, se supone que el valor codificado (resultado de la operación N + d), es un\nnúmero que para n bits es un valor entre 0 y 2n-1, por lo que permite representar valores\ndesde –d a 2n-d-1. En general para representar 2n números diferentes, se  asigna a d el\nvalor 2n-1, o 2n-1-1.\n\n     N ( N + d ) representado con n bits\n\n       Ejemplo: n=4, d= 8\n\n     -80000\n        -7 0001\n            ....\n        -1 0111\n      0 1000\n      1 1001\n            ....\n      7 1111\n\n      La propiedad más importante de esta representación es que los códigos conservan\nel orden de los números, con o sin signo. En particular, toda representación de un número\nnegativo es menor que cualquiera de un número positivo. Otra ventaja, es que hay una sola\nrepresentación para el cero.\n       El principal inconveniente de esta representación es que los algoritmos de las\noperaciones usuales son más complejos.\n\n3.5.4  Representación Complemento a Dos\n\n      Los números positivos se representan directamente en binario y para conseguir el\ncódigo de los negativos, se complementa el valor absoluto y se los incrementa en uno.\n\n     N N2                          si N 0\n\n     N not (-N2 ) + 1 = N       si N <0\n\n      Por ejemplo, para números de 8 bits se tiene:\n\n       Si 70 = 01000110, entonces para lograr -70 hago el complemento a uno (negación\nbit a bit) de esta configuración y luego le sumo uno, luego:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              11"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -187,25 +261,33 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p012-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n\n      Las propiedades más importantes de esta representación son:\n\n       Mantiene la suma (la suma con o sin signo es la misma operación, es decir que\n             el algoritmo es el mismo). Es decir la suma de las representaciones da la\n          representación de la suma de los números representados, sean estos positivos o\n           negativos.\n\n       Es coherente la representación del cero:\n\n             00000000  0\n              11111111  not 0\n                 1\n             00000000\n\n            repr( 0 ) = repr( -0 )\n\n       Se pierde la relación de orden. El algoritmo de comparación de A con B depende\n         de los signos de A y de B.\n\n       La resta se hace sumando el negativo del sustraendo, con lo que tambien se\n          mantiene.\n\n       A - B = A + ( -B ) = A + not B + 1\n\n       Al igual que en toda representación de largo fijo las operaciones pueden generar\noverflow. Pero a diferencia del caso de la representación binaria (entero sin signo) en este\ncaso  el  bit de carry no indica por  sí solo esta condición. Veamos algunos ejemplos\nilustrativos de los distintos casos posibles:\n\n      Ejemplo 1:\n              000110000   carry final = 0\n       25      00011001\n    +  74      01001000\n\n       99      01100001   representación correcta (overflow = 0)\n\n      Ejemplo 2:\n              111110000   carry final = 1\n       25      00011001\n    + -22      11101010\n\n        3      00000011   representación correcta (overflow = 0)\n\n      Ejemplo 3:\n              011100000   carry final = 0\n       25      00011001\n    + 114      01110010\n\n      139      10001011   -117 representación incorrecta (overflow = 1)\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              12"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
     "pagina_pdf": 13,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p013-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n\n      Ejemplo 4:\n              100010100   carry final = 1\n     -120      10001000\n    + -22      11101010\n\n     -142      01110010  114 representación incorrecta (overflow = 1)\n\n     En esta representación para saber si hubo overflow al final de la operación hay que\nverificar la existencia de acarreo en los dos bits más significativos. Dejamos a cargo del\nlector determinar la expresión lógica del overflow en función de dichos acarreos.\n\n      Para el caso de la multiplicación sucede algo paradójico: si bien la representación\nmantiene también dicha operación, la forma usual de implementar la operación no lo hace.\n\n     Veamos primero con ejemplos la primer parte de la afirmación:\n\n      Ejemplo 1:\n       25      00011001\n    x   3      00000011\n\n       15      00011001\n       6      00011001\n\n       75      01001011   representación correcta\n\n      Ejemplo 2:\n      -22      11101010\n    x   3      00000011\n\n        6      11101010\n       6      11101010\n\n      -66      10111110   representación correcta\n\n       El problema es que la multiplicación binaria se implementa normalmente dando el\nresultado en el doble de bits que los operandos. Esto es: si los operandos son de n bits, el\nresultado de  la multiplicación se calcula en 2n  bits. Esto es porque de otra manera\nrápidamente nos iríamos de representación aunque multiplicáramos operandos pequeños.\n       Al extender el resultado de la operación a 2n bits, la propiedad de mantener la\nmultiplicación deja de ser cumplida por la representación complemento a 2. De allí es que\nse diga habitualmente que la representación complemento a 2 mantiene la suma pero no la\nmultiplicación (aunque estrictamente no sea correcta la afirmación).\n\n     De hecho  la  propiedad  del  mantenimiento de ambas  operaciones (suma  y\nmultiplicación) se desprende del hecho que en el fondo la aritmética de la representación de\ncomplemento a 2 tiene un vínculo muy estrecho con la aritmética del módulo.\n     Veamos este punto. Primero observemos que para n bits, el complemento a 1 de un\nnumero cumple con:\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              13"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
     "pagina_pdf": 14,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p014-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n     N + N = 2n - 1\n\n      Por tanto:\n\n     N + N + 1 = 2n\n\n      o sea:\n\n     N + N = 2n  -N = -1 x 2n + N\n\n       dicho de otra manera el complemento a 2 de un número es lo que le falta para llegar\na 2n (por ejemplo en 8 bits, el complemento a 2 de 22 es 234, el complemento a 2 de 117 es\n139 y así). La segunda parte es una forma equivalente de plantear la primera, de forma de\nevidenciar lo que viene a continuación.\n\n      Consideremos ahora la representación de un número N cualquiera. Si N es positivo\nse cumple siempre que:\n\n     N = 0 x 2n + N\n\n       y si fuera negativo se cumplirá que:\n\n      -N = -1 x 2n + N\n\n      Entonces en ambos casos la representación del número coincide con el resto de la\ndivisión entera del numero entre 2n. Es una propiedad conocida que la aritmética del resto\n(aritmética de módulo) mantiene las operaciones de suma y multiplicación, siempre que se\ntenga la precaución de tomar el módulo (resto de la división entera) de la operación\nrealizada entre los módulos. Esto equivale a quedarse con los n bits menos significativos del\nresultado. Como vimos esto se hace en la práctica con la suma, pero no se hace con la\nmultiplicación (ya que se extiende a 2n bits), por lo que la propiedad solo se aplica a la\nsuma en el caso práctico.\n\n3.5.5  Representación Decimal\n\n     Se usan para sumar cantidades de muchos dígitos donde no se puede perder\nprecisión. En aplicaciones comerciales se tiene un caso típico. Pueden ser del largo que se\nquiera y se representan internamente en forma similar a un string formado por los dígitos de\nsu expresión en base 10, incluyendo el signo de “-“ al comienzo si es negativo.\n\n      La codificación típica es utilizando ASCII para los dígitos, signo y punto (o cualquier\notro sistema de codificación de caracteres compatible con él):\n\n             0 -> 00110000\n             1 -> 00110001\n                         .........\n             9 -> 00111001\n\n      Observamos que en la representación en 8 bits para dígitos, se usan 10 de los 256\ncódigos, es decir es muy ineficiente.\n\n      Los  algoritmos para  las operaciones son  similares a  los empleados en  las\noperaciones decimales hechas a mano. Para sumar, por ejemplo, primero se deben alinear\nlos strings de modo que los finales estén enfrentados. Se deben rellenar hacia la izquierda\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              14"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
     "pagina_pdf": 15,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p015-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\nel mas corto con “0” para que los dos strings tengan el mismo largo. Luego se recorre de\nderecha a izquierda dígito a dígito. Se debe obtener el valor del dígito de cada sumando a\npartir de su representación como carácter. Si la codificación es ASCII se puede hacer una\noperación de “máscara” (AND bit a bit) con 0x0F, ó restar el carácter ‘0’ (si el lenguaje lo\npermite) ó utilizar la función “ordinal” o similar que algunos lenguajes poseen (que recibe el\ncarácter como argumento y devuelve el dígito que representa como número entero).\n      Luego que se obtiene la pareja de dígitos se realiza la operación (teniendo en cuenta\nlos signos de los sumandos). Si el resultado es mayor que nueve (para el caso de suma) se\nresta 10 y se acarrea 1 para la suma de los próximos dígitos. Si el resultado es menor que\ncero (para la resta), se suma 10 y se acarrea un -1 para la resta de la siguiente pareja de\ndígitos.\n       Al finalizar el proceso se deben quitar los 0 a la izquierda del número para terminar\nde darle formato al string que representará al resultado de la operación.\n\n3.5.6  Representación Decimal Empaquetado (BCD)\n\n     En la representación Decimal se emplean 8 bits para cada lugar, cuando solamente\nnecesita 4 bits. Por esta razón se define la representación Decimal Empaquetado, en los\ncuales se codifica con 4 bits cada dígito, ocupando así un solo “nibble” (“nibble” es el\nconjunto de 4 bits). También se les llama Packed BCD (Binary Coded Decimal).\n\n     Vemos un ejemplo de codificación:\n\n            1234512345 =>=> 000100100011010001011100000100100011010001011100\n\n\n                      11   22   33   44   55   ++\n\n       El nibble más a la derecha se utiliza como marca de fin e indica el signo del número.\nEl código 1100 (C hexadecimal) indica el fin de un positivo, mientras que el 1101 (D) indica\nel fin de un negativo. A veces también se utiliza el código 1111 (F) para indicar el fin (sería\nsin signo, es decir positivo).\n\n      Para operar con estas representaciones es necesario alinear los números (para que\nlos dígitos del mismo peso queden enfrentados) y luego se suma dígito a dígito teniendo en\ncuenta el signo. Para obtener cada dígito recurro a técnicas de “máscara” (AND con 0x0F)\npara obtener el dígito del nibble inferior y de desplazamiento (SHIFT) a la derecha (4 bits)\npara obtener el dígito del nibble superior. En el resto el algoritmo es como el descripto para\nel caso de la representación Decimal. Luego que se tienen los dos digitos de un byte del\nresultado se arma el byte desplazando el digito de la parte alta del byte a la izquierda (4\nbits) y haciendo un OR con el dígito de la parte baja del byte.\n\n3.6  Tipo Fraccionario\n\n3.6.1  Representación Decimal con parte fraccional\n\n      Es una extensión de la representación Decimal, donde además se representa el\npunto decimal con el carácter “.”.\n\n     En este caso para sumar primero se deben alinear los strings de modo que los\npuntos decimales estén enfrentados. Se deben rellenar hacia la derecha y/o izquierda con\n“0” para que los dos strings tengan el mismo largo. Luego el algoritmo es análogo al ya\ndescripto para la representación Decimal.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              15"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -222,7 +304,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p016-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n3.6.2  Representación Punto Fijo\n\n      Para  representar números con  parte  fraccional se puede  utilizar un número\ndeterminado de bits (ej: 16, 32, 64), asignando un cierto número fijo de bits para representar\nla parte entera del número y el resto para la parte fraccional. La parte entera siempre ocupa\nlos bits más significativos del código.\n\n      La representación se obtiene representando en Complemento a 2  el número\nresultante de multiplicar N por 2f, siendo f el número de bits dedicados a la parte fraccional.\n\nEjemplo: Si se desea convertir 15,2510 a punto fijo de 10 bits, utilizando 5 bits para la parte\nfraccional, primero se debe multiplicar el número por 25. Ahora, es conveniente recordar,\nque multiplicar por 2f es muy sencillo de realizar directamente en binario, ya que implica\nmultiplicar por la base, operación coloquialmente conocida como “correr la coma”. Entonces,\nprimero se convierte 15,2510 a base 2: 15,2510 = 1111,012. Luego:\n\n       1111,012 * 2510 = 111101000\n\nFinalmente, se agregan ceros a la izquierda hasta completar los 10 bits, dando como\nresultado 0111101000.\n\nSi el número a convertir fuera -15,25, bastaría con complementar a 2 el resultado obtenido\nen el punto anterior.\n\n3.6.2.1  Operaciones en Representación Punto Fijo\n\n      Para sumar y restar se opera directamente con las representaciones y el resultado\nes consistente. Para la multiplicación se requiere corregir el resultado dividiendo entre 2f.\nPara la división se debe multiplicar el resultado por dicho número.\n\n3.6.3  Representación Punto Flotante\n\n     En  las  distintas  arquitecturas  de  computadoras  se  han  utilizado  diversas\nrepresentaciones para expresar números reales, todas  ellas basadas en  la siguiente\nnotación :\n\n      N=(−1)s.be. M\n\n      donde: s es el signo\n           e es el exponente\n        M es la mantisa\n           b es la base de representación\n\n      Las bases utilizadas han sido, normalmente, 10 y 2. Dado que esta representación\nes ambigua (existen varias representaciones para un mismo numero) se utiliza una versión\nmás restringida que se llama normalizada. Los números normalizados son aquellos en que\nel bit más significativo de la mantisa es distinto de cero o, lo que es equivalente, son\naquellos en que la mantisa sea máxima.\n\n3.6.3.1  Estándar IEEE 754 de punto flotante\n\n      Para que los números representados en punto flotante fueran posibles intercambiar\nentre distintas arquitecturas se establece el estándar IEEE 754 que define el formato y las\noperaciones con estos. El estándar IEEE 754 usa  la base 2 (b = 2) y su mantisa\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              16"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -260,6 +344,26 @@
       },
       {
         "tipo": "candidato_visual",
+        "archivo": "diagramas/03-n01-p017-visual-02.png",
+        "bbox": [
+          125.1500015258789,
+          173.20074462890625,
+          470.20001220703125,
+          227.55078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/03-n01-p017-visual-04.png",
+        "bbox": [
+          125.1500015258789,
+          421.60076904296875,
+          470.20001220703125,
+          449.1507568359375
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
         "archivo": "diagramas/03-n01-p017-visual-05.png",
         "bbox": [
           108.0,
@@ -269,7 +373,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p017-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\nnormalizada es de la forma 1,F. La representación utiliza el signo, el exponente (codificado\nusando repreentación desplazamiento) y la parte fraccional de la mantisa (lo que está\ndespués de la “coma binaria”). En definitiva el número se representa por la terna de códigos\nbinarios S (codificación del signo),E (codificación del exponente en desplazamiento),F\n(codificación de la parte fraccional de la mantisa en binario).\n\n         El estándar define tres formatos (en función de la cantidad de bits utilizados):\n\n                       S (bits)  E (bits)  F (bits)    Total (bytes)\n           Simple Precisión    1       8        23       4\n          Doble Precisión     1       11       52       8\n            Precisión Extendida  1       15       64       10\n\n      La “Precisión Extendida” se usa para resultados intermedios de operaciones, pero\nno para almacenamiento permanente.\n\n      Los números se almacenan de la siguiente forma :\n\n\n\n\n\n     En el curso usaremos también la \"Media Precisión\" (no se usa en la práctica) que\ntiene:\n\n                       S (bits)  E (bits)  F (bits)    Total (bytes)\n          Media Precisión     1       5        10       2\n\n      Los números normalizados son de  la forma  :  (-1)s 1,F  2e, donde  el  bit más\nsignificativo de la mantisa es un 1. Como todos los números normalizados tienen un uno en\nel  bit más significativo el estándar define una representación que omite este  bit (para\noptimizar). Esta consiste en: un 1 implícito, una coma implícita y luego la parte \"fraccional\"\nde la mantisa.\n\n      Por lo tanto la representación a utilizar es de la forma :\n\n     N =(−1)s.2e+127.(1, F ) para números de simple precisión\n     N =(−1)s.2e+1023.(1, F )para números de doble precisión\n\n       El conjunto de valores posibles pueden ser divididos en los siguientes:\n       cero\n      números normalizados\n      números desnormalizados\n       infinitos\n      NaN (¬E, no es un número, como por ejemplo, la raíz cuadrada de un número\n       negativo)\n\n      Las clases se distinguen principalmente por el valor del campo “E” (exponente),\nsiendo modificada ésta por el campo “F” (fracción). Cada clase se representa con los\nsiguientes rangos de valores:\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              17"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -284,9 +390,21 @@
           487.6999969482422,
           165.67578125
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/03-n01-p018-visual-01.png",
+        "bbox": [
+          107.44999694824219,
+          84.70074462890625,
+          487.8999938964844,
+          165.85076904296875
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p018-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n\n                        E (Exponente)           F (Fracción)\n       Normalizados     0000….0 < Exp < 1111….1  Cualquier combinación\n       Desnormalizados  0000………………………..0              0\n       Cero         0000………………………..0           0\n          Infinito                   1111..................................1           0\n       Not a Number         1111..................................1               0\n\n      Los números desnormalizados sirven para operar con números menores que el\nmenor número normalizado representable. Estos números asumen un 0 implícito en vez del\n1 implícito de los números normalizados. Por lo tanto cuando tenemos un número en\nnotación punto flotante desnormalizado estamos representando el número (ejemplo para\nsimple precisión):\n\n       (−1)s.2−126.(0, F )\n\n      donde el exponente coincide con el exponenete del mas negativo normalizado\n\n3.6.3.2  Operaciones en Representación Punto Flotante\n\n      Las operaciones (suma,  resta,  multiplicación) se  realizan mediante algoritmos\nespecializados para la representación.\n\n      Para la suma se debe:\n                    -   alinear los exponentes (llevando el menor al mayor), adecuando\n               concordamentemente la mantisa (teniendo en cuenta el 1 omitido)\n                    -  sumar las mantisas teniendo en cuenta los signos\n                    -   normalizar, acomodando la mantisa y el exponente, si corresponde\n\n      Para la multiplicación se debe:\n                    -   determinar el signo en base a los signos de los operandos\n                    -  sumar los exponentes\n                    -   multiplicar las mantisas\n                    -   normalizar, acomodando la mantisa y el exponente, si corresponde\n\n3.6.3.3  Normalización y Pérdida de Información\n\n     Como vimos los números normalizados son de la forma: 1,F. donde el bit más\nsignificativo de la mantisa es un 1. Todos los números deben ser representados en su forma\nnormalizada (siempre que se pueda) y los resultados finales de operaciones se deben\nnormalizar.\n       El método de normalización utilizado es mover la coma a la parte más significativa\nde la cifra, es decir, variando el peso aritmético de los dígitos que lo componen.\n       Ejemplo: Representación de un decimal a binario en punto  flotante (precisión\nsimple):\n\n     Se codificará el número decimal -118,625 usando el sistema de la IEEE 754.\n\n     Dado que es un número negativo, el signo es \"1\".\n       Primero, hay que escribir el número (sin signo) usando su expresión en base 2. El\nresultado es 1110110,101. Luego se mueve la coma “binaria” a la izquierda, dejando sólo\nun dígito a su izquierda.\n                            1110110,101 = 1,110110101×26.\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              18"
   },
   {
     "fuente": "Material_Curso/Temario/03_Representacion_interna_de_datos/Notas_03_Representacion_Interna_de_Datos_2026_v5.pdf",
@@ -301,8 +419,20 @@
           437.70001220703125,
           263.55078125
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/03-n01-p019-visual-01.png",
+        "bbox": [
+          157.35000610351562,
+          217.00079345703125,
+          437.95001220703125,
+          263.80078125
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/03-n01-p019-pagina.jpg",
+    "texto_original": "Arquitectura del Computador 1                                                                       Notas de Teórico\n\n\n       Esto es un número en punto flotante normalizado.\n      La parte fraccional de la mantisa es la parte a la derecha de la coma binaria,\nrellenada con ceros a la derecha hasta obtener los 23 bits. Es decir\n                     F = 11011010100000000000000.\n       El exponente es 6, que debe ser representado en Desplazamiento. Para el formato\nIEEE 754 de 32 bits, el desplazamiento es 127, así es que 6 + 127 = 133. En binario, esto\nse escribe como 10000101.\n                          E = 10000101\n\nEl numero queda entonces:\n\n             S      E                  F\n\n               1    10000101      11011010100000000000000\n\n\n3.6.3.4  Perdida de Precisión\n\n     Una  característcia de  esta  representación  es que  el  conjunto de números\nrepresentados no es contínuo, pudiendo existir \"huecos\" importantes. Esto lleva que en una\nsuma puede suceder que el resultado coincida con el mayor de los operandos. Es fácil de\nver si se piensa qué pasa si el numero de bits a correr hacia la derecha (para alinear los\nexponentes) hace que el bit más significativo sea menos significante que el bit menos\nsignificativo de la otra mantisa: al sumar y tomar los bits mas significativos sólo se estarán\nconsiderando los bits de la mantisa del número mayor.\n\n3.7  Tipo Moneda\n\n      Para representar cantidades monetarias se suele utilizar una representación del tipo\n\"punto fijo\", con un numero suficiente de dígitos luego de punto fraccional de forma de darle\ncierta precisión a las operaciones financieras hasta el nivel de los \"centavos\".\n\n     Una forma alternativa de verlo es pensar que lo que se almacena es la parte entera\nde la cantidad multiplicada por una potencia de 10. Por ejemplo el BASIC de Microsoft\ndefine el tipo \"currency\" como un entero de 64 bits que resulta de multiplicar la cantidad\noriginal por 10.000.\n\n      Es importante tener en cuenta que representaciones con precisión variable, como el\nPunto Flotante, no son buenas representaciones para este tipo de información.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              19"
   }
 ]

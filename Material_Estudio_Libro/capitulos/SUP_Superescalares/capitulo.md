@@ -1,721 +1,1311 @@
 # Capítulo SUP · Superescalares {#cap-sup}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_Superescalares_2025
 
 Origen: Material_Curso/Temario/15_Superescalares/Notas_Superescalares_2025.pdf (blob 382b1bfa2d7e5ac2dbbc38646bb8a09f81d04903).
 
-### Página PDF 1
+### Página PDF 1 {#nota-sup-n01-p001}
 
-| Arquitectura de computadoras<br>Superescalares |  |  |
-| --- | --- | --- |
-|  | Arquitectura de computadoras<br>Superescalares |  |
-|  |  |  |
-| Facultad de Ingeniería - Universidad de la República<br>Curso 2025 |  |  |
+![Diapositiva original, página PDF 1](verificaciones/paginas/SUP-n01-p001-pagina.jpg)
 
-[Datos CSV](tablas/SUP-n01-p001-tabla-01.csv)
+![Recurso de la Nota, página PDF 1; pie pendiente de cotejo](diagramas/SUP-n01-p001-visual-02.png)
 
-### Página PDF 2
+![Recurso de la Nota, página PDF 1; pie pendiente de cotejo](ilustraciones/SUP-n01-p001-visual-01.png)
 
-| CPU MIPS SIN Pipeline |  |  |
-| --- | --- | --- |
-|  | CPU MIPS SIN Pipeline |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-
-[Datos CSV](tablas/SUP-n01-p002-tabla-01.csv)
+Arquitectura de computadoras
 
-### Página PDF 3
+Superescalares
 
-| Pipeline MIPS |  |  |
-| --- | --- | --- |
-|  | Pipeline MIPS |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-
-[Datos CSV](tablas/SUP-n01-p003-tabla-01.csv)
+Facultad de Ingeniería - Universidad de la República
 
-### Página PDF 4
+Curso 2025
 
-|  | Pipeline MIPS: Forwarding |  |  |
-| --- | --- | --- | --- |
-|  |  | Pipeline MIPS: Forwarding |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
-|  |  |  |  |
+### Página PDF 2 {#nota-sup-n01-p002}
 
-[Datos CSV](tablas/SUP-n01-p004-tabla-01.csv)
+![Diapositiva original, página PDF 2](verificaciones/paginas/SUP-n01-p002-pagina.jpg)
 
-### Página PDF 5
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](diagramas/SUP-n01-p002-visual-03.png)
 
-|  | Diagramas de tiempos |  |  |  |
-| --- | --- | --- | --- | --- |
-|  |  | Diagramas de tiempos |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  | ● La ejecución del pipeline se puede<br>expresar con un diagrama de tiempo<br>vs instrucciones. |  |  |  |
-|  |  | ● La ejecución del pipeline se puede<br>expresar con un diagrama de tiempo<br>vs instrucciones. |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](ilustraciones/SUP-n01-p002-visual-01.png)
 
-[Datos CSV](tablas/SUP-n01-p005-tabla-01.csv)
+CPU MIPS SIN Pipeline
 
-### Página PDF 6
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](ilustraciones/SUP-n01-p002-visual-02.png)
 
-| Operaciones Multiciclo (1/11) |  |  |
-| --- | --- | --- |
-|  | Operaciones Multiciclo (1/11) |  |
-|  |  |  |
-|  |  |  |
-| ● Una simplificación introducida en el<br>pipeline MIPS de 5 etapas es que todas<br>las operaciones tienen la misma duración<br>en etapa de ejecución.<br>● En la práctica esto no ocurre, ya que por<br>ejemplo, se diferencian:<br>○ Operaciones de ALU enteras<br>○ Multiplicaciones/Divisiones enteras<br>○ Operaciones de ALU PF |  |  |
+### Página PDF 3 {#nota-sup-n01-p003}
 
-[Datos CSV](tablas/SUP-n01-p006-tabla-01.csv)
+![Diapositiva original, página PDF 3](verificaciones/paginas/SUP-n01-p003-pagina.jpg)
 
-### Página PDF 7
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/SUP-n01-p003-visual-03.png)
 
-| Operaciones Multiciclo (2/11) |  |  |
-| --- | --- | --- |
-|  | Operaciones Multiciclo (2/11) |  |
-|  |  |  |
-|  |  |  |
-| ● Al agregar operaciones multiciclo, hay dos<br>alternativas:<br>○ Alargar el ciclo de reloj para mantener<br>el pipeline.<br>○ Separar las unidades funcionales como<br>diferentes paths de ejecución, cada una<br>con diferente cantidad de etapas de<br>duración. |  |  |
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](ilustraciones/SUP-n01-p003-visual-01.png)
 
-[Datos CSV](tablas/SUP-n01-p007-tabla-01.csv)
+Pipeline MIPS
 
-### Página PDF 8
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](ilustraciones/SUP-n01-p003-visual-02.png)
 
-| Operaciones Multiciclo (3/11) |  |  |
-| --- | --- | --- |
-|  | Operaciones Multiciclo (3/11) |  |
-|  |  |  |
-|  |  |  |
-| Imagen tomada del libro Computer Architecture, a Quantitative Approach. John L. Hennessy y David Patterson (2011) |  |  |
+### Página PDF 4 {#nota-sup-n01-p004}
 
-[Datos CSV](tablas/SUP-n01-p008-tabla-01.csv)
+![Diapositiva original, página PDF 4](verificaciones/paginas/SUP-n01-p004-pagina.jpg)
 
-### Página PDF 9
-
-| Operaciones Multiciclo (4/11) |  |  |
-| --- | --- | --- |
-|  | Operaciones Multiciclo (4/11) |  |
-|  |  |  |
-|  |  |  |
-| ● El pipeline presentado tiene las siguientes<br>unidades funcionales:<br>○ ALU entera (1 ciclo)<br>○ Multiplicador FP/Entero (7 ciclos, en<br>pipeline)<br>○ Sumador FP (4 ciclos, en pipeline)<br>○ Divisor (24 ciclos, sin pipeline) |  |  |
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](diagramas/SUP-n01-p004-visual-03.png)
 
-[Datos CSV](tablas/SUP-n01-p009-tabla-01.csv)
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](ilustraciones/SUP-n01-p004-visual-01.png)
 
-### Página PDF 10
+Pipeline MIPS: Forwarding
 
-|  | Operaciones Multiciclo (5/11) |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  | Operaciones Multiciclo (5/11) |  |  |
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-|  | ● ¿Cómo se ve la ejecución ahora? |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-|  | ● Como las unidades funcionales tienen<br>diferentes latencias, las instrucciones<br>pueden finalizar en diferente orden al que<br>aparecen en el programa (finalización<br>fuera de orden)<br>Imagen tomada del libro Computer Architecture, a Quantitative Approach. John L. Hennessy y David Patterson (2011) | ● Como las unidades funcionales tienen<br>diferentes latencias, las instrucciones<br>pueden finalizar en diferente orden al que<br>aparecen en el programa (finalización<br>fuera de orden) |  |  |  |  |
-|  |  |  |  |  |  |  |
-|  |  |  | Imagen tomada del libro Computer Architecture, a Quantitative Approach. John L. Hennessy y David Patterson (2011) |  |  |  |
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](ilustraciones/SUP-n01-p004-visual-02.png)
 
-[Datos CSV](tablas/SUP-n01-p010-tabla-01.csv)
+### Página PDF 5 {#nota-sup-n01-p005}
 
-### Página PDF 11
+![Diapositiva original, página PDF 5](verificaciones/paginas/SUP-n01-p005-pagina.jpg)
 
-| Operaciones Multiciclo (6/11)<br>Nuevos Posibles Hazards |  | 11) |
-| --- | --- | --- |
-|  | Operaciones Multiciclo (6/11)<br>Nuevos Posibles Hazards | 11) |
-|  |  |  |
-|  |  |  |
-| ● Como los largos de las instrucciones son<br>diferentes, es posible que múltiples<br>instrucciones lleguen a la etapa MEM a la<br>misma vez.<br>● Es posible tener hazards WAW dado que<br>las instrucciones no terminan su ejecución<br>en orden.<br>● Dado que el divisor no está en pipeline,<br>pueden ocurrir hazards estructurales<br>(múltiples divisiones deben esperar) |  |  |
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/SUP-n01-p005-visual-03.png)
 
-[Datos CSV](tablas/SUP-n01-p011-tabla-01.csv)
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](ilustraciones/SUP-n01-p005-visual-01.png)
 
-### Página PDF 12
+Diagramas de tiempos
 
-| Operaciones Multiciclo (7/11) |  |  |
-| --- | --- | --- |
-|  | Operaciones Multiciclo (7/11) |  |
-|  |  |  |
-|  |  |  |
-| ● Dado que múltiples instrucciones pueden<br>llegar a la etapa MEM a la misma vez, se<br>debe decidir si a partir de ahí se<br>multiplicarán las conexiones (permitiendo<br>la finalización de múltiples instrucciones a<br>la misma vez), o si se obligará a finalizar<br>una instrucción por vez, obteniendo un<br>hazard estructural en el caso de que<br>varias instrucciones completen la<br>ejecución a la vez. |  |  |
+●La ejecución del pipeline se puede 
+expresar con un diagrama de tiempo 
+vs instrucciones.
 
-[Datos CSV](tablas/SUP-n01-p012-tabla-01.csv)
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](ilustraciones/SUP-n01-p005-visual-02.png)
 
-### Página PDF 13
+### Página PDF 6 {#nota-sup-n01-p006}
 
-|  | Operaciones Multiciclo (8/11) |  |  |
-| --- | --- | --- | --- |
-|  |  | Operaciones Multiciclo (8/11) |  |
-|  |  |  |  |
-|  |  |  |  |
-|  | ● Sin múltiples caminos:<br>● Se debe verificar en etapa ID que no<br>puedan ocurrir hazards estructurales |  |  |
+![Diapositiva original, página PDF 6](verificaciones/paginas/SUP-n01-p006-pagina.jpg)
 
-[Datos CSV](tablas/SUP-n01-p013-tabla-01.csv)
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](diagramas/SUP-n01-p006-visual-02.png)
 
-|  |  | ● Sin múltiples caminos: |
-| --- | --- | --- |
-|  |  |  |
-|  |  |  |
-|  | ● Se debe verificar en etapa ID que no |  |
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](ilustraciones/SUP-n01-p006-visual-01.png)
 
-[Datos CSV](tablas/SUP-n01-p013-tabla-02.csv)
+Operaciones Multiciclo (1/11)
 
-### Página PDF 14
+●Una simplificación introducida en el 
+pipeline MIPS de 5 etapas es que todas 
+las operaciones tienen la misma duración 
+en etapa de ejecución.
 
-| Operaciones Multiciclo (9/11) |  |  |
-| --- | --- | --- |
-|  | Operaciones Multiciclo (9/11) |  |
-|  |  |  |
-|  |  |  |
-| ● Ejemplo:<br>ADD.D F2,F0,F8<br>XOR R1, R2, R3<br>OR R4, R5, R6<br>ADD R7, R8, R9<br>Hazard Estructural |  |  |
+●En la práctica esto no ocurre, ya que por 
+ejemplo, se diferencian:
 
-[Datos CSV](tablas/SUP-n01-p014-tabla-01.csv)
+○Operaciones de ALU enteras
 
-### Página PDF 15
+○Multiplicaciones/Divisiones enteras
 
-| Operaciones Multiciclo (10/11) |  |  |
-| --- | --- | --- |
-|  | Operaciones Multiciclo (10/11) |  |
-|  |  |  |
-|  |  |  |
-| ● Con múltiples caminos:<br>● Requiere múltiples puertos de escritura en<br>banco de registros pero evita hazards<br>estructural en etapa MEM. |  |  |
+○Operaciones de ALU PF
 
-[Datos CSV](tablas/SUP-n01-p015-tabla-01.csv)
+### Página PDF 7 {#nota-sup-n01-p007}
 
-### Página PDF 16
+![Diapositiva original, página PDF 7](verificaciones/paginas/SUP-n01-p007-pagina.jpg)
 
-| Operaciones Multiciclo (11/11) |  |  |  |  |
-| --- | --- | --- | --- | --- |
-|  |  | Operaciones Multiciclo (11/11) |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  | ● Ejemplo:<br>ADD.D F2, F0, F8<br>XOR R1, R2, R3<br>OR R4, R5, R6<br>ADD R7, R8, R9 |  |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  | ● Notar que hay múltiples instrucciones en etapas<br>MEM/WB en el mismo ciclo! |  |  |  |
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/SUP-n01-p007-visual-02.png)
 
-[Datos CSV](tablas/SUP-n01-p016-tabla-01.csv)
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](ilustraciones/SUP-n01-p007-visual-01.png)
 
-### Página PDF 17
+Operaciones Multiciclo (2/11)
 
-| Instrucciones Complejas (1/2) |  |  |
-| --- | --- | --- |
-|  | Instrucciones Complejas (1/2) |  |
-|  |  |  |
-|  |  |  |
-| ● El caso extremo de la situación anterior<br>se da con instrucciones realmente<br>complejas de la arquitectura, como copia<br>de strings o movimientos<br>memoria-memoria.<br>● Adaptar el modelo de pipeline a estas<br>instrucciones exige incluir unidades<br>funcionales de decenas (o cientos!) de<br>ciclos. |  |  |
+●Al agregar operaciones multiciclo, hay dos 
+alternativas:
 
-[Datos CSV](tablas/SUP-n01-p017-tabla-01.csv)
+○Alargar el ciclo de reloj para mantener 
+el pipeline.
 
-### Página PDF 18
+○Separar las unidades funcionales como 
+diferentes paths de ejecución, cada una 
+con diferente cantidad de etapas de 
+duración.
 
-| Instrucciones Complejas (2/2) |  |  |
-| --- | --- | --- |
-|  | Instrucciones Complejas (2/2) |  |
-|  |  |  |
-|  |  |  |
-| ● Unidades funcionales largas impactan por<br>varios lados:<br>○ Mayor cantidad de conexiones de register<br>forwarding.<br>○ Mayor densidad de instrucciones finalizadas<br>fuera de orden<br>● Para evitarlo, una estrategia implementada en<br>CPUs de la arquitectura IA-32 es poner en el<br>pipeline las microinstrucciones generadas por<br>la UC en lugar de las propias instrucciones. |  |  |
+### Página PDF 8 {#nota-sup-n01-p008}
 
-[Datos CSV](tablas/SUP-n01-p018-tabla-01.csv)
+![Diapositiva original, página PDF 8](verificaciones/paginas/SUP-n01-p008-pagina.jpg)
 
-### Página PDF 19
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/SUP-n01-p008-visual-03.png)
 
-| Hazards WAW (1/2) |  |  |
-| --- | --- | --- |
-|  | Hazards WAW (1/2) |  |
-|  |  |  |
-|  |  |  |
-| ● La finalización fuera de orden introduce la<br>posibilidad de que ocurran hazards WAW.<br>● Ejemplo:<br>MUL.D F2,F0,F8<br>ADD.D F2,F4,F6<br>● Hazard WAW! |  |  |
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](ilustraciones/SUP-n01-p008-visual-01.png)
 
-[Datos CSV](tablas/SUP-n01-p019-tabla-01.csv)
+Operaciones Multiciclo (3/11)
 
-### Página PDF 20
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](ilustraciones/SUP-n01-p008-visual-02.png)
 
-| Hazards WAW (2/2) |  |  |
-| --- | --- | --- |
-|  | Hazards WAW (2/2) |  |
-|  |  |  |
-|  |  |  |
-| ● Para evitar el hazard, la dependencia<br>puede detectarse en decodificación y<br>detener el pipeline.<br>● Otra solución es implementar register<br>renaming (presentado más adelante) |  |  |
+Imagen tomada del libro Computer Architecture, a Quantitative Approach. John L. Hennessy y David Patterson (2011)
 
-[Datos CSV](tablas/SUP-n01-p020-tabla-01.csv)
+### Página PDF 9 {#nota-sup-n01-p009}
 
-### Página PDF 21
+![Diapositiva original, página PDF 9](verificaciones/paginas/SUP-n01-p009-pagina.jpg)
 
-| Interrupciones (1/3) |  |  |
-| --- | --- | --- |
-|  | Interrupciones (1/3) |  |
-|  |  |  |
-|  |  |  |
-| ● El manejo de las interrupciones se vuelve<br>más complejo en los pipelines con<br>finalización fuera de orden.<br>● Ejemplo:<br>DIV.D F0, F2, F4<br>ADD.D F10,F10,F8<br>SUB.D F12,F12,F14 |  |  |
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/SUP-n01-p009-visual-02.png)
 
-[Datos CSV](tablas/SUP-n01-p021-tabla-01.csv)
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](ilustraciones/SUP-n01-p009-visual-01.png)
 
-### Página PDF 22
+Operaciones Multiciclo (4/11)
 
-| Interrupciones (2/3) |  |  |
-| --- | --- | --- |
-|  | Interrupciones (2/3) |  |
-|  |  |  |
-|  |  |  |
-| ● El manejo de las interrupciones se vuelve<br>más complejo en los pipelines con<br>finalización fuera de orden.<br>● Si ocurre una interrupción<br>en este momento, no se<br>puede atender hasta no<br>terminar la división! |  |  |
+●El pipeline presentado tiene las siguientes 
+unidades funcionales:
 
-[Datos CSV](tablas/SUP-n01-p022-tabla-01.csv)
+○ALU entera (1 ciclo)
 
-### Página PDF 23
+○Multiplicador FP/Entero (7 ciclos, en 
+pipeline)
 
-| Interrupciones (3/3) |  |  |
-| --- | --- | --- |
-|  | Interrupciones (3/3) |  |
-|  |  |  |
-|  |  |  |
-| ● ¿Soluciones?<br>○ Mantener un buffer con las<br>operaciones finalizadas, impactando<br>sus resultados una vez que todas las<br>instrucciones que se despacharon<br>antes finalizaron, obligando a las<br>instrucciones a finalizar en orden. |  |  |
+○Sumador FP (4 ciclos, en pipeline)
 
-[Datos CSV](tablas/SUP-n01-p023-tabla-01.csv)
+○Divisor (24 ciclos, sin pipeline)
 
-### Página PDF 24
+### Página PDF 10 {#nota-sup-n01-p010}
 
-| Commit Stage (1/3) |  |  |
-| --- | --- | --- |
-|  | Commit Stage (1/3) |  |
-|  |  |  |
-|  |  |  |
-| ● Para poder atender interrupciones sin<br>importar en qué etapa se produzcan, se<br>debe agregar una etapa adicional,<br>denominada commit. Al llegar a dicha<br>etapa una instrucción se considerará<br>finalizada. |  |  |
+![Diapositiva original, página PDF 10](verificaciones/paginas/SUP-n01-p010-pagina.jpg)
 
-[Datos CSV](tablas/SUP-n01-p024-tabla-01.csv)
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/SUP-n01-p010-visual-03.png)
 
-### Página PDF 25
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](ilustraciones/SUP-n01-p010-visual-01.png)
 
-| Commit Stage (2/3) |  |  |
-| --- | --- | --- |
-|  | Commit Stage (2/3) |  |
-|  |  |  |
-|  |  |  |
-| ● Se agrega un nuevo banco de registros, el<br>cual será actualizado en la etapa commit,<br>y que tendrá únicamente el propósito de<br>servir para restaurar el estado en caso de<br>una interrupción.<br>● De este modo, se diferencian el banco de<br>registros físico (el usado hasta el<br>momento), del banco de registros de la<br>arquitectura (el de la etapa commit). |  |  |
+Operaciones Multiciclo (5/11)
 
-[Datos CSV](tablas/SUP-n01-p025-tabla-01.csv)
+●¿Cómo se ve la ejecución ahora?
 
-### Página PDF 26
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](ilustraciones/SUP-n01-p010-visual-02.png)
 
-| Commit Stage (3/3) |  |  |
-| --- | --- | --- |
-|  | Commit Stage (3/3) |  |
-|  |  |  |
-|  |  |  |
-| ● El pipeline presentado tiene ejecución<br>fuera de orden y commit en orden. |  |  |
+●Como las unidades funcionales tienen 
+diferentes latencias, las instrucciones 
+pueden finalizar en diferente orden al que 
+aparecen en el programa (finalización 
+fuera de orden)
 
-[Datos CSV](tablas/SUP-n01-p026-tabla-01.csv)
+Imagen tomada del libro Computer Architecture, a Quantitative Approach. John L. Hennessy y David Patterson (2011)
 
-### Página PDF 27
+### Página PDF 11 {#nota-sup-n01-p011}
 
-| Reorder Buffer (1/2) |  |  |
-| --- | --- | --- |
-|  | Reorder Buffer (1/2) |  |
-|  |  |  |
-|  |  |  |
-| ● Para asegurar el acceso en orden a la<br>etapa commit, se puede utilizar una<br>estructura de datos llamada Reorder<br>Buffer (ROB - Buffer de Reorden).<br>● El ROB es el encargado de almacenar<br>instrucciones que finalicen fuera de<br>orden, permitiendo que finalicen solo<br>cuando no existan instrucciones<br>anteriores pendientes (según el orden<br>lógico del programa). |  |  |
+![Diapositiva original, página PDF 11](verificaciones/paginas/SUP-n01-p011-pagina.jpg)
 
-[Datos CSV](tablas/SUP-n01-p027-tabla-01.csv)
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](diagramas/SUP-n01-p011-visual-02.png)
 
-### Página PDF 28
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](ilustraciones/SUP-n01-p011-visual-01.png)
 
-| Reorder Buffer (2/2) |  |  |
-| --- | --- | --- |
-|  | Reorder Buffer (2/2) |  |
-|  |  |  |
-|  |  |  |
-| ● Un ROB es esencialmente una cola circular:<br>○ Al emitir una instrucción, se agrega al<br>ROB con estado pendiente (queue)<br>○ Al llegar a la etapa Write Back, se<br>marca como finalizada.<br>○ Al final del ciclo, si la última<br>instrucción del ROB está finalizada, se<br>realiza el commit y se quita de la<br>estructura (dequeue). |  |  |
+Operaciones Multiciclo (6/11)
+Nuevos Posibles Hazards
 
-[Datos CSV](tablas/SUP-n01-p028-tabla-01.csv)
+●Como los largos de las instrucciones son 
+diferentes, es posible que múltiples 
+instrucciones lleguen a la etapa MEM a la 
+misma vez.
 
-### Página PDF 29
+●Es posible tener hazards WAW dado que 
+las instrucciones no terminan su ejecución 
+en orden.
 
-| Instruction Level Parallelism |  |  |
-| --- | --- | --- |
-|  | Instruction Level Parallelism |  |
-|  |  |  |
-|  |  |  |
-| ● Propiedad de un programa. Indica qué tanto se<br>puede paralelizar.<br>a = b + c;<br>d = e + f;<br>Estas dos instrucciones pueden ejecutarse en paralelo<br>pues no hay dependencias de datos entre sí.<br>a = b + c;<br>d = a + f;<br>Estas dos instrucciones no pueden ser ejecutadas<br>completamente en paralelo pues la segunda instrucción<br>precisa el primer resultado para poder iniciar! |  |  |
+●Dado que el divisor no está en pipeline, 
+pueden ocurrir hazards estructurales 
+(múltiples divisiones deben esperar)
 
-[Datos CSV](tablas/SUP-n01-p029-tabla-01.csv)
+### Página PDF 12 {#nota-sup-n01-p012}
 
-### Página PDF 30
+![Diapositiva original, página PDF 12](verificaciones/paginas/SUP-n01-p012-pagina.jpg)
 
-| Machine Level Parallelism |  |  |
-| --- | --- | --- |
-|  | Machine Level Parallelism |  |
-|  |  |  |
-|  |  |  |
-| ● Propiedad de un CPU. Indica qué tanto<br>código puede ejecutar de forma paralela.<br>● Cuando un programa con ILP se ejecuta<br>en un CPU con MLP, se acelera la<br>ejecución.<br>● Hasta el momento se han estudiado<br>procesadores que como máximo pueden<br>ejecutar UNA instrucción por ciclo (IPC =<br>1)<br>● Los superescalares son procesadores que<br>pueden lograr IPC > 1. |  |  |
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/SUP-n01-p012-visual-02.png)
 
-[Datos CSV](tablas/SUP-n01-p030-tabla-01.csv)
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](ilustraciones/SUP-n01-p012-visual-01.png)
 
-### Página PDF 31
+Operaciones Multiciclo (7/11)
 
-| Técnicas de explotación de ILP |  |  |
-| --- | --- | --- |
-|  | Técnicas de explotación de ILP |  |
-|  |  |  |
-|  |  |  |
-| ● Técnicas del Compilador (Estáticas)<br>○ El compilador detecta el ILP en tiempo<br>de compilación y reordena o modifica<br>el código, de forma que se aproveche<br>mejor el paralelismo a nivel de<br>máquina (ej: salto retardado).<br>● Técnicas de Hardware (Dinámicas)<br>○ El propio hardware detecta el ILP en<br>tiempo de ejecución y lo aprovecha<br>(ej: forwarding). |  |  |
+●Dado que múltiples instrucciones pueden 
+llegar a la etapa MEM a la misma vez, se 
+debe decidir si a partir de ahí se 
+multiplicarán las conexiones (permitiendo 
+la finalización de múltiples instrucciones a 
+la misma vez), o si se obligará a finalizar 
+una instrucción por vez, obteniendo un 
+hazard estructural en el caso de que 
+varias instrucciones completen la 
+ejecución a la vez.
 
-[Datos CSV](tablas/SUP-n01-p031-tabla-01.csv)
+### Página PDF 13 {#nota-sup-n01-p013}
 
-### Página PDF 32
+![Diapositiva original, página PDF 13](verificaciones/paginas/SUP-n01-p013-pagina.jpg)
 
-| Técnicas Estáticas<br>Reordenar instrucciones (1/2) |  |  |
-| --- | --- | --- |
-|  | Técnicas Estáticas<br>Reordenar instrucciones (1/2) |  |
-|  |  |  |
-|  |  |  |
-| ● Supongamos el pipeline MIPS de 5<br>etapas sin forwarding y el código:<br>○ addi $3, $5, 4000<br>○ xor $4, $3, $2<br>○ sub $1, $5, $6 |  |  |
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/SUP-n01-p013-visual-03.png)
 
-[Datos CSV](tablas/SUP-n01-p032-tabla-01.csv)
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](ilustraciones/SUP-n01-p013-visual-01.png)
 
-### Página PDF 33
+Operaciones Multiciclo (8/11)
 
-| Técnicas Estáticas<br>Reordenar instrucciones (2/2) |  |  |  |
-| --- | --- | --- | --- |
-|  | Técnicas Estáticas<br>Reordenar instrucciones (2/2) |  |  |
-|  |  |  |  |
-|  |  |  |  |
-| ● El compilador, previendo el stall, puede<br>reordenar las instrucciones y reducir la<br>penalización sin alterar el resultado del<br>programa:<br>○ addi $3, $5, 4000<br>○ sub $1, $5, $6<br>○ xor $4, $3, $2 | ● El compilador, previendo el stall, puede<br>reordenar las instrucciones y reducir la<br>penalización sin alterar el resultado del<br>programa:<br>○ addi $3, $5, 4000<br>○ sub $1, $5, $6<br>○ xor $4, $3, $2 |  |  |
+●Sin múltiples caminos:
 
-[Datos CSV](tablas/SUP-n01-p033-tabla-01.csv)
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](ilustraciones/SUP-n01-p013-visual-02.png)
 
-### Página PDF 34
+●Se debe verificar en etapa ID que no 
+puedan ocurrir hazards estructurales
 
-|  | Técnicas Es |  |  |  |
-| --- | --- | --- | --- | --- |
-|  |  | Técnicas Es | táticas: Conclusiones |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  | ● Permiten a<br>tener que |  |  |  |
-|  |  | ● Permiten a<br>tener que |  |  |
-|  |  |  |  |  |
+### Página PDF 14 {#nota-sup-n01-p014}
 
-[Datos CSV](tablas/SUP-n01-p034-tabla-01.csv)
+![Diapositiva original, página PDF 14](verificaciones/paginas/SUP-n01-p014-pagina.jpg)
 
-### Página PDF 35
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/SUP-n01-p014-visual-03.png)
 
-| Organización Superescalar (1/2) |  |  |
-| --- | --- | --- |
-|  | Organización Superescalar (1/2) |  |
-|  |  |  |
-|  |  |  |
-| ● La implementación superescalar implica<br>como mínimo la capacidad de ejecutar<br>dos instrucciones por ciclo. Un procesador<br>con dichas características se denomina<br>two-wide superescalar (superescalar de<br>ancho 2)<br>● Un superescalar con posibilidad de<br>ejecutar N instrucciones por ciclo es<br>denominado N-wide superescalar<br>(superescalar de ancho N) |  |  |
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](ilustraciones/SUP-n01-p014-visual-01.png)
 
-[Datos CSV](tablas/SUP-n01-p035-tabla-01.csv)
+Operaciones Multiciclo (9/11)
 
-### Página PDF 36
+●Ejemplo:
 
-| Organización Superescalar (2/2) |  |  |
-| --- | --- | --- |
-|  | Organización Superescalar (2/2) |  |
-|  |  |  |
-|  |  |  |
-| ● Ejemplo BÁSICO 2-wide superscalar: |  |  |
+ADD.D F2,F0,F8
 
-[Datos CSV](tablas/SUP-n01-p036-tabla-01.csv)
+XOR
+R1, R2, R3
 
-### Página PDF 37
+OR
+R4, R5, R6
 
-| Recursos de Hardware (1/3) |  |  |
-| --- | --- | --- |
-|  | Recursos de Hardware (1/3) |  |
-|  |  |  |
-|  |  |  |
-| ● ¿Qué recursos se requieren como mínimo<br>para implementar un 2-wide superscalar?<br>○ Fetch de (al menos) 2 instrucciones a la<br>vez.<br>○ Cuatro puertos de lectura y dos de<br>escritura en el banco de registros.<br>○ Lógica de despacho (issue logic)<br>○ Lógica de control duplicada<br>○ Al menos dos unidades funcionales (alus,<br>multiplicadores, divisores, etc) |  |  |
+ADD
+R7, R8, R9
 
-[Datos CSV](tablas/SUP-n01-p037-tabla-01.csv)
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](ilustraciones/SUP-n01-p014-visual-02.png)
 
-### Página PDF 38
+Hazard Estructural
 
-| Recursos de Hardware (2/3)<br>Fetch Logic |  | ) |
-| --- | --- | --- |
-|  | Recursos de Hardware (2/3)<br>Fetch Logic | ) |
-|  |  |  |
-|  |  |  |
-| ● Fetch de múltiples instrucciones en un<br>mismo ciclo:<br>○ Bus más ancho entre CPU - Caché<br>de Instrucciones L1<br>● Problemas:<br>○ Qué pasa si se realiza fetch desde<br>múltiples bloques de caché al mismo<br>tiempo?<br>○ Dependencias de control |  |  |
+### Página PDF 15 {#nota-sup-n01-p015}
 
-[Datos CSV](tablas/SUP-n01-p038-tabla-01.csv)
+![Diapositiva original, página PDF 15](verificaciones/paginas/SUP-n01-p015-pagina.jpg)
 
-### Página PDF 39
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/SUP-n01-p015-visual-03.png)
 
-| Recursos de Hardware (3/3)<br>Fetch Logic |  | ) |
-| --- | --- | --- |
-|  | Recursos de Hardware (3/3)<br>Fetch Logic | ) |
-|  |  |  |
-|  |  |  |
-| ● Típicamente, se realiza el fetch de<br>tamaños fijos del caché de<br>instrucciones, y luego la etapa fetch<br>toma las instrucciones que<br>precisa/puede.<br>○ Ocasionalmente con algunas<br>restricciones, como cargar de a<br>bloques, o solo ciertos segmentos de<br>bloques, alineados a medio bloque,<br>etc. |  |  |
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](ilustraciones/SUP-n01-p015-visual-01.png)
 
-[Datos CSV](tablas/SUP-n01-p039-tabla-01.csv)
+Operaciones Multiciclo (10/11)
 
-### Página PDF 40
+●Con múltiples caminos:
 
-| Diagramas de Pipeline<br>Superescalar |  |  |
-| --- | --- | --- |
-|  | Diagramas de Pipeline<br>Superescalar |  |
-|  |  |  |
-|  |  |  |
-| ● Se levanta la restricción de que ‘solo<br>una instrucción puede estar en una<br>etapa en el mismo ciclo’.<br>● Ejemplo ideal para el pipeline anterior:<br>A partir del<br>ciclo 5,<br>IPC = 2 |  |  |
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](ilustraciones/SUP-n01-p015-visual-02.png)
 
-[Datos CSV](tablas/SUP-n01-p040-tabla-01.csv)
+●Requiere múltiples puertos de escritura en 
+banco de registros pero evita hazards 
+estructural en etapa MEM.
 
-### Página PDF 41
+### Página PDF 16 {#nota-sup-n01-p016}
 
-| Forwarding (1/2) |  |  |  |  |
-| --- | --- | --- | --- | --- |
-|  |  | Forwarding (1/2) |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  | ● ¿Cómo se implementa el forwarding?<br>○ De la misma manera que en el pipeline<br>de 5 etapas, pero la cantidad de<br>conexiones crece con el número de<br>etapas del pipeline y el ancho del<br>superescalar.<br>○ En el pipeline MIPS de 5 etapas, basta<br>con un multiplexor de 4 entradas.<br>○ ¿Para el Intel Pentium 4, con más de 40<br>etapas y varios pipelines? |  |  |  |
+![Diapositiva original, página PDF 16](verificaciones/paginas/SUP-n01-p016-pagina.jpg)
 
-[Datos CSV](tablas/SUP-n01-p041-tabla-01.csv)
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/SUP-n01-p016-visual-03.png)
 
-### Página PDF 42
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](ilustraciones/SUP-n01-p016-visual-01.png)
 
-| Forwarding (2/2) |  |  |  |  |
-| --- | --- | --- | --- | --- |
-|  |  | Forwarding (2/2) |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-|  | ● ¿Solución?<br>1. No implementar todas las conexiones<br>de forwarding. Incluir solo conexiones<br>más probables.<br>2. Agregar etapa dedicada y estructuras<br>de datos especiales.<br>3. Cambiar a lógica distribuida:<br>■ Tomasulo (más adelante) |  |  |  |
+Operaciones Multiciclo (11/11)
 
-[Datos CSV](tablas/SUP-n01-p042-tabla-01.csv)
+●Ejemplo:
 
-### Página PDF 43
+ADD.D 
+F2, F0, F8
 
-| Issue Stage |  |  |
-| --- | --- | --- |
-|  | Issue Stage |  |
-|  |  |  |
-|  |  |  |
-| ● A medida que el hardware de control<br>aumenta, no es extraño dedicar una<br>etapa completa para la generación de<br>las señales. Típicamente se denomina<br>‘Issue Stage’<br>● En esta etapa se realiza generalmente<br>la actualización de las estructuras de<br>datos para control del pipeline. |  |  |
+XOR
+R1, R2, R3
 
-[Datos CSV](tablas/SUP-n01-p043-tabla-01.csv)
+OR
+R4, R5, R6
 
-### Página PDF 44
+ADD
+R7, R8, R9
 
-| Superescalares Out of Order (1/2) |  |  |
-| --- | --- | --- |
-|  | Superescalares Out of Order (1/2) |  |
-|  |  |  |
-|  |  |  |
-| ● Más allá del hardware estudiado,<br>generalmente se puede dividir la<br>ejecución en cuatro etapas diferentes:<br>○ Fetch: Incluye la lectura de instrucciones<br>desde memoria y la decodificación de las<br>mismas. Esta etapa se realiza en orden.<br>○ Issue/Dispatch: Esta acción implica reservar<br>una unidad funcional para la ejecución de la<br>instrucción y enviar la misma para que<br>comience a ejecutar. Puede ser realizada<br>fuera de orden. |  |  |
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](ilustraciones/SUP-n01-p016-visual-02.png)
 
-[Datos CSV](tablas/SUP-n01-p044-tabla-01.csv)
+●Notar que hay múltiples instrucciones en etapas 
+MEM/WB en el mismo ciclo!
 
-### Página PDF 45
+### Página PDF 17 {#nota-sup-n01-p017}
 
-| Superescalares Out of Order (2/2) |  |  |
-| --- | --- | --- |
-|  | Superescalares Out of Order (2/2) |  |
-|  |  |  |
-|  |  |  |
-| ○ Execute: Implica la ejecución de la<br>instrucción, y posiblemente el writeback en<br>el banco de registros físico. Esta etapa<br>puede realizarse fuera de orden.<br>○ Commit: Esta etapa implica la realización de<br>acciones definitivas en el hardware, como<br>escrituras en memoria y la escritura de<br>resultados en el banco de registros de la<br>arquitectura. Esta etapa debe realizarse en<br>orden. |  |  |
+![Diapositiva original, página PDF 17](verificaciones/paginas/SUP-n01-p017-pagina.jpg)
 
-[Datos CSV](tablas/SUP-n01-p045-tabla-01.csv)
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/SUP-n01-p017-visual-02.png)
 
-### Página PDF 46
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](ilustraciones/SUP-n01-p017-visual-01.png)
 
-| Out of Order Issue (1/2) |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- |
-|  |  |  | Out of Order Issue (1/2) |  |  |
-|  |  |  |  |  |  |
-|  |  |  |  |  |  |
-|  |  | ● Motivación:<br>mul R2, R3, R4<br>add R4, R2, R6<br>mul R5, R7, R8 |  |  |  |
-|  |  |  |  |  |  |
-| La tercer instrucción no depende de ninguna<br>anterior. La razón por la que no comienza<br>antes es que la emisión de instrucciones se<br>realiza en orden! |  | La tercer instrucción no depende de ninguna<br>anterior. La razón por la que no comienza<br>antes es que la emisión de instrucciones se<br>realiza en orden! |  |  |  |
+Instrucciones Complejas (1/2)
 
-[Datos CSV](tablas/SUP-n01-p046-tabla-01.csv)
+●El caso extremo de la situación anterior 
+se da con instrucciones realmente 
+complejas de la arquitectura, como copia 
+de strings o movimientos 
+memoria-memoria.
 
-### Página PDF 47
+●Adaptar el modelo de pipeline a estas 
+instrucciones exige incluir unidades 
+funcionales de decenas (o cientos!) de 
+ciclos.
 
-| Out of Order Issue (2/2) |  |  |
-| --- | --- | --- |
-|  | Out of Order Issue (2/2) |  |
-|  |  |  |
-|  |  |  |
-| ● Para lograr la emisión fuera de orden, se<br>agrega una estructura de datos, llamada<br>‘ventana de instrucciones’ (instruction<br>queue, issue queue), donde entran las<br>instrucciones decodificadas en orden, y<br>son retiradas fuera de orden, a medida<br>que las mismas pueden ser ejecutadas sin<br>provocar hazards.<br>● Para la lectura de la instruction window<br>agregaremos una nueva etapa<br>denominada issue stage (I) |  |  |
+### Página PDF 18 {#nota-sup-n01-p018}
 
-[Datos CSV](tablas/SUP-n01-p047-tabla-01.csv)
+![Diapositiva original, página PDF 18](verificaciones/paginas/SUP-n01-p018-pagina.jpg)
 
-### Página PDF 48
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](diagramas/SUP-n01-p018-visual-02.png)
 
-| Instruction Window (1/2) |  |  |
-| --- | --- | --- |
-|  | Instruction Window (1/2) |  |
-|  |  |  |
-|  |  |  |
-| ● ¿Cuándo una instrucción está lista para<br>ser ejecutada?<br>○ Todos los registros necesarios están<br>disponibles (no están siendo utilizados<br>por otra instrucción).<br>○ La emisión de la instrucción no provoca<br>hazards estructurales. |  |  |
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](ilustraciones/SUP-n01-p018-visual-01.png)
 
-[Datos CSV](tablas/SUP-n01-p048-tabla-01.csv)
+Instrucciones Complejas (2/2)
 
-### Página PDF 49
+●Unidades funcionales largas impactan por 
+varios lados:
 
-| Instruction Window (2/2) |  |  |
-| --- | --- | --- |
-|  | Instruction Window (2/2) |  |
-|  |  |  |
-|  |  |  |
-| ● ¿Cómo ejecuta ahora el código<br>motivador?<br>mul R2, R3, R4<br>add R4, R2, R6<br>mul R5, R7, R8 |  |  |
-|  |  |  |
-|  |  |  |
+○Mayor cantidad de conexiones de register 
+forwarding.
 
-[Datos CSV](tablas/SUP-n01-p049-tabla-01.csv)
+○Mayor densidad de instrucciones finalizadas 
+fuera de orden
 
-### Página PDF 50
+●Para evitarlo, una estrategia implementada en 
+CPUs de la arquitectura IA-32 es poner en el 
+pipeline las microinstrucciones generadas por 
+la UC en lugar de las propias instrucciones.
 
-| Hazards WAR (1/2) |  |  |
-| --- | --- | --- |
-|  | Hazards WAR (1/2) |  |
-|  |  |  |
-|  |  |  |
-| ● La emisión fuera de orden abre (en este<br>pipeline), la posibilidad de hazards Write<br>after Read<br>mul R2, R3, R4<br>add R3, R4, R2<br>add R4, R6, R7<br>El valor de R3 resulta incorrecto pues se utiliza un<br>valor de R4 calculado posteriormente en el código! |  |  |
+### Página PDF 19 {#nota-sup-n01-p019}
 
-[Datos CSV](tablas/SUP-n01-p050-tabla-01.csv)
+![Diapositiva original, página PDF 19](verificaciones/paginas/SUP-n01-p019-pagina.jpg)
 
-### Página PDF 51
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](diagramas/SUP-n01-p019-visual-03.png)
 
-| Hazards WAR (2/2) |  |  |
-| --- | --- | --- |
-|  | Hazards WAR (2/2) |  |
-|  |  |  |
-|  |  |  |
-| ● Soluciones?<br>○ Esperar<br>■ Se debe agregar lógica de control<br>que permita determinar cuándo<br>puede ejecutar la instrucción<br>sorteando el hazard.<br>○ Register Renaming |  |  |
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](ilustraciones/SUP-n01-p019-visual-01.png)
 
-[Datos CSV](tablas/SUP-n01-p051-tabla-01.csv)
+Hazards WAW (1/2)
 
-### Página PDF 52
+●La finalización fuera de orden introduce la 
+posibilidad de que ocurran hazards WAW.
 
-| Register Renaming (1/5) |  |  |
-| --- | --- | --- |
-|  | Register Renaming (1/5) |  |
-|  |  |  |
-|  |  |  |
-| ● El problema con los hazards WAW y WAR<br>surge por reutilizar registros.<br>● Si se utiliza un registro adicional, el<br>problema se sortea:<br>mul R2, R3, R4<br>add R3, R4, R2<br>add R11, R6, R7 |  |  |
+●Ejemplo:
+MUL.D 
+F2,F0,F8
+ADD.D
+F2,F4,F6
 
-[Datos CSV](tablas/SUP-n01-p052-tabla-01.csv)
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](ilustraciones/SUP-n01-p019-visual-02.png)
 
-### Página PDF 53
+●Hazard WAW!
 
-| Register Renaming (2/5) |  |  |
-| --- | --- | --- |
-|  | Register Renaming (2/5) |  |
-|  |  |  |
-|  |  |  |
-| ● El ejemplo anterior soluciona el problema,<br>pero requiere trabajo del compilador.<br>● Alternativamente, la técnica de register<br>renaming consiste en generar el mismo<br>efecto pero dinámicamente, a través del<br>hardware.<br>● Al entrar en la ventana de instrucciones,<br>se mapea el registro destino a uno de los<br>registros del banco de registros físico. |  |  |
+### Página PDF 20 {#nota-sup-n01-p020}
 
-[Datos CSV](tablas/SUP-n01-p053-tabla-01.csv)
+![Diapositiva original, página PDF 20](verificaciones/paginas/SUP-n01-p020-pagina.jpg)
 
-### Página PDF 54
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/SUP-n01-p020-visual-03.png)
 
-| Register Renaming (3/5) |  |  |
-| --- | --- | --- |
-|  | Register Renaming (3/5) |  |
-|  |  |  |
-|  |  |  |
-| ● Dado que el renombrado se realiza en<br>hardware, los registros del banco de<br>registros físico no son visibles para el<br>programador.<br>● Para lograr buena performance, el banco<br>de registros físico debe ser más grande<br>que el de la arquitectura. |  |  |
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](ilustraciones/SUP-n01-p020-visual-01.png)
 
-[Datos CSV](tablas/SUP-n01-p054-tabla-01.csv)
+Hazards WAW (2/2)
 
-### Página PDF 55
+●Para evitar el hazard, la dependencia 
+puede detectarse en decodificación y 
+detener el pipeline.
 
-| Register Renaming (4/5)<br>Estructuras de hardware |  |  |
-| --- | --- | --- |
-|  | Register Renaming (4/5)<br>Estructuras de hardware |  |
-|  |  |  |
-|  |  |  |
-| ● Se debe mantener el mapeo de qué<br>registro físico contiene el valor de cada<br>registro de la arquitectura (Rename<br>Table)<br>● Adicionalmente a la Rename Table, se<br>mantiene una arreglo de bits para indicar<br>cuáles registros físicos están libres para<br>realizar el renombrado. |  |  |
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](ilustraciones/SUP-n01-p020-visual-02.png)
 
-[Datos CSV](tablas/SUP-n01-p055-tabla-01.csv)
+●Otra solución es implementar register 
+renaming (presentado más adelante)
 
-### Página PDF 56
+### Página PDF 21 {#nota-sup-n01-p021}
 
-| Register Renaming (5/5)<br>Algoritmo de Renombrado |  |  |
-| --- | --- | --- |
-|  | Register Renaming (5/5)<br>Algoritmo de Renombrado |  |
-|  |  |  |
-|  |  |  |
-| ● Al ingresar una instrucción a la ventana de<br>instrucciones, se realiza el renombrado del<br>registro destino. Se elige un registro físico<br>de la lista de registros físicos libres y se<br>actualiza la tabla de renombrado.<br>● Adicionalmente, se utiliza la rename table<br>para verificar cuáles registros físicos<br>contienen los operandos origen de la<br>instrucción. |  |  |
+![Diapositiva original, página PDF 21](verificaciones/paginas/SUP-n01-p021-pagina.jpg)
 
-[Datos CSV](tablas/SUP-n01-p056-tabla-01.csv)
+![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](diagramas/SUP-n01-p021-visual-02.png)
 
-### Página PDF 57
+![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](ilustraciones/SUP-n01-p021-visual-01.png)
 
-| Ejecución Especulativa (1/5) |  |  |
-| --- | --- | --- |
-|  | Ejecución Especulativa (1/5) |  |
-|  |  |  |
-|  |  |  |
-| ● La emisión fuera de orden plantea nuevos<br>problemas para la ejecución de<br>instrucciones.<br>mul R3, R5, R6<br>beqz R3, target ; salta a destino si R3 = 0<br>addu R2, R4, R5<br>addu R3, R6, R8<br>addu R5, R8, R8<br>addu R8, R4, R2<br>destino:<br>subu R2, R4, R5 |  |  |
+Interrupciones (1/3)
 
-[Datos CSV](tablas/SUP-n01-p057-tabla-01.csv)
+●El manejo de las interrupciones se vuelve 
+más complejo en los pipelines con 
+finalización fuera de orden.
 
-### Página PDF 58
+●Ejemplo:
 
-| Ejecución Especulativa (2/5) |  |  |
-| --- | --- | --- |
-|  | Ejecución Especulativa (2/5) |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-| ● Si no se toman precauciones, las<br>instrucciones posteriores al salto que<br>no debían ser ejecutadas podrían<br>impactar sus resultados! |  |  |
+DIV.D
+F0, F2, F4
 
-[Datos CSV](tablas/SUP-n01-p058-tabla-01.csv)
+ADD.D
+F10,F10,F8
 
-### Página PDF 59
+SUB.D
+F12,F12,F14
 
-| Ejecución Especulativa (3/5) |  |  |  |  |
-| --- | --- | --- | --- | --- |
-|  |  | Ejecución Especulativa (3/5) |  |  |
-|  |  |  |  |  |
-|  |  |  |  |  |
-| ● Cuando un salto condicional (branch)<br>entra en la ventana de instrucciones, las<br>siguientes instrucciones son marcadas<br>como especulativas, pues hasta que el<br>resultado del salto no es calculado, es<br>posible que las mismas no deban ser<br>ejecutadas.<br>● Al conocerse el resultado del salto, se<br>eliminan las instrucciones<br>incorrectamente cargadas y se pone en 0<br>el bit especulativo de las correctas. | ● Cuando un salto condicional (branch)<br>entra en la ventana de instrucciones, las<br>siguientes instrucciones son marcadas<br>como especulativas, pues hasta que el<br>resultado del salto no es calculado, es<br>posible que las mismas no deban ser<br>ejecutadas.<br>● Al conocerse el resultado del salto, se<br>eliminan las instrucciones<br>incorrectamente cargadas y se pone en 0<br>el bit especulativo de las correctas. |  |  |  |
+### Página PDF 22 {#nota-sup-n01-p022}
 
-[Datos CSV](tablas/SUP-n01-p059-tabla-01.csv)
+![Diapositiva original, página PDF 22](verificaciones/paginas/SUP-n01-p022-pagina.jpg)
 
-### Página PDF 60
+![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](diagramas/SUP-n01-p022-visual-03.png)
 
-|  | Ejecución Especulativa (4/5) |  |  |
-| --- | --- | --- | --- |
-|  |  | Ejecución Especulativa (4/5) |  |
-|  |  |  |  |
-|  |  |  |  |
-|  | ● Otra de las funciones de la etapa de<br>commit es evitar que instrucciones<br>especulativas impacten sus resultados. |  |  |
-|  |  |  |  |
-|  |  |  |  |
+![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](ilustraciones/SUP-n01-p022-visual-01.png)
 
-[Datos CSV](tablas/SUP-n01-p060-tabla-01.csv)
+Interrupciones (2/3)
 
-### Página PDF 61
+●El manejo de las interrupciones se vuelve 
+más complejo en los pipelines con 
+finalización fuera de orden.
 
-| Ejecución Especulativa (5/5) |  |  |
-| --- | --- | --- |
-|  | Ejecución Especulativa (5/5) |  |
-|  |  |  |
-|  |  |  |
-| ● Si bien una instrucción puede modificar el banco<br>de registros físico en la etapa de write back<br>siendo especulativa, no podrá impactar en el<br>banco de registros de la arquitectura pues<br>esperará en el reorder buffer hasta que se<br>conozca si el salto se toma o no, pues este es<br>anterior en el orden lógico del programa.<br>● Cuando la instrucción es desechada, los valores<br>incorrectamente escritos en el banco de<br>registros físico deben ser reemplazados desde<br>el banco de registros de la arquitectura. |  |  |
+![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](ilustraciones/SUP-n01-p022-visual-02.png)
 
-[Datos CSV](tablas/SUP-n01-p061-tabla-01.csv)
+●Si ocurre una interrupción 
+en este momento, no se 
+puede atender hasta no 
+terminar la división!
 
-### Página PDF 62
+### Página PDF 23 {#nota-sup-n01-p023}
 
-| Fin |  |  |
-| --- | --- | --- |
-|  | Fin |  |
-|  |  |  |
-|  |  |  |
-| ¿Preguntas? |  |  |
+![Diapositiva original, página PDF 23](verificaciones/paginas/SUP-n01-p023-pagina.jpg)
 
-[Datos CSV](tablas/SUP-n01-p062-tabla-01.csv)
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](diagramas/SUP-n01-p023-visual-02.png)
+
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](ilustraciones/SUP-n01-p023-visual-01.png)
+
+Interrupciones (3/3)
+
+●¿Soluciones?
+
+○Mantener un buffer con las 
+operaciones finalizadas, impactando 
+sus resultados una vez que todas las 
+instrucciones que se despacharon 
+antes finalizaron, obligando a las 
+instrucciones a finalizar en orden.
+
+### Página PDF 24 {#nota-sup-n01-p024}
+
+![Diapositiva original, página PDF 24](verificaciones/paginas/SUP-n01-p024-pagina.jpg)
+
+![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](diagramas/SUP-n01-p024-visual-02.png)
+
+![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](ilustraciones/SUP-n01-p024-visual-01.png)
+
+Commit Stage (1/3)
+
+●Para poder atender interrupciones sin 
+importar en qué etapa se produzcan, se 
+debe agregar una etapa adicional, 
+denominada commit. Al llegar a dicha 
+etapa una instrucción se considerará 
+finalizada.
+
+### Página PDF 25 {#nota-sup-n01-p025}
+
+![Diapositiva original, página PDF 25](verificaciones/paginas/SUP-n01-p025-pagina.jpg)
+
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](diagramas/SUP-n01-p025-visual-02.png)
+
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](ilustraciones/SUP-n01-p025-visual-01.png)
+
+Commit Stage (2/3)
+
+●Se agrega un nuevo banco de registros, el 
+cual será actualizado en la etapa commit, 
+y que tendrá únicamente el propósito de 
+servir para restaurar el estado en caso de 
+una interrupción.
+
+●De este modo, se diferencian el banco de 
+registros físico (el usado hasta el 
+momento), del banco de registros de la 
+arquitectura (el de la etapa commit).
+
+### Página PDF 26 {#nota-sup-n01-p026}
+
+![Diapositiva original, página PDF 26](verificaciones/paginas/SUP-n01-p026-pagina.jpg)
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](diagramas/SUP-n01-p026-visual-03.png)
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](ilustraciones/SUP-n01-p026-visual-01.png)
+
+Commit Stage (3/3)
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](ilustraciones/SUP-n01-p026-visual-02.png)
+
+●El pipeline presentado tiene ejecución 
+fuera de orden y commit en orden.
+
+### Página PDF 27 {#nota-sup-n01-p027}
+
+![Diapositiva original, página PDF 27](verificaciones/paginas/SUP-n01-p027-pagina.jpg)
+
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](diagramas/SUP-n01-p027-visual-02.png)
+
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](ilustraciones/SUP-n01-p027-visual-01.png)
+
+Reorder Buffer (1/2)
+
+●Para asegurar el acceso en orden a la 
+etapa commit, se puede utilizar una 
+estructura de datos llamada Reorder 
+Buffer (ROB - Buffer de Reorden).
+
+●El ROB es el encargado de almacenar 
+instrucciones que finalicen fuera de 
+orden, permitiendo que finalicen solo 
+cuando no existan instrucciones 
+anteriores pendientes (según el orden 
+lógico del programa).
+
+### Página PDF 28 {#nota-sup-n01-p028}
+
+![Diapositiva original, página PDF 28](verificaciones/paginas/SUP-n01-p028-pagina.jpg)
+
+![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](diagramas/SUP-n01-p028-visual-02.png)
+
+![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](ilustraciones/SUP-n01-p028-visual-01.png)
+
+Reorder Buffer (2/2)
+
+●Un ROB es esencialmente una cola circular:
+
+○Al emitir una instrucción, se agrega al 
+ROB con estado pendiente (queue)
+
+○Al llegar a la etapa Write Back, se 
+marca como finalizada.
+
+○Al final del ciclo, si la última 
+instrucción del ROB está finalizada, se 
+realiza el commit y se quita de la 
+estructura (dequeue).
+
+### Página PDF 29 {#nota-sup-n01-p029}
+
+![Diapositiva original, página PDF 29](verificaciones/paginas/SUP-n01-p029-pagina.jpg)
+
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](diagramas/SUP-n01-p029-visual-02.png)
+
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](ilustraciones/SUP-n01-p029-visual-01.png)
+
+Instruction Level Parallelism
+
+●Propiedad de un programa. Indica qué tanto se 
+puede paralelizar.
+
+a = b + c;
+
+d = e + f;
+
+Estas dos instrucciones pueden ejecutarse en paralelo 
+pues no hay dependencias de datos entre sí.
+
+a = b + c;
+
+d = a + f;
+
+Estas dos instrucciones no pueden ser ejecutadas 
+completamente en paralelo pues la segunda instrucción 
+precisa el primer resultado para poder iniciar!
+
+### Página PDF 30 {#nota-sup-n01-p030}
+
+![Diapositiva original, página PDF 30](verificaciones/paginas/SUP-n01-p030-pagina.jpg)
+
+![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](diagramas/SUP-n01-p030-visual-02.png)
+
+![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](ilustraciones/SUP-n01-p030-visual-01.png)
+
+Machine Level Parallelism
+
+●Propiedad de un CPU. Indica qué tanto 
+código puede ejecutar de forma paralela.
+●Cuando un programa con ILP se ejecuta 
+en un CPU con MLP, se acelera la 
+ejecución. 
+●Hasta el momento se han estudiado 
+procesadores que como máximo pueden 
+ejecutar UNA instrucción por ciclo (IPC = 
+1)
+●Los superescalares son procesadores que 
+pueden lograr IPC > 1.
+
+### Página PDF 31 {#nota-sup-n01-p031}
+
+![Diapositiva original, página PDF 31](verificaciones/paginas/SUP-n01-p031-pagina.jpg)
+
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](diagramas/SUP-n01-p031-visual-02.png)
+
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](ilustraciones/SUP-n01-p031-visual-01.png)
+
+Técnicas de explotación de ILP
+
+●Técnicas del Compilador (Estáticas)
+
+○El compilador detecta el ILP en tiempo 
+de compilación y reordena o modifica 
+el código, de forma que se aproveche 
+mejor el paralelismo a nivel de 
+máquina (ej: salto retardado).
+
+●Técnicas de Hardware (Dinámicas)
+
+○El propio hardware detecta el ILP en 
+tiempo de ejecución y lo aprovecha 
+(ej: forwarding).
+
+### Página PDF 32 {#nota-sup-n01-p032}
+
+![Diapositiva original, página PDF 32](verificaciones/paginas/SUP-n01-p032-pagina.jpg)
+
+![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](diagramas/SUP-n01-p032-visual-03.png)
+
+![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](ilustraciones/SUP-n01-p032-visual-01.png)
+
+Técnicas Estáticas 
+Reordenar instrucciones (1/2)
+
+●Supongamos el pipeline MIPS de 5 
+etapas sin forwarding y el código:
+
+○addi $3, $5, 4000
+
+○xor $4, $3, $2
+
+○sub $1, $5, $6
+
+![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](ilustraciones/SUP-n01-p032-visual-02.png)
+
+### Página PDF 33 {#nota-sup-n01-p033}
+
+![Diapositiva original, página PDF 33](verificaciones/paginas/SUP-n01-p033-pagina.jpg)
+
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](diagramas/SUP-n01-p033-visual-03.png)
+
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](ilustraciones/SUP-n01-p033-visual-01.png)
+
+Técnicas Estáticas
+Reordenar instrucciones (2/2)
+
+●El compilador, previendo el stall, puede 
+reordenar las instrucciones y reducir la 
+penalización sin alterar el resultado del 
+programa:
+
+○addi $3, $5, 4000
+
+○sub $1, $5, $6
+
+○xor $4, $3, $2
+
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](ilustraciones/SUP-n01-p033-visual-02.png)
+
+### Página PDF 34 {#nota-sup-n01-p034}
+
+![Diapositiva original, página PDF 34](verificaciones/paginas/SUP-n01-p034-pagina.jpg)
+
+![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](diagramas/SUP-n01-p034-visual-02.png)
+
+![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](ilustraciones/SUP-n01-p034-visual-01.png)
+
+Técnicas Estáticas: Conclusiones
+
+●Permiten aumentar la performance sin 
+tener que realizar mejoras en el 
+procesador.
+
+●Funcionan si se tiene conocimiento del 
+hardware subyacente.
+
+### Página PDF 35 {#nota-sup-n01-p035}
+
+![Diapositiva original, página PDF 35](verificaciones/paginas/SUP-n01-p035-pagina.jpg)
+
+![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](diagramas/SUP-n01-p035-visual-02.png)
+
+![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](ilustraciones/SUP-n01-p035-visual-01.png)
+
+Organización Superescalar (1/2)
+
+●La implementación superescalar implica 
+como mínimo la capacidad de ejecutar 
+dos instrucciones por ciclo. Un procesador 
+con dichas características se denomina 
+two-wide superescalar (superescalar de 
+ancho 2)
+
+●Un superescalar con posibilidad de 
+ejecutar N instrucciones por ciclo es 
+denominado N-wide superescalar 
+(superescalar de ancho N)
+
+### Página PDF 36 {#nota-sup-n01-p036}
+
+![Diapositiva original, página PDF 36](verificaciones/paginas/SUP-n01-p036-pagina.jpg)
+
+![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](diagramas/SUP-n01-p036-visual-03.png)
+
+![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](ilustraciones/SUP-n01-p036-visual-01.png)
+
+Organización Superescalar (2/2)
+
+●Ejemplo BÁSICO 2-wide superscalar:
+
+![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](ilustraciones/SUP-n01-p036-visual-02.png)
+
+### Página PDF 37 {#nota-sup-n01-p037}
+
+![Diapositiva original, página PDF 37](verificaciones/paginas/SUP-n01-p037-pagina.jpg)
+
+![Recurso de la Nota, página PDF 37; pie pendiente de cotejo](diagramas/SUP-n01-p037-visual-02.png)
+
+![Recurso de la Nota, página PDF 37; pie pendiente de cotejo](ilustraciones/SUP-n01-p037-visual-01.png)
+
+Recursos de Hardware (1/3)
+
+●¿Qué recursos se requieren como mínimo 
+para implementar un 2-wide superscalar?
+
+○Fetch de (al menos) 2 instrucciones a la 
+vez.
+
+○Cuatro puertos de lectura y dos de 
+escritura en el banco de registros.
+
+○Lógica de despacho (issue logic)
+
+○Lógica de control duplicada
+
+○Al menos dos unidades funcionales (alus, 
+multiplicadores, divisores, etc)
+
+### Página PDF 38 {#nota-sup-n01-p038}
+
+![Diapositiva original, página PDF 38](verificaciones/paginas/SUP-n01-p038-pagina.jpg)
+
+![Recurso de la Nota, página PDF 38; pie pendiente de cotejo](diagramas/SUP-n01-p038-visual-02.png)
+
+![Recurso de la Nota, página PDF 38; pie pendiente de cotejo](ilustraciones/SUP-n01-p038-visual-01.png)
+
+Recursos de Hardware (2/3)
+Fetch Logic
+
+●Fetch de múltiples instrucciones en un 
+mismo ciclo:
+
+○Bus más ancho entre CPU - Caché 
+de Instrucciones L1
+
+●Problemas:
+
+○Qué pasa si se realiza fetch desde 
+múltiples bloques de caché al mismo 
+tiempo?
+
+○Dependencias de control
+
+### Página PDF 39 {#nota-sup-n01-p039}
+
+![Diapositiva original, página PDF 39](verificaciones/paginas/SUP-n01-p039-pagina.jpg)
+
+![Recurso de la Nota, página PDF 39; pie pendiente de cotejo](diagramas/SUP-n01-p039-visual-02.png)
+
+![Recurso de la Nota, página PDF 39; pie pendiente de cotejo](ilustraciones/SUP-n01-p039-visual-01.png)
+
+Recursos de Hardware (3/3)
+Fetch Logic
+
+●Típicamente, se realiza el fetch de 
+tamaños fijos del caché de 
+instrucciones, y luego la etapa fetch 
+toma las instrucciones que 
+precisa/puede.
+
+○Ocasionalmente con algunas 
+restricciones, como cargar de a 
+bloques, o solo ciertos segmentos de 
+bloques, alineados a medio bloque, 
+etc.
+
+### Página PDF 40 {#nota-sup-n01-p040}
+
+![Diapositiva original, página PDF 40](verificaciones/paginas/SUP-n01-p040-pagina.jpg)
+
+![Recurso de la Nota, página PDF 40; pie pendiente de cotejo](diagramas/SUP-n01-p040-visual-03.png)
+
+![Recurso de la Nota, página PDF 40; pie pendiente de cotejo](ilustraciones/SUP-n01-p040-visual-01.png)
+
+Diagramas de Pipeline 
+Superescalar
+
+●Se levanta la restricción de que ‘solo 
+una instrucción puede estar en una 
+etapa en el mismo ciclo’.
+
+●Ejemplo ideal para el pipeline anterior:
+
+![Recurso de la Nota, página PDF 40; pie pendiente de cotejo](ilustraciones/SUP-n01-p040-visual-02.png)
+
+A partir del 
+ciclo 5,
+
+IPC = 2
+
+### Página PDF 41 {#nota-sup-n01-p041}
+
+![Diapositiva original, página PDF 41](verificaciones/paginas/SUP-n01-p041-pagina.jpg)
+
+![Recurso de la Nota, página PDF 41; pie pendiente de cotejo](diagramas/SUP-n01-p041-visual-02.png)
+
+![Recurso de la Nota, página PDF 41; pie pendiente de cotejo](ilustraciones/SUP-n01-p041-visual-01.png)
+
+Forwarding (1/2)
+
+●¿Cómo se implementa el forwarding?
+
+○De la misma manera que en el pipeline 
+de 5 etapas, pero la cantidad de 
+conexiones crece con el número de 
+etapas del pipeline y el ancho del 
+superescalar.
+
+○En el pipeline MIPS de 5 etapas, basta 
+con un multiplexor de 4 entradas.
+
+○¿Para el Intel Pentium 4, con más de 40 
+etapas y varios pipelines?
+
+### Página PDF 42 {#nota-sup-n01-p042}
+
+![Diapositiva original, página PDF 42](verificaciones/paginas/SUP-n01-p042-pagina.jpg)
+
+![Recurso de la Nota, página PDF 42; pie pendiente de cotejo](diagramas/SUP-n01-p042-visual-02.png)
+
+![Recurso de la Nota, página PDF 42; pie pendiente de cotejo](ilustraciones/SUP-n01-p042-visual-01.png)
+
+Forwarding (2/2)
+
+●¿Solución?
+
+1. No implementar todas las conexiones 
+de forwarding. Incluir solo conexiones 
+más probables.
+
+2. Agregar etapa dedicada y estructuras 
+de datos especiales.
+
+3. Cambiar a lógica distribuida:
+
+■Tomasulo (más adelante)
+
+### Página PDF 43 {#nota-sup-n01-p043}
+
+![Diapositiva original, página PDF 43](verificaciones/paginas/SUP-n01-p043-pagina.jpg)
+
+![Recurso de la Nota, página PDF 43; pie pendiente de cotejo](diagramas/SUP-n01-p043-visual-02.png)
+
+![Recurso de la Nota, página PDF 43; pie pendiente de cotejo](ilustraciones/SUP-n01-p043-visual-01.png)
+
+Issue Stage
+
+●A medida que el hardware de control 
+aumenta, no es extraño dedicar una 
+etapa completa para la generación de 
+las señales. Típicamente se denomina 
+‘Issue Stage’
+
+●En esta etapa se realiza generalmente 
+la actualización de las estructuras de 
+datos para control del pipeline.
+
+### Página PDF 44 {#nota-sup-n01-p044}
+
+![Diapositiva original, página PDF 44](verificaciones/paginas/SUP-n01-p044-pagina.jpg)
+
+![Recurso de la Nota, página PDF 44; pie pendiente de cotejo](diagramas/SUP-n01-p044-visual-02.png)
+
+![Recurso de la Nota, página PDF 44; pie pendiente de cotejo](ilustraciones/SUP-n01-p044-visual-01.png)
+
+Superescalares Out of Order (1/2)
+
+●Más allá del hardware estudiado, 
+generalmente se puede dividir la 
+ejecución en cuatro etapas diferentes:
+
+○Fetch: Incluye la lectura de instrucciones 
+desde memoria y la decodificación de las 
+mismas. Esta etapa se realiza en orden.
+
+○Issue/Dispatch: Esta acción implica reservar 
+una unidad funcional para la ejecución de la 
+instrucción y enviar la misma para que 
+comience a ejecutar. Puede ser realizada 
+fuera de orden.
+
+### Página PDF 45 {#nota-sup-n01-p045}
+
+![Diapositiva original, página PDF 45](verificaciones/paginas/SUP-n01-p045-pagina.jpg)
+
+![Recurso de la Nota, página PDF 45; pie pendiente de cotejo](diagramas/SUP-n01-p045-visual-02.png)
+
+![Recurso de la Nota, página PDF 45; pie pendiente de cotejo](ilustraciones/SUP-n01-p045-visual-01.png)
+
+Superescalares Out of Order (2/2)
+
+○Execute: Implica la ejecución de la 
+instrucción, y posiblemente el writeback en 
+el banco de registros físico. Esta etapa 
+puede realizarse fuera de orden.
+
+○Commit: Esta etapa implica la realización de 
+acciones definitivas en el hardware, como 
+escrituras en memoria y la escritura de 
+resultados en el banco de registros de la 
+arquitectura. Esta etapa debe realizarse en 
+orden.
+
+### Página PDF 46 {#nota-sup-n01-p046}
+
+![Diapositiva original, página PDF 46](verificaciones/paginas/SUP-n01-p046-pagina.jpg)
+
+![Recurso de la Nota, página PDF 46; pie pendiente de cotejo](diagramas/SUP-n01-p046-visual-03.png)
+
+![Recurso de la Nota, página PDF 46; pie pendiente de cotejo](ilustraciones/SUP-n01-p046-visual-01.png)
+
+Out of Order Issue (1/2)
+
+●Motivación:
+
+mul R2, R3, R4
+
+add R4, R2, R6
+
+mul R5, R7, R8
+
+![Recurso de la Nota, página PDF 46; pie pendiente de cotejo](ilustraciones/SUP-n01-p046-visual-02.png)
+
+La tercer instrucción no depende de ninguna 
+anterior. La razón por la que no comienza 
+antes es que la emisión de instrucciones se 
+realiza en orden!
+
+### Página PDF 47 {#nota-sup-n01-p047}
+
+![Diapositiva original, página PDF 47](verificaciones/paginas/SUP-n01-p047-pagina.jpg)
+
+![Recurso de la Nota, página PDF 47; pie pendiente de cotejo](diagramas/SUP-n01-p047-visual-02.png)
+
+![Recurso de la Nota, página PDF 47; pie pendiente de cotejo](ilustraciones/SUP-n01-p047-visual-01.png)
+
+Out of Order Issue (2/2)
+
+●Para lograr la emisión fuera de orden, se 
+agrega una estructura de datos, llamada 
+‘ventana de instrucciones’ (instruction 
+queue, issue queue), donde entran las 
+instrucciones decodificadas en orden, y 
+son retiradas fuera de orden, a medida 
+que las mismas pueden ser ejecutadas sin 
+provocar hazards.
+
+●Para la lectura de la instruction window 
+agregaremos una nueva etapa 
+denominada issue stage (I)
+
+### Página PDF 48 {#nota-sup-n01-p048}
+
+![Diapositiva original, página PDF 48](verificaciones/paginas/SUP-n01-p048-pagina.jpg)
+
+![Recurso de la Nota, página PDF 48; pie pendiente de cotejo](diagramas/SUP-n01-p048-visual-02.png)
+
+![Recurso de la Nota, página PDF 48; pie pendiente de cotejo](ilustraciones/SUP-n01-p048-visual-01.png)
+
+Instruction Window (1/2)
+
+●¿Cuándo una instrucción está lista para 
+ser ejecutada?
+
+○Todos los registros necesarios están 
+disponibles (no están siendo utilizados 
+por otra instrucción).
+
+○La emisión de la instrucción no provoca 
+hazards estructurales.
+
+### Página PDF 49 {#nota-sup-n01-p049}
+
+![Diapositiva original, página PDF 49](verificaciones/paginas/SUP-n01-p049-pagina.jpg)
+
+![Recurso de la Nota, página PDF 49; pie pendiente de cotejo](diagramas/SUP-n01-p049-visual-03.png)
+
+![Recurso de la Nota, página PDF 49; pie pendiente de cotejo](ilustraciones/SUP-n01-p049-visual-01.png)
+
+Instruction Window (2/2)
+
+●¿Cómo ejecuta ahora el código 
+motivador?
+
+mul R2, R3, R4
+
+add R4, R2, R6
+
+mul R5, R7, R8
+
+![Recurso de la Nota, página PDF 49; pie pendiente de cotejo](ilustraciones/SUP-n01-p049-visual-02.png)
+
+### Página PDF 50 {#nota-sup-n01-p050}
+
+![Diapositiva original, página PDF 50](verificaciones/paginas/SUP-n01-p050-pagina.jpg)
+
+![Recurso de la Nota, página PDF 50; pie pendiente de cotejo](diagramas/SUP-n01-p050-visual-03.png)
+
+![Recurso de la Nota, página PDF 50; pie pendiente de cotejo](ilustraciones/SUP-n01-p050-visual-01.png)
+
+Hazards WAR (1/2)
+
+●La emisión fuera de orden abre (en este 
+pipeline), la posibilidad de hazards Write 
+after Read
+
+mul R2, R3, R4
+
+add R3, R4, R2
+
+add R4, R6, R7
+
+![Recurso de la Nota, página PDF 50; pie pendiente de cotejo](ilustraciones/SUP-n01-p050-visual-02.png)
+
+El valor de R3 resulta incorrecto pues se utiliza un 
+valor de R4 calculado posteriormente en el código!
+
+### Página PDF 51 {#nota-sup-n01-p051}
+
+![Diapositiva original, página PDF 51](verificaciones/paginas/SUP-n01-p051-pagina.jpg)
+
+![Recurso de la Nota, página PDF 51; pie pendiente de cotejo](diagramas/SUP-n01-p051-visual-03.png)
+
+![Recurso de la Nota, página PDF 51; pie pendiente de cotejo](ilustraciones/SUP-n01-p051-visual-01.png)
+
+Hazards WAR (2/2)
+
+●Soluciones?
+
+○Esperar
+
+![Recurso de la Nota, página PDF 51; pie pendiente de cotejo](ilustraciones/SUP-n01-p051-visual-02.png)
+
+■Se debe agregar lógica de control
+
+que permita determinar cuándo 
+puede ejecutar la instrucción 
+sorteando el hazard.
+
+○Register Renaming
+
+### Página PDF 52 {#nota-sup-n01-p052}
+
+![Diapositiva original, página PDF 52](verificaciones/paginas/SUP-n01-p052-pagina.jpg)
+
+![Recurso de la Nota, página PDF 52; pie pendiente de cotejo](diagramas/SUP-n01-p052-visual-03.png)
+
+![Recurso de la Nota, página PDF 52; pie pendiente de cotejo](ilustraciones/SUP-n01-p052-visual-01.png)
+
+Register Renaming (1/5)
+
+●El problema con los hazards WAW y WAR 
+surge por reutilizar registros.
+
+●Si se utiliza un registro adicional, el 
+problema se sortea:
+
+mul R2, R3, R4
+
+add R3, R4, R2
+
+add R11, R6, R7
+
+![Recurso de la Nota, página PDF 52; pie pendiente de cotejo](ilustraciones/SUP-n01-p052-visual-02.png)
+
+### Página PDF 53 {#nota-sup-n01-p053}
+
+![Diapositiva original, página PDF 53](verificaciones/paginas/SUP-n01-p053-pagina.jpg)
+
+![Recurso de la Nota, página PDF 53; pie pendiente de cotejo](diagramas/SUP-n01-p053-visual-02.png)
+
+![Recurso de la Nota, página PDF 53; pie pendiente de cotejo](ilustraciones/SUP-n01-p053-visual-01.png)
+
+Register Renaming (2/5)
+
+●El ejemplo anterior soluciona el problema, 
+pero requiere trabajo del compilador.
+
+●Alternativamente, la técnica de register 
+renaming consiste en generar el mismo 
+efecto pero dinámicamente, a través del 
+hardware.
+
+●Al entrar en la ventana de instrucciones, 
+se mapea el registro destino a uno de los 
+registros del banco de registros físico.
+
+### Página PDF 54 {#nota-sup-n01-p054}
+
+![Diapositiva original, página PDF 54](verificaciones/paginas/SUP-n01-p054-pagina.jpg)
+
+![Recurso de la Nota, página PDF 54; pie pendiente de cotejo](diagramas/SUP-n01-p054-visual-02.png)
+
+![Recurso de la Nota, página PDF 54; pie pendiente de cotejo](ilustraciones/SUP-n01-p054-visual-01.png)
+
+Register Renaming (3/5)
+
+●Dado que el renombrado se realiza en 
+hardware, los registros del banco de 
+registros físico no son visibles para el 
+programador.
+
+●Para lograr buena performance, el banco 
+de registros físico debe ser más grande 
+que el de la arquitectura.
+
+### Página PDF 55 {#nota-sup-n01-p055}
+
+![Diapositiva original, página PDF 55](verificaciones/paginas/SUP-n01-p055-pagina.jpg)
+
+![Recurso de la Nota, página PDF 55; pie pendiente de cotejo](diagramas/SUP-n01-p055-visual-02.png)
+
+![Recurso de la Nota, página PDF 55; pie pendiente de cotejo](ilustraciones/SUP-n01-p055-visual-01.png)
+
+Register Renaming (4/5)
+Estructuras de hardware
+
+●Se debe mantener el mapeo de qué 
+registro físico contiene el valor de cada 
+registro de la arquitectura (Rename 
+Table)
+
+●Adicionalmente a la Rename Table, se 
+mantiene una arreglo de bits para indicar 
+cuáles registros físicos están libres para 
+realizar el renombrado.
+
+### Página PDF 56 {#nota-sup-n01-p056}
+
+![Diapositiva original, página PDF 56](verificaciones/paginas/SUP-n01-p056-pagina.jpg)
+
+![Recurso de la Nota, página PDF 56; pie pendiente de cotejo](diagramas/SUP-n01-p056-visual-02.png)
+
+![Recurso de la Nota, página PDF 56; pie pendiente de cotejo](ilustraciones/SUP-n01-p056-visual-01.png)
+
+Register Renaming (5/5)
+Algoritmo de Renombrado
+
+●Al ingresar una instrucción a la ventana de 
+instrucciones, se realiza el renombrado del 
+registro destino. Se elige un registro físico 
+de la lista de registros físicos libres y se 
+actualiza la tabla de renombrado.
+
+●Adicionalmente, se utiliza la rename table 
+para verificar cuáles registros físicos 
+contienen los operandos origen de la 
+instrucción.
+
+### Página PDF 57 {#nota-sup-n01-p057}
+
+![Diapositiva original, página PDF 57](verificaciones/paginas/SUP-n01-p057-pagina.jpg)
+
+![Recurso de la Nota, página PDF 57; pie pendiente de cotejo](diagramas/SUP-n01-p057-visual-02.png)
+
+![Recurso de la Nota, página PDF 57; pie pendiente de cotejo](ilustraciones/SUP-n01-p057-visual-01.png)
+
+Ejecución Especulativa (1/5)
+
+●La emisión fuera de orden plantea nuevos 
+problemas para la ejecución de 
+instrucciones.
+
+mul R3, R5, R6
+beqz R3, target  ; salta a destino si R3 = 0
+addu R2, R4, R5
+addu R3, R6, R8
+addu R5, R8, R8
+addu R8, R4, R2
+destino:
+
+subu R2, R4, R5
+
+### Página PDF 58 {#nota-sup-n01-p058}
+
+![Diapositiva original, página PDF 58](verificaciones/paginas/SUP-n01-p058-pagina.jpg)
+
+![Recurso de la Nota, página PDF 58; pie pendiente de cotejo](diagramas/SUP-n01-p058-visual-03.png)
+
+![Recurso de la Nota, página PDF 58; pie pendiente de cotejo](ilustraciones/SUP-n01-p058-visual-01.png)
+
+Ejecución Especulativa (2/5)
+
+![Recurso de la Nota, página PDF 58; pie pendiente de cotejo](ilustraciones/SUP-n01-p058-visual-02.png)
+
+●Si no se toman precauciones, las 
+instrucciones posteriores al salto que 
+no debían ser ejecutadas podrían 
+impactar sus resultados!
+
+### Página PDF 59 {#nota-sup-n01-p059}
+
+![Diapositiva original, página PDF 59](verificaciones/paginas/SUP-n01-p059-pagina.jpg)
+
+![Recurso de la Nota, página PDF 59; pie pendiente de cotejo](diagramas/SUP-n01-p059-visual-02.png)
+
+![Recurso de la Nota, página PDF 59; pie pendiente de cotejo](ilustraciones/SUP-n01-p059-visual-01.png)
+
+Ejecución Especulativa (3/5)
+
+●Cuando un salto condicional (branch) 
+entra en la ventana de instrucciones, las 
+siguientes instrucciones son marcadas 
+como especulativas, pues hasta que el 
+resultado del salto no es calculado, es 
+posible que las mismas no deban ser 
+ejecutadas.
+
+●Al conocerse el resultado del salto, se 
+eliminan las instrucciones 
+incorrectamente cargadas y se pone en 0 
+el bit especulativo de las correctas.
+
+### Página PDF 60 {#nota-sup-n01-p060}
+
+![Diapositiva original, página PDF 60](verificaciones/paginas/SUP-n01-p060-pagina.jpg)
+
+![Recurso de la Nota, página PDF 60; pie pendiente de cotejo](diagramas/SUP-n01-p060-visual-03.png)
+
+![Recurso de la Nota, página PDF 60; pie pendiente de cotejo](ilustraciones/SUP-n01-p060-visual-01.png)
+
+Ejecución Especulativa (4/5)
+
+●Otra de las funciones de la etapa de 
+commit es evitar que instrucciones 
+especulativas impacten sus resultados.
+
+![Recurso de la Nota, página PDF 60; pie pendiente de cotejo](ilustraciones/SUP-n01-p060-visual-02.png)
+
+### Página PDF 61 {#nota-sup-n01-p061}
+
+![Diapositiva original, página PDF 61](verificaciones/paginas/SUP-n01-p061-pagina.jpg)
+
+![Recurso de la Nota, página PDF 61; pie pendiente de cotejo](diagramas/SUP-n01-p061-visual-02.png)
+
+![Recurso de la Nota, página PDF 61; pie pendiente de cotejo](ilustraciones/SUP-n01-p061-visual-01.png)
+
+Ejecución Especulativa (5/5)
+
+●Si bien una instrucción puede modificar el banco 
+de registros físico en la etapa de write back 
+siendo especulativa, no podrá impactar en el 
+banco de registros de la arquitectura pues 
+esperará en el reorder buffer hasta que se 
+conozca si el salto se toma o no, pues este es 
+anterior en el orden lógico del programa.
+
+●Cuando la instrucción es desechada, los valores 
+incorrectamente escritos en el banco de 
+registros físico deben ser reemplazados desde 
+el banco de registros de la arquitectura.
+
+### Página PDF 62 {#nota-sup-n01-p062}
+
+![Diapositiva original, página PDF 62](verificaciones/paginas/SUP-n01-p062-pagina.jpg)
+
+![Recurso de la Nota, página PDF 62; pie pendiente de cotejo](diagramas/SUP-n01-p062-visual-02.png)
+
+![Recurso de la Nota, página PDF 62; pie pendiente de cotejo](ilustraciones/SUP-n01-p062-visual-01.png)
+
+Fin
+
+¿Preguntas?

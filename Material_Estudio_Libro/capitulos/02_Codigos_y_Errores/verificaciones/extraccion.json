@@ -3,13 +3,17 @@
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
     "pagina_pdf": 1,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/02-n01-p001-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nDepartamento de Arquitectura         Instituto de Computación\n\n                 Universidad de la República\n\n                  Montevideo - Uruguay\n\n\n\n\n\n         Notas de Teórico\n\n\n         Códigos y Errores\n\n\n\n           Arquitectura de Computadoras\n                         (Versión 4.5 - 2026)\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              1"
   },
   {
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
     "pagina_pdf": 2,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/02-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     2    CÓDIGOS Y ERRORES\n\n       2.1   Introducción\n\n     En el próximo capítulo estudiaremos la forma en que se representan los distintos\ntipos de objetos con los que trabajamos en computación. En los lenguajes de alto nivel\nmanejamos distintos tipos de datos: caracteres, cadenas de caracteres (strings), números\nenteros y números reales. Para trabajar con ellos, en general solo nos interesa saber qué\nson y cómo se opera con cada uno; estos aspectos se estudian en los cursos de\nprogramación. En esta unidad curricular nos ocuparemos de otro aspecto: cómo están\nimplementados internamente los distintos tipos de datos.\n\n      La unidad elemental de información utilizada en computación es el bit (dígito binario\no binary digit), que puede tomar uno de dos valores posibles: 0 o 1.\n\n      Los distintos tipos de datos se construyen en base a estructuras de bits, los cuales\nserán en general “tiras” (sucesión ordenada) de n elementos que reciben el nombre de\npalabra de largo n. En el caso particular de n = 8 la tira se denomina byte.\n\n      Estudiaremos entonces, la representación interna de los datos como la expresión de\nlos distintos tipos en función de estructuras de bits.\n\n      Por lo anterior resulta que los distintos tipos de datos se representan a través de\ncódigos binarios. Es decir existe un proceso de codificación de los objetos de información\nen función de otros (las estructuras de bits) con los que se trabajará en realidad.\n\n     En estas notas utilizaremos el término código en dos sentidos relacionados. Una\npalabra de código es una representación binaria concreta; un sistema de codificación, o\ncódigo en sentido general, es el conjunto de palabras válidas y la regla que asigna cada\nobjeto de información a una de ellas. El contexto permitirá distinguir ambos sentidos.\n\n      Por esta razón es interesante estudiar, aunque sea brevemente, un problema\nfundamental en la manipulación de códigos binarios: la detección y corrección de errores.\n\n     No nos referiremos aquí a errores en la codificación de los objetos sino a los que\naparecen cuando se manipula con  ellos. Usualmente  los objetos de información se\nalmacenan y/o se transmiten. Estas dos operaciones comunes se realizan, en definitiva,\nutilizando medios físicos (memorias, discos, canales de comunicación, etc.) los cuales no\nestán libres de errores. Por tanto es de particular interés el estudio de la posibilidad de\ndetectar o corregir errores en códigos binarios. De esta manera nos aseguraríamos que un\ndato  recuperado de una  unidad de  almacenamiento  es  correcto  (coincide con  el\nalmacenado) o que un dato recibido por un canal de comunicaciones lo es (coincide con el\nenviado por el emisor).\n\n      Los mismos  principios aparecen hoy en  diferentes niveles de un sistema de\ncómputo: memorias con ECC, unidades de estado sólido, enlaces Ethernet, buses como\nPCI Express y medios de almacenamiento. En todos los casos se agrega redundancia para\ndetectar o corregir alteraciones producidas durante el almacenamiento o la transmisión.\n\n       2.2   Detección y Corrección de Errores\n\n      Todos los sistemas de codificación que permiten detección y corrección de errores\nse basan en una misma idea: redundancia.\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              2"
   },
   {
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
@@ -26,7 +30,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/02-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       El fundamento es sencillo: para poder distinguir si un valor es correcto o no (o sea\nrepresenta un  objeto  válido  del  sistema o  no) debo  agregar  información  adicional\n(redundancia)  al código. Entonces en todo sistema de codificación con capacidad de\ndetectar errores el número de objetos representados es siempre menor que el número de\nvalores posibles del código binario utilizado.\n\n       Esta  afirmación quedará más  clara cuando veamos  las  distintas  estrategias\nutilizadas. De todas formas un ejemplo puede ser de utilidad: supongamos que tenemos 16\nobjetos a representar; en principio, con un código binario de 4 bits alcanzaría (24 = 16), pero\ncon 4 bits no estaríamos en condiciones de detectar errores puesto que todos los valores\nposibles del código binario utilizado corresponderían a objetos válidos. De esta manera si,\npor ejemplo, hubiera un error en un  bit del código que representa a un objeto A se\ntransformaría en el código que representa a un objeto B por lo que no habría posibilidad de\ndetectarlo.\n\n      Para disponer, en este caso de la posibilidad de distinguir un código binario correcto\nde uno incorrecto, deberíamos utilizar un código binario de, por ejemplo, 6 bits. Con 6 bits\ntendríamos 64 valores posibles de los cuales sólo 16 representarían objetos reales. Si\nelegimos convenientemente los códigos asociados a cada objeto estamos en condiciones\nde detectar errores producidos por el cambio de un bit en el código que representa un\nobjeto.\n\n      2.3   Distancia\n\n      La distancia entre dos palabras binarias de igual longitud se define como la cantidad\nde posiciones en las que sus bits son diferentes.\n\n      Es decir si tenemos dos códigos binarios a y b\n\n                (a0 , a1, . . ., an)\n\n                   (b0, b1, . . ., bn)\n\n        la distancia entre ellos está dada por la cantidad de unos en el código formado por:\n\n                (a0 b0 , a1 b1 , . . . anbn)\n\n      donde  representa a la operación O Exclusivo (XOR). La operación XOR es una\nfunción lógica que da como resultado verdadero (o 1) solo cuando las entradas son\ndiferentes; si ambas son iguales, el resultado es falso (o 0).\n\n      Por ejemplo, los códigos:\n\n            01101\n            10110\n\n       tienen una distancia 4 (cuatro), ya que (a0  b0 , a1  b1 , . . . an bn) =\n                (0 1 , 1 0 , 1 1 , 0 1, 1 0) = (1,1,0,1,1)\n\n      La “distancia” cumple las siguientes propiedades (que no demostraremos):\n\n       1) d(a,b) = d(b,a)\n       2) d(a,b) = 0 si y sólo si a = b\n       3) d(a,b) + d(b,c) ≥ d(a,c) (desigualdad triangular)\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              3"
   },
   {
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
@@ -43,7 +49,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/02-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n     Se pueden generar sistemas de codificación binarios que tengan una determinada\ndistancia. En el caso de un sistema de codificación se llama distancia del código (ó del\nsistema de codificación) a la mínima distancia que exista entre dos valores válidos del\ncódigo.\n\n      La posibilidad de detectar y corregir errores está fuertemente vinculada, como es de\nsuponer, a la distancia del código (sistema de codificación) utilizado.\n\n      Consideremos un código (sistema de codificación) de distancia \"d\" y dos objetos\nválidos del código A y B. Consideremos el conjunto de valores posibles del sistema de\ncodificación (no necesariamente válidos) que se obtienen de modificar hasta \"e\" bits del\nvalor \"A\". Idem para los del valor \"B\". Estos conjuntos se pueden visualizar como esferas en\nel espacio de n dimensiones (siendo n la cantidad de bits del código) rodeando a cada uno\nde los valores.\n\n\n\n\n\nComo se puede ver, si estos conjuntos no tienen puntos en común, podemos no solo\ndetectar la existencia de un error, sino que además podemos reconocer a qué código\ncorrecto corresponde un valor \"degenerado\" dado, permitiendo por tanto la \"corrección\" del\nerror. Si los conjuntos tienen puntos en común no podremos corregir, pero si detectar\nerrores, siempre y cuando dentro del conjunto de puntos asociado al valor A no se incluya al\nvalor B, puesto que si no, la alteración de un código válido puede conducir a otro válido,\nimpidiendo así detectar el error.\n\n      Es decir que la condición para que se puedan detectar errores es que:\n\n              e < d\n\n        la condición para que se puedan corregir es:\n\n                d\n              e <\n                2\n\n      Por ejemplo para poder corregir errores de hasta un bit, hay que utilizar un código de\ndistancia 3 por lo menos.\n\n     En forma equivalente, un código de distancia mínima d puede detectar hasta d − 1\nerrores de bit y corregir hasta ⌊(d − 1)/2 ⌋ errores de  bit. La corrección exige que las\nregiones de palabras recibidas asociadas a palabras válidas diferentes no se superpongan.\n\n       2.4    Bits de Redundancia\n\n     Se puede demostrar que para generar códigos de  distancia 3 para  objetos\nrepresentables en  \"k\"  bits, se necesitan  utilizar \"p\"  bits adicionales, llamados  bits de\nredundancia ó de paridad, tal que se cumpla:\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              4"
   },
   {
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
@@ -58,30 +66,34 @@
           340.70001220703125,
           423.1507568359375
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/02-n01-p005-visual-01.png",
+        "bbox": [
+          254.4499969482422,
+          330.80078125,
+          340.95001220703125,
+          423.4007568359375
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/02-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n               2p ≥ p + k + 1\n\n       El razonamiento detrás de esta afirmación es que para poder identificar el bit que\ntiene error dispondremos de 2p combinaciones posibles, generadas por los p bits. Con esas\ncombinaciones debemos poder señalar cual es el bit errado de los p + k bits que tendrá el\ncódigo completo (el original más los bits de redundancia agregados). Además precisaremos\ntener una combinación para indicar que no hay error y de ahí surge que el lado derecho de\nla expresión es p + k + 1.\n\n      Por ejemplo, supongamos que queremos diseñar un sistema de memoria de una\ncomputadora de 16 bits, de manera que sea capaz de corregir errores de hasta 1 bit. De\nacuerdo a la expresión necesitamos agregar 5 bits de redundancia para que esto sea\nposible.\n\n\n2.4.1.1.1 25 = 32  ≥ 5 + 16 + 1 = 22\n\n      La siguiente tabla muestra los valores de p (bits agregados) para distintos valores de\nk (bits del código original).\n\n                                     k      p\n                                 4      3\n                                 8      4\n                                 16      5\n                                 32      6\n                                 64      7\n                                128     8\n\n\n     En la tabla se observa que la cantidad relativa de bits que es necesario agregar\ndisminuye a medida que aumenta el tamaño del código original. Esta propiedad tiene\nimpacto sobre el hecho que en las computadoras de hoy en día, que son de 32 ó 64 bits de\ntamaño de palabra, sea más frecuente encontrar sistemas de memoria ECC  (Error\nCorrecting Code) que permiten la detección y corrección de un bit fallado. Las memorias\nECC son  habituales en  servidores,  centros de  datos  y  sistemas que  priorizan  la\ndisponibilidad. En la práctica, una organización común es SECDED (Single Error Correction,\nDouble Error Detection), que corrige un error de un bit y detecta errores de dos bits dentro\ndel código.\n\n       2.5   Paridad\n\n      Uno de los mecanismos para generar sistemas de codificación con capacidad de\ndetectar errores es el de la paridad, o codificación con bit de paridad.\n\n      La idea es agregar a cada código binario de n bits que representan objetos válidos,\nun nuevo bit calculado en función de los restantes. La forma en que se calcula el bit de\nredundancia (de paridad) es tal que la cantidad de unos en el código completo (original + bit\nde paridad) sea par (en cuyo caso hablamos de paridad par) o impar (en cuyo caso se trata\nde paridad impar).\n\n       Cuando se genera el código (se almacena o se transmite) se calcula este  bit\nmediante uno de los dos criterios expuestos a partir de los n bits originales. Cuando se\nrecupera el código (se lee o se recibe) se recalcula el bit y se chequea con el almacenado o\ntransmitido. En caso de no coincidir estamos ante un error, si el chequeo cierra podemos\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              5"
   },
   {
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
     "pagina_pdf": 6,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/02-n01-p006-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\ndecir que para nuestro sistema no hubo errores.\n\n      Notemos que no podemos afirmar en forma absoluta la ausencia de error aunque el\nbit de paridad recalculado coincida con el recuperado. Esto es una regla general para todo\nsistema de codificación con detección de errores, y en este caso se ve claramente: si\ncambian a la vez dos bits del código o, en general, un número par de ellos, el sistema de\ndetección de errores por paridad no funciona, en el sentido que no reporta el error.\n\n      Los sistemas de codificación con capacidad de detección (o detección y corrección)\nde errores funcionan correctamente dentro de ciertos límites, si se cumplen ciertas hipótesis\nde trabajo. Un conjunto de supuestos que de cumplirse aseguran el buen funcionamiento de\nlos sistemas que estamos analizando es:\n\n        (a) La probabilidad de que falle un bit es baja.\n        (b) Las fallas de bits son sucesos independientes (la posibilidad que un bit falle no\n           tiene relación alguna con la falla de otro bit del código).\n\n     En esta hipótesis la probabilidad de que fallen dos bits a la vez es igual al cuadrado\nde la probabilidad que falle uno (por la segunda hipótesis) que ya era un valor pequeño (por\nla primera) por lo que da un valor muy bajo. Por lo tanto en estas hipótesis el sistema de\ndetección por paridad funciona bien: cuando no detecta error es altamente probable que el\ncódigo sea efectivamente el correcto.\n\n      Es importante señalar que las hipótesis efectuadas se ajustan  al caso de las\nmemorias de las computadoras modernas. No ocurre lo mismo con los dispositivos de\nalmacenamiento que graban la información en forma serial (un bit a continuación del otro) ni\ncon los sistemas de transmisión de datos seriales ya que en estos casos el hecho que falle\nun bit está vinculado, en forma no despreciable, a la falla de otro (en particular del vecino\n\"anterior\"), por lo cual la hipótesis b) no se cumple para estos sistemas, de donde el control\npor paridad no sería demasiado efectivo en estos casos. Por ello, los sistemas modernos\nseleccionan mecanismos de protección de acuerdo con el patrón de fallas esperado y el\nnivel de confiabilidad requerido. En transmisiones seriales y medios de almacenamiento son\nespecialmente relevantes los errores en ráfaga, para los cuales una única paridad resulta\ninsuficiente.\n\n       Volviendo al mecanismo de bit de paridad y recordando la definición de la operación\nlógica XOR y su propiedad asociativa es fácil ver que el bit de paridad se puede expresar\ncomo:\n\n     P = b0  b1 . . .  bn    (paridad par)\n\n          ó\n     P = ( b0  b1 . . .  bn )’   (paridad impar)\n\n       El chequeo de la corrección de un código recuperado se puede realizar evaluando la\nexpresión (para paridad par):\n\n     P b0  b1 . . .  bn\n\n      con los valores de P, b0 ... bn recuperados. Si el resultado es 0 \"no hubo error\", si es 1\nentonces se detectó un error.\n\n     Una variante de este sistema es el mecanismo de paridad horizontal/vertical. Este\nmétodo se puede aplicar cuando se almacenan o transmiten varias palabras de código.\nCada palabra de n bits de código tiene su  bit de paridad (que se denomina paridad\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              6"
   },
   {
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
     "pagina_pdf": 7,
     "recursos": [
-      {
-        "tipo": "tabla",
-        "archivo": "tablas/02-n01-p007-tabla-01.csv",
-        "bbox": [
-          176.5,
-          189.30078125,
-          366.3999938964844,
-          203.9007568359375
-        ]
-      },
       {
         "tipo": "candidato_visual",
         "archivo": "diagramas/02-n01-p007-visual-01.png",
@@ -91,9 +103,23 @@
           366.79998779296875,
           163.60076904296875
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/02-n01-p007-visual-02.png",
+        "bbox": [
+          176.14999389648438,
+          188.9007568359375,
+          366.79998779296875,
+          204.25079345703125
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [
+      "Candidato a tabla rechazado 1; conservar texto y referencia visual"
+    ],
+    "referencia_visual": "verificaciones/paginas/02-n01-p007-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nhorizontal) y cada n palabras almacenadas/transmitidas se agrega una palabra de paridad\ngenerada como el XOR (bit a bit, incluyendo el de paridad horizontal) que recibe el nombre\nde paridad vertical. Por ejemplo para n=8 sería algo así:\n\n\n                       a0  a1   a2  a3   a4   a5   a6   a7   ah\n                       b0  b1   b2  b3   b4   b5   b6   b7   bh\n                                                           .............\n                                                           .............\n                         v0  v1   v2  v3   v4   v5   v6   v7   vh\n\n\n\n\n       ah = a0  a1 . . .  a7 (ídem para b, c, d, e, f, g, h)\n\n          vi = ai  bi  . . .  hi ( i= 0, 1, 2, 3, 4, 5, 6, 7, h)\n       Si falla la paridad de una sola fila y una sola columna, el bit erróneo está en la\nintersección de ambas y se corrige invirtiéndolo.\n\n       2.6   Código 2 de 5\n\n      Los códigos con redundancia pueden obtenerse agregando bits de control a una\nrepresentación previa, como ocurre con la “paridad”, o definiendo desde el comienzo un\nconjunto restringido de palabras válidas. El código 2 de 5 es un ejemplo de esta segunda\nestrategia.\n\n      En el código 2 de 5 cada palabra válida tiene longitud 5 y contiene exactamente dos bits en\n1. Como existen C(5,2) = 10 formas de elegir las dos posiciones, pueden representarse los diez\ndígitos decimales:\n\n             01100 - 0\n             11000 - 1\n             10100 - 2\n             10010 - 3\n             10001 - 4\n             01010 - 5\n             01001 - 6\n             00110 - 7\n             00101 - 8\n             00011 - 9\n\n     Como vemos este código tiene distancia 2 ya que todos los elementos del código\ndifieren por lo menos en dos bits (ej: 11000 y 10100). Para pasar de una palabra válida a\notra es necesario cambiar, como mínimo, un 1 por 0 y un 0 por 1. Por tanto, cualquier error\nde un solo bit genera una palabra con uno o tres bits en 1 y es detectado. Sin embargo, el\ncódigo no corrige errores y ciertos errores de dos bits pueden transformar una palabra\nválida en otra palabra válida.\n      Ejemplo de detección: 10100 es válido. Si un bit cambia y se recibe 11100, la\npalabra tiene tres unos y se detecta el error. En cambio, si dos bits cambian y se recibe\n10010, el resultado vuelve a ser una palabra válida; el error no puede detectarse.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              7"
   },
   {
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
@@ -118,9 +144,21 @@
           397.8999938964844,
           407.35076904296875
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/02-n01-p008-visual-02.png",
+        "bbox": [
+          254.9499969482422,
+          122.60076904296875,
+          340.45001220703125,
+          254.60076904296875
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/02-n01-p008-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     Una aplicación práctica relacionada es el código de barras Entrelazado 2 de 5\n(Interleaved 2 of 5). Codifica dígitos de a pares: las barras oscuras representan un dígito y\nlos espacios claros representan el otro. En cada grupo de cinco elementos, exactamente\ndos son anchos y tres son estrechos.\n                                0      ffAAf\n                                1      AfffA\n                                2      fAffA\n                                3      AAfff\n                                4      ffAfA\n                                5      AfAff\n                                6      fAAff\n                                7      fffAA\n                                8      AffAf\n                                9      fAfAf\n\n      donde “f” significa una barra fina y “A” una ancha.\n\n       El “entrelazado” del nombre se refiere a que la codificación se realiza de a parejas\nde dígitos, combinando las barras oscuras con las barras claras. Al comienzo del código se\nalternan barras finas oscuras y claras para indicar el comienzo.\n\n\n\n\n\n       Notar que luego de la secuencia de inicio fina oscura, fina clara, fina oscura, fina\nclara, vienen las siguientes barras oscuras: AfffA, intercaladas con las siguientes barras\nclaras: fAffA. Esto es porque se toman los dos primeros dígitos (12) y se representa al 1 con\nlas barras oscuras y al 2 con las claras intercalando oscuras con claras.\n\n     En el código Código 2 de 5, los dígitos se codifican de a pares. Para cada pareja, el\nprimer dígito determina el ancho de las cinco barras oscuras y el segundo dígito determina\nel ancho de los cinco espacios claros que se intercalan entre ellas. En ambos casos, el\npatrón contiene exactamente dos elementos anchos y tres  finos, de acuerdo con  la\ncodificación 2 de 5.\n\n      Por ejemplo, para representar la pareja 12, el dígito 1 se codifica como AfffA en las\nbarras oscuras, mientras que el dígito 2 se codifica como fAffA en los espacios claros. Al\nintercalar ambos patrones se obtiene la representación completa de esa pareja de dígitos.\n\n\n       2.7   Códigos de Hamming\n\n      Los códigos de Hamming son una forma práctica de generar códigos de distancia 3.\nLos veremos a través de un ejemplo en concreto. Supongamos que tenemos 16 objetos\nrepresentados, en principio, en binario:\n\n               a4 a3 a2 a1\n\n      de acuerdo a lo visto antes precisamos tres bits de redundancia (ya que 23 = 8 ≥ 3 +\n4 + 1 = 8)\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              8"
   },
   {
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
@@ -135,20 +173,36 @@
           265.29998779296875,
           365.60076904296875
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/02-n01-p009-visual-01.png",
+        "bbox": [
+          104.1500015258789,
+          307.00079345703125,
+          265.70001220703125,
+          365.9507751464844
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/02-n01-p009-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n               p3 p2 p1\n\n       Si armamos el código (que tendrá entonces 7 bits) de la siguiente manera:\n\n                a4 a3 a2 p3 a1 p2 p1\n\n       y convenimos que las representaciones válidas de los 16 objetos a representar son\naquellas en los cuales los bits de redundancia se calculan de la siguiente manera:\n\n        p1 = a4 a2 a1\n\n        p2 = a4 a3 a1\n\n        p3 = a4 a3 a2\n\n      podemos al recuperar el código calcular los bits \"s\" que están vinculados, al igual\nque los \"p\" a la posición de los distintos bits en el código:\n\n            a4  a3  a2  p3  a1   p2  p1\n        S0   x      x       x       x\n        S1   x   x          x   x\n        S2   x   x   x   x\n\n          s0 = p1 a4 a2 a1\n\n         s1 = p2 a4 a3 a1\n\n          s2 = p3 a4 a3 a2\n\n       estos bits \"s\" representan, en binario, un número \"S\"\n\n            S = S2 S1 S0\n\n        Si al calcular \"S\" se da que es cero no hay errores (por lo menos para nuestro\nsistema de codificación). Si \"S\" da distinto de 0, el número resultado indica el bit que está\nerrado (siendo el 1 el de más a la derecha, o sea p1). De esta manera es posible reconstruir\nel valor correcto del código, cambiando el bit que identificamos como corrupto (si está en 0\nlo pasamos a 1 y viceversa).\n\n      La propiedades de este sistema de codificación están determinadas por la elección\nde las posiciones de los bits del código original y los bits de paridad en el código resultante.\nComo se puede observar la tabla que utilizamos permite reconocer la posición de cada\ndígito si reemplazamos las x por 1 y leemos el número S2S1S0 en binario.\n\n       2.8   Código de Verificación de Suma\n\n     Como fue mencionado los sistemas de detección por paridad son aptos para trabajar\nen la hipótesis que la falla de un bit es un suceso probabilísticamente independiente de la\nfalla de un bit \"vecino\". Los códigos de Hamming también se apoyan en esta hipótesis para\nasegurar eficacia en la detección y corrección del error de un bit.\n\n       Esta hipótesis se cumple muy bien en dispositivos como ser las memorias de las\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              9"
   },
   {
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
     "pagina_pdf": 10,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/02-n01-p010-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\ncomputadoras (RAM). Sin embargo en los sistemas de almacenamiento masivo en base a\ndiscos magnéticos u ópticos, o en sistemas de transmisión serie, la hipótesis no es cierta y\npor tanto estos mecanismos de manejo de errores no son del todo efectivos.\n\n      Para estos casos se utilizan otros métodos, diseñados para ser capaces de manejar\nerrores múltiples ó \"errores en ráfaga\" (un error en ráfaga significa que fallan varios bits\ncontiguos en forma simultánea).\n\n       El más sencillo de estos métodos es el denominado Código de Verificación de\nSuma, también conocido por su denominación en  inglés “checksum”. El “checksum”\nconsiste en agregarle a un conjunto de códigos binarios almacenados ó transmitidos un\ncódigo adicional consistente en la suma binaria de los mismos, módulo 2n (siendo n la\ncantidad de bits del código).\n\n      Supongamos un mensaje (Hola!!) formado por seis caracteres representados en\nASCII de 8 bits. El código binario quedaría:\n\n      01001000 01101111 01101100 01100001 00100001 00100001\n\n       y el “checksum” a agregar al final se calcula como:\n\n       01001000\n      +01101111\n      +01101100\n      +01100001\n      +00100001\n      +00100001\n          ---------------\n      111000110 que si nos quedamos con los 8 bits menos significativos (módulo 28) es:\n11000110\n\n      Por lo que el mensaje incluyendo el checksum sería:\n      01001000 01101111 01101100 01100001 00100001 00100001 11000110\n\n       Si bien es simple de implementar no es muy efectivo (es  fácil ver que hay\ncombinaciones de bits erróneos que computan el mismo “checksum”).\n\n       2.9   Código de Redundancia Cíclica\n\n     Un código para errores en ráfaga muy difundido es el Código de Redundancia\nCíclica (CRC), que se basa en la aritmética de módulo aplicada a los polinomios.\n\n      Consideremos un \"mensaje\" a transmitir (o almacenar) de m bits. Llamamos M(x) al\npolinomio de grado m-1 cuyos coeficientes coinciden con los bits del mensaje. Se define un\npolinomio G(x) de grado r de coeficientes binarios (0 ó 1), que es característico del sistema.\n\n      Consideremos  el polinomio  xrM(x), en  otras palabras elevamos  el grado  del\npolinomio M(X) en r. Planteemos la división entera de dicho polinomio entre G(x):\n\n       xrM(x) = Q(x)G(x) + R(x)    donde Q(x) = cociente y R(x) = resto\n\n      Consideremos ahora el polinomio T(x) definido por la expresión:\n\n       T(x) = xrM(x) - R(x)\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              10"
   },
   {
     "fuente": "Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf",
     "pagina_pdf": 11,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/02-n01-p011-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n      Es sencillo comprobar que T(x) es divisible por G(x). T(x) es el polinomio que se\ntransmite (o almacena). En realidad los que se transmiten (o almacenan) son los bits\ncoeficientes de T(x). Notemos que los primeros m bits de T(x) son los mismos que M(x), ya\nque R(x) es a lo sumo de grado r-1 y por tanto no afecta ninguno de los coeficientes de\nxrM(x).  R(x)  por  tener grado  r-1 agrega entonces  r  coeficientes  (bits)  al mensaje\nrepresentado por T(x) y es, en definitiva, el CRC del mensaje original M(x).\n\n       El  receptor  del mensaje modificado  T(x)  (o  el sistema que  lo recupera  del\nalmacenamiento) puede verificar la correctitud del mensaje comprobando que T(x) es\ndivisible por G(x).\n\n      Lo más interesante de este método es que, a pesar de  las apariencias, es\nsumamente sencillo de implementar, incluso en hardware, por tratarse de coeficientes\nbinarios.\n\n      La elección del polinomio G(x) (denominado \"generador\") no es un tema menor, ya\nque de acuerdo a sus coeficientes tendrá mejores propiedades de detección. Los sistemas\nCRC que tienen polinomios G(x) con grado r y contienen término independiente pueden\ndetectar errores de ráfagas de hasta r bits. Tener en cuenta que estos sistemas son muy\nbuenos para ráfagas, pero no tanto para errores aislados si estos aparecen más de una vez\nen el mensaje.\n\n     Un ejemplo de polinomio que se usa es:\n\n      CRC-16-IBM(x) = x16 + x15 + x2 + 1\n\n      que fue desarrollado originalmente por IBM para su protocolo de comunicaciones\n“Bisync”.\n\n       Otro ejemplo es:\n\n      CRC-16-CCITT(x) = x16 + x12 + x5 + 1\n\n       desarrollado  por   la  CCITT  (actualmente  UIT  =  Unión  Internacional  de\nTelecomunicaciones) para, entre otros, el protocolo de comunicaciones X.25.\n\n      También existen polinomios para calcular CRCs de 32 y 64 bits.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              11"
   }
 ]

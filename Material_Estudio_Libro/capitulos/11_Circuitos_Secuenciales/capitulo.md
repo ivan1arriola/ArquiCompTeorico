@@ -1,14 +1,16 @@
 # Capítulo 11 · Circuitos Secuenciales {#cap-11}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_11_Circuitos_Secuenciales_2026_v5
 
 Origen: Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf (blob c0916177f6da7e3db51fa6bb6117263dd0108ea2).
 
-### Página PDF 1
+### Página PDF 1 {#nota-11-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-11-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -99,7 +103,9 @@ el sistema tenga una forma de reconocer que debe procesar una nueva entrada (aun
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-11-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -175,7 +181,9 @@ Dibujar el circuito lógico resultante en base a los flip-flops y compuertas bá
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-11-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -210,6 +218,8 @@ Mealy), para lo que vamos a dibujar su diagrama de estados:
 El siguiente paso 
 es obtener la Tabla de Estados:
 
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](diagramas/11-n01-p004-visual-02.png)
+
 | E<br>n | E<br>n+1 | Salida |
 | --- | --- | --- |
 | e<br>0 | e<br>1 | 0 |
@@ -218,6 +228,22 @@ es obtener la Tabla de Estados:
 | e<br>3 | e<br>0 | 3 |
 
 [Datos CSV](tablas/11-n01-p004-tabla-01.csv)
+
+En
+En+1
+Salida
+e0
+e1
+0
+e1
+e2
+1
+e2
+e3
+2
+e3
+e0
+3
 
 Tengamos presente que esta tabla no hace otra cosa que mostrar la información de 
 las funciones de transición  y de salida , resumidas en el comúnmente llamado “Diagrama 
@@ -235,7 +261,9 @@ La Tabla de Transiciones y Salidas queda entonces así:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-11-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -244,6 +272,8 @@ Arquitectura de Computadoras
                                                                                         
  
  Notas de Teórico
+
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/11-n01-p005-visual-01.png)
 
 | E<br>n<br>q q<br>1 0 | E<br>n+1<br>q q<br>1 0 | Salida<br>s s<br>1 0 |
 | --- | --- | --- |
@@ -254,11 +284,36 @@ Arquitectura de Computadoras
 
 [Datos CSV](tablas/11-n01-p005-tabla-01.csv)
 
+En
+q1 q0
+
+En+1
+q1 q0
+
+Salida
+
+s1s0
+
+00
+01
+00
+01
+10
+01
+10
+11
+10
+11
+00
+11
+
 Usaremos flip-flops tipo D, por lo que de la tabla anterior podemos pasar a la Tabla 
 de Verdad, usando la ecuación del flip-flop tipo D:
 
 Qn+1 = Dn
 y queda:
+
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/11-n01-p005-visual-02.png)
 
 | q q<br>1 0 | d<br>1 | d<br>0 | s<br>1 | s<br>0 |
 | --- | --- | --- | --- | --- |
@@ -268,6 +323,32 @@ y queda:
 | 11 | 0 | 0 | 1 | 1 |
 
 [Datos CSV](tablas/11-n01-p005-tabla-02.csv)
+
+q1 q0
+d1
+d0
+s1
+s0
+00
+0
+1
+0
+0
+01
+1
+0
+0
+1
+10
+1
+1
+1
+0
+11
+0
+0
+1
+1
 
 Ahora lo que resta es hacer los diagramas de Karnaugh que minimicen los circuitos 
 combinatorios que implementarán la función de transición y la función de salida, en base a 
@@ -283,6 +364,8 @@ combinatorio para la función de transición.
 
 d1
 
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/11-n01-p005-visual-03.png)
+
 | q \ q<br>1 0 | 0 |  |  | 1 |  |  |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 |  |  |  | 1 |  |
@@ -290,9 +373,21 @@ d1
 
 [Datos CSV](tablas/11-n01-p005-tabla-03.csv)
 
+q1 \ q0
+0
+1
+0
+0
+1
+1
+1
+0
+
 d1 = q1’. q0 + q1. q0’
 
 d0
+
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/11-n01-p005-visual-04.png)
 
 | q \ q<br>1 0 | 0 |  |  | 1 |
 | --- | --- | --- | --- | --- |
@@ -301,12 +396,24 @@ d0
 
 [Datos CSV](tablas/11-n01-p005-tabla-04.csv)
 
+q1 \ q0
+0
+1
+0
+1
+0
+1
+1
+0
+
 d0 = q0’
 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-11-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -354,7 +461,9 @@ podrían haber más posibilidades).
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-11-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -375,6 +484,8 @@ Alternativa 2:
 Vamos a continuar con la implementación de la alternativa 1. La tabla de salidas y 
 transiciones unificada para este caso queda:
 
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/11-n01-p007-visual-03.png)
+
 | E<br>n | Entrada | E<br>n+1 | Salida |
 | --- | --- | --- | --- |
 | E1 | 0 | E1 | F |
@@ -390,12 +501,59 @@ transiciones unificada para este caso queda:
 
 [Datos CSV](tablas/11-n01-p007-tabla-01.csv)
 
+En
+Entrada
+En+1
+Salida
+E1
+0
+E1
+F
+E1
+1
+V1
+F
+V1
+0
+E1
+F
+V1
+1
+V11
+F
+V11
+0
+V110
+F
+V11
+1
+V11
+F
+V110
+0
+E1
+F
+V110
+1
+V1101
+V
+V1101
+0
+E1
+F
+V1101
+1
+V11
+V
+
 En este caso tenemos 5 estados, por lo que requerimos 3 flip-flops para almacenar
 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-11-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -412,6 +570,8 @@ booleano (0 ó 1) y la salida parece natural codificarla F  0 y V 1. Lo
 codificamos de 000 a 100 en el orden presentado en la tabla. Con estas codificaciones la 
 Tabla de Transiciones y Salidas queda:
 
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/11-n01-p008-visual-01.png)
+
 | E<br>n<br>q q q<br>2 1 0 | Entrada<br>e | E<br>n+1<br>q q q<br>2 1 0 | Salida<br>s |
 | --- | --- | --- | --- |
 | 000 | 0 | 000 | 0 |
@@ -427,6 +587,60 @@ Tabla de Transiciones y Salidas queda:
 
 [Datos CSV](tablas/11-n01-p008-tabla-01.csv)
 
+En
+q2 q1 q0
+
+Entrada
+
+En+1
+q2 q1 q0
+
+Salida
+
+s
+000
+0
+000
+0
+000
+1
+001
+0
+001
+0
+000
+0
+001
+1
+010
+0
+010
+0
+011
+0
+010
+1
+010
+0
+011
+0
+000
+0
+011
+1
+100
+0
+100
+0
+000
+0
+100
+1
+010
+1
+
+e
+
 Usando flip-flops tipo D pasamos de la Tabla de Transiciones y Salidas a las tablas 
 de verdad de las funciones de transición y salida. Notemos que en este caso hay más 
 códigos binarios de estados que estados reales, con lo que las tablas de verdad incluirán 
@@ -441,7 +655,9 @@ circuitos.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-11-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -450,6 +666,8 @@ Arquitectura de Computadoras
                                                                                         
  
  Notas de Teórico
+
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/11-n01-p009-visual-01.png)
 
 | q q q e<br>2 1 0 | q<br>2 | q<br>1 | q<br>0 | s |
 | --- | --- | --- | --- | --- |
@@ -472,10 +690,98 @@ Arquitectura de Computadoras
 
 [Datos CSV](tablas/11-n01-p009-tabla-01.csv)
 
+q2 q1 q0 e
+q2
+q1
+q0
+s
+0000
+0
+0
+0
+0
+0001
+0
+0
+1
+0
+0010
+0
+0
+0
+0
+0011
+0
+1
+0
+0
+0100
+0
+1
+1
+0
+0101
+0
+1
+0
+0
+0110
+0
+0
+0
+0
+0111
+1
+0
+0
+0
+1000
+0
+0
+0
+0
+1001
+0
+1
+0
+1
+1010
+X
+X
+X
+X
+1011
+X
+X
+X
+X
+1100
+X
+X
+X
+X
+1101
+X
+X
+X
+X
+1110
+X
+X
+X
+X
+1111
+X
+X
+X
+X
+
 A continuación realizaremos la minimización de las funciones, utilizando los 
 diagramas de Karnaugh:
 
 d2
+
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/11-n01-p009-visual-02.png)
 
 | q e \ q q<br>0 2 1 | 00 | 01 |  | 11 | 10 |
 | --- | --- | --- | --- | --- | --- |
@@ -487,9 +793,28 @@ d2
 
 [Datos CSV](tablas/11-n01-p009-tabla-02.csv)
 
+q0e \ q2q1
+00
+01
+11
+10
+00
+X
+01
+X
+11
+1
+X
+X
+10
+X
+X
+
 d2 = q1.q0.e
 
 d1
+
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/11-n01-p009-visual-03.png)
 
 |  | q e \ q q<br>0 2 1 | 00 | 01 |  | 11 | 10 |  |  |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -501,12 +826,34 @@ d1
 
 [Datos CSV](tablas/11-n01-p009-tabla-03.csv)
 
+q0e \ q2q1
+00
+01
+11
+10
+00
+1
+X
+01
+1
+X
+1
+11
+1
+X
+X
+10
+X
+X
+
 d1 = q'1.q0.e + q2.e + q1.q'0
 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-11-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -518,6 +865,8 @@ Arquitectura de Computadoras
 
 d0
 
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/11-n01-p010-visual-02.png)
+
 | q e \ q q<br>0 2 1 | 00 |  | 01 |  | 11 |  | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 00 |  |  |  | 1 | X |  |  |
@@ -527,8 +876,28 @@ d0
 
 [Datos CSV](tablas/11-n01-p010-tabla-01.csv)
 
+q0e \ q2q1
+00
+01
+11
+10
+00
+1
+X
+01
+1
+X
+11
+X
+X
+10
+X
+X
+
 d0 = q'2.q'1.q'0.e + q1.q'0.e'
 s
+
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/11-n01-p010-visual-03.png)
 
 | q e \ q q<br>0 2 1 | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
@@ -538,6 +907,23 @@ s
 | 10 |  |  | X | X |
 
 [Datos CSV](tablas/11-n01-p010-tabla-02.csv)
+
+q0e \ q2q1
+00
+01
+11
+10
+00
+X
+01
+X
+1
+11
+X
+X
+10
+X
+X
 
 s = q2.e
 
@@ -557,7 +943,9 @@ Este ascensor atenderá tres pisos: PB, 1° y 2°. Consideraremos solamente la
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-11-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -605,6 +993,8 @@ PB/ON, BAJA
 
 A partir del diagrama de estados, el próximo paso es escribir la Tabla de Estados:
 
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](diagramas/11-n01-p011-visual-02.png)
+
 | E<br>n | Entrada | E<br>n+1 | Salidas<br>Motor Sentido |  |
 | --- | --- | --- | --- | --- |
 | PB | PB | PB | OFF | X |
@@ -619,6 +1009,57 @@ A partir del diagrama de estados, el próximo paso es escribir la Tabla de Estad
 
 [Datos CSV](tablas/11-n01-p011-tabla-01.csv)
 
+En
+Entrada
+En+1
+Salidas
+Motor      Sentido
+PB
+PB
+PB
+OFF
+X
+PB
+1°
+1°
+ON
+SUBE
+PB
+2°
+2°
+ON
+SUBE
+1°
+PB
+PB
+ON
+BAJA
+1°
+1°
+1°
+OFF
+X
+1°
+2°
+2°
+ON
+SUBE
+2°
+PB
+PB
+ON
+BAJA
+2°
+1°
+1°
+ON
+BAJA
+2°
+2°
+2°
+OFF
+X
+
 En este caso tenemos 3 estados por lo que precisamos 2 bits para representarlos 
 (PB 00, 1° 01, 2° 10). Por su lado vamos a codificar la entrada también en 2 bits 
 (usaremos la misma codificación que para los estados), mientras que para las salidas 
@@ -627,7 +1068,9 @@ tomaremos 1 bit para cada una (OFF 0, ON 1, BAJA  0, SUBE  1).
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-11-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p012-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -639,6 +1082,8 @@ Arquitectura de Computadoras
 
 Con estas codificaciones la tabla anterior se transforma en la siguiente Tabla de 
 Transiciones y Salidas:
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/11-n01-p012-visual-01.png)
 
 | En<br>q q<br>1 0 | Entrada<br>e e<br>1 0 | En+1<br>q q<br>1 0 | Salidas |  |
 | --- | --- | --- | --- | --- |
@@ -655,10 +1100,73 @@ Transiciones y Salidas:
 
 [Datos CSV](tablas/11-n01-p012-tabla-01.csv)
 
+En
+
+En+1
+
+Salidas
+motor
+sentido
+00
+00
+00
+0
+X
+00
+01
+01
+1
+1
+00
+10
+10
+1
+1
+01
+00
+00
+1
+0
+01
+01
+01
+0
+X
+01
+10
+10
+1
+1
+10
+00
+00
+1
+0
+10
+01
+01
+1
+0
+10
+10
+10
+0
+X
+
+Entrada
+
+q1 q0
+
+e1 e0
+
+q1 q0
+
 Si usamos flip-flops tipo D y aplicamos su ecuación, agregando los códigos de 
 estados inalcanzables (como en el ejemplo anterior) y aprovechando también que hay 
 entradas "inexistentes" (codificaciones que no corresponden a entradas reales), podemos 
 pasar a las tablas de verdad de las funciones de transición y salida:
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/11-n01-p012-visual-02.png)
 
 | q q e e<br>1 0 1 0 | q<br>1 | q<br>0 | m | s |
 | --- | --- | --- | --- | --- |
@@ -681,13 +1189,101 @@ pasar a las tablas de verdad de las funciones de transición y salida:
 
 [Datos CSV](tablas/11-n01-p012-tabla-02.csv)
 
+q1 q0 e1 e0
+q1
+q0
+m
+s
+0000
+0
+0
+0
+X
+0001
+0
+1
+1
+1
+0010
+1
+0
+1
+1
+0011
+X
+X
+X
+X
+0100
+0
+0
+1
+0
+0101
+0
+1
+0
+X
+0110
+1
+0
+1
+1
+0111
+X
+X
+X
+X
+1000
+0
+0
+1
+0
+1001
+0
+1
+1
+0
+1010
+1
+0
+0
+X
+1011
+X
+X
+X
+X
+1100
+X
+X
+X
+X
+1101
+X
+X
+X
+X
+1110
+X
+X
+X
+X
+1111
+X
+X
+X
+X
+
 El próximo paso es la minimización de las tablas de verdad de las entradas de los 
 flip-flops y las salidas:
 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 12
 
-### Página PDF 13
+### Página PDF 13 {#nota-11-n01-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p013-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -699,6 +1295,8 @@ Arquitectura de Computadoras
 
 d1
 
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/11-n01-p013-visual-01.png)
+
 | e e \ q q<br>1 0 1 0 | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
 | 00 |  |  | X |  |
@@ -709,9 +1307,31 @@ d1
 
 [Datos CSV](tablas/11-n01-p013-tabla-01.csv)
 
+e1e0 \ q1q0
+00
+01
+11
+10
+00
+X
+01
+X
+11
+X
+X
+X
+X
+10
+1
+1
+X
+1
+
 d1 = e1
 
 d0
+
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/11-n01-p013-visual-02.png)
 
 | e e \ q q<br>1 0 1 0 | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
@@ -722,14 +1342,31 @@ d0
 
 [Datos CSV](tablas/11-n01-p013-tabla-02.csv)
 
+e1e0 \ q1q0
+00
+01
+11
+10
+00
+X
+01
+1
+1
+X
+1
+11
+X
+X
+X
+X
+10
+X
+
 d0 = e0
 
-| m<br>e e \ q q 00 01 11 10<br>1 0 1 0<br>00 1 X 1<br>01 1 X 1<br>11 X X X X |  |
-| --- | --- |
-|  |  |
-| 10 1 1 X |  |
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/11-n01-p013-visual-03.png)
 
-[Datos CSV](tablas/11-n01-p013-tabla-03.csv)
+m
 
 |  |  |  |  |  |  |
 | --- | --- | --- | --- | --- | --- |
@@ -743,9 +1380,34 @@ d0 = e0
 
 [Datos CSV](tablas/11-n01-p013-tabla-04.csv)
 
+e1e0 \ q1q0
+00
+01
+11
+10
+00
+1
+X
+1
+01
+1
+X
+1
+11
+X
+X
+X
+X
+10
+1
+1
+X
+
      m = q'1.e1 + q1.e'1 + q0.e'0 + q'0.e0
 
 s
+
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/11-n01-p013-visual-04.png)
 
 | E e \ q q<br>1 0 1 0 | 00 |  | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- | --- |
@@ -757,12 +1419,37 @@ s
 
 [Datos CSV](tablas/11-n01-p013-tabla-05.csv)
 
+E1e0 \ q1q0
+00
+01
+11
+10
+00
+X
+X
+01
+1
+X
+X
+11
+X
+X
+X
+X
+10
+1
+1
+X
+X
+
     s = e1 + q'1.e0
 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 13
 
-### Página PDF 14
+### Página PDF 14 {#nota-11-n01-p014}
+
+[Referencia visual de la página original](verificaciones/paginas/11-n01-p014-pagina.jpg)
 
 Arquitectura de Computadoras
  

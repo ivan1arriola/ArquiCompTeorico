@@ -1,14 +1,16 @@
 # Capítulo 15 · Entrada y Salida {#cap-15}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_15_Entrada_y_Salida_2026_v4.4
 
 Origen: Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf (blob c4b4a6676ee195ec297af1e880019bba1a744dac).
 
-### Página PDF 1
+### Página PDF 1 {#nota-15-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-15-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -114,7 +118,9 @@ Memory_Write (indica una operación de escritura sobre la memoria)
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-15-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -192,7 +198,9 @@ interrupción).
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-15-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -265,7 +273,9 @@ Por otra parte están los que podemos denominar buses de expansión, que se
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-15-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -324,7 +334,9 @@ Tomado de Wikipedia - Foto tomada por Jorge González
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-15-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -391,7 +403,9 @@ del bus AGP.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-15-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -445,7 +459,9 @@ en PCIe 2.0 (500 MBps) y casi vuelve a duplicarse en PCIe 3.0 (aprox. 985 MBps);
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-15-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -497,7 +513,9 @@ La siguiente fotografía muestra un chasis con bus VME y una tarjeta para el mis
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-15-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -537,7 +555,9 @@ Tomado de Wikipedia - Foto tomada por Danamania
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-15-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -584,7 +604,9 @@ Monitor (CRT, LCD, Plasma)
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-15-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -657,7 +679,9 @@ ISA es prácticamente el bus interno con sus señales amplificadas).
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-15-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p012-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -710,7 +734,9 @@ a) Se utiliza una interfaz conectada directamente al bus interno del sistema
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 12
 
-### Página PDF 13
+### Página PDF 13 {#nota-15-n01-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p013-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -760,7 +786,9 @@ Cont.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 13
 
-### Página PDF 14
+### Página PDF 14 {#nota-15-n01-p014}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p014-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -814,7 +842,9 @@ Perif.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 14
 
-### Página PDF 15
+### Página PDF 15 {#nota-15-n01-p015}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p015-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -887,7 +917,9 @@ palabra pueden tomar cualquier valor, con lo que la comparación del contenido d
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 15
 
-### Página PDF 16
+### Página PDF 16 {#nota-15-n01-p016}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p016-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -952,7 +984,9 @@ demás buses y periféricos.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 16
 
-### Página PDF 17
+### Página PDF 17 {#nota-15-n01-p017}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p017-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -981,7 +1015,9 @@ velocidad (el Super IO y el Firmware = BIOS) se hacen a través de un nuevo bus:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 17
 
-### Página PDF 18
+### Página PDF 18 {#nota-15-n01-p018}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p018-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -1003,7 +1039,9 @@ P45 de Intel.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 18
 
-### Página PDF 19
+### Página PDF 19 {#nota-15-n01-p019}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p019-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -1026,7 +1064,9 @@ básicamente dos chips: la CPU y un PCH (Platform Controller Hub) que reemplaza 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 19
 
-### Página PDF 20
+### Página PDF 20 {#nota-15-n01-p020}
+
+[Referencia visual de la página original](verificaciones/paginas/15-n01-p020-pagina.jpg)
 
 Arquitectura de Computadoras
  

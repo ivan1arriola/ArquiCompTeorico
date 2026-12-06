@@ -1,14 +1,16 @@
 # Capítulo 05 · Circuitos Combinatorios {#cap-05}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_05_Circuitos_Combinatorios_2026_v5.1
 
 Origen: Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf (blob 68cd3419fcc8e749e11f1d2a01c82587fc78c4a2).
 
-### Página PDF 1
+### Página PDF 1 {#nota-05-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p001-pagina.jpg)
 
 Departamento de Arquitectura             Instituto de Computación
 
@@ -24,7 +26,9 @@ Arquitectura de Computadoras
 
 (Versión 5 - 2026)
 
-### Página PDF 2
+### Página PDF 2 {#nota-05-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -90,7 +94,9 @@ función NOT.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-05-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -142,7 +148,9 @@ Distintos encapsulados de transistores (Tomado de Wikipedia)
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-05-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -206,7 +214,9 @@ base y en su colector:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-05-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -273,7 +283,9 @@ lógica binaria de esta forma.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-05-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -321,7 +333,9 @@ TTL (Transistor Transistor Logic).
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-05-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -389,7 +403,9 @@ se construyen los circuitos con ellos sólo disipan energía cuando conmutan (su
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-05-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -425,7 +441,9 @@ Los MOSFET de canal-n tienen "lógica positiva", mientras que los canal-p tienen
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-05-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -458,7 +476,9 @@ Por su lado el circuito del NOR es:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-05-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -506,7 +526,9 @@ Karnaugh (u otro método) se realiza la minimización (en dos niveles) de la mis
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-05-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -533,6 +555,8 @@ Circuito Mayoría
 
 Consideremos la función booleana mayoría determinada por la tabla de verdad:
 
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](diagramas/05-n01-p011-visual-02.png)
+
 | a | b | c | M |
 | --- | --- | --- | --- |
 | 0 | 0 | 0 | 0 |
@@ -546,7 +570,46 @@ Consideremos la función booleana mayoría determinada por la tabla de verdad:
 
 [Datos CSV](tablas/05-n01-p011-tabla-01.csv)
 
+a
+b
+c
+M
+0
+0
+0
+0
+0
+0
+1
+0
+0
+1
+0
+0
+0
+1
+1
+1
+1
+0
+0
+0
+1
+0
+1
+1
+1
+1
+0
+1
+1
+1
+1
+1
+
 El diagrama de Karnaugh correspondiente resulta:
+
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](diagramas/05-n01-p011-visual-03.png)
 
 | c\ab | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
@@ -554,6 +617,15 @@ El diagrama de Karnaugh correspondiente resulta:
 | 1 |  | 1 | 1 | 1 |
 
 [Datos CSV](tablas/05-n01-p011-tabla-02.csv)
+
+c\ab 00 01 11 10
+
+0
+1
+1
+1
+1
+1
 
 La función minimizada queda:
 
@@ -566,7 +638,9 @@ Entonces el circuito en base a compuertas AND, OR y NOT tiene la forma:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-05-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p012-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -582,6 +656,8 @@ Circuito Semi-sumador de 2 bits
 Consideremos ahora la función booleana determinada por la tabla de verdad, donde 
 s1s0 representa la suma en binario de las entradas a1a0 y b1b0. La salida c es el Carry 
 (acarreo):
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/05-n01-p012-visual-01.png)
 
 | a<br>1 | a<br>0 | b<br>1 | b<br>0 | s<br>1 | s<br>0 | c |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -604,9 +680,131 @@ s1s0 representa la suma en binario de las entradas a1a0 y b1b0. La salida c es e
 
 [Datos CSV](tablas/05-n01-p012-tabla-01.csv)
 
+a1
+a0
+b1
+b0
+s1
+s0
+c
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+1
+0
+1
+0
+0
+0
+1
+0
+1
+0
+0
+0
+0
+1
+1
+1
+1
+0
+0
+1
+0
+0
+0
+1
+0
+0
+1
+0
+1
+1
+0
+0
+0
+1
+1
+0
+1
+1
+0
+0
+1
+1
+1
+0
+0
+1
+1
+0
+0
+0
+1
+0
+0
+1
+0
+0
+1
+1
+1
+0
+1
+0
+1
+0
+0
+0
+1
+1
+0
+1
+1
+0
+1
+1
+1
+1
+0
+0
+1
+1
+0
+1
+1
+0
+1
+0
+0
+1
+1
+1
+1
+0
+0
+1
+1
+1
+1
+1
+1
+1
+0
+1
+
 Los diagramas de Karnaugh correspondientes con:
 
 s1
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/05-n01-p012-visual-02.png)
 
 | b b \ a a<br>1 0 1 0 | 00 |  |  | 01 |  | 11 |  | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -617,26 +815,52 @@ s1
 
 [Datos CSV](tablas/05-n01-p012-tabla-02.csv)
 
+b1b0\ a1a0
+00
+01
+11
+10
+00
+1
+1
+01
+1
+1
+11
+1
+1
+10
+1
+1
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/05-n01-p012-visual-03.png)
+
 s0
 
-|  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-|  |  |  |  |  |  |  |  |  |
-|  |  | b b \ a a<br>1 0 1 0 | 00 | 01 | 11 | 10 |  |  |
-|  |  | 00 |  | 1 | 1 |  |  |  |
-|  |  | 01 | 1 |  |  | 1 |  |  |
-|  |  | 11 | 1 |  |  | 1 |  |  |
-|  |  |  |  |  |  |  |  |  |
-|  |  | 10 |  | 1 | 1 |  |  |  |
-|  |  |  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |  |  |
-
-[Datos CSV](tablas/05-n01-p012-tabla-03.csv)
+b1b0\ a1a0
+00
+01
+11
+10
+00
+1
+1
+01
+1
+1
+11
+1
+1
+10
+1
+1
 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 12
 
-### Página PDF 13
+### Página PDF 13 {#nota-05-n01-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p013-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -648,6 +872,8 @@ Arquitectura de Computadoras
 
 c
 
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/05-n01-p013-visual-03.png)
+
 | b b \ a a<br>1 0 1 0 | 00 | 01 |  | 11 |  | 10 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 00 |  |  |  |  |  |  |
@@ -656,6 +882,22 @@ c
 | 10 |  |  |  | 1 |  | 1 |
 
 [Datos CSV](tablas/05-n01-p013-tabla-01.csv)
+
+b1b0\ a1a0
+00
+01
+11
+10
+00
+01
+1
+11
+1
+1
+1
+10
+1
+1
 
 Por lo que las expresiones mínimas de las salidas son:
                                                         b   v 
@@ -675,7 +917,9 @@ función de sus expresiones mínimas se presentan a continuación.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 13
 
-### Página PDF 14
+### Página PDF 14 {#nota-05-n01-p014}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p014-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -696,7 +940,9 @@ genera las tres salidas como en el siguiente esquema.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 14
 
-### Página PDF 15
+### Página PDF 15 {#nota-05-n01-p015}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p015-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -726,6 +972,8 @@ El circuito decodificador es un circuito con N entradas y 2N salidas. Para el ca
 
 Su tabla de verdad es:
 
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/05-n01-p015-visual-02.png)
+
 | A | B | C | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -739,6 +987,106 @@ Su tabla de verdad es:
 
 [Datos CSV](tablas/05-n01-p015-tabla-01.csv)
 
+A
+B
+C
+Y7
+Y6
+Y5
+Y4
+Y3
+Y2
+Y1
+Y0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+1
+0
+0
+1
+0
+0
+0
+0
+0
+0
+1
+0
+0
+1
+0
+0
+0
+0
+0
+0
+1
+0
+0
+0
+1
+1
+0
+0
+0
+0
+1
+0
+0
+0
+1
+0
+0
+0
+0
+0
+1
+0
+0
+0
+0
+1
+0
+1
+0
+0
+1
+0
+0
+0
+0
+0
+1
+1
+0
+0
+1
+0
+0
+0
+0
+0
+0
+1
+1
+1
+1
+0
+0
+0
+0
+0
+0
+0
+
 es decir dada una combinación de unos y ceros a la entrada todas las salidas 
 estarán en 0 salvo la que corresponda al número binario coincidente con la combinación de 
 entradas.
@@ -750,7 +1098,9 @@ salvo la seleccionada) y con entradas adicionales funcionando como un demultiple
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 15
 
-### Página PDF 16
+### Página PDF 16 {#nota-05-n01-p016}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p016-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -774,6 +1124,8 @@ N = 3 tiene el siguiente símbolo:
 
 Su tabla de verdad es:
 
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/05-n01-p016-visual-03.png)
+
 | A | B | C | Y |
 | --- | --- | --- | --- |
 | 0 | 0 | 0 | D0 |
@@ -787,10 +1139,49 @@ Su tabla de verdad es:
 
 [Datos CSV](tablas/05-n01-p016-tabla-01.csv)
 
+A
+B
+C
+Y
+0
+0
+0
+D0
+0
+0
+1
+D1
+0
+1
+0
+D2
+0
+1
+1
+D3
+1
+0
+0
+D4
+1
+0
+1
+D5
+1
+1
+0
+D6
+1
+1
+1
+D7
+
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 16
 
-### Página PDF 17
+### Página PDF 17 {#nota-05-n01-p017}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p017-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -819,6 +1210,8 @@ realización de funciones lógicas. Consideremos el siguiente circuito basado en
 
 Si escribimos la tabla de verdad de este circuito nos queda:
 
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/05-n01-p017-visual-02.png)
+
 | a | b | c | M |
 | --- | --- | --- | --- |
 | 0 | 0 | 0 | 0 |
@@ -831,6 +1224,43 @@ Si escribimos la tabla de verdad de este circuito nos queda:
 | 1 | 1 | 1 | 1 |
 
 [Datos CSV](tablas/05-n01-p017-tabla-01.csv)
+
+a
+b
+c
+M
+0
+0
+0
+0
+0
+0
+1
+0
+0
+1
+0
+0
+0
+1
+1
+1
+1
+0
+0
+0
+1
+0
+1
+1
+1
+1
+0
+1
+1
+1
+1
+1
 
 que coincide con la tabla de verdad del circuito Mayoría (a, b, c).
 
@@ -847,7 +1277,9 @@ salida de lógica invertida W:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 17
 
-### Página PDF 18
+### Página PDF 18 {#nota-05-n01-p018}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p018-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -872,6 +1304,8 @@ datos, N entradas de control y 2N salidas, según el símbolo:
 Su tabla de verdad es muy similar a la del decodificador, con la diferencia que el 
 valor de la salida seleccionada depende de la entrada G:
 
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](diagramas/05-n01-p018-visual-03.png)
+
 | A | B | C | Y7 | Y6 | Y5 | Y4 | Y3 | Y2 | Y1 | Y0 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | G |
@@ -885,12 +1319,114 @@ valor de la salida seleccionada depende de la entrada G:
 
 [Datos CSV](tablas/05-n01-p018-tabla-01.csv)
 
+A
+B
+C
+Y7
+Y6
+Y5
+Y4
+Y3
+Y2
+Y1
+Y0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+G
+0
+0
+1
+0
+0
+0
+0
+0
+0
+G
+0
+0
+1
+0
+0
+0
+0
+0
+0
+G
+0
+0
+0
+1
+1
+0
+0
+0
+0
+G
+0
+0
+0
+1
+0
+0
+0
+0
+0
+G
+0
+0
+0
+0
+1
+0
+1
+0
+0
+G
+0
+0
+0
+0
+0
+1
+1
+0
+0
+G
+0
+0
+0
+0
+0
+0
+1
+1
+1
+G
+0
+0
+0
+0
+0
+0
+0
+
 1 https://web.archive.org/web/20060602133510/http://www.fairchildsemi.com/ds/DM/DM74ALS251.pdf
 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 18
 
-### Página PDF 19
+### Página PDF 19 {#nota-05-n01-p019}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p019-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -919,7 +1455,9 @@ Por más información ver la hoja de datos del circuito integado2.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 19
 
-### Página PDF 20
+### Página PDF 20 {#nota-05-n01-p020}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p020-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -938,6 +1476,8 @@ sumador de dos números de un bit cada uno con entrada y salida de acarreo (carr
 
 La tabla de verdad de este circuito es:
 
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/05-n01-p020-visual-01.png)
+
 | a | b | c<br>in | S | c<br>out |
 | --- | --- | --- | --- | --- |
 | 0 | 0 | 0 | 0 | 0 |
@@ -951,9 +1491,57 @@ La tabla de verdad de este circuito es:
 
 [Datos CSV](tablas/05-n01-p020-tabla-01.csv)
 
+a
+b
+cin
+S
+cout
+0
+0
+0
+0
+0
+0
+0
+1
+1
+0
+0
+1
+0
+1
+0
+0
+1
+1
+0
+1
+1
+0
+0
+1
+0
+1
+0
+1
+0
+1
+1
+1
+0
+0
+1
+1
+1
+1
+1
+1
+
 Minimizando usando Diagrama de Karnaugh:
 
 S
+
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/05-n01-p020-visual-02.png)
 
 | c \ab<br>in | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
@@ -962,7 +1550,18 @@ S
 
 [Datos CSV](tablas/05-n01-p020-tabla-02.csv)
 
+cin \ab
+00 01 11 10
+0
+1
+1
+1
+1
+1
+
 cout
+
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/05-n01-p020-visual-03.png)
 
 | c \ab<br>in | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
@@ -970,6 +1569,15 @@ cout
 | 1 |  | 1 | 1 | 1 |
 
 [Datos CSV](tablas/05-n01-p020-tabla-03.csv)
+
+cin \ab
+00 01 11 10
+0
+1
+1
+1
+1
+1
 
 (Nota: observar que cout tiene el mismo diagrama que el circuito Mayoría)
 
@@ -989,7 +1597,9 @@ cout = ab + acin + bcin
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 20
 
-### Página PDF 21
+### Página PDF 21 {#nota-05-n01-p021}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p021-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -1065,7 +1675,9 @@ cout = ab + (ab)cin
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 21
 
-### Página PDF 22
+### Página PDF 22 {#nota-05-n01-p022}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p022-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -1100,7 +1712,9 @@ sumadores de 1 bit:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 22
 
-### Página PDF 23
+### Página PDF 23 {#nota-05-n01-p023}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p023-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -1169,7 +1783,9 @@ que no debería haber existido. El fenómeno se puede compensar con técnicas ap
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 23
 
-### Página PDF 24
+### Página PDF 24 {#nota-05-n01-p024}
+
+[Referencia visual de la página original](verificaciones/paginas/05-n01-p024-pagina.jpg)
 
 Arquitectura de Computadoras
  

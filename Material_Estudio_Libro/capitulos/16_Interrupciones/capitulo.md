@@ -1,14 +1,16 @@
 # Capítulo 16 · Interrupciones {#cap-16}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_16_Interrupciones_2026_v4.6
 
 Origen: Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_16_Interrupciones_2026_v4.6.pdf (blob 3bf78f1ce574e58d2e73211ca7b69705e36edeab).
 
-### Página PDF 1
+### Página PDF 1 {#nota-16-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-16-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -107,7 +111,9 @@ las restantes 199.000 se desperdician en el “loop” de espera.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-16-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -174,7 +180,9 @@ esperar la respuesta resulta en algo sumamente ineficiente.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-16-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -245,7 +253,9 @@ Las condiciones que generan el pedido varían de acuerdo al tipo de controlador 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-16-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -313,7 +323,9 @@ servicio a las interrupciones.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-16-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -375,7 +387,9 @@ en particular la SPARC.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-16-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -451,7 +465,9 @@ de atención mediante el mecanismo de interrupción.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-16-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -530,7 +546,9 @@ tenga un pedido de interrupción pendiente procederá a no continuar con la prop
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-16-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -614,7 +632,9 @@ que se conecten en las distintas entradas de requerimiento de interrupción.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-16-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -680,7 +700,9 @@ situación el pedido de interrupción del controlador B sigue vigente y el mecan
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-16-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -749,7 +771,9 @@ enable() y disable().
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-16-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p012-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -824,7 +848,9 @@ los distintos requerimientos.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 12
 
-### Página PDF 13
+### Página PDF 13 {#nota-16-n01-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p013-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -900,7 +926,9 @@ Las distintas propuestas arquitectónicas resuelven esto de distintas formas. La
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 13
 
-### Página PDF 14
+### Página PDF 14 {#nota-16-n01-p014}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p014-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -971,7 +999,9 @@ ocurrida en la E/S y comunicada por este mecanismo.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 14
 
-### Página PDF 15
+### Página PDF 15 {#nota-16-n01-p015}
+
+[Referencia visual de la página original](verificaciones/paginas/16-n01-p015-pagina.jpg)
 
 Arquitectura de Computadoras
  

@@ -1,14 +1,16 @@
 # Capítulo 18 · Pipeline {#cap-18}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_18_Pipeline_2025_v4.3c
 
 Origen: Material_Curso/Temario/14_Pipeline/Notas_18_Pipeline_2025_v4.3c.pdf (blob e4b26055472929dc9c34227d9d2daecc0a4ce3b6).
 
-### Página PDF 1
+### Página PDF 1 {#nota-18-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-18-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -97,7 +101,9 @@ tras otra, como se ve en el siguiente diagrama:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-18-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -277,7 +283,9 @@ D
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-18-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -388,7 +396,9 @@ poner a funcionar ambas máquinas en forma simultánea por el alto consumo de ca
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-18-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -460,7 +470,9 @@ Descarte
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-18-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -579,7 +591,9 @@ etapas aún cuando no las requieran. Esto incluso para el caso de la etapa de ac
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-18-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -631,7 +645,9 @@ Con pipeline: Ttot= [n + k -1]T
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-18-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -683,7 +699,9 @@ Hay otros posibles problemas y situaciones que generan problemas para el
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-18-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -798,7 +816,9 @@ casos menos comunes.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-18-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -909,7 +929,9 @@ execution)
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-18-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -975,7 +997,9 @@ es cierto para las primeras generaciones de procesadores RISC (ej: los primeros 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-18-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/18-n01-p012-pagina.jpg)
 
 Arquitectura de Computadoras
  

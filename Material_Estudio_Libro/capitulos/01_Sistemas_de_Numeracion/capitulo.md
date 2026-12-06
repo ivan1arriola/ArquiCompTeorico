@@ -1,14 +1,16 @@
 # Capítulo 01 · Sistemas de Numeracion {#cap-01}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_01_Sistemas_de_Numeracion_2026_v4.6
 
 Origen: Material_Curso/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf (blob 4e2149b369d8581bdcf2e3b494350cfdd5ae444c).
 
-### Página PDF 1
+### Página PDF 1 {#nota-01-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/01-n01-p001-pagina.jpg)
 
 Departamento de Arquitectura             Instituto de Computación
 
@@ -24,7 +26,9 @@ Arquitectura de Computadoras
 
 (Versión 4.6 - 2026)
 
-### Página PDF 2
+### Página PDF 2 {#nota-01-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/01-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -94,7 +98,9 @@ N = an an-1 ….. a0 , a-1 a-2 …. a-p
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-01-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/01-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -166,7 +172,9 @@ operaciones en la base b.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-01-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/01-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -242,7 +250,9 @@ an
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-01-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/01-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -309,7 +319,9 @@ x = B-1 = 8-1
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-01-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/01-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -394,7 +406,9 @@ Ejemplo: convertir 11001010011.111110011(2 a base 8
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-01-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/01-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -444,6 +458,8 @@ Es importante notar los ceros a la izquierda en este proceso también.
 La Tabla 1 presenta la combinación binaria equivalente a cada uno de los símbolos 
 del sistema hexadecimal.
 
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/01-n01-p007-visual-05.png)
+
 | 0000 | 0 | 1000 | 8 |
 | --- | --- | --- | --- |
 | 0001 | 1 | 1001 | 9 |
@@ -455,6 +471,39 @@ del sistema hexadecimal.
 | 0111 | 7 | 1111 | F |
 
 [Datos CSV](tablas/01-n01-p007-tabla-01.csv)
+
+0000
+0
+1000
+8
+0001
+1
+1001
+9
+0010
+2
+1010
+A
+0011
+3
+1011
+B
+0100
+4
+1100
+C
+0101
+5
+1101
+D
+0110
+6
+1110
+E
+0111
+7
+1111
+F
 
 Tabla 1 - Conversión binario hexadecimal.
 

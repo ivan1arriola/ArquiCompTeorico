@@ -1,14 +1,16 @@
 # Capítulo 02 · Codigos y Errores {#cap-02}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_02_Codigos_y_Errores_2026_v4.5
 
 Origen: Material_Curso/Temario/02_Codigos_y_errores/Notas_02_Codigos_y_Errores_2026_v4.5.pdf (blob 41b018662fb43db4467586bf1b1cca8515f78eef).
 
-### Página PDF 1
+### Página PDF 1 {#nota-02-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-02-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -105,7 +109,9 @@ se basan en una misma idea: redundancia.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-02-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -180,7 +186,9 @@ La “distancia” cumple las siguientes propiedades (que no demostraremos):
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-02-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -246,7 +254,9 @@ redundancia ó de paridad, tal que se cumpla:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-02-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -275,6 +285,8 @@ posible.
 La siguiente tabla muestra los valores de p (bits agregados) para distintos valores de 
 k (bits del código original).
 
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/02-n01-p005-visual-01.png)
+
 | k | p |
 | --- | --- |
 | 4 | 3 |
@@ -285,6 +297,21 @@ k (bits del código original).
 | 128 | 8 |
 
 [Datos CSV](tablas/02-n01-p005-tabla-01.csv)
+
+k
+p
+4
+3
+8
+4
+16
+5
+32
+6
+64
+7
+128
+8
 
 En la tabla se observa que la cantidad relativa de bits que es necesario agregar 
 disminuye a medida que aumenta el tamaño del código original. Esta propiedad tiene 
@@ -316,7 +343,9 @@ transmitido. En caso de no coincidir estamos ante un error, si el chequeo cierra
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-02-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -389,7 +418,9 @@ Cada palabra de n bits de código tiene su bit de paridad (que se denomina parid
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-02-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -435,10 +466,7 @@ v6
 v7
 vh
 
-| v v v v v v v v<br>0 1 2 3 4 5 6 7 | v<br>h |
-| --- | --- |
-
-[Datos CSV](tablas/02-n01-p007-tabla-01.csv)
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/02-n01-p007-visual-02.png)
 
  ah = a0  a1 . . .  a7 (ídem para b, c, d, e, f, g, h)
 
@@ -483,7 +511,9 @@ palabra tiene tres unos y se detecta el error. En cambio, si dos bits cambian y 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-02-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -498,6 +528,8 @@ Una aplicación práctica relacionada es el código de barras Entrelazado 2 de 5
 los espacios claros representan el otro. En cada grupo de cinco elementos, exactamente 
 dos son anchos y tres son estrechos.
 
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/02-n01-p008-visual-02.png)
+
 | 0 | ffAAf |
 | --- | --- |
 | 1 | AfffA |
@@ -511,6 +543,27 @@ dos son anchos y tres son estrechos.
 | 9 | fAfAf |
 
 [Datos CSV](tablas/02-n01-p008-tabla-01.csv)
+
+0
+ffAAf 
+1
+AfffA 
+2
+fAffA 
+3
+AAfff 
+4
+ffAfA 
+5
+AfAff 
+6
+fAAff 
+7
+fffAA 
+8
+AffAf 
+9
+fAfAf
 
 donde “f” significa una barra fina y “A” una ancha.
 
@@ -551,7 +604,9 @@ de acuerdo a lo visto antes precisamos tres bits de redundancia (ya que 23 = 8 �
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-02-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -579,6 +634,8 @@ aquellas en los cuales los bits de redundancia se calculan de la siguiente maner
  podemos al recuperar el código calcular los bits "s" que están vinculados, al igual 
 que los "p" a la posición de los distintos bits en el código:
 
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/02-n01-p009-visual-01.png)
+
 |  | a<br>4 | a<br>3 | a<br>2 | p<br>3 | a<br>1 | p<br>2 | p<br>1 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | S<br>0 | x |  | x |  | x |  | x |
@@ -586,6 +643,29 @@ que los "p" a la posición de los distintos bits en el código:
 | S<br>2 | x | x | x | x |  |  |  |
 
 [Datos CSV](tablas/02-n01-p009-tabla-01.csv)
+
+a4
+a3
+a2
+p3
+a1
+p2
+p1
+S0
+x
+x
+x
+x
+S1
+x
+x
+x
+x
+S2
+x
+x
+x
+x
 
  s0 = p1  a4  a2  a1
 
@@ -621,7 +701,9 @@ Esta hipótesis se cumple muy bien en dispositivos como ser las memorias de las
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-02-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -690,7 +772,9 @@ T(x) = xrM(x) - R(x)
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-02-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/02-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  

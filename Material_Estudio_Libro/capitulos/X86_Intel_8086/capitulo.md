@@ -1,14 +1,16 @@
 # Capítulo X86 · Intel 8086 {#cap-x86}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_8086_Microprocesador_General_2011_v2.2
 
 Origen: Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Microprocesador_General_2011_v2.2.pdf (blob d51c44462841133f279ed9bf26057b39787a437d).
 
-### Página PDF 1
+### Página PDF 1 {#nota-x86-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p001-pagina.jpg)
 
 MICROPOCESADOR 8086
 
@@ -19,7 +21,9 @@ NOTAS DE CURSO
 Arquitectura de Computadores 
 Facultad de Ingeniería
 
-### Página PDF 2
+### Página PDF 2 {#nota-x86-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p002-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -108,7 +112,9 @@ Arquitectura de Computadores
 1
 Facultad de Ingeniería
 
-### Página PDF 3
+### Página PDF 3 {#nota-x86-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p003-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -165,7 +171,9 @@ Arquitectura de Computadores
 2
 Facultad de Ingeniería
 
-### Página PDF 4
+### Página PDF 4 {#nota-x86-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p004-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -242,7 +250,9 @@ Arquitectura de Computadores
 3
 Facultad de Ingeniería
 
-### Página PDF 5
+### Página PDF 5 {#nota-x86-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p005-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -267,6 +277,8 @@ así como las asignaciones por defecto.
 
 Tabla 1.Combinación entre registros de segmento e indices.
 
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/X86-n01-p005-visual-01.png)
+
 |  | CS | SS | DS | ES |
 | --- | --- | --- | --- | --- |
 | IP | Si |  |  |  |
@@ -278,11 +290,44 @@ Tabla 1.Combinación entre registros de segmento e indices.
 
 [Datos CSV](tablas/X86-n01-p005-tabla-01.csv)
 
+CS
+SS
+DS
+ES
+IP
+Si
+SP
+si
+BP
+Prefijo
+por defecto
+prefijo
+prefijo
+BX
+Prefijo
+prefijo
+por defecto
+prefijo
+SI
+Prefijo
+prefijo
+por defecto
+prefijo
+DI
+Prefijo
+prefijo
+por defecto
+por defecto
+
+(cadenas)
+
 Arquitectura de Computadores
 4
 Facultad de Ingeniería
 
-### Página PDF 6
+### Página PDF 6 {#nota-x86-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p006-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -342,11 +387,33 @@ Descripción de la semántica de la instrucción.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](diagramas/X86-n01-p006-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | ? | X | X | X | X |
 
 [Datos CSV](tablas/X86-n01-p006-tabla-01.csv)
+
+OF
+DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+?
+X
+X
+X
+X
 
 En la tabla de Banderas se indica cómo afecta a las flags del procesador la 
 ejecución de la instrucción, usando el siguiente código:
@@ -369,7 +436,9 @@ Arquitectura de Computadores
 5
 Facultad de Ingeniería
 
-### Página PDF 7
+### Página PDF 7 {#nota-x86-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p007-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -403,11 +472,32 @@ ambos deben tener el mismo tipo
 
 Banderas:
 
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/X86-n01-p007-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | X | X | X |
 
 [Datos CSV](tablas/X86-n01-p007-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+X
+X
+X
+X
+X
 
 ADC
 
@@ -437,11 +527,32 @@ Idem a ADD pero además suma el valor del carry.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/X86-n01-p007-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | X | X | X |
 
 [Datos CSV](tablas/X86-n01-p007-tabla-02.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+X
+X
+X
+X
+X
 
 SUB
 
@@ -469,11 +580,32 @@ Idem a ADD pero realiza la resta en lugar de la suma.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/X86-n01-p007-visual-03.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | X | X | X |
 
 [Datos CSV](tablas/X86-n01-p007-tabla-03.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+X
+X
+X
+X
+X
 
 SBB
 
@@ -503,17 +635,40 @@ Idem a SUB pero además resta el carry.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/X86-n01-p007-visual-04.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | X | X | X |
 
 [Datos CSV](tablas/X86-n01-p007-tabla-04.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+X
+X
+X
+X
+X
+
 Arquitectura de Computadores
 6
 Facultad de Ingeniería
 
-### Página PDF 8
+### Página PDF 8 {#nota-x86-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p008-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -561,17 +716,40 @@ más significativa en Dx.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/X86-n01-p008-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | ? | ? | ? | ? | X |
 
 [Datos CSV](tablas/X86-n01-p008-tabla-01.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+?
+?
+?
+?
+X
+
 Arquitectura de Computadores
 7
 Facultad de Ingeniería
 
-### Página PDF 9
+### Página PDF 9 {#nota-x86-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p009-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -657,17 +835,40 @@ interrupción tipo 0.
 
 Banderas
 
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/X86-n01-p009-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ? | - | - | - | ? | ? | ? | ? | ? |
 
 [Datos CSV](tablas/X86-n01-p009-tabla-01.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+?
+-
+-
+-
+?
+?
+?
+?
+?
+
 Arquitectura de Computadores
 8
 Facultad de Ingeniería
 
-### Página PDF 10
+### Página PDF 10 {#nota-x86-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p010-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -712,11 +913,22 @@ Calcula el complemento a 2 de op
 
 Banderas:
 
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/X86-n01-p010-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | X | X | X |
 
 [Datos CSV](tablas/X86-n01-p010-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
 
 X
 -
@@ -752,11 +964,22 @@ expande el bit de signo de AL
 
 Banderas:
 
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/X86-n01-p010-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p010-tabla-02.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
 
 -
 -
@@ -787,17 +1010,40 @@ Incrementa el operando destino.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/X86-n01-p010-visual-03.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | X | X | - |
 
 [Datos CSV](tablas/X86-n01-p010-tabla-03.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+X
+X
+X
+X
+-
+
 Arquitectura de Computadores
 9
 Facultad de Ingeniería
 
-### Página PDF 11
+### Página PDF 11 {#nota-x86-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p011-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -822,17 +1068,40 @@ Decrementa el operando destino.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](diagramas/X86-n01-p011-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | X | X | - |
 
 [Datos CSV](tablas/X86-n01-p011-tabla-01.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+X
+X
+X
+X
+-
+
 Arquitectura de Computadores
 10
 Facultad de Ingeniería
 
-### Página PDF 12
+### Página PDF 12 {#nota-x86-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p012-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -872,11 +1141,32 @@ Calcula el "y" lógico bit a bit entre op1 y op2 .
 
 Banderas:
 
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/X86-n01-p012-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | - | - | - | X | X | ? | X | 0 |
 
 [Datos CSV](tablas/X86-n01-p012-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+0
+-
+-
+-
+X
+X
+?
+X
+0
 
 OR
 
@@ -911,11 +1201,32 @@ Calcula el "o" lógico inclusivo bit a bit entre op1 y op2
 
 Banderas:
 
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/X86-n01-p012-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | - | - | - | X | X | ? | X | 0 |
 
 [Datos CSV](tablas/X86-n01-p012-tabla-02.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+0
+-
+-
+-
+X
+X
+?
+X
+0
 
 XOR
 
@@ -949,17 +1260,40 @@ Calcula el "o" lógico exclusivo bit a bit entre op1 y op2 .
 
 Banderas:
 
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/X86-n01-p012-visual-03.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | - | - | - | X | X | ? | X | 0 |
 
 [Datos CSV](tablas/X86-n01-p012-tabla-03.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+0
+-
+-
+-
+X
+X
+?
+X
+0
+
 Arquitectura de Computadores
 11
 Facultad de Ingeniería
 
-### Página PDF 13
+### Página PDF 13 {#nota-x86-n01-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p013-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -982,11 +1316,32 @@ por unos.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/X86-n01-p013-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p013-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 CMP
 
@@ -1013,17 +1368,40 @@ operación de bifurcación condicional.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/X86-n01-p013-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | X | X | X |
 
 [Datos CSV](tablas/X86-n01-p013-tabla-02.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+X
+X
+X
+X
+X
+
 Arquitectura de Computadores
 12
 Facultad de Ingeniería
 
-### Página PDF 14
+### Página PDF 14 {#nota-x86-n01-p014}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p014-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1065,10 +1443,7 @@ Al
 
 ![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/X86-n01-p014-visual-01.png)
 
-| a | b | c | d | e | f | g | h |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-[Datos CSV](tablas/X86-n01-p014-tabla-01.csv)
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/X86-n01-p014-visual-02.png)
 
 Antes
 
@@ -1078,10 +1453,7 @@ Al
 
 ![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/X86-n01-p014-visual-04.png)
 
-| b | c | d | e | f | g | h | 0 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-[Datos CSV](tablas/X86-n01-p014-tabla-02.csv)
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/X86-n01-p014-visual-05.png)
 
 Despues
 b
@@ -1107,17 +1479,40 @@ CF contiene luego de la ejecución el ultimo bit de op1 en ser desplazado
 
 Banderas:
 
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/X86-n01-p014-visual-06.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | ? | X | X |
 
 [Datos CSV](tablas/X86-n01-p014-tabla-03.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+X
+X
+?
+X
+X
+
 Arquitectura de Computadores
 13
 Facultad de Ingeniería
 
-### Página PDF 15
+### Página PDF 15 {#nota-x86-n01-p015}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p015-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1144,21 +1539,24 @@ Al
 
 CF
 
-| a | b | c | d | e | f | g | h |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-[Datos CSV](tablas/X86-n01-p015-tabla-01.csv)
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n01-p015-visual-01.png)
 
 ![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n01-p015-visual-02.png)
 
 Antes
 
+a
+b
+c
+d
+e
+f
+g
+h
+
 Al
 
-| 0 | a | b | c | d | e | f | g |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-[Datos CSV](tablas/X86-n01-p015-tabla-02.csv)
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n01-p015-visual-04.png)
 
 ![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n01-p015-visual-05.png)
 
@@ -1186,11 +1584,22 @@ CF contiene luego de la ejecución el ultimo bit de op1 en ser desplazado
 
 Banderas:
 
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n01-p015-visual-06.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | ? | X | X |
 
 [Datos CSV](tablas/X86-n01-p015-tabla-03.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
 
 X
 -
@@ -1222,23 +1631,26 @@ Al
 
 CF
 
-| a | b | c | d | e | f | g | h |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-[Datos CSV](tablas/X86-n01-p015-tabla-04.csv)
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n01-p015-visual-07.png)
 
 ![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n01-p015-visual-08.png)
 
 Antes
 
+a
+b
+c
+d
+e
+f
+g
+h
+
 ?
 
 Al
 
-| a | a | b | c | d | e | f | g |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-[Datos CSV](tablas/X86-n01-p015-tabla-05.csv)
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n01-p015-visual-10.png)
 
 ![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n01-p015-visual-11.png)
 
@@ -1266,17 +1678,40 @@ CF contiene luego de la ejecución el ultimo bit de op1 en ser desplazado
 
 Banderas:
 
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n01-p015-visual-12.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | X | X | ? | X | X |
 
 [Datos CSV](tablas/X86-n01-p015-tabla-06.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+X
+X
+?
+X
+X
+
 Arquitectura de Computadores
 14
 Facultad de Ingeniería
 
-### Página PDF 16
+### Página PDF 16 {#nota-x86-n01-p016}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p016-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1312,10 +1747,7 @@ Al
 
 ![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/X86-n01-p016-visual-01.png)
 
-| a | b | c | d | e | f | g | h |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-[Datos CSV](tablas/X86-n01-p016-tabla-01.csv)
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/X86-n01-p016-visual-02.png)
 
 Antes
 
@@ -1324,11 +1756,6 @@ Antes
 Al
 
 ![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/X86-n01-p016-visual-04.png)
-
-| b | c | d | e | f | g | h | a |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-[Datos CSV](tablas/X86-n01-p016-tabla-02.csv)
 
 Despues
 b
@@ -1354,17 +1781,40 @@ OF contiene el xor del CF con el bit más significativo del resultado.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/X86-n01-p016-visual-05.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | - | - | - | - | X |
 
 [Datos CSV](tablas/X86-n01-p016-tabla-03.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+-
+-
+-
+-
+X
+
 Arquitectura de Computadores
 15
 Facultad de Ingeniería
 
-### Página PDF 17
+### Página PDF 17 {#nota-x86-n01-p017}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p017-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1391,21 +1841,25 @@ Al
 
 CF
 
-| a | b | c | d | e | f | g | h |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-[Datos CSV](tablas/X86-n01-p017-tabla-01.csv)
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/X86-n01-p017-visual-01.png)
 
 ![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/X86-n01-p017-visual-02.png)
 
 Antes
 
+a
+b
+c
+d
+e
+f
+g
+
+h
+
 Al
 
-| h | a | b | c | d | e | f | g |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-
-[Datos CSV](tablas/X86-n01-p017-tabla-02.csv)
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/X86-n01-p017-visual-04.png)
 
 ![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/X86-n01-p017-visual-05.png)
 
@@ -1417,6 +1871,8 @@ d
 e
 f
 g
+
+h
 
 h
 
@@ -1433,17 +1889,40 @@ OF contiene el xor del CF con el bit menos significativo del resultado.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/X86-n01-p017-visual-06.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | - | - | - | - | - | - | - | X |
 
 [Datos CSV](tablas/X86-n01-p017-tabla-03.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+-
+-
+-
+-
+-
+-
+-
+X
+
 Arquitectura de Computadores
 16
 Facultad de Ingeniería
 
-### Página PDF 18
+### Página PDF 18 {#nota-x86-n01-p018}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p018-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1480,11 +1959,32 @@ No se puede mover memoria a memoria.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](diagramas/X86-n01-p018-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p018-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 IN
 
@@ -1524,17 +2024,40 @@ pudiéndose acceder a 64K puertas de entrada.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](diagramas/X86-n01-p018-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p018-tabla-02.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 17
 Facultad de Ingeniería
 
-### Página PDF 19
+### Página PDF 19 {#nota-x86-n01-p019}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p019-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1577,17 +2100,40 @@ pudiéndose acceder a 64K puertas de salida.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](diagramas/X86-n01-p019-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p019-tabla-01.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 18
 Facultad de Ingeniería
 
-### Página PDF 20
+### Página PDF 20 {#nota-x86-n01-p020}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p020-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1607,11 +2153,32 @@ Borra la bandera de acarreo (CF) sin afectar a ninguna otra bandera.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/X86-n01-p020-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | 0 |
 
 [Datos CSV](tablas/X86-n01-p020-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+0
 
 STC
 
@@ -1626,11 +2193,32 @@ Pone en 1 la bandera de acarreo (CF) sin afectar a ninguna otra bandera.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/X86-n01-p020-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | 1 |
 
 [Datos CSV](tablas/X86-n01-p020-tabla-02.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+1
 
 CLI
 
@@ -1654,17 +2242,40 @@ linea NMI) no se pueden desactivar.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/X86-n01-p020-visual-03.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | 0 | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p020-tabla-03.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+0
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 19
 Facultad de Ingeniería
 
-### Página PDF 21
+### Página PDF 21 {#nota-x86-n01-p021}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p021-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1687,17 +2298,40 @@ ejecutado la instrucción que sigue a STI.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](diagramas/X86-n01-p021-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | 1 | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p021-tabla-01.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+1
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 20
 Facultad de Ingeniería
 
-### Página PDF 22
+### Página PDF 22 {#nota-x86-n01-p022}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p022-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1761,17 +2395,40 @@ pueden hacer llamadas NEAR o FAR, respectivamente.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](diagramas/X86-n01-p022-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p022-tabla-01.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 21
 Facultad de Ingeniería
 
-### Página PDF 23
+### Página PDF 23 {#nota-x86-n01-p023}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p023-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1801,11 +2458,32 @@ Igual al CALL sin guardar la dirección de retorno en el stack:
 
 Banderas:
 
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](diagramas/X86-n01-p023-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p023-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 RET
 
@@ -1837,17 +2515,40 @@ valor de IP y luego esta el nuevo valor de CS.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](diagramas/X86-n01-p023-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p023-tabla-02.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 22
 Facultad de Ingeniería
 
-### Página PDF 24
+### Página PDF 24 {#nota-x86-n01-p024}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p024-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1903,17 +2604,40 @@ JA  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](diagramas/X86-n01-p024-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p024-tabla-01.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 23
 Facultad de Ingeniería
 
-### Página PDF 25
+### Página PDF 25 {#nota-x86-n01-p025}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p025-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -1959,11 +2683,32 @@ JC  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](diagramas/X86-n01-p025-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p025-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 JNB / JAE / JNC (no considera signo)
 
@@ -2004,17 +2749,40 @@ JNB  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](diagramas/X86-n01-p025-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p025-tabla-02.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 24
 Facultad de Ingeniería
 
-### Página PDF 26
+### Página PDF 26 {#nota-x86-n01-p026}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p026-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -2058,11 +2826,32 @@ JNA  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](diagramas/X86-n01-p026-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p026-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 JE/JZ
 
@@ -2101,17 +2890,40 @@ JC  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](diagramas/X86-n01-p026-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p026-tabla-02.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 25
 Facultad de Ingeniería
 
-### Página PDF 27
+### Página PDF 27 {#nota-x86-n01-p027}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p027-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -2155,11 +2967,32 @@ JG  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](diagramas/X86-n01-p027-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p027-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 JNG/JLE (considera signo)
 
@@ -2201,17 +3034,40 @@ JNG  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](diagramas/X86-n01-p027-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p027-tabla-02.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 26
 Facultad de Ingeniería
 
-### Página PDF 28
+### Página PDF 28 {#nota-x86-n01-p028}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p028-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -2253,11 +3109,32 @@ JNE  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](diagramas/X86-n01-p028-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p028-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 JNO
 
@@ -2293,17 +3170,40 @@ JNO  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](diagramas/X86-n01-p028-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p028-tabla-02.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 27
 Facultad de Ingeniería
 
-### Página PDF 29
+### Página PDF 29 {#nota-x86-n01-p029}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p029-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -2342,11 +3242,32 @@ JNS  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](diagramas/X86-n01-p029-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p029-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 JO
 
@@ -2382,17 +3303,40 @@ JO  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](diagramas/X86-n01-p029-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p029-tabla-02.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 28
 Facultad de Ingeniería
 
-### Página PDF 30
+### Página PDF 30 {#nota-x86-n01-p030}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p030-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -2431,17 +3375,40 @@ JNS  DIR.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](diagramas/X86-n01-p030-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p030-tabla-01.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 29
 Facultad de Ingeniería
 
-### Página PDF 31
+### Página PDF 31 {#nota-x86-n01-p031}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p031-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -2474,11 +3441,32 @@ por op1 a la dirección SS:SP
 
 Banderas:
 
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](diagramas/X86-n01-p031-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p031-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 POP
 
@@ -2500,11 +3488,32 @@ el puntero del stack, SP.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](diagramas/X86-n01-p031-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p031-tabla-02.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
 
 PUSHF
 
@@ -2521,17 +3530,40 @@ Coloca el registro de flags en al tope del stack.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](diagramas/X86-n01-p031-visual-03.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | - | - | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p031-tabla-03.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+-
+-
+-
+-
+-
+-
+-
+
 Arquitectura de Computadores
 30
 Facultad de Ingeniería
 
-### Página PDF 32
+### Página PDF 32 {#nota-x86-n01-p032}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p032-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -2551,17 +3583,40 @@ Restaura los registros de flags desde el tope del stack.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](diagramas/X86-n01-p032-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | X | X | X | X | X | X | X | X |
 
 [Datos CSV](tablas/X86-n01-p032-tabla-01.csv)
 
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+X
+X
+X
+X
+X
+X
+X
+X
+
 Arquitectura de Computadores
 31
 Facultad de Ingeniería
 
-### Página PDF 33
+### Página PDF 33 {#nota-x86-n01-p033}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n01-p033-pagina.jpg)
 
 Microprocesador 8086
 Notas del Curso
@@ -2596,11 +3651,32 @@ Genera una interrupción software tipo op1.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](diagramas/X86-n01-p033-visual-01.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | - | - | x | x | - | - | - | - | - |
 
 [Datos CSV](tablas/X86-n01-p033-tabla-01.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+-
+-
+x
+x
+-
+-
+-
+-
+-
 
 IRET
 
@@ -2619,11 +3695,32 @@ instrucción restaura las flags del stack antes de retornar.
 
 Banderas:
 
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](diagramas/X86-n01-p033-visual-02.png)
+
 | OF | DF | IF | TF | SF | ZF | AF | PF | CF |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | X | x | x | x | x | x | x | x | x |
 
 [Datos CSV](tablas/X86-n01-p033-tabla-02.csv)
+
+OF DF
+IF
+TF
+SF
+ZF
+AF
+PF
+CF
+
+X
+x
+x
+x
+x
+x
+x
+x
+x
 
 Arquitectura de Computadores
 32
@@ -2633,1747 +3730,5971 @@ Facultad de Ingeniería
 
 Origen: Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte1_Ensamblador_y_Memoria_2016.pdf (blob 7e30c6a6db718f959ea6d092992d9738552f5007).
 
-### Página PDF 1
+### Página PDF 1 {#nota-x86-n02-p001}
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Intel 8086<br>Departamento de Arquitectura1<br>1Instituto de Computaci´on<br>Facultad de Ingenier´ıa<br>Universidad de la Repu´blica<br>Arquitectura de Computadoras, 2016 |  |
-| Departamento de Arquitectura | Intel 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p001-pagina.jpg)
 
-[Datos CSV](tablas/X86-n02-p001-tabla-01.csv)
+![Recurso de la Nota, página PDF 1; pie pendiente de cotejo](diagramas/X86-n02-p001-visual-08.png)
 
-### Página PDF 2
+Lenguaje ensamblador
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Temas<br>1 Lenguaje ensamblador Constantes, instrucciones y<br>2 Introducci´on etiquetas<br>3 Memoria Directivas<br>Registros Ejemplos<br>Segmentaci´on 6 Estructuras de Control<br>Stack Introducci´on<br>4 Instrucciones IF<br>Set de instrucciones IF-ELSE<br>Formato de Instrucci´on While<br>5 Assembler 8086 Anidado<br>Generalidades Recomendaciones |  |
-| Departamento de Arquitectura | Intel 8086 |
+Introducci´on
 
-[Datos CSV](tablas/X86-n02-p002-tabla-01.csv)
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
 
-### Página PDF 3
+Intel 8086
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Lenguajes<br>Lenguaje de alto nivel.<br>Lenguaje ensamblador.<br>Lenguaje m´aquina. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura1
 
-[Datos CSV](tablas/X86-n02-p003-tabla-01.csv)
+1Instituto de Computaci´on
+Facultad de Ingenier´ıa
+Universidad de la Rep´ublica
 
-### Página PDF 4
+Arquitectura de Computadoras, 2016
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Por qu´e estudiar lenguajes ensamblador<br>Clarifica la ejecuci´on de instrucciones.<br>Muestra como los datos se almacenan en memoria.<br>Muestran como interactuar con el SO, el procesador y la E/S.<br>Clarifican como los programas acceden a los dispositivos<br>externos.<br>Mejora el desempen˜o como programador de alto nivel. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p004-tabla-01.csv)
+### Página PDF 2 {#nota-x86-n02-p002}
 
-### Página PDF 5
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p002-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Lenguaje ensamblador<br>Lenguaje de programaci´on alejado un paso del lenguaje<br>m´aquina.<br>Cada instrucci´on ensamblador se traduce a una u´nica<br>instrucci´on m´aquina.<br>Depende del hardware.<br>El programador debe conocer la arquitectura. |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](diagramas/X86-n02-p002-visual-26.png)
 
-[Datos CSV](tablas/X86-n02-p005-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 6
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Desventajas<br>Tiempo de desarrollo.<br>Confiabilidad y seguridad<br>Debugging y verificaci´on.<br>Mantenimiento.<br>Portabilidad.<br>Los compiladores han mejorado mucho en los u´ltimos an˜os. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Temas
 
-[Datos CSV](tablas/X86-n02-p006-tabla-01.csv)
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](ilustraciones/X86-n02-p002-visual-03.png)
 
-### Página PDF 7
+Constantes, instrucciones y
+etiquetas
+Directivas
+Ejemplos
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Ventajas<br>Debugging y verificaci´on.<br>Desarrollo de compiladores.<br>Sistemas embebidos.<br>Drivers y c´odigo del sistema.<br>Acceder a instrucciones no accesible desde los lenguajes de<br>alto nivel.<br>Optimizar el taman˜o del c´odigo.<br>Optimizar el c´odigo en tiempo de ejecuci´on. |  |
-| Departamento de Arquitectura | Intel 8086 |
+1
+Lenguaje ensamblador
 
-[Datos CSV](tablas/X86-n02-p007-tabla-01.csv)
+2
+Introducci´on
 
-### Página PDF 8
+3
+Memoria
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Assembler, Linker y Loader<br>Assembler, herramienta (programa utilitario) que traduce<br>lenguaje ensamblador a lenguaje m´aquina.<br>Compiler, herramienta que convierte un programa de un<br>lenguaje de programaci´on a lenguaje m´aquina (c´odigo objeto).<br>Linker, herramienta que combina uno o m´as c´odigos objetos<br>en un u´nico archivo que contiene c´odigo cargable (loadable) o<br>co´digo ejecutable.<br>Loader, herramienta que copia un programa ejecutable en<br>memoria para su ejecuci´on. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Registros
+Segmentaci´on
+Stack
 
-[Datos CSV](tablas/X86-n02-p008-tabla-01.csv)
+6
+Estructuras de Control
 
-### Página PDF 9
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Assembler, Linker y Loader |  |
-| Departamento de Arquitectura | Intel 8086 |
+4
+Instrucciones
 
-[Datos CSV](tablas/X86-n02-p009-tabla-01.csv)
+Set de instrucciones
+Formato de Instrucci´on
 
-### Página PDF 10
+5
+Assembler 8086
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Historia<br>Desarrollado a fines de la d´ecada de 1970, es el pilar de la<br>exitosisima familia x86 de Intel.<br>Una variante de este dispositivo, el 8088, fue el utilizado en el IBM<br>PC.<br>Los procesadores modernos de Intel au´n responden a las ideas<br>b´asicas del 8086. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Generalidades
 
-[Datos CSV](tablas/X86-n02-p010-tabla-01.csv)
+Departamento de Arquitectura
+Intel 8086
 
-### Página PDF 11
+### Página PDF 3 {#nota-x86-n02-p003}
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Historia<br>Intel se bas´o en la compatibilidad hacia atr´as para dar soportes a<br>software ya existente como estrategia comercial.<br>Eso impact´o en el disen˜o de la arquitectura enormemente. |  |
-| Departamento de Arquitectura | Intel 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p003-pagina.jpg)
 
-[Datos CSV](tablas/X86-n02-p011-tabla-01.csv)
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/X86-n02-p003-visual-08.png)
 
-### Página PDF 12
+Lenguaje ensamblador
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Intel 8086 |  |
-| Departamento de Arquitectura | Intel 8086 |
+Introducci´on
 
-[Datos CSV](tablas/X86-n02-p012-tabla-01.csv)
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Lenguajes
 
-### Página PDF 13
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](ilustraciones/X86-n02-p003-visual-03.png)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Caracter´ısticas<br>Procesador de 16 bits.<br>Memoria segmentada.<br>12 registros visibles, con personalidad.<br>Little Endian.<br>Disen˜o CISC, incluyendo instrucciones de multiplicaci´on y<br>divisi´on enteras.<br>Stack por Hardware. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Lenguaje de alto nivel.
 
-[Datos CSV](tablas/X86-n02-p013-tabla-01.csv)
+Lenguaje ensamblador.
 
-### Página PDF 14
+Lenguaje m´aquina.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Ancho de Palabra<br>Es un procesador de 16 bits, o sea, su camino de datos tiene un<br>ancho de 16 bits. Esto incluye Registros, ALU y buses internos.<br>Diferentes implementaciones trabajan hacia el exterior con una<br>cantidad diferente de bits (8088 trabaja con buses de 8).<br>Cuando digamos palabra, nos referiremos a 16 bits. La memoria en<br>un sistema x86 se direcciona de a byte.<br>Nota: 216 == 65536 |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p014-tabla-01.csv)
+### Página PDF 4 {#nota-x86-n02-p004}
 
-### Página PDF 15
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p004-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control |  |
-| --- | --- |
-| Intro Instrucciones<br>Brevemente, en Intel 8086, las instrucciones aceptan a lo sumo dos<br>operandos.<br>Ejemplo<br>ADD AX, BX ; Realiza AX = AX + BX<br>MOV CX, AX ; Realiza CX = AX<br>NOT CX ; Realiza CX = !CX<br>M´as adelante retomaremos el tema |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](diagramas/X86-n02-p004-visual-10.png)
 
-[Datos CSV](tablas/X86-n02-p015-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 16
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Registros<br>12 registros visibles: CS, DS, SS, ES, AX, BX, CX, DX, SI, DI, SP<br>y BP<br>Son registros visibles pero no de uso gen´erico.<br>Registros parcialmente visibles: FLAGS e IP |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Por qu´e estudiar lenguajes ensamblador
 
-[Datos CSV](tablas/X86-n02-p016-tabla-01.csv)
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](ilustraciones/X86-n02-p004-visual-03.png)
 
-### Página PDF 17
+Clariﬁca la ejecuci´on de instrucciones.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Descripci´on Registros<br>CS, DS, SS, ES: Registros de segmento. Code, Data, Stack y<br>Extra Segments.<br>AX, BX, CX, DX: Registros de uso general. Acumulator, Base,<br>Counter y Data.<br>SP y BP: Registros Stack y Base Pointer. Implementaci´on de<br>stack.<br>SI y DI: Registros Source y Destination Index. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Muestra como los datos se almacenan en memoria.
 
-[Datos CSV](tablas/X86-n02-p017-tabla-01.csv)
+Muestran como interactuar con el SO, el procesador y la E/S.
 
-### Página PDF 18
+Clariﬁcan como los programas acceden a los dispositivos
+externos.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Registros de 8 bits<br>Los registros X permiten acceder a su parte alta o baja<br>independientemente.<br>Los registros High y Low. Ej: CH se corresponde con la parte alta<br>de CX.<br>Ejemplo<br>mov CH, 1<br>mov CL, 0<br>; CX vale 0x0100 |  |
-| Departamento de Arquitectura | Intel 8086 |
+Mejora el desempe˜no como programador de alto nivel.
 
-[Datos CSV](tablas/X86-n02-p018-tabla-01.csv)
+Departamento de Arquitectura
+Intel 8086
 
-### Página PDF 19
+### Página PDF 5 {#nota-x86-n02-p005}
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Flags<br>Existe un registro parcialmente visible en donde se almacenan bits<br>de resultado y configuraci´on.<br>La CPU lo actualiza de acuerdo al resultado de algunas<br>instrucciones. |  |
-| Departamento de Arquitectura | Intel 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p005-pagina.jpg)
 
-[Datos CSV](tablas/X86-n02-p019-tabla-01.csv)
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/X86-n02-p005-visual-09.png)
 
-### Página PDF 20
+Lenguaje ensamblador
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Flags<br>Esto permite conocer caracter´ısticas de un resultado (¿es cero?) y<br>del CPU (¿est´an habilitadas las interrupciones?).<br>Para implementar estructuras de control (if, while, for) utilizaremos<br>saltos condicionales, en base a las flags. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Introducci´on
 
-[Datos CSV](tablas/X86-n02-p020-tabla-01.csv)
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Lenguaje ensamblador
 
-### Página PDF 21
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](ilustraciones/X86-n02-p005-visual-03.png)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Fundamento segmentaci´on<br>Con direcciones de 16 bits, se pueden direccionar u´nicamente 64<br>KB.<br>Para sobreponerse a esto, se accede a la memoria de manera<br>segmentada pero con direcciones de 20 bits que permiten acceder<br>a 1MB.<br>No por esto deja de ser de 16 bits la arquitectura. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Lenguaje de programaci´on alejado un paso del lenguaje
+m´aquina.
 
-[Datos CSV](tablas/X86-n02-p021-tabla-01.csv)
+Cada instrucci´on ensamblador se traduce a una ´unica
+instrucci´on m´aquina.
 
-### Página PDF 22
+Depende del hardware.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Funcionamiento<br>Se disponen 4 registros de segmento (CS, DS, SS y ES) que se<br>utilizaran exclusivamente para el acceso a memoria.<br>Para acceder a memoria siempre utilizamos un registro de<br>segmento, el cual se multiplicar´a por 16 y se sumar´a a la direcci´on<br>indicada.<br>Direcci´on final [20] = Registro de segmento * 24 + Direcci´on Indicada |  |
-| Departamento de Arquitectura | Intel 8086 |
+El programador debe conocer la arquitectura.
 
-[Datos CSV](tablas/X86-n02-p022-tabla-01.csv)
+Departamento de Arquitectura
+Intel 8086
 
-### Página PDF 23
+### Página PDF 6 {#nota-x86-n02-p006}
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Segmentos<br>Esto de facto genera segmentos en la memoria.<br>Si CS = 0x3100, su segmento abarca desde 0x31000 hasta<br>0x40FFF.<br>Esto es una construcci´on y no un elemento visible en los datos de<br>la memoria. Puede existir solapamiento, incluso completo. |  |
-| Departamento de Arquitectura | Intel 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p006-pagina.jpg)
 
-[Datos CSV](tablas/X86-n02-p023-tabla-01.csv)
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](diagramas/X86-n02-p006-visual-11.png)
 
-### Página PDF 24
+Lenguaje ensamblador
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Vista |  |
-| Departamento de Arquitectura | Intel 8086 |
+Introducci´on
 
-[Datos CSV](tablas/X86-n02-p024-tabla-01.csv)
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Desventajas
 
-### Página PDF 25
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](ilustraciones/X86-n02-p006-visual-03.png)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Ejercicio Segmentos<br>Si quisiera guardar un dato en la direcci´on f´ısica 0x31002, dados<br>los siguientes valores de registro de segmento. ¿Cu´al deber´ıa ser la<br>direcci´on segmentada?<br>Ejemplo<br>CS=0x3200<br>DS=0x5200<br>ES=0x3000<br>SS=0x0100 |  |
-| Departamento de Arquitectura | Intel 8086 |
+Tiempo de desarrollo.
 
-[Datos CSV](tablas/X86-n02-p025-tabla-01.csv)
+Conﬁabilidad y seguridad
 
-### Página PDF 26
+Debugging y veriﬁcaci´on.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Direcciones segmentadas<br>Desplazamiento |  |
-| Departamento de Arquitectura | Intel 8086 |
+Mantenimiento.
 
-[Datos CSV](tablas/X86-n02-p026-tabla-01.csv)
+Portabilidad.
 
-### Página PDF 27
+Los compiladores han mejorado mucho en los ´ultimos a˜nos.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Direcciones segmentadas<br>Segmento |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p027-tabla-01.csv)
+### Página PDF 7 {#nota-x86-n02-p007}
 
-### Página PDF 28
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p007-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Endianess<br>Una palabra de memoria es un byte, una palabra del CPU son 2.<br>¿C´omo se dispone cuando se guarda en memoria?<br>El endianess como se almacena en memoria una palabra de la<br>arquitectura de taman˜o mayor.<br>Little endian indica que en la posici´on menor, va el byte<br>menos significativo.<br>Big endian indica que en la posici´on menor, va el byte m´as<br>significativo. (Internet) |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/X86-n02-p007-visual-12.png)
 
-[Datos CSV](tablas/X86-n02-p028-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 29
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Ejercicio Segmentos<br>Si ejecutamos el siguiente c´odigo:<br>Ejemplo<br>mov AX, 0x1234<br>mov ES:[0x1000], AX<br>¿Qu´e hay en ES:[0x1001]? |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Ventajas
 
-[Datos CSV](tablas/X86-n02-p029-tabla-01.csv)
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](ilustraciones/X86-n02-p007-visual-03.png)
 
-### Página PDF 30
+Debugging y veriﬁcaci´on.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Introducci´on<br>La arquitectura Intel provee como herramienta para el programador<br>un stack implementado por hardware sobre memoria.<br>Este stack es un elemento central en la arquitectura, principalmente<br>en el pasaje de par´ametros y la invocaci´on a funciones. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Desarrollo de compiladores.
 
-[Datos CSV](tablas/X86-n02-p030-tabla-01.csv)
+Sistemas embebidos.
 
-### Página PDF 31
+Drivers y c´odigo del sistema.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Funcionamiento<br>El stack se encuentra implementado en hardware como una pila<br>circular en el Stack Segmenta (SS) mediante dos punteros:<br>Stack Pointer, es el puntero a la u´ltima posici´on ocupada del<br>Stack.<br>Base Pointer, para direccionar en el stack.<br>Las posiciones del stack siempre ocupan dos bytes,<br>independientemente del taman˜o del dato que se inserta. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Acceder a instrucciones no accesible desde los lenguajes de
+alto nivel.
 
-[Datos CSV](tablas/X86-n02-p031-tabla-01.csv)
+Optimizar el tama˜no del c´odigo.
 
-### Página PDF 32
+Optimizar el c´odigo en tiempo de ejecuci´on.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Instrucciones<br>Con la instrucci´on PUSH agregaremos datos al stack.<br>Ejemplo<br>PUSH AX; Inserta el contenido del registro AX<br>; en el tope del stack. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p032-tabla-01.csv)
+### Página PDF 8 {#nota-x86-n02-p008}
 
-### Página PDF 33
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p008-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Instrucciones<br>Con la instrucci´on POP los retiraremos hacia otra posici´on. El<br>destino puede ser un registro u otra posici´on de memoria.<br>Ejemplo<br>POP CX; Carga en CX el contenido en el tope del stack.<br>POP ES:[BX]; Carga en la posici´on de memoria ES*16 +BX<br>; el contenido del tope del stack. |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/X86-n02-p008-visual-09.png)
 
-[Datos CSV](tablas/X86-n02-p033-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 34
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Ejemplo |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Assembler, Linker y Loader
 
-[Datos CSV](tablas/X86-n02-p034-tabla-01.csv)
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](ilustraciones/X86-n02-p008-visual-03.png)
 
-### Página PDF 35
+Assembler, herramienta (programa utilitario) que traduce
+lenguaje ensamblador a lenguaje m´aquina.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Registros<br>Segmentaci´on<br>Stack |
-| --- | --- |
-| Ejemplo |  |
-| Departamento de Arquitectura | Intel 8086 |
+Compiler, herramienta que convierte un programa de un
+lenguaje de programaci´on a lenguaje m´aquina (c´odigo objeto).
 
-[Datos CSV](tablas/X86-n02-p035-tabla-01.csv)
+Linker, herramienta que combina uno o m´as c´odigos objetos
+en un ´unico archivo que contiene c´odigo cargable (loadable) o
+c´odigo ejecutable.
 
-### Página PDF 36
+Loader, herramienta que copia un programa ejecutable en
+memoria para su ejecuci´on.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Set de instrucciones<br>Formato de Instrucci´on |
-| --- | --- |
-| Set de Instrucciones<br>Intel 8086 es una arquitectura tipo CISC, set de instrucciones<br>amplio. Ej: CMPS, MUL<br>Instrucciones con accesos a memoria impl´ıcitos, duraci´on variable y<br>de largo variable.<br>Provee instrucciones:<br>Aritm´eticas (ADD, SUB, INC)<br>Lo´gicas (AND, OR, XOR)<br>Control (JMP, JZ)<br>Transferencia de datos (MOV, IN, OUT, PUSH, POP)<br>Configuraci´on (STI, CLI) |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p036-tabla-01.csv)
+### Página PDF 9 {#nota-x86-n02-p009}
 
-### Página PDF 37
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p009-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Set de instrucciones<br>Formato de Instrucci´on |
-| --- | --- |
-| Caracter´ısticas b´asicas<br>Provee instrucciones:<br>Codificadas en largo variable (1 a 6 bytes).<br>Aceptan (a lo sumo) 2 operandos.<br>M´aximo 1 operando puede ser memoria.<br>Su formato nemot´ecnico es INSTR op1, op2 |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/X86-n02-p009-visual-06.png)
 
-[Datos CSV](tablas/X86-n02-p037-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 38
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Set de instrucciones<br>Formato de Instrucci´on |
-| --- | --- |
-| Modos de direccionamiento<br>Inmediato - mov AX, 2<br>Directo a Registro - mov AX, 2<br>Directo a Memoria - mov AX, ES:[0x200]<br>Indirecto por registro - mov AX, ES:[BX]<br>Indizado - mov AX, ES:[BX+SI] |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Assembler, Linker y Loader
 
-[Datos CSV](tablas/X86-n02-p038-tabla-01.csv)
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](ilustraciones/X86-n02-p009-visual-03.png)
 
-### Página PDF 39
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](ilustraciones/X86-n02-p009-visual-05.png)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Set de instrucciones<br>Formato de Instrucci´on |
-| --- | --- |
-| Codificaci´on |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p039-tabla-01.csv)
+### Página PDF 10 {#nota-x86-n02-p010}
 
-### Página PDF 40
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p010-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| Introducci´on<br>Veremos una versi´on b´asica de assembler Intel 8086.<br>Un programa escrito en assembler 8086 se compone de:<br>Comentarios<br>Constantes<br>Instrucciones<br>Etiquetas<br>Directivas<br>Con esto, el ensamblador generar´a el bitcode necesario. |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/X86-n02-p010-visual-05.png)
 
-[Datos CSV](tablas/X86-n02-p040-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 41
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| Comentarios<br>Todo lo que se encuentre luego de un car´acter ; se toma como un<br>comentario.<br>Ejemplo<br>ADD AX, BX ; Esto es un comentario<br>; Esto tambi´en es un comentario<br>; MOV CX, AX esto no es una instrucci´on |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Historia
 
-[Datos CSV](tablas/X86-n02-p041-tabla-01.csv)
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](ilustraciones/X86-n02-p010-visual-03.png)
 
-### Página PDF 42
+Desarrollado a ﬁnes de la d´ecada de 1970, es el pilar de la
+exitosisima familia x86 de Intel.
+Una variante de este dispositivo, el 8088, fue el utilizado en el IBM
+PC.
+Los procesadores modernos de Intel a´un responden a las ideas
+b´asicas del 8086.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| Constantes<br>Utilizado para indicar datos constantes y datos iniciales.<br>Binarios, octales y hexadecimales<br>001101b<br>664o<br>FE53h o 0xFE53<br>Enteros<br>23<br>-120<br>Strings<br>‘‘c’’<br>‘‘Hola mundo!’’ |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p042-tabla-01.csv)
+### Página PDF 11 {#nota-x86-n02-p011}
 
-### Página PDF 43
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p011-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| Instrucciones<br>Las instrucciones se escribir´an una a continuaci´on de la otra, el<br>ensamblador las traducir´a a bytes y concatenar´a en memoria de la<br>misma forma.<br>Cada instrucci´on tiene un largo variable, por lo que no es f´acil<br>saber cuanto ocupa un programa o una instrucci´on en memoria.<br>Lista fundamental en la cartilla del curso (disponible en ex´amenes<br>y pruebas). |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](diagramas/X86-n02-p011-visual-05.png)
 
-[Datos CSV](tablas/X86-n02-p043-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 44
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| Instrucciones<br>ADD en la notas |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Historia
 
-[Datos CSV](tablas/X86-n02-p044-tabla-01.csv)
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](ilustraciones/X86-n02-p011-visual-03.png)
 
-### Página PDF 45
+Intel se bas´o en la compatibilidad hacia atr´as para dar soportes a
+software ya existente como estrategia comercial.
+Eso impact´o en el dise˜no de la arquitectura enormemente.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| Etiquetas<br>Utilizado para tener referencias accesibles a diferentes posiciones<br>de memoria de datos o c´odigo.<br>Referencia la primera posici´on del dato o instrucci´on a<br>continuaci´on.<br>Pueden estar formadas por letras y nu´meros. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p045-tabla-01.csv)
+### Página PDF 12 {#nota-x86-n02-p012}
 
-### Página PDF 46
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p012-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| Etiquetas |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/X86-n02-p012-visual-04.png)
 
-[Datos CSV](tablas/X86-n02-p046-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 47
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| Directivas<br>Utilizado para indicar datos constantes y datos iniciales.<br>EQU<br>DB, DW, DDW, DUP<br>PROC y ENDP |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
 
-[Datos CSV](tablas/X86-n02-p047-tabla-01.csv)
+Intel 8086
 
-### Página PDF 48
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](ilustraciones/X86-n02-p012-visual-03.png)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| EQU<br>EQU se utiliza para definir constantes y atajos para programar.<br>Ejemplo<br>max posiciones EQU 8<br>_<br>tam arreglo EQU max posiciones * 4<br>_ _ |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p048-tabla-01.csv)
+### Página PDF 13 {#nota-x86-n02-p013}
 
-### Página PDF 49
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p013-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| DB, DW, DDW<br>DB, DW y DDW se utilizan para declarar datos inicializados. Byte,<br>Word y Double Word respectivamente.<br>Ejemplo<br>db 0x93 ; un byte con valor 0x93<br>db 0x94,0x95,0x96,0x97 ; cuatro bytes consecutivos<br>db ’q’ ; un byte con el valor ascii de q<br>dw 0x5A0 ; 0xA0 0x05<br>dw ’abc’ ; 4 bytes con 0x61 0x62 0x63 0x00<br>ddw 0x12345678 ; ocho bytes 0x78 0x56 0x34 0x12 |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/X86-n02-p013-visual-11.png)
 
-[Datos CSV](tablas/X86-n02-p049-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 50
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| DUP<br>DUP permite repetir declaraciones.<br>Ejemplo<br>db 5 dup(0x93) ; 5 bytes con valor 0x93<br>dw 3 dup(0x5A0) ; 6 bytes 0xA0 0x05 0xA0 0x05 0xA0 0x05 |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Caracter´ısticas
 
-[Datos CSV](tablas/X86-n02-p050-tabla-01.csv)
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](ilustraciones/X86-n02-p013-visual-03.png)
 
-### Página PDF 51
+Procesador de 16 bits.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| PROC y ENDP<br>Marcan el principio y fin de procedimientos.<br>Para definir un procedimiento<br>Ejemplo<br>nombreProc PROC<br>ADD AX, ...<br>...<br>nombreProc ENDP |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria segmentada.
 
-[Datos CSV](tablas/X86-n02-p051-tabla-01.csv)
+12 registros visibles, con personalidad.
 
-### Página PDF 52
+Little Endian.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| Ejemplo 1<br>Intercambiar el contenido de AX y BX.<br>intercambiar PROC<br>push AX<br>mov AX, BX<br>pop BX<br>ret<br>intercambiar ENDP |  |
-| Departamento de Arquitectura | Intel 8086 |
+Dise˜no CISC, incluyendo instrucciones de multiplicaci´on y
+divisi´on enteras.
 
-[Datos CSV](tablas/X86-n02-p052-tabla-01.csv)
+Stack por Hardware.
 
-### Página PDF 53
+Departamento de Arquitectura
+Intel 8086
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Generalidades<br>Constantes, instrucciones y etiquetas<br>Directivas<br>Ejemplos |
-| --- | --- |
-| Ejemplo 2<br>Calcular la suma de una posici´on en memoria con AX y guardar en<br>otra.<br>; En DS push AX<br>operandoMem dw ... add AX, [BX]<br>resultadoMem dw 0 mov BX, resultadoMem<br>mov [BX], AX<br>; En CS pop AX<br>sumaMem PROC ret<br>; Cargo dir en BX sumaMem ENDP<br>mov BX, operandoMem |  |
-| Departamento de Arquitectura | Intel 8086 |
+### Página PDF 14 {#nota-x86-n02-p014}
 
-[Datos CSV](tablas/X86-n02-p053-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p014-pagina.jpg)
 
-### Página PDF 54
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/X86-n02-p014-visual-05.png)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Introducci´on<br>Para implementar algoritmos, precisamos controlar el flujo de<br>nuestro programa.<br>La siguiente instrucci´on a ejecutar por el CPU puede que no sea la<br>que est´a a continuaci´on. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Lenguaje ensamblador
 
-[Datos CSV](tablas/X86-n02-p054-tabla-01.csv)
+Introducci´on
 
-### Página PDF 55
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Ancho de Palabra
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Introducci´on<br>Para esto, contamos en assembler con las instrucciones de salto.<br>Mediante su combinaci´on y estructurando el c´odigo<br>adecuadamente, lograremos compilar estructuras de control de alto<br>nivel. |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](ilustraciones/X86-n02-p014-visual-03.png)
 
-[Datos CSV](tablas/X86-n02-p055-tabla-01.csv)
+Es un procesador de 16 bits, o sea, su camino de datos tiene un
+ancho de 16 bits. Esto incluye Registros, ALU y buses internos.
+Diferentes implementaciones trabajan hacia el exterior con una
+cantidad diferente de bits (8088 trabaja con buses de 8).
+Cuando digamos palabra, nos referiremos a 16 bits. La memoria en
+un sistema x86 se direcciona de a byte.
+Nota: 216 == 65536
 
-### Página PDF 56
+Departamento de Arquitectura
+Intel 8086
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| CMP<br>La instrucci´on CMP es u´til (aunque no indispensable) para compilar<br>estructuras de control.<br>Nos permite comparar dos operandos, sin necesidad de almacenar<br>el resultado aunque si modificando las flags.<br>Realiza una resta entre los operandos y descarta el resultado. |  |
-| Departamento de Arquitectura | Intel 8086 |
+### Página PDF 15 {#nota-x86-n02-p015}
 
-[Datos CSV](tablas/X86-n02-p056-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p015-pagina.jpg)
 
-### Página PDF 57
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n02-p015-visual-11.png)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Jumps<br>Las instrucciones de salto (jumps) son imprescindibles para<br>compilar estructuras de control.<br>T´ıpicamente:<br>Si estamos frente a una bifurcaci´on, tomaremos un salto hacia<br>delante en el c´odigo.<br>Si estamos frente al final de un bucle, tomaremos un salto<br>hacia atr´as en el c´odigo. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Lenguaje ensamblador
 
-[Datos CSV](tablas/X86-n02-p057-tabla-01.csv)
+Introducci´on
 
-### Página PDF 58
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+Intro Instrucciones
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Jumps<br>Las instrucciones de salto (jumps) pueden ser condicionales o<br>incondicionales:<br>El salto incondicional (JMP) se toma siempre.<br>Los saltos condicionales se toman de acuerdo al valor de una<br>condici´on, las cuales se calculan de acuerdo al valor de las<br>flags.<br>JZ - Jump If Zero<br>JNZ - Jump If Not Zero<br>JA - Jump If Above (Sin signo)<br>JG - Jump If Great (Con signo)<br>JNLE - Jump If Not Less or Equal (Con signo)<br>. . . |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](ilustraciones/X86-n02-p015-visual-03.png)
 
-[Datos CSV](tablas/X86-n02-p058-tabla-01.csv)
+Brevemente, en Intel 8086, las instrucciones aceptan a lo sumo dos
+operandos.
 
-### Página PDF 59
+Ejemplo
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| IF<br>¿C´omo es una estructura IF? |  |
-| Departamento de Arquitectura | Intel 8086 |
+ADD AX, BX ; Realiza AX = AX + BX
+MOV CX, AX ; Realiza CX = AX
+NOT CX ; Realiza CX = !CX
 
-[Datos CSV](tablas/X86-n02-p059-tabla-01.csv)
+M´as adelante retomaremos el tema
 
-### Página PDF 60
+Departamento de Arquitectura
+Intel 8086
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Alto Nivel<br>En alto nivel, u´nicamente si la condici´on es verdadera ejecutaremos<br>un cierto bloque de c´odigo. |  |
-| Departamento de Arquitectura | Intel 8086 |
+### Página PDF 16 {#nota-x86-n02-p016}
 
-[Datos CSV](tablas/X86-n02-p060-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p016-pagina.jpg)
 
-### Página PDF 61
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/X86-n02-p016-visual-05.png)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Ensamblador<br>En ensamblador, si la condici´on no es cierta, nos saltearemos un<br>cierto bloque de c´odigo. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Lenguaje ensamblador
 
-[Datos CSV](tablas/X86-n02-p061-tabla-01.csv)
+Introducci´on
 
-### Página PDF 62
+Registros
+Segmentaci´on
+Stack
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Ejemplo<br>Ejercicio:<br>Implementar una funci´on que reciba en AX un nu´mero y devuelva<br>en DX 1 si es mu´ltiplo de 4 o 0 en caso contrario |  |
-| Departamento de Arquitectura | Intel 8086 |
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
 
-[Datos CSV](tablas/X86-n02-p062-tabla-01.csv)
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](ilustraciones/X86-n02-p016-visual-03.png)
 
-### Página PDF 63
+Registros
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| IF-ELSE<br>¿C´omo es una estructura IF-ELSE? |  |
-| Departamento de Arquitectura | Intel 8086 |
+12 registros visibles: CS, DS, SS, ES, AX, BX, CX, DX, SI, DI, SP
+y BP
+Son registros visibles pero no de uso gen´erico.
+Registros parcialmente visibles: FLAGS e IP
 
-[Datos CSV](tablas/X86-n02-p063-tabla-01.csv)
+Departamento de Arquitectura
+Intel 8086
 
-### Página PDF 64
+### Página PDF 17 {#nota-x86-n02-p017}
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Alto Nivel<br>En alto nivel, si una condici´on es verdadera se ejecutar´a un cierto<br>bloque de c´odigo. Si no, se ejecutar´a otro bloque de c´odigo. |  |
-| Departamento de Arquitectura | Intel 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p017-pagina.jpg)
 
-[Datos CSV](tablas/X86-n02-p064-tabla-01.csv)
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/X86-n02-p017-visual-09.png)
 
-### Página PDF 65
+Lenguaje ensamblador
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Ensamblador |  |
-| Departamento de Arquitectura | Intel 8086 |
+Introducci´on
 
-[Datos CSV](tablas/X86-n02-p065-tabla-01.csv)
+Registros
+Segmentaci´on
+Stack
 
-### Página PDF 66
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Ejemplo<br>Ejercicio:<br>Implementar una funci´on que reciba en AX una letra y devuelva en<br>DX 1 si es anterior a la ’Z’. |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](ilustraciones/X86-n02-p017-visual-03.png)
 
-[Datos CSV](tablas/X86-n02-p066-tabla-01.csv)
+Descripci´on Registros
 
-### Página PDF 67
+CS, DS, SS, ES: Registros de segmento. Code, Data, Stack y
+Extra Segments.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| WHILE<br>¿C´omo es una estructura WHILE? |  |
-| Departamento de Arquitectura | Intel 8086 |
+AX, BX, CX, DX: Registros de uso general. Acumulator, Base,
+Counter y Data.
 
-[Datos CSV](tablas/X86-n02-p067-tabla-01.csv)
+SP y BP: Registros Stack y Base Pointer. Implementaci´on de
+stack.
 
-### Página PDF 68
+SI y DI: Registros Source y Destination Index.
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Alto Nivel<br>En alto nivel, si una condici´on es verdadera se ejecutar´a un cierto<br>bloque de c´odigo. Al terminar, volver´a a evaluarse la condici´on.<br>Siempre que sea falsa, no se ejecutar´a el bloque de c´odigo y se<br>seguir´a a continuaci´on. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p068-tabla-01.csv)
+### Página PDF 18 {#nota-x86-n02-p018}
 
-### Página PDF 69
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p018-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Ensamblador |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](diagramas/X86-n02-p018-visual-11.png)
 
-[Datos CSV](tablas/X86-n02-p069-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 70
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Anidado<br>Es posible anidar estructuras de control. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Registros
+Segmentaci´on
+Stack
 
-[Datos CSV](tablas/X86-n02-p070-tabla-01.csv)
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
 
-### Página PDF 71
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](ilustraciones/X86-n02-p018-visual-03.png)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Claridad del c´odigo<br>Es importante mantener el c´odigo claro mientras se realiza en<br>papel.<br>Es f´acil perderse y confundir saltos, olvidarse etiquetas, etc. . .<br>M´as au´n en un examen. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Registros de 8 bits
 
-[Datos CSV](tablas/X86-n02-p071-tabla-01.csv)
+Los registros X permiten acceder a su parte alta o baja
+independientemente.
+Los registros High y Low. Ej: CH se corresponde con la parte alta
+de CX.
 
-### Página PDF 72
+Ejemplo
+mov CH, 1
+mov CL, 0
+; CX vale 0x0100
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Evitar condiciones complejas<br>Al escribir c´odigo de alto nivel, hay que tratar de estar atento a no<br>utilizar condiciones extremadamente complejas o de muchos<br>t´erminos en las estructuras de control.<br>Es f´acil confundirse y perderse. M´as au´n en un examen. |  |
-| Departamento de Arquitectura | Intel 8086 |
+Departamento de Arquitectura
+Intel 8086
 
-[Datos CSV](tablas/X86-n02-p072-tabla-01.csv)
+### Página PDF 19 {#nota-x86-n02-p019}
 
-### Página PDF 73
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p019-pagina.jpg)
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Evitar anidaciones excesivas<br>Al escribir c´odigo de alto nivel, hay que tratar de estar atento a no<br>utilizar estructuras de control anidadas en exceso.<br>Es f´acil perderse y confundir saltos, olvidarse etiquetas, etc. . .<br>M´as au´n en un examen. |  |
-| Departamento de Arquitectura | Intel 8086 |
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](diagramas/X86-n02-p019-visual-06.png)
 
-[Datos CSV](tablas/X86-n02-p073-tabla-01.csv)
+Lenguaje ensamblador
 
-### Página PDF 74
+Introducci´on
 
-| Lenguaje ensamblador<br>Introducci´on<br>Memoria<br>Instrucciones<br>Assembler 8086<br>Estructuras de Control | Introduccio´n<br>IF<br>IF-ELSE<br>While<br>Anidado<br>Recomendaciones |
-| --- | --- |
-| Preguntas |  |
-| Departamento de Arquitectura | Intel 8086 |
+Registros
+Segmentaci´on
+Stack
 
-[Datos CSV](tablas/X86-n02-p074-tabla-01.csv)
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](ilustraciones/X86-n02-p019-visual-03.png)
+
+Flags
+
+Existe un registro parcialmente visible en donde se almacenan bits
+de resultado y conﬁguraci´on.
+
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](ilustraciones/X86-n02-p019-visual-05.png)
+
+La CPU lo actualiza de acuerdo al resultado de algunas
+instrucciones.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 20 {#nota-x86-n02-p020}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p020-pagina.jpg)
+
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/X86-n02-p020-visual-05.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](ilustraciones/X86-n02-p020-visual-03.png)
+
+Flags
+
+Esto permite conocer caracter´ısticas de un resultado (¿es cero?) y
+del CPU (¿est´an habilitadas las interrupciones?).
+Para implementar estructuras de control (if, while, for) utilizaremos
+saltos condicionales, en base a las ﬂags.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 21 {#nota-x86-n02-p021}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p021-pagina.jpg)
+
+![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](diagramas/X86-n02-p021-visual-05.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](ilustraciones/X86-n02-p021-visual-03.png)
+
+Fundamento segmentaci´on
+
+Con direcciones de 16 bits, se pueden direccionar ´unicamente 64
+KB.
+Para sobreponerse a esto, se accede a la memoria de manera
+segmentada pero con direcciones de 20 bits que permiten acceder
+a 1MB.
+No por esto deja de ser de 16 bits la arquitectura.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 22 {#nota-x86-n02-p022}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p022-pagina.jpg)
+
+![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](diagramas/X86-n02-p022-visual-05.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](ilustraciones/X86-n02-p022-visual-03.png)
+
+Funcionamiento
+
+Se disponen 4 registros de segmento (CS, DS, SS y ES) que se
+utilizaran exclusivamente para el acceso a memoria.
+Para acceder a memoria siempre utilizamos un registro de
+segmento, el cual se multiplicar´a por 16 y se sumar´a a la direcci´on
+indicada.
+Direcci´on ﬁnal [20] = Registro de segmento * 24 + Direcci´on Indicada
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 23 {#nota-x86-n02-p023}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p023-pagina.jpg)
+
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](diagramas/X86-n02-p023-visual-05.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](ilustraciones/X86-n02-p023-visual-03.png)
+
+Segmentos
+
+Esto de facto genera segmentos en la memoria.
+Si CS = 0x3100, su segmento abarca desde 0x31000 hasta
+0x40FFF.
+Esto es una construcci´on y no un elemento visible en los datos de
+la memoria. Puede existir solapamiento, incluso completo.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 24 {#nota-x86-n02-p024}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p024-pagina.jpg)
+
+![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](diagramas/X86-n02-p024-visual-06.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](ilustraciones/X86-n02-p024-visual-03.png)
+
+Vista
+
+![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](ilustraciones/X86-n02-p024-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 25 {#nota-x86-n02-p025}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p025-pagina.jpg)
+
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](diagramas/X86-n02-p025-visual-11.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](ilustraciones/X86-n02-p025-visual-03.png)
+
+Ejercicio Segmentos
+
+Si quisiera guardar un dato en la direcci´on f´ısica 0x31002, dados
+los siguientes valores de registro de segmento. ¿Cu´al deber´ıa ser la
+direcci´on segmentada?
+
+Ejemplo
+CS=0x3200
+DS=0x5200
+ES=0x3000
+SS=0x0100
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 26 {#nota-x86-n02-p026}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p026-pagina.jpg)
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](diagramas/X86-n02-p026-visual-06.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](ilustraciones/X86-n02-p026-visual-03.png)
+
+Direcciones segmentadas
+Desplazamiento
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](ilustraciones/X86-n02-p026-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 27 {#nota-x86-n02-p027}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p027-pagina.jpg)
+
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](diagramas/X86-n02-p027-visual-06.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](ilustraciones/X86-n02-p027-visual-03.png)
+
+Direcciones segmentadas
+Segmento
+
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](ilustraciones/X86-n02-p027-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 28 {#nota-x86-n02-p028}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p028-pagina.jpg)
+
+![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](diagramas/X86-n02-p028-visual-08.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](ilustraciones/X86-n02-p028-visual-03.png)
+
+Endianess
+
+Una palabra de memoria es un byte, una palabra del CPU son 2.
+¿C´omo se dispone cuando se guarda en memoria?
+
+El endianess como se almacena en memoria una palabra de la
+arquitectura de tama˜no mayor.
+
+Little endian indica que en la posici´on menor, va el byte
+menos signiﬁcativo.
+
+Big endian indica que en la posici´on menor, va el byte m´as
+signiﬁcativo. (Internet)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 29 {#nota-x86-n02-p029}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p029-pagina.jpg)
+
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](diagramas/X86-n02-p029-visual-11.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](ilustraciones/X86-n02-p029-visual-03.png)
+
+Ejercicio Segmentos
+
+Si ejecutamos el siguiente c´odigo:
+
+Ejemplo
+mov AX, 0x1234
+mov ES:[0x1000], AX
+
+¿Qu´e hay en ES:[0x1001]?
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 30 {#nota-x86-n02-p030}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p030-pagina.jpg)
+
+![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](diagramas/X86-n02-p030-visual-05.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](ilustraciones/X86-n02-p030-visual-03.png)
+
+Introducci´on
+
+La arquitectura Intel provee como herramienta para el programador
+un stack implementado por hardware sobre memoria.
+Este stack es un elemento central en la arquitectura, principalmente
+en el pasaje de par´ametros y la invocaci´on a funciones.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 31 {#nota-x86-n02-p031}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p031-pagina.jpg)
+
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](diagramas/X86-n02-p031-visual-07.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](ilustraciones/X86-n02-p031-visual-03.png)
+
+Funcionamiento
+
+El stack se encuentra implementado en hardware como una pila
+circular en el Stack Segmenta (SS) mediante dos punteros:
+
+Stack Pointer, es el puntero a la ´ultima posici´on ocupada del
+Stack.
+
+Base Pointer, para direccionar en el stack.
+
+Las posiciones del stack siempre ocupan dos bytes,
+independientemente del tama˜no del dato que se inserta.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 32 {#nota-x86-n02-p032}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p032-pagina.jpg)
+
+![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](diagramas/X86-n02-p032-visual-11.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](ilustraciones/X86-n02-p032-visual-03.png)
+
+Instrucciones
+
+Con la instrucci´on PUSH agregaremos datos al stack.
+
+Ejemplo
+PUSH AX; Inserta el contenido del registro AX
+
+; en el tope del stack.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 33 {#nota-x86-n02-p033}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p033-pagina.jpg)
+
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](diagramas/X86-n02-p033-visual-11.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](ilustraciones/X86-n02-p033-visual-03.png)
+
+Instrucciones
+
+Con la instrucci´on POP los retiraremos hacia otra posici´on. El
+destino puede ser un registro u otra posici´on de memoria.
+
+Ejemplo
+POP CX; Carga en CX el contenido en el tope del stack.
+POP ES:[BX]; Carga en la posici´on de memoria ES*16 +BX
+
+; el contenido del tope del stack.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 34 {#nota-x86-n02-p034}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p034-pagina.jpg)
+
+![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](diagramas/X86-n02-p034-visual-06.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](ilustraciones/X86-n02-p034-visual-03.png)
+
+Ejemplo
+
+![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](ilustraciones/X86-n02-p034-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 35 {#nota-x86-n02-p035}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p035-pagina.jpg)
+
+![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](diagramas/X86-n02-p035-visual-06.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Registros
+Segmentaci´on
+Stack
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](ilustraciones/X86-n02-p035-visual-03.png)
+
+Ejemplo
+
+![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](ilustraciones/X86-n02-p035-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 36 {#nota-x86-n02-p036}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p036-pagina.jpg)
+
+![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](diagramas/X86-n02-p036-visual-10.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Set de instrucciones
+Formato de Instrucci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](ilustraciones/X86-n02-p036-visual-03.png)
+
+Set de Instrucciones
+
+Intel 8086 es una arquitectura tipo CISC, set de instrucciones
+amplio. Ej: CMPS, MUL
+Instrucciones con accesos a memoria impl´ıcitos, duraci´on variable y
+de largo variable.
+Provee instrucciones:
+
+Aritm´eticas (ADD, SUB, INC)
+
+L´ogicas (AND, OR, XOR)
+
+Control (JMP, JZ)
+
+Transferencia de datos (MOV, IN, OUT, PUSH, POP)
+
+Conﬁguraci´on (STI, CLI)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 37 {#nota-x86-n02-p037}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p037-pagina.jpg)
+
+![Recurso de la Nota, página PDF 37; pie pendiente de cotejo](diagramas/X86-n02-p037-visual-09.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Set de instrucciones
+Formato de Instrucci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 37; pie pendiente de cotejo](ilustraciones/X86-n02-p037-visual-03.png)
+
+Caracter´ısticas b´asicas
+
+Provee instrucciones:
+
+Codiﬁcadas en largo variable (1 a 6 bytes).
+
+Aceptan (a lo sumo) 2 operandos.
+
+M´aximo 1 operando puede ser memoria.
+
+Su formato nemot´ecnico es INSTR op1, op2
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 38 {#nota-x86-n02-p038}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p038-pagina.jpg)
+
+![Recurso de la Nota, página PDF 38; pie pendiente de cotejo](diagramas/X86-n02-p038-visual-10.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Set de instrucciones
+Formato de Instrucci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 38; pie pendiente de cotejo](ilustraciones/X86-n02-p038-visual-03.png)
+
+Modos de direccionamiento
+
+Inmediato - mov AX, 2
+
+Directo a Registro - mov AX, 2
+
+Directo a Memoria - mov AX, ES:[0x200]
+
+Indirecto por registro - mov AX, ES:[BX]
+
+Indizado - mov AX, ES:[BX+SI]
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 39 {#nota-x86-n02-p039}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p039-pagina.jpg)
+
+![Recurso de la Nota, página PDF 39; pie pendiente de cotejo](diagramas/X86-n02-p039-visual-06.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Set de instrucciones
+Formato de Instrucci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 39; pie pendiente de cotejo](ilustraciones/X86-n02-p039-visual-03.png)
+
+Codiﬁcaci´on
+
+![Recurso de la Nota, página PDF 39; pie pendiente de cotejo](ilustraciones/X86-n02-p039-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 40 {#nota-x86-n02-p040}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p040-pagina.jpg)
+
+![Recurso de la Nota, página PDF 40; pie pendiente de cotejo](diagramas/X86-n02-p040-visual-10.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 40; pie pendiente de cotejo](ilustraciones/X86-n02-p040-visual-03.png)
+
+Introducci´on
+
+Veremos una versi´on b´asica de assembler Intel 8086.
+Un programa escrito en assembler 8086 se compone de:
+
+Comentarios
+
+Constantes
+
+Instrucciones
+
+Etiquetas
+
+Directivas
+
+Con esto, el ensamblador generar´a el bitcode necesario.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 41 {#nota-x86-n02-p041}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p041-pagina.jpg)
+
+![Recurso de la Nota, página PDF 41; pie pendiente de cotejo](diagramas/X86-n02-p041-visual-11.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 41; pie pendiente de cotejo](ilustraciones/X86-n02-p041-visual-03.png)
+
+Comentarios
+
+Todo lo que se encuentre luego de un car´acter ; se toma como un
+comentario.
+
+Ejemplo
+ADD AX, BX ; Esto es un comentario
+; Esto tambi´en es un comentario
+; MOV CX, AX esto no es una instrucci´on
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 42 {#nota-x86-n02-p042}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p042-pagina.jpg)
+
+![Recurso de la Nota, página PDF 42; pie pendiente de cotejo](diagramas/X86-n02-p042-visual-15.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 42; pie pendiente de cotejo](ilustraciones/X86-n02-p042-visual-03.png)
+
+Constantes
+
+Utilizado para indicar datos constantes y datos iniciales.
+
+Binarios, octales y hexadecimales
+
+001101b
+664o
+FE53h o 0xFE53
+Enteros
+
+23
+-120
+Strings
+
+‘‘c’’
+‘‘Hola mundo!’’
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 43 {#nota-x86-n02-p043}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p043-pagina.jpg)
+
+![Recurso de la Nota, página PDF 43; pie pendiente de cotejo](diagramas/X86-n02-p043-visual-05.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 43; pie pendiente de cotejo](ilustraciones/X86-n02-p043-visual-03.png)
+
+Instrucciones
+
+Las instrucciones se escribir´an una a continuaci´on de la otra, el
+ensamblador las traducir´a a bytes y concatenar´a en memoria de la
+misma forma.
+Cada instrucci´on tiene un largo variable, por lo que no es f´acil
+saber cuanto ocupa un programa o una instrucci´on en memoria.
+Lista fundamental en la cartilla del curso (disponible en ex´amenes
+y pruebas).
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 44 {#nota-x86-n02-p044}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p044-pagina.jpg)
+
+![Recurso de la Nota, página PDF 44; pie pendiente de cotejo](diagramas/X86-n02-p044-visual-06.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 44; pie pendiente de cotejo](ilustraciones/X86-n02-p044-visual-03.png)
+
+Instrucciones
+ADD en la notas
+
+![Recurso de la Nota, página PDF 44; pie pendiente de cotejo](ilustraciones/X86-n02-p044-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 45 {#nota-x86-n02-p045}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p045-pagina.jpg)
+
+![Recurso de la Nota, página PDF 45; pie pendiente de cotejo](diagramas/X86-n02-p045-visual-05.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 45; pie pendiente de cotejo](ilustraciones/X86-n02-p045-visual-03.png)
+
+Etiquetas
+
+Utilizado para tener referencias accesibles a diferentes posiciones
+de memoria de datos o c´odigo.
+Referencia la primera posici´on del dato o instrucci´on a
+continuaci´on.
+Pueden estar formadas por letras y n´umeros.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 46 {#nota-x86-n02-p046}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p046-pagina.jpg)
+
+![Recurso de la Nota, página PDF 46; pie pendiente de cotejo](diagramas/X86-n02-p046-visual-06.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 46; pie pendiente de cotejo](ilustraciones/X86-n02-p046-visual-03.png)
+
+Etiquetas
+
+![Recurso de la Nota, página PDF 46; pie pendiente de cotejo](ilustraciones/X86-n02-p046-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 47 {#nota-x86-n02-p047}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p047-pagina.jpg)
+
+![Recurso de la Nota, página PDF 47; pie pendiente de cotejo](diagramas/X86-n02-p047-visual-08.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 47; pie pendiente de cotejo](ilustraciones/X86-n02-p047-visual-03.png)
+
+Directivas
+
+Utilizado para indicar datos constantes y datos iniciales.
+
+EQU
+
+DB, DW, DDW, DUP
+
+PROC y ENDP
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 48 {#nota-x86-n02-p048}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p048-pagina.jpg)
+
+![Recurso de la Nota, página PDF 48; pie pendiente de cotejo](diagramas/X86-n02-p048-visual-11.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 48; pie pendiente de cotejo](ilustraciones/X86-n02-p048-visual-03.png)
+
+EQU
+
+EQU se utiliza para deﬁnir constantes y atajos para programar.
+
+Ejemplo
+max_posiciones EQU 8
+tam_arreglo EQU max_posiciones * 4
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 49 {#nota-x86-n02-p049}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p049-pagina.jpg)
+
+![Recurso de la Nota, página PDF 49; pie pendiente de cotejo](diagramas/X86-n02-p049-visual-11.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 49; pie pendiente de cotejo](ilustraciones/X86-n02-p049-visual-03.png)
+
+DB, DW, DDW
+
+DB, DW y DDW se utilizan para declarar datos inicializados. Byte,
+Word y Double Word respectivamente.
+
+Ejemplo
+db 0x93 ; un byte con valor 0x93
+db 0x94,0x95,0x96,0x97 ; cuatro bytes consecutivos
+db ’q’ ; un byte con el valor ascii de q
+dw 0x5A0 ; 0xA0 0x05
+dw ’abc’ ; 4 bytes con 0x61 0x62 0x63 0x00
+ddw 0x12345678 ; ocho bytes 0x78 0x56 0x34 0x12
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 50 {#nota-x86-n02-p050}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p050-pagina.jpg)
+
+![Recurso de la Nota, página PDF 50; pie pendiente de cotejo](diagramas/X86-n02-p050-visual-11.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 50; pie pendiente de cotejo](ilustraciones/X86-n02-p050-visual-03.png)
+
+DUP
+
+DUP permite repetir declaraciones.
+
+Ejemplo
+db 5 dup(0x93) ; 5 bytes con valor 0x93
+dw 3 dup(0x5A0) ; 6 bytes 0xA0 0x05 0xA0 0x05 0xA0 0x05
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 51 {#nota-x86-n02-p051}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p051-pagina.jpg)
+
+![Recurso de la Nota, página PDF 51; pie pendiente de cotejo](diagramas/X86-n02-p051-visual-11.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 51; pie pendiente de cotejo](ilustraciones/X86-n02-p051-visual-03.png)
+
+PROC y ENDP
+
+Marcan el principio y ﬁn de procedimientos.
+Para deﬁnir un procedimiento
+
+Ejemplo
+nombreProc PROC
+
+ADD AX, ...
+...
+nombreProc ENDP
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 52 {#nota-x86-n02-p052}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p052-pagina.jpg)
+
+![Recurso de la Nota, página PDF 52; pie pendiente de cotejo](diagramas/X86-n02-p052-visual-05.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 52; pie pendiente de cotejo](ilustraciones/X86-n02-p052-visual-03.png)
+
+Ejemplo 1
+
+Intercambiar el contenido de AX y BX.
+
+intercambiar PROC
+
+push AX
+mov AX, BX
+pop BX
+ret
+intercambiar ENDP
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 53 {#nota-x86-n02-p053}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p053-pagina.jpg)
+
+![Recurso de la Nota, página PDF 53; pie pendiente de cotejo](diagramas/X86-n02-p053-visual-05.png)
+
+Lenguaje ensamblador
+
+Generalidades
+Constantes, instrucciones y etiquetas
+Directivas
+Ejemplos
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 53; pie pendiente de cotejo](ilustraciones/X86-n02-p053-visual-03.png)
+
+Ejemplo 2
+
+Calcular la suma de una posici´on en memoria con AX y guardar en
+otra.
+
+; En DS
+
+push AX
+add AX, [BX]
+mov BX, resultadoMem
+mov [BX], AX
+pop AX
+ret
+sumaMem ENDP
+
+operandoMem dw ...
+resultadoMem dw 0
+
+; En CS
+sumaMem PROC
+
+; Cargo dir en BX
+mov BX, operandoMem
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 54 {#nota-x86-n02-p054}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p054-pagina.jpg)
+
+![Recurso de la Nota, página PDF 54; pie pendiente de cotejo](diagramas/X86-n02-p054-visual-05.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Introducci´on
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 54; pie pendiente de cotejo](ilustraciones/X86-n02-p054-visual-03.png)
+
+Para implementar algoritmos, precisamos controlar el ﬂujo de
+nuestro programa.
+La siguiente instrucci´on a ejecutar por el CPU puede que no sea la
+que est´a a continuaci´on.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 55 {#nota-x86-n02-p055}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p055-pagina.jpg)
+
+![Recurso de la Nota, página PDF 55; pie pendiente de cotejo](diagramas/X86-n02-p055-visual-05.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Introducci´on
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 55; pie pendiente de cotejo](ilustraciones/X86-n02-p055-visual-03.png)
+
+Para esto, contamos en assembler con las instrucciones de salto.
+Mediante su combinaci´on y estructurando el c´odigo
+adecuadamente, lograremos compilar estructuras de control de alto
+nivel.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 56 {#nota-x86-n02-p056}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p056-pagina.jpg)
+
+![Recurso de la Nota, página PDF 56; pie pendiente de cotejo](diagramas/X86-n02-p056-visual-05.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+CMP
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 56; pie pendiente de cotejo](ilustraciones/X86-n02-p056-visual-03.png)
+
+La instrucci´on CMP es ´util (aunque no indispensable) para compilar
+estructuras de control.
+Nos permite comparar dos operandos, sin necesidad de almacenar
+el resultado aunque si modiﬁcando las ﬂags.
+Realiza una resta entre los operandos y descarta el resultado.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 57 {#nota-x86-n02-p057}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p057-pagina.jpg)
+
+![Recurso de la Nota, página PDF 57; pie pendiente de cotejo](diagramas/X86-n02-p057-visual-07.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Jumps
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 57; pie pendiente de cotejo](ilustraciones/X86-n02-p057-visual-03.png)
+
+Las instrucciones de salto (jumps) son imprescindibles para
+compilar estructuras de control.
+T´ıpicamente:
+
+Si estamos frente a una bifurcaci´on, tomaremos un salto hacia
+delante en el c´odigo.
+
+Si estamos frente al ﬁnal de un bucle, tomaremos un salto
+hacia atr´as en el c´odigo.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 58 {#nota-x86-n02-p058}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p058-pagina.jpg)
+
+![Recurso de la Nota, página PDF 58; pie pendiente de cotejo](diagramas/X86-n02-p058-visual-13.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Jumps
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 58; pie pendiente de cotejo](ilustraciones/X86-n02-p058-visual-03.png)
+
+Las instrucciones de salto (jumps) pueden ser condicionales o
+incondicionales:
+
+El salto incondicional (JMP) se toma siempre.
+Los saltos condicionales se toman de acuerdo al valor de una
+condici´on, las cuales se calculan de acuerdo al valor de las
+ﬂags.
+
+JZ - Jump If Zero
+JNZ - Jump If Not Zero
+JA - Jump If Above (Sin signo)
+JG - Jump If Great (Con signo)
+JNLE - Jump If Not Less or Equal (Con signo)
+. . .
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 59 {#nota-x86-n02-p059}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p059-pagina.jpg)
+
+![Recurso de la Nota, página PDF 59; pie pendiente de cotejo](diagramas/X86-n02-p059-visual-06.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+IF
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 59; pie pendiente de cotejo](ilustraciones/X86-n02-p059-visual-03.png)
+
+¿C´omo es una estructura IF?
+
+![Recurso de la Nota, página PDF 59; pie pendiente de cotejo](ilustraciones/X86-n02-p059-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 60 {#nota-x86-n02-p060}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p060-pagina.jpg)
+
+![Recurso de la Nota, página PDF 60; pie pendiente de cotejo](diagramas/X86-n02-p060-visual-06.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Alto Nivel
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 60; pie pendiente de cotejo](ilustraciones/X86-n02-p060-visual-03.png)
+
+En alto nivel, ´unicamente si la condici´on es verdadera ejecutaremos
+un cierto bloque de c´odigo.
+
+![Recurso de la Nota, página PDF 60; pie pendiente de cotejo](ilustraciones/X86-n02-p060-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 61 {#nota-x86-n02-p061}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p061-pagina.jpg)
+
+![Recurso de la Nota, página PDF 61; pie pendiente de cotejo](diagramas/X86-n02-p061-visual-06.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Ensamblador
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 61; pie pendiente de cotejo](ilustraciones/X86-n02-p061-visual-03.png)
+
+En ensamblador, si la condici´on no es cierta, nos saltearemos un
+cierto bloque de c´odigo.
+
+![Recurso de la Nota, página PDF 61; pie pendiente de cotejo](ilustraciones/X86-n02-p061-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 62 {#nota-x86-n02-p062}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p062-pagina.jpg)
+
+![Recurso de la Nota, página PDF 62; pie pendiente de cotejo](diagramas/X86-n02-p062-visual-05.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Ejemplo
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 62; pie pendiente de cotejo](ilustraciones/X86-n02-p062-visual-03.png)
+
+Ejercicio:
+Implementar una funci´on que reciba en AX un n´umero y devuelva
+en DX 1 si es m´ultiplo de 4 o 0 en caso contrario
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 63 {#nota-x86-n02-p063}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p063-pagina.jpg)
+
+![Recurso de la Nota, página PDF 63; pie pendiente de cotejo](diagramas/X86-n02-p063-visual-06.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+IF-ELSE
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 63; pie pendiente de cotejo](ilustraciones/X86-n02-p063-visual-03.png)
+
+¿C´omo es una estructura IF-ELSE?
+
+![Recurso de la Nota, página PDF 63; pie pendiente de cotejo](ilustraciones/X86-n02-p063-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 64 {#nota-x86-n02-p064}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p064-pagina.jpg)
+
+![Recurso de la Nota, página PDF 64; pie pendiente de cotejo](diagramas/X86-n02-p064-visual-06.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Alto Nivel
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 64; pie pendiente de cotejo](ilustraciones/X86-n02-p064-visual-03.png)
+
+En alto nivel, si una condici´on es verdadera se ejecutar´a un cierto
+bloque de c´odigo. Si no, se ejecutar´a otro bloque de c´odigo.
+
+![Recurso de la Nota, página PDF 64; pie pendiente de cotejo](ilustraciones/X86-n02-p064-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 65 {#nota-x86-n02-p065}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p065-pagina.jpg)
+
+![Recurso de la Nota, página PDF 65; pie pendiente de cotejo](diagramas/X86-n02-p065-visual-06.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Ensamblador
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 65; pie pendiente de cotejo](ilustraciones/X86-n02-p065-visual-03.png)
+
+![Recurso de la Nota, página PDF 65; pie pendiente de cotejo](ilustraciones/X86-n02-p065-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 66 {#nota-x86-n02-p066}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p066-pagina.jpg)
+
+![Recurso de la Nota, página PDF 66; pie pendiente de cotejo](diagramas/X86-n02-p066-visual-05.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Ejemplo
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 66; pie pendiente de cotejo](ilustraciones/X86-n02-p066-visual-03.png)
+
+Ejercicio:
+Implementar una funci´on que reciba en AX una letra y devuelva en
+DX 1 si es anterior a la ’Z’.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 67 {#nota-x86-n02-p067}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p067-pagina.jpg)
+
+![Recurso de la Nota, página PDF 67; pie pendiente de cotejo](diagramas/X86-n02-p067-visual-06.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+WHILE
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 67; pie pendiente de cotejo](ilustraciones/X86-n02-p067-visual-03.png)
+
+¿C´omo es una estructura WHILE?
+
+![Recurso de la Nota, página PDF 67; pie pendiente de cotejo](ilustraciones/X86-n02-p067-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 68 {#nota-x86-n02-p068}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p068-pagina.jpg)
+
+![Recurso de la Nota, página PDF 68; pie pendiente de cotejo](diagramas/X86-n02-p068-visual-06.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Alto Nivel
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 68; pie pendiente de cotejo](ilustraciones/X86-n02-p068-visual-03.png)
+
+En alto nivel, si una condici´on es verdadera se ejecutar´a un cierto
+bloque de c´odigo. Al terminar, volver´a a evaluarse la condici´on.
+Siempre que sea falsa, no se ejecutar´a el bloque de c´odigo y se
+seguir´a a continuaci´on.
+
+![Recurso de la Nota, página PDF 68; pie pendiente de cotejo](ilustraciones/X86-n02-p068-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 69 {#nota-x86-n02-p069}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p069-pagina.jpg)
+
+![Recurso de la Nota, página PDF 69; pie pendiente de cotejo](diagramas/X86-n02-p069-visual-06.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Ensamblador
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 69; pie pendiente de cotejo](ilustraciones/X86-n02-p069-visual-03.png)
+
+![Recurso de la Nota, página PDF 69; pie pendiente de cotejo](ilustraciones/X86-n02-p069-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 70 {#nota-x86-n02-p070}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p070-pagina.jpg)
+
+![Recurso de la Nota, página PDF 70; pie pendiente de cotejo](diagramas/X86-n02-p070-visual-06.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Anidado
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 70; pie pendiente de cotejo](ilustraciones/X86-n02-p070-visual-03.png)
+
+Es posible anidar estructuras de control.
+
+![Recurso de la Nota, página PDF 70; pie pendiente de cotejo](ilustraciones/X86-n02-p070-visual-05.png)
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 71 {#nota-x86-n02-p071}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p071-pagina.jpg)
+
+![Recurso de la Nota, página PDF 71; pie pendiente de cotejo](diagramas/X86-n02-p071-visual-05.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Claridad del c´odigo
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 71; pie pendiente de cotejo](ilustraciones/X86-n02-p071-visual-03.png)
+
+Es importante mantener el c´odigo claro mientras se realiza en
+papel.
+Es f´acil perderse y confundir saltos, olvidarse etiquetas, etc. . .
+M´as a´un en un examen.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 72 {#nota-x86-n02-p072}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p072-pagina.jpg)
+
+![Recurso de la Nota, página PDF 72; pie pendiente de cotejo](diagramas/X86-n02-p072-visual-05.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Evitar condiciones complejas
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 72; pie pendiente de cotejo](ilustraciones/X86-n02-p072-visual-03.png)
+
+Al escribir c´odigo de alto nivel, hay que tratar de estar atento a no
+utilizar condiciones extremadamente complejas o de muchos
+t´erminos en las estructuras de control.
+Es f´acil confundirse y perderse. M´as a´un en un examen.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 73 {#nota-x86-n02-p073}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p073-pagina.jpg)
+
+![Recurso de la Nota, página PDF 73; pie pendiente de cotejo](diagramas/X86-n02-p073-visual-05.png)
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+Evitar anidaciones excesivas
+
+Lenguaje ensamblador
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+![Recurso de la Nota, página PDF 73; pie pendiente de cotejo](ilustraciones/X86-n02-p073-visual-03.png)
+
+Al escribir c´odigo de alto nivel, hay que tratar de estar atento a no
+utilizar estructuras de control anidadas en exceso.
+Es f´acil perderse y confundir saltos, olvidarse etiquetas, etc. . .
+M´as a´un en un examen.
+
+Departamento de Arquitectura
+Intel 8086
+
+### Página PDF 74 {#nota-x86-n02-p074}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n02-p074-pagina.jpg)
+
+![Recurso de la Nota, página PDF 74; pie pendiente de cotejo](diagramas/X86-n02-p074-visual-03.png)
+
+Lenguaje ensamblador
+
+Introducci´on
+IF
+IF-ELSE
+While
+Anidado
+Recomendaciones
+
+Introducci´on
+
+Memoria
+Instrucciones
+Assembler 8086
+Estructuras de Control
+
+Preguntas
+
+Departamento de Arquitectura
+Intel 8086
 
 ## Fuente 3: Notas_8086_Parte2_Funciones_y_Datos_2016
 
 Origen: Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte2_Funciones_y_Datos_2016.pdf (blob e66cbc6be3ed9097c0bdf8d3bed4e0b31c177f30).
 
-### Página PDF 1
+### Página PDF 1 {#nota-x86-n03-p001}
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Funciones y Datos en Intel 8086<br>Departamento de Arquitectura1<br>1Instituto de Computaci´on<br>Facultad de Ingenier´ıa<br>Universidad de la Repu´blica<br>Arquitectura de Computadoras, 2016 |  |
-| Departamento de Arquitectura | Funciones 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p001-pagina.jpg)
 
-[Datos CSV](tablas/X86-n03-p001-tabla-01.csv)
+![Recurso de la Nota, página PDF 1; pie pendiente de cotejo](diagramas/X86-n03-p001-visual-08.png)
 
-### Página PDF 2
+Variables
+Tipos de datos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Temas<br>3 Funciones<br>1 Variables<br>Instrucciones y directivas<br>2 Tipos de datos Invocaci´on<br>Tipos at´omicos Contexto de Ejecuci´on<br>Tipos estructurados Pasaje de Par´ametros<br>Tipos compuestos 4 Recursi´on |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Funciones
+Recursi´on
 
-[Datos CSV](tablas/X86-n03-p002-tabla-01.csv)
+Funciones y Datos en Intel 8086
 
-### Página PDF 3
+Departamento de Arquitectura1
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Introducci´on<br>Por definici´on, una variable es un espacio en memoria con un<br>nombre asignado.<br>En alto nivel todos conocemos el concepto de variable. En<br>assembler, esto se mapea a posiciones de memoria con una<br>etiqueta.<br>El tipo de una variable de alto nivel se refleja en el taman˜o que<br>ocupan en memoria.<br>Tampoco hay new o delete, son funciones de alto nivel. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+1Instituto de Computaci´on
+Facultad de Ingenier´ıa
+Universidad de la Rep´ublica
 
-[Datos CSV](tablas/X86-n03-p003-tabla-01.csv)
+Arquitectura de Computadoras, 2016
 
-### Página PDF 4
+Departamento de Arquitectura
+Funciones 8086
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Tipos en memoria |  |
-| Departamento de Arquitectura | Funciones 8086 |
+### Página PDF 2 {#nota-x86-n03-p002}
 
-[Datos CSV](tablas/X86-n03-p004-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p002-pagina.jpg)
 
-### Página PDF 5
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](diagramas/X86-n03-p002-visual-16.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| ¿Co´mo se compila?<br>Las variables siempre tendr´an una posici´on de memoria asignada.<br>En base a su alcance, decidiremos si almacenarla en memoria,<br>stack o un registro. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Variables
+Tipos de datos
 
-[Datos CSV](tablas/X86-n03-p005-tabla-01.csv)
+Funciones
+Recursi´on
+Temas
 
-### Página PDF 6
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](ilustraciones/X86-n03-p002-visual-03.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Alcance<br>Una variable con un alcance (scope) corto, podremos ubicarla<br>u´nicamente en un registro.<br>Una variable global, s´ı o s´ı debe tener un espacio en memoria<br>principal.<br>Veremos m´as sobre esto al ver funciones. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+3
+Funciones
 
-[Datos CSV](tablas/X86-n03-p006-tabla-01.csv)
+1
+Variables
 
-### Página PDF 7
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Programaci´on bajo nivel<br>Impasse<br>Hay ”malas pr´acticas”de programaci´on en alto nivel que son<br>necesarias en bajo nivel.<br>while (true)<br>Variables globales<br>goto/jmp<br>Es importante tener en cuenta la diferencia de herramientas y<br>objetivos! |  |
-| Departamento de Arquitectura | Funciones 8086 |
+2
+Tipos de datos
 
-[Datos CSV](tablas/X86-n03-p007-tabla-01.csv)
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-### Página PDF 8
+4
+Recursi´on
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Introducci´on<br>A pesar de que varios de los conceptos vertidos aqu´ı son de alcance<br>general, nos restringiremos a la arquitectura Intel 8086. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Departamento de Arquitectura
+Funciones 8086
 
-[Datos CSV](tablas/X86-n03-p008-tabla-01.csv)
+### Página PDF 3 {#nota-x86-n03-p003}
 
-### Página PDF 9
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p003-pagina.jpg)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Tipos B´asicos<br>char (1 byte)<br>short y unsigned short (2 bytes) |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/X86-n03-p003-visual-05.png)
 
-[Datos CSV](tablas/X86-n03-p009-tabla-01.csv)
+Variables
+Tipos de datos
 
-### Página PDF 10
+Funciones
+Recursi´on
+Introducci´on
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Punteros<br>Los punteros en Intel 8086 pueden ser:<br>en el mismo segmento (2 bytes para el desplazamiento)<br>en otro segmento (4 bytes, 2 desplazamiento y 2 segmento)<br>Usualmente trabajaremos con punteros en el mismo segemento. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](ilustraciones/X86-n03-p003-visual-03.png)
 
-[Datos CSV](tablas/X86-n03-p010-tabla-01.csv)
+Por deﬁnici´on, una variable es un espacio en memoria con un
+nombre asignado.
+En alto nivel todos conocemos el concepto de variable. En
+assembler, esto se mapea a posiciones de memoria con una
+etiqueta.
+El tipo de una variable de alto nivel se reﬂeja en el tama˜no que
+ocupan en memoria.
+Tampoco hay new o delete, son funciones de alto nivel.
 
-### Página PDF 11
+Departamento de Arquitectura
+Funciones 8086
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Compilar Arreglos<br>Para compilar un arreglo en Intel, disponemos un elemento del<br>arreglo a continuaci´on del otro.<br>Cada elemento del arreglo ocupa lo que ocupa el tipo de datos del<br>arreglo. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+### Página PDF 4 {#nota-x86-n03-p004}
 
-[Datos CSV](tablas/X86-n03-p011-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p004-pagina.jpg)
 
-### Página PDF 12
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](diagramas/X86-n03-p004-visual-06.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Manipular arreglos<br>Sumar 10 elementos de un arreglo de enteros que comienza en<br>[BX]<br>Ejemplo<br>MOV SI, 0 ADD AX, [BX+SI]<br>MOV AX, 0 ADD SI, 2 ; Tama~no elem<br>MOV CX, 0 INC CX ; Posici´on<br>evaluar: JMP evaluar<br>CMP CX, 10 fin: ...<br>JE fin |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Variables
+Tipos de datos
 
-[Datos CSV](tablas/X86-n03-p012-tabla-01.csv)
+Funciones
+Recursi´on
+Tipos en memoria
 
-### Página PDF 13
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](ilustraciones/X86-n03-p004-visual-03.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Arreglo en memoria |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](ilustraciones/X86-n03-p004-visual-05.png)
 
-[Datos CSV](tablas/X86-n03-p013-tabla-01.csv)
+Departamento de Arquitectura
+Funciones 8086
 
-### Página PDF 14
+### Página PDF 5 {#nota-x86-n03-p005}
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Compilar Structs<br>Para compilar un struct en Intel, disponemos un elemento del<br>struct continuaci´on del otro en el orden que son declarados.<br>El struct ocupa la suma de lo que ocupan sus elementos. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p005-pagina.jpg)
 
-[Datos CSV](tablas/X86-n03-p014-tabla-01.csv)
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/X86-n03-p005-visual-05.png)
 
-### Página PDF 15
+Variables
+Tipos de datos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Manipular Structs<br>Acceso a los componentes de un struct ubicado en [BX]<br>struct ejemplo{ ; si BX apunta al incio<br>short x, y; mov AX, [BX] ; x<br>char a, b; mov AX, [BX+2] ; y<br>}; mov AX, [BX+4] ; a<br>// ocupa 6 bytes mov AX, [BX+5] ; b |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Funciones
+Recursi´on
+¿C´omo se compila?
 
-[Datos CSV](tablas/X86-n03-p015-tabla-01.csv)
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](ilustraciones/X86-n03-p005-visual-03.png)
 
-### Página PDF 16
+Las variables siempre tendr´an una posici´on de memoria asignada.
+En base a su alcance, decidiremos si almacenarla en memoria,
+stack o un registro.
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Manipular Structs<br>Acceso a los componentes de un struct ubicado en [BX]<br>struct ejemplo{ ; si BX apunta al incio<br>short x, y; mov AX, [BX] ; x<br>char a, b; mov AX, [BX+2] ; y<br>};<br>// ocupa 6 bytes<br>mov AX, [BX+4] ; a<br>mov AX, [BX+5] ; b |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Departamento de Arquitectura
+Funciones 8086
 
-[Datos CSV](tablas/X86-n03-p016-tabla-01.csv)
+### Página PDF 6 {#nota-x86-n03-p006}
 
-### Página PDF 17
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p006-pagina.jpg)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Struct en memoria |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](diagramas/X86-n03-p006-visual-05.png)
 
-[Datos CSV](tablas/X86-n03-p017-tabla-01.csv)
+Variables
+Tipos de datos
 
-### Página PDF 18
+Funciones
+Recursi´on
+Alcance
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Compilar Tipos Compuestos<br>Nos referimos como tipos compuestos aquellos que utilizan m´as de<br>un tipo estructurado en su definici´on.<br>Para compilarlos, seguiremos las pautas planteadas para cada uno<br>de los tipos, teniendo en cuenta u´nicamente que sus componentes<br>no son tipos b´asicos. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](ilustraciones/X86-n03-p006-visual-03.png)
 
-[Datos CSV](tablas/X86-n03-p018-tabla-01.csv)
+Una variable con un alcance (scope) corto, podremos ubicarla
+´unicamente en un registro.
+Una variable global, s´ı o s´ı debe tener un espacio en memoria
+principal.
+Veremos m´as sobre esto al ver funciones.
 
-### Página PDF 19
+Departamento de Arquitectura
+Funciones 8086
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Manipular Tipos Compuestos<br>Sumar 10 componentes enteros de un arreglo de structs que<br>comienza en [BX]<br>typedef struct{ evaluar:<br>char a; CMP CX, 10<br>short x; JE fin<br>} ejemplo; ADD AX, [BX+SI+1]<br>ejemplo arreglo[10]; ADD SI, 3 ; Tama~no elem<br>INC CX ; Posici´on<br>; arreglo JMP evaluar<br>MOV SI, 0 fin: ...<br>MOV AX, 0<br>MOV CX, 0 |  |
-| Departamento de Arquitectura | Funciones 8086 |
+### Página PDF 7 {#nota-x86-n03-p007}
 
-[Datos CSV](tablas/X86-n03-p019-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p007-pagina.jpg)
 
-### Página PDF 20
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/X86-n03-p007-visual-08.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Tipos ato´micos<br>Tipos estructurados<br>Tipos compuestos |
-| --- | --- |
-| Ejemplo en memoria |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Variables
+Tipos de datos
 
-[Datos CSV](tablas/X86-n03-p020-tabla-01.csv)
+Funciones
+Recursi´on
+Programaci´on bajo nivel
 
-### Página PDF 21
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](ilustraciones/X86-n03-p007-visual-03.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Introducci´on<br>Como la mayor´ıa de las arquitecturas, Intel 8086 incluye un<br>mecanismo para implementar funciones y llamados.<br>Difiere de un flujo condicional en cuanto a que se retorna luego de<br>un llamado. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Impasse
+Hay ”malas pr´acticas”de programaci´on en alto nivel que son
+necesarias en bajo nivel.
 
-[Datos CSV](tablas/X86-n03-p021-tabla-01.csv)
+while (true)
 
-### Página PDF 22
+Variables globales
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Llamado Funciones<br>¿C´omo es la secuencia de pasos en este programa?<br>Ejemplo<br>int sumar(int a, int b){<br>return a+b;<br>}<br>int main(){<br>...<br>int dato = sumar(4,5);<br>...<br>} |  |
-| Departamento de Arquitectura | Funciones 8086 |
+goto/jmp
 
-[Datos CSV](tablas/X86-n03-p022-tabla-01.csv)
+Es importante tener en cuenta la diferencia de herramientas y
+objetivos!
 
-### Página PDF 23
+Departamento de Arquitectura
+Funciones 8086
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Llamado Funciones<br>1 Pasar par´ametros 4 y 5<br>2 Saltar a la funci´on suma<br>3 Ejecutar la funcio´n suma<br>4 Pasar resultado a devolver<br>5 Volver al punto de invocaci´on<br>6 Asignar a dato el resultado<br>7 . . . |  |
-| Departamento de Arquitectura | Funciones 8086 |
+### Página PDF 8 {#nota-x86-n03-p008}
 
-[Datos CSV](tablas/X86-n03-p023-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p008-pagina.jpg)
 
-### Página PDF 24
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/X86-n03-p008-visual-05.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Pasaje de par´ametros<br>Al llamar una funci´on, es posible pasar los par´ametros mediante<br>dos formas:<br>1 Por REGISTRO. Se cargan los par´ametros en registros antes<br>de hacer el llamado.<br>2 Por STACK. Se hace PUSH de los par´ametros antes de hacer<br>el llamado.<br>El retorno del resultado es an´alogo. Veremos esto m´as adelante. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Variables
+Tipos de datos
 
-[Datos CSV](tablas/X86-n03-p024-tabla-01.csv)
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-### Página PDF 25
+Funciones
+Recursi´on
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Stack<br>El mecanismo para el llamado de funciones en Intel es<br>naturalmente el stack.<br>Es la herramienta que provee la arquitectura para guardar el<br>contexto del llamador (en particular, la posici´on actual). |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](ilustraciones/X86-n03-p008-visual-03.png)
 
-[Datos CSV](tablas/X86-n03-p025-tabla-01.csv)
+Introducci´on
 
-### Página PDF 26
+A pesar de que varios de los conceptos vertidos aqu´ı son de alcance
+general, nos restringiremos a la arquitectura Intel 8086.
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Instrucciones<br>Las dos instrucciones para implementar llamados a funciones son:<br>1 CALL: Realiza el llamado.<br>2 RET: Devuelve el control al llamador. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Departamento de Arquitectura
+Funciones 8086
 
-[Datos CSV](tablas/X86-n03-p026-tabla-01.csv)
+### Página PDF 9 {#nota-x86-n03-p009}
 
-### Página PDF 27
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p009-pagina.jpg)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| CALL<br>CALL permite invocar una rutina definida mediante la directiva<br>PROC.<br>Para esto, sencillamente realiza el PUSH de la posici´on actual en la<br>ejecucio´n y salta a la etiqueta.<br>1 PUSH IP<br>2 JMP funcion |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/X86-n03-p009-visual-07.png)
 
-[Datos CSV](tablas/X86-n03-p027-tabla-01.csv)
+Variables
+Tipos de datos
 
-### Página PDF 28
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| CALL FAR<br>Si para invocar la rutina se debe cambiar el valor de CS, el call<br>modifica su comportamiento.<br>Hace PUSH adem´as del IP, del CS.<br>1 PUSH CS<br>2 PUSH IP<br>3 JMP funcion (nuevo CS e IP) |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Funciones
+Recursi´on
 
-[Datos CSV](tablas/X86-n03-p028-tabla-01.csv)
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](ilustraciones/X86-n03-p009-visual-03.png)
 
-### Página PDF 29
+Tipos B´asicos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| RET<br>RET nos permite volver al punto anterior de ejecuci´on.<br>Para esto, toma del tope del stack la direcci´on de retorno y vuelve<br>hacia all´ı.<br>1 POP IP<br>Notar que el RET asume que lo que se encuentra en el tope del<br>stack, es la direcci´on de retorno. Si es otra cosa el sistema tendr´a<br>un comportamiento desconocido.<br>¿Qu´e pasa si hay que retornar de un CALL FAR? |  |
-| Departamento de Arquitectura | Funciones 8086 |
+char (1 byte)
 
-[Datos CSV](tablas/X86-n03-p029-tabla-01.csv)
+short y unsigned short (2 bytes)
 
-### Página PDF 30
+Departamento de Arquitectura
+Funciones 8086
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Ejemplo Invocaci´on<br>Ejemplo<br>int sumar(int a, int b){<br>return a+b;<br>}<br>int main(){<br>...<br>int dato = sumar(4,5);<br>...<br>} |  |
-| Departamento de Arquitectura | Funciones 8086 |
+### Página PDF 10 {#nota-x86-n03-p010}
 
-[Datos CSV](tablas/X86-n03-p030-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p010-pagina.jpg)
 
-### Página PDF 31
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/X86-n03-p010-visual-07.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Compilar funcion<br>Definimos el protocolo de recibir los par´ametros en AX y BX<br>respectivamente, devolviendo el resultado en AX<br>Ejemplo<br>proc SUMAR:<br>add AX, BX<br>ret<br>endproc<br>proc main:<br>...<br>mov AX, 4<br>mov BX, 5<br>call SUMAR<br>; AX es 9 |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Variables
+Tipos de datos
 
-[Datos CSV](tablas/X86-n03-p031-tabla-01.csv)
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-### Página PDF 32
+Funciones
+Recursi´on
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Contexto de Ejecuci´on<br>¿Qu´e es el contexto de ejecuci´on?<br>El contexto de ejecuci´on consiste en el valor de los registros del<br>CPU. Esto incluye los registros de datos as´ı como los registros de<br>estado.<br>Este concepto tambi´en existe en alto nivel y se relaciona con el<br>alcance de una variable. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](ilustraciones/X86-n03-p010-visual-03.png)
 
-[Datos CSV](tablas/X86-n03-p032-tabla-01.csv)
+Punteros
 
-### Página PDF 33
+Los punteros en Intel 8086 pueden ser:
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Alto Nivel<br>Cuando llamamos una funci´on en c´odigo alto nivel, al retornar,<br>nuestras variables valen lo mismo antes y despu´es del llamado.<br>Ejemplo<br>int sumar(int a, int b){<br>// Nada de lo que se haga aqui<br>// modifica previoDato<br>return a+b;<br>}<br>int dato = sumar(4,5);<br>// previoDato == 8<br>return;<br>} |  |
-| Departamento de Arquitectura | Funciones 8086 |
+en el mismo segmento (2 bytes para el desplazamiento)
 
-[Datos CSV](tablas/X86-n03-p033-tabla-01.csv)
+en otro segmento (4 bytes, 2 desplazamiento y 2 segmento)
 
-### Página PDF 34
+Usualmente trabajaremos con punteros en el mismo segemento.
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| ¿Qu´e pasa en bajo nivel?<br>En Intel, al ejecutar una funci´on el valor de los registros (contexto)<br>no se preserva autom´aticamente como en alto nivel. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Departamento de Arquitectura
+Funciones 8086
 
-[Datos CSV](tablas/X86-n03-p034-tabla-01.csv)
+### Página PDF 11 {#nota-x86-n03-p011}
 
-### Página PDF 35
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p011-pagina.jpg)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Bajo nivel<br>Cuando llamamos una funci´on en Intel, al retornar, los registros<br>pueden cambiar.<br>Ejemplo<br>proc SUMAR: proc main:<br>xor CX, CX mov CX, 30<br>add AX, BX mov AX, 4<br>ret mov BX, 5<br>endproc call SUMAR<br>; AX es 9 y CX es 0! |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](diagramas/X86-n03-p011-visual-05.png)
 
-[Datos CSV](tablas/X86-n03-p035-tabla-01.csv)
+Variables
+Tipos de datos
 
-### Página PDF 36
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Firmas de funciones en Intel y pasaje de par´ametros<br>Veremos esto en detalle m´as adelante, pero una funci´on debe<br>especificar como recibe par´ametros, cu´al es su comportamiento<br>respecto al contexto y d´onde devuelve su resultado. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Funciones
+Recursi´on
 
-[Datos CSV](tablas/X86-n03-p036-tabla-01.csv)
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](ilustraciones/X86-n03-p011-visual-03.png)
 
-### Página PDF 37
+Compilar Arreglos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Preservar el contexto<br>En Intel, el mecanismo para preservar el contexto es el stack.<br>Intel preserva el contexto m´ınimo de la funci´on ”padre”, esto es, el<br>punto de ejecuci´on previo a la llamada (a d´onde volver luego).<br>El programador debe preservar manualmente el contexto y<br>restaurarlo, pero es una tarea opcional. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Para compilar un arreglo en Intel, disponemos un elemento del
+arreglo a continuaci´on del otro.
+Cada elemento del arreglo ocupa lo que ocupa el tipo de datos del
+arreglo.
 
-[Datos CSV](tablas/X86-n03-p037-tabla-01.csv)
+Departamento de Arquitectura
+Funciones 8086
 
-### Página PDF 38
+### Página PDF 12 {#nota-x86-n03-p012}
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| C´omo preservar el contexto?<br>En t´erminos generales, el procedimiento es:<br>1 Al comenzar la funci´on, almacenar en el stack el valor de<br>todos los registros que se utilizan.<br>2 Ejecutar el cuerpo de la funci´on<br>3 Restaurar desde el stack en orden inverso los registros.<br>4 Retornar (el tope del stack debe contener el valor del IP<br>anterior!)<br>Existen excepciones, por ejemplo si un registro se utiliza para<br>devolver el resultado (como AX en la suma). |  |
-| Departamento de Arquitectura | Funciones 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p012-pagina.jpg)
 
-[Datos CSV](tablas/X86-n03-p038-tabla-01.csv)
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/X86-n03-p012-visual-11.png)
 
-### Página PDF 39
+Variables
+Tipos de datos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| No preserva contexto<br>Ejemplo<br>proc SUMAR: proc main:<br>xor CX, CX mov CX, 30<br>add DX, DX mov DX, 40<br>add AX, BX mov AX, 4<br>ret mov BX, 5<br>endproc call SUMAR<br>; AX = 9, BX = 5,<br>; CX = 0, DX = 80 |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-[Datos CSV](tablas/X86-n03-p039-tabla-01.csv)
+Funciones
+Recursi´on
 
-### Página PDF 40
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](ilustraciones/X86-n03-p012-visual-03.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Preserva contexto<br>Ejemplo<br>proc SUMAR: proc main:<br>push CX mov CX, 30<br>push DX mov DX, 40<br>xor CX, CX mov AX, 4<br>xor DX, DX mov BX, 5<br>add AX, BX call SUMAR<br>pop DX ; AX = 9, BX = 5,<br>pop CX ; CX = 30, DX = 40<br>ret<br>endproc |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Manipular arreglos
 
-[Datos CSV](tablas/X86-n03-p040-tabla-01.csv)
+Sumar 10 elementos de un arreglo de enteros que comienza en
+[BX]
 
-### Página PDF 41
+Ejemplo
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Introducci´on<br>Como ya se mencion´o, el pasaje de par´ametros y resultados puede<br>hacerse tanto por stack como por registros.<br>Las funciones pueden utilizar simult´aneamente ambos mecanismos. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+MOV SI, 0
+MOV AX, 0
+MOV CX, 0
+evaluar:
 
-[Datos CSV](tablas/X86-n03-p041-tabla-01.csv)
+ADD AX, [BX+SI]
+ADD SI, 2 ; Tama~no elem
+INC CX ; Posici´on
+JMP evaluar
+fin: ...
 
-### Página PDF 42
+CMP CX, 10
+JE fin
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Pasaje por registros<br>Al definir una funci´on, podemos especificar los registros utilizados<br>para el intercambio de informaci´on.<br>Para el caso de sumar del u´ltimo ejemplo anterior:<br>Ejemplo<br>SUMAR es una funcio´n que preserva el contexto, recibe en AX y<br>BX los operandos a sumar y retorna en AX el valor de la suma. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Departamento de Arquitectura
+Funciones 8086
 
-[Datos CSV](tablas/X86-n03-p042-tabla-01.csv)
+### Página PDF 13 {#nota-x86-n03-p013}
 
-### Página PDF 43
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p013-pagina.jpg)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Inconvenientes<br>El pasaje de par´ametros y resultados por registros tiene varios<br>inconvenientes:<br>1 Pocos Registros La cantidad de par´ametros a pasar es muy<br>limitada.<br>2 Liberar registros para resultadoPara retornar resultados, el<br>llamador debe liberar registros. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/X86-n03-p013-visual-06.png)
 
-[Datos CSV](tablas/X86-n03-p043-tabla-01.csv)
+Variables
+Tipos de datos
 
-### Página PDF 44
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Pasaje por stack<br>El mecanismo m´as flexible para el pasaje de par´ametros y retorno<br>de resultados es el stack.<br>El esquema b´asico para el llamado de una funci´on que recibe y<br>devuelve los par´ametros por stack es:<br>1 PUSH de par´ametros Antes de invocar la funci´on, se realiza<br>el push de los par´ametros.<br>2 Invocaci´on La rutina invocada puede o no preservar el<br>contexto.<br>3 Retrono y POP de resultados Al retornar al llamador, en el<br>tope del stack se encuentran los resultados. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Funciones
+Recursi´on
 
-[Datos CSV](tablas/X86-n03-p044-tabla-01.csv)
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](ilustraciones/X86-n03-p013-visual-03.png)
 
-### Página PDF 45
+Arreglo en memoria
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Especificaci´on pasaje por stack<br>Al especificar la firma de la funci´on, en el caso de utilizar el stack<br>para el pasaje de par´ametros se debe especificar la cantidad y el<br>orden de los mismos. Aplica lo mismo para el resultado.<br>Notar que la cantidad de par´ametros y resultados son<br>independientes.<br>Ejemplo<br>DIV-ENTERA es una funci´on que preserva el contexto, recibe en el<br>stack DIVIDENDO y DIVISOR con el u´ltimo en el tope. Devuelve<br>RESTO y COCIENTE con el u´ltimo en el tope. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](ilustraciones/X86-n03-p013-visual-05.png)
 
-[Datos CSV](tablas/X86-n03-p045-tabla-01.csv)
+Departamento de Arquitectura
+Funciones 8086
 
-### Página PDF 46
+### Página PDF 14 {#nota-x86-n03-p014}
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Especificaci´on pasaje por stack<br>Otra manera de expresar lo mismo es abusar un poco la<br>notaci´on. . .<br>Ejemplo<br>push DIVIDENDO ; push op1<br>push DIVISOR ; push op2<br>call DIV ENTERA<br>_<br>pop COCIENTE ; pop res1<br>pop RESTO ; pop res2 |  |
-| Departamento de Arquitectura | Funciones 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p014-pagina.jpg)
 
-[Datos CSV](tablas/X86-n03-p046-tabla-01.csv)
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/X86-n03-p014-visual-05.png)
 
-### Página PDF 47
+Variables
+Tipos de datos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros<br>Al pasar los par´ametros por stack, surge la inc´ognita de c´omo los<br>podemos acceder. Notar que la direcci´on de retorno es lo que la<br>rutina tiene en el tope del stack.<br>Ejemplo<br>... call DIV ENTERA<br>_<br>mov CX, 1705 pop AX ; AX = 284<br>push CX pop BX ; BX = 1<br>mov CX, 6 ...<br>push CX |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-[Datos CSV](tablas/X86-n03-p047-tabla-01.csv)
+Funciones
+Recursi´on
 
-### Página PDF 48
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](ilustraciones/X86-n03-p014-visual-03.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Compilar Structs
 
-[Datos CSV](tablas/X86-n03-p048-tabla-01.csv)
+Para compilar un struct en Intel, disponemos un elemento del
+struct continuaci´on del otro en el orden que son declarados.
+El struct ocupa la suma de lo que ocupan sus elementos.
 
-### Página PDF 49
+Departamento de Arquitectura
+Funciones 8086
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros |  |
-| Departamento de Arquitectura | Funciones 8086 |
+### Página PDF 15 {#nota-x86-n03-p015}
 
-[Datos CSV](tablas/X86-n03-p049-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p015-pagina.jpg)
 
-### Página PDF 50
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n03-p015-visual-05.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros<br>DIV-ENTERA ejecuta su contenido y . . . |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Variables
+Tipos de datos
 
-[Datos CSV](tablas/X86-n03-p050-tabla-01.csv)
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-### Página PDF 51
+Funciones
+Recursi´on
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](ilustraciones/X86-n03-p015-visual-03.png)
 
-[Datos CSV](tablas/X86-n03-p051-tabla-01.csv)
+Manipular Structs
 
-### Página PDF 52
+Acceso a los componentes de un struct ubicado en [BX]
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros con BP<br>Para poder manipular el stack y sus par´ametros, utilizaremos BP.<br>Cargaremos BP con un valor conocido (SP) que nos permita<br>acceder a otras posiciones del stack. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+struct ejemplo{
 
-[Datos CSV](tablas/X86-n03-p052-tabla-01.csv)
+; si BX apunta al incio
 
-### Página PDF 53
+short x, y;
+char a, b;
+};
+// ocupa 6 bytes
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros con BP<br>Ejemplo<br>PROC DIV-ENTERA ; SS:[BP+4] -> Divisor<br>push BP ;respaldo BP ; SS:[BP+6] -> Dividendo<br>mov BP, SP ; BP=SP ...<br>; SS:[BP] -> BP anterior<br>; SS:[BP+2] -> IP retorno<br>_ |  |
-| Departamento de Arquitectura | Funciones 8086 |
+mov AX, [BX] ; x
+mov AX, [BX+2] ; y
+mov AX, [BX+4] ; a
+mov AX, [BX+5] ; b
 
-[Datos CSV](tablas/X86-n03-p053-tabla-01.csv)
+Departamento de Arquitectura
+Funciones 8086
 
-### Página PDF 54
+### Página PDF 16 {#nota-x86-n03-p016}
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros con BP |  |
-| Departamento de Arquitectura | Funciones 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p016-pagina.jpg)
 
-[Datos CSV](tablas/X86-n03-p054-tabla-01.csv)
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/X86-n03-p016-visual-05.png)
 
-### Página PDF 55
+Variables
+Tipos de datos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros con BP<br>Ejemplo<br>PROC DIV-ENTERA ; DX =0x1, AX=0x11C<br>push BP ;respaldo BP mov [BP+6], DX<br>mov BP, SP ; BP=SP mov [BP+4], AX<br>push AX pop CX<br>push DX pop DX<br>push CX pop AX<br>mov DX, 0 pop BP<br>mov AX, [BP+6] ret<br>mov CX, [BP+4] ENDPROC<br>div CX ; ver cartilla |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-[Datos CSV](tablas/X86-n03-p055-tabla-01.csv)
+Funciones
+Recursi´on
 
-### Página PDF 56
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](ilustraciones/X86-n03-p016-visual-03.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros con BP |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Manipular Structs
 
-[Datos CSV](tablas/X86-n03-p056-tabla-01.csv)
+Acceso a los componentes de un struct ubicado en [BX]
 
-### Página PDF 57
+struct ejemplo{
+short x, y;
+char a, b;
+};
+// ocupa 6 bytes
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros con BP |  |
-| Departamento de Arquitectura | Funciones 8086 |
+; si BX apunta al incio
+mov AX, [BX] ; x
+mov AX, [BX+2] ; y
 
-[Datos CSV](tablas/X86-n03-p057-tabla-01.csv)
+mov AX, [BX+4] ; a
+mov AX, [BX+5] ; b
 
-### Página PDF 58
+Departamento de Arquitectura
+Funciones 8086
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Accediendo a los par´ametros con BP |  |
-| Departamento de Arquitectura | Funciones 8086 |
+### Página PDF 17 {#nota-x86-n03-p017}
 
-[Datos CSV](tablas/X86-n03-p058-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p017-pagina.jpg)
 
-### Página PDF 59
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/X86-n03-p017-visual-06.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Ajuste de stack<br>Cuando la cantidad de par´ametros y de resultados son diferentes,<br>es necesario manipular el stack para ajustarlo, de forma tal que al<br>ejecutar RET se encuentre la direcci´on de retorno en el tope del<br>stack y debajo est´en los resultados. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Variables
+Tipos de datos
 
-[Datos CSV](tablas/X86-n03-p059-tabla-01.csv)
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-### Página PDF 60
+Funciones
+Recursi´on
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Ejemplo ajuste stack<br>Veamos un ejemplo con m´as par´ametros que resultados.<br>Ejemplo<br>push MINUENDO ; push op1<br>push SUSTRAENDO ; push op2<br>call RESTA ; preserva contexto<br>pop DIFERENCIA ; pop res1 (op1-op2) |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](ilustraciones/X86-n03-p017-visual-03.png)
 
-[Datos CSV](tablas/X86-n03-p060-tabla-01.csv)
+Struct en memoria
 
-### Página PDF 61
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](ilustraciones/X86-n03-p017-visual-05.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Ejemplo ajuste stack<br>Ejemplo<br>PROC RESTA mov [BP+4], CX; [BP+4] = dir<br>push BP ;respaldo BP pop CX<br>mov BP, SP ; BP=SP pop BP<br>push CX add SP, 2<br>mov CX, [BP+6] ret<br>sub CX, [BP+4] ENDPROC<br>mov [BP+6], CX<br>mov CX, [BP+2]; CX = dir ret |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Departamento de Arquitectura
+Funciones 8086
 
-[Datos CSV](tablas/X86-n03-p061-tabla-01.csv)
+### Página PDF 18 {#nota-x86-n03-p018}
 
-### Página PDF 62
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p018-pagina.jpg)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Ejemplo ajuste stack |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](diagramas/X86-n03-p018-visual-05.png)
 
-[Datos CSV](tablas/X86-n03-p062-tabla-01.csv)
+Variables
+Tipos de datos
 
-### Página PDF 63
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Ejemplo ajuste stack |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Funciones
+Recursi´on
 
-[Datos CSV](tablas/X86-n03-p063-tabla-01.csv)
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](ilustraciones/X86-n03-p018-visual-03.png)
 
-### Página PDF 64
+Compilar Tipos Compuestos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Ejemplo ajuste stack |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Nos referimos como tipos compuestos aquellos que utilizan m´as de
+un tipo estructurado en su deﬁnici´on.
+Para compilarlos, seguiremos las pautas planteadas para cada uno
+de los tipos, teniendo en cuenta ´unicamente que sus componentes
+no son tipos b´asicos.
 
-[Datos CSV](tablas/X86-n03-p064-tabla-01.csv)
+Departamento de Arquitectura
+Funciones 8086
 
-### Página PDF 65
+### Página PDF 19 {#nota-x86-n03-p019}
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Ejemplo ajuste stack |  |
-| Departamento de Arquitectura | Funciones 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p019-pagina.jpg)
 
-[Datos CSV](tablas/X86-n03-p065-tabla-01.csv)
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](diagramas/X86-n03-p019-visual-05.png)
 
-### Página PDF 66
+Variables
+Tipos de datos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on | Instrucciones y directivas<br>Invocacio´n<br>Contexto de Ejecuci´on<br>Pasaje de Par´ametros |
-| --- | --- |
-| Ejemplo ajuste stack<br>En caso de que se tengan m´as resultados que par´ametros se deben<br>reservar posiciones de stack al inicio de la rutina<br>Ver examen Febrero 2016 |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-[Datos CSV](tablas/X86-n03-p066-tabla-01.csv)
+Funciones
+Recursi´on
 
-### Página PDF 67
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](ilustraciones/X86-n03-p019-visual-03.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Introducci´on<br>Un tipo especial de rutinas, son las rutinas recursivas. Nos<br>interesar´a sobre las mismas su comportamiento y su consumo de<br>stack.<br>En particular nos interesa conocer su consumo m´aximo posible de<br>stack. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Manipular Tipos Compuestos
 
-[Datos CSV](tablas/X86-n03-p067-tabla-01.csv)
+Sumar 10 componentes enteros de un arreglo de structs que
+comienza en [BX]
 
-### Página PDF 68
+typedef struct{
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Ejemplo recursi´on<br>Para estudiar las rutinas recursivas, utilizaremos la funci´on factorial<br>como caso de estudio.<br>Ejemplo<br>short factorial(short n){<br>if (n == 0){<br>return 1;<br>}<br>else {<br>return n * factorial (n-1);<br>}<br>} |  |
-| Departamento de Arquitectura | Funciones 8086 |
+evaluar:
+CMP CX, 10
+JE fin
+ADD AX, [BX+SI+1]
+ADD SI, 3 ; Tama~no elem
+INC CX ; Posici´on
+JMP evaluar
+fin: ...
 
-[Datos CSV](tablas/X86-n03-p068-tabla-01.csv)
+char a;
+short x;
+} ejemplo;
+ejemplo arreglo[10];
 
-### Página PDF 69
+; arreglo
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 1<br>Veamos una compilaci´on posible para la funci´on factorial:<br>Ejemplo<br>FACT es una funci´on que recibe en AX un nu´mero positivo mayor<br>o igual a 0 y devuelve en BX su factorial. No preserva registros. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+MOV SI, 0
+MOV AX, 0
+MOV CX, 0
 
-[Datos CSV](tablas/X86-n03-p069-tabla-01.csv)
+Departamento de Arquitectura
+Funciones 8086
 
-### Página PDF 70
+### Página PDF 20 {#nota-x86-n03-p020}
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 1<br>Assembler |  |
-| Departamento de Arquitectura | Funciones 8086 |
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p020-pagina.jpg)
 
-[Datos CSV](tablas/X86-n03-p070-tabla-01.csv)
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/X86-n03-p020-visual-06.png)
 
-### Página PDF 71
+Variables
+Tipos de datos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 1<br>Consumo<br>Planteo de la recurrencia<br>consumo(0) = 2<br>consumo(n) = 2+consumo(n−1)<br>Resolviendo la recurrencia<br>consumo(n) = 2 ∗(n + 1) |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Tipos at´omicos
+Tipos estructurados
+Tipos compuestos
 
-[Datos CSV](tablas/X86-n03-p071-tabla-01.csv)
+Funciones
+Recursi´on
 
-### Página PDF 72
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](ilustraciones/X86-n03-p020-visual-03.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 2<br>Veamos otra compilaci´on posible para la funci´on factorial que<br>utiliza el stack durante la ejecuci´on. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Ejemplo en memoria
 
-[Datos CSV](tablas/X86-n03-p072-tabla-01.csv)
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](ilustraciones/X86-n03-p020-visual-05.png)
 
-### Página PDF 73
+Departamento de Arquitectura
+Funciones 8086
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 2<br>Assembler |  |
-| Departamento de Arquitectura | Funciones 8086 |
+### Página PDF 21 {#nota-x86-n03-p021}
 
-[Datos CSV](tablas/X86-n03-p073-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p021-pagina.jpg)
 
-### Página PDF 74
+![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](diagramas/X86-n03-p021-visual-05.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 2<br>Consumo<br>Planteo de la recurrencia<br>consumo(0) = 2<br>consumo(n) = 4+consumo(n−1)<br>Resolviendo la recurrencia<br>consumo(n) = 4 ∗n + 2 |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Introducci´on
 
-[Datos CSV](tablas/X86-n03-p074-tabla-01.csv)
+Variables
+Tipos de datos
 
-### Página PDF 75
+Funciones
+Recursi´on
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 3<br>Veamos otra compilaci´on posible para la funci´on factorial que<br>utiliza el stack para el pasaje de par´ametros. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](ilustraciones/X86-n03-p021-visual-03.png)
 
-[Datos CSV](tablas/X86-n03-p075-tabla-01.csv)
+Como la mayor´ıa de las arquitecturas, Intel 8086 incluye un
+mecanismo para implementar funciones y llamados.
+Diﬁere de un ﬂujo condicional en cuanto a que se retorna luego de
+un llamado.
 
-### Página PDF 76
+Departamento de Arquitectura
+Funciones 8086
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 3<br>Assembler |  |
-| Departamento de Arquitectura | Funciones 8086 |
+### Página PDF 22 {#nota-x86-n03-p022}
 
-[Datos CSV](tablas/X86-n03-p076-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p022-pagina.jpg)
 
-### Página PDF 77
+![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](diagramas/X86-n03-p022-visual-11.png)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 3<br>Consumo<br>Planteo de la recurrencia<br>consumo(0) = 4<br>consumo(n) = 4+consumo(n−1)<br>Resolviendo la recurrencia<br>consumo(n) = 4 ∗n + 4 |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Llamado Funciones
 
-[Datos CSV](tablas/X86-n03-p077-tabla-01.csv)
+Variables
+Tipos de datos
 
-### Página PDF 78
+Funciones
+Recursi´on
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 4<br>Veamos otra compilaci´on posible para la funci´on factorial que<br>utiliza el stack para el pasaje de par´ametros y preserva el contexto. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](ilustraciones/X86-n03-p022-visual-03.png)
 
-[Datos CSV](tablas/X86-n03-p078-tabla-01.csv)
+¿C´omo es la secuencia de pasos en este programa?
 
-### Página PDF 79
+Ejemplo
+int sumar(int a, int b){
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 4<br>Assembler |  |
-| Departamento de Arquitectura | Funciones 8086 |
+return a+b;
+}
 
-[Datos CSV](tablas/X86-n03-p079-tabla-01.csv)
+int main(){
 
-### Página PDF 80
+...
+int dato = sumar(4,5);
+...
+}
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Factorial - Ejemplo 4<br>Consumo<br>Planteo de la recurrencia<br>consumo(0) = 10<br>consumo(n) =<br>10 + consumo(n −1)<br>Resolviendo la recurrencia<br>consumo(n) = 10 ∗(n + 1) |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Departamento de Arquitectura
+Funciones 8086
 
-[Datos CSV](tablas/X86-n03-p080-tabla-01.csv)
+### Página PDF 23 {#nota-x86-n03-p023}
 
-### Página PDF 81
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p023-pagina.jpg)
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| Repaso<br>1 Tipos de datos. B´asicos, estructurados.<br>2 Funciones. Contexto.<br>3 Pasaje de par´ametros. Ajuste de stack.<br>4 Recursi´on. |  |
-| Departamento de Arquitectura | Funciones 8086 |
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](diagramas/X86-n03-p023-visual-12.png)
 
-[Datos CSV](tablas/X86-n03-p081-tabla-01.csv)
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Llamado Funciones
 
-### Página PDF 82
+Variables
+Tipos de datos
 
-| Variables<br>Tipos de datos<br>Funciones<br>Recursi´on |  |
-| --- | --- |
-| ¿Preguntas? |  |
-| Departamento de Arquitectura | Funciones 8086 |
+Funciones
+Recursi´on
 
-[Datos CSV](tablas/X86-n03-p082-tabla-01.csv)
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](ilustraciones/X86-n03-p023-visual-03.png)
+
+1 Pasar par´ametros 4 y 5
+
+2 Saltar a la funci´on suma
+
+3 Ejecutar la funci´on suma
+
+4 Pasar resultado a devolver
+
+5 Volver al punto de invocaci´on
+
+6 Asignar a dato el resultado
+
+7 . . .
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 24 {#nota-x86-n03-p024}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p024-pagina.jpg)
+
+![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](diagramas/X86-n03-p024-visual-07.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Pasaje de par´ametros
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](ilustraciones/X86-n03-p024-visual-03.png)
+
+Al llamar una funci´on, es posible pasar los par´ametros mediante
+dos formas:
+
+1 Por REGISTRO. Se cargan los par´ametros en registros antes
+de hacer el llamado.
+
+2 Por STACK. Se hace PUSH de los par´ametros antes de hacer
+el llamado.
+
+El retorno del resultado es an´alogo. Veremos esto m´as adelante.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 25 {#nota-x86-n03-p025}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p025-pagina.jpg)
+
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](diagramas/X86-n03-p025-visual-05.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](ilustraciones/X86-n03-p025-visual-03.png)
+
+El mecanismo para el llamado de funciones en Intel es
+naturalmente el stack.
+Es la herramienta que provee la arquitectura para guardar el
+contexto del llamador (en particular, la posici´on actual).
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 26 {#nota-x86-n03-p026}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p026-pagina.jpg)
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](diagramas/X86-n03-p026-visual-07.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Instrucciones
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](ilustraciones/X86-n03-p026-visual-03.png)
+
+Las dos instrucciones para implementar llamados a funciones son:
+
+1 CALL: Realiza el llamado.
+
+2 RET: Devuelve el control al llamador.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 27 {#nota-x86-n03-p027}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p027-pagina.jpg)
+
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](diagramas/X86-n03-p027-visual-07.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+CALL
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](ilustraciones/X86-n03-p027-visual-03.png)
+
+CALL permite invocar una rutina deﬁnida mediante la directiva
+PROC.
+Para esto, sencillamente realiza el PUSH de la posici´on actual en la
+ejecuci´on y salta a la etiqueta.
+
+1 PUSH IP
+
+2 JMP funcion
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 28 {#nota-x86-n03-p028}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p028-pagina.jpg)
+
+![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](diagramas/X86-n03-p028-visual-08.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+CALL FAR
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](ilustraciones/X86-n03-p028-visual-03.png)
+
+Si para invocar la rutina se debe cambiar el valor de CS, el call
+modiﬁca su comportamiento.
+Hace PUSH adem´as del IP, del CS.
+
+1 PUSH CS
+
+2 PUSH IP
+
+3 JMP funcion (nuevo CS e IP)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 29 {#nota-x86-n03-p029}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p029-pagina.jpg)
+
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](diagramas/X86-n03-p029-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+RET
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](ilustraciones/X86-n03-p029-visual-03.png)
+
+RET nos permite volver al punto anterior de ejecuci´on.
+Para esto, toma del tope del stack la direcci´on de retorno y vuelve
+hacia all´ı.
+
+1 POP IP
+
+Notar que el RET asume que lo que se encuentra en el tope del
+stack, es la direcci´on de retorno. Si es otra cosa el sistema tendr´a
+un comportamiento desconocido.
+¿Qu´e pasa si hay que retornar de un CALL FAR?
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 30 {#nota-x86-n03-p030}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p030-pagina.jpg)
+
+![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](diagramas/X86-n03-p030-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Ejemplo Invocaci´on
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](ilustraciones/X86-n03-p030-visual-03.png)
+
+Ejemplo
+int sumar(int a, int b){
+
+return a+b;
+}
+
+int main(){
+
+...
+int dato = sumar(4,5);
+...
+}
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 31 {#nota-x86-n03-p031}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p031-pagina.jpg)
+
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](diagramas/X86-n03-p031-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Compilar funcion
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](ilustraciones/X86-n03-p031-visual-03.png)
+
+Deﬁnimos el protocolo de recibir los par´ametros en AX y BX
+respectivamente, devolviendo el resultado en AX
+
+Ejemplo
+proc SUMAR:
+
+add AX, BX
+ret
+endproc
+
+proc main:
+
+...
+mov AX, 4
+mov BX, 5
+call SUMAR
+; AX es 9
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 32 {#nota-x86-n03-p032}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p032-pagina.jpg)
+
+![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](diagramas/X86-n03-p032-visual-05.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Contexto de Ejecuci´on
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](ilustraciones/X86-n03-p032-visual-03.png)
+
+¿Qu´e es el contexto de ejecuci´on?
+El contexto de ejecuci´on consiste en el valor de los registros del
+CPU. Esto incluye los registros de datos as´ı como los registros de
+estado.
+Este concepto tambi´en existe en alto nivel y se relaciona con el
+alcance de una variable.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 33 {#nota-x86-n03-p033}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p033-pagina.jpg)
+
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](diagramas/X86-n03-p033-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Alto Nivel
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](ilustraciones/X86-n03-p033-visual-03.png)
+
+Cuando llamamos una funci´on en c´odigo alto nivel, al retornar,
+nuestras variables valen lo mismo antes y despu´es del llamado.
+
+Ejemplo
+int sumar(int a, int b){
+
+// Nada de lo que se haga aqui
+// modifica previoDato
+return a+b;
+}
+
+int dato = sumar(4,5);
+// previoDato == 8
+return;
+}
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 34 {#nota-x86-n03-p034}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p034-pagina.jpg)
+
+![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](diagramas/X86-n03-p034-visual-05.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+¿Qu´e pasa en bajo nivel?
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](ilustraciones/X86-n03-p034-visual-03.png)
+
+En Intel, al ejecutar una funci´on el valor de los registros (contexto)
+no se preserva autom´aticamente como en alto nivel.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 35 {#nota-x86-n03-p035}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p035-pagina.jpg)
+
+![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](diagramas/X86-n03-p035-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Bajo nivel
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](ilustraciones/X86-n03-p035-visual-03.png)
+
+Cuando llamamos una funci´on en Intel, al retornar, los registros
+pueden cambiar.
+
+Ejemplo
+
+proc SUMAR:
+
+proc main:
+
+xor CX, CX
+add AX, BX
+ret
+endproc
+
+mov CX, 30
+mov AX, 4
+mov BX, 5
+call SUMAR
+; AX es 9 y CX es 0!
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 36 {#nota-x86-n03-p036}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p036-pagina.jpg)
+
+![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](diagramas/X86-n03-p036-visual-05.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Firmas de funciones en Intel y pasaje de par´ametros
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](ilustraciones/X86-n03-p036-visual-03.png)
+
+Veremos esto en detalle m´as adelante, pero una funci´on debe
+especiﬁcar como recibe par´ametros, cu´al es su comportamiento
+respecto al contexto y d´onde devuelve su resultado.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 37 {#nota-x86-n03-p037}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p037-pagina.jpg)
+
+![Recurso de la Nota, página PDF 37; pie pendiente de cotejo](diagramas/X86-n03-p037-visual-05.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Preservar el contexto
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 37; pie pendiente de cotejo](ilustraciones/X86-n03-p037-visual-03.png)
+
+En Intel, el mecanismo para preservar el contexto es el stack.
+Intel preserva el contexto m´ınimo de la funci´on ”padre”, esto es, el
+punto de ejecuci´on previo a la llamada (a d´onde volver luego).
+El programador debe preservar manualmente el contexto y
+restaurarlo, pero es una tarea opcional.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 38 {#nota-x86-n03-p038}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p038-pagina.jpg)
+
+![Recurso de la Nota, página PDF 38; pie pendiente de cotejo](diagramas/X86-n03-p038-visual-09.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+C´omo preservar el contexto?
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 38; pie pendiente de cotejo](ilustraciones/X86-n03-p038-visual-03.png)
+
+En t´erminos generales, el procedimiento es:
+
+1 Al comenzar la funci´on, almacenar en el stack el valor de
+todos los registros que se utilizan.
+
+2 Ejecutar el cuerpo de la funci´on
+
+3 Restaurar desde el stack en orden inverso los registros.
+
+4 Retornar (el tope del stack debe contener el valor del IP
+anterior!)
+
+Existen excepciones, por ejemplo si un registro se utiliza para
+devolver el resultado (como AX en la suma).
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 39 {#nota-x86-n03-p039}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p039-pagina.jpg)
+
+![Recurso de la Nota, página PDF 39; pie pendiente de cotejo](diagramas/X86-n03-p039-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+No preserva contexto
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 39; pie pendiente de cotejo](ilustraciones/X86-n03-p039-visual-03.png)
+
+Ejemplo
+
+proc SUMAR:
+
+proc main:
+
+xor CX, CX
+add DX, DX
+add AX, BX
+ret
+endproc
+
+mov CX, 30
+mov DX, 40
+mov AX, 4
+mov BX, 5
+call SUMAR
+; AX = 9, BX = 5,
+; CX = 0, DX = 80
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 40 {#nota-x86-n03-p040}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p040-pagina.jpg)
+
+![Recurso de la Nota, página PDF 40; pie pendiente de cotejo](diagramas/X86-n03-p040-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Preserva contexto
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 40; pie pendiente de cotejo](ilustraciones/X86-n03-p040-visual-03.png)
+
+Ejemplo
+
+proc SUMAR:
+
+proc main:
+
+push CX
+push DX
+xor CX, CX
+xor DX, DX
+add AX, BX
+pop DX
+pop CX
+ret
+endproc
+
+mov CX, 30
+mov DX, 40
+mov AX, 4
+mov BX, 5
+call SUMAR
+; AX = 9, BX = 5,
+; CX = 30, DX = 40
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 41 {#nota-x86-n03-p041}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p041-pagina.jpg)
+
+![Recurso de la Nota, página PDF 41; pie pendiente de cotejo](diagramas/X86-n03-p041-visual-05.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Introducci´on
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 41; pie pendiente de cotejo](ilustraciones/X86-n03-p041-visual-03.png)
+
+Como ya se mencion´o, el pasaje de par´ametros y resultados puede
+hacerse tanto por stack como por registros.
+Las funciones pueden utilizar simult´aneamente ambos mecanismos.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 42 {#nota-x86-n03-p042}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p042-pagina.jpg)
+
+![Recurso de la Nota, página PDF 42; pie pendiente de cotejo](diagramas/X86-n03-p042-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Pasaje por registros
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 42; pie pendiente de cotejo](ilustraciones/X86-n03-p042-visual-03.png)
+
+Al deﬁnir una funci´on, podemos especiﬁcar los registros utilizados
+para el intercambio de informaci´on.
+Para el caso de sumar del ´ultimo ejemplo anterior:
+
+Ejemplo
+SUMAR es una funci´on que preserva el contexto, recibe en AX y
+BX los operandos a sumar y retorna en AX el valor de la suma.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 43 {#nota-x86-n03-p043}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p043-pagina.jpg)
+
+![Recurso de la Nota, página PDF 43; pie pendiente de cotejo](diagramas/X86-n03-p043-visual-07.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Inconvenientes
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 43; pie pendiente de cotejo](ilustraciones/X86-n03-p043-visual-03.png)
+
+El pasaje de par´ametros y resultados por registros tiene varios
+inconvenientes:
+
+1 Pocos Registros La cantidad de par´ametros a pasar es muy
+limitada.
+
+2 Liberar registros para resultadoPara retornar resultados, el
+llamador debe liberar registros.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 44 {#nota-x86-n03-p044}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p044-pagina.jpg)
+
+![Recurso de la Nota, página PDF 44; pie pendiente de cotejo](diagramas/X86-n03-p044-visual-08.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Pasaje por stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 44; pie pendiente de cotejo](ilustraciones/X86-n03-p044-visual-03.png)
+
+El mecanismo m´as ﬂexible para el pasaje de par´ametros y retorno
+de resultados es el stack.
+El esquema b´asico para el llamado de una funci´on que recibe y
+devuelve los par´ametros por stack es:
+
+1 PUSH de par´ametros Antes de invocar la funci´on, se realiza
+el push de los par´ametros.
+
+2 Invocaci´on La rutina invocada puede o no preservar el
+contexto.
+
+3 Retrono y POP de resultados Al retornar al llamador, en el
+tope del stack se encuentran los resultados.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 45 {#nota-x86-n03-p045}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p045-pagina.jpg)
+
+![Recurso de la Nota, página PDF 45; pie pendiente de cotejo](diagramas/X86-n03-p045-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Especiﬁcaci´on pasaje por stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 45; pie pendiente de cotejo](ilustraciones/X86-n03-p045-visual-03.png)
+
+Al especiﬁcar la ﬁrma de la funci´on, en el caso de utilizar el stack
+para el pasaje de par´ametros se debe especiﬁcar la cantidad y el
+orden de los mismos. Aplica lo mismo para el resultado.
+Notar que la cantidad de par´ametros y resultados son
+independientes.
+
+Ejemplo
+DIV-ENTERA es una funci´on que preserva el contexto, recibe en el
+stack DIVIDENDO y DIVISOR con el ´ultimo en el tope. Devuelve
+RESTO y COCIENTE con el ´ultimo en el tope.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 46 {#nota-x86-n03-p046}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p046-pagina.jpg)
+
+![Recurso de la Nota, página PDF 46; pie pendiente de cotejo](diagramas/X86-n03-p046-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Especiﬁcaci´on pasaje por stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 46; pie pendiente de cotejo](ilustraciones/X86-n03-p046-visual-03.png)
+
+Otra manera de expresar lo mismo es abusar un poco la
+notaci´on. . .
+
+Ejemplo
+
+push DIVIDENDO ; push op1
+push DIVISOR ; push op2
+call DIV_ENTERA
+pop COCIENTE ; pop res1
+pop RESTO ; pop res2
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 47 {#nota-x86-n03-p047}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p047-pagina.jpg)
+
+![Recurso de la Nota, página PDF 47; pie pendiente de cotejo](diagramas/X86-n03-p047-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 47; pie pendiente de cotejo](ilustraciones/X86-n03-p047-visual-03.png)
+
+Al pasar los par´ametros por stack, surge la inc´ognita de c´omo los
+podemos acceder. Notar que la direcci´on de retorno es lo que la
+rutina tiene en el tope del stack.
+
+Ejemplo
+
+...
+mov CX, 1705
+push CX
+mov CX, 6
+push CX
+
+call DIV_ENTERA
+pop AX ; AX = 284
+pop BX ; BX = 1
+...
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 48 {#nota-x86-n03-p048}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p048-pagina.jpg)
+
+![Recurso de la Nota, página PDF 48; pie pendiente de cotejo](diagramas/X86-n03-p048-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 48; pie pendiente de cotejo](ilustraciones/X86-n03-p048-visual-03.png)
+
+![Recurso de la Nota, página PDF 48; pie pendiente de cotejo](ilustraciones/X86-n03-p048-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 49 {#nota-x86-n03-p049}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p049-pagina.jpg)
+
+![Recurso de la Nota, página PDF 49; pie pendiente de cotejo](diagramas/X86-n03-p049-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 49; pie pendiente de cotejo](ilustraciones/X86-n03-p049-visual-03.png)
+
+![Recurso de la Nota, página PDF 49; pie pendiente de cotejo](ilustraciones/X86-n03-p049-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 50 {#nota-x86-n03-p050}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p050-pagina.jpg)
+
+![Recurso de la Nota, página PDF 50; pie pendiente de cotejo](diagramas/X86-n03-p050-visual-05.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 50; pie pendiente de cotejo](ilustraciones/X86-n03-p050-visual-03.png)
+
+DIV-ENTERA ejecuta su contenido y . . .
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 51 {#nota-x86-n03-p051}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p051-pagina.jpg)
+
+![Recurso de la Nota, página PDF 51; pie pendiente de cotejo](diagramas/X86-n03-p051-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 51; pie pendiente de cotejo](ilustraciones/X86-n03-p051-visual-03.png)
+
+![Recurso de la Nota, página PDF 51; pie pendiente de cotejo](ilustraciones/X86-n03-p051-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 52 {#nota-x86-n03-p052}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p052-pagina.jpg)
+
+![Recurso de la Nota, página PDF 52; pie pendiente de cotejo](diagramas/X86-n03-p052-visual-05.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros con BP
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 52; pie pendiente de cotejo](ilustraciones/X86-n03-p052-visual-03.png)
+
+Para poder manipular el stack y sus par´ametros, utilizaremos BP.
+Cargaremos BP con un valor conocido (SP) que nos permita
+acceder a otras posiciones del stack.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 53 {#nota-x86-n03-p053}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p053-pagina.jpg)
+
+![Recurso de la Nota, página PDF 53; pie pendiente de cotejo](diagramas/X86-n03-p053-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros con BP
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 53; pie pendiente de cotejo](ilustraciones/X86-n03-p053-visual-03.png)
+
+Ejemplo
+
+PROC DIV-ENTERA
+
+; SS:[BP+4] -> Divisor
+; SS:[BP+6] -> Dividendo
+...
+
+push BP ;respaldo BP
+mov BP, SP ; BP=SP
+; SS:[BP] -> BP anterior
+; SS:[BP+2] -> IP_retorno
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 54 {#nota-x86-n03-p054}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p054-pagina.jpg)
+
+![Recurso de la Nota, página PDF 54; pie pendiente de cotejo](diagramas/X86-n03-p054-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros con BP
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 54; pie pendiente de cotejo](ilustraciones/X86-n03-p054-visual-03.png)
+
+![Recurso de la Nota, página PDF 54; pie pendiente de cotejo](ilustraciones/X86-n03-p054-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 55 {#nota-x86-n03-p055}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p055-pagina.jpg)
+
+![Recurso de la Nota, página PDF 55; pie pendiente de cotejo](diagramas/X86-n03-p055-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros con BP
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 55; pie pendiente de cotejo](ilustraciones/X86-n03-p055-visual-03.png)
+
+Ejemplo
+
+PROC DIV-ENTERA
+
+; DX =0x1, AX=0x11C
+mov [BP+6], DX
+mov [BP+4], AX
+pop CX
+pop DX
+pop AX
+pop BP
+ret
+ENDPROC
+
+push BP ;respaldo BP
+mov BP, SP ; BP=SP
+push AX
+push DX
+push CX
+mov DX, 0
+mov AX, [BP+6]
+mov CX, [BP+4]
+div CX ; ver cartilla
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 56 {#nota-x86-n03-p056}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p056-pagina.jpg)
+
+![Recurso de la Nota, página PDF 56; pie pendiente de cotejo](diagramas/X86-n03-p056-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros con BP
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 56; pie pendiente de cotejo](ilustraciones/X86-n03-p056-visual-03.png)
+
+![Recurso de la Nota, página PDF 56; pie pendiente de cotejo](ilustraciones/X86-n03-p056-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 57 {#nota-x86-n03-p057}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p057-pagina.jpg)
+
+![Recurso de la Nota, página PDF 57; pie pendiente de cotejo](diagramas/X86-n03-p057-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros con BP
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 57; pie pendiente de cotejo](ilustraciones/X86-n03-p057-visual-03.png)
+
+![Recurso de la Nota, página PDF 57; pie pendiente de cotejo](ilustraciones/X86-n03-p057-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 58 {#nota-x86-n03-p058}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p058-pagina.jpg)
+
+![Recurso de la Nota, página PDF 58; pie pendiente de cotejo](diagramas/X86-n03-p058-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Accediendo a los par´ametros con BP
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 58; pie pendiente de cotejo](ilustraciones/X86-n03-p058-visual-03.png)
+
+![Recurso de la Nota, página PDF 58; pie pendiente de cotejo](ilustraciones/X86-n03-p058-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 59 {#nota-x86-n03-p059}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p059-pagina.jpg)
+
+![Recurso de la Nota, página PDF 59; pie pendiente de cotejo](diagramas/X86-n03-p059-visual-05.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Ajuste de stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 59; pie pendiente de cotejo](ilustraciones/X86-n03-p059-visual-03.png)
+
+Cuando la cantidad de par´ametros y de resultados son diferentes,
+es necesario manipular el stack para ajustarlo, de forma tal que al
+ejecutar RET se encuentre la direcci´on de retorno en el tope del
+stack y debajo est´en los resultados.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 60 {#nota-x86-n03-p060}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p060-pagina.jpg)
+
+![Recurso de la Nota, página PDF 60; pie pendiente de cotejo](diagramas/X86-n03-p060-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Ejemplo ajuste stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 60; pie pendiente de cotejo](ilustraciones/X86-n03-p060-visual-03.png)
+
+Veamos un ejemplo con m´as par´ametros que resultados.
+
+Ejemplo
+
+push MINUENDO ; push op1
+push SUSTRAENDO ; push op2
+call RESTA ; preserva contexto
+pop DIFERENCIA ; pop res1 (op1-op2)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 61 {#nota-x86-n03-p061}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p061-pagina.jpg)
+
+![Recurso de la Nota, página PDF 61; pie pendiente de cotejo](diagramas/X86-n03-p061-visual-11.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Ejemplo ajuste stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 61; pie pendiente de cotejo](ilustraciones/X86-n03-p061-visual-03.png)
+
+Ejemplo
+
+PROC RESTA
+
+mov [BP+4], CX; [BP+4] = dir
+pop CX
+pop BP
+add SP, 2
+ret
+ENDPROC
+
+push BP ;respaldo BP
+mov BP, SP ; BP=SP
+push CX
+mov CX, [BP+6]
+sub CX, [BP+4]
+mov [BP+6], CX
+mov CX, [BP+2]; CX = dir ret
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 62 {#nota-x86-n03-p062}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p062-pagina.jpg)
+
+![Recurso de la Nota, página PDF 62; pie pendiente de cotejo](diagramas/X86-n03-p062-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Ejemplo ajuste stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 62; pie pendiente de cotejo](ilustraciones/X86-n03-p062-visual-03.png)
+
+![Recurso de la Nota, página PDF 62; pie pendiente de cotejo](ilustraciones/X86-n03-p062-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 63 {#nota-x86-n03-p063}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p063-pagina.jpg)
+
+![Recurso de la Nota, página PDF 63; pie pendiente de cotejo](diagramas/X86-n03-p063-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Ejemplo ajuste stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 63; pie pendiente de cotejo](ilustraciones/X86-n03-p063-visual-03.png)
+
+![Recurso de la Nota, página PDF 63; pie pendiente de cotejo](ilustraciones/X86-n03-p063-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 64 {#nota-x86-n03-p064}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p064-pagina.jpg)
+
+![Recurso de la Nota, página PDF 64; pie pendiente de cotejo](diagramas/X86-n03-p064-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Ejemplo ajuste stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 64; pie pendiente de cotejo](ilustraciones/X86-n03-p064-visual-03.png)
+
+![Recurso de la Nota, página PDF 64; pie pendiente de cotejo](ilustraciones/X86-n03-p064-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 65 {#nota-x86-n03-p065}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p065-pagina.jpg)
+
+![Recurso de la Nota, página PDF 65; pie pendiente de cotejo](diagramas/X86-n03-p065-visual-06.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Ejemplo ajuste stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 65; pie pendiente de cotejo](ilustraciones/X86-n03-p065-visual-03.png)
+
+![Recurso de la Nota, página PDF 65; pie pendiente de cotejo](ilustraciones/X86-n03-p065-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 66 {#nota-x86-n03-p066}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p066-pagina.jpg)
+
+![Recurso de la Nota, página PDF 66; pie pendiente de cotejo](diagramas/X86-n03-p066-visual-05.png)
+
+Instrucciones y directivas
+Invocaci´on
+Contexto de Ejecuci´on
+Pasaje de Par´ametros
+Ejemplo ajuste stack
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+![Recurso de la Nota, página PDF 66; pie pendiente de cotejo](ilustraciones/X86-n03-p066-visual-03.png)
+
+En caso de que se tengan m´as resultados que par´ametros se deben
+reservar posiciones de stack al inicio de la rutina
+Ver examen Febrero 2016
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 67 {#nota-x86-n03-p067}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p067-pagina.jpg)
+
+![Recurso de la Nota, página PDF 67; pie pendiente de cotejo](diagramas/X86-n03-p067-visual-05.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Introducci´on
+
+![Recurso de la Nota, página PDF 67; pie pendiente de cotejo](ilustraciones/X86-n03-p067-visual-03.png)
+
+Un tipo especial de rutinas, son las rutinas recursivas. Nos
+interesar´a sobre las mismas su comportamiento y su consumo de
+stack.
+En particular nos interesa conocer su consumo m´aximo posible de
+stack.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 68 {#nota-x86-n03-p068}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p068-pagina.jpg)
+
+![Recurso de la Nota, página PDF 68; pie pendiente de cotejo](diagramas/X86-n03-p068-visual-11.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Ejemplo recursi´on
+
+![Recurso de la Nota, página PDF 68; pie pendiente de cotejo](ilustraciones/X86-n03-p068-visual-03.png)
+
+Para estudiar las rutinas recursivas, utilizaremos la funci´on factorial
+como caso de estudio.
+
+Ejemplo
+short factorial(short n){
+
+if (n == 0){
+
+return 1;
+}
+else {
+
+return n * factorial (n-1);
+}
+}
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 69 {#nota-x86-n03-p069}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p069-pagina.jpg)
+
+![Recurso de la Nota, página PDF 69; pie pendiente de cotejo](diagramas/X86-n03-p069-visual-11.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 1
+
+![Recurso de la Nota, página PDF 69; pie pendiente de cotejo](ilustraciones/X86-n03-p069-visual-03.png)
+
+Veamos una compilaci´on posible para la funci´on factorial:
+
+Ejemplo
+FACT es una funci´on que recibe en AX un n´umero positivo mayor
+o igual a 0 y devuelve en BX su factorial. No preserva registros.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 70 {#nota-x86-n03-p070}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p070-pagina.jpg)
+
+![Recurso de la Nota, página PDF 70; pie pendiente de cotejo](diagramas/X86-n03-p070-visual-06.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 1
+Assembler
+
+![Recurso de la Nota, página PDF 70; pie pendiente de cotejo](ilustraciones/X86-n03-p070-visual-03.png)
+
+![Recurso de la Nota, página PDF 70; pie pendiente de cotejo](ilustraciones/X86-n03-p070-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 71 {#nota-x86-n03-p071}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p071-pagina.jpg)
+
+![Recurso de la Nota, página PDF 71; pie pendiente de cotejo](diagramas/X86-n03-p071-visual-11.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 1
+Consumo
+
+![Recurso de la Nota, página PDF 71; pie pendiente de cotejo](ilustraciones/X86-n03-p071-visual-03.png)
+
+Planteo de la recurrencia
+
+![Recurso de la Nota, página PDF 71; pie pendiente de cotejo](ilustraciones/X86-n03-p071-visual-10.png)
+
+consumo(0) = 2
+consumo(n) = 2+consumo(n−1)
+Resolviendo la recurrencia
+
+consumo(n) = 2 ∗(n + 1)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 72 {#nota-x86-n03-p072}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p072-pagina.jpg)
+
+![Recurso de la Nota, página PDF 72; pie pendiente de cotejo](diagramas/X86-n03-p072-visual-05.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 2
+
+![Recurso de la Nota, página PDF 72; pie pendiente de cotejo](ilustraciones/X86-n03-p072-visual-03.png)
+
+Veamos otra compilaci´on posible para la funci´on factorial que
+utiliza el stack durante la ejecuci´on.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 73 {#nota-x86-n03-p073}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p073-pagina.jpg)
+
+![Recurso de la Nota, página PDF 73; pie pendiente de cotejo](diagramas/X86-n03-p073-visual-06.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 2
+Assembler
+
+![Recurso de la Nota, página PDF 73; pie pendiente de cotejo](ilustraciones/X86-n03-p073-visual-03.png)
+
+![Recurso de la Nota, página PDF 73; pie pendiente de cotejo](ilustraciones/X86-n03-p073-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 74 {#nota-x86-n03-p074}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p074-pagina.jpg)
+
+![Recurso de la Nota, página PDF 74; pie pendiente de cotejo](diagramas/X86-n03-p074-visual-11.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 2
+Consumo
+
+![Recurso de la Nota, página PDF 74; pie pendiente de cotejo](ilustraciones/X86-n03-p074-visual-03.png)
+
+Planteo de la recurrencia
+
+![Recurso de la Nota, página PDF 74; pie pendiente de cotejo](ilustraciones/X86-n03-p074-visual-10.png)
+
+consumo(0) = 2
+consumo(n) = 4+consumo(n−1)
+Resolviendo la recurrencia
+
+consumo(n) = 4 ∗n + 2
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 75 {#nota-x86-n03-p075}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p075-pagina.jpg)
+
+![Recurso de la Nota, página PDF 75; pie pendiente de cotejo](diagramas/X86-n03-p075-visual-05.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 3
+
+![Recurso de la Nota, página PDF 75; pie pendiente de cotejo](ilustraciones/X86-n03-p075-visual-03.png)
+
+Veamos otra compilaci´on posible para la funci´on factorial que
+utiliza el stack para el pasaje de par´ametros.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 76 {#nota-x86-n03-p076}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p076-pagina.jpg)
+
+![Recurso de la Nota, página PDF 76; pie pendiente de cotejo](diagramas/X86-n03-p076-visual-06.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 3
+Assembler
+
+![Recurso de la Nota, página PDF 76; pie pendiente de cotejo](ilustraciones/X86-n03-p076-visual-03.png)
+
+![Recurso de la Nota, página PDF 76; pie pendiente de cotejo](ilustraciones/X86-n03-p076-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 77 {#nota-x86-n03-p077}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p077-pagina.jpg)
+
+![Recurso de la Nota, página PDF 77; pie pendiente de cotejo](diagramas/X86-n03-p077-visual-11.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 3
+Consumo
+
+![Recurso de la Nota, página PDF 77; pie pendiente de cotejo](ilustraciones/X86-n03-p077-visual-03.png)
+
+Planteo de la recurrencia
+
+![Recurso de la Nota, página PDF 77; pie pendiente de cotejo](ilustraciones/X86-n03-p077-visual-10.png)
+
+consumo(0) = 4
+consumo(n) = 4+consumo(n−1)
+Resolviendo la recurrencia
+
+consumo(n) = 4 ∗n + 4
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 78 {#nota-x86-n03-p078}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p078-pagina.jpg)
+
+![Recurso de la Nota, página PDF 78; pie pendiente de cotejo](diagramas/X86-n03-p078-visual-05.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 4
+
+![Recurso de la Nota, página PDF 78; pie pendiente de cotejo](ilustraciones/X86-n03-p078-visual-03.png)
+
+Veamos otra compilaci´on posible para la funci´on factorial que
+utiliza el stack para el pasaje de par´ametros y preserva el contexto.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 79 {#nota-x86-n03-p079}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p079-pagina.jpg)
+
+![Recurso de la Nota, página PDF 79; pie pendiente de cotejo](diagramas/X86-n03-p079-visual-06.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 4
+Assembler
+
+![Recurso de la Nota, página PDF 79; pie pendiente de cotejo](ilustraciones/X86-n03-p079-visual-03.png)
+
+![Recurso de la Nota, página PDF 79; pie pendiente de cotejo](ilustraciones/X86-n03-p079-visual-05.png)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 80 {#nota-x86-n03-p080}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p080-pagina.jpg)
+
+![Recurso de la Nota, página PDF 80; pie pendiente de cotejo](diagramas/X86-n03-p080-visual-11.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Factorial - Ejemplo 4
+Consumo
+
+![Recurso de la Nota, página PDF 80; pie pendiente de cotejo](ilustraciones/X86-n03-p080-visual-03.png)
+
+Planteo de la recurrencia
+
+![Recurso de la Nota, página PDF 80; pie pendiente de cotejo](ilustraciones/X86-n03-p080-visual-10.png)
+
+consumo(0) = 10
+consumo(n) =
+10 + consumo(n −1)
+Resolviendo la recurrencia
+
+consumo(n) = 10 ∗(n + 1)
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 81 {#nota-x86-n03-p081}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p081-pagina.jpg)
+
+![Recurso de la Nota, página PDF 81; pie pendiente de cotejo](diagramas/X86-n03-p081-visual-09.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+Repaso
+
+![Recurso de la Nota, página PDF 81; pie pendiente de cotejo](ilustraciones/X86-n03-p081-visual-03.png)
+
+1 Tipos de datos. B´asicos, estructurados.
+
+2 Funciones. Contexto.
+
+3 Pasaje de par´ametros. Ajuste de stack.
+
+4 Recursi´on.
+
+Departamento de Arquitectura
+Funciones 8086
+
+### Página PDF 82 {#nota-x86-n03-p082}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n03-p082-pagina.jpg)
+
+![Recurso de la Nota, página PDF 82; pie pendiente de cotejo](diagramas/X86-n03-p082-visual-03.png)
+
+Variables
+Tipos de datos
+
+Funciones
+Recursi´on
+
+¿Preguntas?
+
+Departamento de Arquitectura
+Funciones 8086
 
 ## Fuente 4: Notas_8086_Parte3_Interrupciones_y_DMA_2017
 
 Origen: Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf (blob 5afa3d01d1d26dc8f22773b3e56fb7baaf27eef8).
 
-### Página PDF 1
+### Página PDF 1 {#nota-x86-n04-p001}
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Interrupciones en 8086<br>Departamento de Arquitectura1<br>1Instituto de Computaci´on<br>Facultad de Ingenier´ıa<br>Universidad de la Repu´blica<br>Arquitectura de Computadoras, 2017 |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p001-pagina.jpg)
 
-[Datos CSV](tablas/X86-n04-p001-tabla-01.csv)
+![Recurso de la Nota, página PDF 1; pie pendiente de cotejo](diagramas/X86-n04-p001-visual-08.png)
 
-### Página PDF 2
+Conociendo m´as del 8086
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Contextualizaci´on<br>Motivaci´on de las interrupciones.<br>Pedido, detecci´on y atenci´on.<br>Controlador de interrupciones.<br>Aspectos generales de 8086.<br>E/S e interrupciones. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Interrupciones en 8086
 
-[Datos CSV](tablas/X86-n04-p002-tabla-01.csv)
+Ejercicio
+Acceso directo a memoria
 
-### Página PDF 3
+Interrupciones en 8086
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Contenido<br>1 Conociendo m´as del 8086<br>2 Interrupciones en 8086<br>Detalles del procesador<br>Aspectos de programaci´on<br>3 Ejercicio<br>4 Acceso directo a memoria |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Departamento de Arquitectura1
 
-[Datos CSV](tablas/X86-n04-p003-tabla-01.csv)
+1Instituto de Computaci´on
+Facultad de Ingenier´ıa
+Universidad de la Rep´ublica
 
-### Página PDF 4
+Arquitectura de Computadoras, 2017
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Construyendo un sistema basado en el 8086/8<br>Los microprocesadores 8086/8 necesitan circuitos extra para<br>construir un sistema.<br>Los buses de datos y direcciones se multiplexan en los mismos<br>pines del procesador. Se necesita l´ogica extra para<br>demultiplexar direcciones y datos, y poder acceder a RAMs y<br>ROMs.<br>Modos de funcionamiento (M´aximo y M´ınimo).<br>El Modo M´aximo el 8086/8 necesita al menos los siguientes<br>circuitos extra: 8288 Bus Controller, 8284A Clock Generator,<br>74HC373s y 74HC245s. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Departamento de Arquitectura
+Ejercicios de interrupciones
 
-[Datos CSV](tablas/X86-n04-p004-tabla-01.csv)
+### Página PDF 2 {#nota-x86-n04-p002}
 
-### Página PDF 5
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p002-pagina.jpg)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Circuitos en modo m´aximo |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](diagramas/X86-n04-p002-visual-10.png)
 
-[Datos CSV](tablas/X86-n04-p005-tabla-01.csv)
+Conociendo m´as del 8086
 
-### Página PDF 6
+Interrupciones en 8086
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Evoluci´on: 80186/80188<br>Set de Instrucciones aumentado<br>Componentes del sistema “on-chip” (SOC)<br>Clock generator<br>Controlador DMA<br>Controlador interrupciones<br>Timer<br>etc. . .<br>No utilizado en PCs<br>Popular en sistemas embebidos |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Ejercicio
+Acceso directo a memoria
+Contextualizaci´on
 
-[Datos CSV](tablas/X86-n04-p006-tabla-01.csv)
+![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](ilustraciones/X86-n04-p002-visual-03.png)
 
-### Página PDF 7
+Motivaci´on de las interrupciones.
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Sen˜al RESET<br>RESET es activa en nivel bajo.<br>Pone al 8086/8 en un estado definido<br>Limpia los registros de flags, segmento, etc.<br>Pone la direcci´on de programa efectiva en 0xFFFF0 (CS =<br>0xF000 e IP = 0xFFF0)<br>Programas en el 8086/8 siempre arrancan en FFFF0H despu´es<br>de un Reset<br>En esta direcci´on deben instalarse las rutinas de inicializaci´on<br>del sistema: en el PC, la ROM BIOS<br>Esta caracter´ıstica se mantiene en las u´ltimas generaciones de<br>procesadores |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Pedido, detecci´on y atenci´on.
 
-[Datos CSV](tablas/X86-n04-p007-tabla-01.csv)
+Controlador de interrupciones.
 
-### Página PDF 8
+Aspectos generales de 8086.
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Direccionamiento de memoria y E/S<br>Los procesadores Intel tienen el espacio de direccionamiento<br>de E/S separado de la memoria principal.<br>Uso de las sen˜ales IOR# y IOW#<br>Se corresponden con instrucciones separadas para acceder la<br>E/S y la memoria<br>MOV AL, [BX] ; acceso a memoria<br>IN AL, 2Ch ; acceso a E/S<br>Algunos procesadores tienen un espacio de direcciones<br>unificado. Los dispositivos de E/S son decodificados en el<br>mapa de memoria principal (“E/S mapeada en memoria”) |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+E/S e interrupciones.
 
-[Datos CSV](tablas/X86-n04-p008-tabla-01.csv)
+Departamento de Arquitectura
+Ejercicios de interrupciones
 
-### Página PDF 9
+### Página PDF 3 {#nota-x86-n04-p003}
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Direccionamiento de memoria y E/S<br>Comparaci´on<br>Ventajas de la E/S mapeada en memoria<br>Dispositivos de E/S accedidos por instrucciones normales - no<br>se necesitan instrucciones separadas<br>Se reduce el taman˜o del set de instrucciones<br>No se necesitan pines especiales (IOR# y IOW#)<br>Ventajas de espacios de direccionamiento separados<br>Todo el mapa de direcciones disponible para memoria<br>La E/S puede usar instrucciones m´as pequen˜as y r´apidas<br>F´acil distinguir accesos de E/S en lenguaje ensamblador<br>Menos hardware para decodificar E/S. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p003-pagina.jpg)
 
-[Datos CSV](tablas/X86-n04-p009-tabla-01.csv)
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/X86-n04-p003-visual-11.png)
 
-### Página PDF 10
+Conociendo m´as del 8086
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Tipos de interrupciones<br>Tipos<br>Hardware: dispositivos de entrada salida<br>Internas: divisi´on entre cero (instrucci´on DIV)<br>Software: llamadas al sistema (instrucci´on INT)<br>No enmascarables.<br>Cada interrupci´on lleva asociado un nu´mero que identifica al<br>servicio que se debe invocar. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Interrupciones en 8086
 
-[Datos CSV](tablas/X86-n04-p010-tabla-01.csv)
+Ejercicio
+Acceso directo a memoria
+Contenido
 
-### Página PDF 11
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](ilustraciones/X86-n04-p003-visual-03.png)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Vector de interrupciones<br>Las localizaciones de memoria 00000H a 003FFH est´an<br>reservadas para el vector de interrupciones.<br>Existen 256 tipos posibles de interrupciones<br>Cada Handler o Rutina de Servicio de Interrupci´on<br>est´a direccionada por un puntero de 4 bytes: 16 bits de<br>segmento y 16 bits de offset<br>Las rutinas y los punteros deben instalarse antes de habilitar<br>las interrupciones<br>Servicios de la BIOS<br>Servicios del Sistema Operativo |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+1
+Conociendo m´as del 8086
 
-[Datos CSV](tablas/X86-n04-p011-tabla-01.csv)
+2
+Interrupciones en 8086
 
-### Página PDF 12
+Detalles del procesador
+Aspectos de programaci´on
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Vector de interrupciones |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+3
+Ejercicio
 
-[Datos CSV](tablas/X86-n04-p012-tabla-01.csv)
+4
+Acceso directo a memoria
 
-### Página PDF 13
+Departamento de Arquitectura
+Ejercicios de interrupciones
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Controlador 8259<br>Un dispositivo genera una sen˜al de interrupci´on<br>Si no hay otra interrupci´on de mayor prioridad ejecut´andose o<br>pendiente, el 8259 env´ıa la sen˜al INTR al 8086<br>Si IF est´a a 1, el 8086 acepta la interrupci´on enviando una<br>sen˜al INTA al 8259<br>El 8259 coloca en el bus de datos el identificador del<br>dispositivo elegido |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+### Página PDF 4 {#nota-x86-n04-p004}
 
-[Datos CSV](tablas/X86-n04-p013-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p004-pagina.jpg)
 
-### Página PDF 14
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](diagramas/X86-n04-p004-visual-09.png)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Interrupciones enmascarables y no enmascarables<br>Las interrupciones pueden enmascararse globalmente usando<br>la bandera Interrupt Enable (IF o I)<br>IF es seteada por la instrucci´on STI y reseteada mediante CLI<br>Interrupciones no enmascarables (Non Maskable<br>Interrupts-NMI) son prioritarias y como su nombre indica NO<br>se pueden enmascarar<br>Uso de la NMI<br>Parity Error<br>Power fail<br>Etc |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Conociendo m´as del 8086
 
-[Datos CSV](tablas/X86-n04-p014-tabla-01.csv)
+Interrupciones en 8086
 
-### Página PDF 15
+Ejercicio
+Acceso directo a memoria
+Construyendo un sistema basado en el 8086/8
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Assembler<br>Operadores<br>Operador offset y seg<br>Formato: oper etiqueta—variable<br>Instrucciones<br>INT<br>CLI y STI<br>IRET |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](ilustraciones/X86-n04-p004-visual-03.png)
 
-[Datos CSV](tablas/X86-n04-p015-tabla-01.csv)
+Los microprocesadores 8086/8 necesitan circuitos extra para
+construir un sistema.
 
-### Página PDF 16
+Los buses de datos y direcciones se multiplexan en los mismos
+pines del procesador. Se necesita l´ogica extra para
+demultiplexar direcciones y datos, y poder acceder a RAMs y
+ROMs.
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Instrucci´on INT |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Modos de funcionamiento (M´aximo y M´ınimo).
 
-[Datos CSV](tablas/X86-n04-p016-tabla-01.csv)
+El Modo M´aximo el 8086/8 necesita al menos los siguientes
+circuitos extra: 8288 Bus Controller, 8284A Clock Generator,
+74HC373s y 74HC245s.
 
-### Página PDF 17
+Departamento de Arquitectura
+Ejercicios de interrupciones
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Instrucci´on CLI |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+### Página PDF 5 {#nota-x86-n04-p005}
 
-[Datos CSV](tablas/X86-n04-p017-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p005-pagina.jpg)
 
-### Página PDF 18
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/X86-n04-p005-visual-06.png)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Instrucci´on IRET |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Conociendo m´as del 8086
 
-[Datos CSV](tablas/X86-n04-p018-tabla-01.csv)
+Interrupciones en 8086
 
-### Página PDF 19
+Ejercicio
+Acceso directo a memoria
+Circuitos en modo m´aximo
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Habilitaci´on de interrupciones<br>Instrucci´on STI<br>IRET<br>Restaura CS:IP desde el stack<br>Restaura el registro de banderas desde el stack<br>¿Qui´en habilita interrupciones? |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](ilustraciones/X86-n04-p005-visual-03.png)
 
-[Datos CSV](tablas/X86-n04-p019-tabla-01.csv)
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](ilustraciones/X86-n04-p005-visual-05.png)
 
-### Página PDF 20
+Departamento de Arquitectura
+Ejercicios de interrupciones
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Instrucci´on IN |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+### Página PDF 6 {#nota-x86-n04-p006}
 
-[Datos CSV](tablas/X86-n04-p020-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p006-pagina.jpg)
 
-### Página PDF 21
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](diagramas/X86-n04-p006-visual-14.png)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Instrucci´on OUT |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Conociendo m´as del 8086
 
-[Datos CSV](tablas/X86-n04-p021-tabla-01.csv)
+Interrupciones en 8086
 
-### Página PDF 22
+Ejercicio
+Acceso directo a memoria
+Evoluci´on: 80186/80188
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Resumen<br>Acciones tomadas por el microprocesador<br>Salva las banderas en el stack<br>Deshabilita interrupciones<br>Salva CS:IP actual en el stack<br>Salta a la rutina de atenci´on requerida<br>Debe tenerse en cuenta que<br>Debo salvar el contexto<br>Cuidado con el stack<br>El vector de interrupciones ocupa desde la direcci´on de<br>memoria absoluta 0 a la 1023.<br>Cada elemento del vector de interrupciones es una direcci´on<br>segmentada que indica donde se encuentra el c´odigo del<br>manejador de la interrupci´on. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](ilustraciones/X86-n04-p006-visual-03.png)
 
-[Datos CSV](tablas/X86-n04-p022-tabla-01.csv)
+Set de Instrucciones aumentado
+Componentes del sistema “on-chip” (SOC)
 
-### Página PDF 23
+Clock generator
+Controlador DMA
+Controlador interrupciones
+Timer
+etc. . .
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria | Detalles del procesador<br>Aspectos de programaci´on |
-| --- | --- |
-| Preservar el contexto<br>8086, stack.<br>SPARC, ventanas. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+No utilizado en PCs
 
-[Datos CSV](tablas/X86-n04-p023-tabla-01.csv)
+Popular en sistemas embebidos
 
-### Página PDF 24
+Departamento de Arquitectura
+Ejercicios de interrupciones
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Realidad<br>Se desea controlar un LED conectado al bit menos<br>significativo del byte de ES s´olo escritura ES LED, de modo<br>que permanezca por siempre un segundo prendido y otro<br>segundo apagado.<br>Notas:<br>El procesador no est´a dedicado a esta aplicaci´on.<br>La interrupci´on de TIMER es la 08h (elemento de ´ındice 8<br>dentro del vector de interrupciones), y se ejecuta 18 veces por<br>segundo. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+### Página PDF 7 {#nota-x86-n04-p007}
 
-[Datos CSV](tablas/X86-n04-p024-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p007-pagina.jpg)
 
-### Página PDF 25
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/X86-n04-p007-visual-12.png)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Alto nivel |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Conociendo m´as del 8086
 
-[Datos CSV](tablas/X86-n04-p025-tabla-01.csv)
+Interrupciones en 8086
 
-### Página PDF 26
+Ejercicio
+Acceso directo a memoria
+Se˜nal RESET
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Assembler |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](ilustraciones/X86-n04-p007-visual-03.png)
 
-[Datos CSV](tablas/X86-n04-p026-tabla-01.csv)
+RESET es activa en nivel bajo.
+Pone al 8086/8 en un estado deﬁnido
 
-### Página PDF 27
+Limpia los registros de ﬂags, segmento, etc.
+Pone la direcci´on de programa efectiva en 0xFFFF0 (CS =
+0xF000 e IP = 0xFFF0)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Controlador de interrupciones<br>8259.<br>Registros:<br>Definir identificadores para cada IRQ.<br>Prioridades.<br>Flanco o nivel. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Programas en el 8086/8 siempre arrancan en FFFF0H despu´es
+de un Reset
 
-[Datos CSV](tablas/X86-n04-p027-tabla-01.csv)
+En esta direcci´on deben instalarse las rutinas de inicializaci´on
+del sistema: en el PC, la ROM BIOS
 
-### Página PDF 28
+Esta caracter´ıstica se mantiene en las ´ultimas generaciones de
+procesadores
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Controlador de interrupciones<br>Alternativas a INT/INTA<br>Mu´ltiples l´ıneas de interrupci´on.<br>Mu´ltiples l´ıneas de interrupci´on codificadas. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Departamento de Arquitectura
+Ejercicios de interrupciones
 
-[Datos CSV](tablas/X86-n04-p028-tabla-01.csv)
+### Página PDF 8 {#nota-x86-n04-p008}
 
-### Página PDF 29
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p008-pagina.jpg)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Identificaci´on por software<br>Programa chequeando estado de cada controlador. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/X86-n04-p008-visual-11.png)
 
-[Datos CSV](tablas/X86-n04-p029-tabla-01.csv)
+Conociendo m´as del 8086
 
-### Página PDF 30
+Interrupciones en 8086
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Determinar el manejador a ejecutar<br>Identificaci´on por software.<br>Identificaci´on por hardware.<br>Vector de direcciones (8086).<br>Vector de instrucciones (Sparc). |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Ejercicio
+Acceso directo a memoria
+Direccionamiento de memoria y E/S
 
-[Datos CSV](tablas/X86-n04-p030-tabla-01.csv)
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](ilustraciones/X86-n04-p008-visual-03.png)
 
-### Página PDF 31
+Los procesadores Intel tienen el espacio de direccionamiento
+de E/S separado de la memoria principal.
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Introducci´on<br>E/S programada y por interrupciones requieren la intervenci´on<br>activa de la CPU<br>Limita la velocidad de transferencia<br>CPU “queda atada” a la E/S<br>Alternativa DMA<br>M´odulo adicional (hardware) en el bus<br>El controlador de DMA “sustituye” a la CPU en tareas de E/S |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Uso de las se˜nales IOR# y IOW#
+Se corresponden con instrucciones separadas para acceder la
+E/S y la memoria
 
-[Datos CSV](tablas/X86-n04-p031-tabla-01.csv)
+MOV AL, [BX] ; acceso a memoria
+IN AL, 2Ch ; acceso a E/S
 
-### Página PDF 32
+Algunos procesadores tienen un espacio de direcciones
+uniﬁcado. Los dispositivos de E/S son decodiﬁcados en el
+mapa de memoria principal (“E/S mapeada en memoria”)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| C´omo funciona el DMA<br>La CPU programa el controlador de DMA:<br>Lectura/Escritura<br>Direcci´on del dispositivo<br>Direcci´on de comienzo del bloque de memoria<br>Cantidad de datos a transferir<br>La CPU hace otra tarea mientras el controlador de DMA se<br>encarga de la transferencia<br>El controlador de DMA interrumpe cuando finaliza<br>“Robo” de ciclos del DMA<br>Por cada palabra transferida, el DMA se aduen˜a del bus<br>No es una interrupci´on (no hay que cambiar de contexto)<br>La CPU queda suspendida si necesita acceder al bus<br>Puede enlentecer la CPU, pero no tanto como si la CPU<br>tuviera que hacer la transferencia |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Departamento de Arquitectura
+Ejercicios de interrupciones
 
-[Datos CSV](tablas/X86-n04-p032-tabla-01.csv)
+### Página PDF 9 {#nota-x86-n04-p009}
 
-### Página PDF 33
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p009-pagina.jpg)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Direct Memory Access |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/X86-n04-p009-visual-14.png)
 
-[Datos CSV](tablas/X86-n04-p033-tabla-01.csv)
+Conociendo m´as del 8086
 
-### Página PDF 34
+Interrupciones en 8086
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Direct Memory Access |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Ejercicio
+Acceso directo a memoria
+Direccionamiento de memoria y E/S
+Comparaci´on
 
-[Datos CSV](tablas/X86-n04-p034-tabla-01.csv)
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](ilustraciones/X86-n04-p009-visual-03.png)
 
-### Página PDF 35
+Ventajas de la E/S mapeada en memoria
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| T´ecnicas para leer un bloque de datos |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Dispositivos de E/S accedidos por instrucciones normales - no
+se necesitan instrucciones separadas
+Se reduce el tama˜no del set de instrucciones
+No se necesitan pines especiales (IOR# y IOW#)
+Ventajas de espacios de direccionamiento separados
 
-[Datos CSV](tablas/X86-n04-p035-tabla-01.csv)
+Todo el mapa de direcciones disponible para memoria
+La E/S puede usar instrucciones m´as peque˜nas y r´apidas
+F´acil distinguir accesos de E/S en lenguaje ensamblador
+Menos hardware para decodiﬁcar E/S.
 
-### Página PDF 36
+Departamento de Arquitectura
+Ejercicios de interrupciones
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Lecturas Recomendadas<br>Departamento de arquitectura.<br>Interrupciones.<br>Notas de te´orico. 2011. |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+### Página PDF 10 {#nota-x86-n04-p010}
 
-[Datos CSV](tablas/X86-n04-p036-tabla-01.csv)
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p010-pagina.jpg)
 
-### Página PDF 37
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/X86-n04-p010-visual-11.png)
 
-| Conociendo m´as del 8086<br>Interrupciones en 8086<br>Ejercicio<br>Acceso directo a memoria |  |
-| --- | --- |
-| Preguntas |  |
-| Departamento de Arquitectura | Ejercicios de interrupciones |
+Conociendo m´as del 8086
 
-[Datos CSV](tablas/X86-n04-p037-tabla-01.csv)
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](ilustraciones/X86-n04-p010-visual-03.png)
+
+Tipos de interrupciones
+
+Tipos
+
+Hardware: dispositivos de entrada salida
+Internas: divisi´on entre cero (instrucci´on DIV)
+Software: llamadas al sistema (instrucci´on INT)
+No enmascarables.
+
+Cada interrupci´on lleva asociado un n´umero que identiﬁca al
+servicio que se debe invocar.
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 11 {#nota-x86-n04-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p011-pagina.jpg)
+
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](diagramas/X86-n04-p011-visual-11.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](ilustraciones/X86-n04-p011-visual-03.png)
+
+Vector de interrupciones
+
+Las localizaciones de memoria 00000H a 003FFH est´an
+reservadas para el vector de interrupciones.
+
+Existen 256 tipos posibles de interrupciones
+
+Cada Handler o Rutina de Servicio de Interrupci´on
+est´a direccionada por un puntero de 4 bytes: 16 bits de
+segmento y 16 bits de oﬀset
+Las rutinas y los punteros deben instalarse antes de habilitar
+las interrupciones
+
+Servicios de la BIOS
+Servicios del Sistema Operativo
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 12 {#nota-x86-n04-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p012-pagina.jpg)
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/X86-n04-p012-visual-06.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](ilustraciones/X86-n04-p012-visual-03.png)
+
+Vector de interrupciones
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](ilustraciones/X86-n04-p012-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 13 {#nota-x86-n04-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p013-pagina.jpg)
+
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/X86-n04-p013-visual-10.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](ilustraciones/X86-n04-p013-visual-03.png)
+
+Controlador 8259
+
+Un dispositivo genera una se˜nal de interrupci´on
+Si no hay otra interrupci´on de mayor prioridad ejecut´andose o
+pendiente, el 8259 env´ıa la se˜nal INTR al 8086
+Si IF est´a a 1, el 8086 acepta la interrupci´on enviando una
+se˜nal INTA al 8259
+El 8259 coloca en el bus de datos el identiﬁcador del
+dispositivo elegido
+
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](ilustraciones/X86-n04-p013-visual-09.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 14 {#nota-x86-n04-p014}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p014-pagina.jpg)
+
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/X86-n04-p014-visual-12.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](ilustraciones/X86-n04-p014-visual-03.png)
+
+Interrupciones enmascarables y no enmascarables
+
+Las interrupciones pueden enmascararse globalmente usando
+la bandera Interrupt Enable (IF o I)
+
+IF es seteada por la instrucci´on STI y reseteada mediante CLI
+
+Interrupciones no enmascarables (Non Maskable
+Interrupts-NMI) son prioritarias y como su nombre indica NO
+se pueden enmascarar
+Uso de la NMI
+
+Parity Error
+Power fail
+Etc
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 15 {#nota-x86-n04-p015}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p015-pagina.jpg)
+
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n04-p015-visual-12.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](ilustraciones/X86-n04-p015-visual-03.png)
+
+Assembler
+
+Operadores
+
+Operador oﬀset y seg
+Formato: oper etiqueta—variable
+Instrucciones
+
+INT
+CLI y STI
+IRET
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 16 {#nota-x86-n04-p016}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p016-pagina.jpg)
+
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/X86-n04-p016-visual-06.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](ilustraciones/X86-n04-p016-visual-03.png)
+
+Instrucci´on INT
+
+![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](ilustraciones/X86-n04-p016-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 17 {#nota-x86-n04-p017}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p017-pagina.jpg)
+
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/X86-n04-p017-visual-06.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](ilustraciones/X86-n04-p017-visual-03.png)
+
+Instrucci´on CLI
+
+![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](ilustraciones/X86-n04-p017-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 18 {#nota-x86-n04-p018}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p018-pagina.jpg)
+
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](diagramas/X86-n04-p018-visual-06.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](ilustraciones/X86-n04-p018-visual-03.png)
+
+Instrucci´on IRET
+
+![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](ilustraciones/X86-n04-p018-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 19 {#nota-x86-n04-p019}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p019-pagina.jpg)
+
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](diagramas/X86-n04-p019-visual-10.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](ilustraciones/X86-n04-p019-visual-03.png)
+
+Habilitaci´on de interrupciones
+
+Instrucci´on STI
+IRET
+
+Restaura CS:IP desde el stack
+Restaura el registro de banderas desde el stack
+
+¿Qui´en habilita interrupciones?
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 20 {#nota-x86-n04-p020}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p020-pagina.jpg)
+
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/X86-n04-p020-visual-06.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](ilustraciones/X86-n04-p020-visual-03.png)
+
+Instrucci´on IN
+
+![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](ilustraciones/X86-n04-p020-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 21 {#nota-x86-n04-p021}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p021-pagina.jpg)
+
+![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](diagramas/X86-n04-p021-visual-06.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](ilustraciones/X86-n04-p021-visual-03.png)
+
+Instrucci´on OUT
+
+![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](ilustraciones/X86-n04-p021-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 22 {#nota-x86-n04-p022}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p022-pagina.jpg)
+
+![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](diagramas/X86-n04-p022-visual-15.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](ilustraciones/X86-n04-p022-visual-03.png)
+
+Resumen
+
+Acciones tomadas por el microprocesador
+
+Salva las banderas en el stack
+Deshabilita interrupciones
+Salva CS:IP actual en el stack
+Salta a la rutina de atenci´on requerida
+Debe tenerse en cuenta que
+
+Debo salvar el contexto
+Cuidado con el stack
+El vector de interrupciones ocupa desde la direcci´on de
+memoria absoluta 0 a la 1023.
+Cada elemento del vector de interrupciones es una direcci´on
+segmentada que indica donde se encuentra el c´odigo del
+manejador de la interrupci´on.
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 23 {#nota-x86-n04-p023}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p023-pagina.jpg)
+
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](diagramas/X86-n04-p023-visual-08.png)
+
+Conociendo m´as del 8086
+
+Detalles del procesador
+Aspectos de programaci´on
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](ilustraciones/X86-n04-p023-visual-03.png)
+
+Preservar el contexto
+
+![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](ilustraciones/X86-n04-p023-visual-07.png)
+
+8086, stack.
+
+SPARC, ventanas.
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 24 {#nota-x86-n04-p024}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p024-pagina.jpg)
+
+![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](diagramas/X86-n04-p024-visual-09.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Realidad
+
+![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](ilustraciones/X86-n04-p024-visual-03.png)
+
+Se desea controlar un LED conectado al bit menos
+signiﬁcativo del byte de ES s´olo escritura ES LED, de modo
+que permanezca por siempre un segundo prendido y otro
+segundo apagado.
+Notas:
+
+El procesador no est´a dedicado a esta aplicaci´on.
+La interrupci´on de TIMER es la 08h (elemento de ´ındice 8
+dentro del vector de interrupciones), y se ejecuta 18 veces por
+segundo.
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 25 {#nota-x86-n04-p025}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p025-pagina.jpg)
+
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](diagramas/X86-n04-p025-visual-06.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Alto nivel
+
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](ilustraciones/X86-n04-p025-visual-03.png)
+
+![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](ilustraciones/X86-n04-p025-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 26 {#nota-x86-n04-p026}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p026-pagina.jpg)
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](diagramas/X86-n04-p026-visual-06.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Assembler
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](ilustraciones/X86-n04-p026-visual-03.png)
+
+![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](ilustraciones/X86-n04-p026-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 27 {#nota-x86-n04-p027}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p027-pagina.jpg)
+
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](diagramas/X86-n04-p027-visual-10.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Controlador de interrupciones
+
+![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](ilustraciones/X86-n04-p027-visual-03.png)
+
+8259.
+Registros:
+
+Deﬁnir identiﬁcadores para cada IRQ.
+Prioridades.
+Flanco o nivel.
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 28 {#nota-x86-n04-p028}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p028-pagina.jpg)
+
+![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](diagramas/X86-n04-p028-visual-07.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Controlador de interrupciones
+Alternativas a INT/INTA
+
+![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](ilustraciones/X86-n04-p028-visual-03.png)
+
+M´ultiples l´ıneas de interrupci´on.
+
+M´ultiples l´ıneas de interrupci´on codiﬁcadas.
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 29 {#nota-x86-n04-p029}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p029-pagina.jpg)
+
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](diagramas/X86-n04-p029-visual-07.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Identiﬁcaci´on por software
+
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](ilustraciones/X86-n04-p029-visual-03.png)
+
+![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](ilustraciones/X86-n04-p029-visual-05.png)
+
+Programa chequeando estado de cada controlador.
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 30 {#nota-x86-n04-p030}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p030-pagina.jpg)
+
+![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](diagramas/X86-n04-p030-visual-09.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Determinar el manejador a ejecutar
+
+![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](ilustraciones/X86-n04-p030-visual-03.png)
+
+Identiﬁcaci´on por software.
+Identiﬁcaci´on por hardware.
+
+Vector de direcciones (8086).
+Vector de instrucciones (Sparc).
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 31 {#nota-x86-n04-p031}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p031-pagina.jpg)
+
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](diagramas/X86-n04-p031-visual-12.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Introducci´on
+
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](ilustraciones/X86-n04-p031-visual-03.png)
+
+E/S programada y por interrupciones requieren la intervenci´on
+activa de la CPU
+
+Limita la velocidad de transferencia
+CPU “queda atada” a la E/S
+Alternativa DMA
+
+M´odulo adicional (hardware) en el bus
+El controlador de DMA “sustituye” a la CPU en tareas de E/S
+
+![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](ilustraciones/X86-n04-p031-visual-11.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 32 {#nota-x86-n04-p032}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p032-pagina.jpg)
+
+![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](diagramas/X86-n04-p032-visual-17.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+C´omo funciona el DMA
+
+![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](ilustraciones/X86-n04-p032-visual-03.png)
+
+La CPU programa el controlador de DMA:
+
+Lectura/Escritura
+Direcci´on del dispositivo
+Direcci´on de comienzo del bloque de memoria
+Cantidad de datos a transferir
+
+La CPU hace otra tarea mientras el controlador de DMA se
+encarga de la transferencia
+
+El controlador de DMA interrumpe cuando ﬁnaliza
+“Robo” de ciclos del DMA
+
+Por cada palabra transferida, el DMA se adue˜na del bus
+No es una interrupci´on (no hay que cambiar de contexto)
+La CPU queda suspendida si necesita acceder al bus
+Puede enlentecer la CPU, pero no tanto como si la CPU
+tuviera que hacer la transferencia
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 33 {#nota-x86-n04-p033}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p033-pagina.jpg)
+
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](diagramas/X86-n04-p033-visual-06.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Direct Memory Access
+
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](ilustraciones/X86-n04-p033-visual-03.png)
+
+![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](ilustraciones/X86-n04-p033-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 34 {#nota-x86-n04-p034}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p034-pagina.jpg)
+
+![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](diagramas/X86-n04-p034-visual-06.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Direct Memory Access
+
+![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](ilustraciones/X86-n04-p034-visual-03.png)
+
+![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](ilustraciones/X86-n04-p034-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 35 {#nota-x86-n04-p035}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p035-pagina.jpg)
+
+![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](diagramas/X86-n04-p035-visual-06.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+T´ecnicas para leer un bloque de datos
+
+![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](ilustraciones/X86-n04-p035-visual-03.png)
+
+![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](ilustraciones/X86-n04-p035-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 36 {#nota-x86-n04-p036}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p036-pagina.jpg)
+
+![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](diagramas/X86-n04-p036-visual-08.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Lecturas Recomendadas
+
+![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](ilustraciones/X86-n04-p036-visual-03.png)
+
+Departamento de arquitectura.
+Interrupciones.
+Notas de te´orico. 2011.
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+### Página PDF 37 {#nota-x86-n04-p037}
+
+[Referencia visual de la página original](verificaciones/paginas/X86-n04-p037-pagina.jpg)
+
+![Recurso de la Nota, página PDF 37; pie pendiente de cotejo](diagramas/X86-n04-p037-visual-03.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+
+Preguntas
+
+Departamento de Arquitectura
+Ejercicios de interrupciones

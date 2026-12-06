@@ -1,14 +1,16 @@
 # Capítulo 09 · Memorias RAM {#cap-09}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_09_Memorias_RAM_2026_v5
 
 Origen: Material_Curso/Temario/06_Memorias/Notas_09_Memorias_RAM_2026_v5.pdf (blob d3bae31ea1be2bc9855441dd9c1b5a8bd3137edc).
 
-### Página PDF 1
+### Página PDF 1 {#nota-09-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-09-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -115,7 +119,9 @@ características de estos dispositivos.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-09-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -146,7 +152,9 @@ Dynamic RAM:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-09-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -182,7 +190,9 @@ independiente:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-09-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -222,7 +232,9 @@ chip de memoria obtenido. En este sentido se dirige el diseño de las DRAM.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-09-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -278,7 +290,9 @@ MSM514100D de OKI Semiconductor):
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-09-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -312,7 +326,9 @@ izquierda y del 14 al 26 a la derecha.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-09-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -391,7 +407,9 @@ Es la memoria dinámica original. Hoy en día ya no se construyen chips DRAM
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-09-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -463,7 +481,9 @@ juicios que inició contra distintos fabricantes de memorias (reclamando que la 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-09-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -532,7 +552,9 @@ Históricamente las variantes disponibles eran:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-09-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -595,7 +617,9 @@ para almacenar la configuración básica del computador.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-09-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p012-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -655,7 +679,9 @@ Existen variantes con distinta cantidad de contactos.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 12
 
-### Página PDF 13
+### Página PDF 13 {#nota-09-n01-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/09-n01-p013-pagina.jpg)
 
 Arquitectura de Computadoras
  

@@ -1,14 +1,16 @@
 # Capítulo 07 · Flip Flops {#cap-07}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_07_Flip_Flops_2026_v5
 
 Origen: Material_Curso/Temario/06_Memorias/Notas_07_Flip_Flops_2026_v5.pdf (blob cd6d43f6baac720e289cc353d41265532aa42211).
 
-### Página PDF 1
+### Página PDF 1 {#nota-07-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/07-n01-p001-pagina.jpg)
 
 Departamento de Arquitectura         Instituto de Computación
 
@@ -24,7 +26,9 @@ Arquitectura de Computadoras
 
 (Versión 5 - 2026)
 
-### Página PDF 2
+### Página PDF 2 {#nota-07-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/07-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -91,7 +95,9 @@ Si se llega a R=S=0 desde R=1 y S=0 resulta que las salidas serán Q=0 y Q'=1, p
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-07-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/07-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -126,6 +132,8 @@ aparición a la entrada de un latch tipo R-S).
 
 La tabla de verdad de este circuito se representa de la siguiente forma:
 
+![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/07-n01-p003-visual-02.png)
+
 | R | S | Q<br>n+1 |
 | --- | --- | --- |
 | 0 | 0 | Q<br>n |
@@ -134,6 +142,22 @@ La tabla de verdad de este circuito se representa de la siguiente forma:
 | 1 | 1 | - |
 
 [Datos CSV](tablas/07-n01-p003-tabla-01.csv)
+
+R
+S
+Qn+1
+0
+0
+Qn
+0
+1
+1
+1
+0
+0
+1
+1
+-
 
 Por su parte el símbolo que se utiliza para representar el bloque de circuito es:
 
@@ -157,7 +181,9 @@ El circuito interno de un flip-flop R-S sincrónico es:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-07-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/07-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -199,7 +225,9 @@ Los símbolos de este flip-flop son:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-07-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/07-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -223,12 +251,21 @@ R=D’=0 y S=D=1.
 
 Esto lleva a que la tabla de verdad de un flip-flop de este tipo es:
 
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/07-n01-p005-visual-02.png)
+
 | D | Q<br>n+1 |
 | --- | --- |
 | 0 | 0 |
 | 1 | 1 |
 
 [Datos CSV](tablas/07-n01-p005-tabla-01.csv)
+
+D
+Qn+1
+0
+0
+1
+1
 
 Y su ecuación característica es:
 
@@ -254,7 +291,9 @@ adoptado inmediatamente después de ocurrido dicho flanco.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-07-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/07-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -283,12 +322,21 @@ Qn+1 = QnTn' + Qn' Tn
 
 que corresponde a la siguiente tabla de verdad reducida:
 
+![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](diagramas/07-n01-p006-visual-06.png)
+
 | T | Q<br>n+1 |
 | --- | --- |
 | 0 | Qn |
 | 1 | Q'n |
 
 [Datos CSV](tablas/07-n01-p006-tabla-01.csv)
+
+T
+Qn+1
+0
+Qn
+1
+Q'n
 
 Notar que tanto la tabla como la ecuación describen un circuito que o bien mantiene 
 su salida incambiada en el tiempo (cuando T = 0) o bien la invierte en cada flanco 
@@ -311,7 +359,9 @@ Lo primero a resaltar del circuito es que la entrada de habilitación del segund
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-07-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/07-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -363,6 +413,8 @@ termina generando una salida Q (segundo FF) = 0. Por tanto el efecto neto cuando
 es que el flip-flop complementa su salida.
 
 Si escribimos todas estas relaciones en una tabla de verdad resulta:
+
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/07-n01-p007-visual-01.png)
 
 | J | K | Q<br>n | Q<br>n+1 |
 | --- | --- | --- | --- |
@@ -418,7 +470,9 @@ Si minimizamos Qn+1 queda:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-07-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/07-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -438,6 +492,8 @@ Arquitectura de Computadoras
 
 [Datos CSV](tablas/07-n01-p008-tabla-01.csv)
 
+Qn \JK 00 01 11 10
+
 0
 1
 1
@@ -452,6 +508,8 @@ Qn+1 = J n Q'n + Kn'Qn
 Así mismo se puede escribir su tabla de verdad en forma reducida de la siguiente 
 forma:
 
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/07-n01-p008-visual-03.png)
+
 | J | K | Q<br>n+1 |
 | --- | --- | --- |
 | 0 | 0 | Qn |
@@ -460,6 +518,22 @@ forma:
 | 1 | 1 | Q'n |
 
 [Datos CSV](tablas/07-n01-p008-tabla-02.csv)
+
+J
+K
+Qn+1
+0
+0
+Qn
+0
+1
+0
+1
+0
+1
+1
+1
+Q'n
 
 Notemos que en este caso el funcionamiento del flip-flop respecto a su entrada de 
 control es siempre del tipo "sincrónico por flanco", ya que por más que CLK esté en 1 y las 
@@ -498,7 +572,9 @@ Los símbolos de estos flip-flops con entradas asíncronas son:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-07-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/07-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  

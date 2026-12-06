@@ -3,13 +3,17 @@
     "fuente": "Material_Curso/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf",
     "pagina_pdf": 1,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/10-n01-p001-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n Departamento de Arquitectura      Instituto de Computación\n\n                Universidad de la República\n\n                  Montevideo - Uruguay\n\n\n\n\n\n          Notas de Teórico\n\n\n        Máquinas de Estado\n\n\n\n          Arquitectura de Computadoras\n                         (Versión 4.4 - 2026)\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              1"
   },
   {
     "fuente": "Material_Curso/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf",
     "pagina_pdf": 2,
     "recursos": [],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/10-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     10   MÁQUINAS DE ESTADO\n       10.1  Introducción\n\n     En este capítulo retomaremos el tema de los circuitos secuenciales y, en particular,\nveremos como la metodología de Máquinas de Estado permite especificar y deducir a partir\nde  la especificación cuál  sería un  circuito  lógico, combinación de  flip-flops y  lógica\ncombinatoria, que implemente un circuito secuencial dado.\n\n     Como dijimos antes un  circuito secuencial es aquel en  el cual  la(s) salida(s)\nactual(es) depende(n) no solo del valor actual de la(s) entrada(s), sino también de la historia\npasada de esa(s) entrada(s). La denominación de “secuencial” que recibe este tipo de\ncircuitos hace referencia justamente al hecho que su comportamiento depende de cual ha\nsido la secuencia de valores de la(s) entrada(s).\n\n     Dado que puede haber infinitas secuencias de entrada(s) que, a su vez, pueden ser\nde largo infinito resulta muy útil introducir una regla que las agrupe y que permita encarar el\nproblema con un conjunto finito de elementos: los estados.\n\n       10.2  Estado\n\n     Vamos a definir una relación de equivalencia entre dos secuencias de valores de\nentrada(s) de un circuito secuencial dado. Esta relación establece que dos secuencias\nserán equivalentes si cumplen con dos condiciones: coinciden a partir de cierto punto y a\npartir de dicho punto la salida del circuito es la misma para ambas secuencias.\n\n       Ejemplo: las secuencias A y B son equivalentes\n\n     Secuencia A: 011100110101111001101111000000110101011100....\n     Salida:      000000000000010101010000001000000000001000....\n     Secuencia B:          101010111001100000000110101011100....\n     Salida:               000010101010000001000000000001000....\n                             ↑\n\nya que a partir del punto marcado con ↑ cumplen ambas condiciones.\n\n     A  partir de  la regla de equivalencia podemos separar  el conjunto de  infinitas\nsecuencias de entrada(s) en clases de equivalencia. A cada clase de equivalencia le\ncorresponde un estado del circuito secuencial. Notemos que esta idea se corresponde con\nel concepto intuitivo de “haber llegado a un cierto estado” luego de recorrer cierto camino. Si\nbien esta clasificación se puede hacer siempre y la asociación con los estados también, solo\nnos interesarán los casos donde el número de clases de equivalencia distintas sea finito, ya\nque de otra forma no sería posible  construir un  circuito secuencial que tuviera ese\ncomportamiento (resultado que no vamos a demostrar ya que se ve en los cursos de\nfundamentos de la Ciencia de la Computación). Un circuito secuencial que se analiza en\nbase a la idea de estado recibe el nombre de Máquina de Estado (o Máquina de Estados).\n\n       10.3  Autómatas Finitos Deterministas\n\n      Las máquinas de estado son, en definitiva, un caso particular de Autómatas Finitos\nDeterministas (AFD). Los AFD son un modelo matemático de un sistema con entradas y\nsalidas  discretas. Dicho sistema puede  estar en cualquiera de un número  finito de\nconfiguraciones o estados. El estado del sistema resume, como vimos, la información\nconcerniente a entradas anteriores, y que es necesaria para determinar el comportamiento\ndel sistema para entradas posteriores, ya que dicho comportamiento es siempre el mismo\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              2"
   },
   {
     "fuente": "Material_Curso/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf",
@@ -34,9 +38,31 @@
           348.87498474121094,
           705.05078125
         ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/10-n01-p003-visual-01.png",
+        "bbox": [
+          74.44999694824219,
+          535.500732421875,
+          349.1499938964844,
+          606.6007690429688
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/10-n01-p003-visual-02.png",
+        "bbox": [
+          74.44999694824219,
+          634.2007446289062,
+          349.1499938964844,
+          705.30078125
+        ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/10-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\npara la misma combinación estado – entrada. De esta característica viene el término de\ndeterminista.\n\n     En cursos de fundamentos de la Ciencia de la Computación encontraremos muchos\nejemplos de sistemas de estado finito, y la teoría de autómatas finitos es una herramienta\nútil para el diseño de tales sistemas. También es una herramienta útil para el diseño de\nprogramas, en particular los que implementan protocolos de algún tipo, incluyendo las\ninterfaces hombre-máquina. En esta unidad curricular veremos como un circuito secuencial\npuede ser modelado mediante un AFD de forma de separar  el diseño lógico de  la\nimplementación electrónica.\n\n      Formalmente, los autómatas finitos o máquinas de estado, son cuaternas M = (E, Σ,\nδ, e0, F), donde E es un conjunto finito de estados, e0 ∈ E es el estado inicial, Σ es el\nalfabeto de entrada, δ:ExΣ → E es la función de transición y F es el conjunto de estados\nfinales. En este contexto no interesa la aceptación de lenguajes sino la salida, por lo que\nomitiremos F.\n\n     A continuación veremos un caso especial de AFDs,  los AFD con  salida:  las\nmáquinas secuenciales.\n\n      10.4  Autómatas Finitos con Salida\n\n       Existen dos planteamientos distintos para este tipo de autómata, la salida puede\nestar asociada con el estado (máquina de Moore), o con la transición (máquina de Mealy).\n\n      10.4.1 Máquina de Mealy\n\n     Una máquina de Mealy es una 6-upla M = (E, Σ, Δ, δ, λ, e0), donde E es un conjunto\nfinito de estados, e0 ∈ E es el estado inicial, Σ es el alfabeto de entrada, Δ es el alfabeto de\nsalida, δ : ExΣ → E es la función de transición y λ : ExΣ → Δ es la función de salida (o\ntransferencia).\n\n      Consideremos ahora el siguiente ejemplo M = ({e0, e1, e2}, {0, 1}, {y, n}, δ, λ, e0),\ndonde δ y λ vienen dadas por la siguientes tablas, el cual emite \"y\" cuando el símbolo actual\nrepite al anterior, siendo e1 = \"el último símbolo fue 0\" y e2 = \"el último símbolo fue 1\".\n\n       δ                0                1\n\n         e0                   e1                    e2\n\n         e1                   e1                    e2\n\n         e2                   e1                    e2\n\n\n\n       λ                0                1\n\n         e0               n                n\n\n         e1                 y                n\n\n         e2               n                  y\n\n\n     A la primera de las tablas (que especifica la función δ) se la conoce como Tabla de\nTransición (o Tabla de Transiciones) y a la segunda (que especifica la función λ) como\nTabla de Salida (o Tabla de Transferencia).\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              3"
   },
   {
     "fuente": "Material_Curso/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf",
@@ -53,7 +79,9 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/10-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       Si bien la representación tabular es suficiente para especificar el autómata existe\notra forma, utilizada con mayor frecuencia debido a su carácter gráfico que permite una\nmejor visualización del comportamiento de la máquina.\n\n      Dicha representación gráfica recibe el nombre de Diagrama de Estados, siendo un\ngrafo  orientado, representando con  círculos  los estados y con arcos orientados  las\ntransiciones de estado  (la función de  transición) y anotando  xx...x/yy....y sobre cada\ntransición  los  valores  de  la(s)  entrada(s)  que  provocan  la  transición  y  el  valor\ncorrespondiente de la(s) salida(s) (la función de salida).\n\n       El diagrama de estados para este ejemplo es el de la Figura 1:\n\n\n\n\n\n               Figura 1 – Diagrama de estados de la máquina de Mealy del ejemplo.\n\n     En el autómata anterior, dada una entrada 01100 genera como salida nnyny. De\nesta forma podemos ver como un autómata con salida, computa una función con dominio\ntiras del alfabeto  Σ, y genera como  salida una  tira del alfabeto Δ, formada por  la\nconcatenación de los símbolos asociados a cada transición, por la que pasó el autómata al\nprocesar la tira de entrada.\n\n      10.4.2 Máquina de Moore\n\n     Una máquina de Moore es una 6-upla M = (E, Σ, Δ, δ, λ, e0), donde E es un conjunto\nde estados finito, e0 ∈ E es el estado inicial, Σ es el alfabeto de entrada, Δ es el alfabeto de\nsalida, δ : ExΣ → E es la función de transición y λ : E → Δ es la función de salida.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              4"
   },
   {
     "fuente": "Material_Curso/Temario/07_Maquinas_De_Estado/Notas_10_Maquinas_de_Estado_2026_v4.4.pdf",
@@ -70,6 +98,8 @@
         ]
       }
     ],
-    "alertas": []
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/10-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     Podemos ver una versión similar al ejemplo visto para Mealy, pero con las salidas\nahora asociadas a los estados (Figura 2).\n\n\n\n\n\n          Figura 2 – Máquina de Moore equivalente a la máquina de Mealy de la Figura 1.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              5"
   }
 ]

@@ -1,14 +1,16 @@
 # Capítulo 04 · Algebra de Boole {#cap-04}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_04_Algebra_de_Boole_2026_v4.4
 
 Origen: Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf (blob b4c91169b3c939b762da24be87cefbda619ed969).
 
-### Página PDF 1
+### Página PDF 1 {#nota-04-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p001-pagina.jpg)
 
 Departamento de Arquitectura            Instituto de Computación
 
@@ -24,7 +26,9 @@ Arquitectura de Computadoras
 
 (Versión 4.4 - 2026)
 
-### Página PDF 2
+### Página PDF 2 {#nota-04-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -95,7 +99,9 @@ Para toda terna de elementos a, b, c pertenecientes a G se cumple:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-04-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -171,7 +177,9 @@ Nosotros usaremos esta versión "binaria" del álgebra de Boole.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-04-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -253,7 +261,9 @@ a + 1 = a +  a
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-04-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -274,6 +284,10 @@ denominar "binario" y es en definitiva con la que trabajaremos.
 
 Muchas veces las reglas de combinación se presentan como tablas (como las 
 funciones booleanas más generales que veremos más tarde)
+
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/04-n01-p005-visual-01.png)
+
+![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/04-n01-p005-visual-02.png)
 
 | a | b | a+b |
 | --- | --- | --- |
@@ -362,7 +376,9 @@ Estas  reglas de De Morgan pueden generarse para cualquier número de variables.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 5
 
-### Página PDF 6
+### Página PDF 6 {#nota-04-n01-p006}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p006-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -432,7 +448,9 @@ mismas reglas definidas en el modelo aritmético para "+" y "." respectivamente.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 6
 
-### Página PDF 7
+### Página PDF 7 {#nota-04-n01-p007}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p007-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -481,6 +499,10 @@ C
     
 Entonces existe también un isomorfismo entre el modelo "circuital" y el "aritmético" si 
 hacemos la asociación
+
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/04-n01-p007-visual-03.png)
+
+![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/04-n01-p007-visual-04.png)
 
 | LL1 | LL2 | Circuito Paralelo |
 | --- | --- | --- |
@@ -541,7 +563,9 @@ que indican el resultado de F para cada valor posible de la n-upla; por ejemplo:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 7
 
-### Página PDF 8
+### Página PDF 8 {#nota-04-n01-p008}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p008-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -550,6 +574,8 @@ Arquitectura de Computadoras
                                                                                         
  
  Notas de Teórico
+
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/04-n01-p008-visual-01.png)
 
 | a | b | c | F |
 | --- | --- | --- | --- |
@@ -563,6 +589,43 @@ Arquitectura de Computadoras
 | 1 | 1 | 1 | 1 |
 
 [Datos CSV](tablas/04-n01-p008-tabla-01.csv)
+
+a
+b
+c
+F
+0
+0
+0
+0
+0
+0
+1
+1
+0
+1
+0
+0
+0
+1
+1
+0
+1
+0
+0
+1
+1
+0
+1
+1
+1
+1
+0
+0
+1
+1
+1
+1
 
 Otras formas de representar F incluyen el método de indicar sólo los puntos en los 
 cuales F vale 1 o sólo los puntos en los cuales vale 0 (representaciones  y  
@@ -587,6 +650,8 @@ ser dos variables las combinaciones posibles son cuatro, es decir "F" tiene cuat
 (cuatro puntos) por tanto existen 16 funciones booleanas de dos variables posibles. Algunas 
 de ellas no son de interés, veamos las tablas de verdad de las más útiles.
 
+![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/04-n01-p008-visual-02.png)
+
 | a | b | OR | AND | XOR | NOR | NAND | Equiv. | Idemp | Tautol. |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 1 | 0 | 1 |
@@ -595,6 +660,57 @@ de ellas no son de interés, veamos las tablas de verdad de las más útiles.
 | 1 | 1 | 1 | 1 | 0 | 0 | 0 | 1 | 0 | 1 |
 
 [Datos CSV](tablas/04-n01-p008-tabla-02.csv)
+
+a
+b
+OR
+AND
+XOR
+NOR
+NAND
+Equiv.
+Idemp
+Tautol.
+0
+0
+0
+0
+0
+1
+1
+1
+0
+1
+0
+1
+1
+0
+1
+0
+1
+0
+0
+1
+1
+0
+1
+0
+1
+0
+1
+0
+0
+1
+1
+1
+1
+1
+0
+0
+0
+1
+0
+1
 
 Nota :
     la NOR es el complemento de la OR
@@ -625,7 +741,9 @@ cumple las propiedades :
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 8
 
-### Página PDF 9
+### Página PDF 9 {#nota-04-n01-p009}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p009-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -675,6 +793,8 @@ vale 1 o complementada si vale 0. De esta manera la función puede expresarse co
 de los productos canónicos así elegidos.
 
 Por ejemplo sea la función de tres variables:
+
+![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/04-n01-p009-visual-01.png)
 
 | a | b | c | F |
 | --- | --- | --- | --- |
@@ -737,7 +857,9 @@ Productos de sumas canónicas.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 9
 
-### Página PDF 10
+### Página PDF 10 {#nota-04-n01-p010}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p010-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -826,7 +948,9 @@ tarea de simplificar:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 10
 
-### Página PDF 11
+### Página PDF 11 {#nota-04-n01-p011}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p011-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -989,7 +1113,9 @@ numérico (Método de Quine-McKlusky). A continuación se presenta el método gr
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 11
 
-### Página PDF 12
+### Página PDF 12 {#nota-04-n01-p012}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p012-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -1009,6 +1135,8 @@ una de las variables1 en juego.
 
 Por ejemplo para tres variables la cuadrícula es:
 
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/04-n01-p012-visual-01.png)
+
 | c\ab | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
 | 0 |  |  |  |  |
@@ -1016,7 +1144,16 @@ Por ejemplo para tres variables la cuadrícula es:
 
 [Datos CSV](tablas/04-n01-p012-tabla-01.csv)
 
+c\ab
+00
+01
+11 10
+0
+1
+
 Para cuatro variables:
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/04-n01-p012-visual-02.png)
 
 | cd\ab | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
@@ -1026,6 +1163,16 @@ Para cuatro variables:
 | 10 |  |  |  |  |
 
 [Datos CSV](tablas/04-n01-p012-tabla-02.csv)
+
+cd\ab
+00
+01
+11
+10
+00
+01
+11
+10
 
 Para cinco variables:
 
@@ -1049,6 +1196,10 @@ cd\ab
 11
 10
 10
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/04-n01-p012-visual-03.png)
+
+![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/04-n01-p012-visual-04.png)
 
 | cd\ab | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
@@ -1085,7 +1236,9 @@ valores sucesivos difieren en un solo bit.
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 12
 
-### Página PDF 13
+### Página PDF 13 {#nota-04-n01-p013}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p013-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -1097,6 +1250,8 @@ Arquitectura de Computadoras
 
 Ejemplos:
 
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/04-n01-p013-visual-01.png)
+
 | cd\ab | 00 | 01 | 11 | 10 |
 | --- | --- | --- | --- | --- |
 | 00 | 1 | 1 |  |  |
@@ -1106,16 +1261,39 @@ Ejemplos:
 
 [Datos CSV](tablas/04-n01-p013-tabla-01.csv)
 
-|  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| cd\ab | 00 |  |  | 01 |  | 11 | 10 |
-| 00 |  | 1 |  |  | 1 |  | 1 |
-| 01 |  | 1 |  | 1 |  |  |  |
-| 11 |  |  |  |  |  |  |  |
-| 10 |  |  |  |  |  | 1 | 1 |
-|  |  |  |  |  |  |  |  |
+cd\ab
+00
+01
+11
+10
+00
+1
+1
+01
+1
+1
+1
+11
+10
 
-[Datos CSV](tablas/04-n01-p013-tabla-02.csv)
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/04-n01-p013-visual-03.png)
+
+cd\ab
+00
+01
+11
+10
+00
+1
+1
+1
+01
+1
+1
+11
+10
+1
+1
 
 Una vez realizado el proceso anterior la mínima expresión de la función se obtiene 
 sumando los términos asociados a cada rectángulo los cuales son el producto de las 
@@ -1150,12 +1328,22 @@ f
 
      El diagrama de Karnaugh correspondiente es
 
+![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/04-n01-p013-visual-05.png)
+
 | c\ab |  | 00 | 01 |  | 11 | 10 |  |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 |  |  |  |  |  | 1 |  |
 | 1 |  | 1 | 1 |  |  | 1 |  |
 
 [Datos CSV](tablas/04-n01-p013-tabla-03.csv)
+
+c\ab 00 01 11 10
+0
+1
+1
+1
+1
+1
 
 ![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/04-n01-p013-visual-06.png)
 
@@ -1182,7 +1370,9 @@ Para finalizar, veamos un ejemplo de un mapa de Karnaugh de 5 variables:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 13
 
-### Página PDF 14
+### Página PDF 14 {#nota-04-n01-p014}
+
+[Referencia visual de la página original](verificaciones/paginas/04-n01-p014-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -1194,17 +1384,33 @@ Arquitectura de Computadoras
 
 a = 0
 
-| de<br>bc | 00 | 01 |  | 11 |  |  |  | 10 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ‍00 |  |  |  | 1 |  |  |  | 1 |
-|  |  |  |  |  |  |  |  |  |
-| 01‍ |  |  | 1 |  | 1 |  |  |  |
-| ‍11 |  |  | 1 |  |  |  |  |  |
-| ‍10 |  |  |  | 1 |  |  |  |  |
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/04-n01-p014-visual-01.png)
 
-[Datos CSV](tablas/04-n01-p014-tabla-01.csv)
+de 
+bc
+
+00
+01
+11
+10
+
+‍00
+1
+1
+
+01‍
+1
+1
+
+‍11
+1
+
+‍10
+1
 
 a = 1
+
+![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/04-n01-p014-visual-02.png)
 
 | de<br>bc | 00 | 01 |  | 11 |  | 10 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -1215,34 +1421,29 @@ a = 1
 
 [Datos CSV](tablas/04-n01-p014-tabla-02.csv)
 
+de
+bc 
+00
+01
+11
+10
+
+‍00
+1
+1
+
+01‍
+1
+
+‍11
+1
+1
+
+‍10
+
 Luego, la ecuación para f es:
 
 b.d.e + a.b.c.e +a.b.c.e + a.c.d.e + a.c.d.e + a.b.c.d
-
-| b | .d.e |
-| --- | --- |
-
-[Datos CSV](tablas/04-n01-p014-tabla-03.csv)
-
-| a. | b. | c | .e |
-| --- | --- | --- | --- |
-
-[Datos CSV](tablas/04-n01-p014-tabla-04.csv)
-
-| a | . | c | .d.e |
-| --- | --- | --- | --- |
-
-[Datos CSV](tablas/04-n01-p014-tabla-05.csv)
-
-| a | .c. | d | .e |
-| --- | --- | --- | --- |
-
-[Datos CSV](tablas/04-n01-p014-tabla-06.csv)
-
-| a | . | b | .c. |
-| --- | --- | --- | --- |
-
-[Datos CSV](tablas/04-n01-p014-tabla-07.csv)
 
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 14

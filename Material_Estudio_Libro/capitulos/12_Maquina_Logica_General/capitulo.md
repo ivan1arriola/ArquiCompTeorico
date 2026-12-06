@@ -1,14 +1,16 @@
 # Capítulo 12 · Maquina Logica General {#cap-12}
 
 ::: pendiente
-**Base convertida automáticamente; cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
 :::
 
 ## Fuente 1: Notas_12_Maquina_Logica_General_2025_v4.3a
 
 Origen: Material_Curso/Temario/09_Maquina_Logica_General/Notas_12_Maquina_Logica_General_2025_v4.3a.pdf (blob eeafad4c051523ac4f0685f30cc44b9359aa130c).
 
-### Página PDF 1
+### Página PDF 1 {#nota-12-n01-p001}
+
+[Referencia visual de la página original](verificaciones/paginas/12-n01-p001-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -35,7 +37,9 @@ Arquitectura de Computadoras
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 1
 
-### Página PDF 2
+### Página PDF 2 {#nota-12-n01-p002}
+
+[Referencia visual de la página original](verificaciones/paginas/12-n01-p002-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -100,7 +104,9 @@ utilizando el siguiente esquema de bloques:
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 2
 
-### Página PDF 3
+### Página PDF 3 {#nota-12-n01-p003}
+
+[Referencia visual de la página original](verificaciones/paginas/12-n01-p003-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -161,7 +167,9 @@ desde el punto de vista teórico, el número de bits que se desee, siempre que �
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 3
 
-### Página PDF 4
+### Página PDF 4 {#nota-12-n01-p004}
+
+[Referencia visual de la página original](verificaciones/paginas/12-n01-p004-pagina.jpg)
 
 Arquitectura de Computadoras
  
@@ -229,7 +237,9 @@ Arquitectura de una Computadora
 Instituto de Computación - Facultad de Ingeniería - UDELAR
 4
 
-### Página PDF 5
+### Página PDF 5 {#nota-12-n01-p005}
+
+[Referencia visual de la página original](verificaciones/paginas/12-n01-p005-pagina.jpg)
 
 Arquitectura de Computadoras
  
