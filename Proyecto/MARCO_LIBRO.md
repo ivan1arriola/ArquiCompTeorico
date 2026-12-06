@@ -31,7 +31,11 @@ Cómo se cumplen:
 
 ## 4. Producción
 
-- Fuentes: `Material_Estudio_Libro/capitulos/<ID>_<Nombre>.md`; orden en `orden.txt`; metadatos en `libro.yaml`; figuras en `Material_Estudio_Libro/figuras/`.
+- Fuentes: `Material_Estudio_Libro/capitulos/<ID>_<Nombre>/capitulo.md`; orden en `orden.txt`; metadatos en `libro.yaml`; recursos en subcarpetas de cada capítulo.
 - Generador: `Herramientas/v6/construir_libro.sh Material_Estudio_Libro` → `Arquitectura_de_Computadoras_Libro.pdf` y `.epub` (estilo Libro aprobado el 28/11).
 - Los capítulos se redactan por **peso en exámenes** (15–16, X86, 06–09, 19, 04–05, 07–08–10–11, 01–03, 12–14–18–SUP) para que, si no se llega a todo, lo que falte sea lo que menos puntos da. El libro se regenera y entrega después de cada capítulo; los capítulos pendientes aparecen marcados "en preparación".
 - Siguen vigentes las reglas de `CLAUDE.md`: no inventar, origen exacto, verificar, registrar discrepancias. El trabajo lo hace la sesión principal sin subagentes (pedido de Iván del 26/11 por costo).
+
+## 5. Organización por capítulo (06/12/2026)
+
+Por decisión de Iván, cada capítulo tiene una carpeta autónoma y un único Markdown canónico, que debe comenzar como conversión fiel de la Nota o Notas oficiales. Primero convertir y cotejar; guardar esa base en Git antes de enriquecerla. No redactar un resumen sustitutivo. Los recursos (tablas, ilustraciones, diagramas, máquinas de estado, circuitos, código y verificaciones) se guardan en sus respectivas subcarpetas. Ver [estructura y procedimiento](../Material_Estudio_Libro/README.md). Las versiones anteriores son cantera únicamente después del cotejo de la Nota.

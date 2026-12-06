@@ -206,3 +206,8 @@ Iván decidió abreviar el material porque no llega a estudiar 20 documentos V5 
 ### Documento V6 01 — E/S e interrupciones (06/12/2026)
 
 `Material_Estudio_V6/01_ES_e_Interrupciones/` (25 págs. PDF + EPUB). Ejercicios resueltos: examen feb. 2026 P1 (C y 8086), jul. 2026 P1 (expendedora) y jul. 2025 P2 (balanza). Las tres soluciones oficiales tienen erratas, registradas en el documento: `db 0 dup(16)`; puertos `CAJA`/`CILINDRO` inexistentes, `=` por `==`, estado `INICIAL` sin definir; cálculo del peso y precedencia de `<<` en la balanza. Verificación: `Proyecto/Verificaciones/V6_01_ES_Interrupciones/verif_01.c` (gcc, simulación de eventos, todo OK). Pendiente: ejecutar el 8086 en un simulador; ArquiSim usa otro dialecto.
+
+
+## 11. V7: estructura por capítulo (06/12/2026)
+
+Iván pidió que cada capítulo tenga carpeta propia, un Markdown cuya primera versión sea la conversión de las Notas oficiales y recursos separados. Se prepararon 20 carpetas con manifiestos de fuentes (23 PDF, cuatro para X86), un conversor preliminar y la adaptación del generador. La conversión real, el cotejo y el enriquecimiento siguen pendientes: no se descargaron los PDF del repositorio privado al entorno de ejecución. No se activó GitHub Actions. No se alteraron los PDF originales ni los materiales V4–V6.

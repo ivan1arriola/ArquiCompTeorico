@@ -10,7 +10,7 @@
 
 ## 2. Metodología de enseñanza
 
-> **Vigente desde el 06/12/2026: [Marco V6](MARCO_V6.md).** Donde los puntos siguientes hablan de V5 (20 documentos integrales, piloto 01, puertas de aceptación), rige V6: 8 documentos abreviados con PDF y EPUB. Las reglas de rigor de la sección 4 siguen vigentes.
+> **Vigente: [Marco del libro V7](MARCO_LIBRO.md)**. Las referencias a V5 y V6 de abajo se conservan como antecedente. Cada capítulo tiene carpeta propia y Markdown base convertido fielmente de sus Notas; solo después de cotejarlo se enriquece. Ver [estructura](../Material_Estudio_Libro/README.md).
 
 1. Partir de los fundamentos y explicar los prerrequisitos necesarios sin asumir conocimientos no demostrados.
 2. Explicar cada concepto mediante razonamiento desarrollado, ejemplos pertinentes, tablas, diagramas, código y trazas paso a paso cuando corresponda.
