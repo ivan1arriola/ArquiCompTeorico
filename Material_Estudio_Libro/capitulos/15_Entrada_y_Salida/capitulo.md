@@ -1,7 +1,7 @@
 # Capítulo 15 · Entrada y Salida {#cap-15}
 
 ::: pendiente
-**Base de la Nota 15 revisada editorialmente.** Se inspeccionaron las 20 páginas originales; el texto normalizado coincide con la extracción previa, salvo etiquetas gráficas y elementos de maquetación. Pendiente cotejo carácter por carácter con el PDF y enriquecimiento.
+**Base de la Nota 15 revisada editorialmente.** Se inspeccionaron las 20 páginas originales; el texto normalizado coincide con la extracción previa, salvo etiquetas gráficas y elementos de maquetación. Pendiente cotejo carácter por carácter con el PDF. Los aportes iniciales se encuentran al final.
 :::
 
 ## Fuente 1: Notas_15_Entrada_y_Salida_2026_v4.4
@@ -798,3 +798,105 @@ transferencia de datos, como los controladores gráficos.
 ![Diagrama de bloques Intel X58 Express (Nota 15, pág. 20)](diagramas/15-n01-p020-visual-01.png)
 
 
+
+
+## Enriquecimiento académico inicial {#cap-15-aportes}
+
+Los contenidos de esta sección amplían la Nota 15; no forman parte de su transcripción. Se basan en la Nota (págs. 2–16), las clases OpenFING 2022 y el material previo de estudio V6 y personalizado. Las tablas son síntesis nuevas, no tablas atribuidas al PDF.
+
+### Cómo conectar la teoría con los problemas
+
+#### Arbitraje y prioridad
+
+| Esquema | Selección | Riesgo o propiedad |
+| --- | --- | --- |
+| Centralizado | Árbitro decide la concesión | Puede implementar prioridad fija o rotativa |
+| Distribuido con ID fijo | Gana el ID prioritario | Puede causar inanición |
+| Distribuido por ronda | Se atienden perdedores de la contienda antes de admitir nuevos | Mejora equidad entre participantes de la ronda |
+
+[Datos editables CSV](tablas/arbitraje.csv)
+
+
+**Aporte docente.** Clase 16, 2022, 00:30:23–00:40:29: separar el lugar donde se decide la concesión (central o distribuido) de la política de prioridad. La clase propone una ronda en la que, si solicitan A, C y F y gana A, la siguiente contienda admite solo C y F; se inicia otra ronda después de resolver los pedidos de los participantes iniciales. Esto evita confundir arbitraje distribuido con equidad garantizada.
+
+El ancho de un bus paralelo no determina por sí solo la tasa de transferencia. Para una estimación ideal, multiplicar bytes por transferencia, transferencias por ciclo y ciclos por segundo. El arbitraje y los ciclos de espera reducen la tasa efectiva. El bus PCI clásico es paralelo; PCI Express usa enlaces serie por lane. La Nota 15, págs. 6–8, diferencia ambas tecnologías.
+
+#### Espacios de direccionamiento
+
+| Criterio | E/S aislada | E/S mapeada en memoria |
+| --- | --- | --- |
+| Direcciones | Espacio de puertos propio | Espacio compartido con memoria |
+| Instrucciones | IN / OUT (8086) | Carga y almacenamiento |
+| Decodificación | Distingue ciclo de E/S y memoria | Selecciona por dirección |
+| Ventaja | No ocupa direcciones de memoria | Usa instrucciones normales de acceso a memoria |
+| Precaución | Repertorio de operaciones limitado | Registros con efectos laterales; no tratar como RAM |
+
+[Datos editables CSV](tablas/acceso-es.csv)
+
+#### Semántica de acceso a registros
+
+| Tipo | Lectura | Escritura |
+| --- | --- | --- |
+| Solo lectura | Dato o estado del hardware | Sin efecto en modelo de la Nota |
+| Solo escritura | Impredecible | Dato u orden al dispositivo |
+| Lectura/escritura independiente | Registro de entrada | Otro registro en igual dirección |
+| Lectura/escritura normal | Valor almacenado | Modifica el mismo registro |
+
+[Datos editables CSV](tablas/registros-es.csv)
+
+
+::: ojo
+Una dirección de E/S no equivale necesariamente a una celda de RAM. Si el puerto es de escritura exclusiva o solapa dos registros físicos, no se puede recuperar la orden anterior con IN. Si la lectura elimina el dato, leer una sola vez y conservar el valor. Nunca escribir bits reservados sin respetar la especificación.
+:::
+
+### Máscaras: método operativo
+
+La Clase 16 (2022), 01:41:18–01:48:57, destaca que el mapa de registros y sus efectos determinan el programa. La Clase 18 (2022), 01:35:58–01:41:00, refuerza el uso de máscaras. Se numeran bits desde 0 (menos significativo).
+
+| Operación | Expresión C (16 bits) | Interpretación |
+|---|---|---|
+| Probar bit k | `(x & (1u << k)) != 0` | El resultado no tiene por qué valer 1 |
+| Activar bit k | `x \| (1u << k)` | Conserva los demás |
+| Desactivar bit k | `x & ~(1u << k)` | Conserva los demás |
+| Extraer bits 8..2 | `(x & 0x01FCu) >> 2` | Campo alineado al bit 0 |
+| Reemplazar bits 8..2 | `(x & ~0x01FCu) \| ((v & 0x7Fu) << 2)` | Limita v a siete bits |
+
+**Ejemplo didáctico propio** (no consigna de examen): para x = 0xA5B4, extraer bits 8..2 produce 0x6D (109). Si se reemplaza ese campo por 0x12, el resultado es 0xA448. Ver [programa de comprobación](codigo/mascaras.c). Las operaciones de lectura-modificación-escritura se aplican solamente cuando el registro permite recuperar el valor previo; en caso contrario usar una copia software inicializada de acuerdo con la letra.
+
+#### Comparación de mecanismos de transferencia
+
+| Mecanismo | Quién espera o avisa | Quién mueve datos | Costo y condición |
+| --- | --- | --- | --- |
+| Poleo | CPU consulta estado | CPU | Puede desperdiciar ciclos; útil para sistemas simples |
+| Interrupciones | Dispositivo solicita servicio | CPU dentro de ISR en modelo básico | Costo de atención por evento; no espera activa |
+| DMA | Controlador coordina transferencia | Controlador DMA | Configuración y notificación; contención del bus |
+
+[Datos editables CSV](tablas/transferencias-es.csv)
+
+
+### DMA: acceso directo a memoria
+
+El controlador DMA recibe la dirección inicial de memoria, el canal o dirección de E/S, el contador y el sentido de la transferencia. En el modelo clásico solicita el control del bus, mueve los datos entre memoria y periférico y actualiza sus registros; devuelve el control según el modo configurado. La CPU puede continuar ejecutando instrucciones cuando el bus está disponible. La notificación de progreso o finalización depende del controlador y de la configuración; no es necesariamente una sola interrupción por bloque.
+
+- **Robo de ciclo:** el DMA obtiene el bus para una transferencia breve y lo devuelve. No implica por sí mismo una rutina de interrupción ni un cambio de contexto.
+- **Ráfaga/bloque:** retiene el bus durante el bloque, reduciendo el arbitraje pero aumentando la espera de otros maestros.
+- **Por demanda:** el periférico mantiene la solicitud durante el tramo de transferencia; se pausa al retirarla según el protocolo.
+- **Transparente:** modalidad conceptual que aprovecha períodos en que la CPU no necesita el bus; no atribuirla sin más al 8237.
+
+Referencias de ampliación heredadas del material previo: Notas 8086 parte 3 (2017), págs. PDF 31–35; Stallings, 8.ª ed., sec. 7.5; Morris Mano, 3.ª ed., sec. 11-6. El cotejo directo de la bibliografía queda pendiente.
+
+### Ejercicio real relacionado: Segundo Parcial 2025, ejercicio 1 (DMA)
+
+[Letra y solución oficial en el repositorio](../../../Material_Curso/Pruebas_anteriores/Letras%20y%20soluciones%20-%20Parciales%20Anteriores-20261125/2025/solSegundoParcialAC2025.pdf). El material personalizado anterior identifica un registro DMA_CONTROL de 16 bits con la dirección del flujo en el bit 15 y la cantidad de bytes en 14..0; el controlador notifica cada 1 KiB y al finalizar. Esta descripción es una referencia recuperada de la revisión previa, no una nueva transcripción certificada de la letra.
+
+Para preparar la resolución, primero inventariar las direcciones y los efectos de cada registro; después establecer el estado ocupado/libre, el contador acumulado y las condiciones de fin. Si se confirma la codificación indicada, la máscara de cantidad debe ser 0x7FFF (15 bits), no 0xEFFF, que deja activo el bit 15 y elimina el 12. La verificación de esa diferencia es puramente aritmética. Un puerto lógico de 32 bits en un 8086 requiere un protocolo de acceso que especifique cómo se escriben las partes; no asumir automáticamente puertos consecutivos ni que escribir una mitad sea atómico.
+
+Pendiente: cotejo de la letra y las erratas con el PDF, solución completa en C/8086, concurrencia entre invocaciones, tratamiento de contador nulo y pruebas de eventos. Para las técnicas de instalación de ISR y preservación del contexto, continuar en el [capítulo 16](../16_Interrupciones/capitulo.md).
+
+### Fuentes de ampliación
+
+- Nota 15, §§15.2, 15.3, 15.5.1 y 15.5.2.
+- OpenFING, Teórico 2022, Clase 16, 00:30:23–00:40:29, 01:36:14–01:48:57; Clase 18, 01:35:58–01:41:00 (referencia previa de V6/personalizado).
+- `Material_Estudio_V6/01_ES_e_Interrupciones/01_ES_e_Interrupciones.md`, sección Buses y acceso a la E/S.
+- `Material_Estudio_Personalizado/12_Entrada_Salida_e_Interrupciones.md`, secciones 2, 3 y 8.3.
+- `Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf`.

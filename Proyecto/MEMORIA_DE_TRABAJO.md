@@ -223,3 +223,8 @@ Iván pidió que cada capítulo tenga carpeta propia, un Markdown cuya primera v
 ### Nota 16 — primera revisión y enriquecimiento (06/12/2026)
 
 Se inspeccionaron visualmente las 15 páginas de la Nota 16, recuperando 25 encabezados y los cuatro gráficos. La comparación normalizada con la extracción anterior fue 15/15, excluyendo encabezados/pies, marcas de maquetación y etiquetas fragmentadas de figuras. Se clasificó el circuito y se reconstruyeron los tres diagramas como SVG, preservando recortes y referencias originales. Base editorial en c20843b08d5b3793405e0d8dadc3acb6547b5720. Se añadió un primer enriquecimiento separado, con método de examen, aportes OpenFING, 8086 y ejercicio del receptor de mensajes recuperado de V6; se corrigió la explicación de la cuantización del timer y el comentario de DUP. Pendientes: cotejo textual carácter por carácter, letra original del ejercicio, ejecución ASM, catálogo completo, bibliografía adicional y compilación. No se declara terminado.
+
+
+### Nota 15 — revisión y aportes iniciales (06/12/2026)
+
+Se inspeccionaron 20 páginas y se identificaron los 18 recursos gráficos; comparación normalizada 20/20 con la extracción anterior. Se recuperaron 8 encabezados, se reconstruyó el bus en SVG y se reclasificaron seis diagramas antes guardados como ilustraciones. Base editorial 0e13d56d3a98df419b0bb2d68a07c7bbf63c52d0. En un commit separado se añadieron cuatro tablas CSV/Markdown, ejercicios de máscaras (8.388.608 combinaciones comprobadas en JS), DMA y referencia al segundo parcial de 2025. La solución DMA completa, cotejo de letra, bibliografía, revisión textual exhaustiva y compilación siguen pendientes. No se declara terminado.
