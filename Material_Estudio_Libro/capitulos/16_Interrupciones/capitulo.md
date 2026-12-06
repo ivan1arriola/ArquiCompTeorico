@@ -1,7 +1,7 @@
 # Capítulo 16 · Interrupciones {#cap-16}
 
 ::: pendiente
-**Base de la Nota 16 revisada editorialmente.** Se inspeccionaron las 15 páginas originales, se recuperaron los títulos y figuras y se corrigió el formato. La comprobación textual exhaustiva y el enriquecimiento quedan pendientes.
+**Base de la Nota 16 revisada editorialmente.** Se inspeccionaron las 15 páginas originales, se recuperaron los títulos y figuras, y se comprobó que el texto normalizado coincide con la extracción previa en las 15 páginas, exceptuando elementos de maquetación y etiquetas de figuras. La comparación carácter por carácter con el PDF y el enriquecimiento quedan pendientes.
 :::
 
 ## Fuente 1: Notas_16_Interrupciones_2026_v4.6
@@ -428,7 +428,7 @@ Este procedimiento se extiende para el caso de múltiples controladores mediante
 encadenamiento de las señales INTA (los controladores de E/S que soportan este
 mecanismo tienen una entrada y una salida INTA) según el siguiente esquema:
 
-![Encadenamiento de INTA y línea INT común (Nota 16, pág. 8)](diagramas/16-n01-p008-visual-01.png)
+![Encadenamiento de INTA y línea INT común (Nota 16, pág. 8)](diagramas/16-n01-p008-inta.svg)
 
 *Etiquetas de la figura integradas en el recurso gráfico; consultar la página original.*
 
@@ -471,7 +471,7 @@ diferentes controladores de E/S. Tiene, a su vez, una única salida de pedido de
 INT con su correspondiente INTA para implementar el mecanismo de identificación por
 hardware.
 
-![Controlador de interrupciones con entradas IRQ y enlace INT/INTA (Nota 16, pág. 9)](diagramas/16-n01-p009-visual-01.png)
+![Controlador de interrupciones con entradas IRQ y enlace INT/INTA (Nota 16, pág. 9)](diagramas/16-n01-p009-controlador.svg)
 
 *Etiquetas de la figura integradas en el recurso gráfico; consultar la página original.*
 
