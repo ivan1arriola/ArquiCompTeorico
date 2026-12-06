@@ -1,7 +1,7 @@
 # Capítulo 16 · Interrupciones {#cap-16}
 
 ::: pendiente
-**Base de la Nota 16 revisada editorialmente.** Se inspeccionaron las 15 páginas originales, se recuperaron los títulos y figuras, y se comprobó que el texto normalizado coincide con la extracción previa en las 15 páginas, exceptuando elementos de maquetación y etiquetas de figuras. La comparación carácter por carácter con el PDF y el enriquecimiento quedan pendientes.
+**Base de la Nota 16 revisada editorialmente.** Se inspeccionaron las 15 páginas originales, se recuperaron los títulos y figuras, y se comprobó que el texto normalizado coincide con la extracción previa en las 15 páginas, exceptuando elementos de maquetación y etiquetas de figuras. La comparación carácter por carácter con el PDF queda pendiente. Los aportes iniciales están separados al final del capítulo.
 :::
 
 ## Fuente 1: Notas_16_Interrupciones_2026_v4.6
@@ -837,3 +837,266 @@ variante es la que asegura que la reacción frente a un cambio en la E/S
 sea instantánea.
 
 
+
+
+## Enriquecimiento académico inicial {#cap-16-aportes}
+
+Los siguientes aportes **no pertenecen al texto de la Nota 16**. Son explicaciones y material de práctica procedentes del trabajo V6 y de las clases OpenFING, identificados por su fuente. Se incorporan como primera ampliación, sin sustituir la base anterior. La cobertura del catálogo y la auditoría de las letras originales siguen pendientes.
+
+### Por qué el examen prioriza este tema
+
+En el recuento V6 de los seis exámenes dic. 2024–jul. 2026, 5 de 12 problemas fueron de E/S e interrupciones. En los problemas de este tipo hay que integrar el acceso a puertos del capítulo 15, el control de estados del capítulo 10 y la programación del 8086. El recuento es el del análisis previo, no una reclasificación nueva.
+
+::: docente
+OpenFING, Teórico 2022, Clase 17, 01:10:42–01:20:43; Clase 18, 00:00:01–00:10:03: si dos dispositivos comparten una línea por OR y la detección es por flanco, atender uno no alcanza. Una vuelta sin encontrar pedidos pendientes permite establecer, bajo las hipótesis del modelo de la Nota, que la línea pasó por cero; si algún pedido aparece después, puede producir un nuevo flanco. No confundir el nivel de la salida del dispositivo con la forma en que la CPU detecta el pedido.
+:::
+
+::: ojo
+En la pág. 13 la Nota distingue arquitecturas que aceptan prioridad igual o superior y aquellas que exigen una prioridad estrictamente superior. No universalizar el criterio. La habilitación del procesador, el enmascaramiento selectivo y el arbitraje de prioridades son mecanismos diferentes. La afirmación histórica de la pág. 12 sobre NMI en computadores PC se conserva como texto de la Nota; no extrapolarla a todas las implementaciones actuales.
+:::
+
+### Del concepto al método de examen
+
+::: metodo
+**De la letra a la solución en C**
+
+1. **Inventario de E/S.** Hacer una tabla con cada puerto: nombre, si es de lectura o escritura, tamaño, qué significa cada bit y si se borra al leerlo. Hacer otra tabla con cada interrupción: nombre de la rutina, cuándo ocurre y, si se va a compilar, su número.
+2. **¿Dedicada o no?** Lo dice la letra. Si no lo dice, conviene poner toda la lógica en las rutinas, porque esa solución vale en los dos casos.
+3. **Máquina de estados.** Dibujar los estados (por ejemplo LIBRE, COBRANDO, ENTREGA) y, para cada interrupción, qué hace en cada estado. Los eventos que la letra manda ignorar también son transiciones: se quedan en el mismo estado.
+4. **Tiempo.** Cada plazo se cuenta en *ticks* del timer: ticks = plazo × frecuencia. Por ejemplo, 20 ms a 1 kHz son 20 ticks; 5 min a 1 Hz son 300 ticks; 250 ms a 400 kHz son 100.000 ticks, que no entran en 16 bits. El contador se **reinicia** en el evento desde el que se mide el plazo.
+5. **Variables globales.** Una variable `estado`, los contadores y los *buffers*, con el tipo más chico que alcance. Si un contador crece sin límite, hay que saturarlo para que no dé la vuelta (desborde).
+6. **`main`.** `disable()`, instalar las rutinas, inicializar las salidas (apagar displays y motores), `enable()`. Si la máquina es dedicada, terminar en `while (1)`; si no, retornar.
+7. **Rutinas.** Leer cada puerto una sola vez en una variable local; usar máscaras para los bits; hacer el `switch` sobre el estado; escribir las salidas con `out`.
+8. **Repasar contra la letra.** Revisar cada frase de la letra y marcar dónde quedó resuelta. Revisar especialmente los casos borde: llega un evento en un estado inesperado, un contador llega justo al límite, un valor es 0.
+:::
+
+::: metodo
+**Del C al 8086**
+
+1. Definir los datos con `db` (byte) y `dw` (palabra), por ejemplo `mensaje db 16 dup(0)`.
+2. Escribir `main` con el patrón de instalación (`CLI`, `ES = 0`, vector en `4·n`, `STI`).
+3. Cada rutina: `PUSH` de los registros que usa (en el orden en que después se desapilan al revés), cuerpo con variables `CS:[...]`, `POP` y `IRET`.
+4. `in(P)` se traduce como `MOV DX, P` seguido de `IN AL, DX`. `out(P, v)` se traduce como `MOV DX, P`, `MOV AL, v` y `OUT DX, AL`.
+5. `if`/`else` se traducen con `CMP` y saltos; para valores sin signo se usan `JA`/`JB` y para valores con signo `JG`/`JL`.
+:::
+
+### Aplicación a Intel 8086
+
+#### Vector de interrupciones
+
+El vector de interrupciones ocupa las direcciones absolutas **0 a 1023** (00000h–003FFh): **256 entradas de 4 bytes**. La entrada n está en la dirección **4·n**: primero el **desplazamiento** (2 bytes, se carga en IP) y después el **segmento** (2 bytes, se carga en CS). [N8086-3; OF-P10, 00:45:19–00:50:23]
+
+| n | Dirección del desplazamiento | Dirección del segmento |
+|---:|---:|---:|
+| 8 | 4·8 = 32 | 34 |
+| 9 | 36 | 38 |
+| 40 | 4·40 = 160 | 162 |
+| n | 4·n | 4·n + 2 |
+
+: Cálculo de la entrada del vector. Los números 8 y 40 son los del examen de febrero de 2026.
+
+#### Instrucciones que se usan
+
+| Instrucción | Qué hace (cartilla del curso) |
+|---|---|
+| `INT n` | `PUSHF`, `PUSH CS`, `PUSH IP`; `CS:IP = Mem[n·4]`; pone **I = 0** y **T = 0** |
+| `IRET` | `POP IP`, `POP CS`, `POPF` (restaura todas las banderas, incluida IF) |
+| `CLI` / `STI` | IF = 0 / IF = 1 (`disable()` / `enable()`) |
+| `IN AL, DX` · `IN AX, DX` | lee un byte o una palabra del puerto cuya dirección está en DX |
+| `OUT DX, AL` · `OUT DX, AX` | escribe un byte o una palabra en el puerto DX |
+| `PUSHF` / `POPF` | apila y desapila FLAGS |
+
+: Instrucciones de interrupciones y E/S del 8086 [CART; N8086-3]. Una interrupción de hardware hace lo mismo que `INT n`, con el n que pone el 8259 en el bus.
+
+Con `IN` y `OUT` la dirección del puerto se pone en **DX** (también existe la forma con dirección inmediata de 8 bits, `IN AL, 2Ch`). En los problemas los puertos tienen nombres simbólicos, así que conviene usar siempre DX.
+
+#### Variables con `CS:`
+
+::: docente
+**Por qué las rutinas usan `CS:[variable]`.** Cuando empieza la rutina de interrupción, lo único que se sabe con certeza es el valor de **CS**, porque lo cargó el vector. DS puede haberlo cambiado el programa interrumpido. Si se acuerda que DS y CS apuntan a la misma región cuando se cargó el programa, se accede a las variables prefijando CS (por ejemplo `INC WORD PTR CS:[tics]`) y eso funciona aunque alguien haya modificado DS. [OF-P10, 00:35:18–00:40:17; P10, pregunta e]
+:::
+
+#### Instalar una rutina
+
+```asm
+        CLI                                   ; disable(): nadie interrumpe a mitad de la instalación
+        XOR  AX, AX                           ; AX = 0
+        MOV  ES, AX                           ; ES apunta al segmento 0, donde está el vector
+        MOV  WORD PTR ES:[4*N], OFFSET rutina  ; desplazamiento de la rutina en la entrada N
+        MOV  WORD PTR ES:[4*N+2], SEGMENT rutina ; segmento de la rutina
+        STI                                   ; enable()
+```
+
+Esta es la forma de las soluciones oficiales y de la presentación del Práctico 10 [E2602; PP10]. `OFFSET` y `SEGMENT` son los operadores del ensamblador del curso. Si la letra da la dirección física de la rutina (Práctico 10, ej. 1 B), hay que partirla en segmento y desplazamiento: por ejemplo, la dirección 0x41024 puede escribirse como segmento 0x4102 y desplazamiento 0x0004.
+
+::: ojo
+**Errores frecuentes al compilar rutinas de interrupción**
+
+- Terminar con `RET` en lugar de `IRET`.
+- Usar registros sin salvarlos en máquina no dedicada (también AX y DX "solo para un `OUT`").
+- Acceder a variables con DS en lugar de CS.
+- Escribir la entrada del vector en `ES:[n]` en lugar de `ES:[4·n]`, o invertir el desplazamiento y el segmento.
+- Instalar con las interrupciones habilitadas.
+- En `IN`/`OUT`, olvidar que la dirección va en DX y el dato en AL (byte) o AX (palabra).
+:::
+
+### Ejercicio de examen: receptor de mensajes
+
+Se recupera la consigna y resolución del trabajo V6. Origen declarado: examen 11/02/2026, problema 1, `solExAC202602.pdf`, págs. 1–2. [Letra y solución oficial](../../../Material_Curso/Pruebas_anteriores/Letras%20y%20soluciones%20-%20Ex%C3%A1menes%20Anteriores-20261125/2026/solExAC202602.pdf). La comparación directa con ese PDF no se repitió en esta revisión; la simulación C previa está documentada en `Proyecto/Verificaciones/V6_01_ES_Interrupciones/verif_01.c`. La ejecución del ensamblador sigue pendiente.
+
+::: {.consigna etiqueta="Ejercicio 1 · Examen 11/02/2026, Problema 1"}
+Se desea construir un receptor de mensajes sincronizados por tiempo. En este sistema, solo se aceptan mensajes donde cada byte se recibe en una cierta ventana de tiempo.
+
+El mensaje se lee en el puerto de entrada/salida de solo lectura `MENSAJE_ENTRADA`. Cada vez que hay un nuevo byte disponible para ser leído, se dispara la interrupción `nuevoByte()`. El contenido del puerto es eliminado una vez leído.
+
+Los mensajes están formados por tiras de 16 bytes. Una vez recibido el primero, cada byte debe llegar como máximo 20ms más tarde. Si se excede ese límite, el mensaje recibido hasta el momento debe ser descartado, incluyendo el byte que llegó tarde.
+
+Una vez recibidos los 16 bytes del mensaje. Estos se deben escribir en los puertos entrada/salida de solo escritura de 1 byte que se encuentran en las direcciones desde `MENSAJE_SALIDA` hasta `MENSAJE_SALIDA + 15`.
+
+Se dispone de un timer con frecuencia de 1KHz que interrumpe invocando la rutina `tiempo()`.
+
+Se pide:
+
+a) Implementar todas las rutinas necesarias para resolver el problema, sabiendo que la máquina no está dedicada a la tarea.
+
+b) Compilar a 8086 todas las rutinas de la parte anterior, sabiendo que la interrupción del timer es la número 8 y la interrupción nuevoByte es la número 40.
+
+[Letra textual: `solExAC202602.pdf`, págs. 1–2.]{.origen}
+:::
+
+#### Ejercicio 1: receptor de mensajes (febrero 2026)
+
+**Análisis.**
+
+- **Inventario:** `MENSAJE_ENTRADA` es de lectura y se borra al leerlo; `MENSAJE_SALIDA … +15` son de escritura; las interrupciones son `nuevoByte` (40) y `tiempo` (8, a 1 kHz, o sea un tic por milisegundo).
+- **Tipo de máquina:** no dedicada, así que toda la lógica va en las rutinas y `main` instala y retorna.
+- **Estado:** cuántos bytes llegaron (`bytesRecibidos`) y cuántos milisegundos pasaron desde el último byte (`tics`). `tics` se **satura en 20** para que no desborde mientras no llegan bytes.
+
+::: {.solucion etiqueta="Solución oficial (C), con dos erratas corregidas"}
+```c
+char mensaje[16];                      // buffer del mensaje en curso
+char bytesRecibidos = 0;               // cuántos bytes válidos van
+short tics = 0;                        // ms desde el último byte (saturado en 20)
+
+void main() {
+    disable();                         // máquina no dedicada: no sé cómo están
+    // instalar tiempo() en la entrada 8 y nuevoByte() en la 40
+    enable();
+}                                      // retorna: la lógica está en las rutinas
+
+void interrupt tiempo() {
+    tics++;                            // un tic = 1 ms
+    if (tics > 20)
+        tics = 20;                     // saturar: evita el desborde
+}
+
+void interrupt nuevoByte() {
+    char byte = IN(MENSAJE_ENTRADA);   // leer una sola vez: el puerto se borra
+    if (bytesRecibidos > 0 && tics >= 20) {
+        bytesRecibidos = 0;            // llegó tarde: descarto todo, incluido este byte
+    } else {
+        mensaje[bytesRecibidos] = byte;
+        bytesRecibidos++;
+        if (bytesRecibidos == 16) {    // mensaje completo
+            bytesRecibidos = 0;
+            for (short i = 0; i < 16; i++)
+                OUT(MENSAJE_SALIDA + i, mensaje[i]);
+        }
+    }
+    tics = 0;                          // el plazo se mide desde este byte
+}
+```
+:::
+
+Erratas de la solución publicada: `interupt` por `interrupt` en `nuevoByte`, y el comentario "instalar interrupciones" sin decir en qué entradas. La lógica es la de la oficial. La condición `bytesRecibidos > 0` hace que el **primer** byte de un mensaje se acepte aunque haya pasado mucho tiempo.
+
+**Sobre el límite.** La solución oficial adopta `tics >= 20` como criterio de rechazo. Un contador que se reinicia con la llegada del byte y cuenta ticks de un timer periódico no sincronizado no mide exactamente el tiempo físico: el primer tick puede llegar en cualquier fase del período. Además, una vez saturado en 20, ese valor también representa esperas arbitrariamente largas. Por tanto, no es correcto deducir un intervalo exacto de 20–21 ms a partir de ese contador. En el examen se debe declarar la convención discreta adoptada y distinguirla de la restricción temporal física.
+
+::: {.solucion etiqueta="Solución oficial (8086), con erratas corregidas"}
+```asm
+mensaje        db 16 dup(0)              ; char mensaje[16]
+bytesRecibidos db 0                      ; char
+tics           dw 0                      ; short
+
+PROC main
+     CLI                                 ; disable()
+     XOR BX, BX
+     MOV ES, BX                          ; ES = 0: segmento del vector
+     MOV WORD PTR ES:[32], OFFSET tiempo     ; 4*8 = 32: desplazamiento
+     MOV WORD PTR ES:[34], SEGMENT tiempo    ; 4*8+2: segmento
+     MOV WORD PTR ES:[160], OFFSET nuevoByte ; 4*40 = 160
+     MOV WORD PTR ES:[162], SEGMENT nuevoByte
+     STI                                 ; enable()
+     RET                                 ; no dedicada: termina
+ENDP
+
+PROC FAR tiempo
+     INC WORD PTR CS:[tics]              ; no usa registros: nada que salvar
+     CMP WORD PTR CS:[tics], 20
+     JLE finTiempo
+     MOV WORD PTR CS:[tics], 20          ; saturar en 20
+finTiempo:
+     IRET                                ; restaura FLAGS, CS e IP
+ENDP
+
+PROC FAR nuevoByte
+     PUSH AX                             ; salvar todo lo que se toca
+     PUSH DX
+     PUSH BX
+     MOV DX, MENSAJE_ENTRADA
+     IN  AL, DX                          ; byte = IN(MENSAJE_ENTRADA)
+     CMP BYTE PTR CS:[bytesRecibidos], 0
+     JE  guardar                         ; primer byte: siempre se acepta
+     CMP WORD PTR CS:[tics], 20
+     JL  guardar                         ; a tiempo
+     MOV BYTE PTR CS:[bytesRecibidos], 0 ; tarde: descartar
+     JMP finNuevoByte
+guardar:
+     XOR BX, BX
+     MOV BL, CS:[bytesRecibidos]         ; BX = índice
+     MOV CS:[mensaje + BX], AL
+     INC BYTE PTR CS:[bytesRecibidos]
+     CMP BYTE PTR CS:[bytesRecibidos], 16
+     JNE finNuevoByte
+     MOV BYTE PTR CS:[bytesRecibidos], 0
+     XOR BX, BX                          ; i = 0
+     MOV DX, MENSAJE_SALIDA
+copiar:
+     CMP BX, 16
+     JE  finNuevoByte
+     MOV AL, CS:[mensaje + BX]
+     OUT DX, AL                          ; OUT(MENSAJE_SALIDA + i, mensaje[i])
+     INC DX
+     INC BX
+     JMP copiar
+finNuevoByte:
+     MOV WORD PTR CS:[tics], 0           ; tics = 0
+     POP BX                              ; orden inverso a los PUSH
+     POP DX
+     POP AX
+     IRET
+ENDP
+```
+:::
+
+Correcciones respecto de la publicada: la definición `mensaje db 0 dup(16)` no reserva los 16 bytes requeridos (lo correcto es `16 dup(0)`); sobraba una coma en `IN AL, DX,`. Además, las etiquetas `else` y `for` se renombraron a `guardar` y `copiar` para no confundirlas con palabras de C. `tiempo` no salva registros porque no usa ninguno y las banderas que modifica las restaura `IRET`.
+
+### Del catálogo: cobertura inicial
+
+| Evaluación | Problema | Método | Estado |
+|---|---:|---|---|
+| Examen 11/02/2026 | 1 | Recepción de mensajes, timer, C/8086 | Incorporado desde V6; cotejo de letra pendiente |
+| Examen 23/07/2026 | 1 | Máquina expendedora | Resolución previa V6; migración pendiente |
+| Examen 23/07/2025 | 2 | Balanza | Resolución previa V6; migración pendiente |
+| Examen 13/02/2025 | 2 | Letrero LED | Pendiente de desarrollar |
+| Examen 15/12/2025 | 2 | Velocidad crucero | Pendiente de desarrollar |
+
+El índice oficial por temas enumera además parciales y exámenes históricos que deben desglosarse por número de ejercicio a partir de las letras originales. Esta tabla **no certifica cobertura completa**.
+
+### Fuentes de los aportes
+
+- Nota 16, versión de portada 4.4 (2026), páginas 2–15.
+- OpenFING, Teórico 2022, Clase 17 (01:10:42–01:20:43) y Clase 18 (00:00:01–00:10:03); transcripciones en `Material_Curso/OpenFING/Teorico_2022/`.
+- OpenFING, Práctico 2020, P9 ejercicios 1 y 7 (00:45:26–00:50:25 y 00:55:29–01:00:29); P10 ejercicio 3 (00:35:18–00:40:17 y 00:45:19–00:52:23). Referencias heredadas de V6, no reauditoría completa en esta sesión.
+- N8086-3: `Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf`; CART: `cartillaIntel.pdf` en la misma carpeta; PP10: `Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Presentacion-practico10.pdf`.
+- E2602: `solExAC202602.pdf`; material previo V6: `Material_Estudio_V6/01_ES_e_Interrupciones/01_ES_e_Interrupciones.md`, blob `059bbdd2e69cbaeaa2def2743a0c669e19a81cc3`.
