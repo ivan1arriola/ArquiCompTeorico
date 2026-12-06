@@ -211,3 +211,10 @@ Iván decidió abreviar el material porque no llega a estudiar 20 documentos V5 
 ## 11. V7: estructura por capítulo (06/12/2026)
 
 Iván pidió que cada capítulo tenga carpeta propia, un Markdown cuya primera versión sea la conversión de las Notas oficiales y recursos separados. Se prepararon 20 carpetas con manifiestos de fuentes (23 PDF, cuatro para X86), un conversor preliminar y la adaptación del generador. La conversión real, el cotejo y el enriquecimiento siguen pendientes: no se descargaron los PDF del repositorio privado al entorno de ejecución. No se activó GitHub Actions. No se alteraron los PDF originales ni los materiales V4–V6.
+
+
+### Conversión automática ejecutada y auditada (06/12/2026)
+
+- Ejecución inicial: [47686897857](https://github.com/ivan1arriola/ArquiCompTeorico/actions/runs/47686897857), commit a5af91f3. Se detectaron falsos positivos graves de tablas, especialmente en las diapositivas de Superescalares.
+- Segunda extracción corregida: [47687130732](https://github.com/ivan1arriola/ArquiCompTeorico/actions/runs/47687130732), commit a9e5438432d7bc97dfc8023893c368e7a6daa3f4. 20 capítulos, 23 PDF, 516 páginas, 130 tablas candidatas, 955 recortes candidatos, 282 alertas de heurística. Se conserva texto bruto y una referencia visual de cada página. El informe `Material_Estudio_Libro/auditoria_extraccion.json` acredita integridad de las fuentes y presencia de recursos; no acredita fidelidad semántica, fórmulas, tablas ni clasificación visual.
+- La base se publicó en el PR #4, no en main. Pendiente: cotejar 516 páginas, eliminar duplicaciones, corregir símbolos y formato, clasificar diagramas/circuitos/máquinas de estado y reconstruir tablas genuinas. Aún no se ha iniciado el enriquecimiento ni se han generado PDF/EPUB definitivos.

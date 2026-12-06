@@ -21,4 +21,4 @@ Cada carpeta contiene un único Markdown canónico (`capitulo.md`), un manifiest
 
 ## Estado inicial
 
-Las veinte carpetas están preparadas, con sus fuentes oficiales identificadas por ruta y SHA. La conversión inicial no está ejecutada en el repositorio remoto; no debe confundirse con un capítulo ya redactado. No se han activado workflows de GitHub Actions.
+Las veinte carpetas están preparadas, con sus fuentes oficiales identificadas por ruta y SHA. La extracción automática inicial y una segunda pasada corregida se ejecutaron mediante GitHub Actions en la rama del PR #4. El informe [auditoria_extraccion.json](auditoria_extraccion.json) acredita 516 páginas, 130 tablas candidatas, 955 recortes candidatos y 282 alertas de heurística. Cada página tiene referencia visual y texto bruto en verificaciones/. No se ha completado el cotejo ni el enriquecimiento. No ejecutar nuevamente el workflow temporal sobre capítulos modificados.
