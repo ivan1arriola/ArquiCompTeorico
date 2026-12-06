@@ -10,6 +10,8 @@
 
 ## 2. Metodología de enseñanza
 
+> **Vigente desde el 06/12/2026: [Marco V6](MARCO_V6.md).** Donde los puntos siguientes hablan de V5 (20 documentos integrales, piloto 01, puertas de aceptación), rige V6: 8 documentos abreviados con PDF y EPUB. Las reglas de rigor de la sección 4 siguen vigentes.
+
 1. Partir de los fundamentos y explicar los prerrequisitos necesarios sin asumir conocimientos no demostrados.
 2. Explicar cada concepto mediante razonamiento desarrollado, ejemplos pertinentes, tablas, diagramas, código y trazas paso a paso cuando corresponda.
 3. Conectar teoría con implementación real, especialmente con la arquitectura Intel 8086 y el laboratorio MOAB cuando aporte al objetivo curricular.
