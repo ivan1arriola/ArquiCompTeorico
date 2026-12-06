@@ -1,0 +1,50 @@
+name: Convertir Notas V7 (una vez)
+on:
+  push:
+    branches: [estudio/v7-capitulos-15-16]
+    paths:
+      - '.github/workflows/convertir-notas-v7.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  conversion:
+    if: github.ref == 'refs/heads/estudio/v7-capitulos-15-16'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: estudio/v7-capitulos-15-16
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r Herramientas/v6/requisitos_conversion.txt
+      - run: python Herramientas/v6/convertir_notas.py --solo-plan
+      - run: python Herramientas/v6/convertir_notas.py
+      - name: Validar y publicar únicamente la base preliminar
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          caps = sorted(Path("Material_Estudio_Libro/capitulos").glob("*/fuentes.json"))
+          assert len(caps) == 20
+          pages = 0
+          for p in caps:
+              m = json.loads(p.read_text())
+              assert m["estado"] == "base_convertida_pendiente_cotejo", p
+              audit = json.loads((p.parent / "verificaciones/extraccion.json").read_text())
+              assert audit, p
+              pages += len(audit)
+              md = (p.parent / "capitulo.md").read_text()
+              assert "BASE_NOTA_PENDIENTE" not in md and len(md) > 500, p
+              print(p.parent.name, len(audit), "páginas")
+          print("Total páginas:", pages)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f Material_Estudio_Libro/capitulos/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Extraer base Markdown de las 23 Notas (pendiente cotejo visual)"
+          git push origin HEAD:estudio/v7-capitulos-15-16
