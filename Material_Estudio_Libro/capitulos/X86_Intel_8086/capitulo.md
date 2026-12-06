@@ -9790,3 +9790,74 @@ Preguntas
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
+
+## Aportes a la fuente 4: Interrupciones y DMA {#x86-aportes-fuente-4}
+
+Esta sección distingue expresamente correcciones y ampliaciones propias de la transcripción original.
+
+### Erratas técnicas detectadas
+
+**RESET (fuente 4, pág. 7).** El pin RESET del Intel 8086 es activo en alto. El estado inicial del 8086/8088 original es CS=FFFFh e IP=0000h; el acceso físico es FFFF0h. La pareja F000h:FFF0h también representa esa dirección física, pero no es el estado de registros de RESET de este procesador. Referencias primarias: [Intel 8086 Family User's Manual, tabla 2-4, pág. impresa 2-29, PDF 55](https://www.ceibo.com/eng/datasheets/Intel_8086_Family_Users_Manual.pdf#page=55) y [Intel 8086, datasheet 231455-005, tabla 1, PDF 3](https://datasheets.chipdb.org/Intel/x86/808x/datashts/8086/231455-005.pdf#page=3), consultadas visualmente.
+
+**OUT (fuente 4, pág. 21).** La descripción y el formato son correctos; en la lógica de la diapositiva se intercambian los índices de operandos. El puerto es el primer operando y AL/AX el segundo.
+
+**LED (fuente 4, págs. 24–26).** Si el contador empieza en 0 y se compara con 18 antes de incrementar, la primera conmutación ocurre en el tic 19, no en el 18. La corrección consiste en incrementar primero y comprobar después. Para invertir exclusivamente el bit 0 se puede usar XOR 1 en vez de NOT, que invierte el byte entero. Se presupone que los otros bits deben permanecer en 0 según la inicialización del ejemplo; en un dispositivo real hay que respetar los bits reservados.
+
+### Instrucciones de interrupción y E/S
+
+| Instrucción | Efecto en 8086 | Restricción |
+| --- | --- | --- |
+| INT n | Apila FLAGS, CS, IP; limpia IF y TF; carga vector n | n inmediato de 8 bits |
+| CLI | IF=0 | No inhibe NMI ni INT software |
+| STI | IF=1 | Reconocimiento INTR tras la instrucción siguiente |
+| IRET | Desapila IP, CS y FLAGS | No equivale a RET cercano |
+| IN AL/AX, puerto | Lee 8/16 bits | Puerto inmediato 8 bits o DX |
+| OUT puerto, AL/AX | Escribe 8/16 bits | Puerto inmediato 8 bits o DX |
+
+[Tabla editable](tablas/instrucciones-es-interrupciones.csv).
+
+El INTR del 8086 original es activo en alto y sensible a nivel; NMI es sensible al flanco ascendente y usa el vector 2. No confundir el modo de detección del PIC con el pin de la CPU. El datasheet Intel anterior documenta ambos.
+
+### Vector de interrupciones (IVT)
+
+En modo real del 8086, la tabla ocupa 1024 bytes, desde 00000h hasta 003FFh. Cada entrada contiene primero el desplazamiento IP y luego el segmento CS, ambos en little endian. Para vector n, sus direcciones físicas son 4n y 4n+2.
+
+| Vector decimal | Dirección del IP | Dirección del CS |
+|---:|---:|---:|
+| 0 | 0x0000 | 0x0002 |
+| 2 | 0x0008 | 0x000A |
+| 8 | 0x0020 | 0x0022 |
+| 15 | 0x003C | 0x003E |
+| 40 | 0x00A0 | 0x00A2 |
+| 255 | 0x03FC | 0x03FE |
+
+La dirección de la rutina se calcula como (CS × 16 + IP) módulo 2²⁰. Al instalar una entrada con acceso directo a la IVT, impedir que se atienda una interrupción enmascarable durante la actualización de sus dos palabras; conservar el estado previo de IF si el contrato lo exige. Esto no constituye una garantía de atomicidad frente a NMI. En una máquina no dedicada también se debe considerar el mecanismo del sistema operativo, la residencia del manejador anterior y el protocolo de reconocimiento al controlador.
+
+### Ejercicio de clase: LED con timer
+
+Fuente: diapositivas 24–26 (2017); no es un ejercicio de examen. Se usa el supuesto explícito de 18 interrupciones por segundo, no se afirma que un timer físico de PC funcione exactamente a esa frecuencia.
+
+Estado: contador de 0 a 17 y LED de un bit. En cada tic se incrementa el contador; cuando llega a 18 vuelve a cero y cambia el LED. El período completo del LED es de 36 tics, equivalente a dos segundos con el supuesto de la letra.
+
+```text
+TIMER:
+    contador ← contador + 1
+    si contador = 18:
+        contador ← 0
+        estadoLED ← estadoLED XOR 1
+        OUT(ES_LED, estadoLED)
+    retornar de interrupción
+```
+
+![Máquina de estado del LED: contador y conmutación](maquinas_de_estado/led-timer.svg)
+
+[Ensamblador corregido](codigo/led_timer.asm). Se conserva el contexto de AX y DX y se usa CS para las variables residentes. Este fragmento no es un programa completo: la inicialización, instalación de la ISR y el protocolo del controlador de interrupciones dependen del entorno. Véase el [modelo comprobable](verificaciones/led_timer.py).
+
+Se comprobó el modelo en JavaScript durante 360 tics: 20 conmutaciones, en los tics 18, 36, ..., 360. El algoritmo original conmuta en 19, 38, ... . No se ejecutó el ensamblador ni el archivo Python; se incluyen para reproducir la revisión.
+
+### DMA y contexto
+
+En el modelo de las diapositivas 31–35, la CPU programa el controlador, que solicita el bus y efectúa las transferencias. El robo de un ciclo puede suspender accesos al bus sin apilar CS:IP ni FLAGS. Una interrupción posterior es un mecanismo distinto. La granularidad, arbitraje, señal de finalización y modo de transferencia dependen del hardware. Véanse los [capítulos 15](../15_Entrada_y_Salida/capitulo.md) y [16](../16_Interrupciones/capitulo.md).
+
+Pendiente: cotejar las instrucciones de las fuentes 1–3, incorporar prácticas y exámenes reales de ensamblador, verificar código con un ensamblador/emulador y cubrir el catálogo completo.
+

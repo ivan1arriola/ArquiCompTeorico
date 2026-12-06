@@ -228,3 +228,8 @@ Se inspeccionaron visualmente las 15 páginas de la Nota 16, recuperando 25 enca
 ### Nota 15 — revisión y aportes iniciales (06/12/2026)
 
 Se inspeccionaron 20 páginas y se identificaron los 18 recursos gráficos; comparación normalizada 20/20 con la extracción anterior. Se recuperaron 8 encabezados, se reconstruyó el bus en SVG y se reclasificaron seis diagramas antes guardados como ilustraciones. Base editorial 0e13d56d3a98df419b0bb2d68a07c7bbf63c52d0. En un commit separado se añadieron cuatro tablas CSV/Markdown, ejercicios de máscaras (8.388.608 combinaciones comprobadas en JS), DMA y referencia al segundo parcial de 2025. La solución DMA completa, cotejo de letra, bibliografía, revisión textual exhaustiva y compilación siguen pendientes. No se declara terminado.
+
+
+### Intel 8086 — fuente 4 (06/12/2026)
+
+Revisión de 37 diapositivas de Interrupciones y DMA, con imágenes completas y recuperación de texto/código gráfico seleccionado. Base editorial afcb4397b05d15d939568339cf2b3a4d129c350b. Erratas RESET (verificadas con Intel), OUT y LED; tabla de instrucciones, IVT, diagrama de estados, ASM y prueba reproducible de modelo LED. Comprobación JS de 360 tics y 256 vectores. Quedan 189 páginas de fuentes 1–3 por inspeccionar, cotejo exhaustivo, recortes, emulación, evaluaciones y compilación. No se declara terminado.
