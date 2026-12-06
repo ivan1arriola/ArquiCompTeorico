@@ -1,0 +1,83 @@
+/* Estilo Libro V6 — mismo aspecto en PDF (Chrome) y EPUB. Paleta y tipografías de §7.1 del marco V5. */
+@font-face { font-family: "Noto Sans"; src: url("fuentes/NotoSans-VF.ttf"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Noto Sans"; src: url("fuentes/NotoSans-Italic-VF.ttf"); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: "Lato"; src: url("fuentes/Lato-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Lato"; src: url("fuentes/Lato-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Lato"; src: url("fuentes/Lato-Black.ttf"); font-weight: 900; }
+@font-face { font-family: "Lato"; src: url("fuentes/Lato-Italic.ttf"); font-weight: 400; font-style: italic; }
+
+:root { --tinta: #143946; --acento: #176875; --gris: #52636a; --ocre: #996b29; --fondo: #f2f6f7; }
+
+html { font-family: "Noto Sans", sans-serif; font-size: 10.8pt; line-height: 1.52; color: #1d2b30; }
+body { margin: 0; hyphens: auto; }
+p { margin: 0 0 0.6em; text-align: left; }
+
+h1, h2, h3, h4 { font-family: "Lato", sans-serif; color: var(--tinta); line-height: 1.2; break-after: avoid; page-break-after: avoid; }
+h1 { font-size: 22pt; font-weight: 900; margin: 0 0 0.5em; border-bottom: 2.5px solid var(--acento); padding-bottom: 0.2em; }
+h1:not(:first-of-type) { break-before: page; page-break-before: always; }
+h2 { font-size: 14.5pt; font-weight: 700; margin: 1.3em 0 0.4em; color: var(--acento); }
+h3 { font-size: 11.5pt; font-weight: 700; margin: 1em 0 0.3em; }
+.header-section-number { color: var(--acento); margin-right: 0.35em; }
+
+a { color: var(--acento); text-decoration: none; }
+strong { color: var(--tinta); }
+
+/* Tablas: nunca se cortan */
+table { border-collapse: collapse; margin: 0.6em 0 1em; font-size: 9.6pt; break-inside: avoid; page-break-inside: avoid; width: auto; max-width: 100%; }
+th { background: var(--tinta); color: #fff; font-family: "Lato", sans-serif; font-weight: 700; text-align: left; padding: 4px 8px; }
+td { border-bottom: 1px solid #c9d5d8; padding: 3px 8px; vertical-align: top; }
+tr:nth-child(even) td { background: var(--fondo); }
+caption { caption-side: bottom; font-size: 8.6pt; color: var(--gris); text-align: left; padding-top: 3px; }
+
+/* Código y cálculos */
+pre { font-family: "DejaVu Sans Mono", "Consolas", monospace; font-size: 8.7pt; line-height: 1.38; background: #f6f8f8; border-left: 3px solid var(--acento); padding: 6px 10px; white-space: pre-wrap; margin: 0.5em 0 0.9em; }
+code { font-family: "DejaVu Sans Mono", "Consolas", monospace; font-size: 0.9em; }
+p code, li code, td code { background: #eef3f4; padding: 0 3px; border-radius: 2px; overflow-wrap: anywhere; }
+td { overflow-wrap: anywhere; }
+
+/* Figuras */
+figure { margin: 0.8em 0 1em; text-align: center; break-inside: avoid; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 200mm; }
+figure.ancha img { width: 100%; }
+figcaption { font-size: 8.8pt; color: var(--gris); text-align: left; margin-top: 4px; }
+
+/* Recuadros: ::: {.metodo} ::: {.docente} ::: {.libro} ::: {.ojo} ::: {.consigna} ::: {.solucion} */
+div.metodo, div.docente, div.libro, div.ojo, div.consigna, div.solucion, div.clave {
+  border-left: 4px solid var(--acento); background: var(--fondo); padding: 6px 12px 4px; margin: 0.7em 0 1em; break-inside: avoid; page-break-inside: avoid; }
+div.metodo { border-color: var(--tinta); }
+div.docente { border-color: var(--acento); }
+div.libro { border-color: var(--ocre); background: #f8f3ea; }
+div.ojo { border-color: #a63d2f; background: #f9eeec; }
+div.consigna { border-color: var(--gris); background: #fff; border: 1px solid #c9d5d8; border-left: 4px solid var(--gris); }
+div.solucion { border-color: #2e7d4f; background: #f0f7f2; break-inside: auto; page-break-inside: auto; }
+div.clave { border-color: var(--tinta); background: #e8f0f2; }
+div.metodo > p:first-child, div.docente > p:first-child, div.libro > p:first-child, div.ojo > p:first-child,
+div.consigna > p:first-child, div.solucion > p:first-child, div.clave > p:first-child { margin-top: 0.2em; }
+.etiqueta { font-family: "Lato", sans-serif; font-weight: 900; font-size: 8.4pt; letter-spacing: 0.06em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+div.docente .etiqueta { color: var(--acento); }
+div.libro .etiqueta { color: var(--ocre); }
+div.ojo .etiqueta { color: #a63d2f; }
+div.solucion .etiqueta { color: #2e7d4f; }
+div.consigna .etiqueta, div.metodo .etiqueta, div.clave .etiqueta { color: var(--tinta); }
+
+.origen { font-size: 8.6pt; color: var(--gris); }
+
+/* Portada (solo PDF); el bloque de título de Pandoc se oculta porque la portada lo reemplaza */
+header#title-block-header { display: none; }
+.portada { height: 257mm; display: flex; flex-direction: column; break-after: page; page-break-after: always; }
+.portada .curso { font-family: "Lato"; font-size: 10pt; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gris); border-bottom: 1px solid #c9d5d8; padding-bottom: 6px; }
+.portada .numero { font-family: "Lato"; font-weight: 900; font-size: 64pt; color: var(--acento); margin-top: 38mm; line-height: 1; }
+.portada .titulo { font-family: "Lato"; font-weight: 900; font-size: 30pt; color: var(--tinta); line-height: 1.1; margin-top: 4mm; }
+.portada .subtitulo { font-size: 13pt; color: var(--gris); margin-top: 5mm; max-width: 140mm; }
+.portada .pie { margin-top: auto; font-size: 8.8pt; color: var(--gris); border-top: 1px solid #c9d5d8; padding-top: 6px; }
+
+/* Índice */
+nav#TOC { break-after: page; page-break-after: always; }
+nav#TOC > ul { columns: 2; column-gap: 9mm; }
+nav#TOC ul { list-style: none; padding-left: 0; margin: 0; }
+nav#TOC ul ul { padding-left: 1.1em; font-size: 9.4pt; }
+nav#TOC li { break-inside: avoid; margin: 1px 0; }
+nav#TOC > ul > li > a { font-family: "Lato"; font-weight: 700; color: var(--tinta); }
+nav#TOC::before { content: "Contenido"; display: block; font-family: "Lato"; font-weight: 900; font-size: 22pt; color: var(--tinta); border-bottom: 2.5px solid var(--acento); margin-bottom: 0.6em; }
+
+@page { size: A4; margin: 19mm 19mm 20mm; }

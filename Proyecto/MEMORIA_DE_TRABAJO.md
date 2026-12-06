@@ -197,3 +197,12 @@ El usuario aprobó expresamente la edición `01_Sistemas_de_Numeracion_V5_Libro.
 
 **Estado:** diseño editorial aprobado por el usuario; auditoría académica y técnica integral aún pendiente. La edición revisada del Markdown, los activos vectoriales, el generador Libro y el PDF todavía requieren publicación y lectura de vuelta en GitHub. No confundir esta aprobación editorial con la aprobación completa del piloto ni iniciar los otros documentos sin superar las puertas restantes.
 
+
+
+## 10. Paso a V6: material abreviado (06/12/2026)
+
+Iván decidió abreviar el material porque no llega a estudiar 20 documentos V5 antes del examen del 15/12, y pidió además versión EPUB. Se ponderaron los temas con las letras de los 6 exámenes más recientes (dic-2024 a jul-2026: 12 problemas y 24 preguntas) y el índice por temas 2020–jul. 2024. Aprobó la división en 8 documentos de [MARCO_V6.md](MARCO_V6.md): 1 E/S e interrupciones, 2 8086, 3 ROM/RAM, 4 caché, 5 combinatorios, 6 secuenciales, 7 datos, 8 teoría corta. Destino `Material_Estudio_V6/`. El piloto 01 V5 queda sin cerrar (su PDF Libro aprobado el 28/11 y el generador no estaban en el repo ni los tenía Iván).
+
+### Documento V6 01 — E/S e interrupciones (06/12/2026)
+
+`Material_Estudio_V6/01_ES_e_Interrupciones/` (25 págs. PDF + EPUB). Ejercicios resueltos: examen feb. 2026 P1 (C y 8086), jul. 2026 P1 (expendedora) y jul. 2025 P2 (balanza). Las tres soluciones oficiales tienen erratas, registradas en el documento: `db 0 dup(16)`; puertos `CAJA`/`CILINDRO` inexistentes, `=` por `==`, estado `INICIAL` sin definir; cálculo del peso y precedencia de `<<` en la balanza. Verificación: `Proyecto/Verificaciones/V6_01_ES_Interrupciones/verif_01.c` (gcc, simulación de eventos, todo OK). Pendiente: ejecutar el 8086 en un simulador; ArquiSim usa otro dialecto.
