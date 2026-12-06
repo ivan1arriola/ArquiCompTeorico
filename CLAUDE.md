@@ -2,6 +2,8 @@
 
 Repo de estudio de Arquitectura de Computadoras (FING, UdelaR), de Iván Arriola. El punto de entrada es [README.md](README.md). Antes de producir o modificar material, leer [Proyecto/MARCO_V6.md](Proyecto/MARCO_V6.md) (estándar vigente desde el 06/12/2026), [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md) y [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md). V5 (`MARCO_DIDACTICO_V5.md`, `SEGMENTACION_DOCUMENTOS_V5.md`) y la auditoría retrospectiva quedan como antecedentes.
 
+> **Vigente desde el 06/12/2026 (02:44): [Proyecto/MARCO_LIBRO.md](Proyecto/MARCO_LIBRO.md)**, un solo libro con 20 capítulos (uno por Nota), que reemplaza a V6. Lo que sigue sobre V6 queda como antecedente.
+
 ## Objetivo y estándar vigente: V6
 
 Preparar el **examen del curso del 15/12/2026**. Desde el 06/12/2026 rige [Proyecto/MARCO_V6.md](Proyecto/MARCO_V6.md): **8 documentos abreviados** (15–25 páginas), ordenados por peso en los exámenes, cada uno con una fuente Markdown y dos salidas, **PDF y EPUB**, en `Material_Estudio_V6/`.
