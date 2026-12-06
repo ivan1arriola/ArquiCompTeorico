@@ -32,6 +32,8 @@ Cómo se cumplen:
 ## 4. Producción
 
 - Fuentes: `Material_Estudio_Libro/capitulos/<ID>_<Nombre>.md`; orden en `orden.txt`; metadatos en `libro.yaml`; figuras en `Material_Estudio_Libro/figuras/`.
-- Generador: `Herramientas/v6/construir_libro.sh Material_Estudio_Libro` → `Arquitectura_de_Computadoras_Libro.pdf` y `.epub` (estilo Libro aprobado el 28/11).
+- **PDF final (pedido de Iván, 06/12 02:48): se genera con la herramienta de PDF de Claude (ReportLab), no con el motor HTML del repo:** `python3 Herramientas/libro/md_a_pdf.py Material_Estudio_Libro` → `Arquitectura_de_Computadoras_Libro.pdf`. Pandoc solo lee el Markdown (AST) y dibuja las figuras Mermaid (PNG). Tipografías Noto Sans y Lato, con DejaVu para símbolos.
+- EPUB: `Herramientas/v6/construir_libro.sh` (Pandoc).
+- Herramientas del libro: `Herramientas/libro/nota_a_md.py` (borrador Markdown de una Nota desde el PDF), `recorte.sh` (recorte de figuras del PDF de la Nota) y `catalogo.py` (arranque de cada pregunta del catálogo → `Proyecto/Catalogo/arranques.tsv`).
 - Los capítulos se redactan por **peso en exámenes** (15–16, X86, 06–09, 19, 04–05, 07–08–10–11, 01–03, 12–14–18–SUP) para que, si no se llega a todo, lo que falte sea lo que menos puntos da. El libro se regenera y entrega después de cada capítulo; los capítulos pendientes aparecen marcados "en preparación".
 - Siguen vigentes las reglas de `CLAUDE.md`: no inventar, origen exacto, verificar, registrar discrepancias. El trabajo lo hace la sesión principal sin subagentes (pedido de Iván del 26/11 por costo).
