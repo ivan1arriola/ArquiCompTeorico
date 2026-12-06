@@ -1,7 +1,7 @@
 # Capítulo X86 · Intel 8086 {#cap-x86}
 
 ::: pendiente
-**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** No equivale a una transcripción certificada ni a un capítulo enriquecido.
+**Base convertida automáticamente; revisión por fuente.** Fuente 4 (Interrupciones y DMA, 2017): 37 páginas inspeccionadas, diapositivas completas y contenido gráfico seleccionado recuperado. Fuentes 1–3: pendientes de revisión. No equivale a una transcripción certificada.
 :::
 
 ## Fuente 1: Notas_8086_Microprocesador_General_2011_v2.2
@@ -8658,11 +8658,11 @@ Funciones 8086
 
 Origen: Material_Curso/Temario/11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf (blob 5afa3d01d1d26dc8f22773b3e56fb7baaf27eef8).
 
-### Página PDF 1 {#nota-x86-n04-p001}
+### Página PDF 1 — Interrupciones en 8086 {#nota-x86-n04-p001}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p001-pagina.jpg)
+![Diapositiva original: Interrupciones en 8086](verificaciones/paginas/X86-n04-p001-pagina.jpg)
 
-![Recurso de la Nota, página PDF 1; pie pendiente de cotejo](diagramas/X86-n04-p001-visual-08.png)
+[Recorte automático conservado](diagramas/X86-n04-p001-visual-08.png)
 
 Conociendo m´as del 8086
 
@@ -8684,11 +8684,11 @@ Arquitectura de Computadoras, 2017
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 2 {#nota-x86-n04-p002}
+### Página PDF 2 — Contextualización {#nota-x86-n04-p002}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p002-pagina.jpg)
+![Diapositiva original: Contextualización](verificaciones/paginas/X86-n04-p002-pagina.jpg)
 
-![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](diagramas/X86-n04-p002-visual-10.png)
+[Recorte automático conservado](diagramas/X86-n04-p002-visual-10.png)
 
 Conociendo m´as del 8086
 
@@ -8698,7 +8698,7 @@ Ejercicio
 Acceso directo a memoria
 Contextualizaci´on
 
-![Recurso de la Nota, página PDF 2; pie pendiente de cotejo](ilustraciones/X86-n04-p002-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p002-visual-03.png)
 
 Motivaci´on de las interrupciones.
 
@@ -8713,11 +8713,11 @@ E/S e interrupciones.
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 3 {#nota-x86-n04-p003}
+### Página PDF 3 — Contenido {#nota-x86-n04-p003}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p003-pagina.jpg)
+![Diapositiva original: Contenido](verificaciones/paginas/X86-n04-p003-pagina.jpg)
 
-![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](diagramas/X86-n04-p003-visual-11.png)
+[Recorte automático conservado](diagramas/X86-n04-p003-visual-11.png)
 
 Conociendo m´as del 8086
 
@@ -8727,7 +8727,7 @@ Ejercicio
 Acceso directo a memoria
 Contenido
 
-![Recurso de la Nota, página PDF 3; pie pendiente de cotejo](ilustraciones/X86-n04-p003-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p003-visual-03.png)
 
 1
 Conociendo m´as del 8086
@@ -8747,11 +8747,11 @@ Acceso directo a memoria
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 4 {#nota-x86-n04-p004}
+### Página PDF 4 — Construyendo un sistema basado en el 8086/8 {#nota-x86-n04-p004}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p004-pagina.jpg)
+![Diapositiva original: Construyendo un sistema basado en el 8086/8](verificaciones/paginas/X86-n04-p004-pagina.jpg)
 
-![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](diagramas/X86-n04-p004-visual-09.png)
+[Recorte automático conservado](diagramas/X86-n04-p004-visual-09.png)
 
 Conociendo m´as del 8086
 
@@ -8761,7 +8761,7 @@ Ejercicio
 Acceso directo a memoria
 Construyendo un sistema basado en el 8086/8
 
-![Recurso de la Nota, página PDF 4; pie pendiente de cotejo](ilustraciones/X86-n04-p004-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p004-visual-03.png)
 
 Los microprocesadores 8086/8 necesitan circuitos extra para
 construir un sistema.
@@ -8780,11 +8780,11 @@ circuitos extra: 8288 Bus Controller, 8284A Clock Generator,
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 5 {#nota-x86-n04-p005}
+### Página PDF 5 — Circuitos en modo máximo {#nota-x86-n04-p005}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p005-pagina.jpg)
+![Diapositiva original: Circuitos en modo máximo](verificaciones/paginas/X86-n04-p005-pagina.jpg)
 
-![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](diagramas/X86-n04-p005-visual-06.png)
+[Recorte automático conservado](diagramas/X86-n04-p005-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -8794,18 +8794,18 @@ Ejercicio
 Acceso directo a memoria
 Circuitos en modo m´aximo
 
-![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](ilustraciones/X86-n04-p005-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p005-visual-03.png)
 
-![Recurso de la Nota, página PDF 5; pie pendiente de cotejo](ilustraciones/X86-n04-p005-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p005-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 6 {#nota-x86-n04-p006}
+### Página PDF 6 — Evolución: 80186/80188 {#nota-x86-n04-p006}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p006-pagina.jpg)
+![Diapositiva original: Evolución: 80186/80188](verificaciones/paginas/X86-n04-p006-pagina.jpg)
 
-![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](diagramas/X86-n04-p006-visual-14.png)
+[Recorte automático conservado](diagramas/X86-n04-p006-visual-14.png)
 
 Conociendo m´as del 8086
 
@@ -8815,7 +8815,7 @@ Ejercicio
 Acceso directo a memoria
 Evoluci´on: 80186/80188
 
-![Recurso de la Nota, página PDF 6; pie pendiente de cotejo](ilustraciones/X86-n04-p006-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p006-visual-03.png)
 
 Set de Instrucciones aumentado
 Componentes del sistema “on-chip” (SOC)
@@ -8833,11 +8833,11 @@ Popular en sistemas embebidos
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 7 {#nota-x86-n04-p007}
+### Página PDF 7 — Señal RESET {#nota-x86-n04-p007}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p007-pagina.jpg)
+![Diapositiva original: Señal RESET](verificaciones/paginas/X86-n04-p007-pagina.jpg)
 
-![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](diagramas/X86-n04-p007-visual-12.png)
+[Recorte automático conservado](diagramas/X86-n04-p007-visual-12.png)
 
 Conociendo m´as del 8086
 
@@ -8847,7 +8847,7 @@ Ejercicio
 Acceso directo a memoria
 Se˜nal RESET
 
-![Recurso de la Nota, página PDF 7; pie pendiente de cotejo](ilustraciones/X86-n04-p007-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p007-visual-03.png)
 
 RESET es activa en nivel bajo.
 Pone al 8086/8 en un estado deﬁnido
@@ -8868,11 +8868,11 @@ procesadores
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 8 {#nota-x86-n04-p008}
+### Página PDF 8 — Direccionamiento de memoria y E/S {#nota-x86-n04-p008}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p008-pagina.jpg)
+![Diapositiva original: Direccionamiento de memoria y E/S](verificaciones/paginas/X86-n04-p008-pagina.jpg)
 
-![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](diagramas/X86-n04-p008-visual-11.png)
+[Recorte automático conservado](diagramas/X86-n04-p008-visual-11.png)
 
 Conociendo m´as del 8086
 
@@ -8882,7 +8882,7 @@ Ejercicio
 Acceso directo a memoria
 Direccionamiento de memoria y E/S
 
-![Recurso de la Nota, página PDF 8; pie pendiente de cotejo](ilustraciones/X86-n04-p008-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p008-visual-03.png)
 
 Los procesadores Intel tienen el espacio de direccionamiento
 de E/S separado de la memoria principal.
@@ -8901,11 +8901,11 @@ mapa de memoria principal (“E/S mapeada en memoria”)
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 9 {#nota-x86-n04-p009}
+### Página PDF 9 — Direccionamiento de memoria y E/S: comparación {#nota-x86-n04-p009}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p009-pagina.jpg)
+![Diapositiva original: Direccionamiento de memoria y E/S: comparación](verificaciones/paginas/X86-n04-p009-pagina.jpg)
 
-![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](diagramas/X86-n04-p009-visual-14.png)
+[Recorte automático conservado](diagramas/X86-n04-p009-visual-14.png)
 
 Conociendo m´as del 8086
 
@@ -8916,7 +8916,7 @@ Acceso directo a memoria
 Direccionamiento de memoria y E/S
 Comparaci´on
 
-![Recurso de la Nota, página PDF 9; pie pendiente de cotejo](ilustraciones/X86-n04-p009-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p009-visual-03.png)
 
 Ventajas de la E/S mapeada en memoria
 
@@ -8934,11 +8934,11 @@ Menos hardware para decodiﬁcar E/S.
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 10 {#nota-x86-n04-p010}
+### Página PDF 10 — Tipos de interrupciones {#nota-x86-n04-p010}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p010-pagina.jpg)
+![Diapositiva original: Tipos de interrupciones](verificaciones/paginas/X86-n04-p010-pagina.jpg)
 
-![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](diagramas/X86-n04-p010-visual-11.png)
+[Recorte automático conservado](diagramas/X86-n04-p010-visual-11.png)
 
 Conociendo m´as del 8086
 
@@ -8950,7 +8950,7 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 10; pie pendiente de cotejo](ilustraciones/X86-n04-p010-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p010-visual-03.png)
 
 Tipos de interrupciones
 
@@ -8967,11 +8967,11 @@ servicio que se debe invocar.
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 11 {#nota-x86-n04-p011}
+### Página PDF 11 — Vector de interrupciones {#nota-x86-n04-p011}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p011-pagina.jpg)
+![Diapositiva original: Vector de interrupciones](verificaciones/paginas/X86-n04-p011-pagina.jpg)
 
-![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](diagramas/X86-n04-p011-visual-11.png)
+[Recorte automático conservado](diagramas/X86-n04-p011-visual-11.png)
 
 Conociendo m´as del 8086
 
@@ -8983,7 +8983,7 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 11; pie pendiente de cotejo](ilustraciones/X86-n04-p011-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p011-visual-03.png)
 
 Vector de interrupciones
 
@@ -9004,11 +9004,11 @@ Servicios del Sistema Operativo
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 12 {#nota-x86-n04-p012}
+### Página PDF 12 — Vector de interrupciones: esquema {#nota-x86-n04-p012}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p012-pagina.jpg)
+![Diapositiva original: Vector de interrupciones: esquema](verificaciones/paginas/X86-n04-p012-pagina.jpg)
 
-![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](diagramas/X86-n04-p012-visual-06.png)
+[Recorte automático conservado](diagramas/X86-n04-p012-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -9020,20 +9020,22 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](ilustraciones/X86-n04-p012-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p012-visual-03.png)
 
 Vector de interrupciones
 
-![Recurso de la Nota, página PDF 12; pie pendiente de cotejo](ilustraciones/X86-n04-p012-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p012-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 13 {#nota-x86-n04-p013}
+**Lectura del gráfico:** cada entrada ocupa dos palabras de 16 bits; primero IP, luego CS. Se identifican los vectores 0 (divide error), 1 (single step), 2 (NMI), 3 (breakpoint), 4 (overflow), 31, 32 y 255. El esquema distingue entradas reservadas de las disponibles para el usuario.
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p013-pagina.jpg)
+### Página PDF 13 — Controlador 8259 {#nota-x86-n04-p013}
 
-![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](diagramas/X86-n04-p013-visual-10.png)
+![Diapositiva original: Controlador 8259](verificaciones/paginas/X86-n04-p013-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p013-visual-10.png)
 
 Conociendo m´as del 8086
 
@@ -9045,7 +9047,7 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](ilustraciones/X86-n04-p013-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p013-visual-03.png)
 
 Controlador 8259
 
@@ -9057,16 +9059,16 @@ se˜nal INTA al 8259
 El 8259 coloca en el bus de datos el identiﬁcador del
 dispositivo elegido
 
-![Recurso de la Nota, página PDF 13; pie pendiente de cotejo](ilustraciones/X86-n04-p013-visual-09.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p013-visual-09.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 14 {#nota-x86-n04-p014}
+### Página PDF 14 — Interrupciones enmascarables y no enmascarables {#nota-x86-n04-p014}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p014-pagina.jpg)
+![Diapositiva original: Interrupciones enmascarables y no enmascarables](verificaciones/paginas/X86-n04-p014-pagina.jpg)
 
-![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](diagramas/X86-n04-p014-visual-12.png)
+[Recorte automático conservado](diagramas/X86-n04-p014-visual-12.png)
 
 Conociendo m´as del 8086
 
@@ -9078,7 +9080,7 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 14; pie pendiente de cotejo](ilustraciones/X86-n04-p014-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p014-visual-03.png)
 
 Interrupciones enmascarables y no enmascarables
 
@@ -9099,11 +9101,11 @@ Etc
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 15 {#nota-x86-n04-p015}
+### Página PDF 15 — Assembler {#nota-x86-n04-p015}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p015-pagina.jpg)
+![Diapositiva original: Assembler](verificaciones/paginas/X86-n04-p015-pagina.jpg)
 
-![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](diagramas/X86-n04-p015-visual-12.png)
+[Recorte automático conservado](diagramas/X86-n04-p015-visual-12.png)
 
 Conociendo m´as del 8086
 
@@ -9115,7 +9117,7 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 15; pie pendiente de cotejo](ilustraciones/X86-n04-p015-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p015-visual-03.png)
 
 Assembler
 
@@ -9132,11 +9134,11 @@ IRET
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 16 {#nota-x86-n04-p016}
+### Página PDF 16 — Instrucción INT {#nota-x86-n04-p016}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p016-pagina.jpg)
+![Diapositiva original: Instrucción INT](verificaciones/paginas/X86-n04-p016-pagina.jpg)
 
-![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](diagramas/X86-n04-p016-visual-06.png)
+[Recorte automático conservado](diagramas/X86-n04-p016-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -9148,20 +9150,22 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](ilustraciones/X86-n04-p016-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p016-visual-03.png)
 
 Instrucci´on INT
 
-![Recurso de la Nota, página PDF 16; pie pendiente de cotejo](ilustraciones/X86-n04-p016-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p016-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 17 {#nota-x86-n04-p017}
+**Contenido gráfico recuperado:** formato `INT op1`, operando inmediato. Lógica representada: `PUSHF`, `IF=0`, `TF=0`, `CALL FAR tabla_int(op1)`. Genera interrupción software de tipo `op1`. La tabla marca IF y TF como modificadas.
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p017-pagina.jpg)
+### Página PDF 17 — Instrucción CLI {#nota-x86-n04-p017}
 
-![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](diagramas/X86-n04-p017-visual-06.png)
+![Diapositiva original: Instrucción CLI](verificaciones/paginas/X86-n04-p017-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p017-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -9173,20 +9177,22 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](ilustraciones/X86-n04-p017-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p017-visual-03.png)
 
 Instrucci´on CLI
 
-![Recurso de la Nota, página PDF 17; pie pendiente de cotejo](ilustraciones/X86-n04-p017-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p017-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 18 {#nota-x86-n04-p018}
+**Contenido gráfico recuperado:** formato `CLI`; `IF := 0`. Desactiva las interrupciones enmascarables de INTR, no las de NMI. La tabla indica IF=0 y las demás banderas no modificadas.
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p018-pagina.jpg)
+### Página PDF 18 — Instrucción IRET {#nota-x86-n04-p018}
 
-![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](diagramas/X86-n04-p018-visual-06.png)
+![Diapositiva original: Instrucción IRET](verificaciones/paginas/X86-n04-p018-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p018-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -9198,20 +9204,22 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](ilustraciones/X86-n04-p018-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p018-visual-03.png)
 
 Instrucci´on IRET
 
-![Recurso de la Nota, página PDF 18; pie pendiente de cotejo](ilustraciones/X86-n04-p018-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p018-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 19 {#nota-x86-n04-p019}
+**Contenido gráfico recuperado:** formato `IRET`; lógica esquemática `RET`, `POPF`. Retorna de una interrupción restaurando las banderas de la pila. La tabla marca todas las banderas como restauradas. El gráfico original permanece como referencia.
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p019-pagina.jpg)
+### Página PDF 19 — Habilitación de interrupciones {#nota-x86-n04-p019}
 
-![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](diagramas/X86-n04-p019-visual-10.png)
+![Diapositiva original: Habilitación de interrupciones](verificaciones/paginas/X86-n04-p019-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p019-visual-10.png)
 
 Conociendo m´as del 8086
 
@@ -9223,7 +9231,7 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 19; pie pendiente de cotejo](ilustraciones/X86-n04-p019-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p019-visual-03.png)
 
 Habilitaci´on de interrupciones
 
@@ -9238,11 +9246,11 @@ Restaura el registro de banderas desde el stack
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 20 {#nota-x86-n04-p020}
+### Página PDF 20 — Instrucción IN {#nota-x86-n04-p020}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p020-pagina.jpg)
+![Diapositiva original: Instrucción IN](verificaciones/paginas/X86-n04-p020-pagina.jpg)
 
-![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](diagramas/X86-n04-p020-visual-06.png)
+[Recorte automático conservado](diagramas/X86-n04-p020-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -9254,20 +9262,22 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](ilustraciones/X86-n04-p020-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p020-visual-03.png)
 
 Instrucci´on IN
 
-![Recurso de la Nota, página PDF 20; pie pendiente de cotejo](ilustraciones/X86-n04-p020-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p020-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 21 {#nota-x86-n04-p021}
+**Contenido gráfico recuperado:** formato `IN op1, op2`, tipos `(AL, AX)` e `(i, DX)`. Si el destino es AL se transfiere un byte, si es AX una palabra. El número de puerto puede ser inmediato 0–255 o contenido de DX 0–65535.
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p021-pagina.jpg)
+### Página PDF 21 — Instrucción OUT {#nota-x86-n04-p021}
 
-![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](diagramas/X86-n04-p021-visual-06.png)
+![Diapositiva original: Instrucción OUT](verificaciones/paginas/X86-n04-p021-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p021-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -9279,20 +9289,22 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](ilustraciones/X86-n04-p021-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p021-visual-03.png)
 
 Instrucci´on OUT
 
-![Recurso de la Nota, página PDF 21; pie pendiente de cotejo](ilustraciones/X86-n04-p021-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p021-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 22 {#nota-x86-n04-p022}
+**Contenido gráfico recuperado:** formato `OUT op1, op2`, tipos `(i, DX)` y `(AL, AX)`. Transfiere un byte o palabra desde AL/AX al puerto. El número de puerto puede ser inmediato 0–255 o contenido de DX 0–65535. La lógica gráfica presenta una inconsistencia en los índices de operandos; se conserva el original y se anota en los aportes.
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p022-pagina.jpg)
+### Página PDF 22 — Resumen {#nota-x86-n04-p022}
 
-![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](diagramas/X86-n04-p022-visual-15.png)
+![Diapositiva original: Resumen](verificaciones/paginas/X86-n04-p022-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p022-visual-15.png)
 
 Conociendo m´as del 8086
 
@@ -9304,7 +9316,7 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 22; pie pendiente de cotejo](ilustraciones/X86-n04-p022-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p022-visual-03.png)
 
 Resumen
 
@@ -9327,11 +9339,11 @@ manejador de la interrupci´on.
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 23 {#nota-x86-n04-p023}
+### Página PDF 23 — Preservar el contexto {#nota-x86-n04-p023}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p023-pagina.jpg)
+![Diapositiva original: Preservar el contexto](verificaciones/paginas/X86-n04-p023-pagina.jpg)
 
-![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](diagramas/X86-n04-p023-visual-08.png)
+[Recorte automático conservado](diagramas/X86-n04-p023-visual-08.png)
 
 Conociendo m´as del 8086
 
@@ -9343,11 +9355,11 @@ Interrupciones en 8086
 Ejercicio
 Acceso directo a memoria
 
-![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](ilustraciones/X86-n04-p023-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p023-visual-03.png)
 
 Preservar el contexto
 
-![Recurso de la Nota, página PDF 23; pie pendiente de cotejo](ilustraciones/X86-n04-p023-visual-07.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p023-visual-07.png)
 
 8086, stack.
 
@@ -9356,11 +9368,11 @@ SPARC, ventanas.
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 24 {#nota-x86-n04-p024}
+### Página PDF 24 — Realidad: ejercicio LED {#nota-x86-n04-p024}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p024-pagina.jpg)
+![Diapositiva original: Realidad: ejercicio LED](verificaciones/paginas/X86-n04-p024-pagina.jpg)
 
-![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](diagramas/X86-n04-p024-visual-09.png)
+[Recorte automático conservado](diagramas/X86-n04-p024-visual-09.png)
 
 Conociendo m´as del 8086
 
@@ -9370,7 +9382,7 @@ Ejercicio
 Acceso directo a memoria
 Realidad
 
-![Recurso de la Nota, página PDF 24; pie pendiente de cotejo](ilustraciones/X86-n04-p024-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p024-visual-03.png)
 
 Se desea controlar un LED conectado al bit menos
 signiﬁcativo del byte de ES s´olo escritura ES LED, de modo
@@ -9386,11 +9398,11 @@ segundo.
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 25 {#nota-x86-n04-p025}
+### Página PDF 25 — Alto nivel {#nota-x86-n04-p025}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p025-pagina.jpg)
+![Diapositiva original: Alto nivel](verificaciones/paginas/X86-n04-p025-pagina.jpg)
 
-![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](diagramas/X86-n04-p025-visual-06.png)
+[Recorte automático conservado](diagramas/X86-n04-p025-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -9400,18 +9412,47 @@ Ejercicio
 Acceso directo a memoria
 Alto nivel
 
-![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](ilustraciones/X86-n04-p025-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p025-visual-03.png)
 
-![Recurso de la Nota, página PDF 25; pie pendiente de cotejo](ilustraciones/X86-n04-p025-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p025-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 26 {#nota-x86-n04-p026}
+**Transcripción del pseudocódigo de la diapositiva (sin corregir):**
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p026-pagina.jpg)
+```text
+var
+  cantTics: integer;
+  estadoLED: byte;
+procedure principal()
+begin
+  cantTics:=0;
+  estadoLED:=0;
+  out(ES_LED,estadoLED);
+  {deshabilitoInterrupciones}
+  {instaloManejadorTimer}
+  {habilitoInterrupciones}
+end;
 
-![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](diagramas/X86-n04-p026-visual-06.png)
+procedure TIMER();
+begin
+  if (cantTics=18) then
+  begin
+    cantTics:=0;
+    estadoLED:=notb(estadoLED);
+    out(ES_LED,estadoLED);
+  end
+  else
+    cantTics:=cantTics+1;
+end
+```
+
+### Página PDF 26 — Assembler: ejercicio LED {#nota-x86-n04-p026}
+
+![Diapositiva original: Assembler: ejercicio LED](verificaciones/paginas/X86-n04-p026-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p026-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -9421,18 +9462,63 @@ Ejercicio
 Acceso directo a memoria
 Assembler
 
-![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](ilustraciones/X86-n04-p026-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p026-visual-03.png)
 
-![Recurso de la Nota, página PDF 26; pie pendiente de cotejo](ilustraciones/X86-n04-p026-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p026-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 27 {#nota-x86-n04-p027}
+**Transcripción del ensamblador de la diapositiva (sin corregir; comentarios originales conservados en la imagen):**
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p027-pagina.jpg)
+```asm
+ES_LED equ ...
+cantTics db 0
+estadoLED db 0
+principal proc
+    mov byte ptr CS:[cantTics],0
+    mov byte ptr CS:[estadoLED],0
+    mov dx,ES_LED
+    xor al,al
+    out dx,al
+    xor ax,ax
+    mov es,ax
+    cli
+    mov word ptr es:[8*4],offset TIMER
+    mov word ptr es:[8*4+2],cs
+    sti
+    ret
+principal endp
+TIMER proc far
+    push ax
+    push bx
+    push dx
+    mov bl,cs:[cantTics]
+    cmp bl,18
+    jne else
+    mov bl,0
+    mov al,cs:[estadoLED]
+    not al
+    mov cs:[estadoLED],al
+    mov dx,ES_LED
+    out dx,al
+    jmp fin
+else:
+    inc bl
+fin:
+    mov cs:[cantTics],bl
+    pop dx
+    pop bx
+    pop ax
+    iret
+TIMER endp
+```
 
-![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](diagramas/X86-n04-p027-visual-10.png)
+### Página PDF 27 — Controlador de interrupciones {#nota-x86-n04-p027}
+
+![Diapositiva original: Controlador de interrupciones](verificaciones/paginas/X86-n04-p027-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p027-visual-10.png)
 
 Conociendo m´as del 8086
 
@@ -9442,7 +9528,7 @@ Ejercicio
 Acceso directo a memoria
 Controlador de interrupciones
 
-![Recurso de la Nota, página PDF 27; pie pendiente de cotejo](ilustraciones/X86-n04-p027-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p027-visual-03.png)
 
 8259.
 Registros:
@@ -9454,11 +9540,11 @@ Flanco o nivel.
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 28 {#nota-x86-n04-p028}
+### Página PDF 28 — Alternativas a INT/INTA {#nota-x86-n04-p028}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p028-pagina.jpg)
+![Diapositiva original: Alternativas a INT/INTA](verificaciones/paginas/X86-n04-p028-pagina.jpg)
 
-![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](diagramas/X86-n04-p028-visual-07.png)
+[Recorte automático conservado](diagramas/X86-n04-p028-visual-07.png)
 
 Conociendo m´as del 8086
 
@@ -9469,7 +9555,7 @@ Acceso directo a memoria
 Controlador de interrupciones
 Alternativas a INT/INTA
 
-![Recurso de la Nota, página PDF 28; pie pendiente de cotejo](ilustraciones/X86-n04-p028-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p028-visual-03.png)
 
 M´ultiples l´ıneas de interrupci´on.
 
@@ -9478,11 +9564,11 @@ M´ultiples l´ıneas de interrupci´on codiﬁcadas.
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 29 {#nota-x86-n04-p029}
+### Página PDF 29 — Identificación por software {#nota-x86-n04-p029}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p029-pagina.jpg)
+![Diapositiva original: Identificación por software](verificaciones/paginas/X86-n04-p029-pagina.jpg)
 
-![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](diagramas/X86-n04-p029-visual-07.png)
+[Recorte automático conservado](diagramas/X86-n04-p029-visual-07.png)
 
 Conociendo m´as del 8086
 
@@ -9492,20 +9578,20 @@ Ejercicio
 Acceso directo a memoria
 Identiﬁcaci´on por software
 
-![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](ilustraciones/X86-n04-p029-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p029-visual-03.png)
 
-![Recurso de la Nota, página PDF 29; pie pendiente de cotejo](ilustraciones/X86-n04-p029-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p029-visual-05.png)
 
 Programa chequeando estado de cada controlador.
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 30 {#nota-x86-n04-p030}
+### Página PDF 30 — Determinar el manejador a ejecutar {#nota-x86-n04-p030}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p030-pagina.jpg)
+![Diapositiva original: Determinar el manejador a ejecutar](verificaciones/paginas/X86-n04-p030-pagina.jpg)
 
-![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](diagramas/X86-n04-p030-visual-09.png)
+[Recorte automático conservado](diagramas/X86-n04-p030-visual-09.png)
 
 Conociendo m´as del 8086
 
@@ -9515,7 +9601,7 @@ Ejercicio
 Acceso directo a memoria
 Determinar el manejador a ejecutar
 
-![Recurso de la Nota, página PDF 30; pie pendiente de cotejo](ilustraciones/X86-n04-p030-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p030-visual-03.png)
 
 Identiﬁcaci´on por software.
 Identiﬁcaci´on por hardware.
@@ -9526,11 +9612,11 @@ Vector de instrucciones (Sparc).
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 31 {#nota-x86-n04-p031}
+### Página PDF 31 — Introducción al DMA {#nota-x86-n04-p031}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p031-pagina.jpg)
+![Diapositiva original: Introducción al DMA](verificaciones/paginas/X86-n04-p031-pagina.jpg)
 
-![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](diagramas/X86-n04-p031-visual-12.png)
+[Recorte automático conservado](diagramas/X86-n04-p031-visual-12.png)
 
 Conociendo m´as del 8086
 
@@ -9540,7 +9626,7 @@ Ejercicio
 Acceso directo a memoria
 Introducci´on
 
-![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](ilustraciones/X86-n04-p031-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p031-visual-03.png)
 
 E/S programada y por interrupciones requieren la intervenci´on
 activa de la CPU
@@ -9552,16 +9638,16 @@ Alternativa DMA
 M´odulo adicional (hardware) en el bus
 El controlador de DMA “sustituye” a la CPU en tareas de E/S
 
-![Recurso de la Nota, página PDF 31; pie pendiente de cotejo](ilustraciones/X86-n04-p031-visual-11.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p031-visual-11.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 32 {#nota-x86-n04-p032}
+### Página PDF 32 — Cómo funciona el DMA {#nota-x86-n04-p032}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p032-pagina.jpg)
+![Diapositiva original: Cómo funciona el DMA](verificaciones/paginas/X86-n04-p032-pagina.jpg)
 
-![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](diagramas/X86-n04-p032-visual-17.png)
+[Recorte automático conservado](diagramas/X86-n04-p032-visual-17.png)
 
 Conociendo m´as del 8086
 
@@ -9571,7 +9657,7 @@ Ejercicio
 Acceso directo a memoria
 C´omo funciona el DMA
 
-![Recurso de la Nota, página PDF 32; pie pendiente de cotejo](ilustraciones/X86-n04-p032-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p032-visual-03.png)
 
 La CPU programa el controlador de DMA:
 
@@ -9595,32 +9681,11 @@ tuviera que hacer la transferencia
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 33 {#nota-x86-n04-p033}
+### Página PDF 33 — Direct Memory Access: registros {#nota-x86-n04-p033}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p033-pagina.jpg)
+![Diapositiva original: Direct Memory Access: registros](verificaciones/paginas/X86-n04-p033-pagina.jpg)
 
-![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](diagramas/X86-n04-p033-visual-06.png)
-
-Conociendo m´as del 8086
-
-Interrupciones en 8086
-
-Ejercicio
-Acceso directo a memoria
-Direct Memory Access
-
-![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](ilustraciones/X86-n04-p033-visual-03.png)
-
-![Recurso de la Nota, página PDF 33; pie pendiente de cotejo](ilustraciones/X86-n04-p033-visual-05.png)
-
-Departamento de Arquitectura
-Ejercicios de interrupciones
-
-### Página PDF 34 {#nota-x86-n04-p034}
-
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p034-pagina.jpg)
-
-![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](diagramas/X86-n04-p034-visual-06.png)
+[Recorte automático conservado](diagramas/X86-n04-p033-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -9630,18 +9695,43 @@ Ejercicio
 Acceso directo a memoria
 Direct Memory Access
 
-![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](ilustraciones/X86-n04-p034-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p033-visual-03.png)
 
-![Recurso de la Nota, página PDF 34; pie pendiente de cotejo](ilustraciones/X86-n04-p034-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p033-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 35 {#nota-x86-n04-p035}
+**Lectura del gráfico:** módulo DMA con contador de datos, registro de datos, registro de dirección y lógica de control; líneas de datos y direcciones, solicitud, reconocimiento, interrupción, lectura y escritura.
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p035-pagina.jpg)
+### Página PDF 34 — Direct Memory Access: conexión 8237 {#nota-x86-n04-p034}
 
-![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](diagramas/X86-n04-p035-visual-06.png)
+![Diapositiva original: Direct Memory Access: conexión 8237](verificaciones/paginas/X86-n04-p034-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p034-visual-06.png)
+
+Conociendo m´as del 8086
+
+Interrupciones en 8086
+
+Ejercicio
+Acceso directo a memoria
+Direct Memory Access
+
+[Recorte automático conservado](ilustraciones/X86-n04-p034-visual-03.png)
+
+[Recorte automático conservado](ilustraciones/X86-n04-p034-visual-05.png)
+
+Departamento de Arquitectura
+Ejercicios de interrupciones
+
+**Lectura del gráfico:** CPU, 8237 DMA, memoria principal y controlador de disco comparten buses de datos, direcciones y control. HRQ: petición de cesión; HLDA: reconocimiento de cesión; DREQ: solicitud DMA; DACK: reconocimiento DMA.
+
+### Página PDF 35 — Técnicas para leer un bloque de datos {#nota-x86-n04-p035}
+
+![Diapositiva original: Técnicas para leer un bloque de datos](verificaciones/paginas/X86-n04-p035-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p035-visual-06.png)
 
 Conociendo m´as del 8086
 
@@ -9651,18 +9741,20 @@ Ejercicio
 Acceso directo a memoria
 T´ecnicas para leer un bloque de datos
 
-![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](ilustraciones/X86-n04-p035-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p035-visual-03.png)
 
-![Recurso de la Nota, página PDF 35; pie pendiente de cotejo](ilustraciones/X86-n04-p035-visual-05.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p035-visual-05.png)
 
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 36 {#nota-x86-n04-p036}
+**Lectura del gráfico:** tres procedimientos de lectura de bloque: E/S programada (consulta de estado), E/S por interrupciones (espera notificada) y DMA (orden de bloque y consulta de estado del DMA al finalizar). El gráfico completo conserva el flujo y las condiciones de error.
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p036-pagina.jpg)
+### Página PDF 36 — Lecturas recomendadas {#nota-x86-n04-p036}
 
-![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](diagramas/X86-n04-p036-visual-08.png)
+![Diapositiva original: Lecturas recomendadas](verificaciones/paginas/X86-n04-p036-pagina.jpg)
+
+[Recorte automático conservado](diagramas/X86-n04-p036-visual-08.png)
 
 Conociendo m´as del 8086
 
@@ -9672,7 +9764,7 @@ Ejercicio
 Acceso directo a memoria
 Lecturas Recomendadas
 
-![Recurso de la Nota, página PDF 36; pie pendiente de cotejo](ilustraciones/X86-n04-p036-visual-03.png)
+[Recorte automático conservado](ilustraciones/X86-n04-p036-visual-03.png)
 
 Departamento de arquitectura.
 Interrupciones.
@@ -9681,11 +9773,11 @@ Notas de te´orico. 2011.
 Departamento de Arquitectura
 Ejercicios de interrupciones
 
-### Página PDF 37 {#nota-x86-n04-p037}
+### Página PDF 37 — Preguntas {#nota-x86-n04-p037}
 
-[Referencia visual de la página original](verificaciones/paginas/X86-n04-p037-pagina.jpg)
+![Diapositiva original: Preguntas](verificaciones/paginas/X86-n04-p037-pagina.jpg)
 
-![Recurso de la Nota, página PDF 37; pie pendiente de cotejo](diagramas/X86-n04-p037-visual-03.png)
+[Recorte automático conservado](diagramas/X86-n04-p037-visual-03.png)
 
 Conociendo m´as del 8086
 
