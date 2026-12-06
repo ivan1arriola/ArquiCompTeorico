@@ -16,12 +16,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: estudio/v7-capitulos-15-16
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r Herramientas/v6/requisitos_conversion.txt
       - run: python Herramientas/v6/convertir_notas.py --solo-plan
-      - run: python Herramientas/v6/convertir_notas.py
+      - run: python Herramientas/v6/convertir_notas.py --regenerar-base-automatica
+      - run: python Herramientas/v6/auditar_extraccion.py
       - name: Validar y publicar únicamente la base preliminar
         shell: bash
         run: |
@@ -44,7 +46,7 @@ jobs:
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f Material_Estudio_Libro/capitulos/
+          git add -f Material_Estudio_Libro/capitulos/ Material_Estudio_Libro/auditoria_extraccion.json
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Extraer base Markdown de las 23 Notas (pendiente cotejo visual)"
+          git commit -m "Regenerar extracción preservando texto y referencia visual de cada página"
           git push origin HEAD:estudio/v7-capitulos-15-16

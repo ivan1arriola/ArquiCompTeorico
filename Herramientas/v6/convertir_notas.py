@@ -13,10 +13,13 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import subprocess
+from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[2]
 CAPS = ROOT / "Material_Estudio_Libro" / "capitulos"
 MARKER = "<!-- BASE_NOTA_PENDIENTE -->"
+BASE_AUTOMATICA = "a5af91f3b817f7a01005b803da0874103ba3ef5f"
 
 
 def git_blob_sha(path):
@@ -44,10 +47,41 @@ def crop(page, rect, out):
     page.get_pixmap(matrix=fitz.Matrix(2, 2), clip=rect, alpha=False).save(str(out))
 
 
-def convert(folder, meta):
+def es_tabla(rows, rect, page):
+    if not rows or len(rows) < 2 or len(rows[0]) < 2:
+        return False
+    vals = [str(v).strip() for row in rows for v in row if v and str(v).strip()]
+    total = sum(len(row) for row in rows)
+    if len(vals) < 4 or len(vals) / total < 0.30:
+        return False
+    if rect.get_area() > 0.60 * page.rect.get_area():
+        return False
+    if any(len(v) > 220 for v in vals):
+        return False
+    if len(vals) >= 6 and len(set(vals)) == 1:
+        return False
+    return True
+
+
+def convert(folder, meta, regenerar=False):
     target = folder / "capitulo.md"
     initial = target.read_text(encoding="utf-8")
-    if MARKER not in initial or meta["estado"] != "conversion_pendiente":
+    prev_resources = []
+    if regenerar:
+        # Solo sustituir la extracción automática original, jamás trabajo posterior.
+        if meta["estado"] != "base_convertida_pendiente_cotejo":
+            raise ValueError(f"Estado protegido: {folder}")
+        rel = target.relative_to(ROOT).as_posix()
+        original = subprocess.check_output(["git", "show", f"{BASE_AUTOMATICA}:{rel}"], cwd=ROOT).decode("utf-8")
+        if initial != original:
+            raise ValueError(f"Capítulo modificado después de extracción: {folder}")
+        for entry in json.loads((folder / "verificaciones/extraccion.json").read_text()):
+            prev_resources.extend(entry["recursos"])
+        for res in prev_resources:
+            p = folder / res["archivo"]
+            if not p.is_file() or git_blob_sha(p) != subprocess.check_output(["git", "rev-parse", f"{BASE_AUTOMATICA}:{p.relative_to(ROOT).as_posix()}"], cwd=ROOT).decode().strip():
+                raise ValueError(f"Recurso modificado: {p}")
+    elif MARKER not in initial or meta["estado"] != "conversion_pendiente":
         print("OMITIDO (protegido):", folder.name)
         return
     for src in meta["fuentes"]:
@@ -59,7 +93,8 @@ def convert(folder, meta):
         stage = Path(td)
         for d in ("tablas", "ilustraciones", "diagramas", "verificaciones"):
             (stage / d).mkdir()
-        parts = [title, "", "::: pendiente", "**Base convertida automáticamente; cotejo visual pendiente.** "
+        (stage / "verificaciones" / "paginas").mkdir()
+        parts = [title, "", "::: pendiente", "**Base convertida automáticamente (segunda extracción); cotejo visual pendiente.** "
                  "No equivale a una transcripción certificada ni a un capítulo enriquecido.", ":::", ""]
         audit = []
         for n, src in enumerate(meta["fuentes"], 1):
@@ -71,7 +106,16 @@ def convert(folder, meta):
                     pno = page.number + 1
                     tag = f"{meta['id']}-n{n:02d}-p{pno:03d}"
                     entry = {"fuente": src["ruta"], "pagina_pdf": pno, "recursos": [], "alertas": []}
-                    parts.extend([f"### Página PDF {pno}", ""])
+                    parts.extend([f"### Página PDF {pno} {{#nota-{tag.lower()}}}", ""])
+                    # La referencia visual completa no depende de la heurística de recorte.
+                    refname = f"{tag}-pagina.jpg"
+                    page.get_pixmap(matrix=fitz.Matrix(1.65, 1.65), alpha=False).save(str(stage / "verificaciones" / "paginas" / refname), jpg_quality=88)
+                    entry["referencia_visual"] = "verificaciones/paginas/" + refname
+                    entry["texto_original"] = page.get_text(sort=True)
+                    if meta["id"] == "SUP":
+                        parts.extend([f"![Diapositiva original, página PDF {pno}]({entry['referencia_visual']})", ""])
+                    else:
+                        parts.extend([f"[Referencia visual de la página original]({entry['referencia_visual']})", ""])
                     if not page.get_text().strip():
                         entry["alertas"].append("Página sin texto extraíble; revisión manual obligatoria")
                     items = []
@@ -80,6 +124,10 @@ def convert(folder, meta):
                     try:
                         for i, table in enumerate(page.find_tables().tables, 1):
                             rows = table.extract()
+                            rect = fitz.Rect(table.bbox)
+                            if not es_tabla(rows, rect, page):
+                                entry["alertas"].append(f"Candidato a tabla rechazado {i}; conservar texto y referencia visual")
+                                continue
                             md = markdown_table(rows)
                             if not md:
                                 continue
@@ -99,8 +147,8 @@ def convert(folder, meta):
                         if kind != 0 or not raw.strip():
                             continue
                         rect = fitz.Rect(x0, y0, x1, y1)
-                        if any((rect & t).get_area() >= 0.98 * rect.get_area() for t in table_rects):
-                            continue
+                        # Nunca se descarta texto original por una tabla detectada.
+                        # La duplicación se depura durante el cotejo, no por heurística.
                         items.append((y0, x0, raw.rstrip()))
                     # Imágenes y dibujos vectoriales: candidatos, sin inferir el tipo.
                     candidates = []
@@ -115,8 +163,7 @@ def convert(folder, meta):
                         rect = rect & page.rect
                         if rect.width < 15 or rect.height < 15 or rect.is_empty:
                             continue
-                        if any((rect & t).get_area() >= 0.9 * rect.get_area() for t in table_rects):
-                            continue
+                        # No descartar dibujos por solapamiento con tablas.
                         if any((rect & u).get_area() >= 0.95 * rect.get_area()
                                and (rect & u).get_area() >= 0.95 * u.get_area() for u in used):
                             continue
@@ -137,16 +184,23 @@ def convert(folder, meta):
         # No escribir si otro agente ya modificó el archivo.
         if target.read_text(encoding="utf-8") != initial:
             raise RuntimeError(f"Capítulo modificado durante la conversión: {target}")
-        for d in ("tablas", "ilustraciones", "diagramas", "verificaciones"):
-            for f in (stage / d).iterdir():
-                dest = folder / d / f.name
-                if dest.exists():
-                    raise FileExistsError(dest)
-        for d in ("tablas", "ilustraciones", "diagramas", "verificaciones"):
-            for f in (stage / d).iterdir():
-                shutil.copy2(f, folder / d / f.name)
+        old_paths = {res["archivo"] for res in prev_resources}
+        if regenerar:
+            old_paths.add("verificaciones/extraccion.json")
+        files = [f for d in ("tablas", "ilustraciones", "diagramas", "verificaciones") for f in (stage / d).rglob("*") if f.is_file()]
+        for f in files:
+            rel = f.relative_to(stage).as_posix()
+            if (folder / rel).exists() and rel not in old_paths:
+                raise FileExistsError(folder / rel)
+        for rel in old_paths:
+            (folder / rel).unlink()
+        for f in files:
+            dest = folder / f.relative_to(stage)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(f, dest)
         shutil.copy2(stage / "capitulo.md", target)
         meta["estado"] = "base_convertida_pendiente_cotejo"
+        meta["version_extraccion"] = 2
         (folder / "fuentes.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"CONVERTIDO (sin cotejo): {folder.name}, {len(audit)} páginas")
 
@@ -155,6 +209,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capitulo", help="ID oficial, por ejemplo 15, X86, SUP")
     parser.add_argument("--solo-plan", action="store_true")
+    parser.add_argument("--regenerar-base-automatica", action="store_true")
     args = parser.parse_args()
     manifests = sorted(CAPS.glob("*/fuentes.json"))
     selected = []
@@ -173,7 +228,7 @@ def main():
     global fitz
     import pymupdf as fitz
     for folder, meta in selected:
-        convert(folder, meta)
+        convert(folder, meta, args.regenerar_base_automatica)
 
 
 if __name__ == "__main__":
