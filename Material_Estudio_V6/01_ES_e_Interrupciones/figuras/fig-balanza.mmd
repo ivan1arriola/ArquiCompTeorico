@@ -1,0 +1,10 @@
+stateDiagram-v2
+  direction TB
+  [*] --> ESPERO_STX
+  ESPERO_STX --> ESPERO_ESTADO: 0x02
+  ESPERO_STX --> ESPERO_STX: otro byte
+  ESPERO_ESTADO --> ESPERO_PESO: byte Estado
+  ESPERO_PESO --> ESPERO_TARA: 5.º byte
+  ESPERO_TARA --> ESPERO_ETX: 5.º byte
+  ESPERO_ETX --> ESPERO_STX: 0x03 y válido / actualizar display
+  ESPERO_ETX --> ESPERO_STX: error / descartar

@@ -22,6 +22,6 @@ function Pandoc(doc)
     '<div class="titulo">' .. s(m.title or "") .. '</div>' ..
     '<div class="subtitulo">' .. s(m.subtitle or "") .. '</div>' ..
     '<div class="pie">' .. s(m.ficha or "") .. '</div></section>'
-  table.insert(doc.blocks, 1, pandoc.RawBlock("html", html))
+  doc.meta["include-before"] = pandoc.MetaBlocks({ pandoc.RawBlock("html", html) })
   return doc
 end
