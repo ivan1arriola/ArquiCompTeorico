@@ -1,0 +1,101 @@
+[
+  {
+    "fuente": "Material_Curso/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf",
+    "pagina_pdf": 1,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/01-n01-p001-pagina.jpg",
+    "texto_original": "Departamento de Arquitectura         Instituto de Computación\n\n                 Universidad de la República\n\n                  Montevideo - Uruguay\n\n\n\n\n\n         Notas de Teórico\n\n\n      Sistemas de Numeración\n\n\n\n           Arquitectura de Computadoras\n                         (Versión 4.6 - 2026)"
+  },
+  {
+    "fuente": "Material_Curso/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf",
+    "pagina_pdf": 2,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/01-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n1  SISTEMAS DE NUMERACIÓN\n\n1.1  Introducción\n\n     En este capítulo expondremos brevemente (a modo de repaso) conceptos básicos\nsobre los sistemas de numeración.\n\n     No por sencillo el tema deja de ser importante pues nos permite comenzar a\nacostumbrarnos a los sistemas de numeración utilizados en computación, especialmente el\nbinario y el hexadecimal, tarea no trivial si tenemos en cuenta el \"lastre\" que significan años\ny años de práctica con el sistema decimal exclusivamente.\n\n     Podemos entender un sistema de numeración como un conjunto de símbolos y un\nconjunto de reglas de combinación de dichos símbolos que permiten representar los\nnúmeros enteros y/o fraccionarios.\n\n       Dentro de los sistemas de numeración posibles un conjunto importante, y destacado,\nes el constituido por los sistemas de numeración posicionales.\n\n1.2  Sistemas Posicionales\n\n     En estos sistemas la representación de un número se realiza mediante un conjunto\nde símbolos y su posición relativa dentro de una expresión (una “tira” de símbolos).\n\n     Como ejemplo de un sistema posicional podemos citar al Romano, en el cual es\nclaro que  la  posición  relativa de  los símbolos  influye en  la  representación.  Ej.: VI\ncorresponde al 6 y IV al 4.\n\n       Dentro de los sistemas posicionales están incluidos los que serán objeto de nuestro\nestudio: los sistemas con base.\n\n1.3  Sistemas con Base\n\n     En los sistemas con base un número cualquiera N, se representa mediante un\npolinomio de la forma:\n\n            N = anbn + …. + a0b0 + a-1b-1 + ….\n\n      donde ai es un símbolo del sistema, al que llamamos dígito, y b es la base.\n\n      La base es igual a la cantidad de símbolos del sistema. Notando que los dígitos son\nla representación en el sistema de los números enteros menores que la base, tenemos que\nse cumple la condición b  ai   0.\n\nLa base b  la representamos siempre, por convención, en  el sistema decimal  (si  la\nrepresentáramos en el sistema del cual es base su representación sería, naturalmente, 10).\n\n       Habitualmente la representación omite las potencias de la base y coloca una coma\n(o punto) para separar la parte de potencias positivas de la parte con potencias negativas,\nquedando:\n\n            N = an an-1 ….. a0 , a-1 a-2 …. a-p\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              2"
+  },
+  {
+    "fuente": "Material_Curso/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf",
+    "pagina_pdf": 3,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/01-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nEjemplos de sistemas de numeración:\n\n       Sistema decimal: El sistema de numeración utilizado en la vida cotidiana es el\n           decimal, cuya base es 10, utilizando los conocidos diez símbolos 0, 1, 2, 3, 4, 5,\n            6, 7, 8 y 9.\n\n       Sistema binario: Es el sistema de base 2 en el cual los dos símbolos utilizados\n         son el 0 y el 1, los que reciben el nombre de bit (binary digit).\n\n       Sistema Octal: Es el sistema de base 8 en el cual se usan los símbolos 0, 1, 2, 3,\n            4, 5, 6, 7.\n\n       Sistema Hexadecimal: Es el sistema de base 16 en el cual se usan los símbolos\n            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, A, B, C, D, E, F .\n\n      La base del sistema en el que está representado un número se suele indicar con un\nsubíndice al final del número y en los casos particulares de base 2 (binario), base 8 (octal),\nbase 16 (hexadecimal) con un subfijo con las letras b, o (ó la letra q) y h respectivamente.\nEn el caso de base 16 también se utiliza el prefijo 0x. Si no se indica nada se asume base\n10.\n\n Ejemplos:\n\n        1101(2 = 1101b = 1.23 + 1.22 + 0.21 + 1.20 = 13 (decimal)\n\n        1011.11(2 = 1011.11b = 1.23 + 0.22 + 1.21 + 1.20 + 1.2-1 + 1.2-2 = 11.75 (decimal)\n\n        A2F(16 = A2Fh = 0xA2F = 10.162 + 2.161 + 15.160 = 2607 (decimal)\n\n\n      Estudiaremos a continuación los algoritmos para que, dada la representación de un\nnúmero en una cierta base, podamos hallar la correspondiente representación en otra base\ndada.\n\n1.4  Conversión de Base de Números Enteros\n\n     Dado un número N entero en una base B representado por\n\n         N = AnBn + … + A0B0\n\n      se desea hallar su expresión en una base b.\n\n     En definitiva lo que buscamos es hallar los valores de am , am-1 , . . . , a0\n\n       Caso A:\n\n      Conversión de una base B a una base b usando la aritmética de la base b (muy útil\npara pasar de cualquier base a la base 10).\n\n      La conversión se hace a  través  del polinomio  característico, expresando  los\nsímbolos An   .   .   . A0 y la base B en la base b y evaluando el polinomio, realizando las\noperaciones en la base b.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              3"
+  },
+  {
+    "fuente": "Material_Curso/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf",
+    "pagina_pdf": 4,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/01-n01-p004-visual-04.png",
+        "bbox": [
+          103.8499984741211,
+          552.6007690429688,
+          412.6499938964844,
+          724.1007690429688
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/01-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       Ejemplo: Convertir A2Fh a decimal.\n\n           A2Fh = 10.162 + 2.161 + 15.160 = 2607\n                   A       2      F\n       Caso B:\n\n      Conversión de una base B a una base b usando la aritmética de la base B (muy útil\npara pasar de base 10 a cualquier base)\n\n      Previamente notemos que cualquier número N se puede expresar como:\n\n     N = b.N1 + a0\n       N1 = b.N2 + a1\n              .\n              .\n              .\n         Nn-1 = b.Nn + an-1\n\n      donde se repite la división entera entre b hasta llegar a un Nn menor que b (la\npróxima división daría cociente 0).\n\n      Por lo que los valores a0   .   .   . an-1 son los restos de las divisiones de N entre b\nrealizadas en la aritmética de la base B.\n\n    N  | b\n       a0  N1    | b\n           a1    N2\n                            .\n                                  .\n                                      .\n                       Nn    | b\n                            an   0\n\n       Ejemplo: Convertir 653 a binario.\n\n     653  | 2\n       a0 1  326    | 2\n           0   163    | 2\n                1    81    | 2\n                      1   40    | 2\n                           0   20    | 2\n                               0   10    | 2\n                                    0   5    | 2\n                                         1   2    | 2\n                                             0   1    | 2\n                                                 1   0\n                                                                                     an\n\n\n      653 = 1010001101b\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              4"
+  },
+  {
+    "fuente": "Material_Curso/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf",
+    "pagina_pdf": 5,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/01-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n       Ejemplo: Convertir 653 a base 5.\n\n     653  | 5\n      3  130    | 5\n           0   26    | 5\n                1   5    | 5\n                     0   1    | 5\n                         1  0\n\n\n      653 = 101035\n\n      Los ejemplos vistos son siempre de decimal a otra base; si quisiéramos pasar desde\nuna base b (b <> 10) a la base B existe la posibilidad de hacer las operaciones con la base\nb o, por simplicidad, cambiar primero a base 10 y luego de esta a la base B.\n\n1.5  Conversión de Números con parte Fraccionaria\n\n      Sea un número N = Ne + Nf = anbn +...+ a1b + a0 + a-1b-1 + ... donde Ne y Nf son la\nparte entera y la parte fraccionaria respectivamente. La parte fraccionaria sigue siempre a la\nparte entera en cualquier base. Por lo tanto Ne puede convertirse igual que antes y Nf se\nconvierte por separado\n\n       Estudiaremos entonces como convertir partes fraccionarias. Sean:\n\n        Nf = A-1B-1 + A-2 B-2 + ... en base B\n\n        Nf = a-1b-1 + a-2 b-2 + ... en base b\n\n\n       Caso A:\n\n      Conversión de base B a una base b usando la aritmética de la base b (muy útil para\npasar de cualquier base a base 10 )\n\n      Sea Nf = A-1 B-1 + A-2  B-2 + ...+ A-m  B-m\n\n        lo que hago es desarrollar el polinomio equivalente.\n\n      Sea P(x) = A-1 x1 + A-2  x2 + ...+ A-m  xm\n\n        Si se calcula el valor numérico de P(x) para x = B-1 usando aritmética b obtendremos\nel valor buscado.\n\n       Ejemplo : pasar 0.213(8 a base decimal\n\n     N=2 8-1 + 1  8-2 + 3  8-3  P(x) = 3 x3 + x2 + 2 x\n                   A-1         A-2         A-3\n\n                                               x = B-1 = 8-1\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              5"
+  },
+  {
+    "fuente": "Material_Curso/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf",
+    "pagina_pdf": 6,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/01-n01-p006-visual-01.png",
+        "bbox": [
+          221.10000610351562,
+          72.00079345703125,
+          251.0500030517578,
+          102.95074462890625
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/01-n01-p006-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n                            1\n       El valor numérico para x    será:\n                            8\n\n        P(x) = 3 * 0.1253 + 0.1252 + 2 * 0.125 = 0.27148...\n\n         Caso B:\n\n      Conversión de una base B a una base b operando con la aritmética de la B (lo que la\nhace muy útil para pasar de base 10 a cualquier base)\n\n      Para determinar los coeficientes a-1, a-2, etc. para la base b se observa que cada uno\nde tales coeficientes es, en si mismo un entero.\n\n       Primero se multiplica por b (con aritmética B):\n\n            b Nf = a-1b-1b + a-2 b-2 b+ ...+ a-3 b-3b = a-1 + a-2 b-1 + ...+ a-3 b-2\n\n                                                                                                                   parte entera de b.Nf\n     En donde, la parte entera de b  Nf es a-1. A continuación se resta a-1 y se vuelve a\nmultiplicar nuevamente por b:\n      b (b  Nf - a-1) = a-2 + a-3  b-1 + ... determinando así a-2. Se sigue este proceso hasta\nque se obtengan tantos coeficientes como se deseen. En el siguiente procedimiento puede\nocurrir que el proceso no termine.\n\n       Ejemplo: Convertir 653.61 a base 2\n\n      2 (0.61) = 1.22 a-1 = 1\n\n      2 (0.22) = 0.44 a-2 = 0\n\n      2 (0.44) = 0.88 a-3 = 0\n\n      2 (0.88) = 1.76 a-4 = 1\n\n      2 (0.76) = 1.52 a-5 = 1\n\n      653 = 1010001101b 653.61 = 1010001101.10011...b\n\n1.6  Caso Particular bases 8 y 16\n\n      La base 8 (octal) y la base 16 (hexadecimal) tienen una íntima relación con la base\n2. Puesto que 8 = 23 cada dígito octal corresponde a 3 dígitos binarios. El procedimiento\nentonces para convertir un número binario en número octal es dividir en grupos de 3 bits a\npartir del punto binario y asignando el dígito octal correspondiente a cada grupo.\n\n       Ejemplo: convertir 11001010011.111110011(2 a base 8\n\n      11001010011.111110011 = 3123.7630(8\n\n          3    1    2    3     7   6   3\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              6"
+  },
+  {
+    "fuente": "Material_Curso/Temario/01_Sistemas_de_Numeracion/Notas_01_Sistemas_de_Numeracion_2026_v4.6.pdf",
+    "pagina_pdf": 7,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/01-n01-p007-tabla-01.csv",
+        "bbox": [
+          232.4250030517578,
+          546.0007934570312,
+          362.90000915527344,
+          662.7757873535156
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/01-n01-p007-visual-05.png",
+        "bbox": [
+          232.25,
+          545.80078125,
+          363.1000061035156,
+          662.9508056640625
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/01-n01-p007-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n      La conversión de base 8 a base 2 se hace a la inversa, convirtiendo en binario cada\ndígito octal, así:\n\n       7328\n        78 = 111b\n        38 = 011b => 7328 = 111011010b\n        28 = 010b\n\n      Es importante notar los ceros a la izquierda en este proceso.\n\n       El  equivalente  hexadecimal de un número  binario se  obtiene,  simplemente,\ndividiendo al primero en grupos de 4 bits, rellenando con ceros (a la izquierda en la parte\nentera y a la derecha en la parte fraccionaria).\n\n       Ejemplo :\n\n\n      1101101110000110.10100011 = DB86.A3h\n\n         D    B     8     6     A     3\n\n\n      Análogamente se realiza para pasar de hexadecimal a binario.\n\n      DB86.A3h\n       D16 = 1101b\n        B16 = 1011b => DB86.A3h = 1101101110000110.10100011b\n        88 = 1000b\n         616 = 0110b\n       A8 = 1010b\n        38 = 0011b\n\n      Es importante notar los ceros a la izquierda en este proceso también.\n\n      La Tabla 1 presenta la combinación binaria equivalente a cada uno de los símbolos\ndel sistema hexadecimal.\n\n                          0000  0  1000  8\n                          0001  1  1001  9\n                          0010  2  1010  A\n                          0011  3  1011  B\n                          0100  4  1100  C\n                          0101  5  1101  D\n                          0110  6  1110  E\n                          0111  7  1111  F\n\n                    Tabla 1 - Conversión binario hexadecimal.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              7"
+  }
+]

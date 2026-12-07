@@ -1,0 +1,140 @@
+[
+  {
+    "fuente": "Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf",
+    "pagina_pdf": 1,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/13-n01-p001-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n Departamento de Arquitectura      Instituto de Computación\n\n                Universidad de la República\n\n                  Montevideo - Uruguay\n\n\n\n\n\n         Notas de Teórico\n\n\n     Arquitectura de von Neumann\n\n\n\n          Arquitectura de Computadoras\n                        (Versión 4.3a - 2025)\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              1"
+  },
+  {
+    "fuente": "Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf",
+    "pagina_pdf": 2,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/13-n01-p002-visual-01.png",
+        "bbox": [
+          186.75,
+          519.6507568359375,
+          427.95001220703125,
+          640.1507568359375
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/13-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n      13   ARQUITECTURA DE VON NEUMANN\n\n       13.1  Introducción\n\n       Esta arquitectura fue la propuesta por el matemático John von Neumann para la\nconstrucción de la computadora EDVAC en 1945 (la máquina se terminó de construir en\n1949), sucesora de la que se considera la primer computadora electrónica, la ENIAC (1946).\n      Los conceptos que propuso von Neumann han tenido una vigencia mucho más allá\nde la esperada en una industria como la de las tecnologías de la información. Por más que\nllame la atención, todos los computadores modernos disponibles comercialmente poseen en\nel fondo la misma arquitectura que la EDVAC, definida en 1945. Mucho se ha adelantado en\nmateria de los circuitos lógicos (la organización) que implementan la arquitectura, pero casi\nnada en los principios de diseño que planteó von Neumann hace 80 años (que en materia\ntecnológica representan decenas de generaciones completas).\n\n     Se puede decir que la idea fundamental de von Neumann se apoya en el hecho que\nuna operación compleja normalmente se puede dividir como una secuencia ordenada de\noperaciones más simples. En otras palabras lo que propuso fue construir una máquina\ncapaz de ejecutar algoritmos en forma  explícita. Para  ello  introdujo  el concepto de\n\"programa almacenado\" como una \"secuencia lógicamente ordenada de instrucciones\",\nsiendo las \"instrucciones\" las operaciones básicas que implementa el hardware a través de\nsus circuitos lógicos.\n\n     Una Arquitectura de von Neumann tiene tres bloques constructivos básicos: la\nUnidad Central de Proceso (ó CPU por su sigla en inglés), la Memoria y la Entrada/Salida.\n\n      Las funciones de cada bloque son:\n\n          -  CPU: se encarga de ejecutar los programas.\n          -  Memoria:  almacena   el  programa  (conjunto  de  instrucciones  ordenado\n          lógicamente) y  los datos (operadores y resultados de  la ejecución de  las\n           instrucciones).\n           -   Entrada/Salida: comunica el computador con el mundo exterior, permitiendo la\n           interacción con los usuarios y con otras computadoras.\n\n\n           CPU                         MEM\n\n\n\n                          E/S\n\n\n      La Memoria se implementa como ya hemos visto en los capítulos anteriores. En un\npróximo capítulo veremos en detalle el sub-sistema de Entrada/Salida. En este capítulo nos\nconcentraremos, entonces, en analizar la CPU.\n\n       Estos tres sub-sistemas se interconectan por medio de un bus, que contiene líneas\nde datos, de dirección y de control.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              2"
+  },
+  {
+    "fuente": "Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf",
+    "pagina_pdf": 3,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/13-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n13.1 CPU\n\n      La Unidad  Central de Proceso  es  la  encargada de  la  ejecución de  las\ninstrucciones.\n\n      Para ello la arquitectura de von Neumann propone que la misma cuente con los\nsiguientes elementos básicos:\n\n          -  Unidad Aritmética-Lógica (ALU): circuito lógico que implementa operaciones\n         de aritmética binaria (típicamente la operaciones básicas para representaciones\n            \"binario\" y \"complemento a 2\" y lógicas (típicamente AND, OR, EXOR y NOT bit\n         a bit). También es habitual que implemente operaciones de desplazamiento y/o\n           rotación de bits.\n          -  Unidad de Control: circuito secuencial que implementa el denominado \"ciclo de\n            instrucción\", permitiendo acceder a la siguiente instrucción de un programa, leer\n         sus operandos, efectuar la operación indicada en la ALU y guardar el resultado\n         de la misma.\n          -  Banco (Set  / Conjunto) de Registros: una serie de posiciones especiales de\n         memoria, ubicadas físicamente dentro de la propia CPU, que permiten un acceso\n         a operandos y lugares de almacenamiento de resultados mucho más veloz que\n              si estuvieran en el sistema de memoria normal. Algunos de estos registros son\n         de uso interno de la propia CPU (más precisamente de su Unidad de Control) y\n           otros son accesibles y utilizables por el programador.\n\n      Notemos que el Banco (Set / Conjunto) de Registros no es un elemento esencial de\nla arquitectura. Es un elemento de carácter tecnológico que tiene que ver con dos aspectos:\n          -   por razones vinculadas a  la  electrónica,  la velocidad de  transferencia de\n          información entre dos circuitos está limitada por la distancia geográfica entre los\n         mismos\n          -   la memoria rápida (usada en los pocos registros de la CPU) es más cara que la\n         memoria más lenta (usada en las mucho más abundantes posiciones del sistema\n         de memoria principal).\n\n     De allí que se utilice poca memoria rápida (por el costo) y que se ubique en las\ncercanías de donde se va a utilizar (dentro de la CPU) para minimizar su tiempo de acceso.\n\n13.2 Caracterización de una Arquitectura von Neumann\n\n     Como ya expresamos todas las computadoras actuales tienen en esencia la misma\narquitectura. Sin embargo dentro de la idea general de von Neumann que todas respetan,\nse diferencian entre sí por decisiones de diseño que afectan la cantidad y cualidad de sus\nelementos componentes.\n\n       Así una arquitectura particular (ej: Intel x86, PowerPC, SPARC, MIPS, etc) establece\nen forma diferenciada los siguientes elementos característicos, los que deben ser conocidos\npor los programadores \"de bajo nivel\" para poder escribir programas para una de esas\narquitecturas:\n\n          -   Set de Instrucciones: la cantidad de instrucciones disponibles y la calidad y\n          complejidad de las operaciones implementadas en el hardware de la CPU.\n          -  Formato de Instrucción: la forma en que se codifican las instrucciones.\n          -   Set de Registros: la cantidad de registros disponibles al programador, así como\n             la  función  que  pueden  cumplir   (ej:  origen  o  destino  de  operaciones,\n         almacenamiento de direcciones de operandos).\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              3"
+  },
+  {
+    "fuente": "Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf",
+    "pagina_pdf": 4,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/13-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n          -  Modos de Direccionamiento: formas de generar las direcciones para hallar los\n         operandos o almacenar los resultados de las operaciones.\n          -  Manejo de la Entrada/Salida: forma de comunicación con los \"periféricos\"\n            (dispositivos que implementan la interacción con el mundo exterior).\n         -  Manejo de Interrupciones: manejo de una forma particular de invocar a ciertas\n           sub-rutinas de los programas que estudiaremos mas adelante.\n\n13.2.1 Set de Instrucciones\n\n       Históricamente desde la EDVAC hasta principios de la década del 80 la tendencia\nfue   ir, progresivamente, aumentando  la cantidad de  instrucciones  disponibles en  el\nhardware y su complejidad. Es así que las arquitecturas más difundidas a fines de los 70\n(Intel 8080, Motorola 6800, Digital VAX, IBM 370) disponían de cientos de instrucciones y\nsoportaban por hardware operaciones complejas tales como la comparación de strings y la\nbúsqueda de un elemento en un array.\n\n     En ese momento se pensaba que cuanto más \"potente\" era el hardware (en cuanto\na la variedad de operaciones disponibles), más eficientemente se podrían ejecutar los\nprogramas, logrando una mayor \"performance\" del sistema.\n\n       Sin embargo en 1980 se publicaron, casi simultáneamente, trabajos de investigación\nde las universidades de Berkeley y Stanford (ambas en California, EE.UU.) que proponían\nun enfoque radicalmente  distinto:  lo mejor era disponer de un conjunto mínimo de\ninstrucciones que estuvieran implementadas en forma óptima. Estos trabajos acuñaron el\ntérmino RISC (Reduced Instruction Set Computer) para referirse a los diseños basados en\neste  concepto. A  partir de ese momento  el  resto de  las  arquitecturas pasaron a\ndenominarse, por contraposición, CISC (Complex Instruction Set Computer).\n\n      Durante muchos meses corrieron  ríos de  tinta en publicaciones de todo  tipo\ndiscutiendo cuáles arquitecturas eran mejor: si las basadas en la filosofía RISC o las CISC.\nLa historia de esta batalla \"tecnológica\" tiene aspectos muy interesantes y un resultado\ndoblemente  paradójico:  si  bien  las  primeras  implementaciones  prácticas  de RISC\n(incluyendo un chip diseñado por un grupo de estudiantes de Berkeley) demostraron que las\nRISC eran mucho mas  eficientes (considerando su desempeño en  relación con  la\nfrecuencia del reloj utilizado), el mercado siguió siendo de las CISC, en particular de la que\nse convirtió en un estándar de facto: la arquitectura x86 de Intel (que ha evolucionado\ndesde los primeros procesadores 8086 en los años '80 del  siglo pasado hasta hoy\nmanteniendo la compatibilidad \"hacia atrás\"). La segunda paradoja es que para lograr los\nniveles actuales de desempeño, Intel debió incorporar conceptos de RISC en su diseño.\nHoy se puede decir que un procesador Intel es, en el fondo, una máquina RISC que ejecuta\nun  conjunto de  \"micro-rutinas\" que \"emulan\"  las  instrucciones de una máquina de\narquitectura x86.\n\n13.2.2 Formato de Instrucciones\n\n       El formato de las instrucciones refiere a la codificación de las distintas instrucciones\npara su almacenamiento en la memoria del sistema.\n\n       Al igual que para los demás tipos de datos manipulados que vimos (caracteres,\nnúmeros) los computadores trabajan con una representación de las instrucciones mediante\nun código binario.\n\n       El código binario reserva una serie de bits para identificar la operación realizada por\nla instrucción, otros indican los operandos a utilizar y sus direcciones, así como la indicación\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              4"
+  },
+  {
+    "fuente": "Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf",
+    "pagina_pdf": 5,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/13-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nde dónde se almacena el resultado.\n\n      Los atributos que definen el formato de las instrucciones incluyen aspectos tales\ncomo si los códigos binarios asociados son de largo fijo o variable y si las instrucciones\ntienen operandos y destino independientes (en cuyo caso se habla de \"arquitectura de 3\ndirecciones\") ó solapados (correspondiente a \"arquitectura de 2 direcciones\").\n\n      Las arquitecturas RISC promocionaron la utilización de formatos de instrucción de\nlargo fijo, como forma de simplificar la circuitería de decodificación y permitir la utilización\neficaz de técnicas de optimización (pipeline, superescalaridad) que se verán más adelante.\nLas arquitecturas CISC normalmente tienen instrucciones de largo variable.\n      Las arquitecturas RISC también utilizan formatos de “3 direcciones”, mientras que en\nlas CISC es más común encontrar implementaciones de “2 direcciones” (como es el caso de\nIntel x86).\n\n13.2.3 Set de Registros\n\n      Los registros son, como mencionamos, posiciones \"especializadas\" de memoria,\nubicadas dentro de la propia CPU y que poseen una manera de direccionarlas distinta de la\nmemoria \"normal\" del sistema.\n\n      Los primeros diseños siguieron  el ejemplo de  la EDVAC de von Neumann y\nutilizaron  registros \"con personalidad\". En  la propuesta  original de von Neumann  la\ncomputadora poseía, entre otros, un registro Acumulador para las operaciones aritméticas,\nun registro Contador para operaciones que implicaran contar y un registro Indice para ser\nutilizado para contener direcciones de operandos en memoria. Esas ideas son las que\nllevaron a Intel a nombrar los registros de su primer microprocesador 8080 con letras: A\n(Acumulador), B (Base, para direcciones), C (Contador, en instrucciones de string), D (Data,\npara almacenar datos, es decir operandos en general) y así sucesivamente. Luego la\narquitectura x86 de 16 bits tomó esos nombres y le agregó una X (de eXtended, en\nreferencia a que pasaron de ser de 8 bits a 16 bits), quedando AX, BX, CX y DX, a los que\nse agregaron SI (Source Index) y DI (Destination Index) entre otros.\n      La característica de los registros \"con personalidad\" es que su función dentro de las\ninstrucciones (como  operandos  fuente,  operandos  destino,  contadores o  parte  del\ndireccionamiento de los operandos) está condicionada y no todos sirven para cualquier\nfunción. Su aplicabilidad es restringida y específica.\n\n      Las  arquitecturas RISC promovieron desde  el comienzo  el uso de  registros\n\"despersonalizados\", de uso general, aplicables todos y cada uno a cualquiera de las\nfunciones  antedichas.  Intel  incorporó  la idea a  partir  del procesador 80386,  primer\nrepresentante de 32  bits de su familia arquitectónica. Los registros de 32  bits de  la\narquitectura x86 se denominan EAX, EBX, ECX, EDX, ESI, EDI, etc  (la \"E\" significa\n\"Enhanced\") y pueden intercambiarse casi completamente en su uso en las instrucciones.\n\n13.2.4 Modos de Direccionamiento\n\n      Los modos de direccionamiento establecen las formas en que se puede, a nivel de\nlas instrucciones, especificar la dirección de un operando o del lugar donde colocar el\nresultado de la operación correspondiente a la instrucción.\n\n       Existen tres modos de direccionamiento básicos: Inmediato, Directo e Indirecto. A\ncontinuación presentaremos las características de cada uno:\n\n          -   Inmediato: en este modo en la instrucción se encuentra el propio operando (su\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              5"
+  },
+  {
+    "fuente": "Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf",
+    "pagina_pdf": 6,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/13-n01-p006-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n            valor). Se utiliza típicamente para constantes (ya que las instrucciones no se\n         pueden modificar).\n          -   Directo: en este modo en la instrucción se encuentra la dirección del operando.\n        Se pueden distinguir dos tipos:\n               -   Directo a  Registro:  el operando está almacenado en un  registro y  la\n               instrucción contiene el identificador del registro\n               -   Directo a Memoria: el operando está almacenado en memoria y la instrucción\n              contiene la dirección donde se encuentra\n          -   Indirecto: en este modo en la instrucción se encuentra la dirección del lugar\n         donde se encuentra la dirección del operando. También se pueden distinguir dos\n            tipos:\n               -   Indirecto por Registro: el operando está almacenado en una posición de\n            memoria cuya dirección se encuentra en un registro y la instrucción contiene\n                 el  identificador  del  registro. De  los dos  tipos de  indirecto éste es  el\n              habitualmente implementado, utilizando mas de un registro (sumando sus\n              contenidos) para formar la dirección. En algunos casos la arquitectura prevé\n                multiplicar el contenido del registro por el tamaño en bytes del operando. En\n            ese caso se habla de direccionamiento indizado.\n               -   Indirecto por Memoria: el operando está almacenado en una posición de\n            memoria cuya dirección está en otra posición de memoria y la instrucción\n              contiene la dirección de esta última. Esta variante no es implementada en las\n               arquitecturas prácticas disponibles.\n\n      Los modos Directo e Indirecto (especialmente en su modalidad Indizado) se suelen\ncombinar para establecer la dirección de un operando o de un destino. La dirección se\nforma sumando el contenido de uno o mas registros identificados en la instrucción con la\n\"dirección base\" contenida en la misma. Esto permite implementar fácilmente el acceso a\nestructuras tipo array. Se coloca la dirección de comienzo de la estructura en la instrucción\n(modo directo) y se cambia el contenido de un registro \"índice\" (que también debe estar\nreferenciado en la instrucción) para ir recorriendo el array haciendo un \"loop\" y reutilizando\nla misma instrucción.\n\n13.2.5 Manejo de Entrada/Salida\n\n     Más adelante veremos un capítulo completo dedicado a este tema. Por ahora\ninteresa marcar que las distintas arquitecturas se distinguen en este punto básicamente por\nel  hecho  de  tener  o  no  instrucciones  específicas,  con  su  propio  espacio  de\ndireccionamiento, para la comunicación con los dispositivos que permiten la interacción con\nel \"mundo exterior\".\n\n13.2.6 Manejo de Interrupciones\n\n      Nos referiremos a este tema en un capítulo específico.\n\n\n13.3 Arquitectura Harvard\n\n      La arquitectura Harvard se caracteriza porque existen, a diferencia de  la von\nNeumann, dos unidades de memoria separadas: una para los datos y otra para las\ninstrucciones:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              6"
+  },
+  {
+    "fuente": "Material_Curso/Temario/09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf",
+    "pagina_pdf": 7,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/13-n01-p007-visual-01.png",
+        "bbox": [
+          319.0,
+          106.30078125,
+          373.0,
+          133.30078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/13-n01-p007-visual-02.png",
+        "bbox": [
+          380.70001220703125,
+          97.30078125,
+          471.95001220703125,
+          151.25079345703125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/13-n01-p007-visual-03.png",
+        "bbox": [
+          184.0,
+          142.30078125,
+          247.0,
+          169.30078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/13-n01-p007-visual-04.png",
+        "bbox": [
+          121.05000305175781,
+          124.30078125,
+          180.25,
+          178.25079345703125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/13-n01-p007-visual-05.png",
+        "bbox": [
+          319.0,
+          169.30078125,
+          373.0,
+          196.30078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/13-n01-p007-visual-06.png",
+        "bbox": [
+          250.8000030517578,
+          97.35076904296875,
+          310.0,
+          205.25079345703125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/13-n01-p007-visual-07.png",
+        "bbox": [
+          382.0,
+          160.30078125,
+          471.95001220703125,
+          214.25079345703125
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/13-n01-p007-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n                           MEM\n                               DATOS\n                 CPU        E/S\n\n                           MEM\n                            PROG\n\n      Muchas veces se presenta  la arquitectura Harvard como algo diferente de  la\narquitectura von Neumann. Sin embargo en el fondo no cambia la esencia de la von\nNeumann:  siguen  existiendo  “programas”  formados  por  una  secuencia  lógica  de\n“instrucciones” las que son ejecutadas por una “CPU”.\n\n      Actualmente  muchos  procesadores  implementan  una  arquitectura  Harvard\nmodificada, que consiste en mantener ciertos caminos separados y paralelos para acceder\na las instrucciones en forma simultánea con los datos, pero permitiendo que los datos y las\ninstrucciones  están  almacenados en una memoria  común.  Los  detalles de  estas\nimplementaciones se verán más adelante en el curso.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              7"
+  }
+]

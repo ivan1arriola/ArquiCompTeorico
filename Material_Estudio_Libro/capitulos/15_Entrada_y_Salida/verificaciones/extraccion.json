@@ -1,0 +1,355 @@
+[
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 1,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p001-pagina.jpg",
+    "texto_original": " Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nDepartamento de Arquitectura          Instituto de Computación\n\n                 Universidad de la República\n\n                  Montevideo - Uruguay\n\n\n\n\n\n          Notas de Teórico\n\n           Entrada / Salida\n\n\n\n           Arquitectura de Computadoras\n                         (Versión 4.4 - 2026)\n\n\n\n\n\n Instituto de Computación - Facultad de Ingeniería - UDELAR                                              1"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 2,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/15-n01-p002-visual-01.png",
+        "bbox": [
+          170.9499969482422,
+          441.9507751464844,
+          412.1000061035156,
+          562.4007568359375
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     15  ENTRADA/SALIDA\n\n      15.1  Introducción\n\n     En este capítulo vamos a completar la presentación de la arquitectura von Neumann,\nintroduciendo la parte de entrada y salida, encargada de vincular a la computadora (hasta\nahora conjunto CPU+Memoria) con el mundo exterior.\n\n      La  entrada/salida  (habitualmente anotada E/S) actúa como  interfaz  entre  los\nprogramas que ejecuta la CPU en base a las instrucciones y los datos almacenados en la\nmemoria, con los dispositivos que permitirán interactuar con el mundo físico, permitiendo así\npor un lado introducir la información a procesar en el sistema (entrada) y por otro presentar\nel resultado de ese proceso de modo inteligible para el ser humano (o al menos de manera\nmás amigable que la de medir diferencias de potencial en los circuitos).\n\n      Los dispositivos que permiten la interacción de los usuarios con el sistema se\ndenominan periféricos. Esta denominación obedece a razones históricas, que se remontan\na la época en que un computador ocupaba una sala entera, donde la capacidad de proceso\nse ubicaba en el centro (de allí Unidad Central de Proceso) y los dispositivos de interacción\ncon el usuario estaban a su alrededor (en la periferia).\n\n\n      15.2  Buses\n\n      La conexión de la CPU, la Memoria y la Entrada/Salida, se realiza mediante grupos\nde \"líneas\" que comunican tres tipos de información: dirección, datos y control. Esta\nagrupación se denomina bus (su nombre hace alusión al hecho que recorre todos los sub-\nsistemas a conectar).\n\n            C                        M\n           PU                         EM\n\n\n                      E\n                            /S\n\n      Por lo indicado en este bus principal pueden distinguirse a su vez tres buses\nsecundarios:\n\n    bus de direcciones:\n             formado por las líneas de conexión que transportan las direcciones de\n            memoria o E/S a ser accedidas durante la transferencia\n    bus de datos:\n             formado por las líneas de conexión que transportan la información que es\n               transferida sobre el bus entre los distintos componentes conectados\n    bus de control:\n             formado por las líneas de conexión que transportan señales que controlan el\n            uso del bus y la comunicación sobre el mismo. Algunas de las señales típicas\n             presentes en este bus son:\n           Memory_Read (indica una operación de lectura sobre la memoria)\n           Memory_Write (indica una operación de escritura sobre la memoria)\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              2"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 3,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n           I/O_Read (indica una operación de lectura sobre la entrada/salida)\n           I/O_Write (indica una operación de escritura sobre la entrada/salida)\n           Bus_Request (indica que un sub-sistema desea tomar control del bus\n                para iniciar una transferencia)\n           Bus_Grant (confirma que el bus está disponible para quien lo solicitó)\n           Transfer_ACK  (confirma   la  recepción  de  una  transferencia  de\n                  información)\n            Interrupt_Request  (indica un pedido de  interrupción desde un sub-\n                 sistema hacia la CPU)\n           Interrupt_ACK (confirma la aceptación del pedido de interrupción)\n           Clock (sincroniza las actividades del bus y sus señales)\n           Reset (fuerza el reset de todos los componentes conectados al bus)\n\n       El bus de direcciones transporta información que permite identificar y seleccionar las\nposiciones de memoria a leer ó escribir y/o las entidades de E/S con las que se va a\ninteractuar. El bus de datos transporta los datos leídos o a escribir ya sea en la memoria o\nen los dispositivos de E/S (traspaso de información entre los sub-sistemas). El bus de\ncontrol permite la administración de la comunicación entre la CPU, la Memoria y la E/S.\n\n     En general un bus está definido por un conjunto de características que incluyen:\n          especificaciones mecánicas (conectores)\n          especificaciones eléctricas (niveles de voltajes y/o corriente), bits de dirección y\n         de datos y consideraciones de \"timing\" (tiempo) de las señales involucradas\n          incluyendo el reloj de sincronismo\n          protocolo de comunicaciones\n\n     En particular cuando hablamos del \"protocolo de comunicaciones\" nos estamos\nrefiriendo al conjunto de reglas que debe seguir cualquier entidad conectada al bus para\nhacer uso del mismo a los efectos de realizar un intercambio de información con otra\nentidad.\n\n      Según sea el tamaño del sub-bus de datos se habla de buses de 16, 32 o 64 bits\n(estos son los tamaños habituales al presente). También caracteriza a un bus si el sub-bus\nde datos es separado del sub-bus de direcciones o está multiplexado en el tiempo con él.\nEn particular estas dos características, unidas a la frecuencia del reloj utilizado para el\nsincronismo, determinan la capacidad de transferencia de información del bus.\n\n      Según sean las características del protocolo de comunicaciones se distinguen\ndistintos tipos de buses. Una primera clasificación posible es en base a su complejidad:\n\n          Bus Simple\n       Este  tipo de buses se implementan en una  filosofía \"Master-Slave\" (\"Maestro-\n       Esclavo\"). Existe una sola entidad que controla el uso del bus en todo momento (el\n       \"Master\"), típicamente  la CPU, quien  inicia,  controla y  participa de todas  las\n       transferencias que se realizan en el bus. Todas las transacciones sobre el bus se\n       realizan bajo su supervisión. Las entidades \"esclavas\" que deseen utilizar el bus\n       tienen que esperar ser habilitadas por el \"maestro\", el cual o bien utiliza técnicas de\n        \"polling\"  (consulta) para determinar  si una entidad esclava desea hacer una\n       transferencia o bien dispone de algún mecanismo por el cual la entidad interesada\n      en  realizar una  transferencia  le avisa de este  interés  (ej: por un pedido de\n        interrupción).\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              3"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 4,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n          Bus Inteligente\n     En estos buses cualquier entidad conectada puede tener, al menos potencialmente,\n        la capacidad de convertirse en el \"Master\" del bus (se dice que tiene la capacidad de\n       \"bus mastering\") y comandar una transferencia. Al momento que una o varias\n       entidades requieren hacer uso del bus ocurre una competencia por el uso del\n      mismo, la cual es resuelta por un mecanismo de arbitraje que determina cuál de los\n       contendientes pasa a ser el \"master\", mientras que el resto permanecerá como\n        \"slave\" hasta que se termine la transacción.\n\n     En función de cómo sea este mecanismo de arbitraje se distinguen, a su vez, las\n       siguientes categorías de bus:\n\n                  Bus con Arbitraje Centralizado\n          Un bus con este tipo de arbitraje se denomina Jerárquico. En estos buses\n            hay una entidad que tiene mayor jerarquía que las demás (típicamente la\n           CPU) y es la responsable de entregar el control del bus a las entidades que\n                 lo requieran. La entidad interesada en utilizar el bus le avisa de este interés\n              (\"bus request\") y el árbitro la habilita a utilizarlo (\"bus grant\").\n\n                Bus con Arbitraje Distribuido\n          Un bus con este tipo de arbitraje es denominado Equitativo. En estos buses\n             todas las entidades conectadas tienen el mismo \"rango\" y no existe un árbitro\n                central, sino que el mecanismo de asignación del bus tiene su inteligencia\n                distribuida entre todas las entidades con capacidad de \"bus mastering\".\n           Cuando dos o más entidades requieren simultáneamente del bus se aplica\n            un mecanismo de arbitraje que determina cuál de los contendientes por el\n            uso del bus tendrá el control del mismo en ese momento y cuál(es) tendrá(n)\n            que  esperar  hasta que quede  liberado nuevamente. Este  arbitraje, a\n               diferencia del caso anterior, se resuelve por una especie de votación entre\n               los distintos contendientes, sin la necesidad de contar con un árbitro fijo y\n                central.\n\n       Existe otra clasificación de los buses que apunta a categorizarlos según sea la\naplicación a la que se destinan, en función de la ubicación de las entidades a conectar en\nrelación a lo que se podría definir como \"frontera\" del sistema. Si bien esta clasificación es\ndiscutible y eventualmente varía con el tiempo ó con el alcance de lo que consideremos\n\"sistema\", los buses se suelen distinguir entre:\n\n          Internos cuando se utilizan para conectar sub-sistemas dentro de la \"frontera\"\n           del sistema. El caso más típico e indiscutible de un bus interno es el \"bus de\n         memoria\" (que conecta la CPU con los bancos de memoria)\n\n          Externos cuando se utilizan para conectar sub-sistemas fuera de dicha frontera.\n         Los casos más típicos y claros de este tipo de buses lo constituyen el bus SCSI\n          (Small Computer System  Interface) que se puede  utilizar  para  conectar\n          básicamente dispositivos de almacenamiento masivo (discos rígidos y unidades\n         de cinta), y el bus USB (Universal Serial Bus) que se puede utilizar para conectar\n         una  variedad muy  amplia de  dispositivos  (discos,  impresoras,  \"mouses\",\n          escáners, etc).\n\n\n      15.3  Buses de Expansión\n\n      Por otra parte están los que podemos denominar buses de expansión, que se\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              4"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 5,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p005-visual-01.png",
+        "bbox": [
+          134.35000610351562,
+          589.30078125,
+          472.8500061035156,
+          719.1007690429688
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nutilizan para conectar placas de circuito adicionales (tarjetas de expansión ó expansion\nboards ó expansion cards) a la placa de circuito principal del sistema (placa madre o\nmotherboard). En la casi totalidad de las computadoras actuales estos buses de expansión\nestán contenidos dentro del chasis del equipo por lo que podríamos considerarlos internos,\naunque si el \"sistema\" que consideráramos fuera la placa principal, entonces habría que\nclasificarlos como externos.\n\n      Los buses de expansión se identifican claramente en un sistema porque poseen un\nconector \"hembra\" característico, normalmente diseñado para insertar en él una placa de\ncircuito con sus contactos en la propia placa, sin necesidad de un conector \"macho\"\n(aunque hay buses que  utilizan conectores tanto en  la placa madre como en  la de\nexpansión).\n\n      Es destacable  el hecho que,  si bien como concepto arquitectónico  el bus de\nexpansión estuvo presente en la mayoría de los diseños de computadoras desde los inicios\nde la industria, es a partir de la mitad de la década de los '70 que toma un interés especial.\nA partir de la microcomputadora Altair 8800, pero en especial a partir de la Apple II, el bus\nde expansión se convierte en un actor clave en la industria de la computación, ya que al\nponer en \"dominio  público\"  la  especificación  del mismo, se abre  la  posibilidad que\nfabricantes distintos del diseñador original del computador puedan producir \"tarjetas de\nexpansión\" compatibles con dicho sistema, formándose una industria completa que gira\nalrededor de las ampliaciones y opciones para los sistemas básicos. Entre otras cosas el\néxito de la estrategia de Apple y su \"diseño de bus abierto\" forzó a IBM a incursionar en la\nmisma senda al lanzar su PC en 1981, lo que terminó de cambiar las reglas de una industria\nque, hasta ese momento, basaba la diferenciación de su oferta y la competitividad en\ndiseños propietarios y cerrados a otros actores.\n\n     A continuación veremos algunos ejemplos de buses de expansión.\n\n     Buses de Expansión en los PCs\n\n          ISA (Industry Standard Architecture)\n       Este bus corresponde al incorporado por IBM en su modelo PC-AT en 1984. Es un\n      bus de 16 bits de datos y 24 bits de direcciones no multiplexados, del tipo \"maestro-\n       esclavo\". Básicamente es una extensión  del bus  del microprocesador 80286\n        utilizado en esos sistemas, con poca inteligencia y un reloj de sincronismo de 8 MHz,\n      con una tasa de transferencia máxima de 16 MBps.\n\n      La siguiente fotografía muestra los conectores de la placa madre de un computador\n      con bus ISA.\n\n\n\n\n\n                        Tomado de Wikipedia - Foto tomada por Jorge González\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              5"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 6,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p006-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n         MCA (Micro Channel Architecture)\n       Este bus fue incorporado por IBM en su frustrada línea de computadoras PS/2 en\n       1987, en un intento de retomar el control de la industria de tarjetas de expansión y,\n      en especial, de frenar el fenómeno de los sistemas \"clone\" (clonado). Es un bus\n        inteligente con capacidad de \"bus mastering\" y arbitraje centralizado, de 32 bits de\n       datos y 32  bits de  direcciones, no  multiplexados, independiente  del  tipo de\n       procesador de la placa madre y un reloj inicial de 10 MHz (tasa de transferencia de\n      20 MBps a 40 MBps).\n\n         EISA (Extended Industry Standard Architecture)\n       Este bus fue diseñado por los distintos fabricantes de PCs \"compatibles\" en reacción\n        al Microcanal de IBM. Es una extensión del bus ISA a 32 bits (32 bits de datos y 32\n        bits de direcciones no multiplexados), con dos modalidades de funcionamiento: una\n      con capacidad de \"bus mastering\" (arbitraje centralizado) y otra del tipo master-slave\n       para funcionar como un ISA. El diseño de su conector, así como la posibilidad de\n        trabajar en las dos modalidades, le permitió soportar tarjetas ISA al mismo tiempo\n      que las \"nuevas\" tarjetas EISA (aunque sacrificando prestaciones). Si bien esto no\n       fue suficiente para sobrevivir  al paso del tiempo, logró su objetivo inmediato:\n       destruyó totalmente la estrategia de IBM y la obligó a abandonar la MCA. El reloj del\n      bus era de 8 MHz (como el ISA), con una tasa de transferencia máxima de 32 MBps.\n\n         VLB (VESA Local Bus - VESA = Video Electronics Standards Association)\n       Este bus fue una propuesta impulsada por los fabricantes de tarjetas de video que\n       necesitaban de un mayor ancho de banda de transferencia que el ofrecido por el bus\n      EISA, principalmente para la conexión de la tarjeta de video gráfica. Consistió\n      básicamente en volver a la idea de \"amplificar\" el bus interno del microprocesador,\n      en este caso del 80486. Es de 32 bits y trabaja a 33 MHz (igual que dicho micro).\n\n         PCI (Peripheral Component Interconnect)\n       Este bus fue desarrollado inicialmente por Intel y apareció en 1992 (versión 1.0),\n      aunque la primera versión de amplia difusión fue la 2.0, de 1993, que definió los\n       conectores y las tarjetas. Actualmente sus especificaciones son mantenidas por PCI-\n      SIG (PCI  Special  Interest Group) un  consorcio de empresas  entre  las que,\n       naturalmente, está Intel. Es un bus que acepta configuraciones de 32 bits de datos y\n      32 bits de direcciones ó, con un conector más grande de 64 bits, multiplexados. Su\n       primera versión fue con un reloj de 33.33 MHz, para una tasa de transferencia de\n      133 MBps (266 MBps cuando se implementaba en 64 bits). Al igual que el MCA y el\n      EISA es un bus con capacidad de \"bus mastering\" y arbitraje centralizado. La\n       versión 2.1 de la especificación pasó a soportar un reloj de 66.67 MHz, con una tasa\n      de transferencia de 266 MBps y comenzó a soportar tarjetas con voltajes de 3.3\n        Volts, además de los tradicionales 5 Volts. La especificación 3.0 pasó a usar\n      solamente 3.3 Volts.\n     Su evolución, el PCI-X (propuesto por Compaq, IBM y HP en 1998), utiliza un reloj\n      de 133 MHz, lleva la tasa de transferencia a 1066 MBps y el PCI-X 2.0 utiliza un reloj\n      de 266 MHz para una tasa de transferencia de 2133 MBps.\n     A fines de la década de los '90 y comienzos de este siglo, el bus PCI terminó por\n       desplazar completamente a los buses MCA y EISA, convirtiéndose en el único\n       estándar en materia de buses de expansión de la arquitectura PC, con la excepción\n       del bus AGP.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              6"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 7,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p007-visual-01.png",
+        "bbox": [
+          171.85000610351562,
+          102.40077209472656,
+          438.5,
+          331.4507751464844
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p007-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n      La siguiente fotografía muestra los conectores de la placa madre de un computador\n      con bus PCI.\n\n\n\n\n\n                        Tomado de Wikipedia - Foto tomada por Jorge González\n\n          AGP (Accelerated Graphics Port - Advanced Graphics Port)\n       Este bus fue diseñado por Intel teniendo en mente la conexión de tarjetas gráficas\n      de  video (como su nombre  lo  indica). Desde 1997 se  sucedieron  distintas\n       especificaciones, todas de 32 bits y con un reloj base de 66 MHz: el AGP 1.0 definió\n        los modos 1x (266 MBps) y 2x, que utiliza la técnica de “double pump” (usa ambos\n       flancos del reloj para transferir datos) llevando la tasa de transferencia a 533 MBps;\n        el AGP 2.0 agregó el modo 4x (4 transferencias por ciclo de reloj, 1066 MBps) y\n       finalmente el AGP 3.0 introdujo el modo 8x (8 transferencias por ciclo de reloj), que\n       alcanza 2133 MBps.\n\n         PCI Express (PCIe)\n       Este bus fue desarrollado por el consorcio PCI-SIG como evolución del PCI. Tiene\n      un diseño radicalmente distinto: es un bus de múltiples conexiones serie en lugar de\n       ser un bus paralelo como el PCI y sus antecesores. Esta condición le permite dos\n        características interesantes al momento de evaluar rendimientos: puede transmitir en\n      forma “full-duplex” en cada conexión (“lane” en la terminología PCIe) es decir los dos\n      nodos que se comunican pueden  transmitir simultáneamente, y puede  utilizar\n       velocidades de reloj muy altas. Tener presente que los buses paralelo tienen una\n        limitante en la velocidad de reloj porque padecen el fenómeno del “skew” que\n       consiste en que las señales transmitidas por conductores paralelos pueden llegar\n      desfasadas en el tiempo si los conductores tienen distinto largo, llevando a confundir\n        bits de una palabra con bits de la siguiente. A medida que la frecuencia sube las\n       diferencias de largo de los conductores se hacen cada vez más críticas e imposibles\n      de resolver en la práctica. Usando técnicas de paralelismo asíncrono el PCIe puede\n        transmitir por varias conexiones en forma simultánea, multiplicando la capacidad de\n       transferencia de información por la cantidad de conexiones (“lanes”) disponibles. Es\n       así que surgen las variantes x1, x2, x4, x8, x16 y x32 del bus, en función de la\n       cantidad de conexiones serie en paralelo que posee el bus. Las implementaciones\n       actuales no incluyen la x32 (aunque sí está en la especificación). Como referencia,\n      cada “lane” de PCIe 1.0 transfiere 250 MBps en cada sentido, valor que se duplica\n      en PCIe 2.0 (500 MBps) y casi vuelve a duplicarse en PCIe 3.0 (aprox. 985 MBps);\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              7"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 8,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p008-visual-01.png",
+        "bbox": [
+          194.39999389648438,
+          176.85076904296875,
+          443.75,
+          346.7007751464844
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p008-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n        así, por ejemplo, un slot x16 PCIe 2.0 alcanza 8 GBps por sentido. Una tarjeta PCIe\n      puede insertarse en un slot de mayor paralelismo (ej: una x1 se puede colocar en\n      una ranura x4). Lo inverso también es  cierto, ya que  el protocolo negocia  el\n       funcionamiento en función de las conexiones eléctricas disponibles, pero para esto\n        el conector del slot debe tener un diseño especial (abierto en un extremo).\n      La siguiente foto muestra distintos tipos de slots PCIe (de arriba hacia abajo: x4,\n       x16, x1, x16 y un PCI estándar de 32 bits):\n\n\n\n\n\n                          Tomado de Wikipedia - Foto tomada por Snickerdo\n\n      Otros Buses de Expansión\n\n      Obviamente los buses de expansión que se han utilizado y se  utilizan en los\n      computadores personales no son los únicos existentes. De hecho no fueron los PCs\n        los primeros sistemas en contar con esta forma de conectar tarjetas de circuito\n       adicionales y hay buses que perduran hasta hoy en día, aunque opacados por la\n        difusión de los vinculados al mundo del PC.\n\n     Veamos un par de ejemplos relevantes:\n\n         VMEbus (VERSA Module Eurocard Bus)\n\n      Es un bus histórico que tiene sus orígenes en la década del 70. Fue diseñado por\n       Motorola, originalmente para su familia de microprocesadores 68000. Mantiene su\n        aplicabilidad en sistemas embebidos y sistemas de control en general. Es un bus\n        inteligente con arbitraje centralizado, realizado por la tarjeta que se inserte en la\n       primera ranura, con prioridad jerárquica o circular. Utiliza conectores (formato DIN\n       europeo) tanto en la tarjeta de expansión como en el “backplane” (conjunto de\n       conectores “macho” con alimentación que implementa el bus). Un sistema construido\n      con VMEbus dispone de un chasis con el “backplane” y la fuente de alimentación en\n        el  cual  se  insertan  las  tarjetas.  El  procesador  (tarjeta  que  contiene  el\n       microprocesador y la memoria) es una tarjeta que se inserta como cualquier otra de\n      expansión (normalmente en el primer slot para oficiar como árbitro del bus).\n\n      La siguiente fotografía muestra un chasis con bus VME y una tarjeta para el mismo.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              8"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 9,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p009-visual-01.png",
+        "bbox": [
+          146.4499969482422,
+          78.05079650878906,
+          469.20001220703125,
+          234.25079345703125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p009-visual-02.png",
+        "bbox": [
+          203.5,
+          490.75079345703125,
+          435.3999938964844,
+          613.55078125
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p009-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n                                Tomado de la página web de ITCN\n\n         NuBus\n\n       Este bus fue originalmente desarrollado por  el MIT (Massachusetts  Institute of\n       Technology) como parte de un proyecto de un sistema denominado NuMachine que\n      nunca fue completado. El diseño fue tomado primeramente por Texas Instruments\n       para su sistema TI Explorer (una máquina diseñada para trabajar en lenguaje LISP)\n       y su sistema S1500 (un multiprocesador basado en UNIX). Luego Apple adoptó una\n       versión modificada (con un  solo  conector) para su  familia de computadores\n      Macintosh (luego Apple adoptó el bus PCI y abandonó el NuBus).\n      Es un bus inteligente, de 32 bits, con capacidad de bus mastering, con arbitraje\n        distribuido. Utiliza conectores tanto en la tarjeta como en la placa principal. Texas\n       Instruments lo implementó en formato Eurocard (similar al VMEbus) con backplane\n       pasivo, mientras que Apple lo implementó con un único conector por tarjeta (en vez\n      de tres) y sobre la placa principal de las Macs.\n\n      La siguiente fotografía muestra una tarjeta de expansión para una computadora\n      Apple Macintosh basada en este bus:\n\n\n\n\n\n                         Tomado de Wikipedia - Foto tomada por Danamania\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              9"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 10,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p010-visual-01.png",
+        "bbox": [
+          174.39999389648438,
+          89.45074462890625,
+          466.1999816894531,
+          436.1507568359375
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p010-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       El siguiente esquema muestra la especificación mecánica del NuBus original de TI:\n\n\n\n\n\n                Tomado del manual de Texas Instruments 2242825-0001 NuBus Specifications\n\n      15.4  Periféricos de Entrada/Salida\n\n      Los dispositivos periféricos de entrada/salida son los que realizan el vínculo del\ncomputador con el mundo exterior. A través de ellos se realiza el ingreso de programas y\ndatos a procesar (mediante teclados, lectores de distinto  tipo, etc) y se obtienen los\nresultados del proceso de la información en un formato que sea \"legible\" para el ser humano\n(impreso en papel, desplegado en una pantalla, etc) ó se provoca alguna alteración del\nmundo físico circundante (ej: encendido de una luz). A este tipo de periféricos a veces se\nlos denomina \"de interfaz\" o \"transductores\".\n\n       Si bien no son estrictamente dispositivos de \"entrada/salida\" también se incluyen\nentre ellos a los dispositivos de almacenamiento masivo de información (discos, cintas).\nTambién están los dispositivos de comunicación, que permiten intercambiar información con\notros sistemas.\n\n      Algunos ejemplos de estos dispositivos son:\n\n       Transductores:\n         Teclado\n         Apuntador (más conocido como Ratón)\n          Impresora (Matriz, Chorro de Tinta, Láser)\n         Monitor (CRT, LCD, Plasma)\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              10"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 11,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p011-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n         Escáner\n         Tableta de Digitalización\n\n      Almacenamiento:\n          Diskettera\n         Disco Magnético\n          Disco Óptico (CD, DVD)\n          Cinta (QIC, DAT, DLT)\n\n      Comunicación:\n          Módem (Analógico, RDSI, ADSL)\n         Red Ethernet\n\n      15.5  Controladores de E/S\n\n      La arquitectura de E/S maneja el concepto de “controlador de E/S”. Un controlador\nde E/S es la parte del periférico que contiene su inteligencia y por tanto lo “controla”. La\ndenominación es heredada del pasado cuando una impresora o una unidad de cinta tenían\npor un lado un “armario” que contenía el mecanismo (martillos de impresión, motores de\narrastre, cabezas magnéticas, etc) y por otro lado otro armario que contenía los circuitos\nque manejaban esos mecanismos, accionando los martillos, los motores, decodificando\nseñales, etc. Este último “armario” era el “controlador”.\n\n     En la actualidad la parte mecánica del dispositivo y la inteligencia que lo controla\nestán en el mismo gabinete, o al menos la inteligencia está distribuida entre el gabinete del\nperiférico y el gabinete de la computadora. Dos ejemplos de casos extremos pueden ser por\nun lado un monitor gráfico (la caja del periférico tiene casi ninguna inteligencia vinculada a\nla generación de las imágenes que muestra y toda la inteligencia se concentra en el\n“controlador de video gráfico” que reside en el computador) y por el otro lado una impresora\nláser (que incluye una verdadera computadora interna para generar las imágenes que debe\nimprimir y manejar todo el complejo mecanismo de impresión y en el computador solo\nreside una “interfaz” para comunicar los datos a imprimir).\n\n       15.5.1 Conexión de los Controladores de E/S\n\n       Existen distintas variedades en la forma que un controlador se conecta con un\ncomputador, en particular teniendo en cuenta su lugar de residencia: si en el gabinete del\nperiférico, si en el gabinete del computador o distribuido entre ambos.\n\n      Veremos a continuación la representación esquemática de algunos de estos casos:\n\n       1)  El controlador de E/S está contenido en el gabinete del computador\n\n               a)  El controlador de E/S está conectado directamente al bus interno del\n                 sistema\n\n             Este es el caso del controlador de video de un computador personal basado\n            en bus ISA (Nota: en estos ejemplos estamos teniendo en cuenta que el bus\n            ISA es prácticamente el bus interno con sus señales amplificadas).\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              11"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 12,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/15-n01-p012-visual-01.png",
+        "bbox": [
+          107.94999694824219,
+          83.50079345703125,
+          431.8999938964844,
+          240.95074462890625
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/15-n01-p012-visual-02.png",
+        "bbox": [
+          113.55000305175781,
+          323.75079345703125,
+          438.20001220703125,
+          481.2007751464844
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p012-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n       CPU                        MEM\n\n\n\n\n\n                                       Cont.            Perif.\n\n\n\n\n\n               b)  El controlador de E/S está conectado a un bus distinto al bus interno del\n                  sistema, el cual se conecta al bus interno a través de un adaptador\n\n\n\n\n\n        CPU                         MEM\n\n\n                               Bridge\n\n\n\n                                        Cont.            Perif.\n\n\n\n\n\n           Es el caso de un controlador de video en un computador personal con bus\n            PCI ó AGP. Es de notar que es habitual en la terminología asociada a la\n              tecnología PCI denominar “bridge” (puente) a este adaptador.\n\n\n\n       2)  El controlador de E/S está contenido en el gabinete del periférico\n\n           En este caso no se da la situación que el controlador de E/S pueda estar\n      conectado directamente  al bus interno del sistema porque dicho bus no está\n      diseñado para soportar largos recorridos de la señal. Por eso se requiere una\n        interfaz ó un bus del tipo externo que habilite la conexión. La diferencia entre interfaz\n       y bus es que la interfaz permite la conexión de un único dispositivo, por lo que su\n       protocolo de comunicaciones es más sencillo y no necesita de un algoritmo de\n       administración del uso compartido.\n\n           Podemos distinguir las situaciones:\n\n               a) Se utiliza una interfaz conectada directamente al bus interno del sistema\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              12"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 13,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/15-n01-p013-visual-01.png",
+        "bbox": [
+          111.0,
+          123.6507568359375,
+          516.7000122070312,
+          275.85076904296875
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/15-n01-p013-visual-02.png",
+        "bbox": [
+          119.25,
+          455.9507751464844,
+          530.9500122070312,
+          684.6507568359375
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p013-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n           Es  el caso de una impresora conectada por un puerto paralelo a un\n      computador personal con bus ISA.\n\n\n\n\n       CPU                        MEM\n\n\n\n\n\n                                                   Interf.         Cont.            Perif.\n\n\n\n               b) Se utiliza un adaptador de bus conectado directamente al bus interno del\n                 sistema\n\n           Es el caso de un disco SCSI (Small Computer System Interface) en un\n            computador con bus ISA.\n\n                  Estamos considerando que el hecho que el disco de un computador\n              personal está contenido en  el gabinete esto no modifica  el hecho que\n             también puede estar fuera, cuando se utiliza el estándar SCSI. En este caso\n                 la ubicación tiene que ver con aspectos mas vinculados a la comodidad y a la\n            economía que a requerimientos técnicos.\n\n\n\n\n        CPU                         MEM\n\n\n\n\n\n                                     Adap.          Cont.            Perif.\n\n\n\n\n\n                                                         Cont.            Perif.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              13"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 14,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/15-n01-p014-visual-01.png",
+        "bbox": [
+          119.25,
+          138.9007568359375,
+          533.2000122070312,
+          372.2007751464844
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/15-n01-p014-visual-02.png",
+        "bbox": [
+          113.55000305175781,
+          515.55078125,
+          519.25,
+          667.750732421875
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p014-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n                c) Se utiliza un adaptador de bus conectado a un bus distinto del bus interno\n\n           Es el caso de un disco SCSI (Small Computer System Interface) en un\n            computador con bus PCI.\n\n\n\n         CPU                         MEM\n\n\n                                Bridge\n\n\n                                     Adap.          Cont.            Perif.\n\n\n\n\n                                                         Cont.            Perif.\n\n\n\n\n       3)  El controlador de E/S está distribuido entre el gabinete del computador y el del\n            periférico\n\n        Es el caso del teclado de un computador personal, donde parte de la inteligencia\n           reside en el propio teclado (posee un microcontrolador que realiza el barrido de\n            las teclas para determinar si hay alguna presionada) y parte en la placa principal\n           del computador (donde  otro microcontrolador  realiza algunas funciones de\n          conversión de códigos y repetición de teclas).\n\n\n\n        CPU                        MEM\n\n\n\n\n\n                                        Cont.          Cont.            Perif.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              14"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 15,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p015-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n       15.5.2 Acceso a los Controladores de E/S\n\n      La comunicación de la CPU con los controladores de E/S se realiza a través de\nposiciones de memoria especiales de estos dispositivos, las que son accesibles también\npara la CPU. Existen dos tipos de arquitecturas de E/S respecto a la forma de acceso desde\nla CPU:\n\n        1) La CPU dispone de un espacio de direcciones reservado para la E/S, el cual es\n          accedido por instrucciones especialmente destinadas para ese fin (típicamente\n           identificadas como in y out). Un ejemplo de este enfoque es la familia de\n          procesadores Intel.\n\n        2) La CPU accede a los controladores de E/S como si se trataran de posiciones\n          normales de memoria,  utilizando para  tales  fines cualquier instrucción que\n         acceda a memoria. Un ejemplo de este diseño es la familia de procesadores\n       SPARC de Sun Microsystems (y en general la mayoría de los diseños RISC).\n\n       Estas memorias especiales de los controladores de E/S se llaman genéricamente\nregistros. Normalmente un controlador de E/S tiene un conjunto relativamente pequeño de\nregistros para implementar el intercambio de información con la CPU. Una excepción a esta\nregla la constituyen los controladores de video que por requerir grandes volúmenes de\ninformación necesitan espacios de direcciones amplios. Esto representa alguna dificultad de\nimplementación en las arquitecturas Intel (porque el espacio de direcciones reservado a E/S\nes pequeño) por lo que en los PCs se adoptó una estrategia de mapeo de las memorias de\nvideo en el espacio de direcciones de memoria de la CPU (en vez de utilizar el espacio de\nE/S).\n\n     Una propiedad interesante de los registros de E/S es que aún en el caso que se\naccedan como memoria, no se comportan como memoria, pudiendo tener comportamientos\nbien diferentes tales como:\n\n      sólo lectura:\n                 el registro solo puede ser leído y si se escribe en él no se logra ningún efecto\n              (es decir si luego de escribir se lee, lo que se lee no es lo que se escribió).\n\n      sólo escritura:\n                 el  registro solo puede ser escrito y  si se lee se obtiene un resultado\n              impredecible (los datos que se leen pueden ser cualquier cosa).\n\n       lectura/escritura independiente:\n            en este caso se tienen dos registros diferentes, uno de sólo lectura y otro de\n              sólo escritura accesibles en la misma dirección de E/S. Por lo que si bien se\n            puede escribir y leer en la misma dirección, las posiciones de memoria\n             accedidas son separadas e independientes, por lo que, obviamente, lo que\n            se escribe no puede ser leído posteriormente.\n\n       lectura/escritura normal:\n              estos registros de E/S se comportan como una posición de memoria normal,\n                 lo que se escribe puede ser leído más tarde\n\n       Otra característica importante a tener en cuenta cuando se accede a E/S es que\nmuchas veces hay bits que no están definidos, por lo que al leerlos juntos en un byte o una\npalabra pueden tomar cualquier valor, con lo que la comparación del contenido del byte ó\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              15"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 16,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p016-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\npalabra con valores debe hacerse mediante el uso de máscaras (haciendo el AND bit a bit\ncon un valor que tenga en uno aquellos bits que nos interesan, de forma que el resultado\ntenga únicamente en cuenta los bits que sí están definidos ó aquellos que nos interesan en\ncada momento). Algo similar ocurre al escribir, en algunos registros determinados bits que\nno están definidos deben, de todos modos, escribirse en un valor determinado (0 ó 1).\n\n      La cantidad de registros y su función dependen fuertemente de cada controlador y\nde la aplicación que tenga el mismo (no es igual un controlador de comunicaciones que uno\nde video). De todos modos hay algunos registros característicos que están presentes en\nmuchos de ellos:\n\n      Datos Entrada:\n              este registro contiene un dato destinado a la CPU, proveniente del periférico,\n               del propio controlador o de la línea de comunicaciones.\n\n      Datos Salida:\n              este  registro contiene un dato proveniente de  la CPU y destinado  al\n                periférico, al propio controlador o a la línea de comunicaciones.\n\n      Estado:\n              este registro contiene bits que indican el estado del controlador en sí mismo\n            o del periférico que controla (ej: si hay un dato en el registro de entrada, si\n              está libre el registro de salida, si hay un pedido de interrupción pendiente, si\n            hay alguna condición de error en el controlador ó el periférico, etc).\n\n       Control:\n              este registro contiene bits que le indican al controlador de E/S ó al periférico\n                realizar determinada acción (ej: ponerse en línea, reiniciarse, que lea el dato\n               del  registro de  salida,  etc). En algunos controladores de E/S antiguos\n             también se controlaban qué registros eran accesibles en cada momento en\n            una dirección de E/S específica (por ejemplo se implementaban stacks de\n               registros y con un bit del registro de control se hacía el “push” y con otro el\n                “pop”).\n\n\n      15.6  Arquitectura de E/S y Buses de un PC\n\n      La arquitectura de buses de los Computadores Personales (PCs) ha evolucionado\ncon el tiempo. En un inicio (etapa del Bus ISA) el esquema era básicamente el que hemos\nvenido considerando: la CPU directamente conectada a la memoria y a la E/S.\n\n     Con la aparición del bus PCI en 1993 y el bus AGP en 1997 la topología cambió y la\nmayor complejidad del sistema de memoria y la necesidad de un mejor manejo del DMA\n(Direct Memory  Access)  llevó a  la  aparición de dos  controladores con  funciones\nespecializadas: el “Northbridge” que se encarga del control de los accesos a la memoria y\nde los buses especializados (como el AGP) y el “Southbridge” responsable del control de los\ndemás buses y periféricos.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              16"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 17,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p017-visual-01.png",
+        "bbox": [
+          179.8000030517578,
+          120.80075073242188,
+          453.8499755859375,
+          498.5007629394531
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p017-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       El esquema es:\n\n\n\n\n\n     A partir de 1999 (chipset i810), Intel introduce cambios y deja de utilizar el PCI como\n“bus central” del sistema, buscando lograr mejores velocidades de transferencia entre los\ndistintos componentes. De allí que reemplaza la terminología “northbridge” y “southbridge”\npor la de “hubs”: MCH (Memory Controller Hub = Northbridge) y ICH (IO Controller Hub =\nSouthbridge).\n\n       Estos  dos  controladores  están  inicialmente  unidos  por  el  “Hub  Link  Bus”,\nactualmente reemplazado por el DMI (Direct Media Interface). Otra característica importante\nde este re-diseño es que desaparece el ISA Bus, y las conexiones con dispositivos de baja\nvelocidad (el Super IO y el Firmware = BIOS) se hacen a través de un nuevo bus: el LPC\n(Low Pin Count).\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              17"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 18,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p018-visual-01.png",
+        "bbox": [
+          105.0999984741211,
+          75.35076904296875,
+          518.3499755859375,
+          428.80078125
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p018-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n      La tendencia a partir de 2007 fue eliminar el uso de los buses AGP y PCI y basar\ntoda la E/S en el bus PCI-Express (PCI-e). Esta tendencia aparece asociada al desarrollo\nde los “chipsets” vinculados a los procesadores “Core 2” de Intel.\n\n      Por ejemplo en la figura siguiente se observa el esquema de bloques del “chipset”\nP45 de Intel.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              18"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 19,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p019-visual-01.png",
+        "bbox": [
+          130.8000030517578,
+          63.35076904296875,
+          489.5,
+          389.2007751464844
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p019-visual-02.png",
+        "bbox": [
+          145.0500030517578,
+          513.850830078125,
+          480.79998779296875,
+          755.7508544921875
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p019-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n     A su vez en la arquitectura de los procesadores “Core i5/i7” se coloca el MCH dentro\nde la CPU.\n\n     En el caso del Core i5 se busca un diseño simple de bajo costo, realizable con\nbásicamente dos chips: la CPU y un PCH (Platform Controller Hub) que reemplaza al ICH.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              19"
+  },
+  {
+    "fuente": "Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Notas_15_Entrada_y_Salida_2026_v4.4.pdf",
+    "pagina_pdf": 20,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/15-n01-p020-visual-01.png",
+        "bbox": [
+          122.30000305175781,
+          147.35076904296875,
+          495.29998779296875,
+          489.4507751464844
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/15-n01-p020-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n      Para el Core i7 se busca un diseño de alta performance con un IOH (Input Output\nHub)  destinado en  exclusivo para  los  dispositivos de muy  altos  requerimientos de\ntransferencia de datos, como los controladores gráficos.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              20"
+  }
+]

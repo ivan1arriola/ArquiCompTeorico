@@ -206,3 +206,30 @@ Iván decidió abreviar el material porque no llega a estudiar 20 documentos V5 
 ### Documento V6 01 — E/S e interrupciones (06/12/2026)
 
 `Material_Estudio_V6/01_ES_e_Interrupciones/` (25 págs. PDF + EPUB). Ejercicios resueltos: examen feb. 2026 P1 (C y 8086), jul. 2026 P1 (expendedora) y jul. 2025 P2 (balanza). Las tres soluciones oficiales tienen erratas, registradas en el documento: `db 0 dup(16)`; puertos `CAJA`/`CILINDRO` inexistentes, `=` por `==`, estado `INICIAL` sin definir; cálculo del peso y precedencia de `<<` en la balanza. Verificación: `Proyecto/Verificaciones/V6_01_ES_Interrupciones/verif_01.c` (gcc, simulación de eventos, todo OK). Pendiente: ejecutar el 8086 en un simulador; ArquiSim usa otro dialecto.
+
+
+## 11. V7: estructura por capítulo (06/12/2026)
+
+Iván pidió que cada capítulo tenga carpeta propia, un Markdown cuya primera versión sea la conversión de las Notas oficiales y recursos separados. Se prepararon 20 carpetas con manifiestos de fuentes (23 PDF, cuatro para X86), un conversor preliminar y la adaptación del generador. La conversión real, el cotejo y el enriquecimiento siguen pendientes: no se descargaron los PDF del repositorio privado al entorno de ejecución. No se activó GitHub Actions. No se alteraron los PDF originales ni los materiales V4–V6.
+
+
+### Conversión automática ejecutada y auditada (06/12/2026)
+
+- Ejecución inicial: [47686897857](https://github.com/ivan1arriola/ArquiCompTeorico/actions/runs/47686897857), commit a5af91f3. Se detectaron falsos positivos graves de tablas, especialmente en las diapositivas de Superescalares.
+- Segunda extracción corregida: [47687130732](https://github.com/ivan1arriola/ArquiCompTeorico/actions/runs/47687130732), commit a9e5438432d7bc97dfc8023893c368e7a6daa3f4. 20 capítulos, 23 PDF, 516 páginas, 130 tablas candidatas, 955 recortes candidatos, 282 alertas de heurística. Se conserva texto bruto y una referencia visual de cada página. El informe `Material_Estudio_Libro/auditoria_extraccion.json` acredita integridad de las fuentes y presencia de recursos; no acredita fidelidad semántica, fórmulas, tablas ni clasificación visual.
+- La base se publicó en el PR #4, no en main. Pendiente: cotejar 516 páginas, eliminar duplicaciones, corregir símbolos y formato, clasificar diagramas/circuitos/máquinas de estado y reconstruir tablas genuinas. Aún no se ha iniciado el enriquecimiento ni se han generado PDF/EPUB definitivos.
+
+
+### Nota 16 — primera revisión y enriquecimiento (06/12/2026)
+
+Se inspeccionaron visualmente las 15 páginas de la Nota 16, recuperando 25 encabezados y los cuatro gráficos. La comparación normalizada con la extracción anterior fue 15/15, excluyendo encabezados/pies, marcas de maquetación y etiquetas fragmentadas de figuras. Se clasificó el circuito y se reconstruyeron los tres diagramas como SVG, preservando recortes y referencias originales. Base editorial en c20843b08d5b3793405e0d8dadc3acb6547b5720. Se añadió un primer enriquecimiento separado, con método de examen, aportes OpenFING, 8086 y ejercicio del receptor de mensajes recuperado de V6; se corrigió la explicación de la cuantización del timer y el comentario de DUP. Pendientes: cotejo textual carácter por carácter, letra original del ejercicio, ejecución ASM, catálogo completo, bibliografía adicional y compilación. No se declara terminado.
+
+
+### Nota 15 — revisión y aportes iniciales (06/12/2026)
+
+Se inspeccionaron 20 páginas y se identificaron los 18 recursos gráficos; comparación normalizada 20/20 con la extracción anterior. Se recuperaron 8 encabezados, se reconstruyó el bus en SVG y se reclasificaron seis diagramas antes guardados como ilustraciones. Base editorial 0e13d56d3a98df419b0bb2d68a07c7bbf63c52d0. En un commit separado se añadieron cuatro tablas CSV/Markdown, ejercicios de máscaras (8.388.608 combinaciones comprobadas en JS), DMA y referencia al segundo parcial de 2025. La solución DMA completa, cotejo de letra, bibliografía, revisión textual exhaustiva y compilación siguen pendientes. No se declara terminado.
+
+
+### Intel 8086 — fuente 4 (06/12/2026)
+
+Revisión de 37 diapositivas de Interrupciones y DMA, con imágenes completas y recuperación de texto/código gráfico seleccionado. Base editorial afcb4397b05d15d939568339cf2b3a4d129c350b. Erratas RESET (verificadas con Intel), OUT y LED; tabla de instrucciones, IVT, diagrama de estados, ASM y prueba reproducible de modelo LED. Comprobación JS de 360 tics y 256 vectores. Quedan 189 páginas de fuentes 1–3 por inspeccionar, cotejo exhaustivo, recortes, emulación, evaluaciones y compilación. No se declara terminado.
