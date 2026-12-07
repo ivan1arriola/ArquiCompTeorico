@@ -206,3 +206,8 @@ Iván decidió abreviar el material porque no llega a estudiar 20 documentos V5 
 ### Documento V6 01 — E/S e interrupciones (06/12/2026)
 
 `Material_Estudio_V6/01_ES_e_Interrupciones/` (25 págs. PDF + EPUB). Ejercicios resueltos: examen feb. 2026 P1 (C y 8086), jul. 2026 P1 (expendedora) y jul. 2025 P2 (balanza). Las tres soluciones oficiales tienen erratas, registradas en el documento: `db 0 dup(16)`; puertos `CAJA`/`CILINDRO` inexistentes, `=` por `==`, estado `INICIAL` sin definir; cálculo del peso y precedencia de `<<` en la balanza. Verificación: `Proyecto/Verificaciones/V6_01_ES_Interrupciones/verif_01.c` (gcc, simulación de eventos, todo OK). Pendiente: ejecutar el 8086 en un simulador; ArquiSim usa otro dialecto.
+
+## 07/12/2026 · Libro: capítulo 16 completo
+
+- Capítulo 16 (Interrupciones): Nota 16 completa con figuras, aportes de Teórico 2014/2022 y Práctico 2020, recuadros de Stallings, Mano y CS:APP, interrupciones en el 8086, método, 3 problemas y 3 preguntas de examen resueltos, tabla "Del catálogo" (59 ítems, orden cronológico) generada con `Herramientas/libro/armar_16.py` desde `Proyecto/Catalogo/catalogo.tsv`.
+- Generador ReportLab: KeepTogether aplanado dentro de recuadros; títulos de nivel ≥ 2 pegados al bloque siguiente (sin títulos huérfanos).

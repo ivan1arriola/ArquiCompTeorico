@@ -58,9 +58,9 @@ CUERPO = 9.6
 E = {
     "p": ParagraphStyle("p", fontName="Cuerpo", fontSize=CUERPO, leading=CUERPO * 1.5, spaceAfter=5, alignment=TA_LEFT),
     "h1": ParagraphStyle("h1", fontName="Lato-K", fontSize=22, leading=26, textColor=TINTA, spaceAfter=10),
-    "h2": ParagraphStyle("h2", fontName="Lato-B", fontSize=14.5, leading=18, textColor=TINTA, spaceBefore=12, spaceAfter=5),
-    "h3": ParagraphStyle("h3", fontName="Lato-B", fontSize=12, leading=15, textColor=ACENTO, spaceBefore=9, spaceAfter=4),
-    "h4": ParagraphStyle("h4", fontName="Lato-B", fontSize=10.5, leading=13, textColor=TINTA, spaceBefore=7, spaceAfter=3),
+    "h2": ParagraphStyle("h2", fontName="Lato-B", fontSize=14.5, leading=18, textColor=TINTA, spaceBefore=12, spaceAfter=5, keepWithNext=1),
+    "h3": ParagraphStyle("h3", fontName="Lato-B", fontSize=12, leading=15, textColor=ACENTO, spaceBefore=9, spaceAfter=4, keepWithNext=1),
+    "h4": ParagraphStyle("h4", fontName="Lato-B", fontSize=10.5, leading=13, textColor=TINTA, spaceBefore=7, spaceAfter=3, keepWithNext=1),
     "celda": ParagraphStyle("celda", fontName="Cuerpo", fontSize=8.6, leading=11.2),
     "celdaH": ParagraphStyle("celdaH", fontName="Cuerpo-B", fontSize=8.6, leading=11.2, textColor=colors.white),
     "cod": ParagraphStyle("cod", fontName="Mono", fontSize=8.1, leading=10.4),
@@ -137,7 +137,17 @@ class Conversor:
     def bloques(self, bs, ancho):
         out = []
         for b in bs: out += self.bloque(b, ancho)
-        return out
+        # título de nivel >= 2 pegado a lo que le sigue (evita títulos huérfanos al pie)
+        r, i = [], 0
+        while i < len(out):
+            f = out[i]
+            if isinstance(f, Titulo) and f.nivel >= 2 and i + 1 < len(out) and not isinstance(out[i + 1], (Titulo, Marca, CondPageBreak)):
+                sig = out[i + 1]
+                sig = sig._content if isinstance(sig, KeepTogether) else [sig]
+                prev = [r.pop()] if r and isinstance(r[-1], Marca) else []
+                r.append(KeepTogether(prev + [f] + list(sig))); i += 2; continue
+            r.append(f); i += 1
+        return r
 
     def bloque(self, b, ancho):
         t, c = b["t"], b.get("c")
@@ -208,7 +218,11 @@ class Conversor:
         filas = []
         if etiqueta:
             filas.append([Paragraph(etiqueta, ParagraphStyle("e", parent=E["etiqueta"], textColor=borde))])
-        filas += [[f] for f in interior] or [[Spacer(1, 1)]]
+        plano = []
+        for f in interior:  # KeepTogether no funciona dentro de celdas
+            if isinstance(f, KeepTogether): plano += [g for g in f._content if not isinstance(g, Spacer)]
+            else: plano.append(f)
+        filas += [[f] for f in plano] or [[Spacer(1, 1)]]
         t = Table(filas, colWidths=[ancho], splitInRow=1, hAlign="LEFT")
         t.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, -1), fondo),
