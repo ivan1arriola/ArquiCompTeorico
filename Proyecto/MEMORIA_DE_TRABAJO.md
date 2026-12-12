@@ -206,3 +206,11 @@ Iván decidió abreviar el material porque no llega a estudiar 20 documentos V5 
 ### Documento V6 01 — E/S e interrupciones (06/12/2026)
 
 `Material_Estudio_V6/01_ES_e_Interrupciones/` (25 págs. PDF + EPUB). Ejercicios resueltos: examen feb. 2026 P1 (C y 8086), jul. 2026 P1 (expendedora) y jul. 2025 P2 (balanza). Las tres soluciones oficiales tienen erratas, registradas en el documento: `db 0 dup(16)`; puertos `CAJA`/`CILINDRO` inexistentes, `=` por `==`, estado `INICIAL` sin definir; cálculo del peso y precedencia de `<<` en la balanza. Verificación: `Proyecto/Verificaciones/V6_01_ES_Interrupciones/verif_01.c` (gcc, simulación de eventos, todo OK). Pendiente: ejecutar el 8086 en un simulador; ArquiSim usa otro dialecto.
+
+## 11. Banco de preguntas teóricas de exámenes (12/12/2026)
+
+Iván pidió un PDF con preguntas teóricas reales de los exámenes, ordenadas por tema y con la respuesta correcta abajo. Resultado: [`Material_Estudio_Preguntas/`](../Material_Estudio_Preguntas/), 116 preguntas de 43 exámenes (dic. 2011 a jul. 2026) en 10 temas, PDF de 42 páginas generado con ReportLab (`Herramientas/preguntas/construir.sh`).
+
+- **Criterio:** solo las secciones "Pregunta" de los exámenes (no parciales ni problemas). Entran las teóricas y las de interpretación conceptual (campos de caché, dirección física 8086); quedan afuera Karnaugh, conversiones y sumas, construcción de circuitos/ROM, código assembler, structs y MIC-1/MAL. Los exámenes de feb./mar./jul. 2021, el simulacro 2021 y el del 19/02/2014 no tienen preguntas. Ningún examen preguntó superescalares.
+- **Respuestas:** la solución oficial redactada en limpio. Erratas registradas en el texto: 07/2014 P2 (contraejemplo de distancia 4, no 3), 03/2015 P4 (refresco por columna; la Nota 09 dice por fila), 02/2022 P1 (dirección 0xA646FF por 0xA646FE), 12/2022 P3 ("tag 12 bits"), 12/2024 P4 ("256 bytes por línea", son 64), 07/2025 P3 (OR termina en a·b), 07/2026 P3 (bits 31–0 con dirección de 31 bits), 07/2018 P2 ("ZZ registros"). La tabla JK/T de 12/2018 P2 se escribió desde la Nota 07 porque la oficial es una figura.
+- **Fuente editable:** `Material_Estudio_Preguntas/fuentes/temas/T01–T10.md` (una entrada `### Examen … · Pregunta N` por pregunta) e `intro.md`.
