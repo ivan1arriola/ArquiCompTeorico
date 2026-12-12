@@ -206,3 +206,9 @@ Iván decidió abreviar el material porque no llega a estudiar 20 documentos V5 
 ### Documento V6 01 — E/S e interrupciones (06/12/2026)
 
 `Material_Estudio_V6/01_ES_e_Interrupciones/` (25 págs. PDF + EPUB). Ejercicios resueltos: examen feb. 2026 P1 (C y 8086), jul. 2026 P1 (expendedora) y jul. 2025 P2 (balanza). Las tres soluciones oficiales tienen erratas, registradas en el documento: `db 0 dup(16)`; puertos `CAJA`/`CILINDRO` inexistentes, `=` por `==`, estado `INICIAL` sin definir; cálculo del peso y precedencia de `<<` en la balanza. Verificación: `Proyecto/Verificaciones/V6_01_ES_Interrupciones/verif_01.c` (gcc, simulación de eventos, todo OK). Pendiente: ejecutar el 8086 en un simulador; ArquiSim usa otro dialecto.
+
+## 11. Guía 8086 · C · ROM (12/12/2026)
+
+Pedido de Iván fuera de la secuencia del libro: una guía PDF visual sobre 8086 (banderas, registros, segmentación, stack, todas las instrucciones de la cartilla con ejemplo, parte especial de interrupciones), el C de los problemas (ROM, interrupciones, 8086) y ROM (decodificador, multiplexor, demultiplexor, triestado, sumador, organización, bancos, `CS`/`OE`, carga en C). Iván dio 10 preguntas guía y pidió que **no** se respondan: la guía tiene que dar lo necesario para contestarlas; una tabla al inicio indica dónde está cada tema.
+
+Ubicación: `Material_Estudio_Guias/8086_C_ROM/` (fuentes `parte*.md`, figuras SVG generadas por `figuras.py`, `construir.sh` con el CSS de `Herramientas/v6`, PDF de 50 págs. y EPUB). Verificación en `verificacion/`: ejemplos de instrucciones, recursión (consumo 8(n+1)) y rutina de timer ejecutados con NASM + Unicorn; C de ROM compilado con gcc. Keystone en modo 16 bits agrega prefijos 0x66 a `CALL`/`RET`: no usarlo para código con llamadas. Erratas señaladas: E2507 (caso 3 sin máscara; "64K x 64") y E2512 (`1 << 32` en `int`). Convención: struct sin relleno (Notas 8086, parte 2).
