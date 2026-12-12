@@ -13,7 +13,7 @@ Espacio local autónomo y memoria persistente del proyecto de estudio de **Arqui
 1. Leer [`CLAUDE.md`](CLAUDE.md), [`Proyecto/MARCO_V6.md`](Proyecto/MARCO_V6.md) (estándar vigente: 8 documentos abreviados, PDF y EPUB) y [`Proyecto/CONTEXTO_DEL_PROYECTO.md`](Proyecto/CONTEXTO_DEL_PROYECTO.md).
 2. Leer [`Proyecto/MEMORIA_DE_TRABAJO.md`](Proyecto/MEMORIA_DE_TRABAJO.md) para conocer el estado actual del proyecto, correcciones ya aplicadas y decisiones tomadas.
 3. Usar [`Material_Curso/`](Material_Curso/) para consultar el material oficial del curso organizado en `Temario/00..15/` (con enlaces directos a OpenFING y bibliografía), `OpenFING/`, `Bibliografia/`, `Pruebas_anteriores/` y `Material_Complementario_No_Oficial/`.
-4. Estudiar con [`Material_Estudio_V6/`](Material_Estudio_V6/). [`Material_Estudio_Personalizado/`](Material_Estudio_Personalizado/), las ediciones de `PDF/` y `Material_Estudio_V5/` son antecedentes.
+4. Estudiar con [`Material_Estudio_V6/`](Material_Estudio_V6/). Para las preguntas del examen: [`Material_Estudio_Preguntas/`](Material_Estudio_Preguntas/) (banco de preguntas teóricas de exámenes con respuesta). Para los problemas: [`Material_Estudio_Problemas/`](Material_Estudio_Problemas/) (los 6 problemas de los últimos 3 exámenes, resueltos paso a paso). [`Material_Estudio_Personalizado/`](Material_Estudio_Personalizado/), las ediciones de `PDF/` y `Material_Estudio_V5/` son antecedentes.
 5. Conectar los conceptos de arquitectura (8086, segmentos, pila, recursión, `IN`/`OUT`) con el caso de estudio propio en [`Laboratorio1/Documentacion/`](Laboratorio1/Documentacion/) y el código fuente en [`Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/`](Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/).
 
 ---

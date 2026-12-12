@@ -212,3 +212,18 @@ Iván decidió abreviar el material porque no llega a estudiar 20 documentos V5 
 Pedido de Iván fuera de la secuencia del libro: una guía PDF visual sobre 8086 (banderas, registros, segmentación, stack, todas las instrucciones de la cartilla con ejemplo, parte especial de interrupciones), el C de los problemas (ROM, interrupciones, 8086) y ROM (decodificador, multiplexor, demultiplexor, triestado, sumador, organización, bancos, `CS`/`OE`, carga en C). Iván dio 10 preguntas guía y pidió que **no** se respondan: la guía tiene que dar lo necesario para contestarlas; una tabla al inicio indica dónde está cada tema.
 
 Ubicación: `Material_Estudio_Guias/8086_C_ROM/` (fuentes `parte*.md`, figuras SVG generadas por `figuras.py`, `construir.sh` con el CSS de `Herramientas/v6`, PDF de 50 págs. y EPUB). Verificación en `verificacion/`: ejemplos de instrucciones, recursión (consumo 8(n+1)) y rutina de timer ejecutados con NASM + Unicorn; C de ROM compilado con gcc. Keystone en modo 16 bits agrega prefijos 0x66 a `CALL`/`RET`: no usarlo para código con llamadas. Erratas señaladas: E2507 (caso 3 sin máscara; "64K x 64") y E2512 (`1 << 32` en `int`). Convención: struct sin relleno (Notas 8086, parte 2).
+
+## 12. Banco de preguntas teóricas de exámenes (12/12/2026)
+
+Iván pidió un PDF con preguntas teóricas reales de los exámenes, ordenadas por tema y con la respuesta correcta abajo. Resultado: [`Material_Estudio_Preguntas/`](../Material_Estudio_Preguntas/), 116 preguntas de 42 exámenes (dic. 2011 a jul. 2026) en 10 temas, PDF de 42 páginas generado con ReportLab (`Herramientas/preguntas/construir.sh`).
+
+- **Criterio:** solo las secciones "Pregunta" de los exámenes (no parciales ni problemas). Entran las teóricas y las de interpretación conceptual (campos de caché, dirección física 8086); quedan afuera Karnaugh, conversiones y sumas, construcción de circuitos/ROM, código assembler, structs y MIC-1/MAL. Los exámenes de feb./mar./jul. 2021, el simulacro 2021 y el del 19/02/2014 no tienen preguntas. Ningún examen preguntó superescalares.
+- **Respuestas:** la solución oficial redactada en limpio. Erratas registradas en el texto: 07/2014 P2 (contraejemplo de distancia 4, no 3), 03/2015 P4 (refresco por columna; la Nota 09 dice por fila), 02/2022 P1 (dirección 0xA646FF por 0xA646FE), 12/2022 P3 ("tag 12 bits"), 12/2024 P4 ("256 bytes por línea", son 64), 07/2025 P3 (OR termina en a·b), 07/2026 P3 (bits 31–0 con dirección de 31 bits), 07/2018 P2 ("ZZ registros"). La tabla JK/T de 12/2018 P2 se escribió desde la Nota 07 porque la oficial es una figura.
+- **Fuente editable:** `Material_Estudio_Preguntas/fuentes/temas/T01–T10.md` (una entrada `### Examen … · Pregunta N` por pregunta) e `intro.md`.
+
+## 13. Problemas de los últimos 3 exámenes, resueltos (12/12/2026)
+
+- Pedido de Iván: solución completa, paso a paso, de los problemas de los últimos 3 exámenes (15/12/2025, 11/02/2026, 23/07/2026; 6 problemas).
+- Salida: `Material_Estudio_Problemas/Problemas_Ultimos_3_Examenes_Resueltos.pdf` (26 págs.), fuente en `fuentes/parte0–4.md`, generador `Herramientas/soluciones/armar_pdf.py` (ReportLab, reusa `Herramientas/preguntas/armar_pdf.py`).
+- Verificación en `Proyecto/Verificaciones/Problemas_ultimos_3_examenes/` (gcc + NASM + Unicorn).
+- Erratas de soluciones oficiales registradas en el documento: 12/2025 P1 (`1 << 32`, tiras con signo); 12/2025 P2 (varias, ver doc.); 02/2026 P1 (`0 dup(16)`, coma de más, `interupt`); 07/2026 P1 (ver doc.); **07/2026 P2 b) no funciona** (JNE invertido, BP usado como índice). 02/2026 P2 oficial es correcta.
