@@ -54,8 +54,9 @@ E = {"p": st("p"), "q": st("q", fontSize=C + 0.4, leading=(C + 0.4) * 1.45, text
      "port3": st("port3", fontSize=11, leading=16, textColor=GRIS, alignment=TA_CENTER)}
 
 def glifos(t):
-    return "".join(ch if (ord(ch) in LATO or ch in "\n\t") else '<font face="Sim">%s</font>' % ch for ch in t)
+    return "".join(ch if (ord(ch) in LATO or ch in "\n\t\x01\x02") else '<font face="Sim">%s</font>' % ch for ch in t)
 def inline(t):
+    t = re.sub(r"\*\*(.+?)\*\*", "\x01\\1\x02", t)  # negrita que puede abarcar `código`
     partes = re.split(r"(`[^`]+`)", t); r = []
     for p in partes:
         if p.startswith("`") and p.endswith("`") and len(p) > 1:
@@ -67,7 +68,7 @@ def inline(t):
         s = re.sub(r"\^([−\-]?[0-9A-Za-z]+)", r"<super>\1</super>", s)
         s = re.sub(r"_(L1|L2|RAM)\b", r"<sub>\1</sub>", s)
         r.append(glifos(s))
-    return "".join(r)
+    return "".join(r).replace("\x01", "<b>").replace("\x02", "</b>")
 
 def tabla(filas, ancho):
     celdas = [[c.strip() for c in f.strip().strip("|").split("|")] for f in filas if not re.match(r"^\|[\s\-|:]+\|$", f.strip())]
@@ -78,6 +79,14 @@ def tabla(filas, ancho):
         datos.append([Paragraph(inline(c.replace("\\|", "|")), E["th"] if i == 0 else E["td"]) for c in f])
     largos = [max(min(len(f[j]) if j < len(f) else 0, 60) for f in celdas) + 6 for j in range(n)]
     total = sum(largos); anchos = [ancho * l / total for l in largos]
+    minimos = [(max(len(w) for f in celdas for w in ((f[j] if j < len(f) else "").split() or [""])) + 2) * 5.4 for j in range(n)]
+    for _ in range(3):  # ninguna columna más angosta que su palabra más larga
+        faltan = [j for j in range(n) if anchos[j] < minimos[j]]
+        if not faltan: break
+        for j in faltan: anchos[j] = minimos[j]
+        libres = [j for j in range(n) if j not in faltan]; sobra = ancho - sum(anchos)
+        tot = sum(anchos[j] for j in libres) or 1
+        for j in libres: anchos[j] += sobra * anchos[j] / tot
     t = Table(datos, colWidths=anchos, hAlign="LEFT", repeatRows=1)
     t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#c9d3d6")), ("BACKGROUND", (0, 0), (-1, 0), FONDO_P),
                            ("VALIGN", (0, 0), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]))
@@ -92,8 +101,9 @@ def bloques(lineas, ancho):
         if l.strip().startswith("```"):
             j = i + 1; cod = []
             while j < len(lineas) and not lineas[j].strip().startswith("```"): cod.append(lineas[j]); j += 1
-            t = Table([[XPreformatted(escape("\n".join(cod)), E["code"])]], colWidths=[ancho])
-            t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), FONDO_T), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5)]))
+            trozos = [cod[k:k + 40] for k in range(0, len(cod), 40)] or [[]]  # bloques largos: una fila cada 40 líneas
+            t = Table([[XPreformatted(escape("\n".join(tr)), E["code"])] for tr in trozos], colWidths=[ancho])
+            t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, -1), FONDO_T), ("LEFTPADDING", (0, 0), (-1, -1), 6), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, 0), 5), ("BOTTOMPADDING", (0, -1), (-1, -1), 5)]))
             out += [t, Spacer(1, 4)]; i = j + 1; continue
         if l.strip().startswith("|"):
             j = i
