@@ -227,3 +227,12 @@ Iván pidió un PDF con preguntas teóricas reales de los exámenes, ordenadas p
 - Salida: `Material_Estudio_Problemas/Problemas_Ultimos_3_Examenes_Resueltos.pdf` (26 págs.), fuente en `fuentes/parte0–4.md`, generador `Herramientas/soluciones/armar_pdf.py` (ReportLab, reusa `Herramientas/preguntas/armar_pdf.py`).
 - Verificación en `Proyecto/Verificaciones/Problemas_ultimos_3_examenes/` (gcc + NASM + Unicorn).
 - Erratas de soluciones oficiales registradas en el documento: 12/2025 P1 (`1 << 32`, tiras con signo); 12/2025 P2 (varias, ver doc.); 02/2026 P1 (`0 dup(16)`, coma de más, `interupt`); 07/2026 P1 (ver doc.); **07/2026 P2 b) no funciona** (JNE invertido, BP usado como índice). 02/2026 P2 oficial es correcta.
+
+## 14. Notas de jerarquía de memoria (13/12/2026)
+
+- Pedido de Iván: notas del tema que menos sabe, jerarquía de memoria, "pasadas en las clases presenciales y con aportes de las notas y la bibliografía", **solo PDF (sin EPUB)**, usando las preguntas teóricas de exámenes para fijar lo que sí o sí tiene que estar.
+- Salida: `Material_Estudio_Guias/Jerarquia_de_Memoria/Notas_Jerarquia_de_Memoria.pdf` (43 págs.). Fuente `parte1–3.md`, figuras `figuras.py` (10 SVG), build `construir.sh` (pandoc + `Herramientas/v6`, como la guía 8086 · C · ROM, sin EPUB).
+- Clases usadas: Teórico 2022 clase 20 y Teórico 2014 clase 24 (OpenFING; no hay transcripciones de clases 2026 de este tema en el repo ni en Drive). Libros: Stallings cap. 4, Mano cap. 12, CS:APP cap. 6 (H&P no).
+- Tabla inicial "lo que sí o sí": las 28 preguntas de caché del Banco (T10) más Parcial 2021 P2, 2022 P1, 2024 P3 y 2026 P3, con la sección que las cubre.
+- Verificación: `verificacion/verificar.py`, simulador de caché propio (directa / N vías / TA, LRU y FIFO, write-allocate), 66 comprobaciones OK.
+- Discrepancias registradas en el documento: la clase 2022 dice "pone en 1 el dirty bit" al invalidar por snooping (se adopta invalidar = bit de válido en 0, como la Nota y la clase 2014); registros ≈10 ns y L3 fuera del chip (clase 2022) frente a la Nota; Práctico 11 Ej. 5 con enteros de 4 B en OpenFING 2020 (7/8) y de 16 bits en la letra 2026 (15/16).
