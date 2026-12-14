@@ -227,3 +227,9 @@ Iván pidió un PDF con preguntas teóricas reales de los exámenes, ordenadas p
 - Salida: `Material_Estudio_Problemas/Problemas_Ultimos_3_Examenes_Resueltos.pdf` (26 págs.), fuente en `fuentes/parte0–4.md`, generador `Herramientas/soluciones/armar_pdf.py` (ReportLab, reusa `Herramientas/preguntas/armar_pdf.py`).
 - Verificación en `Proyecto/Verificaciones/Problemas_ultimos_3_examenes/` (gcc + NASM + Unicorn).
 - Erratas de soluciones oficiales registradas en el documento: 12/2025 P1 (`1 << 32`, tiras con signo); 12/2025 P2 (varias, ver doc.); 02/2026 P1 (`0 dup(16)`, coma de más, `interupt`); 07/2026 P1 (ver doc.); **07/2026 P2 b) no funciona** (JNE invertido, BP usado como índice). 02/2026 P2 oficial es correcta.
+
+## Banco de preguntas y problemas v2 (14/12/2026)
+
+- Pedido de Iván: versión mejorada del banco de preguntas con una segunda parte de problemas (ejercicios largos), separando desde diciembre de 2024 y anteriores, con respuestas oficiales o propias. Criterio de Iván: **pregunta teórica = toda pregunta que no sea un ejercicio largo del final**, incluidas las prácticas cortas. Regla de aprobación: 2 de 4 preguntas + 1 de 2 problemas completo.
+- Hecho: `Material_Estudio_Banco/` (383 págs., 170 preguntas, 97 problemas, 46 exámenes; simulacro 2021 excluido). Texto y figuras de la solución oficial extraídos automáticamente con PyMuPDF (`Herramientas/banco2/`); las 116 preguntas del banco v1 usan la respuesta redactada en limpio. Erratas de los problemas recientes en `fuentes/propias.md` (tomadas de `Material_Estudio_Problemas/`), más 12/2024 P2 (el texto dice ROM 64x4, la figura usa 64x8 como 128x4).
+- Clasificación: 202102 (en línea) ejercicios 1 y 3 como preguntas, el resto como problemas. Ningún problema secuencial desde dic/2024 (son ROM + 8086).
