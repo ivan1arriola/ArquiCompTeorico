@@ -230,11 +230,11 @@ function fmtT(t) { if (t >= 1) return +t.toPrecision(4) + ' s'; if (t >= 1e-3) r
 function fmtF(f) { if (f >= 1e6) return +(f / 1e6).toPrecision(4) + ' MHz'; if (f >= 1e3) return +(f / 1e3).toPrecision(4) + ' kHz'; return +f.toPrecision(4) + ' Hz'; }
 function freqW(box) {
   const pres = [1, 10, 50, 1000, 20000, 400000];
-  box.innerHTML = '<div class="simt">▶ Frecuencia y período</div><div class="row">Frecuencia: ' + pres.map(f => '<button data-f="' + f + '">' + fmtF(f) + '</button>').join('') + ' o escribí <input type="number" min="0.1" step="any" value="10" class="fi"> Hz</div><div class="out"></div><svg viewBox="0 0 640 120" class="wave"></svg><div class="row">Ventana dibujada: <select class="win"><option value="1">1 s</option><option value="0.1">100 ms</option><option value="0.01">10 ms</option><option value="0.001">1 ms</option><option value="0.0001">100 µs</option><option value="0.00001">10 µs</option></select> <span class="cnt"></span></div>';
+  box.innerHTML = '<div class="simt">▶ Frecuencia y período</div><div class="flds"><div class="fld"><small>Valores típicos</small><span>' + pres.map(f => '<button data-f="' + f + '">' + fmtF(f) + '</button>').join('') + '</span></div><label class="fld"><small>O escribí la frecuencia</small><span class="pair"><input type="number" min="0.1" step="any" value="10" class="fi"><span class="u">Hz</span></span></label></div><div class="res"><small class="lbl">Período T = 1 / f</small><div class="big o0"></div><div class="sub o1"></div></div><div class="out"></div><svg viewBox="0 0 640 120" class="wave"></svg><div class="flds"><label class="fld"><small>Ventana dibujada</small><select class="win"><option value="1">1 s</option><option value="0.1">100 ms</option><option value="0.01">10 ms</option><option value="0.001">1 ms</option><option value="0.0001">100 µs</option><option value="0.00001">10 µs</option></select></label></div><div class="sub cnt"></div>';
   const fi = $('.fi', box), win = $('.win', box), out = $('.out', box), svg = $('.wave', box), cnt = $('.cnt', box);
   function draw() {
     const f = parseFloat(fi.value) || 1, T = 1 / f, W = parseFloat(win.value);
-    out.innerHTML = '<b>f = ' + fmtF(f) + '</b> = ' + f.toLocaleString('es-UY') + ' ciclos por segundo &nbsp;→&nbsp; <b>T = 1 / f = 1 / ' + f.toLocaleString('es-UY') + ' s = ' + fmtT(T) + '</b> (cada tic, si el timer interrumpe una vez por ciclo)';
+    $('.o0', box).textContent = fmtT(T); $('.o1', box).innerHTML = 'f = <b>' + fmtF(f) + '</b> = ' + f.toLocaleString('es-UY') + ' ciclos por segundo · 1 / ' + f.toLocaleString('es-UY') + ' s · cada tic, si el timer interrumpe una vez por ciclo';
     const cyc = W / T; let d = '';
     if (cyc > 300) { svg.innerHTML = '<rect x="20" y="30" width="600" height="50" fill="#c8682a" opacity=".25"/><text x="320" y="62" text-anchor="middle" class="ax">' + Math.round(cyc).toLocaleString('es-UY') + ' ciclos en la ventana: demasiados para dibujar. Achicá la ventana.</text>'; }
     else {
@@ -254,22 +254,29 @@ function freqW(box) {
 // ====================== Tics ======================
 const UF = { Hz: 1, kHz: 1e3, MHz: 1e6 }, UT = { s: 1, ms: 1e-3, 'µs': 1e-6, min: 60 };
 function ticW(box) {
+  const opt = o => Object.keys(o).map(u => '<option>' + u + '</option>').join('');
   box.innerHTML = '<div class="simt">▶ Calculadora de tics (N = f × t, t = N / f)</div>' +
-    '<div class="row">f = <input class="f" type="number" step="any" value="10"> <select class="fu">' + Object.keys(UF).map(u => '<option>' + u + '</option>').join('') + '</select> &nbsp; t = <input class="t" type="number" step="any" value="30"> <select class="tu">' + Object.keys(UT).map(u => '<option>' + u + '</option>').join('') + '</select></div><div class="out o1"></div>' +
-    '<div class="row">… o al revés: N = <input class="n" type="number" step="1" value="300"> tics a la misma f</div><div class="out o2"></div>';
-  const q = c => $(c, box);
+    '<div class="flds"><label class="fld"><small>Frecuencia f</small><span class="pair"><input class="f" type="number" step="any" value="10"><select class="fu">' + opt(UF) + '</select></span></label>' +
+    '<label class="fld"><small>Tiempo t</small><span class="pair"><input class="t" type="number" step="any" value="30"><select class="tu">' + opt(UT) + '</select></span></label></div>' +
+    '<div class="res"><small class="lbl">Cantidad de tics</small><div class="big o0"></div><div class="sub o3"></div></div>' +
+    '<ol class="steps o1"></ol>' +
+    '<div class="flds rev"><label class="fld"><small>… o al revés: N tics a la misma f</small><span class="pair"><input class="n" type="number" step="1" value="300"><span class="u">tics</span></span></label></div>' +
+    '<div class="res alt"><small class="lbl">Tiempo que tardan</small><div class="big o2"></div></div>';
+  const q = c => $(c, box), L = (x, d) => x.toLocaleString('es-UY', { maximumFractionDigits: d == null ? 9 : d });
   function draw() {
     const f = +q('.f').value * UF[q('.fu').value], t = +q('.t').value * UT[q('.tu').value], N = f * t, n = +q('.n').value;
-    const tipo = N <= 255 ? 'cabe en <code>unsigned char</code> (≤ 255)' : N <= 65535 ? 'necesita <code>unsigned short</code> (≤ 65535)' : '<b class="bad">no cabe en 16 bits: <code>unsigned long</code></b>';
-    q('.o1').innerHTML = '1) f en Hz: ' + q('.f').value + ' ' + q('.fu').value + ' = ' + f.toLocaleString('es-UY') + ' Hz &nbsp; 2) t en s: ' + q('.t').value + ' ' + q('.tu').value + ' = ' + t.toLocaleString('es-UY', { maximumFractionDigits: 9 }) + ' s<br>3) <b>N = ' + f.toLocaleString('es-UY') + ' × ' + t.toLocaleString('es-UY', { maximumFractionDigits: 9 }) + ' = ' + N.toLocaleString('es-UY', { maximumFractionDigits: 3 }) + ' tics</b> → ' + tipo + (Math.abs(N - Math.round(N)) > 1e-9 ? ' <span class="bad">(no es entero: el plazo no es múltiplo del período)</span>' : '');
-    q('.o2').innerHTML = '<b>t = N / f = ' + n.toLocaleString('es-UY') + ' / ' + f.toLocaleString('es-UY') + ' = ' + fmtT(n / f) + '</b>';
+    const tipo = N <= 255 ? 'cabe en <code>unsigned char</code> (≤ 255)' : N <= 65535 ? 'necesita <code>unsigned short</code> (≤ 65535)' : '<b class="bad">no cabe en 16 bits: usar <code>unsigned long</code></b>';
+    q('.o0').innerHTML = L(N, 3) + ' <span>tics</span>';
+    q('.o3').innerHTML = tipo + (Math.abs(N - Math.round(N)) > 1e-9 ? ' · <span class="bad">no es entero: el plazo no es múltiplo del período</span>' : '');
+    q('.o1').innerHTML = '<li>Pasar f a Hz: <b>' + q('.f').value + ' ' + q('.fu').value + ' = ' + L(f) + ' Hz</b></li><li>Pasar t a segundos: <b>' + q('.t').value + ' ' + q('.tu').value + ' = ' + L(t) + ' s</b></li><li>Multiplicar: <b>N = ' + L(f) + ' × ' + L(t) + ' = ' + L(N, 3) + '</b></li>';
+    q('.o2').innerHTML = fmtT(n / f) + '<span class="sub2"> = ' + L(n) + ' / ' + L(f) + ' Hz</span>';
   }
   box.addEventListener('input', draw); box.addEventListener('change', draw); draw();
 }
 
 // ====================== Vector ======================
 function vecW(box) {
-  box.innerHTML = '<div class="simt">▶ Entrada del vector de interrupciones</div><div class="row">Tipo n = <input class="n" type="number" min="0" max="255" value="9"> &nbsp; dirección física de la rutina = <input class="a" value="3340A" size="7">h</div><div class="out"></div>';
+  box.innerHTML = '<div class="simt">▶ Entrada del vector de interrupciones</div><div class="flds"><label class="fld"><small>Tipo n (0 a 255)</small><span class="pair"><input class="n" type="number" min="0" max="255" value="9"></span></label><label class="fld"><small>Dirección física de la rutina</small><span class="pair"><input class="a" value="3340A" size="7"><span class="u">h</span></span></label></div><div class="out"></div>';
   function draw() {
     const n = Math.max(0, Math.min(255, +$('.n', box).value | 0)); const a = parseInt($('.a', box).value, 16) & 0xFFFFF;
     const cs = a >> 4, ip = a & 0xF; const e = 4 * n;
@@ -301,7 +308,7 @@ function bitsW(box) {
 
 // ====================== Números ======================
 function numW(box) {
-  box.innerHTML = '<div class="simt">▶ Conversor: decimal, hexadecimal, binario, con y sin signo</div><div class="row">Valor: <input class="v" value="-5" size="10"> (ej. 200, -5, 0x3C, 3Ch, 1011b) &nbsp; ancho: <select class="w"><option value="8">8 bits (byte)</option><option value="16">16 bits (palabra)</option></select></div><div class="out"></div>';
+  box.innerHTML = '<div class="simt">▶ Conversor: decimal, hexadecimal, binario, con y sin signo</div><div class="flds"><label class="fld"><small>Valor (200, -5, 0x3C, 3Ch, 1011b)</small><span class="pair"><input class="v" value="-5" size="12"></span></label><label class="fld"><small>Ancho</small><select class="w"><option value="8">8 bits (byte)</option><option value="16">16 bits (palabra)</option></select></label></div><div class="out"></div>';
   function parse(t) { t = t.trim(); if (/^-?\d+$/.test(t)) return parseInt(t, 10); if (/^0x[0-9a-f]+$/i.test(t)) return parseInt(t, 16); if (/^[0-9a-f]+h$/i.test(t)) return parseInt(t, 16); if (/^[01]+b$/i.test(t)) return parseInt(t, 2); return NaN; }
   function draw() {
     const w = +$('.w', box).value, M = 2 ** w; let x = parse($('.v', box).value);
@@ -317,22 +324,22 @@ function numW(box) {
 
 // ====================== Segmentos ======================
 function segW(box) {
-  box.innerHTML = '<div class="simt">▶ Dirección física = segmento × 16 + desplazamiento</div><div class="row">segmento <input class="s" value="3340" size="5">h : desplazamiento <input class="o" value="000A" size="5">h</div><div class="out"></div>';
+  box.innerHTML = '<div class="simt">▶ Dirección física = segmento × 16 + desplazamiento</div><div class="flds"><label class="fld"><small>Segmento</small><span class="pair"><input class="s" value="3340" size="6"><span class="u">h</span></span></label><label class="fld"><small>Desplazamiento</small><span class="pair"><input class="o" value="000A" size="6"><span class="u">h</span></span></label></div><div class="out"></div>';
   function draw() {
     const s = parseInt($('.s', box).value, 16) & 0xFFFF, o = parseInt($('.o', box).value, 16) & 0xFFFF, f = (s * 16 + o) & 0xFFFFF;
-    $('.out', box).innerHTML = '<pre class="code">  ' + hex(s) + '0h   ← segmento × 16 (= agregar un 0 hexadecimal a la derecha)\n+  ' + hex(o) + 'h   ← desplazamiento\n= ' + hex(f, 5) + 'h   ← dirección física de 20 bits' + ((s * 16 + o) > 0xFFFFF ? '  (se pasó de FFFFFh y da la vuelta)' : '') + '</pre>';
+    $('.out', box).innerHTML = '<pre class="code">  ' + hex(s) + '0h   ← segmento × 16 (= agregar un 0 hexadecimal a la derecha)\n+  ' + hex(o) + 'h   ← desplazamiento\n= ' + hex(f, 5) + 'h   ← dirección física de 20 bits' + ((s * 16 + o) > 0xFFFFF ? '  (se pasó de FFFFFh y da la vuelta)' : '') + '</pre>' + '<div class="res"><small class="lbl">Dirección física</small><div class="big">' + hex(f, 5) + 'h</div></div>';
   }
   box.addEventListener('input', draw); draw();
 }
 
 // ====================== Habilitación ======================
 function maskW(box) {
-  box.innerHTML = '<div class="simt">▶ ¿Se atiende el pedido? (enmascaramiento y deshabilitación)</div><div class="row"><label><input type="checkbox" class="p" checked> bit INT de ESTADO (el controlador tiene un pedido)</label><br><label><input type="checkbox" class="m" checked> MASK_INT de CONTROL (el controlador puede interrumpir)</label><br><label><input type="checkbox" class="i" checked> IF de la CPU (STI = 1, CLI = 0)</label><br><label><input type="checkbox" class="n"> pedido por NMI</label></div><div class="out"></div>';
+  box.innerHTML = '<div class="simt">▶ ¿Se atiende el pedido? (enmascaramiento y deshabilitación)</div><div class="chk"><label><input type="checkbox" class="p" checked><b>INT de ESTADO</b><small>el controlador tiene un pedido</small></label><label><input type="checkbox" class="m" checked><b>MASK_INT de CONTROL</b><small>el controlador puede interrumpir</small></label><label><input type="checkbox" class="i" checked><b>IF de la CPU</b><small>STI = 1, CLI = 0</small></label><label><input type="checkbox" class="n"><b>Pedido por NMI</b><small>no depende de IF</small></label></div><div class="out"></div>';
   function draw() {
     const p = $('.p', box).checked, m = $('.m', box).checked, i = $('.i', box).checked, n = $('.n', box).checked;
     const sal = p && m, ef = sal && i;
     $('.out', box).innerHTML = '<pre class="code">salida INT del controlador = INT(ESTADO) AND MASK_INT = ' + (+p) + ' AND ' + (+m) + ' = <b>' + (+sal) + '</b>\npedido efectivo en la CPU    = INT AND IF               = ' + (+sal) + ' AND ' + (+i) + ' = <b>' + (+ef) + '</b>\nNMI                          = no depende de IF        = <b>' + (+n) + '</b></pre>' +
-      '<p>' + (ef || n ? '<b class="ok">La CPU atiende</b> al terminar la instrucción actual' + (n ? ' (NMI, aunque IF = ' + (+i) + ')' : '') + '.' : (p && !m ? 'El pedido queda <b>pendiente</b> en ESTADO pero el controlador está <b>deshabilitado</b>: no sale nada hacia la CPU.' : p && !i ? 'El pedido llega a la CPU pero está <b>enmascarado</b> (IF = 0): espera hasta un STI, un POPF o un IRET que deje IF = 1.' : 'No hay pedido.')) + '</p>';
+      '<div class="res ' + (ef || n ? 'okc' : 'noc') + '"><div class="big">' + (ef || n ? 'La CPU atiende' : 'No se atiende') + '</div><div class="sub">' + (ef || n ? '<b class="ok">La CPU atiende</b> al terminar la instrucción actual' + (n ? ' (NMI, aunque IF = ' + (+i) + ')' : '') + '.' : (p && !m ? 'El pedido queda <b>pendiente</b> en ESTADO pero el controlador está <b>deshabilitado</b>: no sale nada hacia la CPU.' : p && !i ? 'El pedido llega a la CPU pero está <b>enmascarado</b> (IF = 0): espera hasta un STI, un POPF o un IRET que deje IF = 1.' : 'No hay pedido.')) + '</div></div>';
   }
   box.addEventListener('change', draw); draw();
 }
