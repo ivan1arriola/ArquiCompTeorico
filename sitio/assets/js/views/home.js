@@ -27,6 +27,7 @@ export function renderHome({ chapters, questions, problems, progress }) {
         <a class="feature-card" href="./paginas/punto-flotante/"><span class="feature-index">08</span><h3>Punto flotante IEEE 754</h3><p>Capítulo completo: algoritmos del curso, todas las preguntas del banco resueltas y calculadoras paso a paso.</p><span class="feature-link">Estudiar →</span></a>
         <a class="feature-card" href="./paginas/ca1-ca2/"><span class="feature-index">09</span><h3>Natural, Ca1, Ca2 y desplazamiento</h3><p>Capítulo completo con overflow, banderas, tabla de 4 bits, preguntas del banco resueltas y calculadoras.</p><span class="feature-link">Estudiar →</span></a>
         <a class="feature-card" href="./paginas/practica/"><span class="feature-index">10</span><h3>Práctica</h3><p>Problemas de exámenes, parciales y talleres con la letra original y la solución oficial por parte.</p><span class="feature-link">Practicar →</span></a>
+        <a class="feature-card" href="./paginas/imagenes-rgb/"><span class="feature-index">11</span><h3>Imágenes RGB (8086)</h3><p>Examen 23/07/2026: entender el ejercicio y pasos que se desbloquean hasta la respuesta oficial, con su errata verificada.</p><span class="feature-link">Resolver →</span></a>
       </div>
     </section>
     <section class="notice notice-muted"><strong>Sobre el estado del libro.</strong> Algunas extracciones todavía tienen cotejo pendiente con los PDF originales. Esos avisos se conservan en cada capítulo y no deben interpretarse como una validación completa.</section>

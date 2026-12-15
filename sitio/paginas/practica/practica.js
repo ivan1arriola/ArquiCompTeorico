@@ -1,3 +1,5 @@
+/* Ejercicios con página paso a paso propia */
+const GUIAS = { 'solExAC202607-Problema_2': '../imagenes-rgb/', 'SegundoParcial2026-ArquitecturadeComputadoras-Problema_2': '../espumita/' };
 // Tarjetas de ejercicios prácticos (exámenes, parciales, talleres) con solución por parte.
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -65,7 +67,7 @@
     }
     $('card').innerHTML = `<div class="pr-meta"><span class="k-${t.kind}">${tipo}</span><span>${esc(t.origen)}</span><span>${esc(datos.temas[t.tema] || '')}</span><span>${t.course === 'nuevo' ? 'Curso nuevo' : 'Curso viejo'}</span></div>
       <h2>${esc(t.item)}</h2><div class="pr-letra">${t.letra}</div>
-      <div class="pr-acciones"><button class="button button-quiet hecho${hechos.has(t.id) ? ' on' : ''}" id="hecho">${hechos.has(t.id) ? '✓ Hecho' : 'Marcar como hecho'}</button><a class="button button-quiet" href="${esc(t.pdf)}" target="_blank" rel="noopener noreferrer">PDF original ↗</a></div>${sol}`;
+      <div class="pr-acciones"><button class="button button-quiet hecho${hechos.has(t.id) ? ' on' : ''}" id="hecho">${hechos.has(t.id) ? '✓ Hecho' : 'Marcar como hecho'}</button><a class="button button-quiet" href="${esc(t.pdf)}" target="_blank" rel="noopener noreferrer">PDF original ↗</a>${GUIAS[t.id] ? `<a class="button button-quiet" href="${GUIAS[t.id]}">Resolver paso a paso →</a>` : ''}</div>${sol}`;
     $('card').querySelectorAll('.pr-parte>button').forEach((b) => b.onclick = () => { const p = b.parentElement; p.classList.toggle('abierta'); b.setAttribute('aria-expanded', p.classList.contains('abierta')); });
     const todas = $('todas'); if (todas) todas.onclick = () => $('card').querySelectorAll('.pr-parte').forEach((p) => p.classList.add('abierta'));
     $('hecho').onclick = () => { hechos.has(t.id) ? hechos.delete(t.id) : hechos.add(t.id); localStorage.setItem(KEY, JSON.stringify([...hechos])); pintar(); };
