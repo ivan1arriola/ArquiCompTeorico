@@ -65,7 +65,7 @@ Antes de los problemas, el método general de cada tipo. Volvé acá cuando no s
 
 3. **Salvar registros:** `PUSH` de cada registro que se modifica (si la letra pide preservarlos) y `POP` en orden inverso antes de volver.
 4. **Resultado por stack:** se escribe sobre el lugar del parámetro, `MOV [BP+4], AX`, y el llamador lo saca con `POP`.
-5. **Retirar parámetros:** si lo pide la letra, `RET 2·k` (k parámetros); si no, los saca el llamador.
+5. **Retirar parámetros:** si lo pide la letra, como `RET n` **no está permitido** (la cartilla solo tiene `RET`), antes de restaurar se copia el IP de retorno sobre el parámetro más profundo (`MOV BX, [BP+2]` / `MOV [BP+2+2k], BX`, con k parámetros), y al final `POP BP`, `ADD SP, 2k` y `RET`. Si no lo pide, los saca el llamador.
 6. **Traducir el C:** `if` y `while` con `CMP` y saltos (`JE`/`JNE`; `JB`/`JA` sin signo; `JL`/`JG` con signo); `a->campo` es `ES:[BX+desplazamiento]` si los punteros son relativos a ES; `p = p->sig` es `MOV BX, ES:[BX+desp_sig]`.
 7. **Consumo de stack:** por llamado se suman parámetros, IP de retorno, BP y registros salvados. El máximo es (bytes por llamado) × (profundidad máxima de llamados anidados).
 

@@ -102,7 +102,7 @@ CALL imgListaToArreglo</code></pre>
 <tr class="bp"><td>[BP + 0]</td><td>BP viejo ← BP y SP apuntan acá</td><td>PUSH BP</td></tr>
 <tr><td>[BP − 2] …</td><td>AX, BX, CX, DX, SI, DI guardados</td><td>PUSH del prólogo</td></tr></table></div>
 <ul><li><b>Preservar registros:</b> <code>PUSH</code> de cada registro que se modifica al entrar y <code>POP</code> en orden inverso al salir.</li>
-<li><b>Retirar los parámetros:</b> son 2 palabras = 4 bytes, así que se vuelve con <code>RET 4</code>.</li>
+<li><b>Retirar los parámetros:</b> son 2 palabras = 4 bytes. En el curso <b><code>RET</code> va sin operando</b> (la cartilla no tiene <code>RET n</code>), así que se hace a mano en el epílogo (paso 8).</li>
 <li>Los punteros son desplazamientos en ES: todo acceso a las imágenes lleva el prefijo <code>ES:</code>. Los parámetros en cambio están en la pila, y <code>[BP + k]</code> usa SS por defecto.</li></ul>
 <div class="check" data-kind="sel" data-ans="imgLista" data-opts="imgArr|imgLista|IP de retorno|BP viejo"><p><b>Para seguir:</b> ¿qué hay en <code>[BP + 6]</code>?</p></div>
 </section>
@@ -197,17 +197,27 @@ fin:</code></pre>
 
 <section class="paso" data-n="8">
 <h3><span class="num">8</span> Epílogo: restaurar y retirar parámetros</h3>
-<pre><code>    POP  DI                       ; restaurar en orden inverso
+<div class="warn"><b><code>RET n</code> está prohibido en el curso:</b> la cartilla solo tiene <code>RET</code> sin operando. Para retirar los parámetros se usa el truco de la solución oficial: copiar el IP de retorno encima del parámetro más profundo y saltear el resto con <code>ADD SP</code>.</div>
+<pre><code>fin:
+    MOV  BX, [BP + 2]             ; BX = IP de retorno
+    MOV  [BP + 6], BX             ; se copia encima de imgLista (el parámetro más profundo)
+    POP  DI                       ; restaurar en orden inverso (BX recupera su valor acá)
     POP  SI
     POP  DX
     POP  CX
     POP  BX
     POP  AX
     POP  BP
-    RET  4                        ; volver y retirar los 2 parámetros (2 x 2 bytes)
+    ADD  SP, 4                    ; saltear el IP viejo y imgArr
+    RET                           ; desapila el IP copiado: los parámetros quedan retirados
 ENDP</code></pre>
-<p><code>RET 4</code> saca el IP de retorno y además suma 4 a SP, que es lo que pide "retirar los parámetros del stack". La solución oficial llega a lo mismo con un truco: copia el IP de retorno encima del segundo parámetro, hace <code>ADD SP, 4</code> y después <code>RET</code>. Las dos formas sirven si BP sigue apuntando al marco.</p>
-<div class="check" data-ans="4" data-kind="num"><p><b>Para seguir:</b> en <code>RET n</code>, ¿qué número va para retirar los dos parámetros?</p></div>
+<table class="stack"><tr><th>Dirección</th><th>Antes de la copia</th><th>Después de la copia</th><th>Qué lo saca</th></tr>
+<tr><td>[BP + 6]</td><td>imgLista</td><td><b>IP de retorno</b></td><td><code>RET</code></td></tr>
+<tr><td>[BP + 4]</td><td>imgArr</td><td>imgArr</td><td><code>ADD SP, 4</code></td></tr>
+<tr><td>[BP + 2]</td><td>IP de retorno</td><td>IP de retorno (copia vieja)</td><td><code>ADD SP, 4</code></td></tr>
+<tr><td>[BP + 0]</td><td>BP viejo</td><td>BP viejo</td><td><code>POP BP</code></td></tr></table>
+<p>Al terminar el <code>RET</code>, SP vuelve al valor que tenía antes de que quien llama apilara los dos parámetros. La copia tiene que hacerse <b>antes</b> de <code>POP BP</code> (después BP ya no apunta al marco) y con BP intacto. Con k parámetros la regla general es: <code>MOV [BP + 2 + 2k], IP</code>, y después <code>ADD SP, 2k</code> y <code>RET</code>.</p>
+<div class="check" data-kind="sel" data-ans="[BP + 6]" data-opts="[BP + 2]|[BP + 4]|[BP + 6]|[BP + 8]"><p><b>Para seguir:</b> ¿a qué lugar del stack se copia el IP de retorno para que <code>ADD SP, 4</code> y <code>RET</code> retiren los dos parámetros?</p></div>
 </section>
 
 <section class="paso" data-n="9">
@@ -308,11 +318,11 @@ N &lt;= 6553</pre>
 <table class="res"><tr><th>Versión</th><th>Casos que fallan</th></tr>
 <tr><td>Oficial tal cual</td><td><span class="bad">200 de 200</span></td></tr>
 <tr><td>Oficial cambiando solo <code>JNE fin</code> por <code>JE fin</code></td><td><span class="bad">188 de 200</span></td></tr>
-<tr><td>Además, SI en lugar de BP para el índice (la de los pasos 5 a 8, con <code>RET 4</code>)</td><td><span class="ok">0 de 200</span></td></tr></table>
+<tr><td>Además, SI en lugar de BP para el índice (la de los pasos 5 a 8)</td><td><span class="ok">0 de 200</span></td></tr></table>
 <ul><li><b><code>JNE fin</code> está al revés:</b> sale del while justo cuando hay un nodo. Si la lista no está vacía no copia nada; si está vacía entra a leer en la dirección 0.</li>
 <li><b>Usa BP como índice.</b> Pisa el puntero al marco de pila, entonces <code>MOV BX, [BP + 2]</code> y <code>MOV [BP + 6], BX</code> leen y escriben cualquier lugar (además con SS, no con ES). El retorno termina en basura. Por eso en el paso 4 se eligió SI.</li>
 <li><code>byte_ptr</code> se escribe <code>BYTE PTR</code>.</li></ul>
-<p>El truco del final (<code>MOV [BP + 6], BX</code> con el IP, <code>ADD SP, 4</code>, <code>RET</code>) sí es correcto mientras BP no se toque; <code>RET 4</code> es lo mismo y más corto.</p></div>
+<p>El truco del final (<code>MOV [BP + 6], BX</code> con el IP, <code>ADD SP, 4</code>, <code>RET</code>) es correcto y es la forma del curso de retirar parámetros, porque <code>RET n</code> no está permitido. Solo se rompe porque antes BP se usó como índice.</p></div>
 <p class="fuente">Verificación: <code>Proyecto/Verificaciones/Problemas_ultimos_3_examenes/</code> (prueba_img.py, img_pagina.asm, img_oficial.asm). La misma errata está en la tarjeta de <a href="../practica/#solExAC202607-Problema_2">Práctica</a>.</p>
 </section>
 
