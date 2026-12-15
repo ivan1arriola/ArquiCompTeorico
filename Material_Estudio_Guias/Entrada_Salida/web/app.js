@@ -470,7 +470,50 @@ function picW(box) {
   draw();
 }
 
-const W = { pic: picW, stack: stackSim, freq: freqW, tics: ticW, vector: vecW, bits: bitsW, num: numW, seg: segW, mask: maskW, ciclo: cicloW, orc: orW };
+
+// ====================== Instalar rutinas en el vector (paso a paso) ======================
+const IVT = [
+  { t: 'Práctico 10, ej. 1B · tipo 4 · rutina en 41024h', ints: [{ n: 4, dir: 0x41024, cs: 0x4000, nm: 'teclado' }] },
+  { t: 'Práctico 10, ej. 3C · tipo 9 · rutina en 3340Ah', ints: [{ n: 9, dir: 0x3340A, cs: 0x3340, nm: 'tiempo' }] },
+  { t: 'Práctico 10, ej. 4C · tipos 13 y 14 con el mismo CS', ints: [{ n: 13, dir: 0x55900, cs: 0x5590, nm: 'timer' }, { n: 14, dir: 0x5600C, cs: 0x5590, nm: 'interruptor' }] },
+  { t: 'Práctico 10, ej. 5b · tipos 15 y 16 en el segmento 5500h (IP de ejemplo)', ints: [{ n: 15, dir: 0x55100, cs: 0x5500, nm: 'flanco' }, { n: 16, dir: 0x55200, cs: 0x5500, nm: 'timer' }] }
+];
+function ivtW(box) {
+  let ci = 0, k = 0;
+  box.innerHTML = '<div class="simt">▶ Instalar una rutina: escribir CS:IP en el vector, paso a paso</div><div class="flds"><div class="fld"><small>Ejercicio</small><span class="cs"></span></div></div><div class="ivx"></div><div class="ctl"><button data-a="r">⏮ inicio</button><button data-a="b">◀ atrás</button><button data-a="n">paso ▶</button><button data-a="e">⏭ todo</button><span class="cnt"></span></div>';
+  const sel = $('.cs', box); IVT.forEach((c, i) => { const b = document.createElement('button'); b.textContent = c.t.split(' · ')[0].replace('Práctico 10, ', ''); b.dataset.c = i; sel.appendChild(b); });
+  function prog(c) {
+    const L = ['cli', 'xor ax, ax', 'mov es, ax'];
+    c.ints.forEach(x => { const e = 4 * x.n, ip = x.dir - x.cs * 16; x.e = e; x.ip = ip; L.push('mov word ptr es:[' + hex(e, 2) + 'h], ' + hex(ip) + 'h   ; IP de ' + x.nm); L.push('mov word ptr es:[' + hex(e + 2, 2) + 'h], ' + hex(x.cs) + 'h   ; CS de ' + x.nm); });
+    L.push('sti'); return L;
+  }
+  function draw() {
+    const c = IVT[ci], L = prog(c), N = L.length; k = Math.max(0, Math.min(N, k));
+    let h = '<p class="tt"><b>' + c.t + '</b></p><ol class="steps">';
+    c.ints.forEach(x => { const ok = x.ip >= 0 && x.ip <= 0xFFFF; h += '<li>Tipo <b>' + x.n + '</b>: 4 × ' + x.n + ' = <b>' + hex(x.e, 2) + 'h</b> es donde va el IP, y ' + hex(x.e + 2, 2) + 'h para el CS. Rutina en ' + hex(x.dir, 5) + 'h: elegí CS = ' + hex(x.cs) + 'h, entonces IP = ' + hex(x.dir, 5) + 'h − ' + hex(x.cs) + '0h = <b>' + hex(x.ip) + 'h</b>' + (ok ? '' : ' <span class="bad">(no entra en 16 bits)</span>') + '. Comprobación: ' + hex(x.cs) + 'h × 16 + ' + hex(x.ip) + 'h = ' + hex(x.cs * 16 + x.ip, 5) + 'h.</li>'; });
+    h += '</ol><div class="ivc"><pre class="code">' + L.map((l, i) => '<span class="' + (i === k - 1 ? 'cur' : i < k ? 'done' : '') + '">' + l + '</span>').join('') + '</pre><div class="ivm">';
+    const IF = k >= 1 && k < N ? 0 : 1;
+    h += '<div class="ifb ' + (IF ? 'on' : 'off') + '">IF = ' + IF + (IF ? ' (interrupciones habilitadas)' : ' (CLI: no puede entrar ninguna interrupción mientras se escribe)') + '</div>';
+    h += '<table class="t small mem"><tr><th>Dirección física</th><th>Byte</th><th>Qué es</th></tr>';
+    c.ints.forEach((x, j) => {
+      const base = 3 + 2 * j, ipDone = k > base, csDone = k > base + 1, by = [x.ip & 255, x.ip >> 8, x.cs & 255, x.cs >> 8];
+      by.forEach((b, i) => { const dn = i < 2 ? ipDone : csDone; h += '<tr class="' + (dn ? 'wr' : '') + ((i < 2 ? k === base + 1 : k === base + 2) ? ' now' : '') + '"><td>' + hex(x.e + i, 5) + 'h</td><td>' + (dn ? '<b>' + hex(b, 2) + 'h</b>' : '··') + '</td><td>' + ['IP bajo', 'IP alto', 'CS bajo', 'CS alto'][i] + ' del tipo ' + x.n + '</td></tr>'; });
+    });
+    h += '</table></div></div><p class="cap">Little endian: el byte bajo de cada palabra va en la dirección menor. Se escribe en el segmento 0 (ES = 0) porque el vector está en 00000h–003FFh.</p>';
+    $('.ivx', box).innerHTML = h;
+    $('.cnt', box).textContent = 'paso ' + k + ' de ' + N;
+    sel.querySelectorAll('button').forEach(b => b.classList.toggle('sel', +b.dataset.c === ci));
+  }
+  box.addEventListener('click', e => {
+    const d = e.target.dataset; if (d.c !== undefined) { ci = +d.c; k = 0; draw(); return; }
+    const N = prog(IVT[ci]).length;
+    if (d.a === 'r') k = 0; else if (d.a === 'b') k--; else if (d.a === 'n') k++; else if (d.a === 'e') k = N; else return; draw();
+  });
+  autoplay(box, () => k, v => { k = v; }, 99, draw, 1200);
+  draw();
+}
+
+const W = { ivt: ivtW, pic: picW, stack: stackSim, freq: freqW, tics: ticW, vector: vecW, bits: bitsW, num: numW, seg: segW, mask: maskW, ciclo: cicloW, orc: orW };
 document.querySelectorAll('.widget').forEach((b, i) => { try { (W[b.dataset.w] || (() => {}))(b); } catch (err) { b.innerHTML = '<p class="bad">Error en la visualización: ' + err + '</p>'; } });
 
 // índice

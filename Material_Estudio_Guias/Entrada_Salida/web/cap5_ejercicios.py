@@ -191,3 +191,104 @@ analisis([
     'Llamar a programarDMA con una transferencia en curso: devuelve 0.',
     'La oficial usa la máscara 0xEFFF, que borra el bit 12 y no el 15: error documentado.'])
 chunk(30)
+
+# ---------- 56b ----------
+cap('56b', 'Ejercicios chicos del Práctico 10, con diagramas y animación')
+p('Son los ejercicios cortos que se repiten en los exámenes como parte de un problema grande: instalar una rutina en el vector, definir variables con <code>db</code>, <code>dw</code> y <code>dup</code>, y una máquina de estados de caracteres. Las letras son del Práctico 10 (<code>Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Practico10.pdf</code>, oficial). Las soluciones de la carpeta de Drive «Practicos_Resueltos_Estudiantes» son de estudiantes, <b>no oficiales</b> y tienen errores que se marcan abajo. Todo el assembler de esta sección se ensambló con NASM y se ejecutó en un emulador 8086 para comprobar los resultados.')
+h3('Instalar una rutina: el vector paso a paso')
+raw(table(['Paso', 'Qué hacés', 'Ejemplo: tipo 4, rutina en 41024h'], [
+    ['1', 'Posición en el vector = 4 × tipo. Ahí va el IP; dos bytes después, el CS.', '4 × 4 = 10h → IP en 00010h, CS en 00012h'],
+    ['2', 'Partir la dirección física en CS:IP con CS × 16 + IP = dirección. Hay muchos pares válidos: elegí uno que dé IP entre 0000h y FFFFh.', '4000h × 16 + 1024h = 41024h'],
+    ['3', 'CLI, apuntar ES a 0, escribir IP y CS con <code>mov word ptr es:[...]</code>, STI.', 'código de abajo'],
+], 'small'))
+widget('ivt')
+raw(code('''cli
+xor ax, ax                      ; ES = 0: el vector está en 00000h-003FFh
+mov es, ax
+mov word ptr es:[10h], 1024h    ; IP del tipo 4
+mov word ptr es:[12h], 4000h    ; CS del tipo 4
+sti
+''', 'asm'))
+raw(table(['Ejercicio', 'Tipos', 'Posición en el vector', 'CS:IP elegido', 'Comprobación'], [
+    ['1B', '4', '10h y 12h', '4000h:1024h', '40000h + 1024h = 41024h'],
+    ['3C', '9', '24h y 26h', '3340h:000Ah', '33400h + 000Ah = 3340Ah'],
+    ['4C', '13 y 14', '34h/36h y 38h/3Ah', '5590h:0000h y 5590h:070Ch', '55900h y 55900h + 070Ch = 5600Ch'],
+    ['5b', '15 y 16', '3Ch/3Eh y 40h/42h', '5500h:OFFSET_FLANCO y 5500h:OFFSET_TIMER', 'los dos CS valen 5500h; los IP son los desplazamientos de las rutinas dentro de ese segmento'],
+], 'small'))
+raw(box('key', 'Ejercicio 4C: «el mismo CS en las dos posiciones»', '<p>Las rutinas están en 55900h y 5600Ch. Con CS = 5590h el primer IP vale 0000h y el segundo 070Ch. Sirve cualquier CS entre 4601h y 5590h: por debajo de 4601h el segundo IP no entraría en 16 bits y por encima de 5590h el primero sería negativo.</p>'))
+h3('Variables con db, dw y dup (ejercicio 0.2)')
+raw(table(['C', 'Assembler', 'Bytes', 'Desplazamiento'], [
+    ['<code>char car;</code>', '<code>car DB 0</code>', '1', '0'],
+    ['<code>short num;</code>', '<code>num DW 0</code>', '2', '1'],
+    ['<code>char nombre[24];</code>', '<code>nombre DB 24 DUP(0)</code>', '24', '3'],
+    ['<code>fecha fechas[100];</code> con <code>fecha</code> = año (2) + mes (1) + día (1)', '<code>fechas DB 400 DUP(0)</code>', '4 × 100 = 400', '27'],
+], 'small'))
+raw(table(['Campo de fechas[i]', 'Desplazamiento desde fechas', 'Tamaño'], [
+    ['año', '4 × i', '2 bytes (palabra)'], ['mes', '4 × i + 2', '1 byte'], ['día', '4 × i + 3', '1 byte'],
+], 'small'))
+p('Para <code>fechas[90]</code> el desplazamiento es 4 × 90 = 360, por eso se escribe en <code>fechas+360</code>, <code>fechas+362</code> y <code>fechas+363</code>.')
+raw(code('''cargarFechas proc
+    push ax
+    push bx
+    push cx
+    mov bx, offset fechas       ; BX recorre el arreglo, 4 bytes por fecha
+    mov cx, 10                  ; 10 fechas
+    mov al, 1                   ; día 1
+_otra:
+    mov word ptr [bx], 2026     ; año
+    mov byte ptr [bx+2], 1      ; mes = enero
+    mov [bx+3], al              ; día
+    inc al
+    add bx, 4                   ; siguiente fecha
+    loop _otra
+    mov word ptr [fechas+360], 2026   ; fechas[90] = 2026-09-25
+    mov byte ptr [fechas+362], 9
+    mov byte ptr [fechas+363], 25
+    pop cx
+    pop bx
+    pop ax
+    ret
+cargarFechas endp
+''', 'asm'))
+p('Según el ensamblador, la dirección de una etiqueta se escribe <code>offset fechas</code> o solo <code>fechas</code>. Resultado comprobado: fechas[0] = 2026-01-01, fechas[1] = 2026-01-02, fechas[9] = 2026-01-10, fechas[10] queda en 0 y fechas[90] = 2026-09-25.')
+h3('Receptor de mensajes STX canal texto ETX (ejercicio 2)')
+raw(table(['Estado', 'Llega…', 'Qué hace', 'Pasa a'], [
+    ['NO_MSG', 'STX', 'empieza un mensaje', 'ESP_CANAL'], ['NO_MSG', 'otra cosa', 'nada', 'NO_MSG'],
+    ['ESP_CANAL', 'canal 1 a 10', 'el mensaje es de interés', 'EN_MSG'], ['ESP_CANAL', 'canal 0 u otro valor', 'se ignora todo el mensaje', 'NO_MSG'],
+    ['EN_MSG', 'ETX', 'fin del mensaje', 'NO_MSG'], ['EN_MSG', 'carácter de texto', 'se guarda en la cola circular', 'EN_MSG'],
+], 'small'))
+raw(code('''#define NO_MSG 0
+#define ESP_CANAL 1
+#define EN_MSG 2
+// No dedicada: las variables son globales, no registros de la CPU.
+int estado = NO_MSG;
+char cola[1024]; int fin = 0;
+
+void nuevoChar() {
+    char c = in(MENSAJE);
+    if (estado == NO_MSG) {
+        if (c == STX) estado = ESP_CANAL;
+    } else if (estado == ESP_CANAL) {
+        if (c >= 1 && c <= 10) estado = EN_MSG;   // el canal 0 se descarta
+        else estado = NO_MSG;
+    } else {                                      // EN_MSG
+        if (c == ETX) estado = NO_MSG;
+        else { cola[fin] = c; fin = (fin + 1) % 1024; }
+    }
+}
+''', 'c'))
+traza(['Carácter', 'Estado antes', 'Estado después', 'Cola'], [
+    ['STX', 'NO_MSG', 'ESP_CANAL', '—'], ['3', 'ESP_CANAL', 'EN_MSG', '—'], ['H', 'EN_MSG', 'EN_MSG', 'H'], ['i', 'EN_MSG', 'EN_MSG', 'H i'],
+    ['ETX', 'EN_MSG', 'NO_MSG', 'H i'], ['STX', 'NO_MSG', 'ESP_CANAL', 'H i'], ['0', 'ESP_CANAL', 'NO_MSG (canal 0)', 'H i'],
+    ['x', 'NO_MSG', 'NO_MSG', 'H i (no se guarda)'], ['ETX', 'NO_MSG', 'NO_MSG', 'H i'],
+], 'Dos mensajes seguidos: el de canal 3 se guarda y el de canal 0 no.')
+h3('Errores en las soluciones de estudiantes (no oficiales)')
+raw(table(['Dónde', 'Qué dice la solución', 'Qué corresponde'], [
+    ['Ej. 1B, instalación', '«La posición 4 del vector es 0x16», con IP en 16h y CS en 18h.', 'Cada entrada ocupa 4 bytes: 4 × 4 = 10h. IP en 10h y CS en 12h.'],
+    ['Ej. 3C, instalación', 'IP en <code>es:[0x36]</code> y CS en <code>es:[0x38]</code> para el tipo 9.', '4 × 9 = 24h: IP en 24h y CS en 26h. Además falta <code>word ptr</code> en esos <code>mov</code>.'],
+    ['Teclado con buffer', '<code>(in(ESTADO_TECLADO) &amp; 0x80) == 1</code>', 'Con la máscara 0x80 el resultado es 0 o 80h, nunca 1. Hay que comparar contra 0.'],
+    ['Bomba (C)', '<code>in(BOMBA) &amp; 0x01 != 1</code>', 'Precedencia: <code>!=</code> va antes que <code>&amp;</code>. Con paréntesis: <code>(in(BOMBA) &amp; 0x01) != 1</code>. Ver capítulo 48.'],
+    ['Lámpara de 45 s', '<code>if (estado = ENCENDIDA)</code> y <code>if (seg = 0)</code>', 'Es una asignación, no una comparación: va <code>==</code>.'],
+    ['Rutinas con disable()/enable()', 'Cada rutina empieza con <code>disable()</code> y termina con <code>enable()</code>.', 'En el 8086 la entrada ya pone IF en 0 y el IRET lo restaura: no hace falta salvo que el enunciado lo pida.'],
+    ['Receptor (assembler)', '<code>cmp al, 0</code> seguido de <code>JL</code> para validar el canal.', '<code>JL</code> salta si es menor que 0, y el canal 0 pasa y se guardaría. Hay que descartarlo: canal 1 a 10.'],
+], 'small'))

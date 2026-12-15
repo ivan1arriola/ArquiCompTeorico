@@ -299,8 +299,18 @@ ol.steps b { color: #1f3558; }
 .chk label input { grid-row: span 2; width: 20px; height: 20px; accent-color: #2f5d94; }
 .chk label b { font-size: .95rem; color: #1f3558; } .chk small { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: .8rem; }
 .widget pre.code { margin-top: 10px; }
+.ivc { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .ivc { grid-template-columns: 1fr; } }
+.ivc pre.code span { display: block; padding: 1px 8px; border-left: 4px solid transparent; opacity: .55; }
+.ivc pre.code span.done { opacity: 1; } .ivc pre.code span.cur { opacity: 1; background: rgba(255, 210, 122, .18); border-left-color: #ffd27a; }
+.ifb { padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: .9rem; margin-bottom: 8px; }
+.ifb.on { background: #eaf6ee; color: #1d6b32; } .ifb.off { background: #fdf0ee; color: #a8321e; }
+.ivm table.mem tr.wr td { background: #eef4fc; } .ivm table.mem tr.now td { background: #fff3cf; }
+.cs button.sel { background: var(--brand2, #2f5d94); }
+p.tt { margin: 6px 0; }
+.ivc pre.code { white-space: pre-wrap; word-break: break-word; font-size: .82rem; }
 </style></head>
-<body><button id="menu" aria-label="Índice">☰ Índice</button><nav id="toc"><div class="tt">Índice</div><input id="buscar" placeholder="Buscar en el índice…"><a class="l0" href="#parte-i">Parte I · Fundamentos desde cero</a><a class="l1" href="#c2">2. Qué es una computadora y cómo ejecuta un programa</a><a class="l1" href="#c3">3. Bits, bytes y representación de la información</a><a class="l1" href="#c4">4. Los registros del 8086</a><a class="l1" href="#c5">5. Las instrucciones de ensamblador que vamos a usar</a><a class="l1" href="#c6">6. FLAGS: las banderas</a><a class="l1" href="#c7">7. Memoria segmentada: segmento, desplazamiento y dirección física</a><a class="l1" href="#c8">8. La pila (stack)</a><a class="l1" href="#c9">9. El C que se usa en el curso</a><a class="l0" href="#parte-ii">Parte II · Unidades, frecuencias, períodos y tics</a><a class="l1" href="#c10">10. Magnitud, unidad y prefijos</a><a class="l1" href="#c11">11. Frecuencia: cuántas veces por segundo</a><a class="l1" href="#c12">12. Período: cuánto dura un ciclo</a><a class="l1" href="#c13">13. Tabla de frecuencias que aparecen en los problemas</a><a class="l1" href="#c14">14. De tiempo a tics: N = f × t</a><a class="l1" href="#c15">15. De tics a tiempo: t = N / f</a><a class="l1" href="#c16">16. Temporizador y contador</a><a class="l1" href="#c17">17. Frecuencia del reloj, frecuencia de interrupción y divisores</a><a class="l1" href="#c18">18. Glosario de magnitudes</a><a class="l1" href="#c19">19. Velocidad y distancia con contadores</a><a class="l1" href="#c20">20. Ventanas de tiempo y criterio de corte</a><a class="l1" href="#c21">21. Método de 9 pasos para cualquier cálculo de unidades</a><a class="l1" href="#c22">22. Errores comunes con unidades</a><a class="l0" href="#parte-iii">Parte III · Entrada/salida</a><a class="l1" href="#c23">23. IN y OUT a fondo</a><a class="l1" href="#c24">24. Buses y controladores</a><a class="l1" href="#c25">25. Máscaras de bits y precedencia de operadores</a><a class="l1" href="#c26">26. Sondeo, interrupciones y DMA sobre un mismo ejemplo</a><a class="l1" href="#c26b">26b. DMA y coherencia de la caché (complementario)</a><a class="l0" href="#parte-iv">Parte IV · Interrupciones desde cero</a><a class="l1" href="#c27">27. Qué es una interrupción</a><a class="l1" href="#c28">28. IRQ, INT e INTA: las señales</a><a class="l1" href="#c28b">28b. El 8259: el controlador de interrupciones, desde cero</a><a class="l1" href="#c29">29. Enmascarar y deshabilitar: expresiones lógicas</a><a class="l1" href="#c30">30. CLI y STI</a><a class="l1" href="#c31">31. PUSHF / CLI / POPF: guardar y restaurar IF</a><a class="l1" href="#c32">32. Identificación, prioridades y el ciclo completo en el 8086</a><a class="l0" href="#parte-v">Parte V · Rutinas de interrupción</a><a class="l1" href="#c33">33. Rutina de interrupción y función común</a><a class="l1" href="#c34">34. void interrupt en C</a><a class="l1" href="#c35">35. PROC FAR, ENDP, NEAR y FAR; RET, RETF e IRET</a><a class="l1" href="#c36">36. XOR AX, AX y MOV ES, AX: apuntar al vector</a><a class="l1" href="#c37">37. Instalar una rutina en el vector, línea por línea</a><a class="l1" href="#c38">38. Qué guarda el hardware: la interrupción completa en el simulador</a><a class="l1" href="#c39">39. Preservar los registros</a><a class="l1" href="#c40">40. IRET a fondo, y qué pasa con RET o RETF</a><a class="l1" href="#c41">41. El ciclo completo, de punta a punta</a><a class="l0" href="#parte-vi">Parte VI · Temas de la Nota 16 y traducción a 8086</a><a class="l1" href="#c42">42. Nivel, flanco, OR cableado, flip-flop y multiplexor</a><a class="l1" href="#c43">43. Identificación, prioridades, NMI e interrupción de interrupción</a><a class="l1" href="#c44">44. Variables de la rutina: CS:, DB, DW y DUP</a><a class="l1" href="#c45">45. Traducir C a 8086</a><a class="l1" href="#c46">46. Máquina dedicada y no dedicada</a><a class="l0" href="#parte-vii">Parte VII · Ejercicios completos</a><a class="l1" href="#c47">47. El método de 15 pasos</a><a class="l1" href="#c48">48. Bomba de agua (Práctico 9, ej. 2): sondeo</a><a class="l1" href="#c49">49. Caminador Fit-Flop (Taller 9, ej. 2; examen 22/07/2022)</a><a class="l1" href="#c50">50. Escape de gas (Práctico 10, ej. 3): C y 8086</a><a class="l1" href="#c51">51. Velocidad crucero (examen 15/12/2025, P2): dedicada</a><a class="l1" href="#c52">52. Receptor de mensajes (examen 11/02/2026, P1): no dedicada, C y 8086</a><a class="l1" href="#c53">53. Máquina expendedora SnackArk (examen 23/07/2026, P1)</a><a class="l1" href="#c54">54. Balanza (examen 23/07/2025, P2): no dedicada</a><a class="l1" href="#c55">55. Cartel de LEDs carteLED (examen 13/02/2025, P2): dedicada</a><a class="l1" href="#c56">56. DMA (segundo parcial 25/11/2025): no dedicada</a><a class="l0" href="#parte-viii">Parte VIII · Para el examen: hardware, preguntas y errores</a><a class="l1" href="#c57">57. Diseñar el controlador de interrupciones (19/12/2019 y 20/02/2020)</a><a class="l1" href="#c58">58. Cargar el vector desde E/S (examen 21/02/2022, pregunta 4)</a><a class="l1" href="#c59">59. Las 8 preguntas del banco con respuesta modelo</a><a class="l1" href="#c60">60. Catálogo histórico de problemas</a><a class="l1" href="#c61">61. Errores frecuentes: causa, consecuencia y corrección</a><a class="l0" href="#parte-ix">Parte IX · Cómo está hecho este libro</a><a class="l1" href="#c62">62. Oficial y complementario</a><a class="l1" href="#c63">63. Progresión: nada se usa antes de explicarse</a><a class="l1" href="#c64">64. Cada bloque de código se explica</a><a class="l1" href="#c65">65. Diagramas rotulados</a><a class="l1" href="#c66">66. Fuentes</a><a class="l1" href="#c67">67. Correcciones a soluciones oficiales</a><a class="l0" href="#parte-x">Parte X · Entrega, verificación y prueba final</a><a class="l1" href="#c68">68. Cómo usar este libro</a><a class="l1" href="#c69">69. Verificación técnica</a><a class="l1" href="#c70">70. Prueba final: 21 cosas que tenés que poder hacer</a></nav><main><div class="cover">
+<body><button id="menu" aria-label="Índice">☰ Índice</button><nav id="toc"><div class="tt">Índice</div><input id="buscar" placeholder="Buscar en el índice…"><a class="l0" href="#parte-i">Parte I · Fundamentos desde cero</a><a class="l1" href="#c2">2. Qué es una computadora y cómo ejecuta un programa</a><a class="l1" href="#c3">3. Bits, bytes y representación de la información</a><a class="l1" href="#c4">4. Los registros del 8086</a><a class="l1" href="#c5">5. Las instrucciones de ensamblador que vamos a usar</a><a class="l1" href="#c6">6. FLAGS: las banderas</a><a class="l1" href="#c7">7. Memoria segmentada: segmento, desplazamiento y dirección física</a><a class="l1" href="#c8">8. La pila (stack)</a><a class="l1" href="#c9">9. El C que se usa en el curso</a><a class="l0" href="#parte-ii">Parte II · Unidades, frecuencias, períodos y tics</a><a class="l1" href="#c10">10. Magnitud, unidad y prefijos</a><a class="l1" href="#c11">11. Frecuencia: cuántas veces por segundo</a><a class="l1" href="#c12">12. Período: cuánto dura un ciclo</a><a class="l1" href="#c13">13. Tabla de frecuencias que aparecen en los problemas</a><a class="l1" href="#c14">14. De tiempo a tics: N = f × t</a><a class="l1" href="#c15">15. De tics a tiempo: t = N / f</a><a class="l1" href="#c16">16. Temporizador y contador</a><a class="l1" href="#c17">17. Frecuencia del reloj, frecuencia de interrupción y divisores</a><a class="l1" href="#c18">18. Glosario de magnitudes</a><a class="l1" href="#c19">19. Velocidad y distancia con contadores</a><a class="l1" href="#c20">20. Ventanas de tiempo y criterio de corte</a><a class="l1" href="#c21">21. Método de 9 pasos para cualquier cálculo de unidades</a><a class="l1" href="#c22">22. Errores comunes con unidades</a><a class="l0" href="#parte-iii">Parte III · Entrada/salida</a><a class="l1" href="#c23">23. IN y OUT a fondo</a><a class="l1" href="#c24">24. Buses y controladores</a><a class="l1" href="#c25">25. Máscaras de bits y precedencia de operadores</a><a class="l1" href="#c26">26. Sondeo, interrupciones y DMA sobre un mismo ejemplo</a><a class="l1" href="#c26b">26b. DMA y coherencia de la caché (complementario)</a><a class="l0" href="#parte-iv">Parte IV · Interrupciones desde cero</a><a class="l1" href="#c27">27. Qué es una interrupción</a><a class="l1" href="#c28">28. IRQ, INT e INTA: las señales</a><a class="l1" href="#c28b">28b. El 8259: el controlador de interrupciones, desde cero</a><a class="l1" href="#c29">29. Enmascarar y deshabilitar: expresiones lógicas</a><a class="l1" href="#c30">30. CLI y STI</a><a class="l1" href="#c31">31. PUSHF / CLI / POPF: guardar y restaurar IF</a><a class="l1" href="#c32">32. Identificación, prioridades y el ciclo completo en el 8086</a><a class="l0" href="#parte-v">Parte V · Rutinas de interrupción</a><a class="l1" href="#c33">33. Rutina de interrupción y función común</a><a class="l1" href="#c34">34. void interrupt en C</a><a class="l1" href="#c35">35. PROC FAR, ENDP, NEAR y FAR; RET, RETF e IRET</a><a class="l1" href="#c36">36. XOR AX, AX y MOV ES, AX: apuntar al vector</a><a class="l1" href="#c37">37. Instalar una rutina en el vector, línea por línea</a><a class="l1" href="#c38">38. Qué guarda el hardware: la interrupción completa en el simulador</a><a class="l1" href="#c39">39. Preservar los registros</a><a class="l1" href="#c40">40. IRET a fondo, y qué pasa con RET o RETF</a><a class="l1" href="#c41">41. El ciclo completo, de punta a punta</a><a class="l0" href="#parte-vi">Parte VI · Temas de la Nota 16 y traducción a 8086</a><a class="l1" href="#c42">42. Nivel, flanco, OR cableado, flip-flop y multiplexor</a><a class="l1" href="#c43">43. Identificación, prioridades, NMI e interrupción de interrupción</a><a class="l1" href="#c44">44. Variables de la rutina: CS:, DB, DW y DUP</a><a class="l1" href="#c45">45. Traducir C a 8086</a><a class="l1" href="#c46">46. Máquina dedicada y no dedicada</a><a class="l0" href="#parte-vii">Parte VII · Ejercicios completos</a><a class="l1" href="#c47">47. El método de 15 pasos</a><a class="l1" href="#c48">48. Bomba de agua (Práctico 9, ej. 2): sondeo</a><a class="l1" href="#c49">49. Caminador Fit-Flop (Taller 9, ej. 2; examen 22/07/2022)</a><a class="l1" href="#c50">50. Escape de gas (Práctico 10, ej. 3): C y 8086</a><a class="l1" href="#c51">51. Velocidad crucero (examen 15/12/2025, P2): dedicada</a><a class="l1" href="#c52">52. Receptor de mensajes (examen 11/02/2026, P1): no dedicada, C y 8086</a><a class="l1" href="#c53">53. Máquina expendedora SnackArk (examen 23/07/2026, P1)</a><a class="l1" href="#c54">54. Balanza (examen 23/07/2025, P2): no dedicada</a><a class="l1" href="#c55">55. Cartel de LEDs carteLED (examen 13/02/2025, P2): dedicada</a><a class="l1" href="#c56">56. DMA (segundo parcial 25/11/2025): no dedicada</a><a class="l1" href="#c56b">56b. Ejercicios chicos del Práctico 10, con diagramas y animación</a><a class="l0" href="#parte-viii">Parte VIII · Para el examen: hardware, preguntas y errores</a><a class="l1" href="#c57">57. Diseñar el controlador de interrupciones (19/12/2019 y 20/02/2020)</a><a class="l1" href="#c58">58. Cargar el vector desde E/S (examen 21/02/2022, pregunta 4)</a><a class="l1" href="#c59">59. Las 8 preguntas del banco con respuesta modelo</a><a class="l1" href="#c60">60. Catálogo histórico de problemas</a><a class="l1" href="#c61">61. Errores frecuentes: causa, consecuencia y corrección</a><a class="l0" href="#parte-ix">Parte IX · Cómo está hecho este libro</a><a class="l1" href="#c62">62. Oficial y complementario</a><a class="l1" href="#c63">63. Progresión: nada se usa antes de explicarse</a><a class="l1" href="#c64">64. Cada bloque de código se explica</a><a class="l1" href="#c65">65. Diagramas rotulados</a><a class="l1" href="#c66">66. Fuentes</a><a class="l1" href="#c67">67. Correcciones a soluciones oficiales</a><a class="l0" href="#parte-x">Parte X · Entrega, verificación y prueba final</a><a class="l1" href="#c68">68. Cómo usar este libro</a><a class="l1" href="#c69">69. Verificación técnica</a><a class="l1" href="#c70">70. Prueba final: 21 cosas que tenés que poder hacer</a></nav><main><div class="cover">
 <div class="kick">ARQUITECTURA DE COMPUTADORAS · FING · UDELAR · EXAMEN 15/12/2026</div>
 <h1>Entrada/salida e interrupciones en C y 8086</h1>
 <div class="sub">Libro de estudio interactivo, desde cero: del bit a la rutina de interrupción y los ejercicios de examen</div>
@@ -1181,6 +1191,71 @@ finDMA: POP  DX
         IRET
 transferencia ENDP</pre>
 <div class="box warn"><div class="bt">Errata de la solución oficial</div><p>Enmascara la cantidad con <code>0xEFFF</code>, que borra el bit 12. Los 15 bits bajos son <code>0x7FFF</code>. Además, en el main usa <code>DS:[hayTransferencia]</code> y en la rutina <code>CS:</code>: conviene usar CS: en los dos.</p></div></div>
+<h2 id="c56b"><span class="num">56b</span>Ejercicios chicos del Práctico 10, con diagramas y animación</h2>
+<p>Son los ejercicios cortos que se repiten en los exámenes como parte de un problema grande: instalar una rutina en el vector, definir variables con <code>db</code>, <code>dw</code> y <code>dup</code>, y una máquina de estados de caracteres. Las letras son del Práctico 10 (<code>Material_Curso/Temario/12_Entrada_Salida_e_Interrupciones/Practico10.pdf</code>, oficial). Las soluciones de la carpeta de Drive «Practicos_Resueltos_Estudiantes» son de estudiantes, <b>no oficiales</b> y tienen errores que se marcan abajo. Todo el assembler de esta sección se ensambló con NASM y se ejecutó en un emulador 8086 para comprobar los resultados.</p>
+<h3>Instalar una rutina: el vector paso a paso</h3>
+<table class="t small"><thead><tr><th>Paso</th><th>Qué hacés</th><th>Ejemplo: tipo 4, rutina en 41024h</th></tr></thead><tbody><tr><td>1</td><td>Posición en el vector = 4 × tipo. Ahí va el IP; dos bytes después, el CS.</td><td>4 × 4 = 10h → IP en 00010h, CS en 00012h</td></tr><tr><td>2</td><td>Partir la dirección física en CS:IP con CS × 16 + IP = dirección. Hay muchos pares válidos: elegí uno que dé IP entre 0000h y FFFFh.</td><td>4000h × 16 + 1024h = 41024h</td></tr><tr><td>3</td><td>CLI, apuntar ES a 0, escribir IP y CS con <code>mov word ptr es:[...]</code>, STI.</td><td>código de abajo</td></tr></tbody></table>
+<div class="widget" data-w="ivt" ></div>
+<pre class="code">cli
+xor ax, ax                      <span class="c">; ES = 0: el vector está en 00000h-003FFh</span>
+mov es, ax
+mov word ptr es:[10h], 1024h    <span class="c">; IP del tipo 4</span>
+mov word ptr es:[12h], 4000h    <span class="c">; CS del tipo 4</span>
+sti</pre>
+<table class="t small"><thead><tr><th>Ejercicio</th><th>Tipos</th><th>Posición en el vector</th><th>CS:IP elegido</th><th>Comprobación</th></tr></thead><tbody><tr><td>1B</td><td>4</td><td>10h y 12h</td><td>4000h:1024h</td><td>40000h + 1024h = 41024h</td></tr><tr><td>3C</td><td>9</td><td>24h y 26h</td><td>3340h:000Ah</td><td>33400h + 000Ah = 3340Ah</td></tr><tr><td>4C</td><td>13 y 14</td><td>34h/36h y 38h/3Ah</td><td>5590h:0000h y 5590h:070Ch</td><td>55900h y 55900h + 070Ch = 5600Ch</td></tr><tr><td>5b</td><td>15 y 16</td><td>3Ch/3Eh y 40h/42h</td><td>5500h:OFFSET_FLANCO y 5500h:OFFSET_TIMER</td><td>los dos CS valen 5500h; los IP son los desplazamientos de las rutinas dentro de ese segmento</td></tr></tbody></table>
+<div class="box key"><div class="bt">Ejercicio 4C: «el mismo CS en las dos posiciones»</div><p>Las rutinas están en 55900h y 5600Ch. Con CS = 5590h el primer IP vale 0000h y el segundo 070Ch. Sirve cualquier CS entre 4601h y 5590h: por debajo de 4601h el segundo IP no entraría en 16 bits y por encima de 5590h el primero sería negativo.</p></div>
+<h3>Variables con db, dw y dup (ejercicio 0.2)</h3>
+<table class="t small"><thead><tr><th>C</th><th>Assembler</th><th>Bytes</th><th>Desplazamiento</th></tr></thead><tbody><tr><td><code>char car;</code></td><td><code>car DB 0</code></td><td>1</td><td>0</td></tr><tr><td><code>short num;</code></td><td><code>num DW 0</code></td><td>2</td><td>1</td></tr><tr><td><code>char nombre[24];</code></td><td><code>nombre DB 24 DUP(0)</code></td><td>24</td><td>3</td></tr><tr><td><code>fecha fechas[100];</code> con <code>fecha</code> = año (2) + mes (1) + día (1)</td><td><code>fechas DB 400 DUP(0)</code></td><td>4 × 100 = 400</td><td>27</td></tr></tbody></table>
+<table class="t small"><thead><tr><th>Campo de fechas[i]</th><th>Desplazamiento desde fechas</th><th>Tamaño</th></tr></thead><tbody><tr><td>año</td><td>4 × i</td><td>2 bytes (palabra)</td></tr><tr><td>mes</td><td>4 × i + 2</td><td>1 byte</td></tr><tr><td>día</td><td>4 × i + 3</td><td>1 byte</td></tr></tbody></table>
+<p>Para <code>fechas[90]</code> el desplazamiento es 4 × 90 = 360, por eso se escribe en <code>fechas+360</code>, <code>fechas+362</code> y <code>fechas+363</code>.</p>
+<pre class="code">cargarFechas proc
+    push ax
+    push bx
+    push cx
+    mov bx, offset fechas       <span class="c">; BX recorre el arreglo, 4 bytes por fecha</span>
+    mov cx, 10                  <span class="c">; 10 fechas</span>
+    mov al, 1                   <span class="c">; día 1</span>
+_otra:
+    mov word ptr [bx], 2026     <span class="c">; año</span>
+    mov byte ptr [bx+2], 1      <span class="c">; mes = enero</span>
+    mov [bx+3], al              <span class="c">; día</span>
+    inc al
+    add bx, 4                   <span class="c">; siguiente fecha</span>
+    loop _otra
+    mov word ptr [fechas+360], 2026   <span class="c">; fechas[90] = 2026-09-25</span>
+    mov byte ptr [fechas+362], 9
+    mov byte ptr [fechas+363], 25
+    pop cx
+    pop bx
+    pop ax
+    ret
+cargarFechas endp</pre>
+<p>Según el ensamblador, la dirección de una etiqueta se escribe <code>offset fechas</code> o solo <code>fechas</code>. Resultado comprobado: fechas[0] = 2026-01-01, fechas[1] = 2026-01-02, fechas[9] = 2026-01-10, fechas[10] queda en 0 y fechas[90] = 2026-09-25.</p>
+<h3>Receptor de mensajes STX canal texto ETX (ejercicio 2)</h3>
+<table class="t small"><thead><tr><th>Estado</th><th>Llega…</th><th>Qué hace</th><th>Pasa a</th></tr></thead><tbody><tr><td>NO_MSG</td><td>STX</td><td>empieza un mensaje</td><td>ESP_CANAL</td></tr><tr><td>NO_MSG</td><td>otra cosa</td><td>nada</td><td>NO_MSG</td></tr><tr><td>ESP_CANAL</td><td>canal 1 a 10</td><td>el mensaje es de interés</td><td>EN_MSG</td></tr><tr><td>ESP_CANAL</td><td>canal 0 u otro valor</td><td>se ignora todo el mensaje</td><td>NO_MSG</td></tr><tr><td>EN_MSG</td><td>ETX</td><td>fin del mensaje</td><td>NO_MSG</td></tr><tr><td>EN_MSG</td><td>carácter de texto</td><td>se guarda en la cola circular</td><td>EN_MSG</td></tr></tbody></table>
+<pre class="code">#define NO_MSG 0
+#define ESP_CANAL 1
+#define EN_MSG 2
+<span class="c">// No dedicada: las variables son globales, no registros de la CPU.</span>
+int estado = NO_MSG;
+char cola[1024]; int fin = 0;
+
+void nuevoChar() {
+    char c = in(MENSAJE);
+    if (estado == NO_MSG) {
+        if (c == STX) estado = ESP_CANAL;
+    } else if (estado == ESP_CANAL) {
+        if (c &gt;= 1 &amp;&amp; c &lt;= 10) estado = EN_MSG;   <span class="c">// el canal 0 se descarta</span>
+        else estado = NO_MSG;
+    } else {                                      <span class="c">// EN_MSG</span>
+        if (c == ETX) estado = NO_MSG;
+        else { cola[fin] = c; fin = (fin + 1) % 1024; }
+    }
+}</pre>
+<table class="t small traza"><thead><tr><th>Carácter</th><th>Estado antes</th><th>Estado después</th><th>Cola</th></tr></thead><tbody><tr><td>STX</td><td>NO_MSG</td><td>ESP_CANAL</td><td>—</td></tr><tr><td>3</td><td>ESP_CANAL</td><td>EN_MSG</td><td>—</td></tr><tr><td>H</td><td>EN_MSG</td><td>EN_MSG</td><td>H</td></tr><tr><td>i</td><td>EN_MSG</td><td>EN_MSG</td><td>H i</td></tr><tr><td>ETX</td><td>EN_MSG</td><td>NO_MSG</td><td>H i</td></tr><tr><td>STX</td><td>NO_MSG</td><td>ESP_CANAL</td><td>H i</td></tr><tr><td>0</td><td>ESP_CANAL</td><td>NO_MSG (canal 0)</td><td>H i</td></tr><tr><td>x</td><td>NO_MSG</td><td>NO_MSG</td><td>H i (no se guarda)</td></tr><tr><td>ETX</td><td>NO_MSG</td><td>NO_MSG</td><td>H i</td></tr></tbody></table>
+<p class="cap">Dos mensajes seguidos: el de canal 3 se guarda y el de canal 0 no.</p>
+<h3>Errores en las soluciones de estudiantes (no oficiales)</h3>
+<table class="t small"><thead><tr><th>Dónde</th><th>Qué dice la solución</th><th>Qué corresponde</th></tr></thead><tbody><tr><td>Ej. 1B, instalación</td><td>«La posición 4 del vector es 0x16», con IP en 16h y CS en 18h.</td><td>Cada entrada ocupa 4 bytes: 4 × 4 = 10h. IP en 10h y CS en 12h.</td></tr><tr><td>Ej. 3C, instalación</td><td>IP en <code>es:[0x36]</code> y CS en <code>es:[0x38]</code> para el tipo 9.</td><td>4 × 9 = 24h: IP en 24h y CS en 26h. Además falta <code>word ptr</code> en esos <code>mov</code>.</td></tr><tr><td>Teclado con buffer</td><td><code>(in(ESTADO_TECLADO) &amp; 0x80) == 1</code></td><td>Con la máscara 0x80 el resultado es 0 o 80h, nunca 1. Hay que comparar contra 0.</td></tr><tr><td>Bomba (C)</td><td><code>in(BOMBA) &amp; 0x01 != 1</code></td><td>Precedencia: <code>!=</code> va antes que <code>&amp;</code>. Con paréntesis: <code>(in(BOMBA) &amp; 0x01) != 1</code>. Ver capítulo 48.</td></tr><tr><td>Lámpara de 45 s</td><td><code>if (estado = ENCENDIDA)</code> y <code>if (seg = 0)</code></td><td>Es una asignación, no una comparación: va <code>==</code>.</td></tr><tr><td>Rutinas con disable()/enable()</td><td>Cada rutina empieza con <code>disable()</code> y termina con <code>enable()</code>.</td><td>En el 8086 la entrada ya pone IF en 0 y el IRET lo restaura: no hace falta salvo que el enunciado lo pida.</td></tr><tr><td>Receptor (assembler)</td><td><code>cmp al, 0</code> seguido de <code>JL</code> para validar el canal.</td><td><code>JL</code> salta si es menor que 0, y el canal 0 pasa y se guardaría. Hay que descartarlo: canal 1 a 10.</td></tr></tbody></table>
 <section class="parte" id="parte-viii"><div class="pk">PARTE VIII</div><h1 class="ph">Para el examen: hardware, preguntas y errores</h1><p class="pi">El problema de diseñar el controlador de interrupciones, la carga del vector desde E/S, las 8 preguntas del banco con respuesta modelo, el catálogo de problemas anteriores y los errores frecuentes.</p></section>
 <h2 id="c57"><span class="num">57</span>Diseñar el controlador de interrupciones (19/12/2019 y 20/02/2020)</h2>
 <p>Tres fuentes F0, F1, F2 con pedidos IR0…IR2, máscara IM0…IM2 (IMi = 0 enmascara), prioridad F0 &gt; F1 &gt; F2. Salidas: INTR hacia la CPU e IA0…IA2 (cuál se atiende) cuando la CPU responde con INTA.</p>
@@ -1738,7 +1813,50 @@ function picW(box) {
   draw();
 }
 
-const W = { pic: picW, stack: stackSim, freq: freqW, tics: ticW, vector: vecW, bits: bitsW, num: numW, seg: segW, mask: maskW, ciclo: cicloW, orc: orW };
+
+// ====================== Instalar rutinas en el vector (paso a paso) ======================
+const IVT = [
+  { t: 'Práctico 10, ej. 1B · tipo 4 · rutina en 41024h', ints: [{ n: 4, dir: 0x41024, cs: 0x4000, nm: 'teclado' }] },
+  { t: 'Práctico 10, ej. 3C · tipo 9 · rutina en 3340Ah', ints: [{ n: 9, dir: 0x3340A, cs: 0x3340, nm: 'tiempo' }] },
+  { t: 'Práctico 10, ej. 4C · tipos 13 y 14 con el mismo CS', ints: [{ n: 13, dir: 0x55900, cs: 0x5590, nm: 'timer' }, { n: 14, dir: 0x5600C, cs: 0x5590, nm: 'interruptor' }] },
+  { t: 'Práctico 10, ej. 5b · tipos 15 y 16 en el segmento 5500h (IP de ejemplo)', ints: [{ n: 15, dir: 0x55100, cs: 0x5500, nm: 'flanco' }, { n: 16, dir: 0x55200, cs: 0x5500, nm: 'timer' }] }
+];
+function ivtW(box) {
+  let ci = 0, k = 0;
+  box.innerHTML = '<div class="simt">▶ Instalar una rutina: escribir CS:IP en el vector, paso a paso</div><div class="flds"><div class="fld"><small>Ejercicio</small><span class="cs"></span></div></div><div class="ivx"></div><div class="ctl"><button data-a="r">⏮ inicio</button><button data-a="b">◀ atrás</button><button data-a="n">paso ▶</button><button data-a="e">⏭ todo</button><span class="cnt"></span></div>';
+  const sel = $('.cs', box); IVT.forEach((c, i) => { const b = document.createElement('button'); b.textContent = c.t.split(' · ')[0].replace('Práctico 10, ', ''); b.dataset.c = i; sel.appendChild(b); });
+  function prog(c) {
+    const L = ['cli', 'xor ax, ax', 'mov es, ax'];
+    c.ints.forEach(x => { const e = 4 * x.n, ip = x.dir - x.cs * 16; x.e = e; x.ip = ip; L.push('mov word ptr es:[' + hex(e, 2) + 'h], ' + hex(ip) + 'h   ; IP de ' + x.nm); L.push('mov word ptr es:[' + hex(e + 2, 2) + 'h], ' + hex(x.cs) + 'h   ; CS de ' + x.nm); });
+    L.push('sti'); return L;
+  }
+  function draw() {
+    const c = IVT[ci], L = prog(c), N = L.length; k = Math.max(0, Math.min(N, k));
+    let h = '<p class="tt"><b>' + c.t + '</b></p><ol class="steps">';
+    c.ints.forEach(x => { const ok = x.ip >= 0 && x.ip <= 0xFFFF; h += '<li>Tipo <b>' + x.n + '</b>: 4 × ' + x.n + ' = <b>' + hex(x.e, 2) + 'h</b> es donde va el IP, y ' + hex(x.e + 2, 2) + 'h para el CS. Rutina en ' + hex(x.dir, 5) + 'h: elegí CS = ' + hex(x.cs) + 'h, entonces IP = ' + hex(x.dir, 5) + 'h − ' + hex(x.cs) + '0h = <b>' + hex(x.ip) + 'h</b>' + (ok ? '' : ' <span class="bad">(no entra en 16 bits)</span>') + '. Comprobación: ' + hex(x.cs) + 'h × 16 + ' + hex(x.ip) + 'h = ' + hex(x.cs * 16 + x.ip, 5) + 'h.</li>'; });
+    h += '</ol><div class="ivc"><pre class="code">' + L.map((l, i) => '<span class="' + (i === k - 1 ? 'cur' : i < k ? 'done' : '') + '">' + l + '</span>').join('') + '</pre><div class="ivm">';
+    const IF = k >= 1 && k < N ? 0 : 1;
+    h += '<div class="ifb ' + (IF ? 'on' : 'off') + '">IF = ' + IF + (IF ? ' (interrupciones habilitadas)' : ' (CLI: no puede entrar ninguna interrupción mientras se escribe)') + '</div>';
+    h += '<table class="t small mem"><tr><th>Dirección física</th><th>Byte</th><th>Qué es</th></tr>';
+    c.ints.forEach((x, j) => {
+      const base = 3 + 2 * j, ipDone = k > base, csDone = k > base + 1, by = [x.ip & 255, x.ip >> 8, x.cs & 255, x.cs >> 8];
+      by.forEach((b, i) => { const dn = i < 2 ? ipDone : csDone; h += '<tr class="' + (dn ? 'wr' : '') + ((i < 2 ? k === base + 1 : k === base + 2) ? ' now' : '') + '"><td>' + hex(x.e + i, 5) + 'h</td><td>' + (dn ? '<b>' + hex(b, 2) + 'h</b>' : '··') + '</td><td>' + ['IP bajo', 'IP alto', 'CS bajo', 'CS alto'][i] + ' del tipo ' + x.n + '</td></tr>'; });
+    });
+    h += '</table></div></div><p class="cap">Little endian: el byte bajo de cada palabra va en la dirección menor. Se escribe en el segmento 0 (ES = 0) porque el vector está en 00000h–003FFh.</p>';
+    $('.ivx', box).innerHTML = h;
+    $('.cnt', box).textContent = 'paso ' + k + ' de ' + N;
+    sel.querySelectorAll('button').forEach(b => b.classList.toggle('sel', +b.dataset.c === ci));
+  }
+  box.addEventListener('click', e => {
+    const d = e.target.dataset; if (d.c !== undefined) { ci = +d.c; k = 0; draw(); return; }
+    const N = prog(IVT[ci]).length;
+    if (d.a === 'r') k = 0; else if (d.a === 'b') k--; else if (d.a === 'n') k++; else if (d.a === 'e') k = N; else return; draw();
+  });
+  autoplay(box, () => k, v => { k = v; }, 99, draw, 1200);
+  draw();
+}
+
+const W = { ivt: ivtW, pic: picW, stack: stackSim, freq: freqW, tics: ticW, vector: vecW, bits: bitsW, num: numW, seg: segW, mask: maskW, ciclo: cicloW, orc: orW };
 document.querySelectorAll('.widget').forEach((b, i) => { try { (W[b.dataset.w] || (() => {}))(b); } catch (err) { b.innerHTML = '<p class="bad">Error en la visualización: ' + err + '</p>'; } });
 
 // índice
