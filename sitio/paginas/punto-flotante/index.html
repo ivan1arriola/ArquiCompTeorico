@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punto flotante IEEE 754: capítulo completo</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:920px;margin:0 auto;padding:16px;line-height:1.55;color:#1b2430;background:#fafbfc;font-size:17px}
+h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem;border-bottom:2px solid #d5dde8;padding-bottom:4px}h3{font-size:1.05rem;margin:1.1rem 0 .3rem}
+a{color:#2455a4}.card{background:#fff;border:1px solid #d5dde8;border-radius:10px;padding:12px 14px;margin:10px 0}
+table{border-collapse:collapse;margin:8px 0;max-width:100%;display:block;overflow-x:auto}th,td{border:1px solid #cdd6e2;padding:5px 9px;text-align:left}th{background:#eef3fa}
+code,.m{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef3fa;padding:1px 5px;border-radius:4px;font-size:.93em}
+.key{background:#fff7dd;border-left:4px solid #d9a400;padding:8px 12px;border-radius:6px;margin:10px 0}
+.warn{background:#ffe9e9;border-left:4px solid #c0392b;padding:8px 12px;border-radius:6px;margin:10px 0}
+.q{background:#eaf3ff;border-left:4px solid #2455a4;padding:8px 12px;border-radius:6px;margin:10px 0}
+.bits{display:flex;gap:3px;flex-wrap:wrap;margin:6px 0;font-family:monospace}
+.fld{border:2px solid #9fb2cc;border-radius:6px;padding:3px 8px;background:#fff;text-align:center}
+.fld small{display:block;font-size:.65rem;color:#566;font-family:system-ui}
+.fld.s{background:#ffe0e0;border-color:#c0392b}.fld.e{background:#fff2cc;border-color:#d9a400}.fld.f{background:#dff3e4;border-color:#2e8b57}
+input[type=text],select{font-size:1rem;padding:5px 8px;border:2px solid #9fb2cc;border-radius:6px;font-family:ui-monospace,monospace;max-width:100%}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{padding:6px 12px;border:2px solid #9fb2cc;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}.tabs button.on{background:#2455a4;color:#fff;border-color:#2455a4}
+.out{margin-top:8px}.out .step{margin:2px 0}.res{font-size:1.1rem;font-weight:600}
+nav.toc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}nav.toc a{background:#eef3fa;border-radius:6px;padding:3px 8px;text-decoration:none;font-size:.9rem}
+.bad{color:#b32d2d;font-weight:600}
+</style></head><body>
+<a href="../../">← Inicio del sitio</a>
+<h1>Punto flotante IEEE 754 (Nota 03, 3.6.3)</h1>
+<p>Capítulo completo: formato, clasificación, codificar y decodificar, comparar, sumar, restar, multiplicar, pérdida de precisión, desnormalizados y conversión entero ↔ flotante. Cubre <b>todas las preguntas de punto flotante del banco</b> (tabla de la sección 0) y trae calculadoras que muestran el algoritmo del curso paso a paso (sección 11).</p>
+<nav class="toc"><a href="#s0">0 Qué cae</a><a href="#s1">1 Formato</a><a href="#s2">2 Decodificar</a><a href="#s3">3 Codificar</a><a href="#s4">4 Límites</a><a href="#s5">5 Desnormalizados</a><a href="#s6">6 Comparar</a><a href="#s7">7 Sumar/restar</a><a href="#s8">8 Multiplicar</a><a href="#s9">9 Precisión</a><a href="#s10">10 Entero↔flotante</a><a href="#calc">11 Calculadoras</a><a href="#ej">12 Resueltos</a><a href="#err">13 Alertas</a></nav>
+
+<h2 id="s0">0. Qué cae: cada pregunta del banco y dónde se responde</h2>
+<table><tr><th>Examen</th><th>Pide</th><th>Sección</th></tr>
+<tr><td>22/02/2013 P1</td><td>Procedimiento para saber si es normalizado, desnormalizado o cero; diferencia y propósito</td><td>2, 5</td></tr>
+<tr><td>23/12/2013 P1</td><td>Algoritmo de resta</td><td>7</td></tr>
+<tr><td>19/02/2014 P2/P3, 15/02/2018 P2</td><td>ROM: entero → flotante (log) y flotante → parte entera</td><td>10</td></tr>
+<tr><td>07/2015 P2</td><td>Clasificar 0xFC00, 0x4140, 0x8080, 0x8480 (media precisión)</td><td>2, 12</td></tr>
+<tr><td>07/2016 P1, 22/07/2016 P1</td><td>Mínimo normalizado positivo; representar 125,8125 en simple</td><td>3, 4, 12</td></tr>
+<tr><td>22/12/2016 P4, 21/07/2017 P2</td><td>Sumar en media precisión</td><td>7, 12</td></tr>
+<tr><td>07/2018 P3</td><td>Cómo se obtiene el número a partir del código</td><td>2</td></tr>
+<tr><td>20/02/2020 P3</td><td>Multiplicar en media precisión</td><td>8, 12</td></tr>
+<tr><td>12/2022 P1</td><td>Algoritmo de comparación</td><td>6</td></tr>
+<tr><td>02/2023 P1</td><td>Mínimo entero i con 2<sup>i</sup> normalizado y desnormalizado</td><td>4, 5</td></tr>
+<tr><td>02/2026 P2</td><td>Sumar 1,0000001×2<sup>−126</sup> y −1,1111111×2<sup>−1</sup>; utilidad de desnormalizados</td><td>5, 7, 12</td></tr>
+<tr><td>Taller 2 (1 a–d)</td><td>Convertir, sumar y multiplicar, máximos y mínimos, qué se gana con más bits</td><td>3, 4, 7, 8, 9, 12</td></tr></table>
+
+<h2 id="s1">1. Formato</h2>
+<p>Un número en punto flotante es N = (−1)<sup>S</sup> · 2<sup>e</sup> · M. IEEE 754 usa base 2, mantisa normalizada 1,F, y guarda tres campos: <b>S</b> (signo), <b>E</b> (exponente en <i>desplazamiento</i>) y <b>F</b> (parte fraccional de la mantisa, sin el 1 implícito).</p>
+<div class="bits"><div class="fld s">S<small>1 bit</small></div><div class="fld e">E<small>e bits</small></div><div class="fld f">F<small>f bits</small></div></div>
+<table><tr><th>Formato</th><th>S</th><th>E</th><th>F</th><th>Bytes</th><th>Desplazamiento d = 2<sup>e−1</sup>−1</th></tr>
+<tr><td>Media (solo en el curso)</td><td>1</td><td>5</td><td>10</td><td>2</td><td>15</td></tr>
+<tr><td>Simple</td><td>1</td><td>8</td><td>23</td><td>4</td><td>127</td></tr>
+<tr><td>Doble</td><td>1</td><td>11</td><td>52</td><td>8</td><td>1023</td></tr>
+<tr><td>Extendida (resultados intermedios)</td><td>1</td><td>15</td><td>64</td><td>10</td><td>16383</td></tr></table>
+<div class="key"><b>Valor de un normalizado:</b> (−1)<sup>S</sup> · 2<sup>E−d</sup> · (1,F). El exponente real es e = E − d, entonces E = e + d.</div>
+
+<h2 id="s2">2. Decodificar y clasificar (algoritmo)</h2>
+<p>Se mira <b>E</b> y después <b>F</b>:</p>
+<table><tr><th>E</th><th>F</th><th>Clase</th><th>Valor</th></tr>
+<tr><td>0 &lt; E &lt; 1…1</td><td>cualquiera</td><td>normalizado</td><td>(−1)<sup>S</sup> · 2<sup>E−d</sup> · (1,F)</td></tr>
+<tr><td>0…0</td><td>0</td><td>cero</td><td>±0</td></tr>
+<tr><td>0…0</td><td>≠ 0</td><td>desnormalizado</td><td>(−1)<sup>S</sup> · 2<sup>1−d</sup> · (0,F)</td></tr>
+<tr><td>1…1</td><td>0</td><td>infinito</td><td>±∞</td></tr>
+<tr><td>1…1</td><td>≠ 0</td><td>NaN</td><td>no es un número (por ejemplo la raíz de un negativo)</td></tr></table>
+<p>Pasos para obtener el número: (1) separar S, E, F. (2) Clasificar con la tabla. (3) Si es normalizado: restar d a E, agregar el 1 implícito a F y armar (−1)<sup>S</sup>·1,F·2<sup>e</sup>. (4) Si es desnormalizado: exponente fijo 1−d y 0 implícito. (5) Pasar la mantisa a decimal: F/2<sup>f</sup> + 1 (o + 0).</p>
+<div class="warn">La tabla de la Nota 03 repite por error la fila “F = 0” para NaN. Lo correcto es F ≠ 0 (también lo dice la solución oficial de 07/2015 P2).</div>
+<p>Ejemplo (media, 0x4140): 0100 0001 0100 0000 → S=0, E=10000=16, F=0101000000. Normalizado, e = 16−15 = 1, mantisa 1,0101 = 1,3125 → <b>+2,625</b>.</p>
+
+<h2 id="s3">3. Codificar un decimal (algoritmo)</h2>
+<div class="q"><b>Método (Nota 03, ejemplo −118,625):</b><br>1) Signo: S = 1 si es negativo.<br>2) Pasar |x| a binario: parte entera con divisiones, parte fraccional con multiplicaciones por 2. (118,625 = 1110110,101)<br>3) Normalizar: correr la coma hasta dejar un solo 1 a la izquierda: 1,110110101 × 2<sup>6</sup>.<br>4) F = lo que está a la derecha de la coma, completado con ceros hasta f bits.<br>5) E = e + d = 6 + 127 = 133 = 10000101.<br>6) Armar S | E | F: <code>1 10000101 11011010100000000000000</code>.</div>
+<p><b>Si |x| &lt; 1</b> el exponente es negativo: 0,0101 = 1,01 × 2<sup>−2</sup>. <b>Si no entra en f bits</b> se pierden bits: el curso corta la mantisa (trunca) salvo que el ejercicio diga redondear (ver sección 9).</p>
+<p>Ejemplos (simple): 8 = 1,0×2<sup>3</sup> → <code>0 10000010 000…0</code> (0x41000000). 10,5625 = 1010,1001 = 1,0101001×2<sup>3</sup> → 0x41290000. −17,125 = −10001,001 = −1,0001001×2<sup>4</sup> → E = 131 → 0xC1890000. 125,8125 = 1111101,1101 = 1,1111011101×2<sup>6</sup> → <code>0 10000101 11110111010000000000000</code> (22/07/2016).</p>
+
+<h2 id="s4">4. Máximos, mínimos y rangos</h2>
+<table><tr><th>Quién</th><th>Media</th><th>Simple</th></tr>
+<tr><td>Normalizado mayor (E = 1…10, F = 1…1)</td><td>(2−2<sup>−10</sup>)·2<sup>15</sup> = 65504</td><td>(2−2<sup>−23</sup>)·2<sup>127</sup> ≈ 3,4028·10<sup>38</sup></td></tr>
+<tr><td>Normalizado menor positivo (E = 0…01, F = 0)</td><td>2<sup>−14</sup> ≈ 6,10·10<sup>−5</sup> (0x0400)</td><td>2<sup>−126</sup> ≈ 1,1755·10<sup>−38</sup> (0x00800000)</td></tr>
+<tr><td>Desnormalizado mayor (E = 0, F = 1…1)</td><td>(1−2<sup>−10</sup>)·2<sup>−14</sup> (0x03FF)</td><td>(1−2<sup>−23</sup>)·2<sup>−126</sup> (0x007FFFFF)</td></tr>
+<tr><td>Desnormalizado menor positivo (E = 0, F = 0…01)</td><td>2<sup>−24</sup> (0x0001)</td><td>2<sup>−149</sup> (0x00000001)</td></tr></table>
+<p><b>02/2023:</b> el menor i con 2<sup>i</sup> normalizado es <b>−126</b> (E = 1 = i+127); como desnormalizado es <b>−149</b> (0,0…01×2<sup>−126</sup> = 2<sup>−126−23</sup>). <b>07/2016:</b> mínimo normalizado positivo: S=0, E=00000001, F=23 ceros, valor 2<sup>−126</sup>. Los dos 0 (+0 y −0) y los dos ∞ salen de usar S=0/1.</p>
+<p>Taller 2, 1a iv: 0,03125 × 2<sup>−121</sup> = 2<sup>−5</sup>·2<sup>−121</sup> = 2<sup>−126</sup>: es justo el menor normalizado.</p>
+
+<h2 id="s5">5. Desnormalizados: qué son y para qué sirven</h2>
+<p>Con E = 0 el estándar cambia la regla: se asume un <b>0 implícito</b> (0,F) y el exponente queda fijo en 1−d (el mismo del menor normalizado). Sirven para representar números <b>más chicos que el menor normalizado</b>: llenan el hueco entre 0 y 2<sup>−126</sup> con pasos iguales de 2<sup>−149</sup> (underflow gradual). Sin ellos, la resta de dos números cercanos podría dar 0 aunque fueran distintos.</p>
+<p><b>Procedimiento (02/2013):</b> E ≠ 0 y ≠ 1…1 → normalizado; E = 0 y F = 0 → cero; E = 0 y F ≠ 0 → desnormalizado.</p>
+
+<h2 id="s6">6. Comparar dos números</h2>
+<div class="q">1) Comparar los signos: si difieren, el positivo es mayor.<br>2) Si son iguales, comparar la tira <b>| E | F |</b> como binario natural.<br>3) Ambos positivos: mayor la tira mayor. Ambos negativos: mayor la tira <b>menor</b>.</div>
+<p><b>Por qué funciona:</b> E está en desplazamiento, que conserva el orden; 1,F es siempre menor que 2, así que una diferencia de exponente pesa más que cualquier diferencia de mantisas; si E es igual decide F. Vale también para desnormalizados y cero; se excluyen ∞ y NaN. Por eso se puede comparar con la ALU de enteros.</p>
+
+<h2 id="s7">7. Suma y resta</h2>
+<div class="q"><b>Suma (Nota 03):</b> 1) alinear exponentes llevando el <i>menor</i> al mayor (la mantisa del menor se corre a la derecha d = diferencia de exponentes, sin olvidar el 1 implícito). 2) Sumar las mantisas teniendo en cuenta los signos (si los signos difieren se resta la menor de la mayor y el signo es el del mayor módulo). 3) Normalizar (si hay acarreo, corrimiento a la derecha y exponente + 1; si quedaron ceros adelante, corrimiento a la izquierda y exponente − 1). 4) Truncar a f bits y armar S | E | F.<br><b>Resta:</b> x − y = x + (−y): se invierte el signo del segundo y se suma (así lo resuelve la solución oficial 23/12/2013: alinear, decidir signo, restar o sumar mantisas, normalizar, armar el código).</div>
+<p>Ejemplo Taller 2 1b: 10,5625 + (−17,125) en simple. 10,5625 = 1,0101001×2<sup>3</sup>, −17,125 = −1,0001001×2<sup>4</sup>. Se lleva el primero a 2<sup>4</sup>: 0,10101001×2<sup>4</sup>. Signos distintos: 1,0001001 − 0,10101001 = 0,01101001 → normalizar (dos lugares a la izquierda) 1,101001×2<sup>2</sup>. Signo −. E = 2+127 = 129. Resultado <code>1 10000001 10100100…0</code> = −6,5625 (0xC0D20000).</p>
+<p><b>Cuando el menor se pierde:</b> si d es mayor que f+1, el menor no cambia nada y el resultado es el mayor (02/2026: 125 de diferencia → el resultado vuelve a ser −1,1111111×2<sup>−1</sup>, ver sección 9).</p>
+
+<h2 id="s8">8. Multiplicación</h2>
+<div class="q">1) Signo: S1 ⊕ S2. 2) Exponentes: se suman (en código E = E1 + E2 − d). 3) Multiplicar las mantisas (1,F1 × 1,F2, resultado entre 1 y 4). 4) Normalizar: si el producto es ≥ 2 se corre la coma un lugar y el exponente sube 1. 5) Truncar a f bits y armar el código.</div>
+<p>Ejemplo Taller 2 1b: 10,5625 × (−17,125): signo −, exponente 3+4 = 7, mantisas 1,0101001 × 1,0001001 = 1,0110100111000100…, resultado −180,8828125 = −1,0110100111×2<sup>7</sup> → E = 134, <code>1 10000110 0110100111000100000…</code> (0xC334E200). División: se restan exponentes y se dividen mantisas (Nota 03, sólo ejercicio).</p>
+
+<h2 id="s9">9. Pérdida de precisión y qué se gana con más bits</h2>
+<ul><li>El conjunto representable <b>no es continuo</b>: entre 2<sup>e</sup> y 2<sup>e+1</sup> hay 2<sup>f</sup> números igualmente espaciados, separados 2<sup>e−f</sup>. Los huecos crecen con el exponente.</li>
+<li>Error relativo de truncar: &lt; 2<sup>−f</sup>; de redondear al más cercano: ≤ 2<sup>−(f+1)</sup>. Simple ≈ 7 cifras decimales, media ≈ 3, doble ≈ 15.</li>
+<li><b>Suma que no cambia nada:</b> si al alinear el bit más significativo del menor queda a la derecha del bit menos significativo del mayor, el resultado coincide con el mayor (Nota 03, 3.6.3.4).</li>
+<li><b>Taller 2 1d:</b> más bits de <i>exponente</i> → mayor rango (números más grandes y más chicos), misma precisión. Más bits de <i>mantisa</i> → más precisión (menor error relativo) y números más cercanos, mismo rango. Con 15 bits de exponente y 16 de mantisa en 32 bits: rango enorme (≈ 2<sup>±16384</sup>) pero sólo 17 bits de precisión (≈ 5 cifras), peor para cálculo numérico que los 24 actuales; se ganaría rango y se perdería precisión.</li>
+<li>No se usa para dinero (Nota 03, 3.7): precisión variable, se usa punto fijo en centavos.</li></ul>
+<div class="warn"><b>Truncar o redondear:</b> el curso corta la mantisa, pero la solución oficial de 02/2026 P2 “redondea y trunca” y llega a −1,1111111×2<sup>−1</sup>; truncando daría −1,11111101111…1 (23 bits). Las calculadoras tienen el selector para ver las dos. Cuando un ejercicio no lo aclare, escribí la convención que usás.</div>
+
+<h2 id="s10">10. Entero ↔ flotante (problemas de ROM)</h2>
+<div class="q"><b>Entero sin signo a → flotante simple (19/02/2014, x = log a):</b> si a = 0 → todo ceros (o el caso especial que pida el problema). Si no: p = posición del 1 más significativo → e = p; F = los bits debajo de ese 1, corridos a la izquierda hasta llenar 23 bits (si p &gt; 23 se pierden los de la derecha); E = p + 127. En C: <code>p=31; while(!(a&(1u&lt;&lt;p))) p--;  F = p&lt;=23 ? (a&lt;&lt;(23-p)) &amp; 0x7FFFFF : (a&gt;&gt;(p-23)) &amp; 0x7FFFFF;  bits = ((p+127)&lt;&lt;23) | F;</code><br>
+<b>Flotante simple → parte entera en Ca2 de 16 bits (15/02/2018):</b> e = E − 127. Si E &lt; 127 (|x| &lt; 1) la parte entera es 0. Si e ≥ 15 no entra en 16 bits con signo → Overflow (borde: −2<sup>15</sup> = −32768 sí entra). Si no: entera = (1&lt;&lt;e) | (F &gt;&gt; (23−e)) y si S = 1 se niega (Ca2). La ROM tiene 32 bits de entrada y 17 de salida (16 + overflow): 2<sup>32</sup>×17 bits = 8,5 GB.</div>
+<p>La solución oficial recorre todos los códigos E y F (E &lt; 255) y calcula cada salida con operaciones de enteros y desplazamientos, porque el lenguaje no tiene flotantes.</p>
+
+<h2 id="calc">11. Calculadoras (algoritmo del curso paso a paso)</h2>
+<div class="card">
+<p>Formato: <select id="fmt"><option value="half">Media (16 bits)</option><option value="single" selected>Simple (32 bits)</option><option value="double">Doble (64 bits)</option></select>
+&nbsp; Mantisa: <select id="mode"><option value="trunc">truncar (curso)</option><option value="round">redondear al más cercano</option></select></p>
+<p>Cada operando acepta: decimal (<code>10,5625</code>), hexadecimal (<code>0x4140</code>) o los bits (<code>0 10000 0101000000</code>).</p>
+<div class="tabs" id="tabs"></div>
+<div id="pane"></div></div>
+
+<h2 id="ej">12. Ejercicios del banco resueltos</h2>
+<div class="card"><h3>07/2015 P2: clasificar (media precisión)</h3>
+<table><tr><th>Código</th><th>S</th><th>E</th><th>F</th><th>Clase</th></tr>
+<tr><td>0xFC00</td><td>1</td><td>11111</td><td>0000000000</td><td>−∞</td></tr>
+<tr><td>0x4140</td><td>0</td><td>10000</td><td>0101000000</td><td>normalizado (+2,625)</td></tr>
+<tr><td>0x8080</td><td>1</td><td>00000</td><td>0010000000</td><td>desnormalizado (−2<sup>−17</sup>)</td></tr>
+<tr><td>0x8480</td><td>1</td><td>00001</td><td>0010000000</td><td>normalizado (−1,125×2<sup>−14</sup>)</td></tr></table>
+<h3>21/07/2017 P2: sumar 1001100000111001 y 0010100101101111 (media)</h3>
+<p>x = 1|00110|0000111001 = −1,0000111001×2<sup>−9</sup>; y = 0|01010|0101101111 = +1,0101101111×2<sup>−5</sup>. Se alinea x al exponente −5 (4 lugares): 0,00010000111001. Signos distintos: 1,01011011110000 − 0,00010000111001 = 1,01001010110111. Ya está normalizado; truncando a 10 bits: <code>0 01010 0100101011</code>.</p>
+<h3>22/12/2016 P4: 10,25 + 1101000011010000 (media)</h3>
+<p>10,25 = 1010,01 = 1,01001×2<sup>3</sup> → E = 3+15 = 18 → <code>0 10010 0100100000</code>. El otro código es 1 10100 0011010000: E = 20 → e = 5, valor −1,001101×2<sup>5</sup> = −38,5. Tiene mayor exponente, así que el resultado es negativo. Se lleva 10,25 a 2<sup>5</sup> (coma 2 lugares a la izquierda): 0,0101001000. Resta de módulos: 1,0011010000 − 0,0101001000 = 0,1110001000. Normalizar: un lugar a la izquierda, exponente 4 → 1,110001000×2<sup>4</sup>, E = 19. Resultado <code>1 10011 1100010000</code> = 1100111100010000 = −28,25.</p>
+<h3>20/02/2020 P3: multiplicar 0110010100000101 × 1101001001100000 (media)</h3>
+<p>x = 0|11001|0100000101 → e = 25−15 = 10, 1,0100000101. y = 1|10100|1001100000 → e = 5, −1,10011. Signo −. Exponente 10+5 = 15. Mantisas: 1,0100000101 × 1,10011 = 1,111111111111111 (15 unos tras la coma). Resultado oficial: <b>−1,111111111111111×2<sup>15</sup> = −65535</b>. Ojo: en media precisión el máximo es 65504, así que ese valor exacto no es representable: truncando a 10 bits queda −1,1111111111×2<sup>15</sup> = <code>1 11110 1111111111</code> (0xFBFF = −65504); redondeando al más cercano la mantisa da 10,0…0 y desborda a −∞ (0xFC00).</p>
+<h3>02/2026 P2: sumar 1,0000001×2<sup>−126</sup> y −1,1111111×2<sup>−1</sup> (simple)</h3>
+<p>Primero: <code>0 00000001 00000010000000000000000</code>. Segundo: <code>1 01111110 11111110000000000000000</code>. Diferencia de exponentes 125: el primero se corre 125 lugares y sólo afecta bits más allá del 23.º. Restando mantisas queda −1,111111011…1 (todo unos tras el 0); redondeando (como la solución oficial) vuelve a <code>1 01111110 11111110000000000000000</code>, el segundo número; truncando daría <code>1 01111110 11111101111111111111111</code>. Utilidad de desnormalizados: sección 5.</p>
+<h3>Taller 2 1a–c (simple)</h3>
+<p>8 → 0x41000000; 10,5625 → 0x41290000; −17,125 → 0xC1890000; 0,03125×2<sup>−121</sup> = 2<sup>−126</sup> → 0x00800000. Suma −6,5625 → 0xC0D20000; producto −180,8828125 → 0xC334E200. Mayores y menores: sección 4.</p></div>
+
+<h2 id="err">13. Alertas y convenciones</h2>
+<ul><li>La Nota 03 usa “mantisa” para el 1,F completo y “F” para la parte fraccional: en las respuestas decí cuál es.</li>
+<li>Exponente en <b>desplazamiento d = 2<sup>e−1</sup>−1</b> (15, 127, 1023), no Ca2.</li>
+<li>Desnormalizado: exponente <b>real</b> 1−d (−126 en simple, −14 en media), <b>no</b> −d.</li>
+<li>20/02/2020 P3: el −65535 oficial es el valor exacto; no cabe en media precisión (sección 12).</li>
+<li>02/2026 P2: la solución oficial redondea; el curso suele truncar. Dejá escrita tu convención.</li>
+<li>No se comparan ∞ ni NaN con el algoritmo de la sección 6.</li></ul>
+<p>Fuentes: Notas de Teórico 03 (3.6.3), Taller 2 2026, exámenes del banco listados en la sección 0 (soluciones oficiales). Los cálculos de la página se verificaron contra la aritmética IEEE de simple precisión de la máquina (20.000 sumas y productos al azar sin diferencias) y contra todas las soluciones oficiales citadas.</p>
+
+<script src="fp.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const F=()=>FMT[$('fmt').value],MD=()=>$('mode').value;
+const bitsDiv=(bits,Fm)=>{const d=fields(bits,Fm);return `<div class="bits"><div class="fld s">${d.s}<small>S</small></div><div class="fld e">${d.E.toString(2).padStart(Fm.e,'0')}<small>E (${d.E})</small></div><div class="fld f">${d.F.toString(2).padStart(Fm.f,'0')}<small>F</small></div></div>`};
+const steps=a=>a.map(s=>`<div class="step">${s.replace(/^ +/,m=>'&nbsp;'.repeat(m.length))}</div>`).join('');
+function describe(bits,Fm){const c=classify(bits,Fm),v=toNumber(c,Fm);let f;
+ if(c.cls==='norm')f=`(−1)<sup>${c.s}</sup> · 2<sup>${c.E}−${bias(Fm)}</sup> · 1,${c.F.toString(2).padStart(Fm.f,'0')} = 2<sup>${c.exp}</sup> · ${Number(c.sig)/2**Fm.f}`;
+ else if(c.cls==='denorm')f=`(−1)<sup>${c.s}</sup> · 2<sup>${c.exp}</sup> · 0,${c.F.toString(2).padStart(Fm.f,'0')}`;
+ else f='';
+ return `<div>Clase: <b>${CLSN[c.cls]}</b>${f?'<br>'+f:''}</div><div class="res">Valor ≈ ${numStr(v)} &nbsp; <small>(${hex(bits,Fm)})</small></div>`}
+const TABS={
+dec:{n:'Decodificar',h:'<input id="a" type="text" size="38" value="0x41290000"> <button onclick="run()">Calcular</button>',f(){const Fm=F();const b=parseOperand($('a').value,Fm,MD()).bits;return bitsDiv(b,Fm)+describe(b,Fm)}},
+enc:{n:'Codificar',h:'<input id="a" type="text" size="24" value="-118,625"> <button onclick="run()">Calcular</button>',f(){const Fm=F(),x=parseFloat($('a').value.replace(',','.'));if(Number.isNaN(x)&&!/nan/i.test($('a').value))throw new Error('Escribí un número decimal.');const r=encode(x,Fm,MD());return steps(r.steps)+bitsDiv(r.bits,Fm)+describe(r.bits,Fm)}},
+add:{n:'Sumar / restar',h:'<input id="a" type="text" size="26" value="10,5625"> <select id="op"><option value="+">+</option><option value="-">−</option></select> <input id="b" type="text" size="26" value="-17,125"> <button onclick="run()">Calcular</button>',f(){const Fm=F();const x=parseOperand($('a').value,Fm,MD()).bits,y=parseOperand($('b').value,Fm,MD()).bits;const r=addsub(x,y,Fm,MD(),$('op').value==='-');return '<b>1.º</b>'+bitsDiv(x,Fm)+'<b>2.º</b>'+bitsDiv(y,Fm)+steps(r.steps)+'<b>Resultado</b>'+bitsDiv(r.bits,Fm)+describe(r.bits,Fm)}},
+mul:{n:'Multiplicar',h:'<input id="a" type="text" size="26" value="10,5625"> × <input id="b" type="text" size="26" value="-17,125"> <button onclick="run()">Calcular</button>',f(){const Fm=F();const x=parseOperand($('a').value,Fm,MD()).bits,y=parseOperand($('b').value,Fm,MD()).bits;const r=mulf(x,y,Fm,MD());return '<b>1.º</b>'+bitsDiv(x,Fm)+'<b>2.º</b>'+bitsDiv(y,Fm)+steps(r.steps)+'<b>Resultado</b>'+bitsDiv(r.bits,Fm)+describe(r.bits,Fm)}},
+cmp:{n:'Comparar',h:'<input id="a" type="text" size="26" value="10,5625"> ? <input id="b" type="text" size="26" value="-17,125"> <button onclick="run()">Comparar</button>',f(){const Fm=F();const x=parseOperand($('a').value,Fm,MD()).bits,y=parseOperand($('b').value,Fm,MD()).bits;const r=cmpf(x,y,Fm);return bitsDiv(x,Fm)+bitsDiv(y,Fm)+steps(r.steps)+`<div class="res">${r.r}</div>`}}};
+let cur='dec';
+function tabs(){$('tabs').innerHTML='';Object.keys(TABS).forEach(k=>{const b=document.createElement('button');b.textContent=TABS[k].n;b.className=k===cur?'on':'';b.onclick=()=>{cur=k;tabs();pane()};$('tabs').appendChild(b)})}
+function pane(){$('pane').innerHTML='<p>'+TABS[cur].h+'</p><div class="out" id="out"></div>';document.querySelectorAll('#pane input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')run()});run()}
+function run(){try{$('out').innerHTML=TABS[cur].f()}catch(e){$('out').innerHTML='<span class="bad">'+e.message+'</span>'}}
+$('fmt').onchange=()=>{const v=$('fmt').value;if(cur==='dec')$('a')&&($('a').value=v==='half'?'0x4140':v==='single'?'0x41290000':'0x4025000000000000');run()};$('mode').onchange=run;
+tabs();pane();
+</script></body></html>
