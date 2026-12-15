@@ -23,6 +23,7 @@ export function renderHome({ chapters, questions, problems, progress }) {
         <a class="feature-card" href="#/simulador"><span class="feature-index">04</span><h3>Simulador</h3><p>Experimentá con dos controladores que comparten la línea INT.</p><span class="feature-link">Abrir simulador →</span></a>
         <a class="feature-card" href="./paginas/es-interrupciones/"><span class="feature-index">05</span><h3>Guía de E/S e interrupciones</h3><p>Libro interactivo desde cero: simulador de pila del 8086, 8259, calculadoras y ejercicios de prácticos y exámenes.</p><span class="feature-link">Abrir la guía →</span></a>
         <a class="feature-card" href="./paginas/espumita/"><span class="feature-index">06</span><h3>Lavarropas Espumita</h3><p>Segundo parcial 2026, problema 2: letra original y animación del ejercicio de principio a fin.</p><span class="feature-link">Ver el ejercicio →</span></a>
+        <a class="feature-card" href="./paginas/hamming/"><span class="feature-index">07</span><h3>Hamming (7,4)</h3><p>Codificar y decodificar paso a paso, con calculadora y ejemplos de exámenes.</p><span class="feature-link">Practicar →</span></a>
       </div>
     </section>
     <section class="notice notice-muted"><strong>Sobre el estado del libro.</strong> Algunas extracciones todavía tienen cotejo pendiente con los PDF originales. Esos avisos se conservan en cada capítulo y no deben interpretarse como una validación completa.</section>
