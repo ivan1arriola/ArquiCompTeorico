@@ -263,3 +263,9 @@ Revisión de 37 diapositivas de Interrupciones y DMA, con imágenes completas y 
 - Tabla inicial "lo que sí o sí": las 28 preguntas de caché del Banco (T10) más Parcial 2021 P2, 2022 P1, 2024 P3 y 2026 P3, con la sección que las cubre.
 - Verificación: `verificacion/verificar.py`, simulador de caché propio (directa / N vías / TA, LRU y FIFO, write-allocate), 66 comprobaciones OK.
 - Discrepancias registradas en el documento: la clase 2022 dice "pone en 1 el dirty bit" al invalidar por snooping (se adopta invalidar = bit de válido en 0, como la Nota y la clase 2014); registros ≈10 ns y L3 fuera del chip (clase 2022) frente a la Nota; Práctico 11 Ej. 5 con enteros de 4 B en OpenFING 2020 (7/8) y de 16 bits en la letra 2026 (15/16).
+
+## Banco de preguntas y problemas v2 (14/12/2026)
+
+- Pedido de Iván: versión mejorada del banco de preguntas con una segunda parte de problemas (ejercicios largos), separando desde diciembre de 2024 y anteriores, con respuestas oficiales o propias. Criterio de Iván: **pregunta teórica = toda pregunta que no sea un ejercicio largo del final**, incluidas las prácticas cortas. Regla de aprobación: 2 de 4 preguntas + 1 de 2 problemas completo.
+- Hecho: `Material_Estudio_Banco/` (383 págs., 170 preguntas, 97 problemas, 46 exámenes; simulacro 2021 excluido). Texto y figuras de la solución oficial extraídos automáticamente con PyMuPDF (`Herramientas/banco2/`); las 116 preguntas del banco v1 usan la respuesta redactada en limpio. Erratas de los problemas recientes en `fuentes/propias.md` (tomadas de `Material_Estudio_Problemas/`), más 12/2024 P2 (el texto dice ROM 64x4, la figura usa 64x8 como 128x4).
+- Clasificación: 202102 (en línea) ejercicios 1 y 3 como preguntas, el resto como problemas. Ningún problema secuencial desde dic/2024 (son ROM + 8086).
