@@ -254,3 +254,12 @@ Se inspeccionaron 20 páginas y se identificaron los 18 recursos gráficos; comp
 ### Intel 8086 — fuente 4 (06/12/2026)
 
 Revisión de 37 diapositivas de Interrupciones y DMA, con imágenes completas y recuperación de texto/código gráfico seleccionado. Base editorial afcb4397b05d15d939568339cf2b3a4d129c350b. Erratas RESET (verificadas con Intel), OUT y LED; tabla de instrucciones, IVT, diagrama de estados, ASM y prueba reproducible de modelo LED. Comprobación JS de 360 tics y 256 vectores. Quedan 189 páginas de fuentes 1–3 por inspeccionar, cotejo exhaustivo, recortes, emulación, evaluaciones y compilación. No se declara terminado.
+
+## 14. Notas de jerarquía de memoria (13/12/2026)
+
+- Pedido de Iván: notas del tema que menos sabe, jerarquía de memoria, "pasadas en las clases presenciales y con aportes de las notas y la bibliografía", **solo PDF (sin EPUB)**, usando las preguntas teóricas de exámenes para fijar lo que sí o sí tiene que estar.
+- Salida: `Material_Estudio_Guias/Jerarquia_de_Memoria/Notas_Jerarquia_de_Memoria.pdf` (43 págs.). Fuente `parte1–3.md`, figuras `figuras.py` (10 SVG), build `construir.sh` (pandoc + `Herramientas/v6`, como la guía 8086 · C · ROM, sin EPUB).
+- Clases usadas: Teórico 2022 clase 20 y Teórico 2014 clase 24 (OpenFING; no hay transcripciones de clases 2026 de este tema en el repo ni en Drive). Libros: Stallings cap. 4, Mano cap. 12, CS:APP cap. 6 (H&P no).
+- Tabla inicial "lo que sí o sí": las 28 preguntas de caché del Banco (T10) más Parcial 2021 P2, 2022 P1, 2024 P3 y 2026 P3, con la sección que las cubre.
+- Verificación: `verificacion/verificar.py`, simulador de caché propio (directa / N vías / TA, LRU y FIFO, write-allocate), 66 comprobaciones OK.
+- Discrepancias registradas en el documento: la clase 2022 dice "pone en 1 el dirty bit" al invalidar por snooping (se adopta invalidar = bit de válido en 0, como la Nota y la clase 2014); registros ≈10 ns y L3 fuera del chip (clase 2022) frente a la Nota; Práctico 11 Ej. 5 con enteros de 4 B en OpenFING 2020 (7/8) y de 16 bits en la letra 2026 (15/16).
