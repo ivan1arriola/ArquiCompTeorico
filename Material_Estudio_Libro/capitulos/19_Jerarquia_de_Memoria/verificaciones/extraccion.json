@@ -1,0 +1,382 @@
+[
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 1,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p001-pagina.jpg",
+    "texto_original": " Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nDepartamento de Arquitectura          Instituto de Computación\n\n                 Universidad de la República\n\n                  Montevideo - Uruguay\n\n\n\n\n\n          Notas de Teórico\n\n         Jerarquía de Memoria\n\n\n\n           Arquitectura de Computadoras\n                         (Versión 4.5 - 2026)\n\n\n\n\n\n Instituto de Computación - Facultad de Ingeniería - UDELAR                                              1"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 2,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/19-n01-p002-visual-01.png",
+        "bbox": [
+          76.8499984741211,
+          343.4507751464844,
+          518.4500122070312,
+          631.55078125
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     19   JERARQUÍA DE MEMORIA\n\n      19.1  Introducción\n\n       Este capítulo está dedicado al análisis de los distintos niveles de memoria existentes\nen un computador, con especial énfasis en los sistemas de “cache”.\n\n      19.2  Justificación Tecnológica\n\n       Históricamente siempre  existió un compromiso de diseño en  los sistemas de\nmemoria: las memorias rápidas son más costosas que las memorias más lentas. Por tanto\nun diseño equilibrado es aquel que combina en su justa medida memorias de un tipo y de\notro. Este diseño debe, además, lograr la mejor relación entre el coste del sistema y su\nrendimiento (capacidad de proceso).\n\n      La solución a este problema es el concepto de jerarquía de memoria. Esta jerarquía\nbásicamente establece un orden en función de la capacidad de memoria y su velocidad. La\nmayor jerarquía la tiene la memoria más rápida (y por tanto menor en tamaño, para\nmantener el coste acotado) y la menor la memoria más lenta (y por tanto más económica) y\npor ello más abundante.\n\n  VelocidadVelocidad                                  TamañoTamaño (Bytes)(Bytes)\n\n\n    1ns1ns                       RegistrosRegistros                   100s100s\n\n\n    1ns1ns                  CacheCache L1L1                  KsKs\n\n\n    10ns10ns                 CacheCache L2L2               MsMs\n\n\n    100ns100ns           MemoriaMemoria PrincipalPrincipal (RAM)(RAM)          GsGs\n\n\n   10ms10ms          MemoriaMemoria SecundariaSecundaria (Disco)(Disco)          100Gs100Gs\n\n\n    10s10s             MemoriaMemoria TerciariaTerciaria (Cinta)(Cinta)            TsTs\n\n\n\n      Cuanto más descendemos en la jerarquía de memoria, más económica (y por tanto\nmás abundante) es la memoria. Por ejemplo en la actualidad una memoria DRAM de 8\nGbytes utilizada como memoria principal cuesta unos U$S 20, es decir unos 2.5 U$S  /\nGByte. Un disco de 1 TByte cuesta del orden de U$S 100, es decir unos 0,1 U$S / GByte.\nAquí vemos que en materia de precio por capacidad de almacenamiento el disco le lleva\nuna ventaja de 25 a 1 a la memoria RAM. Si lo miramos en velocidad de acceso el disco es\n100000 veces más lento.\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              2"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 3,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/19-n01-p003-visual-01.png",
+        "bbox": [
+          75.80000305175781,
+          237.45074462890625,
+          519.5999755859375,
+          535.250732421875
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       Históricamente la memoria SRAM (construida con tecnología de flip-flops) es miles\nde veces más cara que la DRAM por unidad de volumen, y por eso se utiliza solamente en\nla memoria caché (típicamente integrada en  la CPU), y/o en diseños específicos de\nsistemas embebidos o especializados (por ejemplo en telecomunicaciones). Es  decir\nconstruir  computadoras  con  memoria  principal  basada  en  tecnología SRAM  es\neconómicamente inviable.\n\n      Por otra parte en la década de los 90 del siglo pasado las tecnologías utilizadas para\nimplementar tanto la lógica de los procesadores como la de las memorias eran bastante\nsimilares en materia de la frecuencia de trabajo. Sin embargo la frecuencia de trabajo de la\nlógica empezó a aumentar a un ritmo mayor que la de la memoria (en particular los circuitos\nde memoria utilizados para la memoria RAM principal).\n\n\n\n\n\n       Si bien en la última década la tecnología de memoria logró, por lo menos, no seguir\nperdiendo terreno, esto se debió básicamente a una ralentización del crecimiento de la\nfrecuencia de trabajo de la lógica de los procesadores, motivada por ciertas barreras físicas\ndifíciles de pasar con la tecnología de fabricación de circuitos integrados actualmente\nutilizada.\n\n       Este fenómeno de diferencia notoria en las frecuencias de trabajo fue la que llevó a\nla necesidad de mejorar y ampliar el uso de las memorias cache (tipo de memoria que\ndesarrollaremos más adelante) y de hecho se pasó de una sola memoria de este tipo a\ntener dos (L1 y L2) y hasta tres niveles (L1, L2 y L3), como forma de mejorar el rendimiento\nde las computadoras sin elevar excesivamente el costo.\n\n\n      19.3  Principio de Localidad\n\n      La organización jerárquica de la memoria se basa en una característica que poseen\nla mayoría de los programas  (al menos dentro de ciertos límites). Esta propiedad se\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              3"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 4,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\ndenomina principio de localidad.\n       El principio de localidad establece que los programas acceden a una porción\nrelativamente reducida del espacio de direcciones en un determinado lapso de tiempo.\n\n       El principio tiene dos variantes:\n\n           Localidad temporal: si un ítem es referenciado en determinado momento, es\n         común que vuelva a ser referenciado poco tiempo después.\n\n           Localidad espacial: cuando un ítem es referenciado en determinado momento,\n          es común que los ítems con direcciones “cercanas” también sean accedidos\n          poco tiempo después.\n\n      Pensemos en las estructuras de control  tipo bucle ó en  el procesamiento de\nestructuras vectoriales o matriciales y veremos enseguida cómo se aplican estos principios.\nPor ejemplo en un “for” que recorra los elementos de un array tenemos por un lado que las\ninstrucciones dentro del bucle del “for” van a ser referenciadas una y otra vez, cada cierto\ntiempo, mientras  la cuenta no llegue  al  límite. Del mismo modo  el dato que está a\ncontinuación del actual será utilizado luego (suponiendo que el array se recorre de a un\nelemento por vez). En este ejemplo se cumplen ambas variantes del principio de localidad.\n\n     ¿Cómo aprovechamos el principio de localidad en la jerarquía de memoria? Lo\nhacemos manteniendo los datos “recientemente accedidos” en las jerarquías altas, más\ncerca de quien los consume (la CPU). También moviendo bloques de memoria contiguos\nhacia las jerarquías más altas. Con lo primero se apuesta a la localidad temporal, con lo\nsegundo a la localidad espacial.\n\n       El principio de localidad es aplicado por distintos actores dentro de un sistema:\n\n          registros <> memoria: lo aplica el compilador ó el programador de bajo nivel\n          memoria cache <> memoria: lo aplica el hardware\n          memoria <>  disco:  lo  aplica  el sistema  operativo (memoria  virtual) ó  el\n          programador (archivos)\n\n\n      19.4  Términos utilizados en Jerarquía de Memoria\n\n      Hay una serie de términos que se utilizan cuando se habla de jerarquía de memoria.\n\nHit\n\n     Se dice que ocurre un hit cuando un objeto de información se encuentra en el lugar\nde la jerarquía donde se lo está buscando.\n\nMiss\n\n     Se dice que ocurre un miss cuando el elemento de información no es encontrado en\nel lugar de la jerarquía donde se lo está buscando. En este caso es necesario ir a buscar el\nobjeto a un nivel de jerarquía inferior.\n\nHit Rate\n\n      Es la tasa de acierto de encontrar un elemento de información en el lugar de la\njerarquía en que se lo busca.\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              4"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 5,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\nMiss Rate\n\n      Es la tasa de fallos en encontrar un elemento de información en el lugar buscado (y\ncoincide con 1 – Hit Rate).\n\nHit Time\n\n      Tiempo de acceso promedio en el nivel de jerarquía considerado (donde se da el\nhit).\n\nMiss Penalty\n\n      Tiempo de acceso promedio adicional requerido para acceder  al elemento de\ninformación en el nivel de jerarquía inferior. Típicamente ocurre que Hit Time << Miss\nPenalty.\n\nTiempo promedio de acceso a memoria\n\n       Si consideramos el nivel de jerarquía “memoria caché” podemos establecer que el\ntiempo promedio de acceso a memoria (es decir a elementos de información almacenados\nen la memoria principal de la computadora) cumple la relación:\n\n      Tiempo promedio de acceso a memoria = Hit Time + Miss Rate * Miss Penalty\n\n\n      19.5  Rendimiento de la Memoria\n\n      La velocidad de acceso a los elementos de información, incluyendo las instrucciones\nde los programas, condiciona la capacidad de proceso de las computadoras. Es por esto\nque  el rendimiento  del sistema de memoria  tiene un impacto  significativo sobre  el\nrendimiento general.\n\n      Los sistemas de memoria tienen distintos parámetros que tienen relación con su\ncapacidad de movilizar elementos de información:\n\n      Tiempo de Acceso: es el tiempo que transcurre entre que la dirección se presenta\nestable y los datos pueden ser manipulados en forma confiable. Puede haber diferencias\nentre el tiempo de acceso de lectura y el de escritura.\n\n      Tiempo de Ciclo: es el tiempo mínimo que debe pasar entre un acceso y el siguiente\n(las memorias requieren de un cierto tiempo de recuperación antes de poder iniciar un\nnuevo ciclo de acceso). Es la suma del tiempo de acceso más el de recuperación.\n\n      Tasa de Transferencia: es la velocidad de movimiento de datos de la memoria.\n\n      La tasa de transferencia está afectada por el tiempo de acceso y por el tiempo de\nciclo, ya que ambos condicionan la velocidad con que los datos pueden ser obtenidos. Para\nmejorar la tasa se puede trabajar sobre la arquitectura del sistema de memoria.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              5"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 6,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/19-n01-p006-visual-01.png",
+        "bbox": [
+          251.0500030517578,
+          97.75079345703125,
+          344.25,
+          263.85076904296875
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/19-n01-p006-visual-02.png",
+        "bbox": [
+          199.64999389648438,
+          338.6507568359375,
+          395.6499938964844,
+          505.7507629394531
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/19-n01-p006-visual-03.png",
+        "bbox": [
+          202.14999389648438,
+          570.4508056640625,
+          393.04998779296875,
+          736.55078125
+        ]
+      }
+    ],
+    "alertas": [
+      "Candidato a tabla rechazado 1; conservar texto y referencia visual"
+    ],
+    "referencia_visual": "verificaciones/paginas/19-n01-p006-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       Si partimos de la configuración básica:\n\n\n                         CPU\n\n\n\n\n\n                        Memoria\n\n\n\n     Una primera aproximación  al problema de mejorar  la tasa de transferencia es\naumentar la cantidad de bits que se pueden transferir en cada momento. La tasa de\ntransferencia en definitiva es la cantidad de palabras por segundo que se puede transferir.\nCuanto más grande sea la palabra (en bits) mayor será la tasa de transferencia.\n\n\n                         CPU\n\n\n\n\n\n                        Memoria\n\n\n\n       Otra aproximación ataca el problema del tiempo de recuperación de la memoria (que\nforma parte del tiempo de ciclo), solapándolo con el tiempo de acceso, utilizando la técnica\ndenominada de “entrelazado” (interleaved) que consiste en separar la memoria en bancos\nque puedan ser accedidos en forma independiente.\n\n                         CPUCPU\n\n                             00\n                             00\n\n\n                  MemoriaMemoria 11    MemoriaMemoria 22\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              6"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 7,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/19-n01-p007-visual-01.png",
+        "bbox": [
+          72.5,
+          401.3507995605469,
+          522.8499755859375,
+          538.2008056640625
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/19-n01-p007-visual-02.png",
+        "bbox": [
+          72.0999984741211,
+          210.9007568359375,
+          523.2000122070312,
+          337.2507629394531
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/19-n01-p007-visual-03.png",
+        "bbox": [
+          72.4000015258789,
+          590.05078125,
+          522.75,
+          785.4007568359375
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p007-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     En este caso se muestra un entrelazado con dos bancos de memoria. El número de\nbancos de memoria puede ser mayor.\n\n     En el entrelazado se organizan los bancos de memoria de modo que tengan un\nancho similar a la unidad de transferencia entre la CPU y la memoria y de modo que dos\nunidades de transferencia contiguas a nivel de direcciones estén en bancos independientes.\n\n     De esta manera se pueden  iniciar operaciones de  lectura ó  escritura sobre\ndirecciones contiguas sin necesidad de esperar el tiempo de recuperación de la memoria,\ncomo muestra el siguiente diagrama:\n\n\n\n\n\n     En el ejemplo supusimos que el tiempo de recuperación coincide con el tiempo de\nacceso, con lo que el entrelazado cumple el objetivo en forma óptima. Naturalmente esto no\ntiene por qué ser así, en cuyo caso tendríamos penalizaciones provocadas por el tiempo de\nrecuperación como se muestra en el siguiente diagrama:\n\n\n\n\n\n     En general lo que debemos hacer para diseñar un buen sistema de entrelazado es\nanalizar la relación entre los tiempos. Para el caso de este segundo ejemplo, el óptimo se\nlogra con un entrelazado con 4 (cuatro) bancos:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              7"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 8,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/19-n01-p008-visual-01.png",
+        "bbox": [
+          164.75,
+          228.1507568359375,
+          430.54998779296875,
+          499.1507568359375
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p008-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n      19.6  Memoria Caché\n\n       19.6.1 Introducción\n\n      La memoria caché es una memoria de tamaño reducido, de alta velocidad, que se\ncoloca entre la memoria principal y la CPU. Utilizando el principio de localidad mantiene\ncopias de los bloques de memoria principal más accedidos, de manera que cuando la CPU\nrequiere una palabra que está en uno de los bloques almacenados en la memoria caché, el\nrequerimiento es satisfecho desde la memoria caché, con un tiempo de acceso mucho\nmenor que si debiera ser satisfecho desde la memoria principal.\n\n\n               CPU\n\n\n                                    Transferencia de Palabras\n\n\n                  Memoria\n                  Cache\n\n\n                                     Transferencia de Bloques\n\n                  Memoria\n                        Principal\n\n\n      Desde la memoria cache se accede a la memoria principal en bloques de k palabras\n(normalmente k > 1). Cuando un bloque es leído desde memoria se almacena en una línea\nde la cache.\n\n      La lógica de funcionamiento de la memoria cache es la que se esquematiza en el\nsiguiente diagrama de flujo:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              8"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 9,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/19-n01-p009-visual-01.png",
+        "bbox": [
+          148.64999389648438,
+          71.95074462890625,
+          446.6499938964844,
+          494.6507568359375
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p009-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n               Comienzo\n\n\n               Se recibe\n                  pedido de\n                     lectura de\n               una palabra\n\n\n                   La\n                        No                    palabra\n                    está en\n                  cache?                Se lee el\n                                            bloque de\n                          Si                memoria que\n                                                tiene la palabra\n\n\n                                    Se elige una\n                                                     linea de la\n                                          cache para\n                                                    alojar el bloque\n\n\n             Se entrega la     Se transfiere\n                                          Se entrega la\n                  palabra a la           el bloque\n                                                        palabra a la\n           CPU desde la         hacia la\n                                        CPU\n                  cache            cache\n\n\n                      Fin\n\n     En definitiva si cuando la CPU requiere una palabra de memoria (para lectura)\nocurre un “hit” en la memoria de mayor jerarquía (la cache) entonces el requerimiento se\nsatisface desde dicha memoria, con un menor tiempo de acceso. Si por el contrario ocurre\nun “miss”, se dispara un mecanismo por el cual se trae desde la memoria el bloque que\ncontiene la palabra buscada para simultáneamente escribirlo en la línea de la memoria\ncache que corresponda y entregar la palabra solicitada a la CPU.\n\n     En realidad luego veremos que es un poco más complejo el algoritmo, ya que al\nseleccionar una línea de la memoria cache para almacenar el bloque leído desde la\nmemoria principal, puede significar la necesidad de escribir el contenido actual de la línea\nen el bloque de memoria principal correspondiente, dependiendo de la estrategia de “write”\nque se siga.\n\n      Notemos que cuando ocurre un “miss” (la palabra buscada no está en la memoria\ncaché) al realizar la transferencia desde memoria principal del bloque entero que contiene la\npalabra buscada hacia la memoria cache, estamos aprovechando el principio de localidad\nya que lo más probable es que el próximo requerimiento de acceso a la memoria sea una\npalabra próxima (seguramente la de la dirección siguiente), por lo que probablemente estará\ncontenida en el bloque recién leído desde memoria. Es decir, luego de un “miss” lo más\nprobable es que ocurra un “hit” por la estrategia de mover bloques (y no palabras) desde la\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              9"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 10,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p010-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nmemoria principal a la memoria cache.\n\n\n       19.6.2 Diseño de la Cache\n\n     En  el diseño de un sistema de memoria cache hay que tomar una serie de\ndecisiones sobre distintos aspectos que tienen impacto sobre su rendimiento, entendido\ncomo el porcentaje de “hits” respecto al total de accesos.\n\n       Primero haremos un repaso de todos estos aspectos para luego detenernos en\naquellos que merecen una explicación con mayor detalle.\n\nTamaño\n\n     Uno de los elementos a considerar es el tamaño de la memoria cache. Ya sabemos\nque la memoria utilizada para este subsistema es un elemento comparativamente muy caro,\npor lo que siempre deberemos lograr un compromiso entre la cantidad de memoria cache y\nla cantidad de memoria principal.\n\n       Si bien el punto de equilibrio depende fuertemente del tipo de programas que se\nejecuten en el sistema, existirá una cierta cantidad de memoria a partir de la cual el\nincremento del rendimiento obtenido no compensa el costo adicional de agregar más\nmemoria cache. Actualmente  la memoria cache se  coloca en  el  propio  “chip”  del\nprocesador, por lo cual también existe una limitante adicional: la cantidad de transistores\ndisponibles en el circuito integrado es finita y compite con todos los demás sub-sistemas\nque deben ser construidos.\n\n       El estado del arte actual de los procesadores comerciales disponibles indica que se\nutilizan 3 niveles de cache: el L1 entre 32KB y 64KB por núcleo (en algunos diseños más),\nel L2 entre 256KB y 2MB por núcleo y el L3 (compartido entre los núcleos) entre 4MB y\n36MB, llegando a 96MB en algunos modelos. Si consideramos que una computadora actual\nsuele tener 16GB y más de memoria, vemos que la relación entre el tamaño de la memoria\nprincipal y la cache (L3) es de 1000 a 1.\n\nFunción de Correspondencia (Mapping)\n\n       Este elemento de diseño determina cómo se asocia una cierta posición de memoria\ncon su posible ubicación en la memoria cache. La memoria cache está formada por un\ncierto conjunto de líneas. En cada línea se puede almacenar un bloque de memoria. Por\ntanto la función de correspondencia establece para cada bloque de memoria cuáles son las\nlíneas posibles de ser utilizadas en la cache para almacenarlo. La relación puede ser desde\nque cualquier línea de la cache puede recibir a un bloque dado de memoria (denominada\ncorrespondencia “completamente asociativa”) hasta que solo una línea determinada puede\nrecibir un bloque dado (denominada correspondencia “directa”), pasando por que cierto\nconjunto de n líneas puede alojar un bloque dado (es la correspondencia “asociativa por\nconjuntos de n vías”).\n\nAlgoritmo de Sustitución\n\n       Al momento que ocurre un “miss” es necesario traer un nuevo bloque de la memoria\nprincipal a la cache. Para los casos en que hay más de un lugar posible de colocación del\nbloque (casos de correspondencia “totalmente asociativa” o “asociativa por conjuntos”) es\nnecesario tener un algoritmo para seleccionar cuál de las líneas  utilizar (y por tanto\nreemplazar su contenido en caso que no haya lugares libres, lo que va a ser la situación\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              10"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 11,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/19-n01-p011-tabla-01.csv",
+        "bbox": [
+          117.69999885559082,
+          731.73828125,
+          477.2875061035156,
+          756.7507934570312
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/19-n01-p011-visual-01.png",
+        "bbox": [
+          117.3499984741211,
+          731.3507690429688,
+          477.95001220703125,
+          756.7507934570312
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p011-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nhabitual).\n\nPolítica de Escritura\n\n      Hasta ahora hemos analizado cómo se comporta la memoria cache en la operación\nde lectura, pero también debemos analizar qué pasa cuando la CPU escribe en la memoria.\n\n     En las operaciones de escritura  (write) existen dos grandes estrategias: write\nthrough y write back. La primera (write through) implica que, de existir un hit, la operación\nde escritura se hace en la memoria cache y también en la memoria principal. En la segunda\n(write back) en el caso del hit la escritura se realiza solamente en la memoria cache.\n\n       Naturalmente la estrategia write back permite un mejor desempeño del sistema en\nescritura, pero tiene la complejidad adicional de determinar si es necesario actualizar la\nmemoria principal con el contenido de una línea de cache que va a ser reemplazada como\nconsecuencia de un miss, si es que el bloque tuvo algún cambio desde que se trajo a la\ncache. También tiene la tarea adicional de velar por la coherencia de la cache, aspecto\nque veremos más adelante.\n\nTamaño del bloque\n\n     Un aspecto que debe analizarse es el tamaño del bloque (y por tanto de la línea del\ncache). Para un tamaño de memoria cache dado, ¿qué conviene más? ¿una línea más\ngrande o más cantidad de líneas?\n\n     En el primer caso por el principio de localidad la probabilidad de un hit luego de un\nmiss aumenta,  pero se puede  sufrir  ante cambios de  contexto en  ambientes de\nmultiprogramación.\n\n\n       19.6.3 Función de Correspondencia Directa\n\n      Para ejemplificar los distintos tipos de función de correspondencia usaremos en\ntodos los casos una memoria cache con un tamaño de 64 KBytes, con un tamaño de bloque\nde 4 Bytes, en una CPU de 24 bits de dirección (16 MBytes).\n\n     Como dijimos, en la función de correspondencia directa (Direct Mapping) a cada\nbloque de memoria se le asocia una única línea de cache. Dado que tenemos 16 MBytes de\nmemoria, tenemos 16 MBytes / 4 Bytes = 4 M bloques (4 M = 222). Por su parte tenemos 64\nKBytes / 4 Bytes = 16 K líneas (16 K = 214). Esto significa que hay 28 bloques de memoria\nque tienen la misma línea de cache asignada en la función de correspondencia.\n\n      Para implementar la función se distinguen tres campos en una dirección dada:\n\n      Tag: es el campo que identifica cuál de los posibles bloques está en cada línea. Son\nlos bits más significativos de la dirección. Tiene 8 bits de largo para el ejemplo propuesto.\n      Línea ó Slot: son los bits que identifican la línea asociada con el bloque. En el caso\ndel ejemplo son 14 bits (que identificaremos con la letra r).\n      Byte o Palabra: son los bits menos significativos de la dirección e identifican al byte\no a la palabra individual dentro de la línea de cache o el bloque de memoria. Para el caso\nson 2 bits (en general w bits).\n\n              TAG                        LINEA              BYTE\n         23                 16 15                                  2  1  0\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              11"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 12,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/19-n01-p012-tabla-01.csv",
+        "bbox": [
+          159.10000610351562,
+          199.25079345703125,
+          436.29998779296875,
+          274.75079345703125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/19-n01-p012-visual-01.png",
+        "bbox": [
+          75.30000305175781,
+          338.6507873535156,
+          520.0,
+          667.55078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/19-n01-p012-visual-02.png",
+        "bbox": [
+          158.85000610351562,
+          199.00079345703125,
+          436.54998779296875,
+          275.00079345703125
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p012-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     Un bloque de memoria está identificado por el TAG y la LÍNEA (22 bits en el\nejemplo, que identificaremos con la letra s). Dada una Dirección se determina el Bloque\ncomo Dirección / Tamaño de Línea. A partir del Bloque se determina la Línea del cache\ncon la fórmula Bloque % Cantidad de Líneas de la cache. El Tag se calcula como Bloque /\nCantidad de Líneas de cache.\n\n      Por tanto la correspondencia directa determina en qué línea del cache se puede\nalmacenar cada bloque de memoria. Si m = cantidad de líneas de cache y B = número total\nde bloques de memoria (que es 2s), queda:\n\n                Línea de Cache Bloque contenido\n                    0          0, m, 2m, 3m…B-m\n                    1        1,m+1, 2m+1…B-m+1\n                 ……….     ……………………………………\n                  m-1       m-1, 2m-1,3m-1…B-1\n\n     Como vemos en la tabla, dado un bloque de memoria cualquiera existe solamente\nuna línea de cache en  la que puede almacenarse. Para mayor claridad veamos un\nesquema:\n\n\n\n\n\n     Con los r bits selecciono la única línea de la memoria cache en que puede estar el\nbloque  de  memoria. En  esa  línea además  del  bloque  está  almacenado  el  tag\ncorrespondiente  al bloque. Entonces para determinar  si hay un  hit, comparo  el tag\nalmacenado con los bits de tag de la dirección. Si coinciden tengo un hit y la lectura la hago\ndesde la memoria cache, usando los bits w para seleccionar la palabra dentro del bloque.\nEn caso contrario debo ir a la memoria principal.\n\n     En la figura siguiente se muestra un ejemplo, mostrando los contenidos de la\nmemoria principal y las líneas de la memoria cache:\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              12"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 13,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/19-n01-p013-visual-01.png",
+        "bbox": [
+          133.64999389648438,
+          110.60073852539062,
+          490.0,
+          594.750732421875
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p013-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n     Una forma de ver esta forma de correspondencia es que cada región de memoria\nprincipal de tamaño igual a la memoria cache puede estar contenida completamente en la\nmemoria cache. Pero dos bloques ubicados en regiones distintas, separados por un múltiplo\ndel tamaño de la memoria cache competirán por la misma línea de la cache.\n\n      La principal ventaja de esta función de correspondencia es su simplicidad y por tanto\nsu bajo costo de implementación. La desventaja es que un programa que se mueva por\nregiones de memoria muy distantes, posiblemente genere una gran cantidad de misses\nrepercutiendo negativamente en el rendimiento de la memoria.\n\n\n       19.6.4 Función de Correspondencia Completamente Asociativa\n\n     En este caso  la función de correspondencia (denominada Fully Associative en\ninglés) vincula un bloque de memoria con cualquier línea de la memoria cache. Es decir que\nun bloque dado puede estar en cualquier lugar de la cache.\n\n      Básicamente cada dirección de memoria se interpreta como un TAG y un BYTE o\nWORD. Cada TAG identifica en forma unívoca a un bloque de memoria dentro de la cache.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              13"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 14,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/19-n01-p014-visual-01.png",
+        "bbox": [
+          69.44999694824219,
+          364.50079345703125,
+          525.8499755859375,
+          703.05078125
+        ]
+      }
+    ],
+    "alertas": [
+      "Candidato a tabla rechazado 1; conservar texto y referencia visual"
+    ],
+    "referencia_visual": "verificaciones/paginas/19-n01-p014-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n                            TAG                        BYTE\n       23                                                        2  1  0\n\n      Para saber si un cierto bloque está o no en la memoria cache es necesario comparar\nlos tags correspondientes a los bloques almacenados en todas las líneas de la cache. Y\nesto se debe hacer lo más rápido posible. De hecho en el mismo ciclo de reloj del acceso de\nmemoria, ya que no tendría sentido implementar una memoria cache rápida que luego\nperdiera varios ciclos de reloj en la búsqueda del tag por cada acceso.\n\n      Para  lograr  esto  se  utilizan  memorias  especiales,  denominadas  memorias\nasociativas. Este tipo particular de memorias funciona de esta manera: si se le presenta un\ncierto dato a la entrada, devuelven a su salida el lugar de la memoria donde se encuentra\nalmacenado ese dato (si es que está, naturalmente), o un dato asociado. Entonces en la\nmemoria asociativa guardo el tag asociado con el contenido del bloque. Al “leer” la memoria\nasociativa presento el tag y la memoria me devuelve el bloque. También podría hacerlo con\nuna memoria asociativa que me devuelva la dirección donde se encuentra el bloque dentro\nde otra parte de la memoria cache (en este caso “normal”).\n\n       El principal problema de este tipo de memorias es su alto costo de implementación.\n\n     Un esquema de funcionamiento de esta función de correspondencia se puede ver en\nla siguiente ilustración:\n\n\n\n\n\n      Los bits de tag de la dirección deben compararse al unísono con todos los tags\nalmacenados en la memoria cache. Esto se hace a través de la memoria asociativa\ndescripta. Si hay un hit la palabra se lee desde la memoria cache, usando los bits w para\nseleccionar la palabra dentro del bloque.\n\n     En el siguiente ejemplo se ve el funcionamiento de la correspondencia totalmente\nasociativa con contenidos de la memoria principal y la memoria cache:\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              14"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 15,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/19-n01-p015-visual-01.png",
+        "bbox": [
+          122.25,
+          134.60079956054688,
+          473.95001220703125,
+          630.7008056640625
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p015-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n       19.6.5 Función de Correspondencia Asociativa por Conjunto de N Vías\n\n     En este caso la función de correspondencia (N-way Set Associative en inglés)\nestablece que cada bloque de memoria tiene asociado un conjunto de líneas de la memoria\ncache y puede estar almacenado en cualquiera de las líneas del conjunto. La cantidad de\nvías es la cantidad de líneas contenida en un conjunto. Ejemplo: una memoria cache\nasociativa por conjuntos de 4 vías tiene 4 líneas en cada conjunto. Un bloque dado podrá\nestar en cualquiera de las 4 líneas de su correspondiente conjunto.\n\n     En este caso para implementar la función de correspondencia se distinguen los\nsiguientes campos en una dirección dada, suponiendo 2 vías:\n\n      Tag: es el campo que identifica cuál de los posibles bloques está en cada línea. Son\nlos bits más significativos de la dirección. Tiene 9 bits de largo para el ejemplo propuesto.\n      Conjunto: son los bits que identifican al conjunto de líneas asociado con el bloque.\nEn el caso del ejemplo son 13 bits (que identificaremos con la letra d).\n      Byte o Palabra: son los bits menos significativos de la dirección e identifican al byte\no a la palabra individual dentro de la línea de cache o el bloque de memoria. Para el caso\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              15"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 16,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/19-n01-p016-tabla-01.csv",
+        "bbox": [
+          117.69999885559082,
+          98.03826904296875,
+          477.2875061035156,
+          123.05078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/19-n01-p016-visual-01.png",
+        "bbox": [
+          80.80000305175781,
+          161.05075073242188,
+          514.5,
+          496.2507629394531
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/19-n01-p016-visual-02.png",
+        "bbox": [
+          119.4000015258789,
+          500.25079345703125,
+          486.6499938964844,
+          841.8897705078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/19-n01-p016-visual-03.png",
+        "bbox": [
+          117.3499984741211,
+          97.6507568359375,
+          477.95001220703125,
+          123.05078125
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p016-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nson 2 bits (en general w bits).\n\n               TAG                  CONJUNTO           BYTE\n         23                    15 14                               2  1  0\n\n       El esquema de funcionamiento de la memoria caché en este caso es:\n\n\n\n\n\n     Y el ejemplo con datos queda:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              16"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 17,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p017-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n\n     En este tipo de función de correspondencia, con los bits d selecciono el conjunto de\nlíneas donde podría estar almacenado  el bloque. Una vez determinado  el conjunto,\nentonces debo comparar al unísono todos los tags almacenados en ese conjunto de líneas\ncon los bits de tag de la dirección (se hace por una memoria asociativa o por un circuito de\ncomparación múltiple). Si hay coincidencia hay un hit y se lee desde la memoria cache.\n\n\n       19.6.6 Algoritmos de Sustitución\n\n      Cuando ocurre un miss y es necesario leer un nuevo bloque a la memoria cache,\nserá necesario determinar qué línea ocupar, en caso que exista más de una posibilidad.\n\n      Para el caso de la función de correspondencia directa hay una sola línea posible por\nlo que este problema no existe. Pero para los casos de correspondencia totalmente\nasociativa o asociativa por conjuntos de n vías hay más de una posibilidad y se requiere\ndefinir la manera en que se determinará la selección.\n\n     Un aspecto a tener en cuenta cuando se piensa en estos algoritmos es que los\nmismos deben ser posibles de ser implementados en hardware, porque no pueden significar\nun impacto negativo en el rendimiento del sistema. Los algoritmos más utilizados son los\nsiguientes:\n\nMenos Recientemente Usado (LRU = Least Recently Used)\n\n       Este algoritmo selecciona para reemplazar, dentro de las líneas posibles, la que\ntenga el bloque que haya sido accedido hace más tiempo. Una implementación sencilla de\neste algoritmo para una memoria cache asociativa por conjuntos de 2 vías es usar un bit por\nlínea (bit de uso) que indica cuál fue la última línea que se accedió. En cada acceso a un\nconjunto se actualizan los bits de ambas líneas del conjunto.\n\nFIFO (First In First Out)\n\n     En este caso se selecciona la línea que contiene el bloque que haya sido traído\nprimero desde la memoria principal (el más antiguo), sin importar si fue accedido ni cuántas\nveces lo fue. Una manera de implementar este algoritmo en hardware es mediante un buffer\ncircular (con un puntero circular por conjunto que señala la línea a reemplazar que se\nactualiza en cada reemplazo).\n\nMenos Frecuentemente Utilizado (LFU = Least Frequently Used)\n\n       Este algoritmo utiliza la cantidad de veces que han sido accedidos los bloques de las\nlíneas  candidatas a  ser reemplazadas. Para su  implementación se pueden  utilizar\ncontadores en cada línea. Se reemplaza la línea cuyo bloque haya sido accedido menos\nveces.\n\nRandom\n\n       El algoritmo random selecciona  el bloque a reemplazar mediante una técnica\naleatoria (normalmente pseudo-aleatoria por razones de implementación).\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              17"
+  },
+  {
+    "fuente": "Material_Curso/Temario/13_Jerarquia_de_Memoria/Notas_19_Jerarquia_de_Memoria_2026_v4.5.pdf",
+    "pagina_pdf": 18,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/19-n01-p018-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n       19.6.7 Coherencia de la Cache\n\n       El problema de la coherencia de la cache es el que se genera por la necesidad de\nque el contenido de la cache y el de la memoria principal deben estar sincronizados en todo\nmomento. Cuando existen situaciones que pueden provocar la pérdida del sincronismo es\nque nos enfrentamos al problema de la coherencia.\n\n       El problema se da básicamente por tres situaciones:\n\n    DMA con Write-Through: para optimizar los intercambios de datos entre los\ndispositivos de Entrada / Salida y la memoria principal se utilizan sistemas de acceso directo\na memoria (DMA = Direct Memory Access). Estos sistemas permiten realizar transferencias\nen ambos sentidos, entre la E/S y la memoria, sin la intervención de la CPU. El problema de\nla coherencia aparece porque si bien cuando usamos política de escritura write-through la\nmemoria principal está siempre actualizada respecto a los cambios producidos por la CPU,\nsi ocurre una escritura en la memoria principal realizada por el DMA en un bloque que está\nalmacenado también en la cache, quedarán fuera de sincronismo. La forma de solucionarlo\nes invalidando la entrada del cache, de forma que el próximo acceso al bloque por parte de\nla CPU produzca un miss y entonces se forzará la lectura del bloque nuevamente hacia la\nmemoria cache. La técnica que implementa el monitoreo del sistema de memoria principal\npara determinar si hay un acceso por parte del DMA se denomina bus snooping.\n\n    DMA con Write-Back: cuando se tiene la política “write-back”, si la CPU realiza\nescrituras la cache queda expresamente des-sincronizada de la memoria principal, hasta\nque al momento de reemplazar el bloque el mismo se actualiza en memoria, como vimos.\nPor tanto en este caso el problema ocurre ya sea que el DMA quiera leer ó escribir en un\nbloque “cacheado”. La forma de resolución depende de si es una lectura del DMA (se\nnecesita detener el DMA para proceder a actualizar la memoria con el contenido de la cache\nsi es que ésta había cambiado) ó una escritura del DMA (en este caso se invalida la entrada\ndel cache y el próximo acceso al bloque por parte de la CPU producirá un miss, en forma\nanáloga al caso de write-through).\n\n      Sistemas multiprocesador: en los casos de sistemas con más de un procesador\nque comparten la misma memoria principal se dan los mismos problemas que con el DMA\n(solo que es un CPU el que lee o escribe en bloques de memoria almacenados en la cache\nde otro), los que se resuelven de la misma manera. Pero además se da uno adicional: para\nel caso de write-back se puede dar la situación que el mismo bloque de memoria esté\nsimultáneamente en más de una cache. Si un CPU actualiza el bloque en su cache, esto\nimplica que las copias del bloque que estén en las caches de otros CPUs quedarán\ndesactualizadas. La solución en este caso es más compleja, ya que no alcanza con estar\nobservando la actividad del sistema de memoria principal, es necesario tener un sistema de\nmonitoreo  cruzado  entre  todos  los  sub-sistemas de memoria cache de  todos  los\nprocesadores.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                              18"
+  }
+]
