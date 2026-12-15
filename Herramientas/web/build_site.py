@@ -28,7 +28,7 @@ RESOURCE_DIRS = {
 TOPIC_FILES = [f"T{number:02d}.md" for number in range(1, 11)]
 PROBLEM_FILES = [f"parte{number}.md" for number in range(5)]
 EXPECTED_CHAPTERS = 20
-EXPECTED_QUESTIONS = 116
+EXPECTED_QUESTIONS = 145
 EXPECTED_PROBLEMS = 6
 
 
@@ -178,7 +178,7 @@ def build_site(
         search_index.append({
             "id": question["id"],
             "type": "question",
-            "title": f"{question['topic']} · Examen {question['exam']} · Pregunta {question['question_number']}",
+            "title": f"{question['topic']} · {question['kind_label']} {question['exam']} · Pregunta {question['question_number']}",
             "text": strip_markdown(question["question_html"] + " " + question["answer_html"]),
             "href": f"#/tarjetas?q={question['id']}",
         })
