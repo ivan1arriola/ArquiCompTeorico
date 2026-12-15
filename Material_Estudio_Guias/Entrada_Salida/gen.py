@@ -41,17 +41,17 @@ AR = '<defs><marker id="%s" markerWidth="8" markerHeight="8" refX="7" refY="4" o
 
 # ---------------- SVGs ----------------
 def svg_bus():
-    s = ['<svg viewBox="0 0 640 200" class="fig">' + AR % ('b1', '#334')]
-    for x, t, c in [(40, 'CPU', '#3b6ea5'), (250, 'Memoria', '#2a8a7f'), (460, 'Controlador E/S', '#c8682a')]:
-        s.append('<rect x="%d" y="15" width="140" height="44" rx="6" fill="%s"/><text x="%d" y="42" class="in" text-anchor="middle">%s</text>' % (x, c, x + 70, t))
-        s.append('<line x1="%d" y1="59" x2="%d" y2="160" stroke="#334" stroke-width="2"/>' % (x + 70, x + 70))
-    for i, (t, c) in enumerate([('bus de direcciones', '#7a5aa8'), ('bus de datos', '#2a7a3a'), ('bus de control (Read/Write, Bus_Request/Grant, Interrupt_Request/ACK, Clock, Reset)', '#b8862b')]):
+    s = ['<svg viewBox="0 0 640 215" class="fig">' + AR % ('b1', '#334')]
+    for x, w, t, c in [(140, 120, 'CPU', '#3b6ea5'), (290, 120, 'Memoria', '#2a8a7f'), (435, 128, 'Controlador E/S', '#c8682a')]:
+        s.append('<rect x="%d" y="15" width="%d" height="44" rx="6" fill="%s"/><text x="%d" y="42" class="in" text-anchor="middle">%s</text>' % (x, w, c, x + w // 2, t))
+        s.append('<line x1="%d" y1="59" x2="%d" y2="160" stroke="#334" stroke-width="2"/>' % (x + w // 2, x + w // 2))
+    for i, (t, c) in enumerate([('bus de direcciones', '#7a5aa8'), ('bus de datos', '#2a7a3a'), ('bus de control', '#b8862b')]):
         y = 100 + i * 28
-        s.append('<line x1="20" y1="%d" x2="620" y2="%d" stroke="%s" stroke-width="7" opacity=".85"/>' % (y, y, c))
-        s.append('<text x="24" y="%d" class="ax">%s</text>' % (y - 7, t))
-    s.append('<rect x="600" y="15" width="35" height="44" rx="4" fill="#777"/><text x="617" y="41" class="in tiny" text-anchor="middle">Perif.</text>')
-    s.append('<line x1="600" y1="37" x2="602" y2="37" stroke="#334"/>')
-    s.append('<text x="530" y="192" class="ax" text-anchor="middle">El periférico cuelga del controlador, no del bus</text></svg>')
+        s.append('<line x1="128" y1="%d" x2="630" y2="%d" stroke="%s" stroke-width="7" opacity=".85"/>' % (y, y, c))
+        s.append('<text x="8" y="%d" class="ax">%s</text>' % (y + 4, t))
+    s.append('<line x1="563" y1="37" x2="577" y2="37" stroke="#334" stroke-width="2"/><rect x="577" y="15" width="55" height="44" rx="6" fill="#777"/><text x="604" y="42" class="in" text-anchor="middle">Perif.</text>')
+    s.append('<text x="135" y="188" class="ax">Control: Read/Write, Bus_Request/Grant, Interrupt_Request/ACK, Clock, Reset.</text>')
+    s.append('<text x="135" y="206" class="ax">El periférico cuelga del controlador, no del bus.</text></svg>')
     return ''.join(s)
 
 def svg_controlador():
@@ -72,7 +72,7 @@ def svg_controlador():
     return ''.join(s)
 
 def svg_timeline():
-    s = ['<svg viewBox="0 0 640 150" class="fig">']
+    s = ['<svg viewBox="0 0 640 170" class="fig">']
     def row(y, label, segs):
         s.append('<text x="5" y="%d" class="lb">%s</text>' % (y + 17, label))
         x = 120
@@ -80,9 +80,9 @@ def svg_timeline():
             s.append('<rect x="%d" y="%d" width="%d" height="26" rx="3" fill="%s"/><text x="%g" y="%d" class="in tiny" text-anchor="middle">%s</text>' % (x, y, w - 2, c, x + w / 2 - 1, y + 17, t))
             x += w
     row(20, 'Sondeo', [(52, 'consulta', '#999')] * 4 + [(60, 'lee dato', '#c8682a')] + [(52, 'consulta', '#999')] * 4)
-    row(70, 'Interrupción', [(95, 'programa', '#3b6ea5')] * 2 + [(60, 'rutina', '#c8682a')] + [(95, 'programa', '#3b6ea5')] * 3)
+    row(70, 'Interrupción', [(85, 'programa', '#3b6ea5')] * 2 + [(60, 'rutina', '#c8682a')] + [(85, 'programa', '#3b6ea5')] * 3)
     s.append('<line x1="350" y1="10" x2="350" y2="110" stroke="#b33" stroke-dasharray="4 3"/><text x="350" y="125" class="ax" text-anchor="middle" fill="#b33">llega el dato</text>')
-    s.append('<text x="120" y="145" class="ax">Con sondeo la CPU gasta ciclos aunque no haya novedad; con interrupciones solo trabaja para la E/S cuando el controlador avisa.</text></svg>')
+    s.append('<text x="120" y="145" class="ax">Con sondeo la CPU gasta ciclos aunque no haya novedad;</text><text x="120" y="161" class="ax">con interrupciones solo trabaja para la E/S cuando el controlador avisa.</text></svg>')
     return ''.join(s)
 
 def svg_or():
@@ -160,7 +160,7 @@ def svg_vector():
         s.append('<rect x="100" y="%d" width="150" height="19" fill="%s"/><text x="175" y="%d" class="in sm" text-anchor="middle" %s>%s</text>' % (y, c, y + 14, 'style="fill:#445"' if c == '#c9ccd3' else '', t))
     s.append('<line x1="252" y1="120" x2="400" y2="120" stroke="#334" stroke-width="2" marker-end="url(#b7)"/><text x="326" y="112" class="ax" text-anchor="middle">CS × 16 + IP</text>')
     s.append('<rect x="402" y="95" width="200" height="50" rx="6" fill="#2a7a3a"/><text x="502" y="117" class="in sm" text-anchor="middle">primera instrucción</text><text x="502" y="133" class="in sm" text-anchor="middle">de la rutina del tipo n</text>')
-    s.append('<text x="430" y="30" class="lb">256 entradas × 4 bytes = 1 KB</text><text x="430" y="48" class="ax">desde la dirección física 0 (00000h–003FFh)</text><text x="430" y="66" class="ax">primero el desplazamiento (IP), después el segmento (CS)</text>')
+    s.append('<text x="430" y="30" class="lb">256 entradas × 4 bytes = 1 KB</text><text x="430" y="48" class="ax">desde la dirección física 0 (00000h–003FFh)</text><text x="430" y="66" class="ax">primero el desplazamiento (IP),</text><text x="430" y="82" class="ax">después el segmento (CS)</text>')
     s.append('</svg>')
     return ''.join(s)
 
@@ -173,7 +173,7 @@ def svg_stack():
     s.append('<text x="190" y="58" class="ax" text-anchor="end">SS:SP al entrar a la rutina →</text>')
     s.append('<text x="190" y="88" class="ax" text-anchor="end">SP + 2</text><text x="190" y="118" class="ax" text-anchor="end">SP + 4</text>')
     s.append('<text x="445" y="58" class="ax">↑ IRET hace POP IP</text><text x="445" y="88" class="ax">↑ POP CS</text><text x="445" y="118" class="ax">↑ POPF (vuelve el IF anterior)</text>')
-    s.append('<text x="445" y="28" class="ax" fill="#b33">sacarlos antes del IRET (POP en orden inverso)</text>')
+    s.append('<text x="445" y="28" class="ax" fill="#b33">POP en orden inverso, antes del IRET</text>')
     s.append('<text x="200" y="168" class="ax">El stack crece hacia direcciones menores: lo último apilado (IP) queda arriba.</text></svg>')
     return ''.join(s)
 
@@ -204,7 +204,7 @@ def svg_trama():
     return ''.join(s)
 
 def svg_led():
-    s = ['<svg viewBox="0 0 640 175" class="fig">' + AR % ('b9', '#334')]
+    s = ['<svg viewBox="0 0 640 188" class="fig">' + AR % ('b9', '#334')]
     s.append('<text x="10" y="14" class="ax">texto[0..191]: 32 caracteres × (5 columnas + 1 apagada)</text>')
     for i in range(48):
         c = '#c9ccd3' if i % 6 == 5 else '#3b6ea5'
@@ -219,7 +219,7 @@ def svg_led():
             s.append('<circle cx="%g" cy="%g" r="2.6" fill="%s"/>' % (92 + cc * 11.7, 86 + r * 7.5, '#ffb000' if on and cc == 13 else '#3a4252'))
     s.append('<rect x="%g" y="80" width="10" height="64" fill="none" stroke="#ffb000" stroke-width="1.5"/>' % (87 + 13 * 11.7))
     s.append('<text x="320" y="162" class="ax" text-anchor="middle">Cada tic (400 kHz): COLUMNA = col, LEDS = texto[(inicio + col) % 192], col = (col + 1) % 128</text>')
-    s.append('<text x="320" y="174" class="ax" text-anchor="middle">Cada 100000 tics (250 ms): inicio = (inicio + 1) % 192 → el texto corre hacia la izquierda</text></svg>')
+    s.append('<text x="320" y="179" class="ax" text-anchor="middle">Cada 100000 tics (250 ms): inicio = (inicio + 1) % 192 → el texto corre hacia la izquierda</text></svg>')
     return ''.join(s)
 
 def svg_snack():
@@ -227,7 +227,7 @@ def svg_snack():
     st = [(90, 'LIBRE', '#3b6ea5'), (320, 'COBRANDO', '#c8682a'), (550, 'ENTREGA', '#2a7a3a')]
     for x, t, c in st:
         s.append('<ellipse cx="%d" cy="85" rx="70" ry="30" fill="%s"/><text x="%d" y="90" class="in" text-anchor="middle">%s</text>' % (x, c, x, t))
-    s.append('<path d="M150,68 Q205,30 255,68" fill="none" stroke="#334" stroke-width="1.6" marker-end="url(#ba)"/><text x="205" y="38" class="ax" text-anchor="middle">confirmar: saldo = COSTO</text>')
+    s.append('<path d="M150,68 Q205,30 255,68" fill="none" stroke="#334" stroke-width="1.6" marker-end="url(#ba)"/><text x="205" y="80" class="ax" text-anchor="middle">confirmar:</text><text x="205" y="93" class="ax" text-anchor="middle">saldo = COSTO</text>')
     s.append('<path d="M255,102 Q205,140 150,102" fill="none" stroke="#334" stroke-width="1.6" marker-end="url(#ba)"/><text x="205" y="150" class="ax" text-anchor="middle">cancelar (devuelve) o 300 tics (guarda)</text>')
     s.append('<line x1="390" y1="85" x2="478" y2="85" stroke="#334" stroke-width="1.6" marker-end="url(#ba)"/><text x="434" y="76" class="ax" text-anchor="middle">moneda ≥ saldo</text>')
     s.append('<path d="M520,58 Q320,-10 120,58" fill="none" stroke="#334" stroke-width="1.6" marker-end="url(#ba)"/><text x="320" y="14" class="ax" text-anchor="middle">5 tics: CTRL_CILINDRO = 0</text>')
@@ -238,12 +238,12 @@ def svg_snack():
 def svg_balanza_fsm():
     s = ['<svg viewBox="0 0 640 140" class="fig">' + AR % ('bb', '#334') + AR % ('bc', '#b33')]
     st = ['E_STX', 'E_ESTADO', 'E_PESO', 'E_TARA', 'E_ETX']
-    xs = [60, 185, 310, 435, 560]
+    xs = [56, 183, 310, 437, 564]
     for t, x in zip(st, xs):
-        s.append('<ellipse cx="%d" cy="70" rx="52" ry="24" fill="#3b6ea5"/><text x="%d" y="75" class="in sm" text-anchor="middle">%s</text>' % (x, x, t))
+        s.append('<ellipse cx="%d" cy="70" rx="46" ry="24" fill="#3b6ea5"/><text x="%d" y="75" class="in sm" text-anchor="middle">%s</text>' % (x, x, t))
     labs = ['STX', 'cualquiera', '5 dígitos', '5 dígitos']
     for i in range(4):
-        s.append('<line x1="%d" y1="70" x2="%d" y2="70" stroke="#334" stroke-width="1.6" marker-end="url(#bb)"/><text x="%d" y="60" class="ax" text-anchor="middle">%s</text>' % (xs[i] + 52, xs[i + 1] - 54, (xs[i] + xs[i + 1]) / 2, labs[i]))
+        s.append('<line x1="%d" y1="70" x2="%d" y2="70" stroke="#334" stroke-width="1.6" marker-end="url(#bb)"/><text x="%d" y="40" class="ax" text-anchor="middle">%s</text>' % (xs[i] + 46, xs[i + 1] - 48, (xs[i] + xs[i + 1]) / 2, labs[i]))
     s.append('<path d="M560,94 Q310,150 62,96" fill="none" stroke="#334" stroke-width="1.6" marker-end="url(#bb)"/><text x="310" y="134" class="ax" text-anchor="middle">cualquier byte: si es ETX y Estado sin error → mostrar; siempre vuelve a E_STX</text>')
     s.append('<path d="M60,46 Q60,10 90,40" fill="none" stroke="#b33" stroke-width="1.4" marker-end="url(#bc)"/><text x="100" y="20" class="ax" fill="#b33">otro byte: se ignora</text>')
     s.append('<text x="372" y="20" class="ax" fill="#b33">byte que no es dígito ASCII → descartar (E_STX)</text></svg>')
