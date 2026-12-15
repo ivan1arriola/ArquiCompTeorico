@@ -11,6 +11,7 @@ on:
       - 'Material_Estudio_Problemas/**'
       - 'Herramientas/web/**'
       - 'sitio/**'
+      - 'Material_Estudio_Guias/Entrada_Salida/**'
       - '.github/workflows/site.yml'
   workflow_dispatch:
 
@@ -27,12 +28,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Checkout V7 book source until PR #4 is merged
-        if: github.ref != 'refs/heads/main'
-        uses: actions/checkout@v4
-        with:
-          ref: estudio/v7-capitulos-15-16
-          path: .v7-source
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -51,8 +46,7 @@ jobs:
         run: npm test --prefix sitio
       - name: Build static site
         env:
-          ARQUI_BOOK_ROOT: ${{ github.ref == 'refs/heads/main' && '.' || '.v7-source' }}
-          ARQUI_BOOK_REF: ${{ github.ref == 'refs/heads/main' && 'main' || 'estudio/v7-capitulos-15-16' }}
+          ARQUI_BOOK_ROOT: .
           ARQUI_SOURCE_REF: main
         run: python Herramientas/web/build_site.py
       - name: Upload GitHub Pages artifact
