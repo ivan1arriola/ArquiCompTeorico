@@ -1,0 +1,165 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binario natural, complemento a 1 y 2, desplazamiento</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:920px;margin:0 auto;padding:16px;line-height:1.55;color:#1b2430;background:#fafbfc;font-size:17px}
+h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem;border-bottom:2px solid #d5dde8;padding-bottom:4px}h3{font-size:1.05rem;margin:1.1rem 0 .3rem}
+a{color:#2455a4}.card{background:#fff;border:1px solid #d5dde8;border-radius:10px;padding:12px 14px;margin:10px 0}
+table{border-collapse:collapse;margin:8px 0;max-width:100%;display:block;overflow-x:auto}th,td{border:1px solid #cdd6e2;padding:4px 9px;text-align:left}th{background:#eef3fa}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef3fa;padding:1px 5px;border-radius:4px;font-size:.93em}
+.key{background:#fff7dd;border-left:4px solid #d9a400;padding:8px 12px;border-radius:6px;margin:10px 0}
+.warn{background:#ffe9e9;border-left:4px solid #c0392b;padding:8px 12px;border-radius:6px;margin:10px 0}
+.q{background:#eaf3ff;border-left:4px solid #2455a4;padding:8px 12px;border-radius:6px;margin:10px 0}
+pre{background:#10202f;color:#e8f0f8;padding:10px;border-radius:8px;overflow-x:auto;font-size:.85rem;line-height:1.4}
+input[type=text],select{font-size:1rem;padding:5px 8px;border:2px solid #9fb2cc;border-radius:6px;font-family:ui-monospace,monospace;max-width:100%}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{padding:6px 12px;border:2px solid #9fb2cc;border-radius:8px;background:#fff;cursor:pointer}.tabs button.on{background:#2455a4;color:#fff;border-color:#2455a4}
+.out{margin-top:8px}.res{font-weight:600}.bad{color:#b32d2d;font-weight:600}.mono{font-family:ui-monospace,monospace}
+nav.toc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}nav.toc a{background:#eef3fa;border-radius:6px;padding:3px 8px;text-decoration:none;font-size:.9rem}
+</style></head><body>
+<a href="../../">← Inicio del sitio</a>
+<h1>Binario natural, valor absoluto y signo, complemento a 1 y 2, desplazamiento</h1>
+<p>Nota 03, secciones 3.4 y 3.5. Capítulo para resolver <b>todas las preguntas del banco</b> sobre estas representaciones (tabla de la sección 0), con calculadoras que muestran los acarreos y las banderas.</p>
+<nav class="toc"><a href="#s0">0 Qué cae</a><a href="#s1">1 Resumen</a><a href="#s2">2 Natural</a><a href="#s3">3 Signo y Ca1</a><a href="#s4">4 Desplazamiento</a><a href="#s5">5 Ca2</a><a href="#s6">6 Overflow</a><a href="#s7">7 Tabla 4 bits</a><a href="#calc">8 Calculadoras</a><a href="#ej">9 Resueltos</a><a href="#rom">10 ROM</a><a href="#err">11 Alertas</a></nav>
+
+<h2 id="s0">0. Qué cae: cada pregunta del banco y dónde se responde</h2>
+<table><tr><th>Examen</th><th>Pide</th><th>Sección</th></tr>
+<tr><td>17/02/2012 P1</td><td>−6 y −8 en signo, Ca1, Ca2 y desplazamiento (4 bits, d = 7)</td><td>1, 7, 9</td></tr>
+<tr><td>16/02/2017 P2</td><td>Valores de AL y BL que dan las 4 combinaciones de Carry y Overflow (ADD, 8086)</td><td>6, 9</td></tr>
+<tr><td>12/2017 P4</td><td>Reordenar 0x7744 + 0x5499 + 0x88BD + 0x9879 (Ca2, 16 bits) para que no haya overflow</td><td>6, 9</td></tr>
+<tr><td>20/12/2018 P3</td><td>Codificar −45,128 con entero en desplazamiento (8 bits) y fracción en natural (4 bits)</td><td>4, 9</td></tr>
+<tr><td>19/12/2023 P1</td><td>Sumar dos tiras de 16 bits como natural y como Ca2; ¿representable?</td><td>2, 6, 9</td></tr>
+<tr><td>12/2024 P3</td><td>Rango, cero, menor y mayor en Ca1, Ca2 y desplazamiento (n bits)</td><td>1, 9</td></tr>
+<tr><td>21/07/2023 P2</td><td>ALU: suma y resta en Ca2, banderas Z, N, V</td><td>5, 6</td></tr>
+<tr><td>26/07/2021 P2, 22/07/2022 P1, 23/07/2025 P1, 02/2021 E6</td><td>ROM que convierte u opera entre representaciones (cargarROM en C)</td><td>10</td></tr>
+<tr><td>12/2022 P1 (flotante)</td><td>El exponente en desplazamiento conserva el orden</td><td>4</td></tr></table>
+
+<h2 id="s1">1. Resumen comparativo (n bits)</h2>
+<table><tr><th></th><th>Natural</th><th>Valor abs. y signo</th><th>Ca1</th><th>Ca2</th><th>Desplazamiento (d = 2<sup>n−1</sup>)</th></tr>
+<tr><th>Rango</th><td>0 … 2<sup>n</sup>−1</td><td>−(2<sup>n−1</sup>−1) … 2<sup>n−1</sup>−1</td><td>−(2<sup>n−1</sup>−1) … 2<sup>n−1</sup>−1</td><td>−2<sup>n−1</sup> … 2<sup>n−1</sup>−1</td><td>−d … 2<sup>n</sup>−1−d (con d=2<sup>n−1</sup>: −2<sup>n−1</sup> … 2<sup>n−1</sup>−1)</td></tr>
+<tr><th>Cero</th><td>0…0</td><td>dos: 00…0 y 10…0</td><td>dos: 00…0 y 11…1</td><td>uno: 00…0</td><td>uno: 10…0</td></tr>
+<tr><th>Menor</th><td>00…0</td><td>11…1</td><td>10…0</td><td>10…0</td><td>00…0</td></tr>
+<tr><th>Mayor</th><td>11…1</td><td>01…1</td><td>01…1</td><td>01…1</td><td>11…1</td></tr>
+<tr><th>Negativo</th><td>no hay</td><td>bit más sig. = 1</td><td>bit más sig. = 1</td><td>bit más sig. = 1</td><td>código &lt; d (bit más sig. = 0)</td></tr>
+<tr><th>Orden de los códigos</th><td>conserva</td><td>no</td><td>no</td><td>no (depende de los signos)</td><td><b>conserva</b></td></tr>
+<tr><th>Suma</th><td>suma normal, carry = overflow</td><td>depende de los signos</td><td>suma con acarreo final circular</td><td><b>suma normal</b>, overflow ≠ carry</td><td>complicada</td></tr></table>
+<div class="key">Tiras de n bits hay 2<sup>n</sup>. Con signo y Ca1 se desperdicia una por el doble cero (por eso un número menos); Ca2 y desplazamiento usan todas.</div>
+
+<h2 id="s2">2. Binario natural (entero sin signo)</h2>
+<p>Es el valor en base 2 con n bits fijos: <b>0 ≤ N ≤ 2<sup>n</sup>−1</b> (8 bits: 0…255; 16: 0…65535). Se usa para contadores, direcciones y punteros.</p>
+<ul><li><b>Pasar a binario:</b> dividir entre 2 y leer los restos de abajo hacia arriba (parte entera); multiplicar la fracción por 2 y leer las partes enteras (parte fraccional).</li>
+<li><b>Suma:</b> la de siempre, con acarreos. Si el <b>carry final es 1</b>, el resultado no entra: hubo overflow (la Nota: 25 + 234 = 259 → 00000011 con carry 1, incorrecto).</li>
+<li><b>Resta A − B:</b> A + (not B) + 1; carry = 1 significa que no hubo préstamo (A ≥ B).</li>
+<li><b>Extender a más bits:</b> se agregan ceros a la izquierda.</li></ul>
+<p>Ejemplo 19/12/2023 a) 1010 1101 0110 1101 + 0110 1111 0000 1100 = 1 0001 1100 0111 1001: 17 bits (carry 1) → <b>no es representable</b> como natural de 16 bits.</p>
+
+<h2 id="s3">3. Valor absoluto y signo, y complemento a 1</h2>
+<h3>Valor absoluto y signo (VAS)</h3>
+<p>Bit más significativo = signo (1 = negativo), el resto el valor absoluto. 6 = 0110, −6 = 1110. Rango −(2<sup>n−1</sup>−1)…2<sup>n−1</sup>−1; dos ceros (0000 y 1000). Las operaciones hay que interpretarlas según los signos.</p>
+<h3>Complemento a 1 (Ca1)</h3>
+<p>Positivos igual que en binario; <b>negativo = valor absoluto negado bit a bit</b>. 5 = 0000 0101, −5 = 1111 1010. Mismo rango que VAS; dos ceros (0000 y 1111). El orden de los códigos no coincide con el de los números. Para negar un Ca1: invertir todos los bits. Para pasar a Ca2 un negativo en Ca1: sumar 1.</p>
+
+<h2 id="s4">4. Desplazamiento (exceso)</h2>
+<div class="q"><b>Codificar:</b> código = N + d (con n bits). <b>Decodificar:</b> N = código − d. Normalmente d = 2<sup>n−1</sup> o 2<sup>n−1</sup>−1 (en el exponente de IEEE: 127 y 15). Con d el rango es <b>−d … 2<sup>n</sup>−1−d</b>.</div>
+<ul><li>Ejemplo n = 4, d = 8: −8 → 0000, −1 → 0111, 0 → 1000, 7 → 1111.</li>
+<li><b>Propiedad clave:</b> los códigos conservan el orden de los números (como binario natural). Por eso se usa en el exponente de punto flotante y las comparaciones sirven. Un solo cero (código = d).</li>
+<li>Inconveniente: las operaciones son más complejas (hay que restar y sumar d).</li>
+<li><b>Opuesto en desplazamiento:</b> −N tiene código 2d − código(N) = d − (código − d).</li></ul>
+<p><b>20/12/2018 P3:</b> −45,128 con entero en desplazamiento de 8 bits (d = 128) y fracción en binario natural de 4 bits. Entero: −45 + 128 = 83 = 01010011. Fracción 0,128: ×2 = 0,256 → 0; ×2 = 0,512 → 0; ×2 = 1,024 → 1; ×2 = 0,048 → 0, entonces 0010 (se corta a 4 bits). Código: <code>01010011 0010</code>.</p>
+
+<h2 id="s5">5. Complemento a 2 (Ca2)</h2>
+<div class="q"><b>Positivo:</b> igual que en binario. <b>Negativo:</b> invertir todos los bits del valor absoluto y sumar 1 (−70 = not 01000110 + 1 = 10111001 + 1 = <b>10111010</b>). Equivale a código = 2<sup>n</sup> − |N|. Atajo: copiar los bits desde la derecha hasta el primer 1 inclusive, e invertir el resto.</div>
+<ul><li>Rango −2<sup>n−1</sup> … 2<sup>n−1</sup>−1, un solo cero, el menor (10…0) no tiene opuesto.</li>
+<li><b>Decodificar:</b> si el MSB es 0, es el binario; si es 1, N = código − 2<sup>n</sup> (o invertir, sumar 1 y poner −).</li>
+<li><b>Mantiene la suma:</b> se suma con el mismo circuito que para naturales, sin mirar signos. <b>Resta:</b> A − B = A + not B + 1.</li>
+<li><b>Extender a más bits:</b> copiar el bit de signo a la izquierda (extensión de signo).</li>
+<li><b>No mantiene el orden:</b> comparar depende de los signos. Con signos iguales se comparan como naturales; con signos distintos, el que tiene MSB 0 es mayor.</li>
+<li>Multiplicación: la representación la mantiene módulo 2<sup>n</sup>, pero el resultado se calcula en 2n bits y entonces la propiedad se pierde (Nota 03).</li>
+<li>Por qué funciona: el código es el resto de dividir N entre 2<sup>n</sup>; la aritmética modular conserva la suma.</li></ul>
+
+<h2 id="s6">6. Overflow, carry y banderas</h2>
+<table><tr><th></th><th>Natural</th><th>Complemento a 2</th></tr>
+<tr><th>Hay overflow cuando</th><td><b>Carry final = 1</b></td><td>los dos sumandos tienen el <b>mismo signo</b> y el resultado el <b>signo opuesto</b></td></tr>
+<tr><th>En acarreos</th><td>c<sub>n</sub> = 1</td><td><b>V = c<sub>n</sub> ⊕ c<sub>n−1</sub></b> (acarreo que sale del bit más significativo distinto del que entra)</td></tr></table>
+<ul><li><b>Positivo + negativo nunca desborda</b> (el resultado queda entre los dos). Positivo + positivo y negativo + negativo sí pueden.</li>
+<li>Banderas de la ALU: <b>Z</b> (resultado cero), <b>N</b> (MSB del resultado), <b>C</b> (carry), <b>V</b> (overflow con signo).</li>
+<li>Ejemplos de la Nota (8 bits): 25 + 74 = 99, sin overflow. 25 + (−22) = 3: carry 1 pero <b>sin overflow</b> (Ca2). 25 + 114 = 139 → 10001011 = −117: overflow. −120 + (−22) = −142 → 01110010 = 114: overflow, carry 1.</li></ul>
+<h3>Reordenar una suma para evitar overflow (12/2017 P4)</h3>
+<p>Mirar el signo de los operandos <b>y de los resultados intermedios</b>: sumar siempre uno de signo opuesto al acumulado. 0x7744 y 0x5499 son positivos; 0x88BD y 0x9879 negativos. 0x7744 + 0x88BD = 0x0001 (positivo) → sigue un negativo: + 0x9879 = 0x987A (negativo) → sigue un positivo: + 0x5499 = <b>0xED13</b> (= −4845). El orden original ya desborda en 0x7744 + 0x5499 = 0xCBDD (positivo + positivo dio negativo).</p>
+<h3>Las cuatro combinaciones de C y V (16/02/2017 P2, ADD AL, BL)</h3>
+<table><tr><th>AL</th><th>BL</th><th>C</th><th>V</th><th>Por qué</th></tr>
+<tr><td>0x00</td><td>0x00</td><td>0</td><td>0</td><td>0 + 0</td></tr>
+<tr><td>0xFF</td><td>0x01</td><td>1</td><td>0</td><td>sin signo 255 + 1 desborda; con signo −1 + 1 = 0</td></tr>
+<tr><td>0x40</td><td>0x40</td><td>0</td><td>1</td><td>con signo 64 + 64 = 128 no entra</td></tr>
+<tr><td>0x80</td><td>0x80</td><td>1</td><td>1</td><td>−128 + (−128) desborda con y sin signo</td></tr></table>
+<p><b>Carry = desborde sin signo; Overflow = desborde con signo.</b></p>
+
+<h2 id="s7">7. Tabla completa de 4 bits (se genera con los mismos algoritmos)</h2>
+<div id="tab4"></div>
+
+<h2 id="calc">8. Calculadoras</h2>
+<div class="card">
+<p>Bits n: <input id="n" type="text" size="3" value="4"> &nbsp; d (desplazamiento): <input id="d" type="text" size="8" placeholder="2^(n−1)"> <small>(vacío = 2<sup>n−1</sup>)</small></p>
+<div class="tabs" id="tabs"></div><div id="pane"></div></div>
+
+<h2 id="ej">9. Ejercicios del banco resueltos</h2>
+<div class="card"><h3>17/02/2012 P1: −6 y −8 en 4 bits (d = 7)</h3>
+<table><tr><th>Representación</th><th>−6</th><th>−8</th></tr>
+<tr><td>Signo y valor absoluto</td><td>1110</td><td>no (rango −7…7)</td></tr>
+<tr><td>Complemento a 1</td><td>1001</td><td>no (rango −7…7)</td></tr>
+<tr><td>Complemento a 2</td><td>1010</td><td>1000</td></tr>
+<tr><td>Desplazamiento d = 7</td><td>−6 + 7 = 0001</td><td>no (el menor es −d = −7)</td></tr></table>
+<h3>12/2024 P3: rango, cero, menor y mayor (n bits)</h3>
+<p>Ver la tabla de la sección 1 (columnas Ca1, Ca2 y desplazamiento con d = 2<sup>n−1</sup>): Ca1 −(2<sup>n−1</sup>−1)…2<sup>n−1</sup>−1, dos ceros, menor 10…0, mayor 01…1; Ca2 −2<sup>n−1</sup>…2<sup>n−1</sup>−1, un cero 0…0, menor 10…0, mayor 01…1; desplazamiento −2<sup>n−1</sup>…2<sup>n−1</sup>−1, cero 10…0, menor 00…0, mayor 11…1.</p>
+<h3>19/12/2023 P1: sumar 1010 1101 0110 1101 + 0110 1111 0000 1100 (16 bits)</h3>
+<p>a) Natural: la suma da 1 1100 0111 1001 con carry: 17 bits, <b>no representable</b> (44397 + 28428 = 72825 &gt; 65535). b) Ca2: el primero es negativo (MSB 1, vale −21139) y el segundo positivo (28428). Negativo + positivo <b>nunca desborda</b>: 0x1C79 = 7289, <b>representable</b> (el carry 1 final no importa).</p>
+<h3>21/07/2023 P2: ALU</h3>
+<p>Componentes de la CPU: unidad de control, banco de registros, ALU. La ALU es un circuito combinatorio con entradas A, B (N bits) y código de operación, y salidas el resultado y banderas Z, N, V, P. Operaciones: suma y resta en Ca2, AND, OR, XOR, NOT, desplazamientos.</p></div>
+
+<h2 id="rom">10. ROM que convierte entre representaciones (cargarROM en C)</h2>
+<p>Patrón: la dirección i trae los operandos; se decodifican a enteros de C (en Ca2 con <code>int</code>), se calcula y se vuelve a codificar. Opuestos en n bits (23/07/2025 P1, entrada de 2 bits de modo + 14 bits):</p>
+<pre>short desp = 1&lt;&lt;13;
+for (int i = 0; i &lt; 65536; i++) {
+  short num = i &amp; 0x3FFF;  unsigned char rep = i &gt;&gt; 14;
+  switch (rep) {
+    case 0: ROM[i] = (num + 0x2000) &amp; 0x3FFF; break; // signo: invertir el bit de signo
+    case 1: ROM[i] = (~num) &amp; 0x3FFF;          break; // Ca1: negar bit a bit
+    case 2: ROM[i] = (-num) &amp; 0x3FFF;          break; // Ca2: not + 1
+    case 3: ROM[i] = (desp - (num - desp)) &amp; 0x3FFF; break; // des: 2d - codigo
+  }
+}</pre>
+<p>Tamaño: 2<sup>16</sup> × 14 bits = 112 KB. <b>Errata oficial:</b> en el caso 3 falta enmascarar la salida; además dice “64K x 64” donde corresponde 64K × 14.</p>
+<div class="warn">El opuesto del menor Ca2 (10…0) y del código 0…0 en desplazamiento no es representable (el resultado vuelve al mismo patrón o desborda). Hay que aclararlo.</div>
+<p><b>Comparador (26/07/2021 P2):</b> A en VAS, B en Ca1, salida el mayor en Ca2 de 8 bits: ROM de 2<sup>16</sup> × 8. Se pasa cada operando a <code>int</code>: VAS negativo → −(op &amp; 0x7F); Ca1 negativo → −((~op) &amp; 0xFF) (o op + 1 en Ca2); se compara y se escribe el mayor en 8 bits. <b>Cuidado:</b> con <code>char</code> con signo, <code>op &gt;&gt; 7</code> da −1 y no 1: usar <code>(op &gt;&gt; 7) &amp; 1</code>.</p>
+<p><b>ALU en ROM (22/07/2022 P1 b):</b> operandos a, b de 8 bits (<code>char</code>); suma Ca2: <code>res = a + b</code> y overflow = (a y b del mismo signo) y (res del signo opuesto), o res fuera de [−128, 127] calculado con <code>int</code>; Z = (res == 0); salida = <code>res&lt;&lt;2 | v&lt;&lt;1 | z</code>.</p>
+<p><b>|x| en BCD (02/2021 E6):</b> la entrada es Ca2 de 16 bits (−32768…32767), 2<sup>16</sup> entradas × 20 bits (5 dígitos BCD, máximo 32768): ROM 64K × 20 = 160 KB. Código: <code>abs = i &lt; 32768 ? i : 65536 − i</code>, extraer dígitos con % 10 y / 10 de a 4 bits. <b>Errata:</b> el primer código oficial itera <code>i &lt; 32767</code> y se pierde el 32767.</p>
+
+<h2 id="err">11. Alertas y convenciones</h2>
+<ul><li>Para el desplazamiento de exponente se usa d = 2<sup>e−1</sup>−1 (127), pero en el ejercicio 17/02/2012 se pide d = 7 con 4 bits: el rango es −7…8.</li>
+<li>El carry no indica overflow en Ca2: 25 + (−22) da carry 1 y no hay overflow.</li>
+<li>VAS y Ca1 tienen <b>dos ceros</b>; Ca2 y desplazamiento uno solo.</li>
+<li>Para saber el signo en desplazamiento no se mira el MSB como en Ca2: negativo si código &lt; d (con d = 2<sup>n−1</sup> el MSB es 0, al revés que Ca2).</li></ul>
+<p>Fuentes: Notas de Teórico 03 (3.4, 3.5), exámenes del banco (soluciones oficiales). Las calculadoras se verificaron con los ejemplos oficiales (−6 en 4 bits, suma 12/2017 y las 4 combinaciones C/V).</p>
+
+<script src="rep.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const N_=()=>{const n=parseInt($('n').value);if(!(n>=2&&n<=32))throw new Error('n entre 2 y 32.');return n};
+const D_=n=>$('d').value.trim()?BigInt($('d').value):(1n<<BigInt(n-1));
+const REPS=['nat','vas','c1','c2','des'];
+function parseNum(s){s=s.trim().replace(',','.');if(!/^[+-]?\d+$/.test(s))throw new Error('Ingresá un entero decimal.');return BigInt(s)}
+function parseBits(s,n){s=s.replace(/\s+/g,'');if(/^0x[0-9a-f]+$/i.test(s))return BigInt(s)&mask(n);if(!/^[01]+$/.test(s))throw new Error('Ingresá bits (0/1) o 0xHEX.');return BigInt('0b'+s)&mask(n)}
+// tabla 4 bits
+(function(){let h='<table><tr><th>Código</th><th>Natural</th><th>VAS</th><th>Ca1</th><th>Ca2</th><th>Desp. d=8</th></tr>';for(let c=0n;c<16n;c++){h+=`<tr><td class="mono">${bs(c,4)}</td>`+REPS.map(r=>`<td>${dec(r,c,4,8n)}</td>`).join('')+'</tr>'}$('tab4').innerHTML=h+'</table><p>Se ve el orden: sólo natural y desplazamiento crecen con el código; Ca2 salta de 7 a −8; VAS y Ca1 tienen −0.</p>'})();
+const TABS={
+conv:{n:'Decimal → código',h:'<input id="a" type="text" size="10" value="-6"> <button onclick="run()">Calcular</button>',f(){const n=N_(),d=D_(n),x=parseNum($('a').value);let h='<table><tr><th>Representación</th><th>Rango</th><th>Código</th></tr>';for(const r of REPS){const[lo,hi]=range(r,n,d),e=enc(r,x,n,d);h+=`<tr><td>${REPN[r]}</td><td>${lo} … ${hi}</td><td class="mono">${e===null?'<span class="bad">no representable</span>':bs(e,n)}</td></tr>`}return h+'</table>'}},
+decode:{n:'Código → decimal',h:'<input id="a" type="text" size="20" value="1010"> <button onclick="run()">Calcular</button>',f(){const n=N_(),d=D_(n),b=parseBits($('a').value,n);let h=`<p>Tira de ${n} bits: <b class="mono">${bs(b,n)}</b></p><table><tr><th>Interpretada como</th><th>Valor</th></tr>`;for(const r of REPS)h+=`<tr><td>${REPN[r]}</td><td>${dec(r,b,n,d)}</td></tr>`;return h+'</table>'}},
+sum:{n:'Sumar / restar',h:'<input id="a" type="text" size="14" value="0x7744"> <select id="op"><option value="+">+</option><option value="-">−</option></select> <input id="b" type="text" size="14" value="0x5499"> <button onclick="run()">Calcular</button> <small>(bits o 0xHEX; con n = 16)</small>',f(){const n=N_();const a=parseBits($('a').value,n);let b=parseBits($('b').value,n);const sub=$('op').value==='-';let cin=0n,bb=b;if(sub){bb=(~b)&mask(n);cin=1n}
+ const r=addn(a,bb,n,cin);const cs=carries(a,bb+0n,n);
+ return `<p class="mono">${bs(a,n)}<br>${sub?'+ not('+bs(b,n)+') + 1 =':'+ '+bs(b,n)}<br>= ${bs(r.r,n)}</p><p>Como <b>natural</b>: ${dec('nat',a,n)} ${sub?'−':'+'} ${dec('nat',b,n)} = ${dec('nat',r.r,n)} ${sub?(r.C?'(sin préstamo)':'(hubo préstamo: A &lt; B)'):(r.C?'<span class="bad">overflow (carry = 1)</span>':'sin overflow')}</p><p>Como <b>Ca2</b>: ${dec('c2',a,n)} ${sub?'−':'+'} ${dec('c2',b,n)} = ${dec('c2',r.r,n)} ${r.V?'<span class="bad">overflow (c<sub>n</sub> ≠ c<sub>n−1</sub>)</span>':'sin overflow'}</p><p class="res">Banderas: C = ${r.C} &nbsp; V = ${r.V} &nbsp; N = ${r.N} &nbsp; Z = ${r.Z}</p><p>Acarreo que sale de cada bit (de izquierda a derecha; el primero es el carry final): <span class="mono">${cs}</span>. Entra al bit más significativo c<sub>n−1</sub> = ${r.Cin} y sale c<sub>n</sub> = ${r.C}.</p>`}},
+neg:{n:'Opuesto',h:'<input id="a" type="text" size="10" value="6"> <button onclick="run()">Calcular</button>',f(){const n=N_(),d=D_(n),x=parseNum($('a').value);let h=`<table><tr><th>Representación</th><th>${x}</th><th>${-x}</th><th>Cómo</th></tr>`;const how={nat:'no tiene negativos',vas:'cambiar el bit de signo',c1:'invertir todos los bits',c2:'invertir y sumar 1',des:'2d − código'};for(const r of REPS){const e1=enc(r,x,n,d),e2=enc(r,-x,n,d);h+=`<tr><td>${REPN[r]}</td><td class="mono">${e1===null?'—':bs(e1,n)}</td><td class="mono">${e2===null?'—':bs(e2,n)}</td><td>${how[r]}</td></tr>`}return h+'</table>'}},
+ext:{n:'Extender bits',h:'<input id="a" type="text" size="14" value="1010"> a <input id="m" type="text" size="3" value="8"> bits <button onclick="run()">Calcular</button>',f(){const n=parseInt($('a').value.replace(/\s/g,'').length);const b=BigInt('0b'+$('a').value.replace(/\s/g,''));const m=parseInt($('m').value);if(!(m>n))throw new Error('m debe ser mayor que la cantidad de bits.');const s=(b>>BigInt(n-1))&1n;const c2=s?b|(mask(m)^mask(n)):b;const des=b+(1n<<BigInt(m-1))-(1n<<BigInt(n-1));return `<p>Original (${n} bits): <b class="mono">${bs(b,n)}</b></p><p>Natural (ceros a la izquierda): <b class="mono">${bs(b,m)}</b></p><p>Ca2 (copiar el signo): <b class="mono">${bs(c2,m)}</b> = ${dec('c2',c2,m,0n)}</p><p>Ca1 igual que Ca2 (copiar el signo): <b class="mono">${bs(c2,m)}</b></p><p>Valor y signo (el signo se mueve al nuevo MSB): <b class="mono">${bs((s<<BigInt(m-1))|(b&mask(n-1)),m)}</b></p>`}}};
+let cur='conv';
+function tabs(){$('tabs').innerHTML='';Object.keys(TABS).forEach(k=>{const b=document.createElement('button');b.textContent=TABS[k].n;b.className=k===cur?'on':'';b.onclick=()=>{cur=k;tabs();pane()};$('tabs').appendChild(b)})}
+function pane(){$('pane').innerHTML='<p>'+TABS[cur].h+'</p><div class="out" id="out"></div>';document.querySelectorAll('#pane input').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')run()});run()}
+function run(){try{$('out').innerHTML=TABS[cur].f()}catch(e){$('out').innerHTML='<span class="bad">'+e.message+'</span>'}}
+$('n').oninput=run;$('d').oninput=run;tabs();pane();
+</script></body></html>
