@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - web/arqui-site
   pull_request:
     paths:
       - 'Material_Estudio_Libro/**'
@@ -19,7 +18,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: github-pages
+  group: site-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
