@@ -1,0 +1,397 @@
+// Libro interactivo de E/S e interrupciones: simulador de stack 8086 y otras visualizaciones.
+(function () {
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s);
+const el = (tag, attrs, html) => { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html !== undefined) e.innerHTML = html; return e; };
+const hex = (v, d) => (v >>> 0).toString(16).toUpperCase().padStart(d || 4, '0');
+const H = v => hex(v, 4) + 'h';
+
+// ====================== Mini 8086 ======================
+const R16 = ['AX', 'BX', 'CX', 'DX', 'SI', 'DI', 'BP', 'SP', 'CS', 'DS', 'ES', 'SS', 'IP'];
+const R8 = { AL: ['AX', 0], AH: ['AX', 8], BL: ['BX', 0], BH: ['BX', 8], CL: ['CX', 0], CH: ['CX', 8], DL: ['DX', 0], DH: ['DX', 8] };
+const FBITS = { CF: 0, PF: 2, AF: 4, ZF: 6, SF: 7, TF: 8, IF: 9, DF: 10, OF: 11 };
+
+function newState(init) {
+  const s = { r: {}, f: { CF: 0, PF: 0, AF: 0, ZF: 0, SF: 0, TF: 0, IF: 1, DF: 0, OF: 0 }, mem: {}, ports: Object.assign({}, init.ports || {}), out: [], note: '' };
+  R16.forEach(k => s.r[k] = 0);
+  for (const k in (init.regs || {})) s.r[k] = init.regs[k];
+  if (init.flags !== undefined) setFlags(s, init.flags);
+  for (const a in (init.mem || {})) wr16(s, parseInt(a, 16), init.mem[a]);
+  return s;
+}
+function flagsWord(s) { let w = 0x0002; for (const k in FBITS) if (s.f[k]) w |= 1 << FBITS[k]; return w; }
+function setFlags(s, w) { for (const k in FBITS) s.f[k] = (w >> FBITS[k]) & 1; }
+function phys(seg, off) { return ((seg << 4) + (off & 0xFFFF)) & 0xFFFFF; }
+function rd8(s, a) { return s.mem[a] === undefined ? null : s.mem[a]; }
+function wr16(s, a, v) { s.mem[a] = v & 0xFF; s.mem[a + 1] = (v >> 8) & 0xFF; }
+function rd16(s, a) { const l = rd8(s, a), h = rd8(s, a + 1); return (l === null || h === null) ? null : (h << 8) | l; }
+function push(s, v) { s.r.SP = (s.r.SP - 2) & 0xFFFF; wr16(s, phys(s.r.SS, s.r.SP), v); }
+function pop(s) { const v = rd16(s, phys(s.r.SS, s.r.SP)); s.r.SP = (s.r.SP + 2) & 0xFFFF; return v === null ? 0 : v; }
+function getR(s, n) { if (R8[n]) { const [b, sh] = R8[n]; return (s.r[b] >> sh) & 0xFF; } return s.r[n]; }
+function setR(s, n, v) { if (R8[n]) { const [b, sh] = R8[n]; s.r[b] = (s.r[b] & ~(0xFF << sh) | ((v & 0xFF) << sh)) & 0xFFFF; } else s.r[n] = v & 0xFFFF; }
+function isReg(n) { return R16.includes(n) || !!R8[n]; }
+function width(n) { return R8[n] ? 8 : 16; }
+function num(t) { t = t.trim(); if (/^[0-9][0-9A-F]*h$/i.test(t)) return parseInt(t.slice(0, -1), 16); if (/^0x/i.test(t)) return parseInt(t, 16); return parseInt(t, 10); }
+function val(s, t) { t = t.trim(); return isReg(t.toUpperCase()) ? getR(s, t.toUpperCase()) : num(t); }
+function szp(s, v, w) { const m = w === 8 ? 0xFF : 0xFFFF; v &= m; s.f.ZF = v === 0 ? 1 : 0; s.f.SF = (v >> (w - 1)) & 1; let p = 0, x = v & 0xFF; while (x) { p ^= x & 1; x >>= 1; } s.f.PF = p ? 0 : 1; }
+function logic(s, v, w) { szp(s, v, w); s.f.CF = 0; s.f.OF = 0; }
+function arith(s, a, b, w, sub) {
+  const m = w === 8 ? 0xFF : 0xFFFF, sg = 1 << (w - 1);
+  const r = sub ? (a - b) : (a + b);
+  s.f.CF = sub ? (a < b ? 1 : 0) : (r > m ? 1 : 0);
+  const rr = r & m;
+  s.f.OF = sub ? (((a ^ b) & (a ^ rr) & sg) ? 1 : 0) : ((~(a ^ b) & (a ^ rr) & sg) ? 1 : 0);
+  szp(s, rr, w);
+  return rr;
+}
+
+// Ejecuta una línea. Devuelve el próximo CS:IP.
+function exec(s, line) {
+  const txt = line.t.split(';')[0].trim();
+  const next = { cs: s.r.CS, ip: (line.ip + (line.sz || 2)) & 0xFFFF };
+  s.note = '';
+  if (txt.startsWith('⚡')) {                     // pedido de interrupción de hardware aceptado
+    const n = line.tipo;
+    push(s, flagsWord(s)); s.f.IF = 0; s.f.TF = 0;
+    push(s, s.r.CS); push(s, line.ret !== undefined ? line.ret : line.ip);
+    const ip = rd16(s, 4 * n), cs = rd16(s, 4 * n + 2);
+    s.note = 'Vector: IP = [' + H(4 * n) + '] = ' + H(ip) + ', CS = [' + H(4 * n + 2) + '] = ' + H(cs);
+    return { cs, ip };
+  }
+  const m = txt.match(/^(\w+)\s*(.*)$/); if (!m) return next;
+  const op = m[1].toUpperCase(); const args = m[2] ? m[2].split(',').map(x => x.trim()) : [];
+  const A = (args[0] || '').toUpperCase(), B = args[1];
+  switch (op) {
+    case 'MOV':
+      if (/WORD PTR ES:\[/i.test(args[0])) { const off = num(args[0].match(/\[(.*)\]/)[1]); wr16(s, phys(s.r.ES, off), val(s, B)); }
+      else setR(s, A, val(s, B));
+      break;
+    case 'XOR': { const r = getR(s, A) ^ val(s, B); setR(s, A, r); logic(s, r, width(A)); break; }
+    case 'AND': { const r = getR(s, A) & val(s, B); setR(s, A, r); logic(s, r, width(A)); break; }
+    case 'OR': { const r = getR(s, A) | val(s, B); setR(s, A, r); logic(s, r, width(A)); break; }
+    case 'TEST': { logic(s, getR(s, A) & val(s, B), width(A)); break; }
+    case 'NOT': setR(s, A, ~getR(s, A)); break;
+    case 'ADD': setR(s, A, arith(s, getR(s, A), val(s, B), width(A), false)); break;
+    case 'SUB': setR(s, A, arith(s, getR(s, A), val(s, B), width(A), true)); break;
+    case 'CMP': arith(s, getR(s, A), val(s, B), width(A), true); break;
+    case 'INC': { const cf = s.f.CF; setR(s, A, arith(s, getR(s, A), 1, width(A), false)); s.f.CF = cf; break; }
+    case 'DEC': { const cf = s.f.CF; setR(s, A, arith(s, getR(s, A), 1, width(A), true)); s.f.CF = cf; break; }
+    case 'PUSH': push(s, getR(s, A)); break;
+    case 'POP': setR(s, A, pop(s)); break;
+    case 'PUSHF': push(s, flagsWord(s)); break;
+    case 'POPF': setFlags(s, pop(s)); break;
+    case 'CLI': s.f.IF = 0; break;
+    case 'STI': s.f.IF = 1; break;
+    case 'IN': { const port = (args[1] || '').toUpperCase() === 'DX' ? s.r.DX : num(args[1]); const v = s.ports[port] !== undefined ? s.ports[port] : 0; setR(s, A, v); s.note = 'El controlador entrega ' + hex(v, width(A) / 4) + 'h desde el puerto ' + H(port); break; }
+    case 'OUT': { const port = A === 'DX' ? s.r.DX : num(args[0]); const v = getR(s, B.toUpperCase()); s.out.push([port, v]); s.note = 'Se escribe ' + hex(v, B.length === 2 && B.toUpperCase()[1] === 'L' ? 2 : 4) + 'h en el puerto ' + H(port); break; }
+    case 'CALL': push(s, next.ip); return { cs: s.r.CS, ip: line.to };
+    case 'RET': return { cs: s.r.CS, ip: pop(s) };
+    case 'RETF': { const ip = pop(s), cs = pop(s); return { cs, ip }; }
+    case 'IRET': { const ip = pop(s), cs = pop(s); setFlags(s, pop(s)); return { cs, ip }; }
+    case 'JMP': return { cs: s.r.CS, ip: line.to };
+  }
+  return next;
+}
+
+const SC = window.ESCENARIOS = {};
+function sc(id, o) { SC[id] = o; }
+
+// ---------- Escenarios ----------
+sc('pushpop', { title: 'PUSH y POP: la pila crece hacia abajo', regs: { SS: 0x3000, SP: 0x1000, AX: 0x1234, BX: 0xABCD, CS: 0x1000, IP: 0x0100 }, flags: 0x0202,
+  code: [
+    { t: 'PUSH AX', ip: 0x0100, sz: 1, d: 'SP baja 2 (1000h → 0FFEh) y se copia AX en SS:0FFEh. En memoria la palabra 1234h queda como dos bytes: 34h (parte baja) en la dirección menor y 12h en la mayor.' },
+    { t: 'PUSH BX', ip: 0x0101, sz: 1, d: 'SP baja otra vez (0FFCh) y BX queda arriba de AX. El último en entrar es el primero en salir (LIFO).' },
+    { t: 'MOV AX, 0000h', ip: 0x0102, sz: 3, d: 'Se destruye AX a propósito: su valor viejo solo existe ahora en la pila.' },
+    { t: 'MOV BX, 0000h', ip: 0x0105, sz: 3, d: 'Lo mismo con BX.' },
+    { t: 'POP BX', ip: 0x0108, sz: 1, d: 'Se lee la palabra apuntada por SP (ABCDh, la última que entró) y SP sube 2. La celda no se borra: queda "basura" que se pisará en el próximo PUSH.' },
+    { t: 'POP AX', ip: 0x0109, sz: 1, d: 'Se recupera 1234h y SP vuelve a 1000h: la pila quedó balanceada (mismo SP que al principio).' }] });
+sc('poporden', { title: 'POP en el orden equivocado: los registros se intercambian', regs: { SS: 0x3000, SP: 0x1000, AX: 0x1111, DX: 0x2222, CS: 0x1000, IP: 0x0100 }, flags: 0x0202,
+  code: [
+    { t: 'PUSH AX', ip: 0x0100, sz: 1, d: 'Entra AX = 1111h.' },
+    { t: 'PUSH DX', ip: 0x0101, sz: 1, d: 'Entra DX = 2222h; queda arriba.' },
+    { t: 'POP AX', ip: 0x0102, sz: 1, d: 'ERROR: el tope es DX, así que AX recibe 2222h.' },
+    { t: 'POP DX', ip: 0x0103, sz: 1, d: 'DX recibe 1111h. SP quedó bien (1000h) pero AX y DX se intercambiaron: el programa interrumpido seguiría con valores equivocados.' }] });
+sc('callret', { title: 'CALL y RET: la dirección de retorno viaja por la pila', regs: { SS: 0x3000, SP: 0x1000, AX: 0, BX: 0x0F0F, CS: 0x1000, IP: 0x0100 }, flags: 0x0202,
+  code: [
+    { t: 'MOV AX, 0005h', ip: 0x0100, sz: 3, d: 'Programa principal.' },
+    { t: 'CALL doble', ip: 0x0103, sz: 3, to: 0x0300, d: 'CALL cercano: apila la dirección de la instrucción siguiente (IP = 0106h) y salta a doble (IP = 0300h). CS no cambia.' },
+    { t: 'PUSH BX', ip: 0x0300, sz: 1, d: 'La subrutina salva BX porque lo va a usar.' },
+    { t: 'MOV BX, AX', ip: 0x0301, sz: 2, d: 'BX = 5.' },
+    { t: 'ADD AX, BX', ip: 0x0303, sz: 2, d: 'AX = 5 + 5 = 10 = 000Ah.' },
+    { t: 'POP BX', ip: 0x0305, sz: 1, d: 'BX recupera 0F0Fh. Ahora el tope de la pila vuelve a ser la dirección de retorno.' },
+    { t: 'RET', ip: 0x0306, sz: 1, d: 'RET saca una palabra del tope y la carga en IP (0106h). Si la subrutina hubiera dejado algo apilado, RET saltaría a ese valor.' },
+    { t: 'MOV CX, AX', ip: 0x0106, sz: 2, d: 'El principal sigue donde había quedado, con AX = 000Ah.' }] });
+sc('pushfcli', { title: 'PUSHF / CLI / POPF conserva el IF que había', regs: { SS: 0x3000, SP: 0x1000, CS: 0x1000, IP: 0x0100, ES: 0 }, flags: 0x0202,
+  code: [
+    { t: 'PUSHF', ip: 0x0100, sz: 1, d: 'Apila FLAGS entero (0202h: bit 9 = IF = 1, bit 1 siempre en 1). SP baja 2.' },
+    { t: 'CLI', ip: 0x0101, sz: 1, d: 'IF = 0: desde ahora la CPU no acepta pedidos por INTR (NMI sí).' },
+    { t: 'MOV WORD PTR ES:[0024h], 000Ah', ip: 0x0102, sz: 7, d: 'Zona protegida: nadie puede interrumpir entre esta escritura y la siguiente.' },
+    { t: 'MOV WORD PTR ES:[0026h], 3340h', ip: 0x0109, sz: 7, d: 'Entrada del tipo 9 completa.' },
+    { t: 'POPF', ip: 0x0110, sz: 1, d: 'Recupera FLAGS tal como estaba: IF vuelve a 1 porque antes era 1. Si antes hubiera sido 0, quedaría en 0.' }] });
+sc('clisti', { title: 'CLI / STI cuando las interrupciones ya estaban deshabilitadas', regs: { SS: 0x3000, SP: 0x1000, CS: 0x1000, IP: 0x0100, ES: 0 }, flags: 0x0002,
+  code: [
+    { t: 'CLI', ip: 0x0100, sz: 1, d: 'IF ya era 0 (por ejemplo, estamos dentro de otra rutina de interrupción o en una sección que alguien protegió). CLI no cambia nada.' },
+    { t: 'MOV WORD PTR ES:[0024h], 000Ah', ip: 0x0101, sz: 7, d: 'Escritura protegida.' },
+    { t: 'MOV WORD PTR ES:[0026h], 3340h', ip: 0x0108, sz: 7, d: 'Escritura protegida.' },
+    { t: 'STI', ip: 0x010F, sz: 1, d: 'PROBLEMA: STI pone IF = 1 aunque quien nos llamó lo tenía en 0. Con PUSHF/CLI/POPF esto no pasa.' }] });
+sc('instalar', { title: 'Instalar la rutina del tipo 9 (rutina en 3340h:000Ah)', regs: { SS: 0x3000, SP: 0x1000, AX: 0x5A5A, CS: 0x1000, IP: 0x0100, ES: 0x2000 }, flags: 0x0202, memview: [0x0020, 12],
+  code: [
+    { t: 'CLI', ip: 0x0100, sz: 1, d: 'Que no llegue una interrupción mientras la entrada está a medio escribir.' },
+    { t: 'XOR AX, AX', ip: 0x0101, sz: 2, d: 'Cada bit de AX XOR el mismo bit da 0: AX = 0000h. Además ZF = 1, CF = 0, OF = 0 (MOV AX, 0 haría lo mismo con AX pero no tocaría las banderas).' },
+    { t: 'MOV ES, AX', ip: 0x0103, sz: 2, d: 'No existe MOV ES, inmediato: a un registro de segmento se carga desde otro registro. ES = 0000h → ES:x es la dirección física x, donde está la tabla.' },
+    { t: 'MOV WORD PTR ES:[0024h], 000Ah', ip: 0x0105, sz: 7, d: '4 × 9 = 36 = 24h. Se escribe el desplazamiento (IP) de la rutina. WORD PTR: se escriben 2 bytes (0Ah en 00024h y 00h en 00025h).' },
+    { t: 'MOV WORD PTR ES:[0026h], 3340h', ip: 0x010C, sz: 7, d: '4 × 9 + 2 = 38 = 26h. Se escribe el segmento (CS): 40h en 00026h y 33h en 00027h. Ahora CS:IP = 3340h:000Ah → 33400h + 0Ah = 3340Ah.' },
+    { t: 'STI', ip: 0x0113, sz: 1, d: 'IF = 1: la entrada ya está completa y la CPU puede aceptar pedidos.' }] });
+const VEC9 = { '0024': 0x000A, '0026': 0x3340 };
+const INTCODE = (fin) => [
+  { t: 'MOV AX, 1111h', ip: 0x01FD, sz: 3, d: 'El programa principal trabaja con AX = 1111h y DX = 2222h. Al terminar esta instrucción, IP = 0200h (la próxima).' },
+  { t: '⚡ el 8259 pide INTR, la CPU acepta (IF = 1), INTA, tipo 9', ip: 0x0200, sz: 0, tipo: 9, ret: 0x0200, d: 'Hardware, sin instrucción: apila FLAGS (0202h), pone IF = 0 y TF = 0, apila CS (1000h) y apila IP (0200h, la instrucción que NO llegó a ejecutarse). Lee IP de 0000:0024h y CS de 0000:0026h.' },
+  { t: 'PUSH AX', ip: 0x000A, sz: 1, d: 'Primera instrucción de la rutina (3340h:000Ah). Salva AX porque lo va a usar.' },
+  { t: 'PUSH DX', ip: 0x000B, sz: 1, d: 'Salva DX.' },
+  { t: 'MOV DX, 0060h', ip: 0x000C, sz: 3, d: 'DX = dirección del puerto de datos del dispositivo.' },
+  { t: 'IN AL, DX', ip: 0x000F, sz: 1, d: 'Lee el dato (41h). AL es la mitad baja de AX: AX cambió, por eso había que salvarlo.' },
+  { t: 'OUT DX, AL', ip: 0x0010, sz: 1, d: '(Ejemplo de uso del dato: lo devuelve a un puerto.)' },
+  { t: 'POP DX', ip: 0x0011, sz: 1, d: 'Restaura DX (orden inverso a los PUSH).' },
+  { t: 'POP AX', ip: 0x0012, sz: 1, d: 'Restaura AX = 1111h. El tope vuelve a ser el IP de retorno que apiló el hardware.' }].concat(fin);
+sc('interrupcion', { title: 'Interrupción completa: hardware, rutina e IRET', regs: { SS: 0x3000, SP: 0x1000, AX: 0, DX: 0x2222, CS: 0x1000, IP: 0x01FD, ES: 0 }, flags: 0x0202, mem: VEC9, ports: { 0x60: 0x41 }, memview: [0x0024, 4],
+  code: INTCODE([
+    { t: 'IRET', ip: 0x0013, sz: 1, d: 'Desapila IP (0200h), CS (1000h) y FLAGS (0202h): IF vuelve a 1 solo, sin STI ni POPF. SP vuelve a 1000h.' },
+    { t: 'MOV BX, AX', ip: 0x0200, sz: 2, d: 'El principal sigue en 1000h:0200h con AX = 1111h y DX = 2222h, como si nada hubiera pasado.' }]) });
+sc('retmal', { title: 'Error: terminar la rutina con RET', regs: { SS: 0x3000, SP: 0x1000, AX: 0, DX: 0x2222, CS: 0x1000, IP: 0x01FD, ES: 0 }, flags: 0x0202, mem: VEC9, ports: { 0x60: 0x41 },
+  code: INTCODE([
+    { t: 'RET', ip: 0x0013, sz: 1, d: 'RET (cercano) saca solo IP = 0200h. CS sigue en 3340h: la CPU salta a 3340h:0200h, que no es el programa interrumpido. En la pila quedan CS y FLAGS (SP = 0FFCh) e IF queda en 0: no entran más interrupciones.' }]) });
+sc('retfmal', { title: 'Error: terminar la rutina con RETF', regs: { SS: 0x3000, SP: 0x1000, AX: 0, DX: 0x2222, CS: 0x1000, IP: 0x01FD, ES: 0 }, flags: 0x0202, mem: VEC9, ports: { 0x60: 0x41 },
+  code: INTCODE([
+    { t: 'RETF', ip: 0x0013, sz: 1, d: 'RETF saca IP y CS: vuelve al lugar correcto (1000h:0200h), pero FLAGS queda en la pila (SP = 0FFEh, desbalanceada) e IF sigue en 0: el sistema ya no atiende interrupciones.' }]) });
+
+// ---------- Vista del simulador ----------
+function stackSim(box) {
+  const S0 = SC[box.dataset.esc]; if (!S0) return;
+  box.classList.add('sim');
+  box.innerHTML = '<div class="simt">▶ Simulador · ' + S0.title + '</div><div class="simg"><div class="code"></div><div class="regs"></div><div class="stk"></div></div><div class="desc"></div><div class="ctl"><button data-a="r">⏮ inicio</button><button data-a="b">◀ atrás</button><button data-a="n">paso ▶</button><button data-a="e">⏭ todo</button><span class="cnt"></span></div>';
+  const init = { regs: S0.regs, flags: S0.flags, mem: S0.mem, ports: S0.ports };
+  // profundidad máxima para dibujar la pila
+  let k = 0; const states = []; { let s = newState(init); states.push(JSON.parse(JSON.stringify(s))); for (const ln of S0.code) { const nx = exec(s, ln); s.r.CS = nx.cs; s.r.IP = nx.ip; states.push(JSON.parse(JSON.stringify(s))); } }
+  const sp0 = S0.regs.SP, minSP = Math.min.apply(null, states.map(x => x.r.SP));
+  const codeBox = $('.code', box), regBox = $('.regs', box), stkBox = $('.stk', box), desc = $('.desc', box), cnt = $('.cnt', box);
+  codeBox.innerHTML = S0.code.map((l, i) => '<div class="ln" data-i="' + i + '"><span class="ad">' + (l.t.startsWith('⚡') ? '' : hex(l.ip)) + '</span>' + l.t.replace(/</g, '&lt;') + '</div>').join('');
+  function draw() {
+    const s = states[k], prev = states[Math.max(0, k - 1)];
+    codeBox.querySelectorAll('.ln').forEach((d, i) => { d.classList.toggle('done', i < k); d.classList.toggle('now', i === k - 1); d.classList.toggle('next', i === k); });
+    let rh = '<table class="rt">';
+    const rows = [['AX', 'BX', 'CX', 'DX'], ['SI', 'DI', 'BP', 'SP'], ['CS', 'DS', 'ES', 'SS'], ['IP']];
+    rows.forEach(rw => { rh += '<tr>' + rw.map(n => { const ch = k > 0 && s.r[n] !== prev.r[n]; let v = hex(s.r[n]); if (['AX', 'BX', 'CX', 'DX'].includes(n)) v = '<b>' + hex(s.r[n] >> 8, 2) + '</b>' + hex(s.r[n] & 0xFF, 2); return '<td class="' + (ch ? 'ch' : '') + '"><span>' + n + '</span>' + v + '</td>'; }).join('') + '</tr>'; });
+    const fw = flagsWord(s), pw = flagsWord(prev);
+    rh += '<tr><td colspan="4" class="' + (k > 0 && fw !== pw ? 'ch' : '') + '"><span>FLAGS</span>' + hex(fw) + 'h &nbsp; ' + ['OF', 'IF', 'TF', 'SF', 'ZF', 'CF'].map(f => '<i class="fl ' + (s.f[f] ? 'on' : '') + (k > 0 && s.f[f] !== prev.f[f] ? ' ch' : '') + '">' + f + '=' + s.f[f] + '</i>').join(' ') + '</td></tr></table>';
+    rh += '<div class="csip">Próxima instrucción: CS:IP = ' + hex(s.r.CS) + 'h:' + hex(s.r.IP) + 'h → física ' + hex(phys(s.r.CS, s.r.IP), 5) + 'h</div>';
+    regBox.innerHTML = rh;
+    let sh = '<div class="sth">Pila (SS = ' + hex(s.r.SS) + 'h)</div><table class="st">';
+    for (let off = sp0; off >= minSP - 2; off -= 2) {
+      const a = phys(s.r.SS, off), v = rd16(s, a), live = off >= s.r.SP && off < sp0;
+      const pv = rd16(prev, a), ch = k > 0 && v !== pv;
+      let lab = '';
+      if (off === sp0) lab = 'fondo (antes de empezar)';
+      sh += '<tr class="' + (live ? 'live' : 'dead') + (ch ? ' ch' : '') + '"><td class="sa">' + hex(off) + 'h</td><td class="sv">' + (off === sp0 ? '···' : (v === null ? '—' : hex(v) + 'h')) + '</td><td class="sp">' + (off === s.r.SP ? '◀ SP' : '') + (lab ? ' ' + lab : '') + '</td></tr>';
+    }
+    sh += '</table>';
+    if (S0.memview) {
+      const [base, n] = S0.memview;
+      sh += '<div class="sth">Memoria 0000:' + hex(base) + 'h…</div><table class="st mem">';
+      for (let i = 0; i < n; i++) { const a = base + i, v = rd8(s, a), ch = k > 0 && v !== rd8(prev, a); sh += '<tr class="live' + (ch ? ' ch' : '') + '"><td class="sa">' + hex(a, 5) + 'h</td><td class="sv">' + (v === null ? '??' : hex(v, 2) + 'h') + '</td><td class="sp">' + memLabel(a) + '</td></tr>'; }
+      sh += '</table>';
+    }
+    stkBox.innerHTML = sh;
+    desc.innerHTML = k === 0 ? 'Estado inicial. Apretá <b>paso ▶</b> para ejecutar la primera instrucción.' : '<b>' + S0.code[k - 1].t.replace(/</g, '&lt;') + '</b> — ' + S0.code[k - 1].d + (s.note ? '<div class="nt">' + s.note + '</div>' : '');
+    cnt.textContent = 'paso ' + k + ' de ' + S0.code.length;
+  }
+  function memLabel(a) { const n = a >> 2, r = a & 3; return ['IP tipo ' + n + ' (byte bajo)', 'IP tipo ' + n + ' (byte alto)', 'CS tipo ' + n + ' (byte bajo)', 'CS tipo ' + n + ' (byte alto)'][r]; }
+  box.querySelector('.ctl').addEventListener('click', e => { const a = e.target.dataset.a; if (!a) return; if (a === 'r') k = 0; if (a === 'b') k = Math.max(0, k - 1); if (a === 'n') k = Math.min(S0.code.length, k + 1); if (a === 'e') k = S0.code.length; draw(); });
+  draw();
+}
+
+// ====================== Frecuencia y período ======================
+function fmtT(t) { if (t >= 1) return +t.toPrecision(4) + ' s'; if (t >= 1e-3) return +(t * 1e3).toPrecision(4) + ' ms'; if (t >= 1e-6) return +(t * 1e6).toPrecision(4) + ' µs'; return +(t * 1e9).toPrecision(4) + ' ns'; }
+function fmtF(f) { if (f >= 1e6) return +(f / 1e6).toPrecision(4) + ' MHz'; if (f >= 1e3) return +(f / 1e3).toPrecision(4) + ' kHz'; return +f.toPrecision(4) + ' Hz'; }
+function freqW(box) {
+  const pres = [1, 10, 50, 1000, 20000, 400000];
+  box.innerHTML = '<div class="simt">▶ Frecuencia y período</div><div class="row">Frecuencia: ' + pres.map(f => '<button data-f="' + f + '">' + fmtF(f) + '</button>').join('') + ' o escribí <input type="number" min="0.1" step="any" value="10" class="fi"> Hz</div><div class="out"></div><svg viewBox="0 0 640 120" class="wave"></svg><div class="row">Ventana dibujada: <select class="win"><option value="1">1 s</option><option value="0.1">100 ms</option><option value="0.01">10 ms</option><option value="0.001">1 ms</option><option value="0.0001">100 µs</option><option value="0.00001">10 µs</option></select> <span class="cnt"></span></div>';
+  const fi = $('.fi', box), win = $('.win', box), out = $('.out', box), svg = $('.wave', box), cnt = $('.cnt', box);
+  function draw() {
+    const f = parseFloat(fi.value) || 1, T = 1 / f, W = parseFloat(win.value);
+    out.innerHTML = '<b>f = ' + fmtF(f) + '</b> = ' + f.toLocaleString('es-UY') + ' ciclos por segundo &nbsp;→&nbsp; <b>T = 1 / f = 1 / ' + f.toLocaleString('es-UY') + ' s = ' + fmtT(T) + '</b> (cada tic, si el timer interrumpe una vez por ciclo)';
+    const cyc = W / T; let d = '';
+    if (cyc > 300) { svg.innerHTML = '<rect x="20" y="30" width="600" height="50" fill="#c8682a" opacity=".25"/><text x="320" y="62" text-anchor="middle" class="ax">' + Math.round(cyc).toLocaleString('es-UY') + ' ciclos en la ventana: demasiados para dibujar. Achicá la ventana.</text>'; }
+    else {
+      const px = 600 / W; let t = 0, x0 = 20; d = 'M20,80';
+      while (t < W) { const x1 = 20 + Math.min(W, t + T / 2) * px, x2 = 20 + Math.min(W, t + T) * px; d += ' L' + (20 + t * px) + ',30 L' + x1 + ',30 L' + x1 + ',80 L' + x2 + ',80'; t += T; }
+      let g = '<path d="' + d + '" fill="none" stroke="#3b6ea5" stroke-width="2"/>';
+      if (T * px > 40) g += '<line x1="20" y1="100" x2="' + (20 + T * px) + '" y2="100" stroke="#b33" stroke-width="1.5"/><text x="' + (20 + T * px / 2) + '" y="114" text-anchor="middle" class="ax" fill="#b33">T = ' + fmtT(T) + '</text>';
+      g += '<text x="620" y="20" text-anchor="end" class="ax">ventana = ' + fmtT(W) + '</text>';
+      svg.innerHTML = g;
+    }
+    cnt.textContent = 'En la ventana entran ' + (W / T).toLocaleString('es-UY', { maximumFractionDigits: 2 }) + ' ciclos (= f × ventana).';
+  }
+  box.addEventListener('click', e => { if (e.target.dataset.f) { fi.value = e.target.dataset.f; const f = +fi.value; win.value = [1, 0.1, 0.01, 0.001, 0.0001, 0.00001].find(w => w * f <= 40 && w * f >= 2) || '1'; draw(); } });
+  fi.addEventListener('input', draw); win.addEventListener('change', draw); draw();
+}
+
+// ====================== Tics ======================
+const UF = { Hz: 1, kHz: 1e3, MHz: 1e6 }, UT = { s: 1, ms: 1e-3, 'µs': 1e-6, min: 60 };
+function ticW(box) {
+  box.innerHTML = '<div class="simt">▶ Calculadora de tics (N = f × t, t = N / f)</div>' +
+    '<div class="row">f = <input class="f" type="number" step="any" value="10"> <select class="fu">' + Object.keys(UF).map(u => '<option>' + u + '</option>').join('') + '</select> &nbsp; t = <input class="t" type="number" step="any" value="30"> <select class="tu">' + Object.keys(UT).map(u => '<option>' + u + '</option>').join('') + '</select></div><div class="out o1"></div>' +
+    '<div class="row">… o al revés: N = <input class="n" type="number" step="1" value="300"> tics a la misma f</div><div class="out o2"></div>';
+  const q = c => $(c, box);
+  function draw() {
+    const f = +q('.f').value * UF[q('.fu').value], t = +q('.t').value * UT[q('.tu').value], N = f * t, n = +q('.n').value;
+    const tipo = N <= 255 ? 'cabe en <code>unsigned char</code> (≤ 255)' : N <= 65535 ? 'necesita <code>unsigned short</code> (≤ 65535)' : '<b class="bad">no cabe en 16 bits: <code>unsigned long</code></b>';
+    q('.o1').innerHTML = '1) f en Hz: ' + q('.f').value + ' ' + q('.fu').value + ' = ' + f.toLocaleString('es-UY') + ' Hz &nbsp; 2) t en s: ' + q('.t').value + ' ' + q('.tu').value + ' = ' + t.toLocaleString('es-UY', { maximumFractionDigits: 9 }) + ' s<br>3) <b>N = ' + f.toLocaleString('es-UY') + ' × ' + t.toLocaleString('es-UY', { maximumFractionDigits: 9 }) + ' = ' + N.toLocaleString('es-UY', { maximumFractionDigits: 3 }) + ' tics</b> → ' + tipo + (Math.abs(N - Math.round(N)) > 1e-9 ? ' <span class="bad">(no es entero: el plazo no es múltiplo del período)</span>' : '');
+    q('.o2').innerHTML = '<b>t = N / f = ' + n.toLocaleString('es-UY') + ' / ' + f.toLocaleString('es-UY') + ' = ' + fmtT(n / f) + '</b>';
+  }
+  box.addEventListener('input', draw); box.addEventListener('change', draw); draw();
+}
+
+// ====================== Vector ======================
+function vecW(box) {
+  box.innerHTML = '<div class="simt">▶ Entrada del vector de interrupciones</div><div class="row">Tipo n = <input class="n" type="number" min="0" max="255" value="9"> &nbsp; dirección física de la rutina = <input class="a" value="3340A" size="7">h</div><div class="out"></div>';
+  function draw() {
+    const n = Math.max(0, Math.min(255, +$('.n', box).value | 0)); const a = parseInt($('.a', box).value, 16) & 0xFFFFF;
+    const cs = a >> 4, ip = a & 0xF; const e = 4 * n;
+    const bytes = [ip & 0xFF, ip >> 8, cs & 0xFF, cs >> 8];
+    $('.out', box).innerHTML = '<pre class="code">4 × ' + n + ' = ' + e + ' = ' + hex(e) + 'h   → IP en 0000:' + hex(e) + 'h\n4 × ' + n + ' + 2 = ' + (e + 2) + ' = ' + hex(e + 2) + 'h → CS en 0000:' + hex(e + 2) + 'h\n\nUn par posible: CS = ' + hex(cs) + 'h, IP = ' + hex(ip) + 'h   (' + hex(cs) + 'h × 16 + ' + hex(ip) + 'h = ' + hex(cs << 4, 5) + 'h + ' + hex(ip) + 'h = ' + hex(a, 5) + 'h)\n\nMOV WORD PTR ES:[' + hex(e) + 'h], ' + hex(ip) + 'h\nMOV WORD PTR ES:[' + hex(e + 2) + 'h], ' + hex(cs) + 'h</pre>' +
+      '<table class="t small mem"><tr><th>Dirección física</th>' + bytes.map((_, i) => '<td>' + hex(e + i, 5) + 'h</td>').join('') + '</tr><tr><th>Byte</th>' + bytes.map(b => '<td><b>' + hex(b, 2) + 'h</b></td>').join('') + '</tr><tr><th>Qué es</th><td>IP bajo</td><td>IP alto</td><td>CS bajo</td><td>CS alto</td></tr></table><p class="cap">Little endian: en cada palabra el byte menos significativo va en la dirección menor.</p>';
+  }
+  box.addEventListener('input', draw); draw();
+}
+
+// ====================== Bits ======================
+function bitsW(box) {
+  let v = 0x14, m = 0x01;
+  box.innerHTML = '<div class="simt">▶ Tablero de máscaras (tocá los bits)</div><div class="bb"></div><div class="row">Operación: <select class="op"><option>OR</option><option>AND</option><option>XOR</option><option>TEST</option><option>NOT</option><option>SHL 1</option><option>SHR 1</option></select></div>';
+  const bb = $('.bb', box);
+  function row(lbl, x, cls, click) { let h = '<tr><th>' + lbl + '</th>'; for (let i = 7; i >= 0; i--) h += '<td class="b ' + cls + (((x >> i) & 1) ? ' on' : '') + '" ' + (click ? 'data-' + click + '="' + i + '"' : '') + '>' + ((x >> i) & 1) + '</td>'; return h + '<td class="hx">' + hex(x, 2) + 'h = ' + x + '</td></tr>'; }
+  function draw() {
+    const op = $('.op', box).value; let r, z;
+    switch (op) { case 'OR': r = v | m; break; case 'AND': case 'TEST': r = v & m; break; case 'XOR': r = v ^ m; break; case 'NOT': r = ~v & 0xFF; break; case 'SHL 1': r = (v << 1) & 0xFF; break; case 'SHR 1': r = v >> 1; break; }
+    z = r === 0;
+    let h = '<table class="bits"><tr><th></th>' + [7, 6, 5, 4, 3, 2, 1, 0].map(i => '<th>b' + i + '</th>').join('') + '<th></th></tr>' + row('valor (AL)', v, '', 'v') + (['NOT', 'SHL 1', 'SHR 1'].includes(op) ? '' : row('máscara', m, 'mk', 'm')) + row(op === 'TEST' ? 'AND (se descarta)' : 'resultado', r, 'rs') + '</table>';
+    const exp = { OR: 'OR pone en 1 los bits donde la máscara tiene 1 y deja el resto igual.', AND: 'AND deja pasar solo los bits donde la máscara tiene 1; los demás quedan en 0. Con una máscara con un 0 (ej. FDh) apaga ese bit.', XOR: 'XOR invierte los bits donde la máscara tiene 1. x XOR x = 0 siempre.', TEST: 'TEST calcula el AND pero NO guarda el resultado: solo actualiza las banderas. ZF = 1 si el AND dio 0 (el bit estaba apagado).', NOT: 'NOT invierte todos los bits.', 'SHL 1': 'Desplaza a la izquierda: multiplica por 2 (el bit 7 sale por CF).', 'SHR 1': 'Desplaza a la derecha: divide entre 2 (sin signo).' }[op];
+    h += '<div class="out">' + exp + (['AND', 'TEST', 'OR', 'XOR'].includes(op) ? ' &nbsp; <b>ZF = ' + (z ? 1 : 0) + '</b>' + (op === 'TEST' ? (z ? ' → JZ salta (bit en 0)' : ' → JNZ salta (algún bit en 1)') : '') : '') + (op === 'TEST' ? ' &nbsp; AL sigue valiendo ' + hex(v, 2) + 'h.' : '') + '</div>';
+    bb.innerHTML = h;
+  }
+  box.addEventListener('click', e => { const d = e.target.dataset; if (d.v !== undefined) v ^= 1 << +d.v; if (d.m !== undefined) m ^= 1 << +d.m; if (d.v !== undefined || d.m !== undefined) draw(); });
+  $('.op', box).addEventListener('change', draw); draw();
+}
+
+// ====================== Números ======================
+function numW(box) {
+  box.innerHTML = '<div class="simt">▶ Conversor: decimal, hexadecimal, binario, con y sin signo</div><div class="row">Valor: <input class="v" value="-5" size="10"> (ej. 200, -5, 0x3C, 3Ch, 1011b) &nbsp; ancho: <select class="w"><option value="8">8 bits (byte)</option><option value="16">16 bits (palabra)</option></select></div><div class="out"></div>';
+  function parse(t) { t = t.trim(); if (/^-?\d+$/.test(t)) return parseInt(t, 10); if (/^0x[0-9a-f]+$/i.test(t)) return parseInt(t, 16); if (/^[0-9a-f]+h$/i.test(t)) return parseInt(t, 16); if (/^[01]+b$/i.test(t)) return parseInt(t, 2); return NaN; }
+  function draw() {
+    const w = +$('.w', box).value, M = 2 ** w; let x = parse($('.v', box).value);
+    if (isNaN(x)) { $('.out', box).innerHTML = 'No entiendo ese número.'; return; }
+    const fuera = x >= M || x < -(M / 2);
+    const u = ((x % M) + M) % M, sgn = u >= M / 2 ? u - M : u;
+    const b = u.toString(2).padStart(w, '0').replace(/(\d{4})(?=\d)/g, '$1 ');
+    $('.out', box).innerHTML = (fuera ? '<p class="bad">' + x + ' no entra en ' + w + ' bits: se muestra módulo 2^' + w + '.</p>' : '') +
+      '<table class="t small"><tr><th>Binario</th><td><code>' + b + '</code> (bit ' + (w - 1) + ' = MSB a la izquierda, bit 0 = LSB a la derecha)</td></tr><tr><th>Hexadecimal</th><td><code>' + hex(u, w / 4) + 'h</code> (cada dígito hex = 4 bits = un nibble)</td></tr><tr><th>Sin signo</th><td>' + u + ' (rango 0 … ' + (M - 1) + ')</td></tr><tr><th>Con signo (complemento a 2)</th><td>' + sgn + ' (rango ' + (-(M / 2)) + ' … ' + (M / 2 - 1) + ')' + (u >= M / 2 ? ' — el MSB es 1: negativo. Magnitud = invertir bits y sumar 1 = ' + (M - u) : '') + '</td></tr></table>';
+  }
+  box.addEventListener('input', draw); box.addEventListener('change', draw); draw();
+}
+
+// ====================== Segmentos ======================
+function segW(box) {
+  box.innerHTML = '<div class="simt">▶ Dirección física = segmento × 16 + desplazamiento</div><div class="row">segmento <input class="s" value="3340" size="5">h : desplazamiento <input class="o" value="000A" size="5">h</div><div class="out"></div>';
+  function draw() {
+    const s = parseInt($('.s', box).value, 16) & 0xFFFF, o = parseInt($('.o', box).value, 16) & 0xFFFF, f = (s * 16 + o) & 0xFFFFF;
+    $('.out', box).innerHTML = '<pre class="code">  ' + hex(s) + '0h   ← segmento × 16 (= agregar un 0 hexadecimal a la derecha)\n+  ' + hex(o) + 'h   ← desplazamiento\n= ' + hex(f, 5) + 'h   ← dirección física de 20 bits' + ((s * 16 + o) > 0xFFFFF ? '  (se pasó de FFFFFh y da la vuelta)' : '') + '</pre>';
+  }
+  box.addEventListener('input', draw); draw();
+}
+
+// ====================== Habilitación ======================
+function maskW(box) {
+  box.innerHTML = '<div class="simt">▶ ¿Se atiende el pedido? (enmascaramiento y deshabilitación)</div><div class="row"><label><input type="checkbox" class="p" checked> bit INT de ESTADO (el controlador tiene un pedido)</label><br><label><input type="checkbox" class="m" checked> MASK_INT de CONTROL (el controlador puede interrumpir)</label><br><label><input type="checkbox" class="i" checked> IF de la CPU (STI = 1, CLI = 0)</label><br><label><input type="checkbox" class="n"> pedido por NMI</label></div><div class="out"></div>';
+  function draw() {
+    const p = $('.p', box).checked, m = $('.m', box).checked, i = $('.i', box).checked, n = $('.n', box).checked;
+    const sal = p && m, ef = sal && i;
+    $('.out', box).innerHTML = '<pre class="code">salida INT del controlador = INT(ESTADO) AND MASK_INT = ' + (+p) + ' AND ' + (+m) + ' = <b>' + (+sal) + '</b>\npedido efectivo en la CPU    = INT AND IF               = ' + (+sal) + ' AND ' + (+i) + ' = <b>' + (+ef) + '</b>\nNMI                          = no depende de IF        = <b>' + (+n) + '</b></pre>' +
+      '<p>' + (ef || n ? '<b class="ok">La CPU atiende</b> al terminar la instrucción actual' + (n ? ' (NMI, aunque IF = ' + (+i) + ')' : '') + '.' : (p && !m ? 'El pedido queda <b>pendiente</b> en ESTADO pero el controlador está <b>deshabilitado</b>: no sale nada hacia la CPU.' : p && !i ? 'El pedido llega a la CPU pero está <b>enmascarado</b> (IF = 0): espera hasta un STI, un POPF o un IRET que deje IF = 1.' : 'No hay pedido.')) + '</p>';
+  }
+  box.addEventListener('change', draw); draw();
+}
+
+// ====================== Ciclo de atención ======================
+function cicloW(box) {
+  const pasos = [
+    ['dev', 'El controlador de E/S tiene un dato: pone en 1 su salida de pedido, conectada a una entrada IRQ del 8259 (por ejemplo IRQ1).'],
+    ['pic', 'El 8259 mira si esa IRQ no está enmascarada en él y si tiene prioridad; si es así, pone en 1 su salida INT, que entra a la CPU por INTR.'],
+    ['cpu', 'La CPU termina la instrucción en curso (consulta INTR después de write y antes del próximo fetch). Como IF = 1, acepta.'],
+    ['inta', 'La CPU activa INTA. El 8259 responde poniendo en el bus de datos el identificador de 8 bits de esa IRQ (el tipo n, configurado por software; por ejemplo 9).'],
+    ['stack', 'La CPU apila FLAGS, pone IF = 0 y TF = 0, apila CS y apila IP (dirección de la instrucción siguiente del programa interrumpido).'],
+    ['vec', 'La CPU lee la memoria: IP nuevo en 4n = 0024h, CS nuevo en 4n + 2 = 0026h.'],
+    ['rut', 'Salto lejano: la CPU sigue en CS:IP de la rutina. La rutina salva registros, lee el puerto (y con eso el controlador baja su pedido), restaura y ejecuta IRET.'],
+    ['ret', 'IRET saca IP, CS y FLAGS: el programa sigue donde estaba, con IF otra vez en 1.']];
+  box.innerHTML = '<div class="simt">▶ Recorrido de una interrupción</div><svg viewBox="0 0 640 200" class="cy">' +
+    '<g id="dev"><rect x="10" y="20" width="120" height="50" rx="6"/><text x="70" y="50">Controlador E/S</text></g>' +
+    '<g id="pic"><rect x="190" y="20" width="110" height="50" rx="6"/><text x="245" y="50">8259</text></g>' +
+    '<g id="cpu"><rect x="370" y="20" width="120" height="50" rx="6"/><text x="430" y="50">CPU 8086</text></g>' +
+    '<g id="vec"><rect x="370" y="130" width="120" height="50" rx="6"/><text x="430" y="152">Memoria</text><text x="430" y="168">vector 4n</text></g>' +
+    '<g id="stack"><rect x="520" y="20" width="110" height="50" rx="6"/><text x="575" y="45">Pila</text><text x="575" y="60">FLAGS CS IP</text></g>' +
+    '<g id="rut"><rect x="520" y="130" width="110" height="50" rx="6"/><text x="575" y="160">Rutina</text></g>' +
+    '<g class="ar" id="a1"><line x1="130" y1="45" x2="188" y2="45"/><text x="160" y="38">IRQ</text></g>' +
+    '<g class="ar" id="a2"><line x1="300" y1="40" x2="368" y2="40"/><text x="334" y="33">INT → INTR</text></g>' +
+    '<g class="ar" id="a3"><line x1="368" y1="58" x2="300" y2="58"/><text x="334" y="80">INTA</text></g>' +
+    '<g class="ar" id="a3b"><line x1="300" y1="64" x2="368" y2="64"/><text x="334" y="100">id n (bus de datos)</text></g>' +
+    '<g class="ar" id="a4"><line x1="490" y1="45" x2="518" y2="45"/></g>' +
+    '<g class="ar" id="a5"><line x1="430" y1="70" x2="430" y2="128"/><text x="455" y="105">lee IP, CS</text></g>' +
+    '<g class="ar" id="a6"><line x1="490" y1="155" x2="518" y2="155"/></g>' +
+    '</svg><div class="desc"></div><div class="ctl"><button data-a="b">◀</button><button data-a="n">paso ▶</button><span class="cnt"></span></div>';
+  const hl = { dev: ['dev', 'a1'], pic: ['pic', 'a2'], cpu: ['cpu'], inta: ['a3', 'a3b', 'pic', 'cpu'], stack: ['stack', 'a4'], vec: ['vec', 'a5'], rut: ['rut', 'a6'], ret: ['stack', 'cpu'] };
+  let k = 0;
+  function draw() { box.querySelectorAll('svg g').forEach(g => g.classList.remove('hl')); hl[pasos[k][0]].forEach(i => box.querySelector('#' + i).classList.add('hl')); $('.desc', box).innerHTML = '<b>' + (k + 1) + '.</b> ' + pasos[k][1]; $('.cnt', box).textContent = 'paso ' + (k + 1) + ' de ' + pasos.length; }
+  box.querySelector('.ctl').addEventListener('click', e => { if (e.target.dataset.a === 'n') k = Math.min(pasos.length - 1, k + 1); if (e.target.dataset.a === 'b') k = Math.max(0, k - 1); draw(); });
+  // ids únicos por si hay varios
+  draw();
+}
+
+// ====================== OR cableado ======================
+function orW(box) {
+  box.innerHTML = '<div class="simt">▶ OR cableado con detección por flanco</div><div class="row">Estrategia de la rutina: <select class="e"><option value="1">atender el primero con pedido y salir</option><option value="2">recorrer todos una vez y salir</option><option value="3">repetir el recorrido hasta una pasada sin pedidos (correcta)</option></select></div><div class="out"></div>';
+  // Guion: A pide; CPU ve flanco y entra; durante la atención de A pide B; durante la atención de B vuelve a pedir A.
+  function run(e) {
+    let A = 0, B = 0, line = 0, log = [], pend = 0;
+    const L = () => (A | B);
+    const set = (x, v) => { const before = L(); if (x === 'A') A = v; else B = v; const after = L(); if (!before && after) { pend = 1; log.push('INT sube de 0 a 1: <b>flanco</b>, el FF lo guarda'); } };
+    set('A', 1); log.unshift('A pide (A = 1)');
+    let vueltas = 0, extraB = 1, extraA = 1;
+    while (pend && vueltas < 4) {
+      vueltas++; pend = 0; log.push('<b>La CPU invoca la rutina</b> (borra el FF)');
+      let hubo, pasada = 0;
+      do {
+        hubo = 0; pasada++; if (e === '3') log.push('<i>pasada ' + pasada + ' del recorrido</i>');
+        if (A) { log.push('la rutina ve A = 1 y lo atiende'); if (extraB) { extraB = 0; set('B', 1); log.push('mientras tanto B pide: INT ya estaba en 1 → <span class="bad">sin flanco</span>'); } A = 0; log.push('A baja; INT = A OR B = ' + L()); hubo = 1; if (e === '1') break; }
+        if (B) { log.push('la rutina ve B = 1 y lo atiende'); if (extraA) { extraA = 0; set('A', 1); log.push('mientras tanto A vuelve a pedir: <span class="bad">sin flanco</span>'); } B = 0; log.push('B baja; INT = ' + L()); hubo = 1; }
+      } while (e === '3' && hubo);
+      if (e === '3') log.push('pasada sin pedidos: en su primera consulta INT estaba en 0');
+      log.push('IRET. Pendientes: A = ' + A + ', B = ' + B + ', INT = ' + L());
+    }
+    log.push(L() ? '<b class="bad">INT queda en 1 para siempre: no habrá más flancos y el sistema de interrupciones se bloquea.</b>' : '<b class="ok">INT quedó en 0: el próximo pedido producirá un flanco y será atendido.</b>');
+    return log;
+  }
+  function draw() { $('.out', box).innerHTML = '<ol>' + run($('.e', box).value).map(x => '<li>' + x + '</li>').join('') + '</ol>'; }
+  $('.e', box).addEventListener('change', draw); draw();
+}
+
+const W = { stack: stackSim, freq: freqW, tics: ticW, vector: vecW, bits: bitsW, num: numW, seg: segW, mask: maskW, ciclo: cicloW, orc: orW };
+document.querySelectorAll('.widget').forEach((b, i) => { try { (W[b.dataset.w] || (() => {}))(b); } catch (err) { b.innerHTML = '<p class="bad">Error en la visualización: ' + err + '</p>'; } });
+
+// índice
+const toc = $('#toc');
+$('#menu').addEventListener('click', () => toc.classList.toggle('open'));
+toc.addEventListener('click', e => { if (e.target.tagName === 'A') toc.classList.remove('open'); });
+$('#buscar').addEventListener('input', e => { const q = e.target.value.toLowerCase(); toc.querySelectorAll('a').forEach(a => a.style.display = a.textContent.toLowerCase().includes(q) ? '' : 'none'); });
+const links = [...toc.querySelectorAll('a')];
+const obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + en.target.id)); } }), { rootMargin: '0px 0px -80% 0px' });
+document.querySelectorAll('main h2[id], main section[id]').forEach(h => obs.observe(h));
+})();

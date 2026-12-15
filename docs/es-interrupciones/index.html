@@ -1,0 +1,917 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E/S e interrupciones en C y 8086 · libro interactivo</title><style>
+@page { size: A4; }
+body { font-family: "Liberation Sans", "DejaVu Sans", sans-serif; font-size: 10pt; color: #1d2433; line-height: 1.42; }
+h1 { font-size: 40pt; margin: 10px 0 4px; color: #223a5e; }
+h2 { font-size: 15pt; color: #223a5e; border-bottom: 2px solid #223a5e; padding-bottom: 3px; margin: 22px 0 10px; break-after: avoid; }
+h2 .num { display: inline-block; background: #223a5e; color: #fff; border-radius: 4px; padding: 0 7px; margin-right: 8px; font-size: 12pt; }
+h3 { font-size: 11pt; color: #2a5a8a; margin: 14px 0 6px; break-after: avoid; }
+p { margin: 6px 0; text-align: justify; }
+.cap { font-size: 8.5pt; color: #556; font-style: italic; margin: 2px 0 10px; text-align: left; }
+.cover { padding-top: 60px; }
+.kick { font-size: 10pt; letter-spacing: 2px; color: #667; }
+.sub { font-size: 14pt; color: #2a5a8a; margin-bottom: 18px; }
+.cv { font-size: 10.5pt; margin-bottom: 20px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 10px; break-inside: avoid; }
+table.t th { background: #223a5e; color: #fff; text-align: left; padding: 5px 7px; font-size: 9pt; }
+table.t td { border-bottom: 1px solid #d5dbe5; padding: 5px 7px; vertical-align: top; }
+table.t tr:nth-child(even) td { background: #f4f7fb; }
+table.small { font-size: 8.8pt; }
+table.pg { width: auto; font-size: 8.6pt; }
+table.pg th { background: #eef1f6; color: #334; padding: 3px 0; width: 30px; text-align: center; border: 1px solid #ccd; }
+table.pg th.lab, table.pg td.lab { width: auto; min-width: 70px; text-align: left; padding: 3px 7px; font-weight: bold; background: #eef1f6; font-family: "DejaVu Sans Mono", monospace; font-size: 8.4pt; color: #223a5e; }
+table.pg td { border: 1px solid #dde; height: 20px; text-align: center; font-weight: bold; color: #fff; padding: 0 2px; }
+.sf { background: #3b6ea5; } .sd { background: #2a8a7f; } .sr { background: #7a5aa8; } .se { background: #c8682a; }
+.sw { background: #2a7a3a; } .sm { background: #b8862b; } .sb { background: #c9ccd3 !important; color: #445 !important; } .sx { background: #b33 !important; }
+td.hl, .chip.hl { outline: 3px solid #e02020; outline-offset: -3px; }
+.chip { display: inline-block; color: #fff; font-weight: bold; padding: 0 5px; border-radius: 3px; font-size: 8.5pt; }
+.chip.hl { color: #b33; background: #fff; }
+.box { border-left: 5px solid #2a5a8a; background: #f1f5fb; padding: 7px 11px; margin: 10px 0; break-inside: avoid; }
+.box .bt { font-weight: bold; color: #223a5e; margin-bottom: 2px; }
+.box.warn { border-color: #c8682a; background: #fdf4ec; } .box.warn .bt { color: #9a4a12; }
+.box.key { border-color: #2a7a3a; background: #eef7ef; } .box.key .bt { color: #1f5a2a; }
+.box.note { border-color: #888; background: #f5f5f5; }
+.box.q { border-color: #223a5e; background: #eef1f6; }
+pre.code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #1f2633; color: #e6e9ef; padding: 8px 11px; border-radius: 5px; break-inside: avoid; white-space: pre; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.8pt; background: #eef1f6; padding: 0 3px; }
+svg.fig { width: 100%; max-height: 240px; margin: 6px 0 0; break-inside: avoid; }
+svg .ax { font-size: 10px; fill: #556; } svg .lb { font-size: 12px; font-weight: bold; fill: #223a5e; }
+svg .in { font-size: 13px; font-weight: bold; fill: #fff; } svg .sm { font-size: 10.5px; } svg .tiny { font-size: 7.5px; }
+.bad { color: #b33; }
+.pb { break-after: page; }
+
+pre.code .c { color: #8fd18f; }
+table.bits td { text-align: center; font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; }
+table.bits th { text-align: center; }
+.ok { color: #1f6a2a; font-weight: bold; }
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fbfcfe; font-size: 16px; line-height: 1.55; }
+main { max-width: 900px; margin: 0 auto; padding: 20px 28px 120px 28px; margin-left: max(300px, calc(50% - 450px + 140px)); }
+#toc { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; overflow-y: auto; background: #1f2633; color: #dfe5ee; padding: 14px 10px 40px; font-size: 13px; z-index: 10; box-sizing: border-box; }
+#toc .tt { font-weight: bold; font-size: 15px; margin: 4px 6px 8px; color: #fff; }
+#toc input { width: 100%; box-sizing: border-box; padding: 5px 7px; margin-bottom: 8px; border-radius: 4px; border: 0; }
+#toc a { display: block; color: #c9d3e2; text-decoration: none; padding: 3px 6px; border-radius: 4px; }
+#toc a.l0 { color: #ffd27a; font-weight: bold; margin-top: 10px; }
+#toc a.l1 { padding-left: 14px; }
+#toc a:hover, #toc a.act { background: #34405a; color: #fff; }
+#menu { display: none; position: fixed; top: 8px; left: 8px; z-index: 20; background: #223a5e; color: #fff; border: 0; padding: 8px 12px; border-radius: 6px; font-size: 15px; }
+@media (max-width: 1000px) { main { margin-left: 0; padding: 50px 14px 80px; } #toc { transform: translateX(-100%); transition: transform .2s; } #toc.open { transform: none; } #menu { display: block; } }
+h1 { font-size: 32pt; } h2 { font-size: 19pt; scroll-margin-top: 12px; margin-top: 44px; } h3 { font-size: 13.5pt; }
+p, li { text-align: left; }
+.cover { padding-top: 10px; }
+section.parte { margin: 60px 0 10px; padding: 26px 24px; background: linear-gradient(135deg, #223a5e, #3b6ea5); color: #fff; border-radius: 10px; scroll-margin-top: 10px; }
+section.parte .pk { letter-spacing: 3px; font-size: 12px; opacity: .8; }
+section.parte .ph { color: #fff; font-size: 24pt; margin: 4px 0; }
+section.parte .pi { color: #e6edf7; margin: 6px 0 0; }
+.chunk { border: 1px dashed #9aa8bd; border-radius: 8px; padding: 6px 14px 10px; margin: 18px 0; background: #fff; }
+.chunk .ck { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: #6a7891; margin: 4px 0; }
+.chunk h2 { font-size: 13pt; }
+details.ej { border: 1px solid #c7d3e3; border-radius: 6px; padding: 6px 12px; margin: 10px 0; background: #fff; }
+details.ej summary { cursor: pointer; }
+details.ej .sol { border-top: 1px solid #e3e8f0; margin-top: 8px; padding-top: 6px; }
+details.mini { display: inline; } details.mini summary { display: inline; cursor: pointer; color: #2a5a8a; font-size: 90%; }
+details.mini[open] { display: block; background: #fff; padding: 4px 8px; border-radius: 4px; }
+pre.code { white-space: pre-wrap; font-size: 13px; }
+code { font-size: 90%; }
+table { font-size: 14px; }
+table.small { font-size: 13px; }
+table.traza td, table.traza th { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; }
+svg.fig { max-height: 340px; }
+.widget { border: 2px solid #3b6ea5; border-radius: 10px; padding: 10px 14px; margin: 16px 0; background: #fff; }
+.widget .simt { font-weight: bold; color: #223a5e; margin-bottom: 8px; }
+.widget .row { margin: 6px 0; }
+.widget input, .widget select { font-size: 14px; padding: 2px 4px; }
+.widget input[type=number] { width: 90px; }
+.widget button { background: #223a5e; color: #fff; border: 0; border-radius: 5px; padding: 5px 10px; margin: 2px; cursor: pointer; font-size: 13px; }
+.widget button:hover { background: #3b6ea5; }
+.widget .out { margin: 8px 0; }
+.sim .simg { display: grid; grid-template-columns: 1.2fr 1.3fr 1fr; gap: 10px; }
+@media (max-width: 760px) { .sim .simg { grid-template-columns: 1fr; } }
+.sim .code { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; background: #1f2633; color: #cfd7e3; border-radius: 6px; padding: 6px 0; }
+.sim .ln { padding: 2px 8px; white-space: pre-wrap; }
+.sim .ln .ad { color: #7d8aa0; display: inline-block; width: 42px; }
+.sim .ln.done { color: #7d8aa0; }
+.sim .ln.now { background: #c8682a; color: #fff; }
+.sim .ln.next { outline: 1px dashed #ffd27a; }
+.sim table.rt { border-collapse: collapse; width: 100%; font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; }
+.sim table.rt td { border: 1px solid #d5dbe5; padding: 3px 5px; }
+.sim table.rt td span { display: block; font-size: 10px; color: #6a7891; font-family: sans-serif; }
+.sim td.ch, .sim tr.ch td, .sim .fl.ch { background: #ffe9a8 !important; }
+.sim .fl { font-style: normal; padding: 0 3px; border-radius: 3px; color: #8a93a3; }
+.sim .fl.on { color: #1f6a2a; font-weight: bold; }
+.sim .csip { font-size: 12.5px; margin-top: 6px; color: #223a5e; }
+.sim .sth { font-weight: bold; font-size: 12.5px; color: #223a5e; margin: 0 0 3px; }
+.sim table.st { border-collapse: collapse; width: 100%; font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; margin-bottom: 10px; }
+.sim table.st td { border: 1px solid #d5dbe5; padding: 2px 5px; }
+.sim table.st tr.dead td.sv { color: #b5bccb; text-decoration: line-through; }
+.sim table.st tr.live td.sv { background: #e8f0fb; font-weight: bold; }
+.sim table.st td.sp { color: #b33; font-weight: bold; font-size: 11.5px; }
+.sim .desc, .widget .desc { margin-top: 8px; background: #f1f5fb; border-left: 4px solid #3b6ea5; padding: 6px 10px; min-height: 44px; }
+.sim .nt, .widget .nt { color: #2a5a8a; font-size: 13px; margin-top: 3px; }
+.widget .ctl { margin-top: 6px; } .widget .cnt { margin-left: 10px; color: #6a7891; font-size: 13px; }
+svg.wave .ax { font-size: 11px; fill: #556; }
+table.bits td.b { cursor: pointer; width: 34px; text-align: center; font-family: monospace; font-size: 15px; border: 1px solid #ccd; }
+table.bits td.b.on { background: #3b6ea5; color: #fff; }
+table.bits td.mk.on { background: #c8682a; }
+table.bits td.rs { cursor: default; } table.bits td.rs.on { background: #2a7a3a; }
+table.bits td.hx { padding-left: 10px; font-family: monospace; }
+svg.cy rect { fill: #c9ccd3; } svg.cy text { font-size: 12px; text-anchor: middle; fill: #223a5e; font-weight: bold; }
+svg.cy .ar line { stroke: #99a; stroke-width: 2.5; } svg.cy .ar text { font-size: 10.5px; font-weight: normal; }
+svg.cy g.hl rect { fill: #c8682a; } svg.cy g.hl text { fill: #fff; } svg.cy g.ar.hl line { stroke: #b33; stroke-width: 4; } svg.cy g.ar.hl text { fill: #b33; font-weight: bold; }
+.formula { font-family: "DejaVu Serif", Georgia, serif; font-size: 17px; background: #f4f7fb; padding: 8px 14px; border-radius: 6px; margin: 8px 0; display: inline-block; }
+.ok { color: #1f6a2a; font-weight: bold; }
+@media print { #toc, #menu { display: none; } main { margin: 0; max-width: none; } .widget { break-inside: avoid; } details { display: block; } }
+</style></head>
+<body><button id="menu" aria-label="Índice">☰ Índice</button><nav id="toc"><div class="tt">Índice</div><input id="buscar" placeholder="Buscar en el índice…"><a class="l0" href="#parte-i">Parte I · Fundamentos desde cero</a><a class="l1" href="#c2">2. Qué es una computadora y cómo ejecuta un programa</a><a class="l1" href="#c3">3. Bits, bytes y representación de la información</a><a class="l1" href="#c4">4. Los registros del 8086</a><a class="l1" href="#c5">5. Las instrucciones de ensamblador que vamos a usar</a><a class="l1" href="#c6">6. FLAGS: las banderas</a><a class="l1" href="#c7">7. Memoria segmentada: segmento, desplazamiento y dirección física</a><a class="l1" href="#c8">8. La pila (stack)</a><a class="l1" href="#c9">9. El C que se usa en el curso</a><a class="l0" href="#parte-ii">Parte II · Unidades, frecuencias, períodos y tics</a><a class="l1" href="#c10">10. Magnitud, unidad y prefijos</a><a class="l1" href="#c11">11. Frecuencia: cuántas veces por segundo</a><a class="l1" href="#c12">12. Período: cuánto dura un ciclo</a><a class="l1" href="#c13">13. Tabla de frecuencias que aparecen en los problemas</a><a class="l1" href="#c14">14. De tiempo a tics: N = f × t</a><a class="l1" href="#c15">15. De tics a tiempo: t = N / f</a><a class="l1" href="#c16">16. Temporizador y contador</a><a class="l1" href="#c17">17. Frecuencia del reloj, frecuencia de interrupción y divisores</a><a class="l1" href="#c18">18. Glosario de magnitudes</a><a class="l1" href="#c19">19. Velocidad y distancia con contadores</a><a class="l1" href="#c20">20. Ventanas de tiempo y criterio de corte</a><a class="l1" href="#c21">21. Método de 9 pasos para cualquier cálculo de unidades</a><a class="l1" href="#c22">22. Errores comunes con unidades</a><a class="l0" href="#parte-iii">Parte III · Entrada/salida</a><a class="l1" href="#c23">23. IN y OUT a fondo</a><a class="l1" href="#c24">24. Buses y controladores</a><a class="l1" href="#c25">25. Máscaras de bits y precedencia de operadores</a><a class="l1" href="#c26">26. Sondeo, interrupciones y DMA sobre un mismo ejemplo</a><a class="l0" href="#parte-iv">Parte IV · Interrupciones desde cero</a><a class="l1" href="#c27">27. Qué es una interrupción</a><a class="l1" href="#c28">28. IRQ, INT e INTA: las señales</a><a class="l1" href="#c29">29. Enmascarar y deshabilitar: expresiones lógicas</a><a class="l1" href="#c30">30. CLI y STI</a><a class="l1" href="#c31">31. PUSHF / CLI / POPF: guardar y restaurar IF</a><a class="l1" href="#c32">32. Identificación, prioridades y el ciclo completo en el 8086</a><a class="l0" href="#parte-v">Parte V · Rutinas de interrupción</a><a class="l1" href="#c33">33. Rutina de interrupción y función común</a><a class="l1" href="#c34">34. void interrupt en C</a><a class="l1" href="#c35">35. PROC FAR, ENDP, NEAR y FAR; RET, RETF e IRET</a><a class="l1" href="#c36">36. XOR AX, AX y MOV ES, AX: apuntar al vector</a><a class="l1" href="#c37">37. Instalar una rutina en el vector, línea por línea</a><a class="l1" href="#c38">38. Qué guarda el hardware: la interrupción completa en el simulador</a><a class="l1" href="#c39">39. Preservar los registros</a><a class="l1" href="#c40">40. IRET a fondo, y qué pasa con RET o RETF</a><a class="l1" href="#c41">41. El ciclo completo, de punta a punta</a><a class="l0" href="#parte-vi">Parte VI · Temas de la Nota 16 y traducción a 8086</a><a class="l1" href="#c42">42. Nivel, flanco, OR cableado, flip-flop y multiplexor</a><a class="l1" href="#c43">43. Identificación, prioridades, NMI e interrupción de interrupción</a><a class="l1" href="#c44">44. Variables de la rutina: CS:, DB, DW y DUP</a><a class="l1" href="#c45">45. Traducir C a 8086</a><a class="l1" href="#c46">46. Máquina dedicada y no dedicada</a></nav><main><div class="cover">
+<div class="kick">ARQUITECTURA DE COMPUTADORAS · FING · UDELAR · EXAMEN 15/12/2026</div>
+<h1>Entrada/salida e interrupciones en C y 8086</h1>
+<div class="sub">Libro de estudio interactivo, desde cero: del bit a la rutina de interrupción y los ejercicios de examen</div>
+<p class="cv">Este libro reconstruye la <i>Guía corregida de E/S e interrupciones</i> para alguien que solo conoce IN y OUT. Cada concepto se explica antes de usarse. Los recuadros con borde azul son <b>visualizaciones interactivas</b>: un simulador del stack del 8086 que ejecuta instrucción por instrucción, calculadoras de frecuencia y tics, el armado de una entrada del vector, un tablero de máscaras y otros. Los recuadros punteados "De la guía de examen" conservan el contenido de la guía impresa (verificado contra las Notas 15 y 16, los prácticos y las soluciones oficiales).</p>
+</div>
+<table class="t small"><thead><tr><th>Si querés…</th><th>Andá a</th></tr></thead><tbody><tr><td>Entender la pila y el IRET viéndolos funcionar</td><td><a href="#c8">cap. 8</a>, <a href="#c32">32</a>, <a href="#c38">38</a> a <a href="#c41">41</a></td></tr><tr><td>Pasar frecuencias a tics sin equivocarte</td><td><a href="#c12">caps. 12</a> a <a href="#c22">22</a></td></tr><tr><td>Instalar una rutina en el vector</td><td><a href="#c36">caps. 36</a> y <a href="#c37">37</a></td></tr><tr><td>Resolver un problema de examen</td><td><a href="#parte-vii">Parte VII</a> (9 ejercicios completos)</td></tr><tr><td>Repasar teoría para las preguntas</td><td><a href="#c59">cap. 59</a> (las 8 del banco)</td></tr></tbody></table>
+<div class="box note"><div class="bt">Convenciones</div><p>Los números terminados en <b>h</b> son hexadecimales (<code>24h</code> = 36). Los terminados en <b>b</b> son binarios. Sin sufijo, decimales. Las direcciones de los simuladores son ilustrativas (los tamaños reales de instrucción del 8086 varían), pero cada cambio de registros, banderas y pila es el que hace el 8086.</p></div>
+<section class="parte" id="parte-i"><div class="pk">PARTE I</div><h1 class="ph">Fundamentos desde cero</h1><p class="pi">Qué es una computadora, cómo se representan los datos, qué registros tiene el 8086, qué hace cada instrucción, cómo funciona la memoria segmentada y la pila, y el C que se usa en el curso.</p></section>
+<h2 id="c2"><span class="num">2</span>Qué es una computadora y cómo ejecuta un programa</h2>
+<svg viewBox="0 0 640 200" class="fig"><defs><marker id="b1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334"/></marker></defs><rect x="40" y="15" width="140" height="44" rx="6" fill="#3b6ea5"/><text x="110" y="42" class="in" text-anchor="middle">CPU</text><line x1="110" y1="59" x2="110" y2="160" stroke="#334" stroke-width="2"/><rect x="250" y="15" width="140" height="44" rx="6" fill="#2a8a7f"/><text x="320" y="42" class="in" text-anchor="middle">Memoria</text><line x1="320" y1="59" x2="320" y2="160" stroke="#334" stroke-width="2"/><rect x="460" y="15" width="140" height="44" rx="6" fill="#c8682a"/><text x="530" y="42" class="in" text-anchor="middle">Controlador E/S</text><line x1="530" y1="59" x2="530" y2="160" stroke="#334" stroke-width="2"/><line x1="20" y1="100" x2="620" y2="100" stroke="#7a5aa8" stroke-width="7" opacity=".85"/><text x="24" y="93" class="ax">bus de direcciones</text><line x1="20" y1="128" x2="620" y2="128" stroke="#2a7a3a" stroke-width="7" opacity=".85"/><text x="24" y="121" class="ax">bus de datos</text><line x1="20" y1="156" x2="620" y2="156" stroke="#b8862b" stroke-width="7" opacity=".85"/><text x="24" y="149" class="ax">bus de control (Read/Write, Bus_Request/Grant, Interrupt_Request/ACK, Clock, Reset)</text><rect x="600" y="15" width="35" height="44" rx="4" fill="#777"/><text x="617" y="41" class="in tiny" text-anchor="middle">Perif.</text><line x1="600" y1="37" x2="602" y2="37" stroke="#334"/><text x="530" y="192" class="ax" text-anchor="middle">El periférico cuelga del controlador, no del bus</text></svg>
+<table class="t "><thead><tr><th>Componente</th><th>Qué es</th><th>Ejemplo</th></tr></thead><tbody><tr><td><b>CPU</b> (unidad central de proceso)</td><td>Circuito que lee instrucciones de la memoria y las ejecuta una por una. Tiene registros: casilleros internos muy rápidos.</td><td>Intel 8086</td></tr><tr><td><b>Memoria</b></td><td>Gran arreglo de bytes numerados (direcciones). Guarda el programa y los datos.</td><td>1 MB en el 8086 (direcciones 00000h a FFFFFh)</td></tr><tr><td><b>Periférico</b></td><td>Aparato que conecta la computadora con el mundo.</td><td>teclado, motor, sensor, display</td></tr><tr><td><b>Controlador de E/S</b></td><td>Electrónica que maneja el periférico y le ofrece a la CPU unos pocos registros para leer y escribir.</td><td>controlador del teclado</td></tr><tr><td><b>Bus</b></td><td>Conjunto de cables que une todo: direcciones, datos y control.</td><td>—</td></tr><tr><td><b>Instrucción</b></td><td>Orden elemental codificada en bytes.</td><td><code>MOV AX, 5</code></td></tr><tr><td><b>Programa</b></td><td>Secuencia de instrucciones guardada en memoria.</td><td>—</td></tr></tbody></table>
+<h3>El ciclo de instrucción</h3>
+<table class="t "><thead><tr><th>Etapa (Nota 16 la llama así)</th><th>Qué hace la CPU</th></tr></thead><tbody><tr><td>fetch</td><td>Lee de memoria la instrucción que está en la dirección CS:IP.</td></tr><tr><td>decode</td><td>Decide qué instrucción es y qué operandos usa.</td></tr><tr><td>execute / write</td><td>La ejecuta y guarda el resultado. IP avanza a la instrucción siguiente.</td></tr><tr><td>(chequeo de interrupción)</td><td>Antes del próximo fetch mira si hay un pedido de interrupción pendiente (parte IV).</td></tr></tbody></table>
+<p><b>Ejecución secuencial:</b> si nada lo cambia, después de la instrucción en la dirección x viene la que está a continuación en memoria. El registro IP (<i>instruction pointer</i>) siempre apunta a la <b>próxima</b> instrucción.</p>
+<p><b>Cambios de flujo:</b> algunas instrucciones cargan otro valor en IP: los saltos (<code>JMP</code>, <code>JE</code>…), las llamadas (<code>CALL</code>) y los retornos (<code>RET</code>, <code>IRET</code>). Y hay un cambio de flujo que no decide el programa: la <b>interrupción</b>, que el hardware provoca entre dos instrucciones cualesquiera. Todo este libro trata de ese último caso.</p>
+<pre class="code"><span class="c">; Un programa mínimo: suma 1 a AX hasta que valga 3</span>
+        MOV AX, 0        <span class="c">; IP apunta acá al empezar</span>
+otra:   INC AX           <span class="c">; AX = AX + 1</span>
+        CMP AX, 3        <span class="c">; compara AX con 3 (actualiza banderas)</span>
+        JNE otra         <span class="c">; si no son iguales, IP = dirección de &quot;otra&quot; (cambio de flujo)</span>
+        MOV BX, AX       <span class="c">; se llega acá cuando AX = 3</span></pre>
+<table class="t small traza"><thead><tr><th>Paso</th><th>Instrucción</th><th>AX</th><th>¿Salta?</th></tr></thead><tbody><tr><td>1</td><td>MOV AX,0</td><td>0</td><td>—</td></tr><tr><td>2</td><td>INC AX</td><td>1</td><td>—</td></tr><tr><td>3</td><td>CMP / JNE</td><td>1</td><td>sí (1 ≠ 3)</td></tr><tr><td>4</td><td>INC AX</td><td>2</td><td>—</td></tr><tr><td>5</td><td>CMP / JNE</td><td>2</td><td>sí</td></tr><tr><td>6</td><td>INC AX</td><td>3</td><td>—</td></tr><tr><td>7</td><td>CMP / JNE</td><td>3</td><td>no: sigue en MOV BX, AX</td></tr></tbody></table>
+<h2 id="c3"><span class="num">3</span>Bits, bytes y representación de la información</h2>
+<table class="t bits"><thead><tr><th></th><th>b7</th><th>b6</th><th>b5</th><th>b4</th><th>b3</th><th>b2</th><th>b1</th><th>b0</th></tr></thead><tbody><tr><td>peso</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr><tr><td>3Ch = 60</td><td>0</td><td>0</td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td>0</td><td>0</td></tr><tr><td>nibbles</td><td colspan="4">0011 = 3h (nibble alto)</td><td colspan="4">1100 = Ch (nibble bajo)</td></tr></tbody></table>
+<table class="t "><thead><tr><th>Unidad</th><th>Bits</th><th>Valores distintos</th><th>En el 8086</th></tr></thead><tbody><tr><td>bit</td><td>1</td><td>2 (0 o 1)</td><td>una bandera, un bit de un puerto</td></tr><tr><td>nibble</td><td>4</td><td>16</td><td>un dígito hexadecimal</td></tr><tr><td>byte</td><td>8</td><td>256</td><td>AL, AH, un puerto de 8 bits, <code>char</code></td></tr><tr><td>palabra (word)</td><td>16</td><td>65536</td><td>AX, SP, IP, CS, un puerto de 16 bits, <code>short</code></td></tr><tr><td>doble palabra</td><td>32</td><td>4294967296</td><td><code>long</code> (el 8086 la maneja en dos registros)</td></tr></tbody></table>
+<p><b>Bit menos significativo (LSB)</b> = bit 0, el de la derecha, peso 1. <b>Más significativo (MSB)</b> = el de la izquierda (bit 7 en un byte, bit 15 en una palabra). En las letras de examen "el bit 0" siempre es el LSB.</p>
+<h3>Binario, decimal y hexadecimal</h3>
+<table class="t "><thead><tr><th>Conversión</th><th>Método</th><th>Ejemplo</th></tr></thead><tbody><tr><td>binario → decimal</td><td>Sumar los pesos de los bits en 1</td><td>0011 1100b = 32+16+8+4 = 60</td></tr><tr><td>decimal → binario</td><td>Dividir entre 2 y leer los restos de abajo hacia arriba</td><td>60 → 30 r0 → 15 r0 → 7 r1 → 3 r1 → 1 r1 → 0 r1: 111100b</td></tr><tr><td>binario ↔ hex</td><td>Agrupar de a 4 bits desde la derecha</td><td>0011 1100b = 3Ch; A5h = 1010 0101b</td></tr><tr><td>hex → decimal</td><td>Pesos 16⁰, 16¹, 16²…</td><td>3Ch = 3×16 + 12 = 60; 0024h = 2×16 + 4 = 36</td></tr><tr><td>decimal → hex</td><td>Dividir entre 16</td><td>160 = 10×16 + 0 = A0h</td></tr></tbody></table>
+<h3>Con y sin signo: complemento a 2</h3>
+<p>Los mismos 8 bits se pueden leer de dos maneras. <b>Sin signo</b>: 0 a 255. <b>Con signo en complemento a 2</b>: el MSB pesa −128 en lugar de +128, así que el rango es −128 a 127. Para obtener −x: invertir todos los bits de x y sumar 1.</p>
+<table class="t small"><thead><tr><th>Bits</th><th>Sin signo</th><th>Con signo</th></tr></thead><tbody><tr><td>0000 0101</td><td>5</td><td>5</td></tr><tr><td>1111 1011</td><td>251</td><td>−5 (invertir 0000 0101 → 1111 1010, +1 → 1111 1011)</td></tr><tr><td>1000 0000</td><td>128</td><td>−128</td></tr><tr><td>0111 1111</td><td>127</td><td>127</td></tr><tr><td>1111 1111</td><td>255</td><td>−1</td></tr></tbody></table>
+<div class="widget" data-w="num" ></div>
+<div class="box warn"><div class="bt">Por qué importa en E/S</div><p>Un puerto de radar devuelve 1000 0110b. Leído en un <code>char</code> con signo es −122 y <code>r &gt;&gt; 1</code> da un número negativo; en <code>unsigned char</code> es 134 y <code>r &gt;&gt; 1</code> = 67 metros. Por eso los bytes de puertos van en <code>unsigned char</code> (error de la solución oficial del 15/12/2025).</p></div>
+<div class="box q"><div class="bt">Para practicar</div><ol><li>Pasá 0026h a decimal. <details class="mini"><summary>respuesta</summary>2×16 + 6 = 38.</details></li><li>Pasá 300 a hexadecimal y decí si entra en un byte. <details class="mini"><summary>respuesta</summary>300 = 1×256 + 2×16 + 12 = 12Ch. No entra en un byte (máx. 255): necesita 16 bits.</details></li><li>¿Qué valor con signo tiene F6h en 8 bits? <details class="mini"><summary>respuesta</summary>F6h = 1111 0110; invertir = 0000 1001, +1 = 0000 1010 = 10 → −10.</details></li></ol></div>
+<h2 id="c4"><span class="num">4</span>Los registros del 8086</h2>
+<svg viewBox="0 0 640 150" class="fig"><rect x="20" y="20" width="300" height="40" fill="#3b6ea5"/><line x1="170" y1="20" x2="170" y2="60" stroke="#fff" stroke-width="2"/>
+<text x="95" y="45" class="in" text-anchor="middle">AH (bits 15..8)</text><text x="245" y="45" class="in" text-anchor="middle">AL (bits 7..0)</text>
+<text x="170" y="80" class="lb" text-anchor="middle">AX = 16 bits = AH × 256 + AL</text>
+<text x="20" y="110" class="ax">Ejemplo: AX = 1234h → AH = 12h, AL = 34h. Si se hace MOV AL, 0FFh → AX = 12FFh (AH no cambia).</text>
+<text x="20" y="130" class="ax">Lo mismo con BX = BH:BL, CX = CH:CL, DX = DH:DL. SI, DI, BP, SP y los de segmento no tienen mitades.</text></svg>
+<table class="t small"><thead><tr><th>Registro</th><th>Bits</th><th>Uso típico</th><th>En este tema</th></tr></thead><tbody><tr><td>AX (AH, AL)</td><td>16 (8+8)</td><td>Acumulador: operaciones aritméticas</td><td><b>Dato de IN/OUT</b>: solo AL (byte) o AX (palabra)</td></tr><tr><td>BX (BH, BL)</td><td>16</td><td>Base: único de uso general que sirve de índice en <code>[BX]</code></td><td>Índice de arreglos (<code>CS:[mensaje+BX]</code>)</td></tr><tr><td>CX (CH, CL)</td><td>16</td><td>Contador de loops; CL = cantidad de desplazamientos</td><td>Loops</td></tr><tr><td>DX (DH, DL)</td><td>16</td><td>Datos; parte alta en multiplicaciones</td><td><b>Dirección del puerto</b> en IN/OUT</td></tr><tr><td>SI, DI</td><td>16</td><td>Índices fuente y destino</td><td>Índices de arreglos</td></tr><tr><td>BP</td><td>16</td><td>Base de la pila: acceder a parámetros y locales <code>[BP+4]</code></td><td>Funciones con parámetros</td></tr><tr><td>SP</td><td>16</td><td><b>Tope de la pila</b> (stack pointer)</td><td>Lo mueven PUSH, POP, CALL, RET, IRET y la interrupción</td></tr><tr><td>CS</td><td>16</td><td>Segmento de código</td><td>Parte de la dirección de la rutina (vector)</td></tr><tr><td>DS</td><td>16</td><td>Segmento de datos por defecto</td><td>Peligroso en rutinas: es del programa interrumpido</td></tr><tr><td>ES</td><td>16</td><td>Segmento extra</td><td>ES = 0 para escribir el vector</td></tr><tr><td>SS</td><td>16</td><td>Segmento de la pila</td><td>Con SP da la dirección física del tope</td></tr><tr><td>IP</td><td>16</td><td>Dirección (desplazamiento) de la próxima instrucción</td><td>Lo guarda la interrupción y lo restaura IRET</td></tr><tr><td>FLAGS</td><td>16</td><td>Banderas de estado y de control</td><td>IF habilita interrupciones (cap. 6)</td></tr></tbody></table>
+<div class="box q"><div class="bt">Para practicar</div><ol><li>AX = ABCDh. ¿Cuánto valen AH y AL? ¿Y AX después de MOV AH, 0? <details class="mini"><summary>respuesta</summary>AH = ABh, AL = CDh. Después: AX = 00CDh.</details></li><li>¿Con qué registros se hace un IN de un puerto de 16 bits cuya dirección es 300h? <details class="mini"><summary>respuesta</summary><code>MOV DX, 300h</code> / <code>IN AX, DX</code>: dirección en DX (300h no entra en 8 bits), dato en AX.</details></li></ol></div>
+<h2 id="c5"><span class="num">5</span>Las instrucciones de ensamblador que vamos a usar</h2>
+<p>Formato general: <code>OPERACIÓN destino, fuente</code>. El resultado queda en el destino. Los operandos pueden ser un registro (<code>AX</code>), un inmediato (<code>5</code>, <code>24h</code>) o memoria (<code>[BX]</code>, <code>ES:[0024h]</code>). <b>Nunca</b> se permiten dos operandos de memoria en la misma instrucción, ni un inmediato como destino.</p>
+<table class="t small"><thead><tr><th>Instrucción</th><th>Qué hace</th><th>Operandos admitidos</th><th>Banderas</th><th>Ejemplo: antes → después</th></tr></thead><tbody><tr><td><code>MOV d, f</code></td><td>d = f (copia)</td><td>reg/mem ← reg/mem/inm (no mem←mem). A un registro de segmento solo desde reg o mem; no <code>MOV ES, 0</code></td><td>ninguna</td><td>AX=?, <code>MOV AX, 5</code> → AX=0005h</td></tr><tr><td><code>XOR d, f</code></td><td>d = d XOR f bit a bit</td><td>reg/mem, reg/mem/inm</td><td>ZF, SF, PF; CF=0, OF=0</td><td>AX=1234h, <code>XOR AX, AX</code> → AX=0, ZF=1</td></tr><tr><td><code>AND d, f</code></td><td>d = d AND f</td><td>ídem</td><td>ídem</td><td>AL=36h, <code>AND AL, 0Fh</code> → AL=06h</td></tr><tr><td><code>OR d, f</code></td><td>d = d OR f</td><td>ídem</td><td>ídem</td><td>AL=04h, <code>OR AL, 10h</code> → AL=14h</td></tr><tr><td><code>NOT d</code></td><td>invierte todos los bits</td><td>reg/mem</td><td>ninguna</td><td>AL=0Fh → F0h</td></tr><tr><td><code>ADD d, f</code></td><td>d = d + f</td><td>reg/mem, reg/mem/inm</td><td>CF, ZF, SF, OF, PF, AF</td><td>AL=FFh, <code>ADD AL, 1</code> → AL=00h, CF=1, ZF=1</td></tr><tr><td><code>SUB d, f</code></td><td>d = d − f</td><td>ídem</td><td>ídem (CF = "pidió prestado")</td><td>AL=3, <code>SUB AL, 5</code> → AL=FEh, CF=1, SF=1</td></tr><tr><td><code>INC d</code> / <code>DEC d</code></td><td>d = d ± 1</td><td>reg/mem</td><td>como ADD/SUB pero <b>no tocan CF</b></td><td>CX=0, <code>DEC CX</code> → FFFFh</td></tr><tr><td><code>CMP a, b</code></td><td>calcula a − b y <b>descarta</b> el resultado</td><td>como SUB</td><td>como SUB</td><td>AX=5, <code>CMP AX, 5</code> → ZF=1, AX sigue en 5</td></tr><tr><td><code>TEST a, b</code></td><td>calcula a AND b y lo descarta</td><td>como AND</td><td>como AND</td><td>AL=14h, <code>TEST AL, 01h</code> → ZF=1 (bit 0 en 0)</td></tr><tr><td><code>JMP etiq</code></td><td>IP = etiq (salto incondicional)</td><td>etiqueta</td><td>ninguna</td><td>—</td></tr><tr><td><code>CALL etiq</code></td><td>apila IP de retorno; IP = etiq</td><td>etiqueta (cercano)</td><td>ninguna</td><td>SP baja 2</td></tr><tr><td><code>RET</code></td><td>IP = POP</td><td>—</td><td>ninguna</td><td>SP sube 2</td></tr><tr><td><code>PUSH r</code></td><td>SP = SP − 2; [SS:SP] = r</td><td>registro o memoria de 16 bits (no AL)</td><td>ninguna</td><td>cap. 8</td></tr><tr><td><code>POP r</code></td><td>r = [SS:SP]; SP = SP + 2</td><td>ídem (no CS)</td><td>ninguna</td><td>cap. 8</td></tr><tr><td><code>PUSHF</code> / <code>POPF</code></td><td>apila / desapila FLAGS</td><td>—</td><td>POPF las cambia todas</td><td>cap. 32</td></tr><tr><td><code>CLI</code> / <code>STI</code></td><td>IF = 0 / IF = 1</td><td>—</td><td>solo IF</td><td>cap. 31</td></tr><tr><td><code>IN AL, DX</code></td><td>AL = byte del puerto DX</td><td>AL o AX; puerto en DX o inmediato ≤ FFh</td><td>ninguna</td><td>cap. 23</td></tr><tr><td><code>OUT DX, AL</code></td><td>puerto DX = AL</td><td>ídem</td><td>ninguna</td><td>cap. 23</td></tr><tr><td><code>IRET</code></td><td>IP = POP, CS = POP, FLAGS = POP</td><td>—</td><td>todas (las restaura)</td><td>cap. 40</td></tr></tbody></table>
+<h3>Saltos condicionales: con y sin signo</h3>
+<table class="t small"><thead><tr><th>Salto</th><th>Salta si…</th><th>Bandera que mira</th><th>Uso</th></tr></thead><tbody><tr><td><code>JE</code> = <code>JZ</code></td><td>igual / resultado cero</td><td>ZF = 1</td><td>después de CMP: iguales; después de TEST: bit en 0</td></tr><tr><td><code>JNE</code> = <code>JNZ</code></td><td>distinto / no cero</td><td>ZF = 0</td><td></td></tr><tr><td><code>JA</code> (above)</td><td>mayor, <b>sin signo</b></td><td>CF = 0 y ZF = 0</td><td>contadores, puertos, tics</td></tr><tr><td><code>JAE</code></td><td>mayor o igual, sin signo</td><td>CF = 0</td><td></td></tr><tr><td><code>JB</code> (below)</td><td>menor, sin signo</td><td>CF = 1</td><td></td></tr><tr><td><code>JBE</code></td><td>menor o igual, sin signo</td><td>CF = 1 o ZF = 1</td><td></td></tr><tr><td><code>JG</code> (greater)</td><td>mayor, <b>con signo</b></td><td>ZF = 0 y SF = OF</td><td>números que pueden ser negativos</td></tr><tr><td><code>JL</code> (less)</td><td>menor, con signo</td><td>SF ≠ OF</td><td></td></tr></tbody></table>
+<details class="ej"><summary><b>Ejercicio resuelto.</b> Con AL = 0F0h (240 sin signo, −16 con signo), <code>CMP AL, 10h</code>. ¿Salta <code>JA</code>? ¿Y <code>JG</code>?</summary><div class="sol">240 − 16 = 224 sin préstamo: CF = 0, ZF = 0 → <b>JA salta</b> (240 &gt; 16). Con signo es −16 − 16 = −32: SF = 1, OF = 0 → SF ≠ OF → <b>JG no salta</b> (−16 no es mayor que 16). Los mismos bits, dos respuestas: elegí el salto según el tipo de la variable en C.</div></details>
+<div class="widget" data-w="stack" data-esc="callret"></div>
+<h2 id="c6"><span class="num">6</span>FLAGS: las banderas</h2>
+<table class="t bits"><thead><tr><th>bit</th><th>15–12</th><th>11</th><th>10</th><th>9</th><th>8</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th></tr></thead><tbody><tr><td>nombre</td><td>—</td><td>OF</td><td>DF</td><td><b>IF</b></td><td><b>TF</b></td><td>SF</td><td>ZF</td><td>—</td><td>AF</td><td>—</td><td>PF</td><td>1</td><td>CF</td></tr><tr><td>0202h</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+<table class="t small"><thead><tr><th>Bandera</th><th>Nombre</th><th>Se pone en 1 cuando…</th><th>La usan</th></tr></thead><tbody><tr><td>ZF</td><td>Zero</td><td>el resultado es 0</td><td>JE/JZ, JNE/JNZ</td></tr><tr><td>CF</td><td>Carry</td><td>una suma sin signo se pasa del rango o una resta pide prestado (a &lt; b sin signo)</td><td>JB, JAE, JA, JBE</td></tr><tr><td>SF</td><td>Sign</td><td>el bit más significativo del resultado es 1</td><td>JL, JG</td></tr><tr><td>OF</td><td>Overflow</td><td>una operación con signo se pasa del rango (ej. 127 + 1 en 8 bits)</td><td>JL, JG</td></tr><tr><td><b>IF</b></td><td>Interrupt</td><td><b>no lo pone una cuenta</b>: lo ponen STI (1), CLI (0), la entrada a una interrupción (0), IRET y POPF (valor guardado)</td><td>la CPU para decidir si acepta INTR</td></tr><tr><td>TF</td><td>Trap</td><td>modo paso a paso (depuración); la interrupción lo pone en 0</td><td>depuradores</td></tr></tbody></table>
+<p><b>JE y JZ son la misma instrucción</b> (mismo código de máquina, miran ZF). Se escriben distinto para que se lea la intención: después de <code>CMP a, b</code>, ZF = 1 significa "a − b = 0", o sea a = b → <code>JE</code> ("jump if equal"); después de <code>TEST AL, 01h</code>, ZF = 1 significa "el AND dio cero", o sea el bit estaba en 0 → <code>JZ</code>.</p>
+<p>FLAGS con valor 0202h es el típico de un programa normal: bit 1 (siempre 1) e IF = 1. Es el que usan los simuladores.</p>
+<div class="widget" data-w="bits" ></div>
+<h2 id="c7"><span class="num">7</span>Memoria segmentada: segmento, desplazamiento y dirección física</h2>
+<svg viewBox="0 0 640 140" class="fig"><rect x="20" y="30" width="600" height="34" fill="#eef1f6" stroke="#99a"/>
+<text x="24" y="22" class="ax">memoria física: 00000h … FFFFFh (1 MB, direcciones de 20 bits)</text>
+<rect x="200" y="30" width="250" height="34" fill="#3b6ea5" opacity=".85"/><text x="325" y="52" class="in" text-anchor="middle">segmento de 64 KB</text>
+<line x1="200" y1="70" x2="200" y2="96" stroke="#b33" stroke-width="2"/><text x="200" y="112" class="ax" text-anchor="middle" fill="#b33">inicio = segmento × 16</text>
+<line x1="320" y1="70" x2="320" y2="96" stroke="#2a7a3a" stroke-width="2"/><text x="330" y="112" class="ax" fill="#2a7a3a">física = segmento × 16 + desplazamiento</text>
+<text x="200" y="132" class="ax">el desplazamiento (16 bits, 0…FFFFh) dice cuánto avanzar desde el inicio</text></svg>
+<p>Los registros del 8086 son de 16 bits (máximo FFFFh = 64 KB) pero la memoria tiene 1 MB (20 bits). La solución: una dirección se da con dos números, <b>segmento:desplazamiento</b> (dirección lógica), y la CPU calcula la <b>dirección física</b>:</p>
+<div class="formula">física = segmento × 16 + desplazamiento = segmento × 10h + desplazamiento</div>
+<table class="t "><thead><tr><th>Par</th><th>Quién lo usa</th><th>Ejemplo</th></tr></thead><tbody><tr><td>CS:IP</td><td>la CPU, para buscar la próxima instrucción</td><td>3340h:000Ah = 33400h + 000Ah = 3340Ah</td></tr><tr><td>SS:SP</td><td>PUSH/POP/CALL/RET/IRET e interrupciones</td><td>3000h:0FFEh = 30FFEh</td></tr><tr><td>DS:x</td><td>accesos a datos por defecto (<code>[x]</code>)</td><td>—</td></tr><tr><td>ES:x</td><td>cuando se escribe <code>ES:[x]</code></td><td>0000h:0024h = 00024h (vector)</td></tr><tr><td>CS:x</td><td>cuando se escribe <code>CS:[x]</code></td><td>variables de una rutina</td></tr></tbody></table>
+<div class="widget" data-w="seg" ></div>
+<div class="box q"><div class="bt">Para practicar</div><ol><li>¿Qué física da 1000h:0200h? <details class="mini"><summary>respuesta</summary>10000h + 0200h = 10200h.</details></li><li>Dos pares distintos para 3340Ah. <details class="mini"><summary>respuesta</summary>3340h:000Ah y 3300h:040Ah (y muchos más).</details></li><li>¿Por qué ES = 0 hace que ES:[0024h] sea la física 00024h? <details class="mini"><summary>respuesta</summary>0 × 16 + 24h = 24h.</details></li></ol></div>
+<h2 id="c8"><span class="num">8</span>La pila (stack)</h2>
+<svg viewBox="0 0 640 175" class="fig"><defs><marker id="b8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334"/></marker></defs><rect x="200" y="10" width="230" height="28" fill="#c9ccd3" stroke="#99a"/><text x="315" y="28" class="in sm" text-anchor="middle" style="fill:#334">registros que salvó la rutina (PUSH)</text><rect x="200" y="40" width="230" height="28" fill="#c8682a" stroke="#99a"/><text x="315" y="58" class="in sm" text-anchor="middle" >IP de retorno</text><rect x="200" y="70" width="230" height="28" fill="#b8862b" stroke="#99a"/><text x="315" y="88" class="in sm" text-anchor="middle" >CS de retorno</text><rect x="200" y="100" width="230" height="28" fill="#7a5aa8" stroke="#99a"/><text x="315" y="118" class="in sm" text-anchor="middle" >FLAGS</text><rect x="200" y="130" width="230" height="28" fill="#eef1f6" stroke="#99a"/><text x="315" y="148" class="in sm" text-anchor="middle" style="fill:#334">stack del programa interrumpido</text><text x="190" y="58" class="ax" text-anchor="end">SS:SP al entrar a la rutina →</text><text x="190" y="88" class="ax" text-anchor="end">SP + 2</text><text x="190" y="118" class="ax" text-anchor="end">SP + 4</text><text x="445" y="58" class="ax">↑ IRET hace POP IP</text><text x="445" y="88" class="ax">↑ POP CS</text><text x="445" y="118" class="ax">↑ POPF (vuelve el IF anterior)</text><text x="445" y="28" class="ax" fill="#b33">sacarlos antes del IRET (POP en orden inverso)</text><text x="200" y="168" class="ax">El stack crece hacia direcciones menores: lo último apilado (IP) queda arriba.</text></svg>
+<p>Una <b>pila</b> es una zona de memoria que se usa como una pila de platos: lo último que se pone es lo primero que se saca (<b>LIFO</b>, <i>last in, first out</i>). En el 8086 está en el segmento SS y el registro <b>SP</b> apunta al <b>tope</b> (la última palabra guardada). La pila <b>crece hacia direcciones menores</b>: cada PUSH resta 2 a SP.</p>
+<table class="t "><thead><tr><th>Operación</th><th>Pasos exactos</th><th>SP</th></tr></thead><tbody><tr><td><code>PUSH AX</code></td><td>1) SP = SP − 2; 2) memoria[SS:SP] = AX (byte bajo en SP, byte alto en SP+1)</td><td>baja 2</td></tr><tr><td><code>POP AX</code></td><td>1) AX = memoria[SS:SP]; 2) SP = SP + 2. <b>La celda no se borra</b>.</td><td>sube 2</td></tr><tr><td><code>CALL f</code></td><td>PUSH de la dirección de retorno; IP = f</td><td>baja 2</td></tr><tr><td><code>RET</code></td><td>IP = POP</td><td>sube 2</td></tr></tbody></table>
+<div class="widget" data-w="stack" data-esc="pushpop"></div>
+<h3>BP, parámetros y variables locales</h3>
+<pre class="code"><span class="c">; C:  r = suma(a, b);      el llamador apila b y a, y llama</span>
+        PUSH b               <span class="c">; SP-2</span>
+        PUSH a               <span class="c">; SP-2</span>
+        CALL suma            <span class="c">; SP-2 (dirección de retorno)</span>
+        ADD  SP, 4           <span class="c">; el llamador descarta los parámetros</span>
+suma:   PUSH BP              <span class="c">; salvar el BP del llamador</span>
+        MOV  BP, SP          <span class="c">; BP = tope actual: referencia fija</span>
+        SUB  SP, 2           <span class="c">; reservar una variable local en [BP-2]</span>
+        MOV  AX, [BP+4]      <span class="c">; a  ([BP] = BP viejo, [BP+2] = retorno)</span>
+        ADD  AX, [BP+6]      <span class="c">; + b</span>
+        MOV  [BP-2], AX      <span class="c">; local = a + b</span>
+        MOV  SP, BP          <span class="c">; liberar locales</span>
+        POP  BP
+        RET                  <span class="c">; resultado en AX</span></pre>
+<table class="t small"><thead><tr><th>Dirección relativa a BP</th><th>Contenido</th></tr></thead><tbody><tr><td>[BP+6]</td><td>b (segundo parámetro)</td></tr><tr><td>[BP+4]</td><td>a (primer parámetro)</td></tr><tr><td>[BP+2]</td><td>dirección de retorno</td></tr><tr><td>[BP]</td><td>BP del llamador</td></tr><tr><td>[BP−2]</td><td>variable local</td></tr></tbody></table>
+<p>Esto se trabaja en el tema "Programación en 8086" (recursión). Para las interrupciones alcanza con PUSH, POP y saber qué hay en la pila; pero el mecanismo es el mismo: <b>todo lo que se apila se tiene que desapilar en orden inverso</b> antes de volver.</p>
+<div class="widget" data-w="stack" data-esc="poporden"></div>
+<h2 id="c9"><span class="num">9</span>El C que se usa en el curso</h2>
+<table class="t small"><thead><tr><th>Concepto</th><th>C</th><th>Qué significa</th></tr></thead><tbody><tr><td>Variable y tipo</td><td><code>unsigned char x = 0;</code></td><td>Un casillero de 1 byte, sin signo (0…255), que empieza en 0</td></tr><tr><td>Tipos</td><td><code>unsigned short</code> (2 bytes, 0…65535), <code>unsigned long</code> (4 bytes)</td><td>En el 8086 <code>int</code> = <code>short</code> = 16 bits</td></tr><tr><td>Global</td><td>declarada fuera de toda función</td><td>Existe todo el tiempo; la ven el main y las rutinas: <b>así se comunican</b></td></tr><tr><td>Local</td><td>declarada dentro de una función</td><td>Vive mientras corre la función (en la pila); se pierde al salir</td></tr><tr><td>Función</td><td><code>unsigned char f(unsigned char a) { return a + 1; }</code></td><td>Recibe parámetros, devuelve un valor</td></tr><tr><td>Arreglo</td><td><code>unsigned char m[16];</code> … <code>m[i] = b;</code></td><td>16 bytes seguidos; índice de 0 a 15</td></tr><tr><td>if / else</td><td><code>if (x == 3) {…} else {…}</code></td><td><code>==</code> compara; <code>=</code> asigna (error clásico)</td></tr><tr><td>switch</td><td><code>switch (estado) { case 1: …; break; }</code></td><td>Máquinas de estado</td></tr><tr><td>while / do…while / for</td><td><code>for (i = 0; i &lt; 16; i++)</code></td><td>do…while ejecuta al menos una vez</td></tr><tr><td>Lógicos</td><td><code>&amp;&amp;  ||  !</code></td><td>Verdadero / falso de expresiones enteras</td></tr><tr><td>Bit a bit</td><td><code>&amp;  |  ^  ~  &lt;&lt;  &gt;&gt;</code></td><td>Operan bit por bit (cap. 25)</td></tr><tr><td>Puntero</td><td><code>unsigned char *p = &amp;x; *p = 5;</code></td><td>Variable que guarda una dirección; <code>*p</code> es lo apuntado</td></tr></tbody></table>
+<h3>Extensiones del curso (no son C estándar)</h3>
+<table class="t "><thead><tr><th>Construcción</th><th>Significado</th><th>Equivale en 8086</th></tr></thead><tbody><tr><td><code>x = in(P)</code></td><td>leer el puerto de E/S P</td><td><code>IN AL, DX</code></td></tr><tr><td><code>out(P, v)</code></td><td>escribir v en el puerto P</td><td><code>OUT DX, AL</code></td></tr><tr><td><code>void interrupt f()</code></td><td>f es una rutina de interrupción (cap. 34)</td><td><code>f PROC FAR … IRET</code></td></tr><tr><td><code>disable()</code> / <code>enable()</code></td><td>deshabilitar / habilitar interrupciones</td><td><code>CLI</code> / <code>STI</code></td></tr></tbody></table>
+<p>El Práctico 10 lo dice así: "para manejar E/S en alto nivel deben utilizar las pseudo-instrucciones del tipo dato=in(DIR_E/S) y out(DIR_E/S, dato)" y "enable() y disable()". No hay que incluir bibliotecas ni preocuparse por cómo se implementan.</p>
+<section class="parte" id="parte-ii"><div class="pk">PARTE II</div><h1 class="ph">Unidades, frecuencias, períodos y tics</h1><p class="pi">Casi todos los problemas de E/S tienen un temporizador ("interrupción a 10 Hz", "a 20 kHz"). Para usarlo hay que pasar de segundos a tics y de tics a segundos sin errores. Esta parte arma ese cálculo desde la definición de unidad.</p></section>
+<h2 id="c10"><span class="num">10</span>Magnitud, unidad y prefijos</h2>
+<table class="t "><thead><tr><th>Palabra</th><th>Qué es</th><th>Ejemplo</th></tr></thead><tbody><tr><td><b>Magnitud</b></td><td>Algo que se puede medir.</td><td>tiempo, distancia, velocidad, frecuencia, cantidad de información</td></tr><tr><td><b>Unidad</b></td><td>La medida de referencia con la que se compara.</td><td>segundo (s), metro (m), hertz (Hz), byte (B)</td></tr><tr><td><b>Valor</b></td><td>Número × unidad. Sin la unidad, el número no dice nada.</td><td>"30" no es un plazo; "30 s" sí</td></tr><tr><td><b>Prefijo</b></td><td>Multiplica la unidad por una potencia de 10.</td><td>k = 1000, así que 20 kHz = 20 000 Hz</td></tr></tbody></table>
+<table class="t small"><thead><tr><th>Prefijo</th><th>Símbolo</th><th>Factor</th><th>Ejemplo de tiempo</th><th>Ejemplo de frecuencia</th></tr></thead><tbody><tr><td>mega</td><td>M</td><td>10<sup>6</sup> = 1 000 000</td><td>—</td><td>1 MHz = 1 000 000 Hz</td></tr><tr><td>kilo</td><td>k</td><td>10<sup>3</sup> = 1 000</td><td>1 ks = 1000 s (no se usa)</td><td>1 kHz = 1000 Hz</td></tr><tr><td>(ninguno)</td><td></td><td>1</td><td>1 s</td><td>1 Hz</td></tr><tr><td>mili</td><td>m</td><td>10<sup>−3</sup> = 0,001</td><td>1 ms = 0,001 s</td><td>—</td></tr><tr><td>micro</td><td>µ</td><td>10<sup>−6</sup> = 0,000 001</td><td>1 µs = 0,000 001 s</td><td>—</td></tr><tr><td>nano</td><td>n</td><td>10<sup>−9</sup></td><td>1 ns</td><td>—</td></tr></tbody></table>
+<p><b>Regla para convertir:</b> reemplazá el prefijo por su factor. <code>250 ms = 250 × 0,001 s = 0,25 s</code>. <code>400 kHz = 400 × 1000 Hz = 400 000 Hz</code>. Al revés, dividí: <code>0,02 s = 0,02 / 0,001 ms = 20 ms</code>.</p>
+<div class="box warn"><div class="bt">Mayúsculas y minúsculas importan</div><p><b>m</b> (mili, 0,001) no es <b>M</b> (mega, 1 000 000). <b>k</b> de kilo va en minúscula. <b>B</b> es byte y <b>b</b> es bit.</p></div>
+<div class="box q"><div class="bt">Para practicar</div><ol><li>¿Cuántos segundos son 50 µs? <details class="mini"><summary>respuesta</summary>50 × 0,000 001 = 0,000 05 s.</details></li><li>¿Cuántos Hz son 20 kHz? <details class="mini"><summary>respuesta</summary>20 × 1000 = 20 000 Hz.</details></li><li>¿Cuántos ms son 2,5 µs? <details class="mini"><summary>respuesta</summary>2,5 µs = 0,000 002 5 s = 0,0025 ms.</details></li></ol></div>
+<h2 id="c11"><span class="num">11</span>Frecuencia: cuántas veces por segundo</h2>
+<p><b>Frecuencia</b> (f) es cuántas veces ocurre un evento que se repite, por cada segundo. Su unidad es el <b>hertz</b>: <code>1 Hz = 1 vez por segundo</code>. Un temporizador "a 10 Hz" genera 10 interrupciones por segundo; cada una se llama <b>tic</b>.</p>
+<div class="widget" data-w="freq" ></div>
+<table class="t small"><thead><tr><th>Frase del problema</th><th>Significa</th></tr></thead><tbody><tr><td>"la rutina tiempo() se invoca con una frecuencia de 10 Hz"</td><td>10 tics por segundo: tiempo() corre 10 veces por segundo</td></tr><tr><td>"interrupción a 1 kHz"</td><td>1000 tics por segundo</td></tr><tr><td>"reloj de 20 kHz"</td><td>20 000 tics por segundo</td></tr><tr><td>"se invoca una vez por segundo"</td><td>1 Hz</td></tr></tbody></table>
+<h2 id="c12"><span class="num">12</span>Período: cuánto dura un ciclo</h2>
+<p>El <b>período</b> (T) es el tiempo entre dos tics seguidos. Si hay f tics por segundo, cada uno dura la f-ésima parte de un segundo:</p>
+<div class="formula">T = 1 / f &nbsp;&nbsp;&nbsp;&nbsp; f = 1 / T</div>
+<table class="t small"><thead><tr><th>f</th><th>Cálculo</th><th>T</th></tr></thead><tbody><tr><td>10 Hz</td><td>1 / 10 s</td><td>0,1 s = 100 ms</td></tr><tr><td>1 kHz</td><td>1 / 1000 s</td><td>0,001 s = 1 ms</td></tr><tr><td>20 kHz</td><td>1 / 20 000 s</td><td>0,000 05 s = 50 µs</td></tr><tr><td>400 kHz</td><td>1 / 400 000 s</td><td>0,000 002 5 s = 2,5 µs</td></tr></tbody></table>
+<p>Al revés: si un problema dice "cada 20 ms ocurre algo", la frecuencia es <code>1 / 0,02 s = 50 Hz</code>.</p>
+<h2 id="c13"><span class="num">13</span>Tabla de frecuencias que aparecen en los problemas</h2>
+<table class="t small"><thead><tr><th>f</th><th>T (1 tic)</th><th>Tics en 1 s</th><th>Dónde aparece</th></tr></thead><tbody><tr><td>1 Hz</td><td>1 s</td><td>1</td><td>SnackArk (plazo de 5 min = 300 tics)</td></tr><tr><td>10 Hz</td><td>100 ms</td><td>10</td><td>escape de gas (30 s = 300 tics), Fit-Flop usa 1 Hz</td></tr><tr><td>50 Hz</td><td>20 ms</td><td>50</td><td>ejemplo típico de red eléctrica</td></tr><tr><td>1 kHz</td><td>1 ms</td><td>1000</td><td>receptor de mensajes 11/02/2026 (20 ms = 20 tics)</td></tr><tr><td>20 kHz</td><td>50 µs</td><td>20 000</td><td>velocidad crucero 15/12/2025</td></tr><tr><td>400 kHz</td><td>2,5 µs</td><td>400 000</td><td>carteLED 13/02/2025 (250 ms = 100 000 tics)</td></tr></tbody></table>
+<h2 id="c14"><span class="num">14</span>De tiempo a tics: N = f × t</h2>
+<p>Si en un segundo hay f tics, en t segundos hay f × t tics. Antes de multiplicar, <b>f va en Hz y t en segundos</b>.</p>
+<div class="formula">N = f × t</div>
+<table class="t small"><thead><tr><th>Plazo</th><th>f</th><th>Pasar a unidades base</th><th>N</th><th>Tipo de la variable</th></tr></thead><tbody><tr><td>30 s</td><td>10 Hz</td><td>10 Hz × 30 s</td><td><b>300</b></td><td>no entra en 8 bits (máx. 255): <code>unsigned short</code></td></tr><tr><td>20 ms</td><td>1 kHz</td><td>1000 Hz × 0,02 s</td><td><b>20</b></td><td><code>unsigned char</code> alcanza</td></tr><tr><td>250 ms</td><td>400 kHz</td><td>400 000 Hz × 0,25 s</td><td><b>100 000</b></td><td>no entra en 16 bits (máx. 65 535): <code>unsigned long</code></td></tr><tr><td>5 min</td><td>1 Hz</td><td>1 Hz × 300 s</td><td><b>300</b></td><td><code>unsigned short</code></td></tr></tbody></table>
+<div class="widget" data-w="tics" ></div>
+<div class="box note"><div class="bt">Por qué importa el tipo</div><p>Un contador que pasa su máximo vuelve a 0 (desborde) sin aviso: un <code>unsigned char</code> que cuenta hasta 300 nunca llega, porque después de 255 viene 0. Elegí el tipo con el N máximo que pueda alcanzar la variable.</p></div>
+<h2 id="c15"><span class="num">15</span>De tics a tiempo: t = N / f</h2>
+<div class="formula">t = N / f = N × T</div>
+<table class="t small"><thead><tr><th>N</th><th>f</th><th>Cálculo</th><th>t</th></tr></thead><tbody><tr><td>5</td><td>10 Hz</td><td>5 / 10</td><td>0,5 s</td></tr><tr><td>20</td><td>1 kHz</td><td>20 / 1000</td><td>0,02 s = 20 ms</td></tr><tr><td>300</td><td>10 Hz</td><td>300 / 10</td><td>30 s</td></tr><tr><td>100 000</td><td>400 kHz</td><td>100 000 / 400 000</td><td>0,25 s = 250 ms</td></tr></tbody></table>
+<p>Esto se usa para <b>medir</b>: el crucero cuenta tics de 50 µs entre dos vueltas de la rueda; si contó N tics, la vuelta duró N / 20 000 s.</p>
+<h2 id="c16"><span class="num">16</span>Temporizador y contador</h2>
+<table class="t "><thead><tr><th></th><th>Temporizador (timer)</th><th>Contador de eventos</th></tr></thead><tbody><tr><td>Qué cuenta</td><td>tics regulares de un reloj</td><td>eventos externos (pulsos de un sensor, monedas, vueltas)</td></tr><tr><td>En el problema</td><td>"tiempo() se invoca a 10 Hz"</td><td>"cinta() se invoca cada 10 cm", "vuelta() en cada vuelta"</td></tr><tr><td>En C</td><td>una variable que tiempo() incrementa</td><td>una variable que la rutina del sensor incrementa</td></tr><tr><td>Combinados</td><td>medir una velocidad = contar eventos en un tiempo fijo, o contar tics entre dos eventos</td><td></td></tr></tbody></table>
+<pre class="code">unsigned short tics = 0;              <span class="c">// tics desde el último evento de referencia</span>
+void interrupt tiempo(void) {         <span class="c">// se invoca a f Hz</span>
+    if (tics &lt; 65535) tics++;         <span class="c">// saturar: no dar la vuelta a 0</span>
+}
+void interrupt evento(void) {         <span class="c">// el sensor avisa</span>
+    unsigned short n = tics;          <span class="c">// n tics desde el evento anterior: duró n / f segundos</span>
+    tics = 0;                         <span class="c">// el próximo intervalo empieza ahora</span>
+}</pre>
+<h2 id="c17"><span class="num">17</span>Frecuencia del reloj, frecuencia de interrupción y divisores</h2>
+<p>El hardware tiene un oscilador rápido (por ejemplo 1 MHz). Un <b>divisor</b> cuenta k ciclos del oscilador y genera un pedido de interrupción cada k ciclos. Así la frecuencia de interrupción es <code>f<sub>int</sub> = f<sub>reloj</sub> / k</code>.</p>
+<table class="t small"><thead><tr><th>f reloj</th><th>Divisor k</th><th>f interrupción</th><th>T</th></tr></thead><tbody><tr><td>1 MHz</td><td>1000</td><td>1 kHz</td><td>1 ms</td></tr><tr><td>1 MHz</td><td>100 000</td><td>10 Hz</td><td>100 ms</td></tr><tr><td>8 MHz</td><td>20</td><td>400 kHz</td><td>2,5 µs</td></tr></tbody></table>
+<p>En los problemas del curso <b>solo importa la frecuencia de interrupción</b>, que la letra da. No confundir con la frecuencia del CPU: el 8086 ejecuta muchas instrucciones entre dos tics; si los tics fueran demasiado seguidos, la rutina no llegaría a terminar antes del siguiente.</p>
+<h2 id="c18"><span class="num">18</span>Glosario de magnitudes</h2>
+<table class="t small"><thead><tr><th>Magnitud</th><th>Unidad base</th><th>Otras unidades</th><th>Conversión</th></tr></thead><tbody><tr><td>Tiempo</td><td>s</td><td>min, h, ms, µs</td><td>1 min = 60 s; 1 h = 3600 s</td></tr><tr><td>Distancia</td><td>m</td><td>cm, km</td><td>1 km = 1000 m; 1 m = 100 cm</td></tr><tr><td>Velocidad</td><td>m/s</td><td>km/h, cm/s</td><td>1 m/s = 3,6 km/h; 1 km/h = 100 000 cm / 3600 s ≈ 27,8 cm/s</td></tr><tr><td>Frecuencia</td><td>Hz = 1/s</td><td>kHz, MHz</td><td>1 kHz = 1000 Hz</td></tr><tr><td>Información</td><td>bit, byte (B)</td><td>KB / KiB, MB / MiB</td><td>KB = 1000 B (SI); KiB = 1024 B (binario). En memorias el curso usa 1 K = 1024</td></tr><tr><td>Eventos</td><td>(adimensional)</td><td>pulsos, vueltas, monedas</td><td>se cuentan, no tienen unidad física</td></tr></tbody></table>
+<h2 id="c19"><span class="num">19</span>Velocidad y distancia con contadores</h2>
+<div class="formula">velocidad = distancia / tiempo</div>
+<h3>Fit-Flop (taller 9): contar eventos en un tiempo fijo</h3>
+<table class="t small"><thead><tr><th>Dato</th><th>Valor</th></tr></thead><tbody><tr><td>Un pulso de cinta()</td><td>10 cm recorridos</td></tr><tr><td>tiempo()</td><td>1 Hz: un tic por segundo</td></tr><tr><td>Pulsos contados en el último segundo</td><td>p</td></tr><tr><td>Aproximación que da la letra</td><td>1 km/h ≈ 30 cm/s</td></tr></tbody></table>
+<pre class="code">v = p × 10 cm / 1 s = 10p cm/s
+v [km/h] = 10p / 30 = p / 3
+v [décimas de km/h] = 10 × p / 3 = 10p / 3      (multiplicar antes de dividir, en enteros)
+Ejemplo: p = 33 pulsos  →  10 × 33 / 3 = 110 décimas = 11 km/h</pre>
+<p>Con el valor exacto (27,8 cm/s) daría 10p / 2,78 ≈ 3,6p décimas. Usá la aproximación que da la letra: es la que espera la corrección.</p>
+<h3>Velocidad crucero (examen 15/12/2025): contar tics entre dos eventos</h3>
+<pre class="code">Una vuelta = 2 m.  tiempo() a 20 kHz.  Entre dos vuelta() se contaron N tics.
+t = N / 20 000 s
+v = 2 m / (N / 20 000 s) = 40 000 / N  m/s
+v [km/h] = 40 000 / N × 3,6 = 144 000 / N
+Ejemplo: N = 1440  →  100 km/h.   Para 1 km/h hacen falta N = 144 000 tics: unsigned long.</pre>
+<h2 id="c20"><span class="num">20</span>Ventanas de tiempo y criterio de corte</h2>
+<div class="chunk"><div class="ck">De la guía de examen · Temporizadores: de segundos a tics</div><table class="t small"><thead><tr><th>Frecuencia</th><th>1 tic</th><th>Plazo</th><th>Tics</th><th>Tipo</th></tr></thead><tbody><tr><td>1 Hz</td><td>1 s</td><td>5 min (SnackArk)</td><td>300</td><td>unsigned short</td></tr><tr><td>10 Hz</td><td>100 ms</td><td>30 s (gas)</td><td>300</td><td>unsigned short</td></tr><tr><td>1 kHz</td><td>1 ms</td><td>20 ms (receptor)</td><td>20</td><td>unsigned char / short</td></tr><tr><td>20 kHz</td><td>50 µs</td><td>hasta 1 km/h entre vueltas (crucero)</td><td>144000</td><td><b>unsigned long</b></td></tr><tr><td>400 kHz</td><td>2,5 µs</td><td>250 ms (cartel)</td><td>100000</td><td><b>unsigned long</b></td></tr><tr><td>50 Hz</td><td>20 ms</td><td>1 s</td><td>50</td><td>unsigned char</td></tr></tbody></table>
+<svg viewBox="0 0 640 120" class="fig"><line x1="40" y1="40" x2="40" y2="80" stroke="#ddd"/><text x="40" y="95" class="ax" text-anchor="middle">0</text><line x1="62" y1="40" x2="62" y2="80" stroke="#ddd"/><line x1="84" y1="40" x2="84" y2="80" stroke="#ddd"/><line x1="106" y1="40" x2="106" y2="80" stroke="#ddd"/><line x1="128" y1="40" x2="128" y2="80" stroke="#ddd"/><line x1="150" y1="40" x2="150" y2="80" stroke="#ddd"/><text x="150" y="95" class="ax" text-anchor="middle">5</text><line x1="172" y1="40" x2="172" y2="80" stroke="#ddd"/><line x1="194" y1="40" x2="194" y2="80" stroke="#ddd"/><line x1="216" y1="40" x2="216" y2="80" stroke="#ddd"/><line x1="238" y1="40" x2="238" y2="80" stroke="#ddd"/><line x1="260" y1="40" x2="260" y2="80" stroke="#ddd"/><text x="260" y="95" class="ax" text-anchor="middle">10</text><line x1="282" y1="40" x2="282" y2="80" stroke="#ddd"/><line x1="304" y1="40" x2="304" y2="80" stroke="#ddd"/><line x1="326" y1="40" x2="326" y2="80" stroke="#ddd"/><line x1="348" y1="40" x2="348" y2="80" stroke="#ddd"/><line x1="370" y1="40" x2="370" y2="80" stroke="#ddd"/><text x="370" y="95" class="ax" text-anchor="middle">15</text><line x1="392" y1="40" x2="392" y2="80" stroke="#ddd"/><line x1="414" y1="40" x2="414" y2="80" stroke="#ddd"/><line x1="436" y1="40" x2="436" y2="80" stroke="#ddd"/><line x1="458" y1="40" x2="458" y2="80" stroke="#ddd"/><line x1="480" y1="40" x2="480" y2="80" stroke="#ddd"/><text x="480" y="95" class="ax" text-anchor="middle">20</text><line x1="502" y1="40" x2="502" y2="80" stroke="#ddd"/><line x1="524" y1="40" x2="524" y2="80" stroke="#ddd"/><line x1="546" y1="40" x2="546" y2="80" stroke="#ddd"/><line x1="568" y1="40" x2="568" y2="80" stroke="#ddd"/><line x1="590" y1="40" x2="590" y2="80" stroke="#ddd"/><text x="590" y="95" class="ax" text-anchor="middle">25</text><rect x="40" y="48" width="440" height="24" fill="#2a7a3a" opacity=".8"/><text x="260" y="64" class="in sm" text-anchor="middle">tics 0…19 → el byte se acepta</text><rect x="480" y="48" width="110" height="24" fill="#b33" opacity=".85"/><text x="535" y="64" class="in sm" text-anchor="middle">tics ≥ 20 → descartar</text><text x="34" y="30" class="ax">▼ byte anterior (tics = 0)</text><text x="304" y="112" class="ax" text-anchor="middle">ms (timer de 1 kHz: 1 tic = 1 ms)</text></svg>
+<p>Con un timer, <code>tics = k</code> significa que pasaron entre k y k+1 períodos desde el evento de referencia. La solución oficial del receptor (11/02/2026) descarta con <code>tics &gt;= 20</code>; seguí ese criterio. Reiniciá el contador en el evento desde el que se mide (cada byte, cada moneda, al empezar una entrega) y saturalo si puede quedar contando mucho tiempo.</p></div>
+<h2 id="c21"><span class="num">21</span>Método de 9 pasos para cualquier cálculo de unidades</h2>
+<ol><li>Escribir cada dato con su unidad (f = 400 kHz, t = 250 ms).</li><li>Pasar todo a unidades base: Hz, s, m.</li><li>Escribir la fórmula en letras (N = f × t).</li><li>Reemplazar con unidades y verificar que se cancelan (Hz × s = 1/s × s = sin unidad: tics).</li><li>Calcular.</li><li>Comprobar el orden de magnitud (¿100 000 tics en un cuarto de segundo a 400 kHz? sí, 400 000 por segundo).</li><li>Elegir el tipo de C según el máximo posible (≤ 255 char, ≤ 65 535 short, si no long).</li><li>En código entero, multiplicar antes de dividir para no perder decimales, cuidando que el producto no desborde.</li><li>Decidir el criterio de comparación (&gt;=, &gt;) y dejarlo escrito.</li></ol>
+<h2 id="c22"><span class="num">22</span>Errores comunes con unidades</h2>
+<table class="t small"><thead><tr><th>Error</th><th>Consecuencia</th><th>Corrección</th></tr></thead><tbody><tr><td>Multiplicar los números sin convertir: 1 kHz × 30 s escrito como 1 × 30</td><td>da 30 tics en lugar de 30 000 (error de 1000)</td><td>Convertir siempre a Hz y s antes. (kHz × ms sí se compensa: 10<sup>3</sup> × 10<sup>−3</sup> = 1, pero es una casualidad, no un método)</td></tr><tr><td>Usar <code>unsigned char</code> para 300 tics</td><td>nunca llega a 300: desborda a 0</td><td><code>unsigned short</code></td></tr><tr><td>Usar 16 bits para 100 000 o 144 000</td><td>desborda; el plazo no se cumple nunca</td><td><code>unsigned long</code> (en 8086, dos registros)</td></tr><tr><td>Dividir antes de multiplicar (<code>v * (d / 30)</code>)</td><td>d / 30 es 0 para d &lt; 30: el resultado es 0</td><td><code>v * d / 30</code></td></tr><tr><td>Confundir m (mili) con M (mega)</td><td>error de 10<sup>9</sup></td><td>leer el símbolo con cuidado</td></tr><tr><td>No reiniciar el contador en el evento de referencia</td><td>mide desde un momento equivocado</td><td>poner <code>tics = 0</code> en el evento</td></tr></tbody></table>
+<section class="parte" id="parte-iii"><div class="pk">PARTE III</div><h1 class="ph">Entrada/salida</h1><p class="pi">Cómo la CPU habla con los periféricos: las instrucciones IN y OUT, los buses, los registros de un controlador, las máscaras de bits y las tres formas de esperar a un periférico.</p></section>
+<h2 id="c23"><span class="num">23</span>IN y OUT a fondo</h2>
+<p>El 8086 tiene dos espacios de direcciones: la <b>memoria</b> (1 MB, se accede con MOV y casi todas las instrucciones) y el espacio de <b>E/S</b> (64 K puertos, solo con IN y OUT). Un <b>puerto</b> es la dirección de un registro de un controlador.</p>
+<table class="t small"><thead><tr><th>Instrucción</th><th>Qué hace</th><th>Operandos permitidos</th><th>Banderas</th></tr></thead><tbody><tr><td><code>IN AL, DX</code></td><td>Lee un byte del puerto cuyo número está en DX y lo deja en AL.</td><td>destino AL (byte) o AX (palabra); puerto en DX o inmediato de 8 bits (<code>IN AL, 60h</code>)</td><td>no cambia ninguna</td></tr><tr><td><code>IN AX, DX</code></td><td>Lee una palabra (16 bits) del puerto DX.</td><td>igual</td><td>no cambia</td></tr><tr><td><code>OUT DX, AL</code></td><td>Escribe el byte de AL en el puerto DX.</td><td>origen AL o AX; puerto en DX o inmediato de 8 bits</td><td>no cambia</td></tr><tr><td><code>OUT DX, AX</code></td><td>Escribe la palabra AX en el puerto DX.</td><td>igual</td><td>no cambia</td></tr></tbody></table>
+<pre class="code"><span class="c">; Leer el puerto 60h (por ejemplo, el dato de un teclado)</span>
+MOV DX, 60h     <span class="c">; DX = número de puerto (también vale: IN AL, 60h)</span>
+IN  AL, DX      <span class="c">; AL = byte que entrega el controlador; DX no cambia</span>
+
+<span class="c">; Escribir 5 en el puerto 80h</span>
+MOV DX, 80h     <span class="c">; DX = puerto destino</span>
+MOV AL, 5       <span class="c">; AL = dato (OUT solo acepta AL o AX como dato)</span>
+OUT DX, AL      <span class="c">; el controlador recibe 05h</span>
+
+<span class="c">; Palabra de 16 bits</span>
+IN  AX, DX      <span class="c">; AL = byte del puerto DX, AH = byte del puerto DX+1</span>
+OUT DX, AX      <span class="c">; escribe AL en DX y AH en DX+1 (puerto de 16 bits)</span></pre>
+<table class="t small traza"><thead><tr><th>Instrucción</th><th>DX</th><th>AL</th><th>Puerto 60h</th><th>Puerto 80h</th></tr></thead><tbody><tr><td>(antes)</td><td>0000</td><td>00</td><td>41h (dato listo)</td><td>00</td></tr><tr><td>MOV DX, 60h</td><td><b>0060</b></td><td>00</td><td>41h</td><td>00</td></tr><tr><td>IN AL, DX</td><td>0060</td><td><b>41</b></td><td>41h (si "se borra al leer", ahora 00)</td><td>00</td></tr><tr><td>MOV DX, 80h</td><td><b>0080</b></td><td>41</td><td>—</td><td>00</td></tr><tr><td>MOV AL, 5</td><td>0080</td><td><b>05</b></td><td>—</td><td>00</td></tr><tr><td>OUT DX, AL</td><td>0080</td><td>05</td><td>—</td><td><b>05</b></td></tr></tbody></table>
+<p>En C del curso: <code>x = in(0x60);</code> e <code>out(0x80, 5);</code> (cap. 9). Nunca se traducen con MOV a memoria.</p>
+<div class="chunk"><div class="ck">De la guía de examen · E/S aislada y E/S mapeada en memoria</div><table class="t "><thead><tr><th></th><th>E/S aislada (separada)</th><th>E/S mapeada en memoria</th></tr></thead><tbody><tr><td>Espacio de direcciones</td><td>Propio, reservado para E/S</td><td>El mismo que la memoria</td></tr><tr><td>Instrucciones</td><td>Especiales: <code>IN</code>, <code>OUT</code></td><td>Cualquiera que acceda a memoria</td></tr><tr><td>Ejemplo (Nota 15)</td><td>Familia Intel (8086)</td><td>SPARC y la mayoría de los RISC</td></tr><tr><td>Detalle</td><td>El espacio de E/S del PC es chico: la memoria de video se mapea en memoria.</td><td>Los registros no se comportan como memoria aunque se accedan como tal.</td></tr></tbody></table>
+<pre class="code">MOV DX, PUERTO    <span class="c">; dirección de E/S en DX (o inmediato de 8 bits: IN AL, 60h)</span>
+IN  AL, DX        <span class="c">; leer byte;  IN AX, DX lee palabra</span>
+MOV AL, 20
+OUT DX, AL        <span class="c">; escribir byte; OUT DX, AX escribe palabra</span></pre>
+<div class="box warn"><div class="bt">Qué no hacer</div><p><code>out(P, dato)</code> no se traduce como <code>MOV [P], dato</code>: en el 8086 el puerto no es memoria. Solo AL o AX pueden ser el dato de IN/OUT.</p></div></div>
+<h2 id="c24"><span class="num">24</span>Buses y controladores</h2>
+<div class="chunk"><div class="ck">De la guía de examen · Buses: cómo se conectan CPU, memoria y E/S</div><svg viewBox="0 0 640 200" class="fig"><defs><marker id="b1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334"/></marker></defs><rect x="40" y="15" width="140" height="44" rx="6" fill="#3b6ea5"/><text x="110" y="42" class="in" text-anchor="middle">CPU</text><line x1="110" y1="59" x2="110" y2="160" stroke="#334" stroke-width="2"/><rect x="250" y="15" width="140" height="44" rx="6" fill="#2a8a7f"/><text x="320" y="42" class="in" text-anchor="middle">Memoria</text><line x1="320" y1="59" x2="320" y2="160" stroke="#334" stroke-width="2"/><rect x="460" y="15" width="140" height="44" rx="6" fill="#c8682a"/><text x="530" y="42" class="in" text-anchor="middle">Controlador E/S</text><line x1="530" y1="59" x2="530" y2="160" stroke="#334" stroke-width="2"/><line x1="20" y1="100" x2="620" y2="100" stroke="#7a5aa8" stroke-width="7" opacity=".85"/><text x="24" y="93" class="ax">bus de direcciones</text><line x1="20" y1="128" x2="620" y2="128" stroke="#2a7a3a" stroke-width="7" opacity=".85"/><text x="24" y="121" class="ax">bus de datos</text><line x1="20" y1="156" x2="620" y2="156" stroke="#b8862b" stroke-width="7" opacity=".85"/><text x="24" y="149" class="ax">bus de control (Read/Write, Bus_Request/Grant, Interrupt_Request/ACK, Clock, Reset)</text><rect x="600" y="15" width="35" height="44" rx="4" fill="#777"/><text x="617" y="41" class="in tiny" text-anchor="middle">Perif.</text><line x1="600" y1="37" x2="602" y2="37" stroke="#334"/><text x="530" y="192" class="ax" text-anchor="middle">El periférico cuelga del controlador, no del bus</text></svg>
+<table class="t small"><thead><tr><th>Clasificación (Nota 15)</th><th>Tipos</th><th>Idea</th></tr></thead><tbody><tr><td>Por las líneas</td><td>Direcciones · datos · control</td><td>Qué posición se accede · qué valor viaja · cómo y cuándo (Memory/IO Read/Write, Bus_Request/Grant, Transfer_ACK, Interrupt_Request/ACK, Clock, Reset).</td></tr><tr><td>Por complejidad</td><td><b>Simple</b> (maestro-esclavo)</td><td>Un solo maestro (la CPU) inicia y controla toda transferencia; los esclavos esperan (por sondeo o avisando con una interrupción).</td></tr><tr><td></td><td><b>Inteligente</b> (bus mastering)</td><td>Cualquiera puede ser maestro; un arbitraje decide. <b>Centralizado = jerárquico</b> (bus request / bus grant a un árbitro). <b>Distribuido = equitativo</b> (sin árbitro, "votación").</td></tr><tr><td>Por ubicación</td><td>Internos · externos</td><td>Interno: dentro de la frontera del sistema (bus de memoria). Externo: SCSI, USB.</td></tr><tr><td>De expansión</td><td>ISA, MCA, EISA, VLB, PCI, AGP, PCIe</td><td>Conectan tarjetas a la placa madre. PCIe es serie, con "lanes" x1…x16, y full-duplex.</td></tr></tbody></table>
+<p>Lo que caracteriza un bus: especificación mecánica (conectores), eléctrica (voltajes, ancho de direcciones y datos, tiempos, reloj) y el <b>protocolo de comunicaciones</b>. El ancho de datos, si direcciones y datos van multiplexados y la frecuencia del reloj fijan la tasa de transferencia.</p></div>
+<div class="chunk"><div class="ck">De la guía de examen · Controlador de E/S y sus registros</div><svg viewBox="0 0 640 175" class="fig"><defs><marker id="b2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334"/></marker></defs><rect x="15" y="55" width="100" height="60" rx="6" fill="#3b6ea5"/><text x="65" y="90" class="in" text-anchor="middle">CPU</text><rect x="190" y="10" width="270" height="155" rx="8" fill="#fdf4ec" stroke="#c8682a" stroke-width="2"/><text x="325" y="28" class="lb" text-anchor="middle">Controlador de E/S</text><rect x="205" y="38" width="120" height="25" rx="3" fill="#2a7a3a"/><text x="265" y="55" class="in sm" text-anchor="middle">DATOS ENTRADA</text><text x="333" y="55" class="ax">periférico → CPU</text><rect x="205" y="69" width="120" height="25" rx="3" fill="#2a8a7f"/><text x="265" y="86" class="in sm" text-anchor="middle">DATOS SALIDA</text><text x="333" y="86" class="ax">CPU → periférico</text><rect x="205" y="100" width="120" height="25" rx="3" fill="#7a5aa8"/><text x="265" y="117" class="in sm" text-anchor="middle">ESTADO</text><text x="333" y="117" class="ax">listo, ocupado, error, pedido INT</text><rect x="205" y="131" width="120" height="25" rx="3" fill="#b8862b"/><text x="265" y="148" class="in sm" text-anchor="middle">CONTROL</text><text x="333" y="148" class="ax">órdenes, modo, MASK_INT</text><line x1="115" y1="85" x2="200" y2="85" stroke="#334" stroke-width="2" marker-end="url(#b2)"/><text x="157" y="78" class="ax" text-anchor="middle">IN / OUT</text><line x1="200" y1="100" x2="118" y2="100" stroke="#334" stroke-width="2" marker-end="url(#b2)"/><rect x="520" y="55" width="105" height="60" rx="6" fill="#777"/><text x="572" y="90" class="in" text-anchor="middle">Periférico</text><line x1="460" y1="85" x2="516" y2="85" stroke="#334" stroke-width="2" marker-end="url(#b2)"/><path d="M190,150 L150,150 L150,125 L118,125" fill="none" stroke="#b33" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#b2)"/><text x="40" y="145" class="ax" fill="#b33">INT = bit INT de ESTADO</text><text x="40" y="158" class="ax" fill="#b33">AND MASK_INT de CONTROL</text></svg>
+<table class="t small"><thead><tr><th>Tipo de registro (Nota 15)</th><th>Qué pasa</th><th>Consecuencia al programar</th></tr></thead><tbody><tr><td>Solo lectura</td><td>Si se escribe, no tiene efecto.</td><td>Solo <code>in()</code>.</td></tr><tr><td>Solo escritura</td><td>Si se lee, el resultado es <b>impredecible</b>.</td><td>Guardar una copia en una variable o armar el byte completo cada vez.</td></tr><tr><td>Lectura/escritura <b>independiente</b></td><td>Dos registros distintos en la misma dirección: uno de lectura y otro de escritura.</td><td>Lo que escribís <b>no</b> se puede releer: no sirve leer-modificar-escribir.</td></tr><tr><td>Lectura/escritura normal</td><td>Se comporta como memoria.</td><td>Para tocar un bit: leer, aplicar máscara y escribir.</td></tr><tr><td>"Se borra al leer" (dato de la letra)</td><td>La lectura consume el dato.</td><td>Leer <b>una sola vez</b> por evento y guardar en una variable.</td></tr></tbody></table>
+<p>Registros típicos: <b>datos de entrada</b>, <b>datos de salida</b>, <b>estado</b> (dato disponible, salida libre, pedido de interrupción pendiente, error) y <b>control</b> (órdenes, modo, máscara de interrupción). Los bits no definidos pueden valer cualquier cosa: para comparar hay que <b>enmascarar</b>, y al escribir algunos bits reservados deben ir en un valor fijo.</p>
+<div class="box warn"><div class="bt">La regla que más se olvida</div><p>"Lectura/escritura" en una letra de examen significa lectura/escritura normal salvo que diga lo contrario. Si dice solo escritura, no hay lectura posible: llevá una copia en una variable (<code>copia = copia | 0x01; out(P, copia);</code>).</p></div></div>
+<h2 id="c25"><span class="num">25</span>Máscaras de bits y precedencia de operadores</h2>
+<p>Un registro de E/S agrupa varios datos en un byte: cada bit o grupo de bits significa otra cosa. Una <b>máscara</b> es un valor con 1 en los bits que interesan. Probá en la tabla de abajo: hacé clic en los bits del valor y de la máscara.</p>
+<div class="widget" data-w="bits" ></div>
+<div class="chunk"><div class="ck">De la guía de examen · Máscaras: tocar un bit sin romper los demás</div><table class="t small"><thead><tr><th>Operación</th><th>C</th><th>8086 (byte en AL)</th></tr></thead><tbody><tr><td>¿Está en 1 el bit k?</td><td><code>(x &amp; (1 &lt;&lt; k)) != 0</code></td><td><code>TEST AL, máscara</code> + <code>JNZ</code></td></tr><tr><td>Poner en 1 el bit k</td><td><code>x = x | (1 &lt;&lt; k)</code></td><td><code>OR AL, máscara</code></td></tr><tr><td>Poner en 0 el bit k</td><td><code>x = x &amp; ~(1 &lt;&lt; k)</code></td><td><code>AND AL, ~máscara</code> (ej. <code>AND AL, 0FDh</code> borra el bit 1)</td></tr><tr><td>Invertir el bit k</td><td><code>x = x ^ (1 &lt;&lt; k)</code></td><td><code>XOR AL, máscara</code></td></tr><tr><td>Campo en bits 7..1</td><td><code>(x &gt;&gt; 1) &amp; 0x7F</code></td><td><code>SHR AL, 1</code></td></tr><tr><td>Armar campo en bits 13..7</td><td><code>(v &amp; 0x7F) &lt;&lt; 7</code></td><td><code>MOV CL, 7</code> / <code>SHL AX, CL</code></td></tr></tbody></table>
+<table class="t bits"><thead><tr><th>bit</th><th>7</th><th>6</th><th>5</th><th>4</th><th>3</th><th>2</th><th>1</th><th>0</th><th>valor</th></tr></thead><tbody><tr><td>orden de encender motor (bit 2)</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td>0</td><td>04h</td></tr><tr><td>+ LED (bit 4)</td><td>0</td><td>0</td><td>0</td><td><b>1</b></td><td>0</td><td>1</td><td>0</td><td>0</td><td>14h</td></tr><tr><td>máscara para apagar bit 1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td><b>0</b></td><td>1</td><td>FDh</td></tr></tbody></table>
+<div class="box warn"><div class="bt">Trampas de C</div><p><code>x &amp; 0x01 != 1</code> se evalúa como <code>x &amp; (0x01 != 1)</code>, o sea <code>x &amp; 0</code>: poné paréntesis, <code>(x &amp; 0x01) != 1</code>. <code>&amp;&amp;</code> no es <code>&amp;</code>. Los bytes de puertos van en <code>unsigned char</code>: con <code>char</code> con signo, <code>r &gt;&gt; 1</code> puede dar negativo si el bit 7 está en 1.</p></div></div>
+<table class="t small"><thead><tr><th>Precedencia en C (de mayor a menor, lo que importa acá)</th><th>Ejemplo</th></tr></thead><tbody><tr><td><code>~</code>, <code>!</code> (unarios)</td><td><code>~0x02</code> = FDh en un byte</td></tr><tr><td><code>*</code> <code>/</code> <code>%</code></td><td></td></tr><tr><td><code>+</code> <code>-</code></td><td></td></tr><tr><td><code>&lt;&lt;</code> <code>&gt;&gt;</code></td><td><code>1 &lt;&lt; k + 1</code> es <code>1 &lt;&lt; (k+1)</code></td></tr><tr><td><code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></td><td></td></tr><tr><td><code>==</code> <code>!=</code></td><td>van <b>antes</b> que <code>&amp;</code>: por eso <code>x &amp; 1 == 1</code> está mal</td></tr><tr><td><code>&amp;</code>, luego <code>^</code>, luego <code>|</code></td><td></td></tr><tr><td><code>&amp;&amp;</code>, luego <code>||</code></td><td></td></tr><tr><td><code>=</code> <code>|=</code> <code>&amp;=</code></td><td>lo último</td></tr></tbody></table>
+<div class="box ok"><div class="bt">Regla práctica</div><p>Siempre que mezcles <code>&amp;</code> o <code>|</code> con una comparación, poné paréntesis: <code>if ((estado &amp; 0x01) != 0)</code>.</p></div>
+<h2 id="c26"><span class="num">26</span>Sondeo, interrupciones y DMA sobre un mismo ejemplo</h2>
+<p>Un teclado entrega un byte por tecla en el puerto 60h; el bit 0 del puerto 64h indica "hay dato". Tres formas de leerlo:</p>
+<table class="t small"><thead><tr><th>Técnica</th><th>Código</th><th>Qué hace la CPU mientras no hay tecla</th></tr></thead><tbody><tr><td>Sondeo (polling)</td><td><code>while (!(in(0x64) &amp; 1)); c = in(0x60);</code></td><td>Gira en el while: no hace nada útil.</td></tr><tr><td>Interrupción</td><td><code>void interrupt teclado(void) { c = in(0x60); }</code></td><td>Ejecuta el programa; el hardware invoca la rutina cuando hay tecla.</td></tr><tr><td>DMA</td><td>la CPU programa "mové 512 bytes del disco a la dirección X" y espera la interrupción de fin</td><td>Ejecuta otra cosa; el controlador DMA usa el bus para copiar.</td></tr></tbody></table>
+<div class="chunk"><div class="ck">De la guía de examen · Sondeo, interrupciones y DMA</div><svg viewBox="0 0 640 150" class="fig"><text x="5" y="37" class="lb">Sondeo</text><rect x="120" y="20" width="50" height="26" rx="3" fill="#999"/><text x="145" y="37" class="in tiny" text-anchor="middle">consulta</text><rect x="172" y="20" width="50" height="26" rx="3" fill="#999"/><text x="197" y="37" class="in tiny" text-anchor="middle">consulta</text><rect x="224" y="20" width="50" height="26" rx="3" fill="#999"/><text x="249" y="37" class="in tiny" text-anchor="middle">consulta</text><rect x="276" y="20" width="50" height="26" rx="3" fill="#999"/><text x="301" y="37" class="in tiny" text-anchor="middle">consulta</text><rect x="328" y="20" width="58" height="26" rx="3" fill="#c8682a"/><text x="357" y="37" class="in tiny" text-anchor="middle">lee dato</text><rect x="388" y="20" width="50" height="26" rx="3" fill="#999"/><text x="413" y="37" class="in tiny" text-anchor="middle">consulta</text><rect x="440" y="20" width="50" height="26" rx="3" fill="#999"/><text x="465" y="37" class="in tiny" text-anchor="middle">consulta</text><rect x="492" y="20" width="50" height="26" rx="3" fill="#999"/><text x="517" y="37" class="in tiny" text-anchor="middle">consulta</text><rect x="544" y="20" width="50" height="26" rx="3" fill="#999"/><text x="569" y="37" class="in tiny" text-anchor="middle">consulta</text><text x="5" y="87" class="lb">Interrupción</text><rect x="120" y="70" width="93" height="26" rx="3" fill="#3b6ea5"/><text x="166.5" y="87" class="in tiny" text-anchor="middle">programa</text><rect x="215" y="70" width="93" height="26" rx="3" fill="#3b6ea5"/><text x="261.5" y="87" class="in tiny" text-anchor="middle">programa</text><rect x="310" y="70" width="58" height="26" rx="3" fill="#c8682a"/><text x="339" y="87" class="in tiny" text-anchor="middle">rutina</text><rect x="370" y="70" width="93" height="26" rx="3" fill="#3b6ea5"/><text x="416.5" y="87" class="in tiny" text-anchor="middle">programa</text><rect x="465" y="70" width="93" height="26" rx="3" fill="#3b6ea5"/><text x="511.5" y="87" class="in tiny" text-anchor="middle">programa</text><rect x="560" y="70" width="93" height="26" rx="3" fill="#3b6ea5"/><text x="606.5" y="87" class="in tiny" text-anchor="middle">programa</text><line x1="350" y1="10" x2="350" y2="110" stroke="#b33" stroke-dasharray="4 3"/><text x="350" y="125" class="ax" text-anchor="middle" fill="#b33">llega el dato</text><text x="120" y="145" class="ax">Con sondeo la CPU gasta ciclos aunque no haya novedad; con interrupciones solo trabaja para la E/S cuando el controlador avisa.</text></svg>
+<table class="t small"><thead><tr><th>Técnica</th><th>Cómo trabaja</th><th>Costo / cuándo conviene</th></tr></thead><tbody><tr><td>E/S programada con sondeo (polling, "poleo")</td><td>La CPU consulta en un loop el registro de estado.</td><td>Simple, pero desperdicia instrucciones esperando (Nota 16: 199.000 de cada 200.000 en el ejemplo del teclado a 1 MIPS).</td></tr><tr><td>Interrupciones</td><td>El controlador avisa; la CPU ejecuta la rutina y vuelve.</td><td>La CPU hace otra cosa entre eventos. Base de la multitarea y del sistema operativo.</td></tr><tr><td>DMA</td><td>Un controlador mueve bloques entre E/S y memoria sin la CPU.</td><td>Grandes bloques; la CPU programa la transferencia y recibe una interrupción al final.</td></tr></tbody></table>
+<h3>Sondeo dentro de un sistema con interrupciones (Nota 16, <a href="#c46">cap. 46</a>.9.2)</h3>
+<table class="t "><thead><tr><th>Dónde se consulta el controlador</th><th>Reacción</th></tr></thead><tbody><tr><td>En la rutina de un <b>timer</b> periódico</td><td>Con retardo: hasta un período del timer (ej.: escape de gas a 10 Hz).</td></tr><tr><td>En el <b>programa principal</b> (loop)</td><td>Instantánea. Solo en máquina dedicada (ej.: radar del control crucero).</td></tr></tbody></table></div>
+<section class="parte" id="parte-iv"><div class="pk">PARTE IV</div><h1 class="ph">Interrupciones desde cero</h1><p class="pi">Qué es una interrupción, quién la pide, cómo se identifica, cómo se habilita y enmascara, y qué hace exactamente la CPU cuando la atiende.</p></section>
+<h2 id="c27"><span class="num">27</span>Qué es una interrupción</h2>
+<table class="t "><thead><tr><th>Sin interrupciones</th><th>Con interrupciones</th></tr></thead><tbody><tr><td>El programa pregunta cada tanto "¿pasó algo?" (sondeo).</td><td>El periférico avisa; la CPU deja lo que hace, ejecuta una rutina y vuelve exactamente donde estaba.</td></tr><tr><td>El programa decide cuándo mirar.</td><td>El hardware decide cuándo: entre dos instrucciones cualesquiera.</td></tr></tbody></table>
+<p>Analogía: estás estudiando y suena el timbre. Marcás la página (guardar el contexto), atendés la puerta (rutina de servicio) y volvés a la página marcada (retorno). Lo que no podés hacer es volver con el libro en otra página: el programa interrumpido no se entera de que pasó algo.</p>
+<div class="chunk"><div class="ck">De la guía de examen · Qué es una interrupción</div><table class="t "><thead><tr><th>Palabra de la definición (Nota 16)</th><th>Significado</th></tr></thead><tbody><tr><td>Mecanismo que altera el orden lógico de ejecución</td><td>La próxima instrucción no es la apuntada por IP sino la primera de la rutina de servicio.</td></tr><tr><td>Respuesta a un evento externo</td><td>Lo genera el hardware de E/S (un controlador), no el programa.</td></tr><tr><td>Asincrónico y fuera de su control</td><td>El programa no sabe cuándo ni si va a ocurrir: puede caer entre dos instrucciones cualesquiera.</td></tr></tbody></table>
+<p>Definición alternativa: mecanismo que le permite al hardware invocar una rutina fuera del control del programa que se ejecuta. Por eso la rutina debe <b>preservar el contexto</b>: registros, banderas y variables del programa interrumpido.</p>
+<p>El 8086 también tiene la entrada <b>NMI</b> (no enmascarable, para eventos críticos como falla de alimentación o error de paridad), interrupciones internas (por ejemplo división por cero) y de software (<code>INT n</code>); todas usan el mismo vector.</p></div>
+<h2 id="c28"><span class="num">28</span>IRQ, INT e INTA: las señales</h2>
+<table class="t small"><thead><tr><th>Señal</th><th>Quién la pone</th><th>Significado</th></tr></thead><tbody><tr><td><b>IRQ</b> (interrupt request)</td><td>cada controlador de E/S, hacia el 8259</td><td>"tengo un pedido". IRQ0…IRQ7 en un 8259</td></tr><tr><td><b>INT</b> (o INTR en el 8086)</td><td>el 8259 (o el OR de los controladores), hacia la CPU</td><td>hay al menos un pedido pendiente</td></tr><tr><td><b>INTA</b> (interrupt acknowledge)</td><td>la CPU, hacia el 8259</td><td>"te atiendo: decime quién es"</td></tr><tr><td><b>identificador / tipo n</b></td><td>el 8259, por el bus de datos</td><td>número de 8 bits (0…255) que elige la entrada del vector</td></tr><tr><td><b>NMI</b></td><td>hardware crítico, directo a la CPU</td><td>pedido no enmascarable (tipo 2)</td></tr></tbody></table>
+<div class="box note"><div class="bt">Qué significa INT(R) = 1</div><p>Que hay un pedido pendiente en la entrada de la CPU. No significa que se vaya a atender ya: la CPU lo atiende al terminar la instrucción en curso <b>y solo si IF = 1</b>. Si IF = 0, el pedido espera (por nivel) o queda guardado en el FF (por flanco).</p></div>
+<div class="widget" data-w="ciclo" ></div>
+<h2 id="c29"><span class="num">29</span>Enmascarar y deshabilitar: expresiones lógicas</h2>
+<p>Hay dos llaves en serie. Una está en el controlador (<b>MASK_INT</b>, por periférico) y otra en la CPU (<b>IF</b>, para todos). Para que la rutina se invoque tienen que estar las dos cerradas.</p>
+<div class="formula">INT<sub>controlador</sub> = ESTADO.INT AND MASK_INT &nbsp;&nbsp;&nbsp; atiende = INT<sub>controlador</sub> AND IF</div>
+<table class="t small"><thead><tr><th>ESTADO.INT</th><th>MASK_INT</th><th>IF</th><th>INT del controlador</th><th>¿Se invoca la rutina?</th></tr></thead><tbody><tr><td>0</td><td>x</td><td>x</td><td>0</td><td>no: no hay pedido</td></tr><tr><td>1</td><td>0</td><td>x</td><td>0</td><td>no: controlador deshabilitado (el bit de ESTADO igual se ve en 1 por sondeo)</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>no todavía: enmascarado; queda pendiente</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td><b>sí</b>, al final de la instrucción en curso</td></tr></tbody></table>
+<div class="widget" data-w="mask" ></div>
+<div class="chunk"><div class="ck">De la guía de examen · Habilitación, prioridades e interrupción de interrupción</div><table class="t small"><thead><tr><th>Nombre en la Nota 16</th><th>Alcance</th><th>Cómo se controla</th></tr></thead><tbody><tr><td><b>Enmascaramiento</b></td><td>Todas las interrupciones de la CPU</td><td>Bit de máscara (IF en x86). Pedido efectivo = INT-interno AND IF. <code>enable()</code>/<code>disable()</code> = <code>STI</code>/<code>CLI</code>.</td></tr><tr><td><b>Deshabilitación</b></td><td>Un controlador</td><td>Bit MASK_INT del registro de CONTROL: salida INT = bit INT de ESTADO AND MASK_INT. El bit de ESTADO sigue mostrando el pedido.</td></tr><tr><td>NMI</td><td>Pedidos críticos</td><td>No se puede enmascarar. Los PC en la práctica no la usan.</td></tr></tbody></table>
+<table class="t small"><thead><tr><th>Hecho</th><th>Detalle</th></tr></thead><tbody><tr><td>Al invocar la rutina</td><td>La CPU pone IF = 0: la rutina empieza con interrupciones enmascaradas y sigue así salvo que ejecute <code>STI</code>.</td></tr><tr><td>Al retornar (IRET)</td><td>Vuelve el IF anterior (que era 1, si no no se habría atendido).</td></tr><tr><td>Al encender la CPU</td><td>Arranca con interrupciones enmascaradas.</td></tr><tr><td>Pedidos "simultáneos"</td><td>Los que llegan entre dos verificaciones de la CPU (o mientras están enmascaradas). Prioridad <b>fija</b>, <b>configurable</b> o <b>sin prioridad</b> (equitativa, round-robin).</td></tr><tr><td>Interrupción de interrupción</td><td>Solo si la rutina habilitó las interrupciones. Se acepta si el nivel nuevo es mayor (o mayor o igual) que el actual. Intel lo lleva en el 8259 (registro ISR, In Service Register); SPARC en los bits PIL del registro PS.</td></tr></tbody></table>
+<div class="box note"><div class="bt">Instalación segura en una máquina no dedicada</div><p>Como no sabés si las interrupciones estaban habilitadas, podés guardar FLAGS: <code>PUSHF</code> / <code>CLI</code> / escribir el vector / <code>POPF</code>. Las soluciones oficiales del curso usan <code>CLI</code> … <code>STI</code> en el <code>main</code>, y es lo esperado.</p></div></div>
+<h2 id="c30"><span class="num">30</span>CLI y STI</h2>
+<table class="t small"><thead><tr><th>Instrucción</th><th>Efecto</th><th>En C del curso</th><th>Afecta a NMI</th></tr></thead><tbody><tr><td><code>CLI</code></td><td>IF = 0: la CPU ignora INTR</td><td><code>disable()</code></td><td>no</td></tr><tr><td><code>STI</code></td><td>IF = 1: la CPU vuelve a atender INTR</td><td><code>enable()</code></td><td>no</td></tr></tbody></table>
+<p>Se usan para proteger una <b>sección crítica</b>: un tramo que no puede quedar a medias si llega una interrupción. Ejemplo: escribir las dos palabras de una entrada del vector (si llega la interrupción con IP nuevo y CS viejo, salta a cualquier lado), o leer una variable de 32 bits que la rutina modifica.</p>
+<pre class="code">CLI                              <span class="c">; nadie interrumpe desde acá</span>
+MOV WORD PTR ES:[24h], OFFSET r  <span class="c">; IP de la rutina</span>
+MOV WORD PTR ES:[26h], SEG r     <span class="c">; CS de la rutina</span>
+STI                              <span class="c">; vuelven las interrupciones</span></pre>
+<p>Problema: <code>STI</code> pone IF = 1 <b>siempre</b>, aunque antes estuviera en 0. Si este código lo llama alguien que tenía las interrupciones deshabilitadas a propósito, se las habilitás sin querer. Miralo en el simulador:</p>
+<div class="widget" data-w="stack" data-esc="clisti"></div>
+<h2 id="c31"><span class="num">31</span>PUSHF / CLI / POPF: guardar y restaurar IF</h2>
+<table class="t small"><thead><tr><th>Instrucción</th><th>Pila</th><th>IF</th></tr></thead><tbody><tr><td><code>PUSHF</code></td><td>SP = SP − 2; [SS:SP] = FLAGS (incluye el IF actual)</td><td>no cambia</td></tr><tr><td><code>CLI</code></td><td>—</td><td>0</td></tr><tr><td>(sección crítica)</td><td>—</td><td>0</td></tr><tr><td><code>POPF</code></td><td>FLAGS = [SS:SP]; SP = SP + 2</td><td><b>vuelve al valor que tenía</b></td></tr></tbody></table>
+<div class="widget" data-w="stack" data-esc="pushfcli"></div>
+<div class="box note"><div class="bt">Cuál usar en el examen</div><p>Las soluciones oficiales instalan con <code>CLI</code> … <code>STI</code> en el <code>main</code> (al arrancar, cuando se sabe que conviene habilitar). <code>PUSHF/CLI/POPF</code> es lo correcto cuando no sabés en qué estado estaba IF; en una máquina no dedicada es la forma prolija.</p></div>
+<h2 id="c32"><span class="num">32</span>Identificación, prioridades y el ciclo completo en el 8086</h2>
+<div class="chunk"><div class="ck">De la guía de examen · Identificar quién pidió la interrupción</div><table class="t small"><thead><tr><th>Mecanismo (Nota 16, <a href="#c46">cap. 46</a>.6)</th><th>Cómo funciona</th><th>Prioridad</th></tr></thead><tbody><tr><td>Líneas INT independientes</td><td>Una entrada por controlador (INT0, INT1…). En SPARC van codificadas: 4 líneas con el número del pedido (0 = ninguno).</td><td>Por número de línea.</td></tr><tr><td>INT/INTA encadenado (daisy chain)</td><td>Una INT en OR cableado; INTA pasa de controlador en controlador; el primero con pedido no la propaga y pone su identificador fijo en el bus de datos.</td><td>Implícita: el más cercano a la CPU. Fracasó porque cada controlador necesitaba un id propio de 8 bits.</td></tr><tr><td>Controlador de interrupciones (8259)</td><td>Recibe IRQ0…IRQ7, pide a la CPU por INT; ante INTA pone el identificador configurado para esa IRQ.</td><td>Configurable; registro ISR para "interrupción de interrupción".</td></tr><tr><td>Por software</td><td>Todos en OR a una INT; la rutina recorre los registros de estado buscando el bit de pedido.</td><td>La da el orden del recorrido: lineal, programable (tabla) o round-robin.</td></tr></tbody></table>
+<svg viewBox="0 0 640 165" class="fig"><defs><marker id="b5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334"/></marker></defs><defs><marker id="b6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b33"/></marker></defs><rect x="10" y="20" width="90" height="120" rx="6" fill="#3b6ea5"/><text x="55" y="85" class="in" text-anchor="middle">CPU</text><rect x="170" y="45" width="100" height="70" rx="6" fill="#c8682a"/><text x="220" y="78" class="in sm" text-anchor="middle">Controlador 1</text><text x="220" y="95" class="in tiny" text-anchor="middle">id fijo</text><line x1="220" y1="45" x2="220" y2="30" stroke="#334" stroke-width="1.5"/><rect x="320" y="45" width="100" height="70" rx="6" fill="#c8682a"/><text x="370" y="78" class="in sm" text-anchor="middle">Controlador 2</text><text x="370" y="95" class="in tiny" text-anchor="middle">id fijo</text><line x1="370" y1="45" x2="370" y2="30" stroke="#334" stroke-width="1.5"/><rect x="470" y="45" width="100" height="70" rx="6" fill="#c8682a"/><text x="520" y="78" class="in sm" text-anchor="middle">Controlador 3</text><text x="520" y="95" class="in tiny" text-anchor="middle">id fijo</text><line x1="520" y1="45" x2="520" y2="30" stroke="#334" stroke-width="1.5"/><line x1="570" y1="30" x2="100" y2="30" stroke="#334" stroke-width="2" marker-end="url(#b5)"/><text x="330" y="22" class="ax" text-anchor="middle">INT (OR cableado de todos los pedidos)</text><line x1="100" y1="130" x2="168" y2="105" stroke="#b33" stroke-width="2" marker-end="url(#b6)"/><line x1="270" y1="105" x2="318" y2="105" stroke="#b33" stroke-width="2" marker-end="url(#b6)"/><line x1="420" y1="105" x2="468" y2="105" stroke="#b33" stroke-width="2" marker-end="url(#b6)"/><text x="330" y="140" class="ax" text-anchor="middle" fill="#b33">INTA se propaga en cadena: el primero con pedido la retiene y pone su id en el bus de datos</text><text x="330" y="157" class="ax" text-anchor="middle">Prioridad implícita: gana el más cercano a la CPU</text></svg>
+<p>Respuesta tipo para "solución que usa el 8086" (parcial 25/11/2025, pregunta 4): controlador de interrupciones (8259) + mecanismo INTA; el identificador de 8 bits indexa el vector. "Otra técnica": identificación por software (recorrido de registros de estado) o líneas independientes.</p></div>
+<div class="chunk"><div class="ck">De la guía de examen · Ciclo de atención en el 8086 con 8259</div><svg viewBox="0 0 640 280" class="fig" style="max-height:330px"><circle cx="18" cy="19" r="12" fill="#c8682a"/><text x="18" y="23" class="in sm" text-anchor="middle">1</text><rect x="40" y="5" width="120" height="28" rx="4" fill="#c8682a"/><text x="100" y="23" class="in sm" text-anchor="middle">Controlador E/S</text><text x="172" y="23" style="font-size:11.5px" fill="#1d2433">activa IRQ en el 8259</text><circle cx="18" cy="53" r="12" fill="#7a5aa8"/><text x="18" y="57" class="in sm" text-anchor="middle">2</text><rect x="40" y="39" width="120" height="28" rx="4" fill="#7a5aa8"/><text x="100" y="57" class="in sm" text-anchor="middle">8259</text><text x="172" y="57" style="font-size:11.5px" fill="#1d2433">si no está enmascarada: INT(R) = 1</text><circle cx="18" cy="87" r="12" fill="#3b6ea5"/><text x="18" y="91" class="in sm" text-anchor="middle">3</text><rect x="40" y="73" width="120" height="28" rx="4" fill="#3b6ea5"/><text x="100" y="91" class="in sm" text-anchor="middle">8086</text><text x="172" y="91" style="font-size:11.5px" fill="#1d2433">al final de la instrucción (tras write, antes del fetch) mira INT; sigue si IF = 1</text><circle cx="18" cy="121" r="12" fill="#3b6ea5"/><text x="18" y="125" class="in sm" text-anchor="middle">4</text><rect x="40" y="107" width="120" height="28" rx="4" fill="#3b6ea5"/><text x="100" y="125" class="in sm" text-anchor="middle">8086 ↔ 8259</text><text x="172" y="125" style="font-size:11.5px" fill="#1d2433">INTA; el 8259 pone el identificador n (8 bits) en el bus de datos</text><circle cx="18" cy="155" r="12" fill="#3b6ea5"/><text x="18" y="159" class="in sm" text-anchor="middle">5</text><rect x="40" y="141" width="120" height="28" rx="4" fill="#3b6ea5"/><text x="100" y="159" class="in sm" text-anchor="middle">8086</text><text x="172" y="159" style="font-size:11.5px" fill="#1d2433">apila FLAGS, CS e IP</text><circle cx="18" cy="189" r="12" fill="#3b6ea5"/><text x="18" y="193" class="in sm" text-anchor="middle">6</text><rect x="40" y="175" width="120" height="28" rx="4" fill="#3b6ea5"/><text x="100" y="193" class="in sm" text-anchor="middle">8086</text><text x="172" y="193" style="font-size:11.5px" fill="#1d2433">enmascara: IF = 0 (y TF = 0)</text><circle cx="18" cy="223" r="12" fill="#3b6ea5"/><text x="18" y="227" class="in sm" text-anchor="middle">7</text><rect x="40" y="209" width="120" height="28" rx="4" fill="#3b6ea5"/><text x="100" y="227" class="in sm" text-anchor="middle">8086</text><text x="172" y="227" style="font-size:11.5px" fill="#1d2433">lee IP de 4n y CS de 4n+2 (salto lejano)</text><circle cx="18" cy="257" r="12" fill="#2a7a3a"/><text x="18" y="261" class="in sm" text-anchor="middle">8</text><rect x="40" y="243" width="120" height="28" rx="4" fill="#2a7a3a"/><text x="100" y="261" class="in sm" text-anchor="middle">Rutina</text><text x="172" y="261" style="font-size:11.5px" fill="#1d2433">salva registros, atiende, restaura, IRET</text></svg>
+<table class="t small"><thead><tr><th>Paso que piden las soluciones oficiales</th><th>19/12/2023</th><th>21/12/2017</th><th>19/03/2015</th><th>23/12/2011 (mínimo)</th></tr></thead><tbody><tr><td>Termina la instrucción actual</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Guarda dirección de retorno (IP, CS) y FLAGS</td><td>✓ (antes de INTA)</td><td>✓ (después de INTA)</td><td>✓</td><td>✓</td></tr><tr><td>Identifica: INTA + identificador en el bus de datos</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Obtiene la dirección del vector (4n y 4n+2)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Enmascara las interrupciones</td><td>✓</td><td>✓</td><td>✓ (IF = 0)</td><td>✓</td></tr><tr><td>Salto lejano a la rutina</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr></tbody></table>
+<div class="box note"><div class="bt">Sobre el orden</div><p>Las soluciones oficiales no coinciden en si se apila antes o después de INTA, y todas se aceptan. En el 8086 real primero van los ciclos INTA, después apila FLAGS, pone IF = 0 y TF = 0, apila CS e IP y lee el vector. La Nota 16 aclara que "termina la instrucción" significa que la CPU consulta INT al final del ciclo, después del <i>write</i> y antes del siguiente <i>fetch</i>.</p></div></div>
+<section class="parte" id="parte-v"><div class="pk">PARTE V</div><h1 class="ph">Rutinas de interrupción</h1><p class="pi">Cómo se escribe una rutina en C y en 8086, cómo se instala en el vector, qué guarda el hardware en la pila y por qué se termina con IRET. Todo con el simulador de pila.</p></section>
+<h2 id="c33"><span class="num">33</span>Rutina de interrupción y función común</h2>
+<table class="t "><thead><tr><th></th><th>Función (procedimiento)</th><th>Rutina de interrupción (ISR)</th></tr></thead><tbody><tr><td>Quién la llama</td><td>El programa, con <code>CALL</code>, cuando quiere</td><td>El hardware, entre dos instrucciones cualesquiera</td></tr><tr><td>Parámetros</td><td>Sí (por pila o registros)</td><td><b>No</b>: nadie se los puede pasar. Se comunica con variables globales y puertos</td></tr><tr><td>Valor de retorno</td><td>Puede devolver (en AX)</td><td><b>No</b>: no hay quién lo reciba</td></tr><tr><td>Qué apila la llamada</td><td>IP (CALL cercano) o IP y CS (lejano)</td><td>FLAGS, CS e IP</td></tr><tr><td>Retorno</td><td><code>RET</code> / <code>RETF</code></td><td><code>IRET</code></td></tr><tr><td>Registros</td><td>Según la convención del compilador</td><td>Debe salvar <b>todos</b> los que modifica</td></tr><tr><td>En C del curso</td><td><code>void f(void)</code></td><td><code>void interrupt f(void)</code></td></tr></tbody></table>
+<h2 id="c34"><span class="num">34</span>void interrupt en C</h2>
+<pre class="code">unsigned short tics = 0;          <span class="c">// global: la comparten la rutina y el resto del programa</span>
+
+void interrupt tiempo(void) {     <span class="c">// &quot;interrupt&quot;: el compilador la termina con IRET y salva registros</span>
+    tics++;                       <span class="c">// sin parámetros ni return: todo por variables globales</span>
+}</pre>
+<p><code>interrupt</code> no es C estándar: es una extensión de los compiladores de 8086 que usa el curso. Le indica al compilador tres cosas: salvar al entrar los registros que use, restaurarlos al salir y terminar con <code>IRET</code>. La rutina no se llama desde ningún lado: se instala su dirección en el vector y la invoca el hardware.</p>
+<h2 id="c35"><span class="num">35</span>PROC FAR, ENDP, NEAR y FAR; RET, RETF e IRET</h2>
+<pre class="code">tiempo  PROC FAR          <span class="c">; empieza el procedimiento &quot;tiempo&quot;; FAR = se llega con CS e IP</span>
+        INC WORD PTR CS:[tics]
+        IRET              <span class="c">; saca IP, CS y FLAGS</span>
+tiempo  ENDP              <span class="c">; termina el procedimiento (directiva: no genera código)</span></pre>
+<table class="t "><thead><tr><th>Concepto</th><th>NEAR (cercano)</th><th>FAR (lejano)</th></tr></thead><tbody><tr><td>Destino</td><td>mismo segmento de código (solo cambia IP)</td><td>cualquier segmento (cambian CS e IP)</td></tr><tr><td>CALL apila</td><td>IP (2 bytes)</td><td>CS y después IP (4 bytes)</td></tr><tr><td>Retorno</td><td><code>RET</code>: saca IP</td><td><code>RETF</code>: saca IP y CS</td></tr></tbody></table>
+<table class="t small"><thead><tr><th>Retorno</th><th>Saca</th><th>SP aumenta</th><th>Para</th></tr></thead><tbody><tr><td><code>RET</code></td><td>IP</td><td>2</td><td>procedimiento NEAR</td></tr><tr><td><code>RETF</code></td><td>IP, CS</td><td>4</td><td>procedimiento FAR</td></tr><tr><td><code>IRET</code></td><td>IP, CS, FLAGS</td><td>6</td><td>rutina de interrupción</td></tr></tbody></table>
+<p>Una rutina de interrupción se declara <code>PROC FAR</code> porque el vector tiene CS e IP: la CPU llega a ella con un salto lejano. Pero el FAR no basta: hay que terminar con <code>IRET</code> porque además de CS:IP se apiló FLAGS.</p>
+<h2 id="c36"><span class="num">36</span>XOR AX, AX y MOV ES, AX: apuntar al vector</h2>
+<table class="t "><thead><tr><th>Instrucción</th><th>Qué hace</th><th>Por qué así</th></tr></thead><tbody><tr><td><code>XOR AX, AX</code></td><td>AX = AX XOR AX = 0 (todo bit XOR sí mismo da 0). Pone ZF = 1, CF = 0.</td><td>Forma corta y clásica de poner un registro en 0 (equivale a <code>MOV AX, 0</code>)</td></tr><tr><td><code>MOV ES, AX</code></td><td>ES = 0000h</td><td>El 8086 <b>no permite</b> <code>MOV ES, 0</code>: un registro de segmento solo se carga desde un registro general o memoria</td></tr></tbody></table>
+<p>Con ES = 0000h, <code>ES:[24h]</code> es la dirección física 0000h × 16 + 24h = 00024h: la entrada del tipo 9 en el vector, que vive en 00000h…003FFh.</p>
+<div class="chunk"><div class="ck">De la guía de examen · El vector de interrupciones del 8086</div><svg viewBox="0 0 640 210" class="fig"><defs><marker id="b7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334"/></marker></defs><text x="90" y="19" class="ax" text-anchor="end">00000h</text><rect x="100" y="5" width="150" height="19" fill="#3b6ea5"/><text x="175" y="19" class="in sm" text-anchor="middle" >IP tipo 0</text><text x="90" y="39" class="ax" text-anchor="end">00002h</text><rect x="100" y="25" width="150" height="19" fill="#2a8a7f"/><text x="175" y="39" class="in sm" text-anchor="middle" >CS tipo 0</text><text x="90" y="59" class="ax" text-anchor="end">00004h</text><rect x="100" y="45" width="150" height="19" fill="#3b6ea5"/><text x="175" y="59" class="in sm" text-anchor="middle" >IP tipo 1</text><text x="90" y="79" class="ax" text-anchor="end">00006h</text><rect x="100" y="65" width="150" height="19" fill="#2a8a7f"/><text x="175" y="79" class="in sm" text-anchor="middle" >CS tipo 1</text><text x="90" y="99" class="ax" text-anchor="end">…</text><rect x="100" y="85" width="150" height="19" fill="#c9ccd3"/><text x="175" y="99" class="in sm" text-anchor="middle" style="fill:#445">…</text><text x="90" y="119" class="ax" text-anchor="end">4n</text><rect x="100" y="105" width="150" height="19" fill="#c8682a"/><text x="175" y="119" class="in sm" text-anchor="middle" >IP tipo n</text><text x="90" y="139" class="ax" text-anchor="end">4n + 2</text><rect x="100" y="125" width="150" height="19" fill="#b8862b"/><text x="175" y="139" class="in sm" text-anchor="middle" >CS tipo n</text><text x="90" y="159" class="ax" text-anchor="end">…</text><rect x="100" y="145" width="150" height="19" fill="#c9ccd3"/><text x="175" y="159" class="in sm" text-anchor="middle" style="fill:#445">…</text><text x="90" y="179" class="ax" text-anchor="end">003FCh</text><rect x="100" y="165" width="150" height="19" fill="#3b6ea5"/><text x="175" y="179" class="in sm" text-anchor="middle" >IP tipo 255</text><text x="90" y="199" class="ax" text-anchor="end">003FEh</text><rect x="100" y="185" width="150" height="19" fill="#2a8a7f"/><text x="175" y="199" class="in sm" text-anchor="middle" >CS tipo 255</text><line x1="252" y1="120" x2="400" y2="120" stroke="#334" stroke-width="2" marker-end="url(#b7)"/><text x="326" y="112" class="ax" text-anchor="middle">CS × 16 + IP</text><rect x="402" y="95" width="200" height="50" rx="6" fill="#2a7a3a"/><text x="502" y="117" class="in sm" text-anchor="middle">primera instrucción</text><text x="502" y="133" class="in sm" text-anchor="middle">de la rutina del tipo n</text><text x="430" y="30" class="lb">256 entradas × 4 bytes = 1 KB</text><text x="430" y="48" class="ax">desde la dirección física 0 (00000h–003FFh)</text><text x="430" y="66" class="ax">primero el desplazamiento (IP), después el segmento (CS)</text></svg>
+<table class="t small"><thead><tr><th>Tipo n</th><th>4n (decimal / hex)</th><th>IP en</th><th>CS en</th><th>Dónde aparece</th></tr></thead><tbody><tr><td>4</td><td>16 / 10h</td><td>0000:0010h</td><td>0000:0012h</td><td>Práctico 10, ej. 1B (teclado)</td></tr><tr><td>8</td><td>32 / 20h</td><td>0000:0020h</td><td>0000:0022h</td><td>Examen 11/02/2026 (timer)</td></tr><tr><td>9</td><td>36 / 24h</td><td>0000:0024h</td><td>0000:0026h</td><td>Práctico 10, ej. 3 (gas)</td></tr><tr><td>13 y 14</td><td>52 / 34h y 56 / 38h</td><td>…34h, …38h</td><td>…36h, …3Ah</td><td>Práctico 10, ej. 4</td></tr><tr><td>15</td><td>60 / 3Ch</td><td>0000:003Ch</td><td>0000:003Eh</td><td>Parcial 25/11/2025 (DMA)</td></tr><tr><td>40</td><td>160 / A0h</td><td>0000:00A0h</td><td>0000:00A2h</td><td>Examen 11/02/2026 (nuevoByte)</td></tr></tbody></table>
+<p>Propósito (examen 29/07/2013): es la estructura que asocia cada identificador de interrupción con la dirección de su rutina de atención. Al recibir la interrupción, la CPU usa el identificador como índice. En SPARC, en cambio, el identificador × 16 + Trap Base Register da directamente las primeras 4 instrucciones de la rutina.</p></div>
+<h2 id="c37"><span class="num">37</span>Instalar una rutina en el vector, línea por línea</h2>
+<div class="widget" data-w="vector" ></div>
+<p>Ejemplo del Práctico 10, ej. 3: tipo 9, rutina en la dirección física 3340Ah. 4 × 9 = 36 = 24h, así que IP va en 0000:0024h y CS en 0000:0026h. Ejecutalo paso a paso y mirá cómo cambia la memoria (los bytes quedan en little endian):</p>
+<div class="widget" data-w="stack" data-esc="instalar"></div>
+<table class="t small"><thead><tr><th>Línea</th><th>Qué hace</th><th>Memoria 00024h…00027h después</th></tr></thead><tbody><tr><td><code>CLI</code></td><td>IF = 0: ninguna interrupción puede usar la entrada a medio escribir</td><td>?? ?? ?? ??</td></tr><tr><td><code>XOR AX, AX</code></td><td>AX = 0</td><td>?? ?? ?? ??</td></tr><tr><td><code>MOV ES, AX</code></td><td>ES = 0</td><td>?? ?? ?? ??</td></tr><tr><td><code>MOV WORD PTR ES:[24h], 000Ah</code></td><td>IP de la rutina</td><td>0A 00 ?? ??</td></tr><tr><td><code>MOV WORD PTR ES:[26h], 3340h</code></td><td>CS de la rutina</td><td>0A 00 40 33</td></tr><tr><td><code>STI</code></td><td>IF = 1</td><td>0A 00 40 33</td></tr></tbody></table>
+<div class="chunk"><div class="ck">De la guía de examen · Instalar una rutina</div><pre class="code">CLI                                        <span class="c">; que no llegue una interrupción con el vector a medias</span>
+XOR AX, AX
+MOV ES, AX                                 <span class="c">; ES = 0000h: segmento de la tabla</span>
+MOV WORD PTR ES:[4*N],   OFFSET rutina     <span class="c">; primero IP (desplazamiento)</span>
+MOV WORD PTR ES:[4*N+2], SEGMENT rutina    <span class="c">; después CS (segmento)</span>
+STI</pre>
+<table class="t small"><thead><tr><th>Ejercicio</th><th>Cálculo</th><th>Valores elegidos</th></tr></thead><tbody><tr><td>Práctico 10, ej. 3C: tipo 9, rutina en 3340Ah</td><td>33400h + 000Ah = 3340Ah</td><td>ES:[24h] = 000Ah, ES:[26h] = 3340h (también vale CS = 3300h, IP = 040Ah)</td></tr><tr><td>Práctico 10, ej. 1B: tipo 4, rutina en 41024h</td><td>41020h + 0004h</td><td>ES:[10h] = 0004h, ES:[12h] = 4102h</td></tr><tr><td>Práctico 10, ej. 4C: tipos 13 y 14 en 55900h y 5600Ch, <b>mismo CS</b></td><td>CS = 5590h → 55900h; 5600Ch − 55900h = 070Ch</td><td>ES:[34h] = 0000h, ES:[36h] = 5590h; ES:[38h] = 070Ch, ES:[3Ah] = 5590h</td></tr></tbody></table>
+<div class="box key"><div class="bt">Una dirección física, muchos pares CS:IP</div><p>Física = CS × 16 + IP. Si la letra no fija el segmento, elegí CS = los 4 primeros dígitos hex de la física y IP = el último (3340Ah → 3340h:000Ah). Si pide el mismo CS para dos rutinas, tomá el CS de la menor y calculá cada IP como la diferencia.</p></div></div>
+<h2 id="c38"><span class="num">38</span>Qué guarda el hardware: la interrupción completa en el simulador</h2>
+<p>Situación: el programa está en CS:IP = 1000h:01FDh, la pila en SS:SP = 3000h:1000h, FLAGS = 0202h (IF = 1). Llega la interrupción del tipo 9 (la rutina está en 3340h:000Ah según el vector cargado en el capítulo anterior). La línea ⚡ es lo que hace el hardware, sin instrucciones.</p>
+<div class="widget" data-w="stack" data-esc="interrupcion"></div>
+<table class="t small traza"><thead><tr><th>Momento</th><th>SP</th><th>Pila (de la dirección mayor a la menor)</th><th>CS:IP</th><th>IF</th></tr></thead><tbody><tr><td>antes</td><td>1000h</td><td>(vacía)</td><td>1000:01FD (instrucción que se ejecuta)</td><td>1</td></tr><tr><td>termina la instrucción</td><td>1000h</td><td></td><td>1000:0200 (próxima)</td><td>1</td></tr><tr><td>apila FLAGS</td><td>0FFEh</td><td>[0FFEh] = 0202h</td><td></td><td>1</td></tr><tr><td>IF = 0, TF = 0</td><td>0FFEh</td><td></td><td></td><td><b>0</b></td></tr><tr><td>apila CS</td><td>0FFCh</td><td>[0FFCh] = 1000h</td><td></td><td>0</td></tr><tr><td>apila IP</td><td>0FFAh</td><td>[0FFAh] = 0200h</td><td></td><td>0</td></tr><tr><td>lee el vector</td><td>0FFAh</td><td></td><td><b>3340:000A</b></td><td>0</td></tr><tr><td>rutina: PUSH AX…POP AX</td><td>vuelve a 0FFAh</td><td></td><td></td><td>0</td></tr><tr><td>IRET</td><td><b>1000h</b></td><td>saca IP = 0200h, CS = 1000h, FLAGS = 0202h</td><td>1000:0200</td><td><b>1</b></td></tr></tbody></table>
+<div class="chunk"><div class="ck">De la guía de examen · Qué guarda el hardware y por qué IRET no es RET</div><svg viewBox="0 0 640 175" class="fig"><defs><marker id="b8" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334"/></marker></defs><rect x="200" y="10" width="230" height="28" fill="#c9ccd3" stroke="#99a"/><text x="315" y="28" class="in sm" text-anchor="middle" style="fill:#334">registros que salvó la rutina (PUSH)</text><rect x="200" y="40" width="230" height="28" fill="#c8682a" stroke="#99a"/><text x="315" y="58" class="in sm" text-anchor="middle" >IP de retorno</text><rect x="200" y="70" width="230" height="28" fill="#b8862b" stroke="#99a"/><text x="315" y="88" class="in sm" text-anchor="middle" >CS de retorno</text><rect x="200" y="100" width="230" height="28" fill="#7a5aa8" stroke="#99a"/><text x="315" y="118" class="in sm" text-anchor="middle" >FLAGS</text><rect x="200" y="130" width="230" height="28" fill="#eef1f6" stroke="#99a"/><text x="315" y="148" class="in sm" text-anchor="middle" style="fill:#334">stack del programa interrumpido</text><text x="190" y="58" class="ax" text-anchor="end">SS:SP al entrar a la rutina →</text><text x="190" y="88" class="ax" text-anchor="end">SP + 2</text><text x="190" y="118" class="ax" text-anchor="end">SP + 4</text><text x="445" y="58" class="ax">↑ IRET hace POP IP</text><text x="445" y="88" class="ax">↑ POP CS</text><text x="445" y="118" class="ax">↑ POPF (vuelve el IF anterior)</text><text x="445" y="28" class="ax" fill="#b33">sacarlos antes del IRET (POP en orden inverso)</text><text x="200" y="168" class="ax">El stack crece hacia direcciones menores: lo último apilado (IP) queda arriba.</text></svg>
+<table class="t small"><thead><tr><th>Contexto</th><th>¿Lo guarda el 8086?</th><th>Qué hace la rutina</th></tr></thead><tbody><tr><td>IP, CS (dirección de retorno)</td><td>Sí</td><td>No tocarlos.</td></tr><tr><td>FLAGS (banderas, IF, TF)</td><td>Sí</td><td>No tocarlo; IRET lo restaura.</td></tr><tr><td>AX, BX, CX, DX, SI, DI, BP, DS, ES</td><td>No</td><td>PUSH al entrar y POP en orden inverso de cada registro que modifique. No existe <code>PUSH AL</code>: se salva AX.</td></tr></tbody></table>
+<table class="t small"><thead><tr><th>Retorno</th><th>Saca del stack</th><th>Uso</th></tr></thead><tbody><tr><td><code>RET</code> (cercano)</td><td>IP</td><td>Procedimiento cercano (por ejemplo <code>activarBomba</code>).</td></tr><tr><td><code>RETF</code></td><td>IP y CS</td><td>Procedimiento lejano.</td></tr><tr><td><code>IRET</code></td><td>IP, CS y FLAGS</td><td><b>Rutina de interrupción.</b> Con RET quedan CS y FLAGS en el stack y se vuelve mal.</td></tr></tbody></table>
+<p>Taller 10: si la rutina no salva un registro que modifica, el programa interrumpido encuentra un valor cambiado "sin razón" (por ejemplo AX después de un <code>IN AL, DX</code>) y falla de forma imposible de depurar. En una máquina <b>dedicada</b> los programadores pueden acordar qué registros usa cada parte y evitar salvarlos (Nota 16, <a href="#c46">cap. 46</a>.9.1.2).</p></div>
+<h2 id="c39"><span class="num">39</span>Preservar los registros</h2>
+<pre class="code">teclado PROC FAR
+        PUSH AX          <span class="c">; la rutina va a usar AX y DX: salvarlos primero</span>
+        PUSH DX
+        MOV DX, 60h
+        IN  AL, DX       <span class="c">; cambia AL (parte de AX)</span>
+        MOV CS:[ultima], AL
+        POP DX           <span class="c">; restaurar en ORDEN INVERSO (la pila es LIFO)</span>
+        POP AX
+        IRET
+teclado ENDP</pre>
+<p>Si los POP se hacen en el mismo orden que los PUSH, los registros quedan intercambiados. Miralo:</p>
+<div class="widget" data-w="stack" data-esc="poporden"></div>
+<div class="box warn"><div class="bt">Sin PUSH AL</div><p>La pila del 8086 trabaja con palabras: no existe <code>PUSH AL</code>. Si la rutina toca AL, se salva AX.</p></div>
+<h2 id="c40"><span class="num">40</span>IRET a fondo, y qué pasa con RET o RETF</h2>
+<table class="t small"><thead><tr><th>IRET hace, en orden</th><th>SP</th></tr></thead><tbody><tr><td>IP = [SS:SP]</td><td>+2</td></tr><tr><td>CS = [SS:SP]</td><td>+2</td></tr><tr><td>FLAGS = [SS:SP]</td><td>+2</td></tr></tbody></table>
+<p>Es el orden inverso de la entrada (FLAGS, CS, IP). Como restaura FLAGS, también restaura <b>IF = 1</b>: por eso la rutina no necesita <code>STI</code> ni <code>POPF</code> al final. Y como IF vuelve en el mismo instante en que se retorna, no hay hueco para que una interrupción nueva caiga en medio del retorno.</p>
+<h3>Error: terminar con RET</h3>
+<div class="widget" data-w="stack" data-esc="retmal"></div>
+<p>RET saca solo IP (0200h). Quedan CS de la rutina (3340h) y FLAGS en la pila: la CPU sigue en 3340h:0200h, una dirección arbitraria dentro del segmento de la rutina, con la pila corrida 4 bytes. IF sigue en 0: nunca más se atiende una interrupción.</p>
+<h3>Error: terminar con RETF</h3>
+<div class="widget" data-w="stack" data-esc="retfmal"></div>
+<p>RETF vuelve a la dirección correcta (1000h:0200h), pero deja FLAGS en la pila (SP corrido 2 bytes: el próximo POP del programa saca 0202h) y no restaura IF, que queda en 0.</p>
+<h2 id="c41"><span class="num">41</span>El ciclo completo, de punta a punta</h2>
+<table class="t small"><thead><tr><th>#</th><th>Quién</th><th>Qué pasa</th><th>Estado</th></tr></thead><tbody><tr><td>1</td><td>main</td><td><code>CLI</code>, instala el vector (cap. 37), inicializa, <code>STI</code></td><td>IF = 1</td></tr><tr><td>2</td><td>controlador</td><td>ocurre el evento: pone su bit de pedido y su salida INT (si MASK_INT = 1)</td><td>IRQ = 1</td></tr><tr><td>3</td><td>8259</td><td>pide a la CPU por INTR</td><td>INTR = 1</td></tr><tr><td>4</td><td>CPU</td><td>termina la instrucción en curso; como IF = 1, acepta</td><td></td></tr><tr><td>5</td><td>CPU / 8259</td><td>INTA; el 8259 pone el tipo n en el bus de datos</td><td>n = 9</td></tr><tr><td>6</td><td>CPU</td><td>apila FLAGS, IF = TF = 0, apila CS e IP</td><td>SP −6</td></tr><tr><td>7</td><td>CPU</td><td>IP = [4n], CS = [4n+2]</td><td>salto lejano</td></tr><tr><td>8</td><td>rutina</td><td>salva registros, lee el puerto (el controlador baja el pedido), actualiza variables, restaura</td><td></td></tr><tr><td>9</td><td>rutina</td><td><code>IRET</code></td><td>SP +6, IF = 1</td></tr><tr><td>10</td><td>main</td><td>sigue en la instrucción siguiente, sin enterarse</td><td></td></tr></tbody></table>
+<div class="widget" data-w="ciclo" ></div>
+<section class="parte" id="parte-vi"><div class="pk">PARTE VI</div><h1 class="ph">Temas de la Nota 16 y traducción a 8086</h1><p class="pi">Nivel y flanco, varios controladores en una línea, prioridades e interrupción de interrupción, variables con CS:, traducción de C a 8086 y máquinas dedicadas y no dedicadas.</p></section>
+<h2 id="c42"><span class="num">42</span>Nivel, flanco, OR cableado, flip-flop y multiplexor</h2>
+<p>Cuando varios controladores comparten una sola línea INT, la línea es el OR de todos los pedidos. El simulador compara tres rutinas posibles con pedidos por flanco: atender uno y salir, atender todos una vez y salir, y repetir el recorrido hasta una pasada sin pedidos (la correcta según la Nota 16).</p>
+<div class="widget" data-w="orc" ></div>
+<div class="chunk"><div class="ck">De la guía de examen · Pedido por nivel y por flanco; el OR cableado</div><svg viewBox="0 0 640 215" class="fig"><defs><marker id="b3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#b33"/></marker></defs><text x="5" y="24" class="lb">INT-A</text><path d="M110,35 L170,35 L170,9 L330,9 L330,35 L620,35" fill="none" stroke="#223a5e" stroke-width="2.2"/><text x="5" y="79" class="lb">INT-B</text><path d="M110,90 L250,90 L250,64 L620,64" fill="none" stroke="#223a5e" stroke-width="2.2"/><text x="5" y="134" class="lb">INT CPU (OR)</text><path d="M110,145 L170,145 L170,119 L620,119" fill="none" stroke="#b33" stroke-width="2.2"/><line x1="170" y1="190" x2="170" y2="12" stroke="#2a7a3a" stroke-dasharray="3 3"/><text x="170" y="203" class="ax" text-anchor="middle" fill="#2a7a3a">flanco: se detecta A</text><line x1="250" y1="190" x2="250" y2="12" stroke="#b33" stroke-dasharray="3 3"/><text x="252" y="203" class="ax" fill="#b33">B pide: no hay flanco</text><line x1="330" y1="190" x2="330" y2="12" stroke="#777" stroke-dasharray="3 3"/><text x="400" y="203" class="ax" fill="#555">se atiende A; la entrada sigue en 1</text></svg>
+<table class="t "><thead><tr><th>Detección</th><th>La CPU ve un pedido cuando…</th><th>Con varios controladores en OR</th></tr></thead><tbody><tr><td>Por nivel</td><td>INT está en 1. Si sigue en 1 al terminar la rutina, se vuelve a invocar enseguida.</td><td>Sin riesgo: aunque la rutina atienda solo uno y salga, la entrada sigue en 1 y vuelve a entrar.</td></tr><tr><td>Por flanco</td><td>INT pasó de 0 a 1 y todavía no se invocó la rutina.</td><td>Riesgo: el pedido de B queda tapado por el nivel alto de A. Si la rutina sale con B pendiente, <b>no hay más flancos y se bloquea todo</b>.</td></tr></tbody></table>
+<svg viewBox="0 0 640 150" class="fig"><defs><marker id="b4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334"/></marker></defs>
+<text x="10" y="58" class="lb">INT</text><line x1="45" y1="54" x2="200" y2="54" stroke="#334" stroke-width="2" marker-end="url(#b4)"/>
+<line x1="100" y1="54" x2="100" y2="118" stroke="#334" stroke-width="2"/><line x1="100" y1="118" x2="360" y2="118" stroke="#334" stroke-width="2" marker-end="url(#b4)"/>
+<rect x="202" y="25" width="90" height="70" rx="4" fill="#3b6ea5"/><text x="247" y="52" class="in" text-anchor="middle">FF D</text><text x="247" y="70" class="in sm" text-anchor="middle">D = 1</text><text x="210" y="62" class="in tiny">&gt;</text>
+<line x1="292" y1="54" x2="360" y2="54" stroke="#334" stroke-width="2" marker-end="url(#b4)"/><text x="320" y="47" class="ax" text-anchor="middle">Q</text>
+<polygon points="362,30 412,45 412,128 362,140" fill="#556"/><text x="387" y="90" class="in sm" text-anchor="middle">MUX</text>
+<text x="370" y="70" class="in tiny">1</text><text x="370" y="122" class="in tiny">0</text>
+<line x1="387" y1="20" x2="387" y2="36" stroke="#334" stroke-width="1.5" marker-end="url(#b4)"/><text x="387" y="14" class="ax" text-anchor="middle">nivel / flanco (configuración)</text>
+<line x1="412" y1="86" x2="500" y2="86" stroke="#334" stroke-width="2" marker-end="url(#b4)"/><text x="505" y="90" class="lb">INT-Interno</text>
+<path d="M247,135 L247,98" stroke="#b33" stroke-width="1.6" fill="none" marker-end="url(#b4)"/><text x="120" y="146" class="ax" fill="#b33">Borro-Pedido-Int: la CPU pone el FF en 0 al invocar la rutina</text>
+</svg>
+<p>Circuito equivalente de la entrada INT (Nota 16, <a href="#c46">cap. 46</a>.4.3): un flip-flop D con D = 1 que toma INT como reloj guarda el flanco; un multiplexor elige INT directo (nivel) o Q (flanco); la CPU borra el FF al invocar la rutina.</p>
+<div class="box warn"><div class="bt">Lo que NO alcanza (Nota 16)</div><p>"Antes de salir, mirar si B tiene pedido y atenderlo" no resuelve el problema: mientras se atiende a B, A puede volver a pedir y la rutina sale con A pendiente. La estrategia correcta es asegurarse de que <b>INT estuvo en 0 en algún momento</b>.</p></div>
+<pre class="code">void interrupt atender(void) {
+    unsigned char hubo;
+    do {                                   <span class="c">// repetir el recorrido...</span>
+        hubo = 0;
+        if (in(ESTADO_A) &amp; PEDIDO) { servirA(); hubo = 1; }
+        if (in(ESTADO_B) &amp; PEDIDO) { servirB(); hubo = 1; }
+        if (in(ESTADO_C) &amp; PEDIDO) { servirC(); hubo = 1; }
+    } while (hubo);                        <span class="c">// ...hasta una pasada completa sin pedidos</span>
+}</pre>
+<p>Por qué funciona: un pedido solo baja cuando la rutina lo atiende. Si en una pasada ninguno tenía pedido, en el instante de la primera consulta todos estaban en 0, así que INT estuvo en 0. Cualquier pedido posterior produce un flanco nuevo, el FF lo guarda y la rutina se vuelve a invocar después del IRET.</p></div>
+<h2 id="c43"><span class="num">43</span>Identificación, prioridades, NMI e interrupción de interrupción</h2>
+<table class="t small"><thead><tr><th>Tema</th><th>Qué tenés que saber</th></tr></thead><tbody><tr><td>Identificar</td><td>Cuatro mecanismos: líneas independientes, daisy chain INT/INTA, controlador (8259), software (cap. 32).</td></tr><tr><td>Prioridad fija</td><td>Siempre gana el mismo (por ejemplo IRQ0 sobre IRQ7).</td></tr><tr><td>Prioridad configurable</td><td>El software decide el orden (8259 programable).</td></tr><tr><td>Sin prioridad</td><td>Equitativa: round-robin, el último atendido pasa al final.</td></tr><tr><td>NMI</td><td>Tipo 2 en el 8086, entrada aparte, ignora IF. CLI no la afecta.</td></tr><tr><td>Interrupción de interrupción</td><td>Solo si la rutina ejecuta <code>STI</code>. El 8259 lleva en su registro <b>ISR</b> (In Service Register) qué niveles están en atención y solo deja pasar uno de mayor prioridad. No confundir con ISR = Interrupt Service Routine (la rutina).</td></tr><tr><td>Fin de interrupción</td><td>Con 8259 la rutina avisa el fin (EOI) para que el ISR libere ese nivel. En los problemas del curso no se pide.</td></tr></tbody></table>
+<h2 id="c44"><span class="num">44</span>Variables de la rutina: CS:, DB, DW y DUP</h2>
+<table class="t small"><thead><tr><th>Directiva</th><th>Reserva</th><th>Equivale en C</th></tr></thead><tbody><tr><td><code>x DB 0</code></td><td>1 byte con 0</td><td><code>unsigned char x = 0;</code></td></tr><tr><td><code>t DW 0</code></td><td>1 palabra (2 bytes) con 0</td><td><code>unsigned short t = 0;</code></td></tr><tr><td><code>n DD 0</code></td><td>2 palabras (4 bytes)</td><td><code>unsigned long n = 0;</code> (se opera en dos mitades)</td></tr><tr><td><code>v DB 16 DUP(0)</code></td><td>16 bytes con 0</td><td><code>unsigned char v[16] = {0};</code></td></tr><tr><td><code>w DW 8 DUP(?)</code></td><td>8 palabras sin inicializar</td><td><code>unsigned short w[8];</code></td></tr></tbody></table>
+<div class="chunk"><div class="ck">De la guía de examen · Variables globales de la rutina con CS:</div><table class="t small"><thead><tr><th>Registro de segmento</th><th>Al entrar a la rutina vale…</th><th>¿Sirve para las variables de la rutina?</th></tr></thead><tbody><tr><td>CS</td><td>El segmento de la rutina (lo cargó el vector)</td><td><b>Sí.</b> Si las variables se definen junto al código (<code>DB</code>/<code>DW</code>), <code>CS:[var]</code> siempre apunta bien.</td></tr><tr><td>DS</td><td>Lo que tenía el programa interrumpido</td><td>No: puede ser el segmento de datos de otro programa.</td></tr><tr><td>ES</td><td>Cualquier cosa</td><td>Solo si la rutina lo carga (o si la letra fija datos relativos a ES, como en el Práctico 10, ej. 2).</td></tr><tr><td>SS:SP</td><td>El stack del interrumpido</td><td>Es donde quedan la dirección de retorno y los registros salvados.</td></tr></tbody></table>
+<pre class="code">ticks   DW 0                    <span class="c">; variable definida junto al código (Práctico 10, ej. 0.2: DB byte, DW palabra, DUP repite)</span>
+nombre  DB 24 DUP(0)            <span class="c">; char nombre[24] en 0</span>
+tiempo  PROC FAR
+        INC WORD PTR CS:[ticks] <span class="c">; CS: en vez de DS:</span>
+        IRET
+tiempo  ENDP</pre></div>
+<h2 id="c45"><span class="num">45</span>Traducir C a 8086</h2>
+<div class="chunk"><div class="ck">De la guía de examen · El C de E/S que usa el curso</div><table class="t small"><thead><tr><th>Construcción</th><th>Significado</th><th>8086</th></tr></thead><tbody><tr><td><code>dato = in(P)</code></td><td>Leer puerto (ancho según la letra)</td><td><code>MOV DX, P</code> / <code>IN AL, DX</code> (o AX)</td></tr><tr><td><code>out(P, v)</code></td><td>Escribir puerto</td><td><code>MOV DX, P</code> / <code>MOV AL, v</code> / <code>OUT DX, AL</code></td></tr><tr><td><code>void interrupt f()</code></td><td>Rutina de atención</td><td><code>f PROC FAR</code> … <code>IRET</code></td></tr><tr><td><code>disable()</code> / <code>enable()</code></td><td>Enmascarar / habilitar</td><td><code>CLI</code> / <code>STI</code></td></tr><tr><td><code>#define</code></td><td>Puertos, máscaras, estados, límites</td><td><code>EQU</code></td></tr></tbody></table>
+<table class="t small"><thead><tr><th>Tipo</th><th>Bytes</th><th>Rango sin signo</th><th>Usalo para</th></tr></thead><tbody><tr><td><code>unsigned char</code></td><td>1</td><td>0 … 255</td><td>Puertos de 8 bits, estados, contadores &lt; 256</td></tr><tr><td><code>unsigned short</code> (int en 8086)</td><td>2</td><td>0 … 65535</td><td>Contadores hasta 65535 (300 tics, 1000 ms)</td></tr><tr><td><code>unsigned long</code></td><td>4</td><td>0 … 4294967295</td><td>144000 tics (crucero), 100000 tics (cartel), pesos de 5 dígitos</td></tr></tbody></table>
+<p>En el 8086 del curso <code>int</code> es de 16 bits (máximo 32767 con signo). Elegí el tipo por el <b>máximo posible</b>. <code>volatile</code> (no lo usa el curso) indica que la variable cambia fuera del flujo normal; no la vuelve atómica.</p></div>
+<div class="chunk"><div class="ck">De la guía de examen · Compilar C a 8086</div><table class="t small"><thead><tr><th>C</th><th>8086</th><th>Detalle</th></tr></thead><tbody><tr><td><code>x = 0;</code></td><td><code>MOV BYTE PTR CS:[x], 0</code></td><td>BYTE o WORD según el tipo</td></tr><tr><td><code>x++;</code></td><td><code>INC WORD PTR CS:[x]</code></td><td></td></tr><tr><td><code>if (x == k)</code></td><td><code>CMP … , k</code> / <code>JNE sino</code></td><td>Saltar al else con la condición negada</td></tr><tr><td><code>if (x &lt; k)</code> sin signo</td><td><code>CMP</code> / <code>JB</code> (o <code>JAE</code> para negar)</td><td>Con signo: <code>JL</code> / <code>JGE</code></td></tr><tr><td><code>if (x &gt; k)</code> sin signo</td><td><code>CMP</code> / <code>JA</code></td><td>Con signo: <code>JG</code></td></tr><tr><td><code>v[i] = a;</code> (byte)</td><td><code>MOV BL, CS:[i]</code> / <code>XOR BH, BH</code> / <code>MOV CS:[v+BX], AL</code></td><td>Índice en BX, SI o DI</td></tr><tr><td><code>for (i = 0; i &lt; 16; i++)</code></td><td>contador en registro + <code>CMP</code> / <code>JB</code></td><td>Usar nombres de etiqueta que no sean palabras de C</td></tr><tr><td><code>out(P + i, v)</code></td><td><code>MOV DX, P</code> … <code>INC DX</code> en el loop</td><td>La dirección del puerto puede calcularse</td></tr></tbody></table>
+<pre class="code">rutina  PROC FAR
+        PUSH AX                <span class="c">; salvar TODO lo que se modifica</span>
+        PUSH BX
+        PUSH DX
+        <span class="c">; leer UNA vez el puerto que se borra al leer</span>
+        <span class="c">; variables globales con CS:</span>
+        POP DX                 <span class="c">; orden inverso</span>
+        POP BX
+        POP AX
+        IRET
+rutina  ENDP</pre></div>
+<h3>Saltos con y sin signo</h3>
+<table class="t small"><thead><tr><th>Condición en C</th><th>Sin signo (unsigned)</th><th>Con signo</th></tr></thead><tbody><tr><td>a == b</td><td><code>JE</code> (= <code>JZ</code>)</td><td><code>JE</code></td></tr><tr><td>a != b</td><td><code>JNE</code></td><td><code>JNE</code></td></tr><tr><td>a &lt; b</td><td><code>JB</code></td><td><code>JL</code></td></tr><tr><td>a &lt;= b</td><td><code>JBE</code></td><td><code>JLE</code></td></tr><tr><td>a &gt; b</td><td><code>JA</code></td><td><code>JG</code></td></tr><tr><td>a &gt;= b</td><td><code>JAE</code></td><td><code>JGE</code></td></tr></tbody></table>
+<h3>Contador de 32 bits en 8086</h3>
+<pre class="code"><span class="c">; tics++ con tics DD (32 bits): parte baja en CS:[tics], alta en CS:[tics+2]</span>
+ADD WORD PTR CS:[tics], 1      <span class="c">; suma 1 a la parte baja; CF = 1 si pasó de FFFFh a 0000h</span>
+ADC WORD PTR CS:[tics+2], 0    <span class="c">; suma el acarreo a la parte alta</span>
+<span class="c">; (INC no sirve para la parte baja: no actualiza CF)</span></pre>
+<div class="chunk"><div class="ck">De la guía de examen · Instalar y compilar el main</div><table class="t "><thead><tr><th></th><th>Dedicada</th><th>No dedicada (11/02/2026, parcial 2025)</th></tr></thead><tbody><tr><td>Inicio</td><td><code>CLI</code>, ES = 0, instalar, inicializar variables y salidas, <code>STI</code></td><td>Igual</td></tr><tr><td>Fin</td><td><code>bucle: JMP bucle</code></td><td><code>RET</code> (main es un procedimiento que vuelve)</td></tr><tr><td>Variables</td><td>Junto al código, con <code>DB</code>/<code>DW</code>/<code>DUP</code></td><td>Igual (la errata oficial <code>db 0 dup(16)</code> reserva 1 byte con 16: lo correcto es <code>DB 16 DUP(0)</code>)</td></tr></tbody></table></div>
+<h2 id="c46"><span class="num">46</span>Máquina dedicada y no dedicada</h2>
+<div class="chunk"><div class="ck">De la guía de examen · Máquina dedicada y no dedicada</div><table class="t small"><thead><tr><th></th><th>Dedicada</th><th>No dedicada</th></tr></thead><tbody><tr><td>Qué hay en la máquina (Nota 16)</td><td>Un solo sistema, programado por un equipo o equipos coordinados.</td><td>Muchos programas de equipos distintos, sin coordinación.</td></tr><tr><td>Dónde va la lógica</td><td>En el <code>main</code>, en las rutinas o repartida.</td><td><b>Solo en las rutinas.</b> Un loop infinito captura la CPU (100 % de uso).</td></tr><tr><td>El <code>main</code></td><td>Inicializa, instala, habilita y queda en <code>while (1)</code> (vacío o con trabajo).</td><td>Inicializa, instala, habilita y <b>retorna</b> (<code>RET</code>).</td></tr><tr><td>Registros</td><td>Se puede acordar no salvarlos; la rutina puede avisar al main con una variable.</td><td>Se salvan a rajatabla todos los que se usan.</td></tr><tr><td>Exámenes recientes</td><td>15/12/2025 (crucero), 13/02/2025 (cartel), Taller 9, Práctico 10 ej. 3</td><td><b>23/07/2025 (balanza), 11/02/2026 (receptor)</b>, parcial 2025 (DMA), Práctico 10 ej. 2, 23/12/2014</td></tr></tbody></table>
+<table class="t small"><thead><tr><th>Estrategia (Nota 16, <a href="#c46">cap. 46</a>.9.2)</th><th>Dedicada</th><th>No dedicada</th></tr></thead><tbody><tr><td>Toda la lógica en el main; las rutinas solo marcan banderas</td><td>✓ (la más fácil de depurar)</td><td>✗</td></tr><tr><td>Toda la lógica en las rutinas</td><td>✓ main con loop infinito</td><td>✓ main instala y termina</td></tr><tr><td>Mixta</td><td>✓ pero engorrosa de depurar</td><td>✗</td></tr></tbody></table>
+<pre class="code">void main(void) {
+    disable();                 <span class="c">// CLI</span>
+    <span class="c">// instalar las rutinas en el vector</span>
+    <span class="c">// inicializar variables y salidas (displays apagados, motores detenidos)</span>
+    enable();                  <span class="c">// STI</span>
+    while (1) { }              <span class="c">// SOLO si es dedicada; si no es dedicada, main termina acá</span>
+}</pre>
+<div class="box warn"><div class="bt">Si la letra no lo dice</div><p>SnackArk (23/07/2026) no aclara si es dedicada. Poner toda la lógica en las rutinas funciona en los dos casos; aclará en la hoja qué supusiste.</p></div></div></main><script>// Libro interactivo de E/S e interrupciones: simulador de stack 8086 y otras visualizaciones.
+(function () {
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s);
+const el = (tag, attrs, html) => { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (html !== undefined) e.innerHTML = html; return e; };
+const hex = (v, d) => (v >>> 0).toString(16).toUpperCase().padStart(d || 4, '0');
+const H = v => hex(v, 4) + 'h';
+
+// ====================== Mini 8086 ======================
+const R16 = ['AX', 'BX', 'CX', 'DX', 'SI', 'DI', 'BP', 'SP', 'CS', 'DS', 'ES', 'SS', 'IP'];
+const R8 = { AL: ['AX', 0], AH: ['AX', 8], BL: ['BX', 0], BH: ['BX', 8], CL: ['CX', 0], CH: ['CX', 8], DL: ['DX', 0], DH: ['DX', 8] };
+const FBITS = { CF: 0, PF: 2, AF: 4, ZF: 6, SF: 7, TF: 8, IF: 9, DF: 10, OF: 11 };
+
+function newState(init) {
+  const s = { r: {}, f: { CF: 0, PF: 0, AF: 0, ZF: 0, SF: 0, TF: 0, IF: 1, DF: 0, OF: 0 }, mem: {}, ports: Object.assign({}, init.ports || {}), out: [], note: '' };
+  R16.forEach(k => s.r[k] = 0);
+  for (const k in (init.regs || {})) s.r[k] = init.regs[k];
+  if (init.flags !== undefined) setFlags(s, init.flags);
+  for (const a in (init.mem || {})) wr16(s, parseInt(a, 16), init.mem[a]);
+  return s;
+}
+function flagsWord(s) { let w = 0x0002; for (const k in FBITS) if (s.f[k]) w |= 1 << FBITS[k]; return w; }
+function setFlags(s, w) { for (const k in FBITS) s.f[k] = (w >> FBITS[k]) & 1; }
+function phys(seg, off) { return ((seg << 4) + (off & 0xFFFF)) & 0xFFFFF; }
+function rd8(s, a) { return s.mem[a] === undefined ? null : s.mem[a]; }
+function wr16(s, a, v) { s.mem[a] = v & 0xFF; s.mem[a + 1] = (v >> 8) & 0xFF; }
+function rd16(s, a) { const l = rd8(s, a), h = rd8(s, a + 1); return (l === null || h === null) ? null : (h << 8) | l; }
+function push(s, v) { s.r.SP = (s.r.SP - 2) & 0xFFFF; wr16(s, phys(s.r.SS, s.r.SP), v); }
+function pop(s) { const v = rd16(s, phys(s.r.SS, s.r.SP)); s.r.SP = (s.r.SP + 2) & 0xFFFF; return v === null ? 0 : v; }
+function getR(s, n) { if (R8[n]) { const [b, sh] = R8[n]; return (s.r[b] >> sh) & 0xFF; } return s.r[n]; }
+function setR(s, n, v) { if (R8[n]) { const [b, sh] = R8[n]; s.r[b] = (s.r[b] & ~(0xFF << sh) | ((v & 0xFF) << sh)) & 0xFFFF; } else s.r[n] = v & 0xFFFF; }
+function isReg(n) { return R16.includes(n) || !!R8[n]; }
+function width(n) { return R8[n] ? 8 : 16; }
+function num(t) { t = t.trim(); if (/^[0-9][0-9A-F]*h$/i.test(t)) return parseInt(t.slice(0, -1), 16); if (/^0x/i.test(t)) return parseInt(t, 16); return parseInt(t, 10); }
+function val(s, t) { t = t.trim(); return isReg(t.toUpperCase()) ? getR(s, t.toUpperCase()) : num(t); }
+function szp(s, v, w) { const m = w === 8 ? 0xFF : 0xFFFF; v &= m; s.f.ZF = v === 0 ? 1 : 0; s.f.SF = (v >> (w - 1)) & 1; let p = 0, x = v & 0xFF; while (x) { p ^= x & 1; x >>= 1; } s.f.PF = p ? 0 : 1; }
+function logic(s, v, w) { szp(s, v, w); s.f.CF = 0; s.f.OF = 0; }
+function arith(s, a, b, w, sub) {
+  const m = w === 8 ? 0xFF : 0xFFFF, sg = 1 << (w - 1);
+  const r = sub ? (a - b) : (a + b);
+  s.f.CF = sub ? (a < b ? 1 : 0) : (r > m ? 1 : 0);
+  const rr = r & m;
+  s.f.OF = sub ? (((a ^ b) & (a ^ rr) & sg) ? 1 : 0) : ((~(a ^ b) & (a ^ rr) & sg) ? 1 : 0);
+  szp(s, rr, w);
+  return rr;
+}
+
+// Ejecuta una línea. Devuelve el próximo CS:IP.
+function exec(s, line) {
+  const txt = line.t.split(';')[0].trim();
+  const next = { cs: s.r.CS, ip: (line.ip + (line.sz || 2)) & 0xFFFF };
+  s.note = '';
+  if (txt.startsWith('⚡')) {                     // pedido de interrupción de hardware aceptado
+    const n = line.tipo;
+    push(s, flagsWord(s)); s.f.IF = 0; s.f.TF = 0;
+    push(s, s.r.CS); push(s, line.ret !== undefined ? line.ret : line.ip);
+    const ip = rd16(s, 4 * n), cs = rd16(s, 4 * n + 2);
+    s.note = 'Vector: IP = [' + H(4 * n) + '] = ' + H(ip) + ', CS = [' + H(4 * n + 2) + '] = ' + H(cs);
+    return { cs, ip };
+  }
+  const m = txt.match(/^(\w+)\s*(.*)$/); if (!m) return next;
+  const op = m[1].toUpperCase(); const args = m[2] ? m[2].split(',').map(x => x.trim()) : [];
+  const A = (args[0] || '').toUpperCase(), B = args[1];
+  switch (op) {
+    case 'MOV':
+      if (/WORD PTR ES:\[/i.test(args[0])) { const off = num(args[0].match(/\[(.*)\]/)[1]); wr16(s, phys(s.r.ES, off), val(s, B)); }
+      else setR(s, A, val(s, B));
+      break;
+    case 'XOR': { const r = getR(s, A) ^ val(s, B); setR(s, A, r); logic(s, r, width(A)); break; }
+    case 'AND': { const r = getR(s, A) & val(s, B); setR(s, A, r); logic(s, r, width(A)); break; }
+    case 'OR': { const r = getR(s, A) | val(s, B); setR(s, A, r); logic(s, r, width(A)); break; }
+    case 'TEST': { logic(s, getR(s, A) & val(s, B), width(A)); break; }
+    case 'NOT': setR(s, A, ~getR(s, A)); break;
+    case 'ADD': setR(s, A, arith(s, getR(s, A), val(s, B), width(A), false)); break;
+    case 'SUB': setR(s, A, arith(s, getR(s, A), val(s, B), width(A), true)); break;
+    case 'CMP': arith(s, getR(s, A), val(s, B), width(A), true); break;
+    case 'INC': { const cf = s.f.CF; setR(s, A, arith(s, getR(s, A), 1, width(A), false)); s.f.CF = cf; break; }
+    case 'DEC': { const cf = s.f.CF; setR(s, A, arith(s, getR(s, A), 1, width(A), true)); s.f.CF = cf; break; }
+    case 'PUSH': push(s, getR(s, A)); break;
+    case 'POP': setR(s, A, pop(s)); break;
+    case 'PUSHF': push(s, flagsWord(s)); break;
+    case 'POPF': setFlags(s, pop(s)); break;
+    case 'CLI': s.f.IF = 0; break;
+    case 'STI': s.f.IF = 1; break;
+    case 'IN': { const port = (args[1] || '').toUpperCase() === 'DX' ? s.r.DX : num(args[1]); const v = s.ports[port] !== undefined ? s.ports[port] : 0; setR(s, A, v); s.note = 'El controlador entrega ' + hex(v, width(A) / 4) + 'h desde el puerto ' + H(port); break; }
+    case 'OUT': { const port = A === 'DX' ? s.r.DX : num(args[0]); const v = getR(s, B.toUpperCase()); s.out.push([port, v]); s.note = 'Se escribe ' + hex(v, B.length === 2 && B.toUpperCase()[1] === 'L' ? 2 : 4) + 'h en el puerto ' + H(port); break; }
+    case 'CALL': push(s, next.ip); return { cs: s.r.CS, ip: line.to };
+    case 'RET': return { cs: s.r.CS, ip: pop(s) };
+    case 'RETF': { const ip = pop(s), cs = pop(s); return { cs, ip }; }
+    case 'IRET': { const ip = pop(s), cs = pop(s); setFlags(s, pop(s)); return { cs, ip }; }
+    case 'JMP': return { cs: s.r.CS, ip: line.to };
+  }
+  return next;
+}
+
+const SC = window.ESCENARIOS = {};
+function sc(id, o) { SC[id] = o; }
+
+// ---------- Escenarios ----------
+sc('pushpop', { title: 'PUSH y POP: la pila crece hacia abajo', regs: { SS: 0x3000, SP: 0x1000, AX: 0x1234, BX: 0xABCD, CS: 0x1000, IP: 0x0100 }, flags: 0x0202,
+  code: [
+    { t: 'PUSH AX', ip: 0x0100, sz: 1, d: 'SP baja 2 (1000h → 0FFEh) y se copia AX en SS:0FFEh. En memoria la palabra 1234h queda como dos bytes: 34h (parte baja) en la dirección menor y 12h en la mayor.' },
+    { t: 'PUSH BX', ip: 0x0101, sz: 1, d: 'SP baja otra vez (0FFCh) y BX queda arriba de AX. El último en entrar es el primero en salir (LIFO).' },
+    { t: 'MOV AX, 0000h', ip: 0x0102, sz: 3, d: 'Se destruye AX a propósito: su valor viejo solo existe ahora en la pila.' },
+    { t: 'MOV BX, 0000h', ip: 0x0105, sz: 3, d: 'Lo mismo con BX.' },
+    { t: 'POP BX', ip: 0x0108, sz: 1, d: 'Se lee la palabra apuntada por SP (ABCDh, la última que entró) y SP sube 2. La celda no se borra: queda "basura" que se pisará en el próximo PUSH.' },
+    { t: 'POP AX', ip: 0x0109, sz: 1, d: 'Se recupera 1234h y SP vuelve a 1000h: la pila quedó balanceada (mismo SP que al principio).' }] });
+sc('poporden', { title: 'POP en el orden equivocado: los registros se intercambian', regs: { SS: 0x3000, SP: 0x1000, AX: 0x1111, DX: 0x2222, CS: 0x1000, IP: 0x0100 }, flags: 0x0202,
+  code: [
+    { t: 'PUSH AX', ip: 0x0100, sz: 1, d: 'Entra AX = 1111h.' },
+    { t: 'PUSH DX', ip: 0x0101, sz: 1, d: 'Entra DX = 2222h; queda arriba.' },
+    { t: 'POP AX', ip: 0x0102, sz: 1, d: 'ERROR: el tope es DX, así que AX recibe 2222h.' },
+    { t: 'POP DX', ip: 0x0103, sz: 1, d: 'DX recibe 1111h. SP quedó bien (1000h) pero AX y DX se intercambiaron: el programa interrumpido seguiría con valores equivocados.' }] });
+sc('callret', { title: 'CALL y RET: la dirección de retorno viaja por la pila', regs: { SS: 0x3000, SP: 0x1000, AX: 0, BX: 0x0F0F, CS: 0x1000, IP: 0x0100 }, flags: 0x0202,
+  code: [
+    { t: 'MOV AX, 0005h', ip: 0x0100, sz: 3, d: 'Programa principal.' },
+    { t: 'CALL doble', ip: 0x0103, sz: 3, to: 0x0300, d: 'CALL cercano: apila la dirección de la instrucción siguiente (IP = 0106h) y salta a doble (IP = 0300h). CS no cambia.' },
+    { t: 'PUSH BX', ip: 0x0300, sz: 1, d: 'La subrutina salva BX porque lo va a usar.' },
+    { t: 'MOV BX, AX', ip: 0x0301, sz: 2, d: 'BX = 5.' },
+    { t: 'ADD AX, BX', ip: 0x0303, sz: 2, d: 'AX = 5 + 5 = 10 = 000Ah.' },
+    { t: 'POP BX', ip: 0x0305, sz: 1, d: 'BX recupera 0F0Fh. Ahora el tope de la pila vuelve a ser la dirección de retorno.' },
+    { t: 'RET', ip: 0x0306, sz: 1, d: 'RET saca una palabra del tope y la carga en IP (0106h). Si la subrutina hubiera dejado algo apilado, RET saltaría a ese valor.' },
+    { t: 'MOV CX, AX', ip: 0x0106, sz: 2, d: 'El principal sigue donde había quedado, con AX = 000Ah.' }] });
+sc('pushfcli', { title: 'PUSHF / CLI / POPF conserva el IF que había', regs: { SS: 0x3000, SP: 0x1000, CS: 0x1000, IP: 0x0100, ES: 0 }, flags: 0x0202,
+  code: [
+    { t: 'PUSHF', ip: 0x0100, sz: 1, d: 'Apila FLAGS entero (0202h: bit 9 = IF = 1, bit 1 siempre en 1). SP baja 2.' },
+    { t: 'CLI', ip: 0x0101, sz: 1, d: 'IF = 0: desde ahora la CPU no acepta pedidos por INTR (NMI sí).' },
+    { t: 'MOV WORD PTR ES:[0024h], 000Ah', ip: 0x0102, sz: 7, d: 'Zona protegida: nadie puede interrumpir entre esta escritura y la siguiente.' },
+    { t: 'MOV WORD PTR ES:[0026h], 3340h', ip: 0x0109, sz: 7, d: 'Entrada del tipo 9 completa.' },
+    { t: 'POPF', ip: 0x0110, sz: 1, d: 'Recupera FLAGS tal como estaba: IF vuelve a 1 porque antes era 1. Si antes hubiera sido 0, quedaría en 0.' }] });
+sc('clisti', { title: 'CLI / STI cuando las interrupciones ya estaban deshabilitadas', regs: { SS: 0x3000, SP: 0x1000, CS: 0x1000, IP: 0x0100, ES: 0 }, flags: 0x0002,
+  code: [
+    { t: 'CLI', ip: 0x0100, sz: 1, d: 'IF ya era 0 (por ejemplo, estamos dentro de otra rutina de interrupción o en una sección que alguien protegió). CLI no cambia nada.' },
+    { t: 'MOV WORD PTR ES:[0024h], 000Ah', ip: 0x0101, sz: 7, d: 'Escritura protegida.' },
+    { t: 'MOV WORD PTR ES:[0026h], 3340h', ip: 0x0108, sz: 7, d: 'Escritura protegida.' },
+    { t: 'STI', ip: 0x010F, sz: 1, d: 'PROBLEMA: STI pone IF = 1 aunque quien nos llamó lo tenía en 0. Con PUSHF/CLI/POPF esto no pasa.' }] });
+sc('instalar', { title: 'Instalar la rutina del tipo 9 (rutina en 3340h:000Ah)', regs: { SS: 0x3000, SP: 0x1000, AX: 0x5A5A, CS: 0x1000, IP: 0x0100, ES: 0x2000 }, flags: 0x0202, memview: [0x0020, 12],
+  code: [
+    { t: 'CLI', ip: 0x0100, sz: 1, d: 'Que no llegue una interrupción mientras la entrada está a medio escribir.' },
+    { t: 'XOR AX, AX', ip: 0x0101, sz: 2, d: 'Cada bit de AX XOR el mismo bit da 0: AX = 0000h. Además ZF = 1, CF = 0, OF = 0 (MOV AX, 0 haría lo mismo con AX pero no tocaría las banderas).' },
+    { t: 'MOV ES, AX', ip: 0x0103, sz: 2, d: 'No existe MOV ES, inmediato: a un registro de segmento se carga desde otro registro. ES = 0000h → ES:x es la dirección física x, donde está la tabla.' },
+    { t: 'MOV WORD PTR ES:[0024h], 000Ah', ip: 0x0105, sz: 7, d: '4 × 9 = 36 = 24h. Se escribe el desplazamiento (IP) de la rutina. WORD PTR: se escriben 2 bytes (0Ah en 00024h y 00h en 00025h).' },
+    { t: 'MOV WORD PTR ES:[0026h], 3340h', ip: 0x010C, sz: 7, d: '4 × 9 + 2 = 38 = 26h. Se escribe el segmento (CS): 40h en 00026h y 33h en 00027h. Ahora CS:IP = 3340h:000Ah → 33400h + 0Ah = 3340Ah.' },
+    { t: 'STI', ip: 0x0113, sz: 1, d: 'IF = 1: la entrada ya está completa y la CPU puede aceptar pedidos.' }] });
+const VEC9 = { '0024': 0x000A, '0026': 0x3340 };
+const INTCODE = (fin) => [
+  { t: 'MOV AX, 1111h', ip: 0x01FD, sz: 3, d: 'El programa principal trabaja con AX = 1111h y DX = 2222h. Al terminar esta instrucción, IP = 0200h (la próxima).' },
+  { t: '⚡ el 8259 pide INTR, la CPU acepta (IF = 1), INTA, tipo 9', ip: 0x0200, sz: 0, tipo: 9, ret: 0x0200, d: 'Hardware, sin instrucción: apila FLAGS (0202h), pone IF = 0 y TF = 0, apila CS (1000h) y apila IP (0200h, la instrucción que NO llegó a ejecutarse). Lee IP de 0000:0024h y CS de 0000:0026h.' },
+  { t: 'PUSH AX', ip: 0x000A, sz: 1, d: 'Primera instrucción de la rutina (3340h:000Ah). Salva AX porque lo va a usar.' },
+  { t: 'PUSH DX', ip: 0x000B, sz: 1, d: 'Salva DX.' },
+  { t: 'MOV DX, 0060h', ip: 0x000C, sz: 3, d: 'DX = dirección del puerto de datos del dispositivo.' },
+  { t: 'IN AL, DX', ip: 0x000F, sz: 1, d: 'Lee el dato (41h). AL es la mitad baja de AX: AX cambió, por eso había que salvarlo.' },
+  { t: 'OUT DX, AL', ip: 0x0010, sz: 1, d: '(Ejemplo de uso del dato: lo devuelve a un puerto.)' },
+  { t: 'POP DX', ip: 0x0011, sz: 1, d: 'Restaura DX (orden inverso a los PUSH).' },
+  { t: 'POP AX', ip: 0x0012, sz: 1, d: 'Restaura AX = 1111h. El tope vuelve a ser el IP de retorno que apiló el hardware.' }].concat(fin);
+sc('interrupcion', { title: 'Interrupción completa: hardware, rutina e IRET', regs: { SS: 0x3000, SP: 0x1000, AX: 0, DX: 0x2222, CS: 0x1000, IP: 0x01FD, ES: 0 }, flags: 0x0202, mem: VEC9, ports: { 0x60: 0x41 }, memview: [0x0024, 4],
+  code: INTCODE([
+    { t: 'IRET', ip: 0x0013, sz: 1, d: 'Desapila IP (0200h), CS (1000h) y FLAGS (0202h): IF vuelve a 1 solo, sin STI ni POPF. SP vuelve a 1000h.' },
+    { t: 'MOV BX, AX', ip: 0x0200, sz: 2, d: 'El principal sigue en 1000h:0200h con AX = 1111h y DX = 2222h, como si nada hubiera pasado.' }]) });
+sc('retmal', { title: 'Error: terminar la rutina con RET', regs: { SS: 0x3000, SP: 0x1000, AX: 0, DX: 0x2222, CS: 0x1000, IP: 0x01FD, ES: 0 }, flags: 0x0202, mem: VEC9, ports: { 0x60: 0x41 },
+  code: INTCODE([
+    { t: 'RET', ip: 0x0013, sz: 1, d: 'RET (cercano) saca solo IP = 0200h. CS sigue en 3340h: la CPU salta a 3340h:0200h, que no es el programa interrumpido. En la pila quedan CS y FLAGS (SP = 0FFCh) e IF queda en 0: no entran más interrupciones.' }]) });
+sc('retfmal', { title: 'Error: terminar la rutina con RETF', regs: { SS: 0x3000, SP: 0x1000, AX: 0, DX: 0x2222, CS: 0x1000, IP: 0x01FD, ES: 0 }, flags: 0x0202, mem: VEC9, ports: { 0x60: 0x41 },
+  code: INTCODE([
+    { t: 'RETF', ip: 0x0013, sz: 1, d: 'RETF saca IP y CS: vuelve al lugar correcto (1000h:0200h), pero FLAGS queda en la pila (SP = 0FFEh, desbalanceada) e IF sigue en 0: el sistema ya no atiende interrupciones.' }]) });
+
+// ---------- Vista del simulador ----------
+function stackSim(box) {
+  const S0 = SC[box.dataset.esc]; if (!S0) return;
+  box.classList.add('sim');
+  box.innerHTML = '<div class="simt">▶ Simulador · ' + S0.title + '</div><div class="simg"><div class="code"></div><div class="regs"></div><div class="stk"></div></div><div class="desc"></div><div class="ctl"><button data-a="r">⏮ inicio</button><button data-a="b">◀ atrás</button><button data-a="n">paso ▶</button><button data-a="e">⏭ todo</button><span class="cnt"></span></div>';
+  const init = { regs: S0.regs, flags: S0.flags, mem: S0.mem, ports: S0.ports };
+  // profundidad máxima para dibujar la pila
+  let k = 0; const states = []; { let s = newState(init); states.push(JSON.parse(JSON.stringify(s))); for (const ln of S0.code) { const nx = exec(s, ln); s.r.CS = nx.cs; s.r.IP = nx.ip; states.push(JSON.parse(JSON.stringify(s))); } }
+  const sp0 = S0.regs.SP, minSP = Math.min.apply(null, states.map(x => x.r.SP));
+  const codeBox = $('.code', box), regBox = $('.regs', box), stkBox = $('.stk', box), desc = $('.desc', box), cnt = $('.cnt', box);
+  codeBox.innerHTML = S0.code.map((l, i) => '<div class="ln" data-i="' + i + '"><span class="ad">' + (l.t.startsWith('⚡') ? '' : hex(l.ip)) + '</span>' + l.t.replace(/</g, '&lt;') + '</div>').join('');
+  function draw() {
+    const s = states[k], prev = states[Math.max(0, k - 1)];
+    codeBox.querySelectorAll('.ln').forEach((d, i) => { d.classList.toggle('done', i < k); d.classList.toggle('now', i === k - 1); d.classList.toggle('next', i === k); });
+    let rh = '<table class="rt">';
+    const rows = [['AX', 'BX', 'CX', 'DX'], ['SI', 'DI', 'BP', 'SP'], ['CS', 'DS', 'ES', 'SS'], ['IP']];
+    rows.forEach(rw => { rh += '<tr>' + rw.map(n => { const ch = k > 0 && s.r[n] !== prev.r[n]; let v = hex(s.r[n]); if (['AX', 'BX', 'CX', 'DX'].includes(n)) v = '<b>' + hex(s.r[n] >> 8, 2) + '</b>' + hex(s.r[n] & 0xFF, 2); return '<td class="' + (ch ? 'ch' : '') + '"><span>' + n + '</span>' + v + '</td>'; }).join('') + '</tr>'; });
+    const fw = flagsWord(s), pw = flagsWord(prev);
+    rh += '<tr><td colspan="4" class="' + (k > 0 && fw !== pw ? 'ch' : '') + '"><span>FLAGS</span>' + hex(fw) + 'h &nbsp; ' + ['OF', 'IF', 'TF', 'SF', 'ZF', 'CF'].map(f => '<i class="fl ' + (s.f[f] ? 'on' : '') + (k > 0 && s.f[f] !== prev.f[f] ? ' ch' : '') + '">' + f + '=' + s.f[f] + '</i>').join(' ') + '</td></tr></table>';
+    rh += '<div class="csip">Próxima instrucción: CS:IP = ' + hex(s.r.CS) + 'h:' + hex(s.r.IP) + 'h → física ' + hex(phys(s.r.CS, s.r.IP), 5) + 'h</div>';
+    regBox.innerHTML = rh;
+    let sh = '<div class="sth">Pila (SS = ' + hex(s.r.SS) + 'h)</div><table class="st">';
+    for (let off = sp0; off >= minSP - 2; off -= 2) {
+      const a = phys(s.r.SS, off), v = rd16(s, a), live = off >= s.r.SP && off < sp0;
+      const pv = rd16(prev, a), ch = k > 0 && v !== pv;
+      let lab = '';
+      if (off === sp0) lab = 'fondo (antes de empezar)';
+      sh += '<tr class="' + (live ? 'live' : 'dead') + (ch ? ' ch' : '') + '"><td class="sa">' + hex(off) + 'h</td><td class="sv">' + (off === sp0 ? '···' : (v === null ? '—' : hex(v) + 'h')) + '</td><td class="sp">' + (off === s.r.SP ? '◀ SP' : '') + (lab ? ' ' + lab : '') + '</td></tr>';
+    }
+    sh += '</table>';
+    if (S0.memview) {
+      const [base, n] = S0.memview;
+      sh += '<div class="sth">Memoria 0000:' + hex(base) + 'h…</div><table class="st mem">';
+      for (let i = 0; i < n; i++) { const a = base + i, v = rd8(s, a), ch = k > 0 && v !== rd8(prev, a); sh += '<tr class="live' + (ch ? ' ch' : '') + '"><td class="sa">' + hex(a, 5) + 'h</td><td class="sv">' + (v === null ? '??' : hex(v, 2) + 'h') + '</td><td class="sp">' + memLabel(a) + '</td></tr>'; }
+      sh += '</table>';
+    }
+    stkBox.innerHTML = sh;
+    desc.innerHTML = k === 0 ? 'Estado inicial. Apretá <b>paso ▶</b> para ejecutar la primera instrucción.' : '<b>' + S0.code[k - 1].t.replace(/</g, '&lt;') + '</b> — ' + S0.code[k - 1].d + (s.note ? '<div class="nt">' + s.note + '</div>' : '');
+    cnt.textContent = 'paso ' + k + ' de ' + S0.code.length;
+  }
+  function memLabel(a) { const n = a >> 2, r = a & 3; return ['IP tipo ' + n + ' (byte bajo)', 'IP tipo ' + n + ' (byte alto)', 'CS tipo ' + n + ' (byte bajo)', 'CS tipo ' + n + ' (byte alto)'][r]; }
+  box.querySelector('.ctl').addEventListener('click', e => { const a = e.target.dataset.a; if (!a) return; if (a === 'r') k = 0; if (a === 'b') k = Math.max(0, k - 1); if (a === 'n') k = Math.min(S0.code.length, k + 1); if (a === 'e') k = S0.code.length; draw(); });
+  draw();
+}
+
+// ====================== Frecuencia y período ======================
+function fmtT(t) { if (t >= 1) return +t.toPrecision(4) + ' s'; if (t >= 1e-3) return +(t * 1e3).toPrecision(4) + ' ms'; if (t >= 1e-6) return +(t * 1e6).toPrecision(4) + ' µs'; return +(t * 1e9).toPrecision(4) + ' ns'; }
+function fmtF(f) { if (f >= 1e6) return +(f / 1e6).toPrecision(4) + ' MHz'; if (f >= 1e3) return +(f / 1e3).toPrecision(4) + ' kHz'; return +f.toPrecision(4) + ' Hz'; }
+function freqW(box) {
+  const pres = [1, 10, 50, 1000, 20000, 400000];
+  box.innerHTML = '<div class="simt">▶ Frecuencia y período</div><div class="row">Frecuencia: ' + pres.map(f => '<button data-f="' + f + '">' + fmtF(f) + '</button>').join('') + ' o escribí <input type="number" min="0.1" step="any" value="10" class="fi"> Hz</div><div class="out"></div><svg viewBox="0 0 640 120" class="wave"></svg><div class="row">Ventana dibujada: <select class="win"><option value="1">1 s</option><option value="0.1">100 ms</option><option value="0.01">10 ms</option><option value="0.001">1 ms</option><option value="0.0001">100 µs</option><option value="0.00001">10 µs</option></select> <span class="cnt"></span></div>';
+  const fi = $('.fi', box), win = $('.win', box), out = $('.out', box), svg = $('.wave', box), cnt = $('.cnt', box);
+  function draw() {
+    const f = parseFloat(fi.value) || 1, T = 1 / f, W = parseFloat(win.value);
+    out.innerHTML = '<b>f = ' + fmtF(f) + '</b> = ' + f.toLocaleString('es-UY') + ' ciclos por segundo &nbsp;→&nbsp; <b>T = 1 / f = 1 / ' + f.toLocaleString('es-UY') + ' s = ' + fmtT(T) + '</b> (cada tic, si el timer interrumpe una vez por ciclo)';
+    const cyc = W / T; let d = '';
+    if (cyc > 300) { svg.innerHTML = '<rect x="20" y="30" width="600" height="50" fill="#c8682a" opacity=".25"/><text x="320" y="62" text-anchor="middle" class="ax">' + Math.round(cyc).toLocaleString('es-UY') + ' ciclos en la ventana: demasiados para dibujar. Achicá la ventana.</text>'; }
+    else {
+      const px = 600 / W; let t = 0, x0 = 20; d = 'M20,80';
+      while (t < W) { const x1 = 20 + Math.min(W, t + T / 2) * px, x2 = 20 + Math.min(W, t + T) * px; d += ' L' + (20 + t * px) + ',30 L' + x1 + ',30 L' + x1 + ',80 L' + x2 + ',80'; t += T; }
+      let g = '<path d="' + d + '" fill="none" stroke="#3b6ea5" stroke-width="2"/>';
+      if (T * px > 40) g += '<line x1="20" y1="100" x2="' + (20 + T * px) + '" y2="100" stroke="#b33" stroke-width="1.5"/><text x="' + (20 + T * px / 2) + '" y="114" text-anchor="middle" class="ax" fill="#b33">T = ' + fmtT(T) + '</text>';
+      g += '<text x="620" y="20" text-anchor="end" class="ax">ventana = ' + fmtT(W) + '</text>';
+      svg.innerHTML = g;
+    }
+    cnt.textContent = 'En la ventana entran ' + (W / T).toLocaleString('es-UY', { maximumFractionDigits: 2 }) + ' ciclos (= f × ventana).';
+  }
+  box.addEventListener('click', e => { if (e.target.dataset.f) { fi.value = e.target.dataset.f; const f = +fi.value; win.value = [1, 0.1, 0.01, 0.001, 0.0001, 0.00001].find(w => w * f <= 40 && w * f >= 2) || '1'; draw(); } });
+  fi.addEventListener('input', draw); win.addEventListener('change', draw); draw();
+}
+
+// ====================== Tics ======================
+const UF = { Hz: 1, kHz: 1e3, MHz: 1e6 }, UT = { s: 1, ms: 1e-3, 'µs': 1e-6, min: 60 };
+function ticW(box) {
+  box.innerHTML = '<div class="simt">▶ Calculadora de tics (N = f × t, t = N / f)</div>' +
+    '<div class="row">f = <input class="f" type="number" step="any" value="10"> <select class="fu">' + Object.keys(UF).map(u => '<option>' + u + '</option>').join('') + '</select> &nbsp; t = <input class="t" type="number" step="any" value="30"> <select class="tu">' + Object.keys(UT).map(u => '<option>' + u + '</option>').join('') + '</select></div><div class="out o1"></div>' +
+    '<div class="row">… o al revés: N = <input class="n" type="number" step="1" value="300"> tics a la misma f</div><div class="out o2"></div>';
+  const q = c => $(c, box);
+  function draw() {
+    const f = +q('.f').value * UF[q('.fu').value], t = +q('.t').value * UT[q('.tu').value], N = f * t, n = +q('.n').value;
+    const tipo = N <= 255 ? 'cabe en <code>unsigned char</code> (≤ 255)' : N <= 65535 ? 'necesita <code>unsigned short</code> (≤ 65535)' : '<b class="bad">no cabe en 16 bits: <code>unsigned long</code></b>';
+    q('.o1').innerHTML = '1) f en Hz: ' + q('.f').value + ' ' + q('.fu').value + ' = ' + f.toLocaleString('es-UY') + ' Hz &nbsp; 2) t en s: ' + q('.t').value + ' ' + q('.tu').value + ' = ' + t.toLocaleString('es-UY', { maximumFractionDigits: 9 }) + ' s<br>3) <b>N = ' + f.toLocaleString('es-UY') + ' × ' + t.toLocaleString('es-UY', { maximumFractionDigits: 9 }) + ' = ' + N.toLocaleString('es-UY', { maximumFractionDigits: 3 }) + ' tics</b> → ' + tipo + (Math.abs(N - Math.round(N)) > 1e-9 ? ' <span class="bad">(no es entero: el plazo no es múltiplo del período)</span>' : '');
+    q('.o2').innerHTML = '<b>t = N / f = ' + n.toLocaleString('es-UY') + ' / ' + f.toLocaleString('es-UY') + ' = ' + fmtT(n / f) + '</b>';
+  }
+  box.addEventListener('input', draw); box.addEventListener('change', draw); draw();
+}
+
+// ====================== Vector ======================
+function vecW(box) {
+  box.innerHTML = '<div class="simt">▶ Entrada del vector de interrupciones</div><div class="row">Tipo n = <input class="n" type="number" min="0" max="255" value="9"> &nbsp; dirección física de la rutina = <input class="a" value="3340A" size="7">h</div><div class="out"></div>';
+  function draw() {
+    const n = Math.max(0, Math.min(255, +$('.n', box).value | 0)); const a = parseInt($('.a', box).value, 16) & 0xFFFFF;
+    const cs = a >> 4, ip = a & 0xF; const e = 4 * n;
+    const bytes = [ip & 0xFF, ip >> 8, cs & 0xFF, cs >> 8];
+    $('.out', box).innerHTML = '<pre class="code">4 × ' + n + ' = ' + e + ' = ' + hex(e) + 'h   → IP en 0000:' + hex(e) + 'h\n4 × ' + n + ' + 2 = ' + (e + 2) + ' = ' + hex(e + 2) + 'h → CS en 0000:' + hex(e + 2) + 'h\n\nUn par posible: CS = ' + hex(cs) + 'h, IP = ' + hex(ip) + 'h   (' + hex(cs) + 'h × 16 + ' + hex(ip) + 'h = ' + hex(cs << 4, 5) + 'h + ' + hex(ip) + 'h = ' + hex(a, 5) + 'h)\n\nMOV WORD PTR ES:[' + hex(e) + 'h], ' + hex(ip) + 'h\nMOV WORD PTR ES:[' + hex(e + 2) + 'h], ' + hex(cs) + 'h</pre>' +
+      '<table class="t small mem"><tr><th>Dirección física</th>' + bytes.map((_, i) => '<td>' + hex(e + i, 5) + 'h</td>').join('') + '</tr><tr><th>Byte</th>' + bytes.map(b => '<td><b>' + hex(b, 2) + 'h</b></td>').join('') + '</tr><tr><th>Qué es</th><td>IP bajo</td><td>IP alto</td><td>CS bajo</td><td>CS alto</td></tr></table><p class="cap">Little endian: en cada palabra el byte menos significativo va en la dirección menor.</p>';
+  }
+  box.addEventListener('input', draw); draw();
+}
+
+// ====================== Bits ======================
+function bitsW(box) {
+  let v = 0x14, m = 0x01;
+  box.innerHTML = '<div class="simt">▶ Tablero de máscaras (tocá los bits)</div><div class="bb"></div><div class="row">Operación: <select class="op"><option>OR</option><option>AND</option><option>XOR</option><option>TEST</option><option>NOT</option><option>SHL 1</option><option>SHR 1</option></select></div>';
+  const bb = $('.bb', box);
+  function row(lbl, x, cls, click) { let h = '<tr><th>' + lbl + '</th>'; for (let i = 7; i >= 0; i--) h += '<td class="b ' + cls + (((x >> i) & 1) ? ' on' : '') + '" ' + (click ? 'data-' + click + '="' + i + '"' : '') + '>' + ((x >> i) & 1) + '</td>'; return h + '<td class="hx">' + hex(x, 2) + 'h = ' + x + '</td></tr>'; }
+  function draw() {
+    const op = $('.op', box).value; let r, z;
+    switch (op) { case 'OR': r = v | m; break; case 'AND': case 'TEST': r = v & m; break; case 'XOR': r = v ^ m; break; case 'NOT': r = ~v & 0xFF; break; case 'SHL 1': r = (v << 1) & 0xFF; break; case 'SHR 1': r = v >> 1; break; }
+    z = r === 0;
+    let h = '<table class="bits"><tr><th></th>' + [7, 6, 5, 4, 3, 2, 1, 0].map(i => '<th>b' + i + '</th>').join('') + '<th></th></tr>' + row('valor (AL)', v, '', 'v') + (['NOT', 'SHL 1', 'SHR 1'].includes(op) ? '' : row('máscara', m, 'mk', 'm')) + row(op === 'TEST' ? 'AND (se descarta)' : 'resultado', r, 'rs') + '</table>';
+    const exp = { OR: 'OR pone en 1 los bits donde la máscara tiene 1 y deja el resto igual.', AND: 'AND deja pasar solo los bits donde la máscara tiene 1; los demás quedan en 0. Con una máscara con un 0 (ej. FDh) apaga ese bit.', XOR: 'XOR invierte los bits donde la máscara tiene 1. x XOR x = 0 siempre.', TEST: 'TEST calcula el AND pero NO guarda el resultado: solo actualiza las banderas. ZF = 1 si el AND dio 0 (el bit estaba apagado).', NOT: 'NOT invierte todos los bits.', 'SHL 1': 'Desplaza a la izquierda: multiplica por 2 (el bit 7 sale por CF).', 'SHR 1': 'Desplaza a la derecha: divide entre 2 (sin signo).' }[op];
+    h += '<div class="out">' + exp + (['AND', 'TEST', 'OR', 'XOR'].includes(op) ? ' &nbsp; <b>ZF = ' + (z ? 1 : 0) + '</b>' + (op === 'TEST' ? (z ? ' → JZ salta (bit en 0)' : ' → JNZ salta (algún bit en 1)') : '') : '') + (op === 'TEST' ? ' &nbsp; AL sigue valiendo ' + hex(v, 2) + 'h.' : '') + '</div>';
+    bb.innerHTML = h;
+  }
+  box.addEventListener('click', e => { const d = e.target.dataset; if (d.v !== undefined) v ^= 1 << +d.v; if (d.m !== undefined) m ^= 1 << +d.m; if (d.v !== undefined || d.m !== undefined) draw(); });
+  $('.op', box).addEventListener('change', draw); draw();
+}
+
+// ====================== Números ======================
+function numW(box) {
+  box.innerHTML = '<div class="simt">▶ Conversor: decimal, hexadecimal, binario, con y sin signo</div><div class="row">Valor: <input class="v" value="-5" size="10"> (ej. 200, -5, 0x3C, 3Ch, 1011b) &nbsp; ancho: <select class="w"><option value="8">8 bits (byte)</option><option value="16">16 bits (palabra)</option></select></div><div class="out"></div>';
+  function parse(t) { t = t.trim(); if (/^-?\d+$/.test(t)) return parseInt(t, 10); if (/^0x[0-9a-f]+$/i.test(t)) return parseInt(t, 16); if (/^[0-9a-f]+h$/i.test(t)) return parseInt(t, 16); if (/^[01]+b$/i.test(t)) return parseInt(t, 2); return NaN; }
+  function draw() {
+    const w = +$('.w', box).value, M = 2 ** w; let x = parse($('.v', box).value);
+    if (isNaN(x)) { $('.out', box).innerHTML = 'No entiendo ese número.'; return; }
+    const fuera = x >= M || x < -(M / 2);
+    const u = ((x % M) + M) % M, sgn = u >= M / 2 ? u - M : u;
+    const b = u.toString(2).padStart(w, '0').replace(/(\d{4})(?=\d)/g, '$1 ');
+    $('.out', box).innerHTML = (fuera ? '<p class="bad">' + x + ' no entra en ' + w + ' bits: se muestra módulo 2^' + w + '.</p>' : '') +
+      '<table class="t small"><tr><th>Binario</th><td><code>' + b + '</code> (bit ' + (w - 1) + ' = MSB a la izquierda, bit 0 = LSB a la derecha)</td></tr><tr><th>Hexadecimal</th><td><code>' + hex(u, w / 4) + 'h</code> (cada dígito hex = 4 bits = un nibble)</td></tr><tr><th>Sin signo</th><td>' + u + ' (rango 0 … ' + (M - 1) + ')</td></tr><tr><th>Con signo (complemento a 2)</th><td>' + sgn + ' (rango ' + (-(M / 2)) + ' … ' + (M / 2 - 1) + ')' + (u >= M / 2 ? ' — el MSB es 1: negativo. Magnitud = invertir bits y sumar 1 = ' + (M - u) : '') + '</td></tr></table>';
+  }
+  box.addEventListener('input', draw); box.addEventListener('change', draw); draw();
+}
+
+// ====================== Segmentos ======================
+function segW(box) {
+  box.innerHTML = '<div class="simt">▶ Dirección física = segmento × 16 + desplazamiento</div><div class="row">segmento <input class="s" value="3340" size="5">h : desplazamiento <input class="o" value="000A" size="5">h</div><div class="out"></div>';
+  function draw() {
+    const s = parseInt($('.s', box).value, 16) & 0xFFFF, o = parseInt($('.o', box).value, 16) & 0xFFFF, f = (s * 16 + o) & 0xFFFFF;
+    $('.out', box).innerHTML = '<pre class="code">  ' + hex(s) + '0h   ← segmento × 16 (= agregar un 0 hexadecimal a la derecha)\n+  ' + hex(o) + 'h   ← desplazamiento\n= ' + hex(f, 5) + 'h   ← dirección física de 20 bits' + ((s * 16 + o) > 0xFFFFF ? '  (se pasó de FFFFFh y da la vuelta)' : '') + '</pre>';
+  }
+  box.addEventListener('input', draw); draw();
+}
+
+// ====================== Habilitación ======================
+function maskW(box) {
+  box.innerHTML = '<div class="simt">▶ ¿Se atiende el pedido? (enmascaramiento y deshabilitación)</div><div class="row"><label><input type="checkbox" class="p" checked> bit INT de ESTADO (el controlador tiene un pedido)</label><br><label><input type="checkbox" class="m" checked> MASK_INT de CONTROL (el controlador puede interrumpir)</label><br><label><input type="checkbox" class="i" checked> IF de la CPU (STI = 1, CLI = 0)</label><br><label><input type="checkbox" class="n"> pedido por NMI</label></div><div class="out"></div>';
+  function draw() {
+    const p = $('.p', box).checked, m = $('.m', box).checked, i = $('.i', box).checked, n = $('.n', box).checked;
+    const sal = p && m, ef = sal && i;
+    $('.out', box).innerHTML = '<pre class="code">salida INT del controlador = INT(ESTADO) AND MASK_INT = ' + (+p) + ' AND ' + (+m) + ' = <b>' + (+sal) + '</b>\npedido efectivo en la CPU    = INT AND IF               = ' + (+sal) + ' AND ' + (+i) + ' = <b>' + (+ef) + '</b>\nNMI                          = no depende de IF        = <b>' + (+n) + '</b></pre>' +
+      '<p>' + (ef || n ? '<b class="ok">La CPU atiende</b> al terminar la instrucción actual' + (n ? ' (NMI, aunque IF = ' + (+i) + ')' : '') + '.' : (p && !m ? 'El pedido queda <b>pendiente</b> en ESTADO pero el controlador está <b>deshabilitado</b>: no sale nada hacia la CPU.' : p && !i ? 'El pedido llega a la CPU pero está <b>enmascarado</b> (IF = 0): espera hasta un STI, un POPF o un IRET que deje IF = 1.' : 'No hay pedido.')) + '</p>';
+  }
+  box.addEventListener('change', draw); draw();
+}
+
+// ====================== Ciclo de atención ======================
+function cicloW(box) {
+  const pasos = [
+    ['dev', 'El controlador de E/S tiene un dato: pone en 1 su salida de pedido, conectada a una entrada IRQ del 8259 (por ejemplo IRQ1).'],
+    ['pic', 'El 8259 mira si esa IRQ no está enmascarada en él y si tiene prioridad; si es así, pone en 1 su salida INT, que entra a la CPU por INTR.'],
+    ['cpu', 'La CPU termina la instrucción en curso (consulta INTR después de write y antes del próximo fetch). Como IF = 1, acepta.'],
+    ['inta', 'La CPU activa INTA. El 8259 responde poniendo en el bus de datos el identificador de 8 bits de esa IRQ (el tipo n, configurado por software; por ejemplo 9).'],
+    ['stack', 'La CPU apila FLAGS, pone IF = 0 y TF = 0, apila CS y apila IP (dirección de la instrucción siguiente del programa interrumpido).'],
+    ['vec', 'La CPU lee la memoria: IP nuevo en 4n = 0024h, CS nuevo en 4n + 2 = 0026h.'],
+    ['rut', 'Salto lejano: la CPU sigue en CS:IP de la rutina. La rutina salva registros, lee el puerto (y con eso el controlador baja su pedido), restaura y ejecuta IRET.'],
+    ['ret', 'IRET saca IP, CS y FLAGS: el programa sigue donde estaba, con IF otra vez en 1.']];
+  box.innerHTML = '<div class="simt">▶ Recorrido de una interrupción</div><svg viewBox="0 0 640 200" class="cy">' +
+    '<g id="dev"><rect x="10" y="20" width="120" height="50" rx="6"/><text x="70" y="50">Controlador E/S</text></g>' +
+    '<g id="pic"><rect x="190" y="20" width="110" height="50" rx="6"/><text x="245" y="50">8259</text></g>' +
+    '<g id="cpu"><rect x="370" y="20" width="120" height="50" rx="6"/><text x="430" y="50">CPU 8086</text></g>' +
+    '<g id="vec"><rect x="370" y="130" width="120" height="50" rx="6"/><text x="430" y="152">Memoria</text><text x="430" y="168">vector 4n</text></g>' +
+    '<g id="stack"><rect x="520" y="20" width="110" height="50" rx="6"/><text x="575" y="45">Pila</text><text x="575" y="60">FLAGS CS IP</text></g>' +
+    '<g id="rut"><rect x="520" y="130" width="110" height="50" rx="6"/><text x="575" y="160">Rutina</text></g>' +
+    '<g class="ar" id="a1"><line x1="130" y1="45" x2="188" y2="45"/><text x="160" y="38">IRQ</text></g>' +
+    '<g class="ar" id="a2"><line x1="300" y1="40" x2="368" y2="40"/><text x="334" y="33">INT → INTR</text></g>' +
+    '<g class="ar" id="a3"><line x1="368" y1="58" x2="300" y2="58"/><text x="334" y="80">INTA</text></g>' +
+    '<g class="ar" id="a3b"><line x1="300" y1="64" x2="368" y2="64"/><text x="334" y="100">id n (bus de datos)</text></g>' +
+    '<g class="ar" id="a4"><line x1="490" y1="45" x2="518" y2="45"/></g>' +
+    '<g class="ar" id="a5"><line x1="430" y1="70" x2="430" y2="128"/><text x="455" y="105">lee IP, CS</text></g>' +
+    '<g class="ar" id="a6"><line x1="490" y1="155" x2="518" y2="155"/></g>' +
+    '</svg><div class="desc"></div><div class="ctl"><button data-a="b">◀</button><button data-a="n">paso ▶</button><span class="cnt"></span></div>';
+  const hl = { dev: ['dev', 'a1'], pic: ['pic', 'a2'], cpu: ['cpu'], inta: ['a3', 'a3b', 'pic', 'cpu'], stack: ['stack', 'a4'], vec: ['vec', 'a5'], rut: ['rut', 'a6'], ret: ['stack', 'cpu'] };
+  let k = 0;
+  function draw() { box.querySelectorAll('svg g').forEach(g => g.classList.remove('hl')); hl[pasos[k][0]].forEach(i => box.querySelector('#' + i).classList.add('hl')); $('.desc', box).innerHTML = '<b>' + (k + 1) + '.</b> ' + pasos[k][1]; $('.cnt', box).textContent = 'paso ' + (k + 1) + ' de ' + pasos.length; }
+  box.querySelector('.ctl').addEventListener('click', e => { if (e.target.dataset.a === 'n') k = Math.min(pasos.length - 1, k + 1); if (e.target.dataset.a === 'b') k = Math.max(0, k - 1); draw(); });
+  // ids únicos por si hay varios
+  draw();
+}
+
+// ====================== OR cableado ======================
+function orW(box) {
+  box.innerHTML = '<div class="simt">▶ OR cableado con detección por flanco</div><div class="row">Estrategia de la rutina: <select class="e"><option value="1">atender el primero con pedido y salir</option><option value="2">recorrer todos una vez y salir</option><option value="3">repetir el recorrido hasta una pasada sin pedidos (correcta)</option></select></div><div class="out"></div>';
+  // Guion: A pide; CPU ve flanco y entra; durante la atención de A pide B; durante la atención de B vuelve a pedir A.
+  function run(e) {
+    let A = 0, B = 0, line = 0, log = [], pend = 0;
+    const L = () => (A | B);
+    const set = (x, v) => { const before = L(); if (x === 'A') A = v; else B = v; const after = L(); if (!before && after) { pend = 1; log.push('INT sube de 0 a 1: <b>flanco</b>, el FF lo guarda'); } };
+    set('A', 1); log.unshift('A pide (A = 1)');
+    let vueltas = 0, extraB = 1, extraA = 1;
+    while (pend && vueltas < 4) {
+      vueltas++; pend = 0; log.push('<b>La CPU invoca la rutina</b> (borra el FF)');
+      let hubo, pasada = 0;
+      do {
+        hubo = 0; pasada++; if (e === '3') log.push('<i>pasada ' + pasada + ' del recorrido</i>');
+        if (A) { log.push('la rutina ve A = 1 y lo atiende'); if (extraB) { extraB = 0; set('B', 1); log.push('mientras tanto B pide: INT ya estaba en 1 → <span class="bad">sin flanco</span>'); } A = 0; log.push('A baja; INT = A OR B = ' + L()); hubo = 1; if (e === '1') break; }
+        if (B) { log.push('la rutina ve B = 1 y lo atiende'); if (extraA) { extraA = 0; set('A', 1); log.push('mientras tanto A vuelve a pedir: <span class="bad">sin flanco</span>'); } B = 0; log.push('B baja; INT = ' + L()); hubo = 1; }
+      } while (e === '3' && hubo);
+      if (e === '3') log.push('pasada sin pedidos: en su primera consulta INT estaba en 0');
+      log.push('IRET. Pendientes: A = ' + A + ', B = ' + B + ', INT = ' + L());
+    }
+    log.push(L() ? '<b class="bad">INT queda en 1 para siempre: no habrá más flancos y el sistema de interrupciones se bloquea.</b>' : '<b class="ok">INT quedó en 0: el próximo pedido producirá un flanco y será atendido.</b>');
+    return log;
+  }
+  function draw() { $('.out', box).innerHTML = '<ol>' + run($('.e', box).value).map(x => '<li>' + x + '</li>').join('') + '</ol>'; }
+  $('.e', box).addEventListener('change', draw); draw();
+}
+
+const W = { stack: stackSim, freq: freqW, tics: ticW, vector: vecW, bits: bitsW, num: numW, seg: segW, mask: maskW, ciclo: cicloW, orc: orW };
+document.querySelectorAll('.widget').forEach((b, i) => { try { (W[b.dataset.w] || (() => {}))(b); } catch (err) { b.innerHTML = '<p class="bad">Error en la visualización: ' + err + '</p>'; } });
+
+// índice
+const toc = $('#toc');
+$('#menu').addEventListener('click', () => toc.classList.toggle('open'));
+toc.addEventListener('click', e => { if (e.target.tagName === 'A') toc.classList.remove('open'); });
+$('#buscar').addEventListener('input', e => { const q = e.target.value.toLowerCase(); toc.querySelectorAll('a').forEach(a => a.style.display = a.textContent.toLowerCase().includes(q) ? '' : 'none'); });
+const links = [...toc.querySelectorAll('a')];
+const obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + en.target.id)); } }), { rootMargin: '0px 0px -80% 0px' });
+document.querySelectorAll('main h2[id], main section[id]').forEach(h => obs.observe(h));
+})();
+</script></body></html>
