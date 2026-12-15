@@ -35,3 +35,8 @@ Espacio local autónomo y memoria persistente del proyecto de estudio de **Arqui
 El estándar vigente es **V6** (06/12/2026, [`Proyecto/MARCO_V6.md`](Proyecto/MARCO_V6.md)): por falta de tiempo antes del examen, el material se abrevia a **8 documentos** ordenados por su peso en los exámenes (E/S e interrupciones, 8086, memorias ROM/RAM, caché, combinatorios, secuenciales, datos y teoría corta), cada uno con PDF y EPUB generados de una misma fuente Markdown. V5 (20 documentos integrales, uno por Nota de Teórico) y V4 quedan como antecedentes.
 
 Las guías de `Guia_Segundo_Parcial_2026/` se mantienen solo como referencia de formato: no son fuentes válidas de contenido. Consultar [`Proyecto/MEMORIA_DE_TRABAJO.md`](Proyecto/MEMORIA_DE_TRABAJO.md) para conocer el estado real y las correcciones pendientes.
+
+
+## Sitio web interactivo
+
+El sitio estático integra el libro V7, las preguntas teóricas, los problemas resueltos y un simulador de interrupciones. Su arquitectura, construcción y publicación se documentan en [sitio/README.md](sitio/README.md). La publicación pública en GitHub Pages se activa al integrar el PR #4 (libro V7) y el PR del sitio.
