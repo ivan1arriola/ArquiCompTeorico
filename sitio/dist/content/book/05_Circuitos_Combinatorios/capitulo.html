@@ -1,0 +1,1408 @@
+<h1 id="cap-05">Capítulo 05 · Circuitos Combinatorios</h1>
+<div class="pendiente">
+<p><strong>Base convertida automáticamente (segunda extracción); cotejo visual pendiente.</strong> No equivale a una transcripción certificada ni a un capítulo enriquecido.</p>
+</div>
+<h2 id="fuente-1-notas_05_circuitos_combinatorios_2026_v5.1">Fuente 1: Notas_05_Circuitos_Combinatorios_2026_v5.1</h2>
+<p>Origen: Material_Curso/Temario/05_Circuitos_Combinatorios/Notas_05_Circuitos_Combinatorios_2026_v5.1.pdf (blob 68cd3419fcc8e749e11f1d2a01c82587fc78c4a2).</p>
+<h3 id="nota-05-n01-p001">Página PDF 1</h3>
+<p><a href="verificaciones/paginas/05-n01-p001-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Departamento de Arquitectura Instituto de Computación</p>
+<p>Universidad de la República</p>
+<p>Montevideo - Uruguay</p>
+<p>Notas de Teórico</p>
+<p>Circuitos Combinatorios</p>
+<p>Arquitectura de Computadoras</p>
+<p>(Versión 5 - 2026)</p>
+<h3 id="nota-05-n01-p002">Página PDF 2</h3>
+<p><a href="verificaciones/paginas/05-n01-p002-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>5 CIRCUITOS COMBINATORIOS</p>
+<p>5.1 Introducción</p>
+<p>En este capítulo presentaremos los elementos básicos para la implementación en hardware de las funciones lógicas y ejemplos de cómo se pueden sintetizar funciones más complejas en base a operaciones más simples disponibles como “bloques”.</p>
+<p>En general trabajaremos con los “Circuitos Combinatorios”, que los definimos como aquellos cuya salida está determinada, en todo instante, por el valor actual de sus entradas.</p>
+<p>Antes de presentar la forma de representar las funciones lógicas básicas, veremos brevemente como se implementan las mismas en términos electrónicos.</p>
+<p>5.2 Transistores</p>
+<p>Ya dijimos que el Modelo Circuital del Álgebra de Boole permite la construcción mediante “llaves eléctricas” de un álgebra isomórfica con el Modelo Binario. Para ello necesitamos que estas llaves puedan ser controladas (es decir accionadas) por los valores que adoptan las variables (que en el modelo están representados por 0 = no circula corriente y 1 = circula corriente).</p>
+<p>Para ello el primer mecanismo que se usó (de hecho en la computadora MARK I en la década del 40) fue el relé (llave electromagnética). El diagrama de un dispositivo de estas características es:</p>
+<figure>
+<img src="diagramas/05-n01-p002-visual-05.png" alt="Recurso de la Nota, página PDF 2; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 2; pie pendiente de cotejo</figcaption>
+</figure>
+<figure>
+<img src="ilustraciones/05-n01-p002-visual-01.png" alt="Recurso de la Nota, página PDF 2; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 2; pie pendiente de cotejo</figcaption>
+</figure>
+<p>i I</p>
+<p>Al circular una corriente i por el circuito de la izquierda, la bobina genera un campo electromagnético que acciona el interruptor, el cuál permite el pasaje de la corriente I por el circuito de la derecha. Este esquema corresponde a un relé “normalmente abierto”. Existen también los relés “normalmente cerrados”, en los cuales el mecanismo electromagnético funciona a la inversa: la inducción de la bobina provoca la apertura del interruptor.</p>
+<figure>
+<img src="ilustraciones/05-n01-p002-visual-02.png" alt="Recurso de la Nota, página PDF 2; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 2; pie pendiente de cotejo</figcaption>
+</figure>
+<figure>
+<img src="ilustraciones/05-n01-p002-visual-03.png" alt="Recurso de la Nota, página PDF 2; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 2; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Relé con llave abierta Relé con llave cerrada</p>
+<p>Si en un sistema con relés tomamos el estado “circula corriente” como 1 y “no circula corriente” como 0, es directo observar que un relé normalmente cerrado implementa la función NOT.</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 2</p>
+<h3 id="nota-05-n01-p003">Página PDF 3</h3>
+<p><a href="verificaciones/paginas/05-n01-p003-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>En ese modelo también es sencillo de observar que el siguiente circuito implementa la función AND entre dos corrientes ia e ib:</p>
+<figure>
+<img src="ilustraciones/05-n01-p003-visual-01.png" alt="Recurso de la Nota, página PDF 3; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 3; pie pendiente de cotejo</figcaption>
+</figure>
+<p>I</p>
+<p>ia</p>
+<figure>
+<img src="ilustraciones/05-n01-p003-visual-02.png" alt="Recurso de la Nota, página PDF 3; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 3; pie pendiente de cotejo</figcaption>
+</figure>
+<p>ib</p>
+<p>Los relés fueron luego reemplazados por las válvulas de vacío. Estos dispositivos fueron los primeros completamente electrónicos utilizados en una computadora: la ENIAC.</p>
+<figure>
+<img src="ilustraciones/05-n01-p003-visual-03.png" alt="Recurso de la Nota, página PDF 3; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 3; pie pendiente de cotejo</figcaption>
+</figure>
+<figure>
+<img src="ilustraciones/05-n01-p003-visual-05.png" alt="Recurso de la Nota, página PDF 3; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 3; pie pendiente de cotejo</figcaption>
+</figure>
+<pre><code>   Tomado de Virtual Valve Museum</code></pre>
+<p>Tomado de Wikipedia (http://en.wikipedia.org/wiki/Image:Triode.jpg)</p>
+<p>En el caso de la válvula de vacío tipo “Triodo” (como la mostrada en el diagrama) la diferencia de potencial entre la “rejilla” y el “cátodo” controlan el pasaje de electrones entre el “ánodo” y el “cátodo”, con lo cual el triodo es una llave controlada por diferencia de potencial (ó “tensión”, ó “voltaje”).</p>
+<p>A fines de la década del 50 se inventa el transistor, el cuál, con algunas variantes, es el que se utiliza hasta ahora y que ha permitido alcanzar densidades de miles de millones de unidades por centímetro cuadrado.</p>
+<figure>
+<img src="ilustraciones/05-n01-p003-visual-04.png" alt="Recurso de la Nota, página PDF 3; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 3; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Distintos encapsulados de transistores (Tomado de Wikipedia)</p>
+<p>(http://es.wikipedia.org/wiki/Imagen:Transistor-photo.jpg)</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 3</p>
+<h3 id="nota-05-n01-p004">Página PDF 4</h3>
+<p><a href="verificaciones/paginas/05-n01-p004-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>El funcionamiento de un transistor bipolar aplicado a la lógica digital es básicamente el de una llave electrónica muy similar a un relé.</p>
+<figure>
+<img src="ilustraciones/05-n01-p004-visual-01.png" alt="Recurso de la Nota, página PDF 4; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 4; pie pendiente de cotejo</figcaption>
+</figure>
+<p>C B</p>
+<figure>
+<img src="diagramas/05-n01-p004-visual-03.png" alt="Recurso de la Nota, página PDF 4; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 4; pie pendiente de cotejo</figcaption>
+</figure>
+<p>I i</p>
+<figure>
+<img src="diagramas/05-n01-p004-visual-04.png" alt="Recurso de la Nota, página PDF 4; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 4; pie pendiente de cotejo</figcaption>
+</figure>
+<p>E</p>
+<p>Los transistores se pueden definir, en principio, como “amplificadores de corriente” ya que al circular una corriente i entre la base (B) y el emisor (E) del transistor se produce la circulación de una corriente I entre el colector (C) y el emisor (E), cumpliendo la relación:</p>
+<p>I = hFE * i</p>
+<p>siendo hFE una constante típica de cada modelo de transistor. Esta relación de proporcionalidad es válida en el denominado modo de funcionamiento “lineal” y es utilizada por ejemplo en los dispositivos que trabajan con señales analógicas, como equipos de audio, televisores, etc. El funcionamiento en modo “lineal” depende, básicamente, del circuito donde el transistor se coloca.</p>
+<p>Sin embargo en las aplicaciones de lógica digital a los transistores se los hace trabajar en el modo de funcionamiento “saturación”, donde la corriente I alcanza su valor máximo (determinado por otros parámetros del circuito).</p>
+<p>Por otra parte, y al igual que en las aplicaciones analógicas, la magnitud eléctrica que se considera es la diferencia de potencial (ΔV) eléctrico (o “voltaje”) en lugar de la corriente. Dada la conocida relación entre diferencia de potencial y corriente eléctrica dada por la Ley de Ohm:</p>
+<p>ΔV = R * I</p>
+<p>Como muchas veces se consideran las diferencias de potencial con respecto a una referencia común (denominada “tierra lógica”) es que se aplica la relación anterior en la forma:</p>
+<p>V = R * I</p>
+<p>Entonces veamos como queda el transistor cuando agregamos resistencias en su base y en su colector:</p>
+<figure>
+<img src="ilustraciones/05-n01-p004-visual-02.png" alt="Recurso de la Nota, página PDF 4; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 4; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 4</p>
+<h3 id="nota-05-n01-p005">Página PDF 5</h3>
+<p><a href="verificaciones/paginas/05-n01-p005-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>El modo de funcionamiento de saturación se alcanza cuando el valor de Ve (diferencia de potencial o voltaje de entrada) es tal que la corriente entre base y emisor (I BE) genera una corriente entre colector y emisor (ICE) tal que la caída de potencial en la resistencia RC colocada entre el colector y la fuente de alimentación coincide con la diferencia de potencial de ésta. Esto equivale a decir que la diferencia de potencial entre colector y emisor es 0. En realidad en la práctica dicha diferencia nunca puede llegar a ser menor que un cierto valor denominado “voltaje de saturación colector emisor” (VCEsat), por lo que la condición de saturación se da cuando se cumple la relación:</p>
+<p>VCC - VCEsat = RC * hFE * IBE</p>
+<p>El valor de VCEsat es aproximadamente 0,2 Volts, pero a los efectos se toma como 0.</p>
+<p>Por su lado la corriente IBE circula cuando Ve &gt; VBE siendo VBE una diferencia de potencial que se produce entre base y emisor de un transistor y cuyo valor un parámetro característico de los mismos y vale aproximadamente 0,6 Volts. Por ley de Ohm la corriente de base cumple:</p>
+<p>Ve - VBE = RB * IBE</p>
+<p>despejando IBE y sustituyendo resulta:</p>
+<p>VCC - VCEsat = RC * hFE * (Ve - VBE) / RB</p>
+<p>En definitiva si se eligen correctamente los valores de las resistencias de base y colector para que el sistema funcione en saturación para cuando el valor de la entrada sea Ve = VCC se cumplirá que:</p>
+<p>si Ve = VCC entonces Vs = 0</p>
+<p>Por otra parte si no circula corriente entre base y emisor tampoco circulará corriente entre colector y emisor. Esto significa que no circulará corriente por la resistencia de colector y, de acuerdo a la ley de Ohm, no habrá entonces caída de potencial entre los extremos de la misma, por lo que se cumplirá que:</p>
+<p>si Ve = 0 entonces Vs = VCC</p>
+<p>Si consideramos que el voltaje 0 corresponde a un 0 lógico y el voltaje igual al de la</p>
+<p>fuente VCC corresponde a un 1 entonces vemos que el circuito anterior implementa la operación NOT.</p>
+<p>5.3 Lógicas</p>
+<p>5.3.1 Lógica RTL</p>
+<p>En base a las ideas manejadas en el circuito del NOT hecho en base a un transistor y resistencias se pueden construir las demás conectivas binarias. En particular dado que el NOR es un operador lógicamente completo alcanza con mostrar como se puede construir con transistores y resistencias para poder afirmar que es posible construir cualquier función lógica binaria de esta forma.</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 5</p>
+<h3 id="nota-05-n01-p006">Página PDF 6</h3>
+<p><a href="verificaciones/paginas/05-n01-p006-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>La construcción de funciones lógicas con esta técnica, empleando transistores y resistencias, se denomina RTL (Resistor Transistor Logic). Veamos el siguiente circuito en RTL:</p>
+<figure>
+<img src="ilustraciones/05-n01-p006-visual-01.png" alt="Recurso de la Nota, página PDF 6; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 6; pie pendiente de cotejo</figcaption>
+</figure>
+<p>La conducción de cualquiera de los dos transistores provocará que la caída de potencial en la resistencia de colector lleve el voltaje de salida a 0. Es simple de verificar que el circuito cumple que:</p>
+<p>si Va = 0 y Vb = 0 entonces Vs = VCC si Va = 0 y Vb = VCC entonces Vs = 0</p>
+<p>si Va = VCC y Vb = 0 entonces Vs = 0</p>
+<p>si Va = VCC y Vb = VCC entonces Vs = 0</p>
+<p>Dicho comportamiento en voltajes equivale a la tabla de verdad del NOR. Por tanto hemos logrado mostrar que es posible construir cualquier función lógica en base a un diseño RTL.</p>
+<p>5.3.2 Lógica TTL</p>
+<p>En la práctica la lógica RTL no se usa porque la utilización de las resistencias en la forma que aparecen en el circuito genera una disipación de calor muy grande (la energía disipada por una resistencia es proporcional al valor de ésta y al cuadrado de la corriente que circula por ella de acuerdo a la Ley de Joule).</p>
+<p>Para mejorar la situación se busca agregar transistores de forma de utilizar la capacidad de amplificar corriente que poseen para disminuir la corriente circulante por las resistencias. Esta técnica si bien sigue empleando resistencias, tiene una fuerte dependencia de los transistores para lograr su cometido por lo que se denomina tecnología TTL (Transistor Transistor Logic).</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 6</p>
+<h3 id="nota-05-n01-p007">Página PDF 7</h3>
+<p><a href="verificaciones/paginas/05-n01-p007-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>El circuito del NOR queda de la siguiente manera en TTL:</p>
+<figure>
+<img src="ilustraciones/05-n01-p007-visual-01.png" alt="Recurso de la Nota, página PDF 7; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 7; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Tomado de la Hoja de Datos de SN7402 de Texas Instruments</p>
+<p>La más famosa familia de circuitos integrados construidos con lógica TTL se identificó con números de cuatro ó cinco dígitos que comienzan con 74.</p>
+<p>Ejemplos:</p>
+<p>7400 -&gt; circuito integrado con 4 circuitos NAND de dos entradas 7402 -&gt; circuito integrado con 4 circuitos NOR de dos entradas 7406 -&gt; circuito integrado con 6 circuitos NOT 7408 -&gt; circuito integrado con 4 circuitos AND de dos entradas 7432 -&gt; circuito integrado con 4 circuitos OR de dos entradas 74193 -&gt; circuito contador sincrónico de 4 bits</p>
+<p>5.3.3 Lógicas TTL S/LS/ALS</p>
+<p>Uno de los problemas de la lógica TTL sigue siendo el relativo alto consumo de energía y su relativa baja performance en alta frecuencia. Esto se mejoró con la utilización de transistores de mejores prestaciones, denominados Schottky (en honor a su inventor). Esto dio lugar a variantes de la familia 74, conocidas como 74S, 74LS y 74ALS. Las letras adicionales significan:</p>
+<p> S = Schottky</p>
+<p> LS = Low power Schottky</p>
+<p> ALS = Advanced Low power Schottky</p>
+<p>5.3.4 Tecnología CMOS</p>
+<p>La tecnología Schottky no modificó el hecho que siguieran siendo transistores bipolares, los cuales tienen una característica inherente de consumir energía aún cuando están en reposo (sus corrientes de “fuga” son relativamente elevadas). También el hecho de poseer una resistencia interna equivalente cuando está en modo conducción genera una disipación de calor alta dependiendo del estado de la salida (es decir cuando conducen no son un conductor perfecto y presentan una resistencia significativa al pasaje de corriente).</p>
+<p>Por eso luego de algunas décadas de predominancia de este tipo de transistores en los circuitos integrados, los mismos fueron reemplazados por transistores FET (Field Effect Transistor) construidos en base a tecnología CMOS (Complementary Metal Oxide Semiconductor).</p>
+<p>Los transistores construidos con esta tecnología tienen corrientes de fuga prácticamente nulas por lo que su consumo es despreciable en reposo, y por la forma que se construyen los circuitos con ellos sólo disipan energía cuando conmutan (sus salidas</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 7</p>
+<h3 id="nota-05-n01-p008">Página PDF 8</h3>
+<p><a href="verificaciones/paginas/05-n01-p008-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>pasan de un valor a otro respondiendo al cambio de sus entradas). Por otro lado su resistencia interna es prácticamente nula en modo de conducción. La desventaja inicial que tenían de mala respuesta a cambios rápidos de sus entradas (o sea mala respuesta en frecuencia) fue superada con el tiempo con lo que han terminado por reemplazar totalmente a los transistores bipolares.</p>
+<p>Un transistor IGFET (Insulated Gate Field Effect Transistor, también conocido como MOSFET) se puede considerar como una llave electrónica controlada por voltaje casi perfecta, cuyo símbolo es:</p>
+<figure>
+<img src="ilustraciones/05-n01-p008-visual-03.png" alt="Recurso de la Nota, página PDF 8; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 8; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Otros símbolos posibles son:</p>
+<figure>
+<img src="ilustraciones/05-n01-p008-visual-01.png" alt="Recurso de la Nota, página PDF 8; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 8; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Tomado de www.learnabout-electronics.org</p>
+<p>Los MOSFET de canal-n tienen “lógica positiva”, mientras que los canal-p tienen “lógica negativa”, ya que funcionan de acuerdo al siguiente esquema:</p>
+<figure>
+<img src="ilustraciones/05-n01-p008-visual-02.png" alt="Recurso de la Nota, página PDF 8; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 8; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 8</p>
+<h3 id="nota-05-n01-p009">Página PDF 9</h3>
+<p><a href="verificaciones/paginas/05-n01-p009-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>Con esta tecnología el circuito del NOT se construye con un MOSFET de canal-n (inferior) y uno canal-p (superior) de la siguiente manera:</p>
+<figure>
+<img src="ilustraciones/05-n01-p009-visual-01.png" alt="Recurso de la Nota, página PDF 9; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 9; pie pendiente de cotejo</figcaption>
+</figure>
+<p>La característica señalada de disipar energía solamente en la conmutación (cambio de estado) se puede observar analizando en el circuito del NOT. Como el voltaje de entrada no cambia inmediatamente de 0 a Vcc o viceversa, hay una fracción de tiempo durante la cual el voltaje está en valores intermedios que hacen conducir simultáneamente a ambos transistores. Ese estado de conducción intermedio presenta valores de resistencia interna bajos (aunque superiores a la resistencia casi nula de la conducción plena). Este fenómeno genera picos importantes de corriente, los cuales circulan por los transistores en un modo de conducción intermedio, lo que representa, en definitiva, la generación de calor. Este fenómeno hace que los circuitos integrados fabricados con CMOS tengan una disipación de calor proporcional a la frecuencia de trabajo del circuito.</p>
+<p>Por su lado el circuito del NOR es:</p>
+<figure>
+<img src="ilustraciones/05-n01-p009-visual-02.png" alt="Recurso de la Nota, página PDF 9; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 9; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 9</p>
+<h3 id="nota-05-n01-p010">Página PDF 10</h3>
+<p><a href="verificaciones/paginas/05-n01-p010-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>5.4 Compuertas</p>
+<p>La implementación en circuitos de las conectivas binarias básicas se denominan habitualmente “compuertas”. Así tendremos compuertas AND, OR, NAND, NOR, XOR y NOT.</p>
+<p>Las compuertas se representan por símbolos gráficos. Existen dos grandes familias de símbolos, los tradicionales (símbolos “redondeados”) y los propuestos por el estándar ANSI/IEEE 91-1984 / IEC Publication 617-12 (símbolos “rectangulares”).</p>
+<figure>
+<img src="ilustraciones/05-n01-p010-visual-01.png" alt="Recurso de la Nota, página PDF 10; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 10; pie pendiente de cotejo</figcaption>
+</figure>
+<figure>
+<img src="ilustraciones/05-n01-p010-visual-02.png" alt="Recurso de la Nota, página PDF 10; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 10; pie pendiente de cotejo</figcaption>
+</figure>
+<p>5.5 Circuitos Lógicos Combinatorios</p>
+<p>Los circuitos lógicos combinatorios, o simplemente circuitos combinatorios, son circuitos elaborados a partir de compuertas o de otros circuitos del mismo tipo (usados como “bloque constructivo”) cuya salida es una función lógica de sus entradas y por tanto las salidas actuales sólo dependen del valor actual de las entradas.</p>
+<p>Los circuitos combinatorios son, en definitiva, la implementación en hardware de funciones lógicas (funciones booleanas). Los circuitos se representan como “cajas negras” de las cuales se especifican las entradas, las salidas y la función booleana que las vincula.</p>
+<p>5.6 Síntesis de Circuitos Combinatorios</p>
+<p>Una forma sistemática siempre aplicable (aunque en algunos casos más trabajosa) para construir un circuito lógico parte de la función booleana a implementar representada, por ejemplo, mediante su tabla de verdad. A partir de ella y mediante diagramas de Karnaugh (u otro método) se realiza la minimización (en dos niveles) de la misma. De esa</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 10</p>
+<h3 id="nota-05-n01-p011">Página PDF 11</h3>
+<p><a href="verificaciones/paginas/05-n01-p011-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>forma se llega a una expresión de la función en base a operaciones NOT y ANDs y ORs (multipuerta).</p>
+<p>Una alternativa es identificar partes del circuito que se puedan realizar con otros “bloques constructivos”, tales como sumadores de n bits, multiplexores, decodificadores, comparadores o selectores. Luego se reúnen y conectan adecuadamente estos bloques minimizando, de ser necesario, la lógica de dichas conexiones mediante diagramás de Karnaugh.</p>
+<p>Veremos a continuación un par de ejemplos de aplicación de la metodología sistemática.</p>
+<p>5.6.1 Circuito Mayoría</p>
+<p>Consideremos la función booleana mayoría determinada por la tabla de verdad:</p>
+<figure>
+<img src="diagramas/05-n01-p011-visual-02.png" alt="Recurso de la Nota, página PDF 11; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 11; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>M</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p011-tabla-01.csv">Datos CSV</a></p>
+<p>a b c M 0 0 0 0 0 0 1 0 0 1 0 0 0 1 1 1 1 0 0 0 1 0 1 1 1 1 0 1 1 1 1 1</p>
+<p>El diagrama de Karnaugh correspondiente resulta:</p>
+<figure>
+<img src="diagramas/05-n01-p011-visual-03.png" alt="Recurso de la Nota, página PDF 11; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 11; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>c</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p011-tabla-02.csv">Datos CSV</a></p>
+<p>c 01 11 10</p>
+<p>0 1 1 1 1 1</p>
+<p>La función minimizada queda:</p>
+<p>M = ab + ac + bc</p>
+<p>Entonces el circuito en base a compuertas AND, OR y NOT tiene la forma:</p>
+<figure>
+<img src="ilustraciones/05-n01-p011-visual-01.png" alt="Recurso de la Nota, página PDF 11; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 11; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 11</p>
+<h3 id="nota-05-n01-p012">Página PDF 12</h3>
+<p><a href="verificaciones/paginas/05-n01-p012-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>5.6.2 Circuito Semi-sumador de 2 bits</p>
+<p>Consideremos ahora la función booleana determinada por la tabla de verdad, donde s1s0 representa la suma en binario de las entradas a1a0 y b1b0. La salida c es el Carry (acarreo):</p>
+<figure>
+<img src="diagramas/05-n01-p012-visual-01.png" alt="Recurso de la Nota, página PDF 12; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 12; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>a<br>1</th>
+<th>a<br>0</th>
+<th>b<br>1</th>
+<th>b<br>0</th>
+<th>s<br>1</th>
+<th>s<br>0</th>
+<th>c</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p012-tabla-01.csv">Datos CSV</a></p>
+<p>a1 a0 b1 b0 s1 s0 c 0 0 0 0 0 0 0 0 0 0 1 0 1 0 0 0 1 0 1 0 0 0 0 1 1 1 1 0 0 1 0 0 0 1 0 0 1 0 1 1 0 0 0 1 1 0 1 1 0 0 1 1 1 0 0 1 1 0 0 0 1 0 0 1 0 0 1 1 1 0 1 0 1 0 0 0 1 1 0 1 1 0 1 1 1 1 0 0 1 1 0 1 1 0 1 0 0 1 1 1 1 0 0 1 1 1 1 1 1 1 0 1</p>
+<p>Los diagramas de Karnaugh correspondientes con:</p>
+<p>s1</p>
+<figure>
+<img src="diagramas/05-n01-p012-visual-02.png" alt="Recurso de la Nota, página PDF 12; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 12; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>b b  a a<br>1 0 1 0</th>
+<th>00</th>
+<th></th>
+<th></th>
+<th>01</th>
+<th></th>
+<th>11</th>
+<th></th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>01</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p012-tabla-02.csv">Datos CSV</a></p>
+<p>b1b0 a1a0 00 01 11 10 00 1 1 01 1 1 11 1 1 10 1 1</p>
+<figure>
+<img src="diagramas/05-n01-p012-visual-03.png" alt="Recurso de la Nota, página PDF 12; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 12; pie pendiente de cotejo</figcaption>
+</figure>
+<p>s0</p>
+<p>b1b0 a1a0 00 01 11 10 00 1 1 01 1 1 11 1 1 10 1 1</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 12</p>
+<h3 id="nota-05-n01-p013">Página PDF 13</h3>
+<p><a href="verificaciones/paginas/05-n01-p013-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>c</p>
+<figure>
+<img src="diagramas/05-n01-p013-visual-03.png" alt="Recurso de la Nota, página PDF 13; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 13; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>b b  a a<br>1 0 1 0</th>
+<th>00</th>
+<th>01</th>
+<th></th>
+<th>11</th>
+<th></th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>01</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td></td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p013-tabla-01.csv">Datos CSV</a></p>
+<p>b1b0 a1a0 00 01 11 10 00 01 1 11 1 1 1 10 1 1</p>
+<p>Por lo que las expresiones mínimas de las salidas son: b v s1 = a1b1b0 + a1a0b1 + a1a0b1b0 + a1a0b1b0 + a1a0b1 + a1b1b0<br />
+s0 = a0 0 + 0b0 s0 = a0b0 + a0b0</p>
+<p>c = a1a0b0 + a0b1b0 + a1b1</p>
+<p>Los esquemas de los circuitos basados en compuertas para las tres salidas en función de sus expresiones mínimas se presentan a continuación.</p>
+<figure>
+<img src="ilustraciones/05-n01-p013-visual-01.png" alt="Recurso de la Nota, página PDF 13; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 13; pie pendiente de cotejo</figcaption>
+</figure>
+<figure>
+<img src="ilustraciones/05-n01-p013-visual-02.png" alt="Recurso de la Nota, página PDF 13; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 13; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 13</p>
+<h3 id="nota-05-n01-p014">Página PDF 14</h3>
+<p><a href="verificaciones/paginas/05-n01-p014-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<figure>
+<img src="ilustraciones/05-n01-p014-visual-01.png" alt="Recurso de la Nota, página PDF 14; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 14; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Dado que los tres circuitos corresponden al mismo sistema y tienen las mismas entradas, también puede considerarse un circuito que reutiliza las compuertas NOT y genera las tres salidas como en el siguiente esquema.</p>
+<figure>
+<img src="ilustraciones/05-n01-p014-visual-02.png" alt="Recurso de la Nota, página PDF 14; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 14; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 14</p>
+<h3 id="nota-05-n01-p015">Página PDF 15</h3>
+<p><a href="verificaciones/paginas/05-n01-p015-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>5.7 Bloques Constructivos</p>
+<p>A continuación veremos algunos ejemplos de circuitos combinatorios útiles para ser utilizados como parte de diseños más complejos. De hecho estos circuitos, o algunas variantes de ellos, están disponibles como circuitos integrados independientes, pensando en dicho propósito. Conforman la base del concepto de re-utilización que introdujo la electrónica digital hace más de cuatro décadas y que la industria del software también utiliza bajo los conceptos de modularidad, re-usabilidad de código y orientación a objetos.</p>
+<p>5.7.1 Circuito Decodificador</p>
+<p>El circuito decodificador es un circuito con N entradas y 2N salidas. Para el caso de N = 3 tiene el siguiente símbolo</p>
+<figure>
+<img src="ilustraciones/05-n01-p015-visual-01.png" alt="Recurso de la Nota, página PDF 15; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 15; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Su tabla de verdad es:</p>
+<figure>
+<img src="diagramas/05-n01-p015-visual-02.png" alt="Recurso de la Nota, página PDF 15; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 15; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Y7</th>
+<th>Y6</th>
+<th>Y5</th>
+<th>Y4</th>
+<th>Y3</th>
+<th>Y2</th>
+<th>Y1</th>
+<th>Y0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p015-tabla-01.csv">Datos CSV</a></p>
+<p>A B C Y7 Y6 Y5 Y4 Y3 Y2 Y1 Y0 0 0 0 0 0 0 0 0 0 0 1 0 0 1 0 0 0 0 0 0 1 0 0 1 0 0 0 0 0 0 1 0 0 0 1 1 0 0 0 0 1 0 0 0 1 0 0 0 0 0 1 0 0 0 0 1 0 1 0 0 1 0 0 0 0 0 1 1 0 0 1 0 0 0 0 0 0 1 1 1 1 0 0 0 0 0 0 0</p>
+<p>es decir dada una combinación de unos y ceros a la entrada todas las salidas estarán en 0 salvo la que corresponda al número binario coincidente con la combinación de entradas.</p>
+<p>En la práctica este circuito está disponible con lógica negativa (las salidas son 1 salvo la seleccionada) y con entradas adicionales funcionando como un demultiplexor (circuito que veremos más adelante).</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 15</p>
+<h3 id="nota-05-n01-p016">Página PDF 16</h3>
+<p><a href="verificaciones/paginas/05-n01-p016-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>El circuito “interno” de un decodificador es simple:</p>
+<figure>
+<img src="ilustraciones/05-n01-p016-visual-01.png" alt="Recurso de la Nota, página PDF 16; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 16; pie pendiente de cotejo</figcaption>
+</figure>
+<p>5.7.2 Circuito Multiplexor</p>
+<p>El circuito multiplexor es un circuito con N + 2N entradas y 1 salida. Para el caso de N = 3 tiene el siguiente símbolo:</p>
+<figure>
+<img src="ilustraciones/05-n01-p016-visual-02.png" alt="Recurso de la Nota, página PDF 16; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 16; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Su tabla de verdad es:</p>
+<figure>
+<img src="diagramas/05-n01-p016-visual-03.png" alt="Recurso de la Nota, página PDF 16; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 16; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Y</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>D0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>D1</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>D2</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>D3</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>D4</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>D5</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>D6</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>D7</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p016-tabla-01.csv">Datos CSV</a></p>
+<p>A B C Y 0 0 0 D0 0 0 1 D1 0 1 0 D2 0 1 1 D3 1 0 0 D4 1 0 1 D5 1 1 0 D6 1 1 1 D7</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 16</p>
+<h3 id="nota-05-n01-p017">Página PDF 17</h3>
+<p><a href="verificaciones/paginas/05-n01-p017-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>es decir que la salida Y toma el valor de la entrada D cuyo índice coincida con el número binario representado por las entradas A, B y C. Las entradas A, B y C se llaman entradas de “control” y las entradas D se llaman de “datos”.</p>
+<p>Se denomina multiplexor porque es capaz de presentar en una sola variable Y cualquiera de las 2N entradas. Esto tiene aplicaciones cuando la salida Y es un “canal principal de comunicación”, mientras que las entradas D son “sub-canales de comunicación”. Este circuito permite que variando en el tiempo las entradas de control logremos dividir la utilización del canal principal entre los sub-canales. Esta técnica se denomina TDM (Time Division Multiplexing). De allí que el circuito se denomine multiplexor.</p>
+<p>Una característica distintiva del circuito multiplexor es su aplicabilidad para la realización de funciones lógicas. Consideremos el siguiente circuito basado en un multilexor 8 a 1:</p>
+<figure>
+<img src="ilustraciones/05-n01-p017-visual-01.png" alt="Recurso de la Nota, página PDF 17; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 17; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Si escribimos la tabla de verdad de este circuito nos queda:</p>
+<figure>
+<img src="diagramas/05-n01-p017-visual-02.png" alt="Recurso de la Nota, página PDF 17; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 17; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>M</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p017-tabla-01.csv">Datos CSV</a></p>
+<p>a b c M 0 0 0 0 0 0 1 0 0 1 0 0 0 1 1 1 1 0 0 0 1 0 1 1 1 1 0 1 1 1 1 1</p>
+<p>que coincide con la tabla de verdad del circuito Mayoría (a, b, c).</p>
+<p>Si observamos nuevamente la tabla de verdad resumida del circuito multiplexor constataremos que asignando un valor apropiado a cada una de las entradas del datos D, estamos en condiciones de generar el valor 0 ó 1 correspondiente a cada una de las combinaciones de los bits de control (entradas A, B, C). Esto permite construir cualquier función lógica de n variables con un multiplexor de n entradas de control.</p>
+<p>Los circuitos integrados disponibles (como el 74251) disponen de salida “tri-state” (el concepto de tri-state se verá más adelante) controlada por una entrada adicional G y una salida de lógica invertida W:</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 17</p>
+<h3 id="nota-05-n01-p018">Página PDF 18</h3>
+<p><a href="verificaciones/paginas/05-n01-p018-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<figure>
+<img src="ilustraciones/05-n01-p018-visual-01.png" alt="Recurso de la Nota, página PDF 18; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 18; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Por más información ver la hoja de datos del circuito integrado1.</p>
+<p>5.7.3 Circuito Demultiplexor</p>
+<p>El circuito demultiplexor realiza la tarea inversa al multiplexor. Posee una entrada de datos, N entradas de control y 2N salidas, según el símbolo:</p>
+<figure>
+<img src="ilustraciones/05-n01-p018-visual-02.png" alt="Recurso de la Nota, página PDF 18; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 18; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Su tabla de verdad es muy similar a la del decodificador, con la diferencia que el valor de la salida seleccionada depende de la entrada G:</p>
+<figure>
+<img src="diagramas/05-n01-p018-visual-03.png" alt="Recurso de la Nota, página PDF 18; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 18; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>Y7</th>
+<th>Y6</th>
+<th>Y5</th>
+<th>Y4</th>
+<th>Y3</th>
+<th>Y2</th>
+<th>Y1</th>
+<th>Y0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>G</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>G</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>G</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>G</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>G</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>G</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>G</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>G</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p018-tabla-01.csv">Datos CSV</a></p>
+<p>A B C Y7 Y6 Y5 Y4 Y3 Y2 Y1 Y0 0 0 0 0 0 0 0 0 0 0 G 0 0 1 0 0 0 0 0 0 G 0 0 1 0 0 0 0 0 0 G 0 0 0 1 1 0 0 0 0 G 0 0 0 1 0 0 0 0 0 G 0 0 0 0 1 0 1 0 0 G 0 0 0 0 0 1 1 0 0 G 0 0 0 0 0 0 1 1 1 G 0 0 0 0 0 0 0</p>
+<p>1 https://web.archive.org/web/20060602133510/http://www.fairchildsemi.com/ds/DM/DM74ALS251.pdf</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 18</p>
+<h3 id="nota-05-n01-p019">Página PDF 19</h3>
+<p><a href="verificaciones/paginas/05-n01-p019-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>El circuito interno equivalente de un demultiplexor es:</p>
+<figure>
+<img src="ilustraciones/05-n01-p019-visual-02.png" alt="Recurso de la Nota, página PDF 19; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 19; pie pendiente de cotejo</figcaption>
+</figure>
+<p>En la práctica solamente se consiguen circuitos integrados demultiplexores y no existen decodificadores “puros”, ya que con ellos es muy simple construir un decodificador (basta poner la entrada G en 1). Es el caso, por ejemplo, del circuito 74138, el cual tiene las salidas con lógica negada y además posee dos entradas adicionales de lógica negada (que están en AND con la entrada de lógica directa):</p>
+<figure>
+<img src="ilustraciones/05-n01-p019-visual-01.png" alt="Recurso de la Nota, página PDF 19; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 19; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Por más información ver la hoja de datos del circuito integado2.</p>
+<p>2 https://www.alldatasheet.com/datasheet-pdf/view/50935/FAIRCHILD/DM74ALS138.html</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 19</p>
+<h3 id="nota-05-n01-p020">Página PDF 20</h3>
+<p><a href="verificaciones/paginas/05-n01-p020-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>5.7.4 Circuito Sumador Completo de 1 bit</p>
+<p>Veremos a continuación un circuito que puede ser utilizado para construir sumadores de n bits, mediante su conexión en “cascada”. Para ello deberemos construir un sumador de dos números de un bit cada uno con entrada y salida de acarreo (carry).</p>
+<p>La tabla de verdad de este circuito es:</p>
+<figure>
+<img src="diagramas/05-n01-p020-visual-01.png" alt="Recurso de la Nota, página PDF 20; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 20; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>c<br>in</th>
+<th>S</th>
+<th>c<br>out</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p020-tabla-01.csv">Datos CSV</a></p>
+<p>a b cin S cout 0 0 0 0 0 0 0 1 1 0 0 1 0 1 0 0 1 1 0 1 1 0 0 1 0 1 0 1 0 1 1 1 0 0 1 1 1 1 1 1</p>
+<p>Minimizando usando Diagrama de Karnaugh:</p>
+<p>S</p>
+<figure>
+<img src="diagramas/05-n01-p020-visual-02.png" alt="Recurso de la Nota, página PDF 20; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 20; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>c <br>in</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td></td>
+<td>1</td>
+<td></td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td></td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p020-tabla-02.csv">Datos CSV</a></p>
+<p>cin  01 11 10 0 1 1 1 1 1</p>
+<p>cout</p>
+<figure>
+<img src="diagramas/05-n01-p020-visual-03.png" alt="Recurso de la Nota, página PDF 20; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 20; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>c <br>in</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/05-n01-p020-tabla-03.csv">Datos CSV</a></p>
+<p>cin  01 11 10 0 1 1 1 1 1</p>
+<p>(Nota: observar que cout tiene el mismo diagrama que el circuito Mayoría)</p>
+<p>Con esto quedan las ecuaciones: S =</p>
+<p>c in + b in + abcin + a</p>
+<p>in v S = abcin + abcin + abcin + abcin</p>
+<p>cout = ab + acin + bcin</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 20</p>
+<h3 id="nota-05-n01-p021">Página PDF 21</h3>
+<p><a href="verificaciones/paginas/05-n01-p021-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>El circuito que se obtiene sería entonces:</p>
+<figure>
+<img src="ilustraciones/05-n01-p021-visual-01.png" alt="Recurso de la Nota, página PDF 21; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 21; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Este es un caso donde se puede observar que el método de Karnaugh permite hallar un circuito mínimo en dos niveles, pero no necesariamente el circuito que tenga el menor número de compuertas.</p>
+<p>Si observamos la expresión de S:</p>
+<p>S =</p>
+<p>c in + b in + abcin + a</p>
+<p>in v S = abcin + abcin + abcin + abcin</p>
+<p>y trabajamos con ella resulta:</p>
+<p>S =</p>
+<p>c in +</p>
+<p>b<br />
+i in v S = (ab+ab)cin + (ab+ab)cin</p>
+<p>El segundo paréntesis corresponde a la expresión del xor entre a y b. El primero a la negación de dicho exor:</p>
+<p>S =</p>
+<p>b</p>
+<p>in v S = (ab)cin + (ab)cin</p>
+<p>Podemos observar en la expresión anterior que ahora queda el exor entre el exor de a y b con cin.</p>
+<p>S = (ab)cin</p>
+<p>Por otra parte la expresión del carry de salida es:</p>
+<p>cout = ab + acin + bcin</p>
+<p>que podemos agrupar como:</p>
+<p>cout = ab + (a+b)cin</p>
+<p>y esto es equivalente a:</p>
+<p>cout = ab + (ab)cin</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 21</p>
+<h3 id="nota-05-n01-p022">Página PDF 22</h3>
+<p><a href="verificaciones/paginas/05-n01-p022-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>(esto se debe a que el único caso donde a+b es distinto de ab es cuando a y b son 1 simultáneamente y allí ab es 1 y por tanto el or general da 1 de todos modos).</p>
+<p>El circuito que resulta de estas nuevas expresiones es:</p>
+<figure>
+<img src="ilustraciones/05-n01-p022-visual-01.png" alt="Recurso de la Nota, página PDF 22; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 22; pie pendiente de cotejo</figcaption>
+</figure>
+<p>que, como se puede observar directamente, posee muchas menos compuertas que la versión anterior. Como nada es “gratis” también se observa que el circuito tiene un nivel más de compuertas (normalmente el nivel de compuertas “not” no se cuenta, por lo que el circuito original tiene 2 niveles y este tiene 3).</p>
+<p>Esto desde el punto de vista lógico no presenta dificultades. Pero en la práctica existe un fenómeno (tiempo de setup o propagación) que desaconseja el incorporar más niveles de compuertas en los circuitos. Este fenómeno lo estudiaremos más detenidamente en el siguiente punto.</p>
+<p>Antes de pasar a él veamos como quedaría un sumador de 4 bits en base a sumadores de 1 bit:</p>
+<figure>
+<img src="ilustraciones/05-n01-p022-visual-02.png" alt="Recurso de la Nota, página PDF 22; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 22; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 22</p>
+<h3 id="nota-05-n01-p023">Página PDF 23</h3>
+<p><a href="verificaciones/paginas/05-n01-p023-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>5.8 Tiempo de Propagación</p>
+<p>En los circuitos electrónicos, las señales no se propagan de manera instantánea, sino que requieren un tiempo para atravesar los distintos componentes y etapas del circuito. Este tiempo de propagación, también denominado retardo de propagación, determina cuánto demora un cambio en la entrada en producir un cambio correspondiente en la salida. Su análisis es fundamental para comprender el comportamiento temporal de los circuitos, especialmente en sistemas digitales, donde estos retardos condicionan la velocidad máxima de operación y pueden afectar la correcta sincronización de las señales.</p>
+<p>Desde el punto de vista lógico el siguiente circuito tiene su salida siempre en 0.</p>
+<figure>
+<img src="ilustraciones/05-n01-p023-visual-01.png" alt="Recurso de la Nota, página PDF 23; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 23; pie pendiente de cotejo</figcaption>
+</figure>
+<p>E</p>
+<p>S</p>
+<p>Sin embargo dicho comportamiento teórico no se cumple en la realidad, ya que los circuitos electrónicos que implementan las distintas compuertas (y en el caso particular el NOT) no cambian su salida en forma instantánea frente a un cambio en su(s) entrada(s). Existe un cierto tiempo que se requiere para que las distintas etapas del circuito se acomoden al nuevo estado de conducción y generen las magnitudes (voltaje, corriente) necesarias para llevar la salida al nivel lógico acorde a la expresión lógica.</p>
+<p>Este tiempo recibe distintos nombres, tales como “tiempo de propagación”, “retardo de propagación”, “retardo de conmutación” o “tiempo de setup”. Este tiempo puede ir de menos de 1 ns (nanosegundo, 1 ns = 10E-9 segundos) a más de 1 μs (microsegundo, 1μs = 10E-6 segundos), dependiendo de la tecnología y características de los circuitos de las compuertas.</p>
+<p>El efecto que produce el fenómeno se puede visualizar en el siguiente diagrama de tiempo:</p>
+<figure>
+<img src="diagramas/05-n01-p023-visual-02.png" alt="Recurso de la Nota, página PDF 23; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 23; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Tp</p>
+<p>S</p>
+<p>t</p>
+<p>E</p>
+<p>t</p>
+<p>En el diagrama se ha omitido considerar el retardo de propagación de la compuerta AND, porque de hecho no interesa a los efectos de analizar el problema. El retardo de propagación en la compuerta NOT produce que cuando la entrada E cambia a 1, la salida del NOT demora en pasar a 0 un cierto tiempo Tp. Durante ese tiempo ambas entradas del AND están en 1 con lo cual su salida pasará a 1 (en vez de quedarse en 0 que sería su estado lógico de acuerdo al circuito, si éste fuera ideal). Recién cuando la salida del NOT cambie la salida del AND irá a su valor correcto. El fenómeno produjo un “pulso” a la salida que no debería haber existido. El fenómeno se puede compensar con técnicas apropiadas</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 23</p>
+<h3 id="nota-05-n01-p024">Página PDF 24</h3>
+<p><a href="verificaciones/paginas/05-n01-p024-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>de diseño de los circuitos lógicos, las que se basan en compensación de recorridos de las distintas señales y en agregar compuertas, asociadas a rectángulos redundantes en los diagramas de Karnaugh, de modo de evitar la generación de estas salidas espúreas. Estos fenómenos se denominan genéricamente “azares estáticos”.</p>
+<p>Por este fenómeno es que normalmente se prefieren circuitos con pocos niveles de compuertas entre sus entradas y sus salidas. Si pensamos que el circuito de sumador completo de 1 bit que usamos para generar el circuito sumador de 4 bits tiene un retardo Tp, entonces el sumador de 4 bits tendrá 4xTp, o en general NxTp, siendo N el número de bloques en cascada que se conecten. Al crecer el retardo de propagación, las salidas demoran más en ser válidas y poder ser consideradas como entradas para etapas siguientes. Además la velocidad a la que podemos cambiar las señales (frecuencia de conmutación) estará en relación inversa al tiempo de propagación, ya que cuanto más alto este tiempo menor será la velocidad a la que podré cambiar las entradas (para darle tiempo a que las salidas se estabilicen antes de cambiar nuevamente las entradas).</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 24</p>

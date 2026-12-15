@@ -1,0 +1,1061 @@
+<h1 id="cap-04">Capítulo 04 · Algebra de Boole</h1>
+<div class="pendiente">
+<p><strong>Base convertida automáticamente (segunda extracción); cotejo visual pendiente.</strong> No equivale a una transcripción certificada ni a un capítulo enriquecido.</p>
+</div>
+<h2 id="fuente-1-notas_04_algebra_de_boole_2026_v4.4">Fuente 1: Notas_04_Algebra_de_Boole_2026_v4.4</h2>
+<p>Origen: Material_Curso/Temario/04_Algebra_de_Bool/Notas_04_Algebra_de_Boole_2026_v4.4.pdf (blob b4c91169b3c939b762da24be87cefbda619ed969).</p>
+<h3 id="nota-04-n01-p001">Página PDF 1</h3>
+<p><a href="verificaciones/paginas/04-n01-p001-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Departamento de Arquitectura Instituto de Computación</p>
+<p>Universidad de la República</p>
+<p>Montevideo - Uruguay</p>
+<p>Notas de Teórico</p>
+<p>Álgebra de Boole</p>
+<p>Arquitectura de Computadoras</p>
+<p>(Versión 4.4 - 2026)</p>
+<h3 id="nota-04-n01-p002">Página PDF 2</h3>
+<p><a href="verificaciones/paginas/04-n01-p002-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>4 ALGEBRA DE BOOLE</p>
+<p>4.1 Introducción.</p>
+<p>El álgebra de Boole es una herramienta de fundamental importancia en el mundo de la computación. Las propiedades que se verifican en ella sirven de base al diseño y la construcción de las computadoras que trabajan con objetos cuyos valores son discretos, es decir las computadoras digitales, en particular las binarias (en las cuales los objetos básicos tienen solo dos valores posibles) las que son, en definitiva, la totalidad de las computadoras de uso corriente.</p>
+<p>Desde ya adelantemos que no se verán aquí detalles formales de la construcción algebraica, ni todas las propiedades que se verifican, así como tampoco todos los métodos de síntesis de funciones booleanas que habitualmente se incluyen en este tema en cursos de lógica y/o diseño lógico.</p>
+<p>Como toda álgebra, la de Boole parte de un cuerpo axiomático, el cual puede adquirir diversas formas, variando la cantidad y calidad de los axiomas. Aquí en particular tomaremos uno: el propuesto por Huntington en 1904 que tiene la ventaja de ser consistente e independiente.</p>
+<p>4.2 Axiomas.</p>
+<ol type="1">
+<li>Existe un conjunto G de objetos, sujetos a una relación de equivalencia, denotada por “=” que satisface el principio de sustitución.</li>
+</ol>
+<p>Esto significa que si a = b, b puede sustituir a a en cualquier expresión que la contenga, sin alterar la validez de la expresión.</p>
+<ol start="2" type="1">
+<li></li>
+</ol>
+<ol type="a">
+<li>Se define una regla de combinación “+” en tal forma que a + b está en G siempre que tanto a como b lo estén.</li>
+<li>Se define una regla de combinación “” en tal forma que a  b está en G siempre que tanto a como b lo estén.</li>
+</ol>
+<ol start="3" type="1">
+<li>Neutros.</li>
+</ol>
+<ol type="a">
+<li>Existe un elemento 0 en G tal que para cada a de G: a + 0 = a</li>
+<li>Existe un elemento 1 en G tal que para cada a de G: a  1 = a</li>
+</ol>
+<ol start="4" type="1">
+<li>Conmutativos. Para todo par de elementos a y b pertenecientes a G se cumple:</li>
+</ol>
+<ol type="a">
+<li>a + b = b + a</li>
+<li>a  b = b  a</li>
+</ol>
+<ol start="5" type="1">
+<li>Distributivos. Para toda terna de elementos a, b, c pertenecientes a G se cumple:</li>
+</ol>
+<ol type="a">
+<li>a + (b  c) = (a + b)  (a + c)</li>
+<li>a  (b + c) = a . b + a  c</li>
+</ol>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 2</p>
+<h3 id="nota-04-n01-p003">Página PDF 3</h3>
+<p><a href="verificaciones/paginas/04-n01-p003-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<ol start="6" type="1">
+<li>Complemento. Para cada elemento a de G existe un elemento a tal que:</li>
+</ol>
+<p>a  a = 0</p>
+<p>a + a = 1</p>
+<ol start="7" type="1">
+<li>Existen por lo menos dos elementos x, y en G tal que x &lt;&gt; y</li>
+</ol>
+<p>Existe similitud de muchos de estos postulados con los del álgebra común. Sin embargo, la primera de las reglas distributivas (sobre la suma) y la existencia del complemento diferencian en forma fundamental esta álgebra de la común.</p>
+<p>4.3 Modelo aritmético.</p>
+<p>El ejemplo más simple del álgebra de Boole se compone de un conjunto G de dos elementos: “0” y “1”. Como es natural estos dos elementos deben coincidir con los neutros de las reglas de combinación para satisfacer el axioma 3. Las reglas de combinación debemos definirlas de manera de satisfacer los axiomas.</p>
+<p>Así de acuerdo al axioma 3 :</p>
+<p>0 + 0 = 0 0  1 = 0 1 + 0 = 1 1  1 = 1</p>
+<p>de acuerdo al axioma 4</p>
+<p>0 + 1 = 1 1  0 = 0</p>
+<p>y teniendo presente el axioma 5 :</p>
+<p>1 + (1  0) = (1 + 1)  (1 + 0) (5a con a=1, b=1, c=0) 1 + 0 = (1 + 1)  1 1 = 1 + 1 (por axioma 3)</p>
+<p>0  (0 + 1) = 0  0 + 0  1 (5b con a=0, b=0, c=1) 0  1 = 0  0 + 0</p>
+<p>0 = 0  0 (por axioma 3)</p>
+<p>Por lo tanto las reglas completas son:</p>
+<p>0 + 0 = 0 0  0 = 0 0 + 1 = 1 0  1 = 0 1 + 0 = 1 1  0 = 0 1 + 1 = 1 1  1 = 1</p>
+<p>Nosotros usaremos esta versión “binaria” del álgebra de Boole.</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 3</p>
+<h3 id="nota-04-n01-p004">Página PDF 4</h3>
+<p><a href="verificaciones/paginas/04-n01-p004-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>4.4 Propiedades.</p>
+<p> Dualidad</p>
+<p>Si analizamos los postulados veremos que los mismos se presentan de a pares y en tal forma que uno de la pareja se obtiene de otro cambiando “0” por “1” junto con “+” por “” (y viceversa). Esto asegura que cada propiedad que se demuestre en esta Álgebra tiene una “dual” que también es cierta (para demostrar la dual bastaría con repetir la demostración realizada sustituyendo cada postulado o propiedad utilizada por su dual).</p>
+<p> Asociativa</p>
+<ol type="a">
+<li>a + (b + c) = (a + b) + c</li>
+<li>a  (b  c) = (a b)  c</li>
+</ol>
+<p>Si bien las leyes asociativas son muchas veces incluidas dentro del cuerpo axiomático, de hecho son demostrables a partir de los axiomas aquí presentados (demostración que no haremos) por lo cual las presentamos como propiedades.</p>
+<p> Idempotencia Para todo elemento en G se cumple:</p>
+<p>a + a = a a  a = a</p>
+<p>Demostración:</p>
+<p>a + a = (a + a)  1 (3b)</p>
+<p>a + a = (a + a)  ( a + a) (6)</p>
+<p>a + a = a + ( a  a) (5a)</p>
+<p>a + a = a + 0 (6)</p>
+<p>=&gt; a + a = a</p>
+<p>=&gt; a  a = a (Dualidad)</p>
+<p> Neutros Cruzados</p>
+<p>Para todo elemento en G se cumple</p>
+<p>a + 1 = 1 a  0 = 0</p>
+<p>Demostración:</p>
+<p>a + 1 = a + (a + a) (6)</p>
+<p>a + 1 = (a + a) + a (asociativa)</p>
+<p>a + 1 = a + a (idempotencia)</p>
+<p>=&gt; a + 1 = 1</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 4</p>
+<h3 id="nota-04-n01-p005">Página PDF 5</h3>
+<p><a href="verificaciones/paginas/04-n01-p005-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>=&gt; a  0 = 0 (Dualidad)</p>
+<p>Entonces los axiomas 1, 2, 3, 4, 5 y 7 se satisfacen por definición y es fácil verificar que el G (complemento, axioma 6) también es cierto.</p>
+<p>Construimos por lo tanto un modelo “aritmético” de álgebra de Boole que podemos denominar “binario” y es en definitiva con la que trabajaremos.</p>
+<p>Muchas veces las reglas de combinación se presentan como tablas (como las funciones booleanas más generales que veremos más tarde)</p>
+<figure>
+<img src="diagramas/04-n01-p005-visual-01.png" alt="Recurso de la Nota, página PDF 5; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 5; pie pendiente de cotejo</figcaption>
+</figure>
+<figure>
+<img src="diagramas/04-n01-p005-visual-02.png" alt="Recurso de la Nota, página PDF 5; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 5; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>a+b</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p005-tabla-01.csv">Datos CSV</a></p>
+<table>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>ab</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p005-tabla-02.csv">Datos CSV</a></p>
+<p>a b a+b a b ab 0 0 0 0 0 0 0 1 1 0 1 0 1 0 1 1 0 0 1 1 1 1 1 1</p>
+<p>En general notaremos ab como ab, además la operación “” tendrá mayor precedencia que la operación “+”.</p>
+<p> Complemento de complemento</p>
+<p>Para cada elemento de G se cumple : a = a</p>
+<p>Para todo par de elementos de G se cumple :</p>
+<p>a + ab = a a (a + b) = a</p>
+<p>Para todo par de elementos de G se cumple :</p>
+<p>a + ab = a + b</p>
+<p>a (a + b) = ab</p>
+<p> Ley de De Morgan</p>
+<p>Para todo par de elementos de G se cumple :</p>
+<p>(a + b) = a b</p>
+<p>(ab) = a + b</p>
+<p>Estas reglas de De Morgan pueden generarse para cualquier número de variables.</p>
+<p>(a1 + a2 + … + an ) = a1 a2 … an</p>
+<p>(a1 a2 … an ) = a1 + a2 +…+ an</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 5</p>
+<h3 id="nota-04-n01-p006">Página PDF 6</h3>
+<p><a href="verificaciones/paginas/04-n01-p006-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>4.5 Modelo lógico.</p>
+<p>Los valores que pueden asignarse a un juicio, desde el punto de vista lógico, son dos: verdadero (V) o falso (F).</p>
+<p>Un juicio al cual se le aplica el operador lógico no (negación) forma un nuevo juicio.</p>
+<p>Dos juicios pueden combinarse para formar un tercero mediante los operadores lógicos “o” e “y”.</p>
+<p>Si vinculamos los valores booleanos 0 y 1 con los valores lógicos F y V respectivamente, encontramos que las operaciones del álgebra de Boole “binaria” asigna correctamente los valores lógicos del juicio combinación.</p>
+<p>Esto se comprueba observando que:</p>
+<pre><code>verdadero o verdadero es verdadero
+verdadero o falso es verdadero
+falso o verdadero es verdadero
+falso o falso es falso
+
+verdadero y verdadero es verdadero
+verdadero y falso es falso
+falso y verdadero es falso
+falso y falso es falso</code></pre>
+<p>Por lo cual se puede concluir que el modelo “lógico” es isomorfo con el “aritmético” (binario) realizando la correspondencia.</p>
+<p>F ⇔ 0</p>
+<p>V ⇔ 1</p>
+<p>∨⇔ +</p>
+<p>∧⇔ ·</p>
+<p>¬ ⇔ ¯</p>
+<p>Es posiblemente consecuencia de este isomorfismo que las reglas de combinación “+” y “.” del álgebra de Boole reciban los nombres de OR (“o” en inglés) y AND (“y” en inglés) respectivamente.</p>
+<p>4.6 Modelo circuital.</p>
+<p>Otro modelo posible es el que surge de considerar llaves eléctricas y asociar el valor A (abierto) a la llave abierta (no pasa corriente, circuito abierto) y el valor C (cerrado) con la llave cerrada (pasa corriente, circuito cerrado).</p>
+<p>Es fácil comprobar que la combinación de llaves en paralelo o en serie cumplen las mismas reglas definidas en el modelo aritmético para “+” y “.” respectivamente.</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 6</p>
+<h3 id="nota-04-n01-p007">Página PDF 7</h3>
+<p><a href="verificaciones/paginas/04-n01-p007-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<figure>
+<img src="ilustraciones/04-n01-p007-visual-02.png" alt="Recurso de la Nota, página PDF 7; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 7; pie pendiente de cotejo</figcaption>
+</figure>
+<figure>
+<img src="ilustraciones/04-n01-p007-visual-01.png" alt="Recurso de la Nota, página PDF 7; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 7; pie pendiente de cotejo</figcaption>
+</figure>
+<p>en paralelo en serie LL1 LL2 Circuito Paralelo LL1 LL2 Circuito Serie A A A A A A A C C A C A C A C C A A C C C C C C</p>
+<p>Entonces existe también un isomorfismo entre el modelo “circuital” y el “aritmético” si hacemos la asociación</p>
+<figure>
+<img src="diagramas/04-n01-p007-visual-03.png" alt="Recurso de la Nota, página PDF 7; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 7; pie pendiente de cotejo</figcaption>
+</figure>
+<figure>
+<img src="diagramas/04-n01-p007-visual-04.png" alt="Recurso de la Nota, página PDF 7; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 7; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>LL1</th>
+<th>LL2</th>
+<th>Circuito Paralelo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>A</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>A</td>
+<td>C</td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td>C</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p007-tabla-01.csv">Datos CSV</a></p>
+<table>
+<thead>
+<tr class="header">
+<th>LL1</th>
+<th>LL2</th>
+<th>Circuito Serie</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>A</td>
+<td>C</td>
+<td>A</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>A</td>
+<td>A</td>
+</tr>
+<tr class="even">
+<td>C</td>
+<td>C</td>
+<td>C</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p007-tabla-02.csv">Datos CSV</a></p>
+<p>A ⇔ 0 C ⇔ 1</p>
+<p>paralelo ⇔ + serie ⇔ </p>
+<p>Este isomorfismo es de fundamental importancia para la construcción práctica de las computadoras binarias.</p>
+<p>4.7 Expresiones booleanas.</p>
+<p>Llamamos constante a todo elemento del conjunto G que define al álgebra. Las variables podrán tomar como valor cualquier elemento de G ( 0 o 1 en el caso en que trabajamos).</p>
+<p>Una expresión la podemos definir recursivamente como</p>
+<ol type="1">
+<li><p>las constantes y las variables</p></li>
+<li><p>el complemento de una expresión booleana</p></li>
+<li><p>el OR (+) o el AND () de dos expresiones booleanas.</p></li>
+</ol>
+<p>4.8 Funciones booleanas.</p>
+<p>Una función “F” de n variables x1 … x n booleanas es una aplicación del espacio Gn</p>
+<p>sobre el espacio G de tal forma que para cada valor posible de la n-upla x 1 … x n, donde cada variable puede tomar cualquier valor del conjunto (en nuestro caso {0, 1}), se asocia un valor del recorrido G.</p>
+<p>Una de las formas de expresar F es a través de las denominadas tablas de verdad que indican el resultado de F para cada valor posible de la n-upla; por ejemplo:</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 7</p>
+<h3 id="nota-04-n01-p008">Página PDF 8</h3>
+<p><a href="verificaciones/paginas/04-n01-p008-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<figure>
+<img src="diagramas/04-n01-p008-visual-01.png" alt="Recurso de la Nota, página PDF 8; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 8; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p008-tabla-01.csv">Datos CSV</a></p>
+<p>a b c F 0 0 0 0 0 0 1 1 0 1 0 0 0 1 1 0 1 0 0 1 1 0 1 1 1 1 0 0 1 1 1 1</p>
+<p>Otras formas de representar F incluyen el método de indicar sólo los puntos en los cuales F vale 1 o sólo los puntos en los cuales vale 0 (representaciones  y  respectivamente). Para indicar los puntos en que la función vale 1 puede usarse la notación  en lugar de .</p>
+<p>Por ejemplo, la función anterior se puede expresar:</p>
+<pre><code>     f(a, b, c) = (1, 4, 5, 7) o f(a, b, c) = (0, 2, 3, 6)</code></pre>
+<p>Otra forma de expresar las funciones es a través de expresiones; ejemplo, la función anterior sería:</p>
+<p>f = ac + ab + a b c</p>
+<p>4.8.1 Conectivas binarias.</p>
+<p>Un caso interesante de estudiar es el de las funciones booleanas de dos variables. Por ser dos variables las combinaciones posibles son cuatro, es decir “F” tiene cuatro duplas (cuatro puntos) por tanto existen 16 funciones booleanas de dos variables posibles. Algunas de ellas no son de interés, veamos las tablas de verdad de las más útiles.</p>
+<figure>
+<img src="diagramas/04-n01-p008-visual-02.png" alt="Recurso de la Nota, página PDF 8; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 8; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>OR</th>
+<th>AND</th>
+<th>XOR</th>
+<th>NOR</th>
+<th>NAND</th>
+<th>Equiv.</th>
+<th>Idemp</th>
+<th>Tautol.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p008-tabla-02.csv">Datos CSV</a></p>
+<p>a b OR AND XOR NOR NAND Equiv. Idemp Tautol. 0 0 0 0 0 1 1 1 0 1 0 1 1 0 1 0 1 0 0 1 1 0 1 0 1 0 1 0 0 1 1 1 1 1 0 0 0 1 0 1</p>
+<p>Nota : la NOR es el complemento de la OR la NAND es el complemento de AND la XOR (“O” exclusivo) puede definirse como: a  b = ab + ab</p>
+<p>4.8.2 OR exclusivo.</p>
+<p>El XOR es una función muy importante (es la suma aritmética binaria módulo 2) y cumple las propiedades :</p>
+<ol type="1">
+<li><p>Asociativa</p></li>
+<li><p>Conmutativa</p></li>
+<li><p>Distributiva: a(b  c) = ab  ac</p></li>
+<li><p>a  0 = a</p></li>
+<li><p>a  1 = a</p></li>
+<li><p>a  a= 0</p></li>
+<li><p>Cancelativa: a  b = a  c =&gt; b = c</p></li>
+</ol>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 8</p>
+<h3 id="nota-04-n01-p009">Página PDF 9</h3>
+<p><a href="verificaciones/paginas/04-n01-p009-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>4.8.3 Suma de productos canónicos.</p>
+<p>Desarrollaremos a continuación un método sistemático para encontrar una expresión algebraica para una función cualquiera dada.</p>
+<p>Definamos producto canónico de n variables x1 … xn al producto de todas ellas en el cual cada variable aparece una y sólo una vez, en forma simple o complementada. Una suma de productos canónicos es una expresión formada sumando productos canónicos.</p>
+<p>Existe un teorema (que no demostraremos) que afirma que toda función f de n variables puede expresarse como:</p>
+<p>f (x1, x2, … , xn) = x1  x2  x3  …  xn  f(1,1,1,…,1) +</p>
+<pre><code>  x1   x2   x3   …   xn   f(0,1,1,…,1) +
+
+  x1   x2   x3   …   xn   f(1,0,1,…,1) +</code></pre>
+<p>…….. +</p>
+<pre><code> x1   x2   x3   …   xn   f(0,0,0,…,0) +</code></pre>
+<p>Es decir toda función de n variables puede expresarse como la suma de todos sus productos canónicos afectado cada producto canónico por un coeficiente. Este coeficiente es el valor de la función evaluado en el punto tal que las variables que en el producto canónico asociado aparecen simples tengan el valor 1 y las que aparecen complementadas el valor 0.</p>
+<p>Este teorema, de fundamental importancia nos permite enunciar un método de construcción de una expresión que represente una función dada. El método es el siguiente: se tienen en cuenta sólo los puntos en los que la función vale 1 (por el teorema los productos asociados con los puntos en los que la función vale 0 desaparecen por estar afectados por un coeficiente nulo: el propio valor de la función); en esos puntos se busca el producto canónico asociado que es aquel donde la variable aparece simple si en el punto vale 1 o complementada si vale 0. De esta manera la función puede expresarse como suma de los productos canónicos así elegidos.</p>
+<p>Por ejemplo sea la función de tres variables:</p>
+<figure>
+<img src="diagramas/04-n01-p009-visual-01.png" alt="Recurso de la Nota, página PDF 9; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 9; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>a</th>
+<th>b</th>
+<th>c</th>
+<th>F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p009-tabla-01.csv">Datos CSV</a></p>
+<p>a b c F 0 0 0 0 0 0 1 1  a bc 0 1 0 0 0 1 1 1  abc 1 0 0 1  abc 1 0 1 0 1 1 0 0 1 1 1 0</p>
+<p>Entonces f puede expresarse como f (a,b,c) = a b c+ a  b c + a  b c</p>
+<p>4.8.4 Productos de sumas canónicas.</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 9</p>
+<h3 id="nota-04-n01-p010">Página PDF 10</h3>
+<p><a href="verificaciones/paginas/04-n01-p010-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>Como todo en el álgebra de Boole, existe un método dual del anterior: el producto de sumas canónicas. En este caso deben considerarse los puntos en los que la función vale 0 y buscar las sumas canónicas asociadas que son aquellas en las que la variable aparece simple si tiene valor 0 y complementada si tiene valor 1.</p>
+<p>4.9 Operadores lógicamente completos.</p>
+<p>Un conjunto de operadores se llama lógicamente completo si cualquier función booleana puede expresarse mediante los mismos.</p>
+<p>Del teorema de los productos canónicos, ya enunciado, se extrae una conclusión fundamental tanto del punto de vista lógico como del circuital: el conjunto de operadores +, . y ’ es lógicamente completo.</p>
+<p>Otra consecuencia es que para probar que un cierto conjunto de operadores es lógicamente completo, alcanza con probar que con ellos se pueden implementar el OR, el AND y el NOT (complemento).</p>
+<p>Es fácil probar que el conjunto OR, NOT es lógicamente completo notando que el AND se puede construir como:</p>
+<figure>
+<img src="diagramas/04-n01-p010-visual-02.png" alt="Recurso de la Nota, página PDF 10; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 10; pie pendiente de cotejo</figcaption>
+</figure>
+<p>) (</p>
+<p>Morgan)</p>
+<p>De (por</p>
+<p>) ( b a b a b a ab      </p>
+<p>Más interesante aún es mostrar que un solo operador, como el NAND, es lógicamente completo. Debemos ver como implementar el NOT y el AND y el OR (representaremos con # el NAND):</p>
+<figure>
+<img src="ilustraciones/04-n01-p010-visual-01.png" alt="Recurso de la Nota, página PDF 10; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 10; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Por lo cual el NAND es lógicamente completo.</p>
+<p>4.10 Simplificación.</p>
+<p>Hasta ahora hemos visto un método sistemático de expresar las funciones booleanas como expresión de sus variables. Pero este método no asegura que la expresión lograda sea la más simple posible. El hecho que la expresión de una función sea lo más simple posible no es algo trivial o caprichoso, es de fundamental importancia en la construcción práctica de circuitos lógicos, por eso analizaremos algunos métodos para simplificar expresiones booleanas, de manera de aplicarlos a las expresiones obtenidas como sumas de productos canónicos.</p>
+<p>4.10.1 Método algebraico.</p>
+<p>El método consiste en la aplicación, más o menos ingeniosa, de transformaciones algebraicas de manera de lograr expresiones más sencillas. Por supuesto que este no es un método sistemático, pero es la base, al fin, de los métodos sistemáticos.</p>
+<p>Resumamos aquí algunas propiedades vistas del álgebra que serán de utilidad en la tarea de simplificar:</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 10</p>
+<h3 id="nota-04-n01-p011">Página PDF 11</h3>
+<p><a href="verificaciones/paginas/04-n01-p011-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<ol type="1">
+<li>f  f = 0</li>
+<li>f + f = 1</li>
+<li>g f + g  f = f</li>
+<li>g f + f = f</li>
+<li>f + f  g = f + g</li>
+</ol>
+<p>Veamos un par de ejemplos de como se aplican estas propiedades para reducir expresiones:</p>
+<ol type="a">
+<li>Sea f1 = abc + abc + abc</li>
+</ol>
+<p>Por la aplicación de la propiedad 3 a los primeros dos términos y a los dos últimos queda</p>
+<p>f1 = ab + bc</p>
+<pre><code>b)  Sea  f2 = abc + abc +  abc + abc</code></pre>
+<p>Aplicando la propiedad 3 a los dos primeros términos queda</p>
+<figure>
+<img src="diagramas/04-n01-p011-visual-01.png" alt="Recurso de la Nota, página PDF 11; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 11; pie pendiente de cotejo</figcaption>
+</figure>
+<p>bc a c b a c b f    2</p>
+<p>bc a c a c b f    ) ( 2 (por la propiedad distributiva)</p>
+<p>bc a a c b f    ) ( 2</p>
+<p>(por la propiedad 5 al paréntesis)</p>
+<p>b a b a b c f    ) ( 2 (por distributiva aplicada dos veces)</p>
+<p>b a b a c f    ) ( 2 (por propiedad 5 al paréntesis)</p>
+<pre><code>     Entonces la expresión de f2 a la que llegamos es:</code></pre>
+<figure>
+<img src="diagramas/04-n01-p011-visual-02.png" alt="Recurso de la Nota, página PDF 11; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 11; pie pendiente de cotejo</figcaption>
+</figure>
+<p>c b c a b a f    2</p>
+<p>Esta sin embargo no es la expresión más reducida de f2. Vemos como hubiera quedado aplicando la propiedad 3 al primer y cuarto miembro y al segundo y tercero</p>
+<figure>
+<img src="diagramas/04-n01-p011-visual-03.png" alt="Recurso de la Nota, página PDF 11; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 11; pie pendiente de cotejo</figcaption>
+</figure>
+<p>b a c a f   2</p>
+<p>siendo esta sí, la expresión más reducida.</p>
+<p>Como vemos entonces el procedimiento descrito no asegura reducir la expresión a un mínimo ya que depende de como se elijan las propiedades a aplicar y los términos sobre los que se aplican.</p>
+<p>4.10.2 Métodos sistemáticos.</p>
+<p>Los modelos sistemáticos se basan en la propiedad 3</p>
+<figure>
+<img src="diagramas/04-n01-p011-visual-04.png" alt="Recurso de la Nota, página PDF 11; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 11; pie pendiente de cotejo</figcaption>
+</figure>
+<p>f f g f g   </p>
+<p>y son básicamente uno gráfico (Diagrama de Karnaugh) y otro algorítmico o numérico (Método de Quine-McKlusky). A continuación se presenta el método gráfico.</p>
+<p>4.10.3 Diagrama de Karnaugh.</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 11</p>
+<h3 id="nota-04-n01-p012">Página PDF 12</h3>
+<p><a href="verificaciones/paginas/04-n01-p012-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>Este método consiste en representar en forma gráfica una función como suma de productos canónicos y hacerlo de tal forma que sea sencillo establecer procedimientos sistemáticos para hallar las agrupaciones de términos más convenientes para simplificar la expresión. Esto se logra utilizando una cuadrícula en la cual a cada cuadrado elemental corresponde un producto canónico posible y tal que al pasar de uno a otro cualquiera de sus adyacentes (cuatro adyacentes para el mapa de 4 variables), solo cambie el valor de una de las variables1 en juego.</p>
+<p>Por ejemplo para tres variables la cuadrícula es:</p>
+<figure>
+<img src="diagramas/04-n01-p012-visual-01.png" alt="Recurso de la Nota, página PDF 12; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 12; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>c</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p012-tabla-01.csv">Datos CSV</a></p>
+<p>c 01 11 10 0 1</p>
+<p>Para cuatro variables:</p>
+<figure>
+<img src="diagramas/04-n01-p012-visual-02.png" alt="Recurso de la Nota, página PDF 12; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 12; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>cd</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>01</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p012-tabla-02.csv">Datos CSV</a></p>
+<p>cd 01 11 10 00 01 11 10</p>
+<p>Para cinco variables:</p>
+<p>e = 0 e = 1 cd 01 11 10 cd 01 11 10 00 00 01 01 11 11 10 10</p>
+<figure>
+<img src="diagramas/04-n01-p012-visual-03.png" alt="Recurso de la Nota, página PDF 12; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 12; pie pendiente de cotejo</figcaption>
+</figure>
+<figure>
+<img src="diagramas/04-n01-p012-visual-04.png" alt="Recurso de la Nota, página PDF 12; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 12; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>cd</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>01</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p012-tabla-03.csv">Datos CSV</a></p>
+<table>
+<thead>
+<tr class="header">
+<th>cd</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>01</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p012-tabla-04.csv">Datos CSV</a></p>
+<p>En esta cuadrícula se marcan con “1” los lugares para los cuales la combinación de valores de las variables hace que la función valga 1 y el método consiste en buscar agrupar los “unos” formando los rectángulos más grandes posibles (que tengan todos 1 en su interior), repitiendo este proceso hasta que todos los puntos donde la función vale “1” estén comprendidos en algún rectángulo (siendo la cantidad total de rectángulos utilizados la menor posible). Es necesario aclarar que la cantidad de elementos agrupados debe ser una potencia de 2.</p>
+<p>Nota: el diagrama es circular (los elementos de cada borde son adyacentes con los del borde simétrico)</p>
+<p>1 Código de Gray o código binario reflejado es un sistema de numeración binaria en el que dos valores sucesivos difieren en un solo bit.</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 12</p>
+<h3 id="nota-04-n01-p013">Página PDF 13</h3>
+<p><a href="verificaciones/paginas/04-n01-p013-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>Ejemplos:</p>
+<figure>
+<img src="diagramas/04-n01-p013-visual-01.png" alt="Recurso de la Nota, página PDF 13; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 13; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>cd</th>
+<th>00</th>
+<th>01</th>
+<th>11</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>00</td>
+<td>1</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>01</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p013-tabla-01.csv">Datos CSV</a></p>
+<p>cd 01 11 10 00 1 1 01 1 1 1 11 10</p>
+<figure>
+<img src="diagramas/04-n01-p013-visual-03.png" alt="Recurso de la Nota, página PDF 13; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 13; pie pendiente de cotejo</figcaption>
+</figure>
+<p>cd 01 11 10 00 1 1 1 01 1 1 11 10 1 1</p>
+<p>Una vez realizado el proceso anterior la mínima expresión de la función se obtiene sumando los términos asociados a cada rectángulo los cuales son el producto de las variables (simples o complementadas) cuyo valor no cambia en él.</p>
+<pre><code> Por ejemplo en los diagramas anteriores sería
+
+     1)  f3 = a c + bcd
+     2)  f4 = a d + a b c + a c d
+
+  Veamos como se aplica el método al caso ya visto de la función:</code></pre>
+<figure>
+<img src="diagramas/04-n01-p013-visual-04.png" alt="Recurso de la Nota, página PDF 13; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 13; pie pendiente de cotejo</figcaption>
+</figure>
+<p>bc a c b a c b a c b a f     2</p>
+<pre><code> El diagrama de Karnaugh correspondiente es</code></pre>
+<figure>
+<img src="diagramas/04-n01-p013-visual-05.png" alt="Recurso de la Nota, página PDF 13; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 13; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>c</th>
+<th></th>
+<th>00</th>
+<th>01</th>
+<th></th>
+<th>11</th>
+<th>10</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p013-tabla-03.csv">Datos CSV</a></p>
+<p>c 01 11 10 0 1 1 1 1 1</p>
+<figure>
+<img src="diagramas/04-n01-p013-visual-06.png" alt="Recurso de la Nota, página PDF 13; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 13; pie pendiente de cotejo</figcaption>
+</figure>
+<p>Entonces la función queda b a c a f   2 la cual coincide, como era de esperar, con la expresión más reducida hallada por el método “algebraico”.</p>
+<p>La primer expresión de f2 hallada con dicho método tenía además el término c b que corresponde al rectángulo formado por los dos extremos inferiores del diagrama que aquí queda evidente que no era necesario puesto que con los otros dos términos cubrimos todos los puntos donde la función vale “1”.</p>
+<p>Para finalizar, veamos un ejemplo de un mapa de Karnaugh de 5 variables:</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 13</p>
+<h3 id="nota-04-n01-p014">Página PDF 14</h3>
+<p><a href="verificaciones/paginas/04-n01-p014-pagina.jpg">Referencia visual de la página original</a></p>
+<p>Arquitectura de Computadoras</p>
+<p>Notas de Teórico</p>
+<p>a = 0</p>
+<figure>
+<img src="diagramas/04-n01-p014-visual-01.png" alt="Recurso de la Nota, página PDF 14; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 14; pie pendiente de cotejo</figcaption>
+</figure>
+<p>de bc</p>
+<p>00 01 11 10</p>
+<p>‍00 1 1</p>
+<p>01‍ 1 1</p>
+<p>‍11 1</p>
+<p>‍10 1</p>
+<p>a = 1</p>
+<figure>
+<img src="diagramas/04-n01-p014-visual-02.png" alt="Recurso de la Nota, página PDF 14; pie pendiente de cotejo" />
+<figcaption aria-hidden="true">Recurso de la Nota, página PDF 14; pie pendiente de cotejo</figcaption>
+</figure>
+<table>
+<thead>
+<tr class="header">
+<th>de<br>bc</th>
+<th>00</th>
+<th>01</th>
+<th></th>
+<th>11</th>
+<th></th>
+<th>10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>‍00</td>
+<td></td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>01‍</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>‍11</td>
+<td></td>
+<td></td>
+<td>1</td>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>‍10</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><a href="tablas/04-n01-p014-tabla-02.csv">Datos CSV</a></p>
+<p>de bc 00 01 11 10</p>
+<p>‍00 1 1</p>
+<p>01‍ 1</p>
+<p>‍11 1 1</p>
+<p>‍10</p>
+<p>Luego, la ecuación para f es:</p>
+<p>b.d.e + a.b.c.e +a.b.c.e + a.c.d.e + a.c.d.e + a.b.c.d</p>
+<p>Instituto de Computación - Facultad de Ingeniería - UDELAR 14</p>

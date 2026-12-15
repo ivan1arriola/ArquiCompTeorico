@@ -1,11 +1,11 @@
-# Arma el libro HTML interactivo de E/S e interrupciones -> docs/es-interrupciones/index.html
+# Arma el libro HTML interactivo de E/S e interrupciones -> sitio/paginas/es-interrupciones/index.html
 # Uso: python3 build.py   (desde cualquier carpeta)
 import html, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUIA = os.path.dirname(HERE)
 REPO = os.path.dirname(os.path.dirname(GUIA))
-OUT = os.path.join(REPO, 'docs', 'es-interrupciones')
+OUT = os.path.join(REPO, 'sitio', 'paginas', 'es-interrupciones')
 
 # Helpers y SVG de la guía impresa (gen.py hasta el contenido)
 src = open(os.path.join(GUIA, 'gen.py')).read().split('# ---------------- contenido')[0]
@@ -95,7 +95,7 @@ css = FONTS + CSS + open(os.path.join(HERE, 'web.css')).read() + open(os.path.jo
 js = open(os.path.join(HERE, 'app.js')).read()
 doc = '''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E/S e interrupciones en C y 8086 · libro interactivo</title><style>%s</style></head>
-<body><button id="menu" aria-label="Índice">☰ Índice</button>%s<main>%s</main><script>%s</script></body></html>''' % (css, ''.join(toc), body, js)
+<body><a class="sitelink" href="../../">← Inicio del sitio</a><button id="menu" aria-label="Índice">☰ Índice</button>%s<main>%s</main><script>%s</script></body></html>''' % (css, ''.join(toc), body, js)
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'index.html'), 'w').write(doc)
 print('ok', len(doc), 'capítulos', sum(1 for l, _, _ in TOC if l == 1), 'sin ubicar', sorted(set(CH) - set(WHERE) - {0}))

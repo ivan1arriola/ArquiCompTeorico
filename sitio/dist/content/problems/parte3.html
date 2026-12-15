@@ -1,0 +1,323 @@
+<h1 id="examen-del-11022026">Examen del 11/02/2026</h1>
+<h2 id="problema-1-receptor-de-mensajes-sincronizados-por-tiempo">Problema 1: receptor de mensajes sincronizados por tiempo</h2>
+<div class="consigna">
+<p><strong>Problema 1</strong> (examen 11/02/2026)</p>
+<p>Se desea construir un receptor de mensajes sincronizados por tiempo. En este sistema, solo se aceptan mensajes donde cada byte se recibe en una cierta ventana de tiempo.</p>
+<p>El mensaje se lee en el puerto de entrada/salida de solo lectura <code>MENSAJE_ENTRADA</code>. Cada vez que hay un nuevo byte disponible para ser leído, se dispara la interrupción <code>nuevoByte()</code>. El contenido del puerto es eliminado una vez leído.</p>
+<p>Los mensajes están formados por tiras de 16 bytes. Una vez recibido el primero, cada byte debe llegar como máximo 20ms más tarde. Si se excede ese límite, el mensaje recibido hasta el momento debe ser descartado, incluyendo el byte que llegó tarde.</p>
+<p>Una vez recibidos los 16 bytes del mensaje, estos se deben escribir en los puertos de entrada/salida de solo escritura de 1 byte que se encuentran en las direcciones desde <code>MENSAJE_SALIDA</code> hasta <code>MENSAJE_SALIDA + 15</code>.</p>
+<p>Se dispone de un timer con frecuencia de 1KHz que interrumpe invocando la rutina <code>tiempo()</code>.</p>
+<p>Se pide: a) Implementar todas las rutinas necesarias para resolver el problema, sabiendo que la máquina no está dedicada a la tarea. b) Compilar a 8086 todas las rutinas de la parte anterior, sabiendo que la interrupción del timer es la número 8 y la interrupción nuevoByte es la número 40.</p>
+</div>
+<h3 id="qué-hay-que-saber">Qué hay que saber</h3>
+<ul>
+<li><strong>Receta B</strong> (E/S con interrupciones) y <strong>receta C</strong> (8086).</li>
+<li><strong>Máquina no dedicada:</strong> toda la lógica va en las rutinas; <code>main</code> instala y retorna.</li>
+<li><strong>Vector de interrupciones del 8086:</strong> está en el segmento 0; la entrada n ocupa 4 bytes desde la dirección <strong>4·n</strong>: primero el desplazamiento (offset) y después el segmento de la rutina.</li>
+<li><strong>Rutina de interrupción en 8086:</strong> se declara FAR, salva con <code>PUSH</code> todos los registros que toca, termina con <code>IRET</code> (que restaura IP, CS y FLAGS). Las variables globales se acceden con <code>CS:</code> porque, cuando ocurre la interrupción, DS puede tener cualquier valor.</li>
+<li><code>IN AL, DX</code> y <code>OUT DX, AL</code>: la dirección del puerto va en DX y el dato en AL (byte).</li>
+</ul>
+<h3 id="paso-a-paso-parte-a-en-c">Paso a paso (parte a, en C)</h3>
+<p><strong>Paso 1. Inventario.</strong> <code>MENSAJE_ENTRADA</code>: byte, lectura, se borra al leerlo. <code>MENSAJE_SALIDA … +15</code>: 16 bytes de escritura. Interrupciones: <code>nuevoByte</code> (40) y <code>tiempo</code> (8, a 1 kHz: <strong>1 tic = 1 ms</strong>).</p>
+<p><strong>Paso 2. Qué hay que recordar.</strong> Cuántos bytes del mensaje van (<code>bytesRecibidos</code>), los bytes (<code>mensaje[16]</code>) y cuántos ms pasaron desde el último byte (<code>tics</code>).</p>
+<p><strong>Paso 3. El plazo.</strong> 20 ms a 1 kHz son <strong>20 tics</strong>. El contador se reinicia con cada byte, porque cada byte se mide desde el anterior. Se <strong>satura en 20</strong>: más que eso no importa cuánto sea, y así no desborda si pasa mucho tiempo sin bytes.</p>
+<p><strong>Paso 4. Qué hace <code>nuevoByte</code>.</strong> 1. Leer el byte <strong>siempre</strong> (el puerto se borra al leerlo). 2. Si ya había bytes y pasaron 20 tics o más: llegó tarde, se descarta el mensaje <strong>y ese byte</strong> (<code>bytesRecibidos = 0</code>). 3. Si no: guardar el byte; si se completaron 16, escribirlos en los 16 puertos y volver a 0. 4. En los dos casos, <code>tics = 0</code>.</p>
+<p>El primer byte de un mensaje siempre se acepta (no hay byte anterior contra el cual medir), por eso la condición pide <code>bytesRecibidos &gt; 0</code>.</p>
+<p><strong>Hipótesis para escribir en el examen.</strong> Con un timer de 1 kHz no se puede medir exactamente 20 ms: si <code>tics</code> vale 20, pasaron entre 20 y 21 ms. Se considera tarde un byte con <code>tics &gt;= 20</code>.</p>
+<h3 id="solución-completa-parte-a">Solución completa (parte a)</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> mensaje<span class="op">[</span><span class="dv">16</span><span class="op">];</span>                      <span class="co">// buffer del mensaje en curso</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> bytesRecibidos <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>               <span class="co">// cuántos bytes válidos van</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">short</span> tics <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                        <span class="co">// ms desde el último byte (saturado en 20)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    disable<span class="op">();</span>                         <span class="co">// no interrumpir a medio instalar</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">// instalar tiempo() en la entrada 8 y nuevoByte() en la 40</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    enable<span class="op">();</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span>                                      <span class="co">// no dedicada: retorna</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> interrupt tiempo<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    tics<span class="op">++;</span>                            <span class="co">// un tic = 1 ms</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>tics <span class="op">&gt;</span> <span class="dv">20</span><span class="op">)</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>        tics <span class="op">=</span> <span class="dv">20</span><span class="op">;</span>                     <span class="co">// saturar: evita el desborde</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> interrupt nuevoByte<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> byte <span class="op">=</span> in<span class="op">(</span>MENSAJE_ENTRADA<span class="op">);</span>   <span class="co">// leer una sola vez: el puerto se borra</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>bytesRecibidos <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> tics <span class="op">&gt;=</span> <span class="dv">20</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        bytesRecibidos <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>            <span class="co">// llegó tarde: descarto todo, incluido este byte</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        mensaje<span class="op">[</span>bytesRecibidos<span class="op">]</span> <span class="op">=</span> byte<span class="op">;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        bytesRecibidos<span class="op">++;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>bytesRecibidos <span class="op">==</span> <span class="dv">16</span><span class="op">)</span> <span class="op">{</span>    <span class="co">// mensaje completo</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>            bytesRecibidos <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> <span class="op">(</span><span class="dt">short</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">16</span><span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>                out<span class="op">(</span>MENSAJE_SALIDA <span class="op">+</span> i<span class="op">,</span> mensaje<span class="op">[</span>i<span class="op">]);</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    tics <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                          <span class="co">// el plazo se mide desde este byte</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<h3 id="paso-a-paso-parte-b-en-8086">Paso a paso (parte b, en 8086)</h3>
+<p><strong>Paso 5. Datos.</strong> Cada variable global con <code>DB</code> (byte) o <code>DW</code> (palabra). Un arreglo de 16 bytes en 0 es <code>16 DUP(0)</code>.</p>
+<p><strong>Paso 6. <code>main</code>: instalar en el vector.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Interrupción</th>
+<th>Entrada</th>
+<th>Desplazamiento en</th>
+<th>Segmento en</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tiempo</code></td>
+<td>8</td>
+<td>0000:0020h = 32</td>
+<td>0000:0022h = 34</td>
+</tr>
+<tr class="even">
+<td><code>nuevoByte</code></td>
+<td>40</td>
+<td>0000:00A0h = 160</td>
+<td>0000:00A2h = 162</td>
+</tr>
+</tbody>
+</table>
+<p>Con <code>CLI</code> antes y <code>STI</code> después, para que no llegue una interrupción con la entrada a medio escribir.</p>
+<p><strong>Paso 7. <code>tiempo</code>.</strong> No usa registros (opera directo sobre memoria), así que no hace falta salvar nada: las banderas las restaura <code>IRET</code>.</p>
+<p><strong>Paso 8. <code>nuevoByte</code>.</strong> Usa AX (el byte), DX (puertos) y BX (índice): <code>PUSH</code> de los tres al entrar y <code>POP</code> en orden inverso al salir. El <code>if</code> compuesto se traduce con dos saltos a la misma etiqueta <code>guardar</code>: si <code>bytesRecibidos == 0</code> se guarda; si no, se mira <code>tics</code>. El <code>for</code> de salida recorre BX de 0 a 15 y DX desde <code>MENSAJE_SALIDA</code>.</p>
+<h3 id="solución-completa-parte-b">Solución completa (parte b)</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode asm"><code class="sourceCode fasm"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mensaje        <span class="dt">DB</span> <span class="dv">16</span> DUP<span class="op">(</span><span class="dv">0</span><span class="op">)</span>              <span class="co">; char mensaje[16]</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>bytesRecibidos <span class="dt">DB</span> <span class="dv">0</span>                      <span class="co">; char bytesRecibidos = 0</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>tics           <span class="dt">DW</span> <span class="dv">0</span>                      <span class="co">; short tics = 0</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>main PROC</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>     <span class="bu">CLI</span>                                 <span class="co">; disable(): no interrumpir a medio instalar</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>     <span class="bu">XOR</span>  <span class="kw">BX</span><span class="op">,</span> <span class="kw">BX</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">ES</span><span class="op">,</span> <span class="kw">BX</span>                         <span class="co">; ES = 0000h: segmento del vector</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">ES</span><span class="op">:[</span><span class="dv">32</span><span class="op">],</span> OFFSET tiempo     <span class="co">; entrada 8: 8*4 = 32 (desplazamiento)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">ES</span><span class="op">:[</span><span class="dv">34</span><span class="op">],</span> SEGMENT tiempo    <span class="co">;            32+2 = 34 (segmento)</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">ES</span><span class="op">:[</span><span class="dv">160</span><span class="op">],</span> OFFSET nuevoByte <span class="co">; entrada 40: 40*4 = 160</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">ES</span><span class="op">:[</span><span class="dv">162</span><span class="op">],</span> SEGMENT nuevoByte</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>     <span class="bu">STI</span>                                 <span class="co">; enable()</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>     <span class="cf">RET</span>                                 <span class="co">; no dedicada: vuelve al sistema</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>main ENDP</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>tiempo PROC <span class="op">FAR</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>     <span class="bu">INC</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">CS</span><span class="op">:[</span>tics<span class="op">]</span>             <span class="co">; tics++</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>     <span class="bu">CMP</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">CS</span><span class="op">:[</span>tics<span class="op">],</span> <span class="dv">20</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JLE</span>  finTiempo</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">CS</span><span class="op">:[</span>tics<span class="op">],</span> <span class="dv">20</span>         <span class="co">; saturar en 20 para que no desborde</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="fu">finTiempo:</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>     <span class="cf">IRET</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>tiempo ENDP</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>nuevoByte PROC <span class="op">FAR</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>     <span class="bu">PUSH</span> <span class="kw">AX</span>                             <span class="co">; salvar lo que se usa (no dedicada)</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>     <span class="bu">PUSH</span> <span class="kw">BX</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>     <span class="bu">PUSH</span> <span class="kw">DX</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">DX</span><span class="op">,</span> MENSAJE_ENTRADA</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>     <span class="bu">IN</span>   <span class="kw">AL</span><span class="op">,</span> <span class="kw">DX</span>                         <span class="co">; byte = IN(MENSAJE_ENTRADA)</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>     <span class="bu">CMP</span>  <span class="dt">BYTE</span> <span class="dt">PTR</span> <span class="kw">CS</span><span class="op">:[</span>bytesRecibidos<span class="op">],</span> <span class="dv">0</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JE</span>   guardar                        <span class="co">; primer byte del mensaje: se acepta</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>     <span class="bu">CMP</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">CS</span><span class="op">:[</span>tics<span class="op">],</span> <span class="dv">20</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JL</span>   guardar                        <span class="co">; llegó a tiempo</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="dt">BYTE</span> <span class="dt">PTR</span> <span class="kw">CS</span><span class="op">:[</span>bytesRecibidos<span class="op">],</span> <span class="dv">0</span> <span class="co">; tarde: se descarta todo</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JMP</span>  finNuevoByte</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="fu">guardar:</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>     <span class="bu">XOR</span>  <span class="kw">BX</span><span class="op">,</span> <span class="kw">BX</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">BL</span><span class="op">,</span> <span class="kw">CS</span><span class="op">:[</span>bytesRecibidos<span class="op">]</span>        <span class="co">; BX = índice</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">CS</span><span class="op">:[</span>mensaje <span class="op">+</span> <span class="kw">BX</span><span class="op">],</span> <span class="kw">AL</span>          <span class="co">; mensaje[bytesRecibidos] = byte</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>     <span class="bu">INC</span>  <span class="dt">BYTE</span> <span class="dt">PTR</span> <span class="kw">CS</span><span class="op">:[</span>bytesRecibidos<span class="op">]</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>     <span class="bu">CMP</span>  <span class="dt">BYTE</span> <span class="dt">PTR</span> <span class="kw">CS</span><span class="op">:[</span>bytesRecibidos<span class="op">],</span> <span class="dv">16</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JNE</span>  finNuevoByte</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="dt">BYTE</span> <span class="dt">PTR</span> <span class="kw">CS</span><span class="op">:[</span>bytesRecibidos<span class="op">],</span> <span class="dv">0</span> <span class="co">; mensaje completo: reiniciar</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>     <span class="bu">XOR</span>  <span class="kw">BX</span><span class="op">,</span> <span class="kw">BX</span>                         <span class="co">; i = 0</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">DX</span><span class="op">,</span> MENSAJE_SALIDA</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a><span class="fu">copiar:</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">AL</span><span class="op">,</span> <span class="kw">CS</span><span class="op">:[</span>mensaje <span class="op">+</span> <span class="kw">BX</span><span class="op">]</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>     <span class="bu">OUT</span>  <span class="kw">DX</span><span class="op">,</span> <span class="kw">AL</span>                         <span class="co">; OUT(MENSAJE_SALIDA + i, mensaje[i])</span></span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>     <span class="bu">INC</span>  <span class="kw">DX</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>     <span class="bu">INC</span>  <span class="kw">BX</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>     <span class="bu">CMP</span>  <span class="kw">BX</span><span class="op">,</span> <span class="dv">16</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JNE</span>  copiar</span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="fu">finNuevoByte:</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">CS</span><span class="op">:[</span>tics<span class="op">],</span> <span class="dv">0</span>          <span class="co">; el plazo se mide desde este byte</span></span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>     <span class="bu">POP</span>  <span class="kw">DX</span>                             <span class="co">; orden inverso a los PUSH</span></span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>     <span class="bu">POP</span>  <span class="kw">BX</span></span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a>     <span class="bu">POP</span>  <span class="kw">AX</span></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a>     <span class="cf">IRET</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>nuevoByte ENDP</span></code></pre></div>
+<p>Se probó en el emulador: 100 secuencias al azar de bytes y pulsos del timer (con demoras de 0, 1, 5, 19, 20, 21 y 25 ms), comparando los 16 <code>OUT</code> con lo que hace el código C. Todas coinciden.</p>
+<h3 id="errores-de-la-solución-oficial">Errores de la solución oficial</h3>
+<div class="ojo">
+<ul>
+<li><code>mensaje db 0 dup(16)</code> reserva <strong>un</strong> byte con valor 16; lo correcto es <code>16 DUP(0)</code>.</li>
+<li><code>IN AL, DX,</code> tiene una coma de más; <code>interupt</code> está mal escrito en el C.</li>
+<li>Usa etiquetas <code>else</code> y <code>for</code>, que en varios ensambladores son palabras reservadas o confunden con C. Mejor nombres como <code>guardar</code> y <code>copiar</code>.</li>
+<li>La lógica es correcta: es la misma que la de arriba.</li>
+</ul>
+</div>
+<h3 id="para-otros-problemas">Para otros problemas</h3>
+<ul>
+<li>El patrón “contador de tics que se reinicia con cada evento y se satura” resuelve casi todos los plazos (“si no llega nada en X ms…”).</li>
+<li>Compilar una rutina de interrupción es siempre igual: <code>PUSH</code> de lo que se usa, variables con <code>CS:</code>, <code>POP</code> en orden inverso e <code>IRET</code>.</li>
+<li>Entrada del vector = <strong>4 · número</strong>; primero desplazamiento, después segmento.</li>
+</ul>
+<h2 id="problema-2-árbol-binario-con-0-o-2-hijos-en-8086">Problema 2: árbol binario con 0 o 2 hijos, en 8086</h2>
+<div class="consigna">
+<p><strong>Problema 2</strong> (examen 11/02/2026)</p>
+<p>Se consideran árboles binarios con la característica de que cada nodo tiene exactamente 0 o 2 hijos. Considere la siguiente estructura de datos para definir estos árboles:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">short</span> num<span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    nodo<span class="op">*</span> der<span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    nodo<span class="op">*</span> izq<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> nodo<span class="op">;</span></span></code></pre></div>
+<p>Considere la siguiente función que verifica si un árbol binario (no nulo) cumple con la característica mencionada:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// PRECONDICIÓN: arb != NULL</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">char</span> cumpleDef<span class="op">(</span>nodo<span class="op">*</span> arb<span class="op">){</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>arb<span class="op">-&gt;</span>izq <span class="op">==</span> NULL <span class="op">&amp;&amp;</span> arb<span class="op">-&gt;</span>der <span class="op">==</span> NULL<span class="op">)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>arb<span class="op">-&gt;</span>izq <span class="op">!=</span> NULL <span class="op">&amp;&amp;</span> arb<span class="op">-&gt;</span>der <span class="op">!=</span> NULL<span class="op">)</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> cumpleDef<span class="op">(</span>arb<span class="op">-&gt;</span>izq<span class="op">)</span> <span class="op">&amp;&amp;</span> cumpleDef<span class="op">(</span>arb<span class="op">-&gt;</span>der<span class="op">);</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Se pide: a) Compilar la función cumpleDef en 8086, sabiendo que todos los punteros se representan como desplazamientos con respecto a ES. Los parámetros y resultado se pasan por stack. Un ejemplo de llamada a la función es la siguiente:</p>
+<pre><code>PUSH AX     ; arb
+CALL cumpleDef
+POP CX      ; resultado</code></pre>
+<ol start="2" type="a">
+<li>Calcule el máximo consumo de stack de todos los posibles árboles que cumplen la definición con N nodos (N &gt; 0).</li>
+</ol>
+</div>
+<h3 id="qué-hay-que-saber-1">Qué hay que saber</h3>
+<ul>
+<li><strong>Receta C</strong> (compilar con stack).</li>
+<li>El <code>&amp;&amp;</code> de C es <strong>de corto circuito</strong>: si <code>cumpleDef(izq)</code> da falso, <code>cumpleDef(der)</code> no se llama. El código 8086 tiene que respetarlo.</li>
+<li>En una función recursiva, cada llamado tiene su propio marco (su BP) y los registros que salva quedan apilados.</li>
+</ul>
+<h3 id="paso-a-paso-parte-a">Paso a paso (parte a)</h3>
+<p><strong>Paso 1. Mapa del struct.</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Desplazamiento</th>
+<th>Campo</th>
+<th>Tamaño</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>+0</td>
+<td><code>num</code></td>
+<td>2 bytes (short)</td>
+</tr>
+<tr class="even">
+<td>+2</td>
+<td><code>der</code></td>
+<td>2 bytes (puntero)</td>
+</tr>
+<tr class="odd">
+<td>+4</td>
+<td><code>izq</code></td>
+<td>2 bytes (puntero)</td>
+</tr>
+</tbody>
+</table>
+<p>Con BX = arb: <code>arb-&gt;der</code> es <code>ES:[BX+2]</code> y <code>arb-&gt;izq</code> es <code>ES:[BX+4]</code>.</p>
+<p><strong>Paso 2. Marco.</strong> El llamador hace <code>PUSH arb</code> y <code>CALL</code>. Después de <code>PUSH BP</code> y <code>MOV BP, SP</code>: [BP+2] es el IP de retorno y <strong>[BP+4] es arb</strong>. Ahí mismo se deja el resultado, y el llamador lo saca con <code>POP</code>.</p>
+<p><strong>Paso 3. Registros.</strong> BX guarda el nodo y <strong>tiene que sobrevivir</strong> al primer llamado recursivo, porque después se usa <code>ES:[BX+2]</code>. Como cada llamado hace <code>PUSH BX</code>…<code>POP BX</code>, al volver BX tiene el valor de antes. AX lleva el resultado (no se preserva, porque el resultado vuelve en AL por el stack).</p>
+<p><strong>Paso 4. Los tres casos.</strong> 1. Hoja (izq y der NULL): resultado 1. Un truco: <code>izq OR der</code> es 0 solo si los dos son 0. 2. Un solo hijo: resultado 0. 3. Dos hijos: llamar con izq; si dio 0, terminar con 0 (corto circuito); si no, llamar con der y devolver lo que dé.</p>
+<h3 id="solución-completa-parte-a-1">Solución completa (parte a)</h3>
+<div class="sourceCode" id="cb6"><pre class="sourceCode asm"><code class="sourceCode fasm"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cumpleDef:</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>     <span class="bu">PUSH</span> <span class="kw">BP</span>                     <span class="co">; marco: BP apunta a la base de este llamado</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">BP</span><span class="op">,</span> <span class="kw">SP</span>                 <span class="co">; [BP+2] = IP de retorno, [BP+4] = arb</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>     <span class="bu">PUSH</span> <span class="kw">BX</span>                     <span class="co">; BX se usa para recorrer el nodo</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">BX</span><span class="op">,</span> <span class="op">[</span><span class="kw">BP</span><span class="op">+</span><span class="dv">4</span><span class="op">]</span>             <span class="co">; BX = arb (desplazamiento respecto de ES)</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">AX</span><span class="op">,</span> <span class="kw">ES</span><span class="op">:[</span><span class="kw">BX</span><span class="op">+</span><span class="dv">4</span><span class="op">]</span>          <span class="co">; AX = arb-&gt;izq</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>     <span class="bu">OR</span>   <span class="kw">AX</span><span class="op">,</span> <span class="kw">ES</span><span class="op">:[</span><span class="kw">BX</span><span class="op">+</span><span class="dv">2</span><span class="op">]</span>          <span class="co">; AX = izq | der (0 solo si los dos son NULL)</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JNZ</span>  tieneHijos</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">AL</span><span class="op">,</span> <span class="dv">1</span>                  <span class="co">; hoja: return true</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JMP</span>  fin</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="fu">tieneHijos:</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>     <span class="bu">CMP</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">ES</span><span class="op">:[</span><span class="kw">BX</span><span class="op">+</span><span class="dv">4</span><span class="op">],</span> <span class="dv">0</span>  <span class="co">; izq == NULL ?</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JE</span>   noCumple               <span class="co">; un solo hijo -&gt; false</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>     <span class="bu">CMP</span>  <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">ES</span><span class="op">:[</span><span class="kw">BX</span><span class="op">+</span><span class="dv">2</span><span class="op">],</span> <span class="dv">0</span>  <span class="co">; der == NULL ?</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JE</span>   noCumple</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>     <span class="bu">PUSH</span> <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">ES</span><span class="op">:[</span><span class="kw">BX</span><span class="op">+</span><span class="dv">4</span><span class="op">]</span>     <span class="co">; parámetro: arb-&gt;izq</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>     <span class="cf">CALL</span> cumpleDef</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>     <span class="bu">POP</span>  <span class="kw">AX</span>                     <span class="co">; AL = cumpleDef(izq)</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>     <span class="bu">CMP</span>  <span class="kw">AL</span><span class="op">,</span> <span class="dv">0</span></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JE</span>   fin                    <span class="co">; corto circuito de &amp;&amp;: si izq falla, false</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>     <span class="bu">PUSH</span> <span class="dt">WORD</span> <span class="dt">PTR</span> <span class="kw">ES</span><span class="op">:[</span><span class="kw">BX</span><span class="op">+</span><span class="dv">2</span><span class="op">]</span>     <span class="co">; parámetro: arb-&gt;der</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>     <span class="cf">CALL</span> cumpleDef</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>     <span class="bu">POP</span>  <span class="kw">AX</span>                     <span class="co">; AL = cumpleDef(der) es el resultado</span></span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>     <span class="cf">JMP</span>  fin</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a><span class="fu">noCumple:</span></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="kw">AL</span><span class="op">,</span> <span class="dv">0</span>                  <span class="co">; return false</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="fu">fin:</span></span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>     <span class="bu">MOV</span>  <span class="op">[</span><span class="kw">BP</span><span class="op">+</span><span class="dv">4</span><span class="op">],</span> <span class="kw">AX</span>             <span class="co">; el resultado reemplaza al parámetro</span></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>     <span class="bu">POP</span>  <span class="kw">BX</span></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>     <span class="bu">POP</span>  <span class="kw">BP</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>     <span class="cf">RET</span>                         <span class="co">; el llamador hace POP del resultado</span></span></code></pre></div>
+<p>Se probó en el emulador con 300 árboles al azar (con nodos de un solo hijo en distintos niveles): el resultado coincide siempre con el de la función C, y SP y BX quedan como estaban.</p>
+<h3 id="paso-a-paso-parte-b-consumo-de-stack">Paso a paso (parte b): consumo de stack</h3>
+<p><strong>Paso 5. Bytes por llamado.</strong> Cada llamado apila: el parámetro (2 bytes, lo apila el llamador), el IP de retorno (2), BP (2) y BX (2). Total: <strong>8 bytes</strong>, tanto en una hoja como en un nodo interno.</p>
+<p><strong>Paso 6. Cuántos llamados anidados como máximo.</strong> Un árbol con 0 o 2 hijos por nodo tiene una cantidad <strong>impar</strong> de nodos: N = 2M + 1, con M nodos internos y M + 1 hojas. La profundidad de llamados es la <strong>altura</strong> del árbol (en niveles). La altura máxima se da con un árbol “peine”: cada nodo interno tiene una hoja de un lado y el resto del árbol del otro. Ese árbol tiene M + 1 niveles.</p>
+<pre><code>        o            nivel 1
+       / \
+      o   h          nivel 2
+     / \
+    o   h            nivel 3
+   / \
+  h   h              nivel M+1   (con N = 2M+1 nodos)</code></pre>
+<p>En cada nivel hay como máximo un llamado activo a la vez (cuando se baja por un hijo, el llamado del padre sigue apilado; al terminar ese hijo se libera su marco antes de llamar al otro). Por eso el máximo es (M + 1) llamados anidados.</p>
+<p><strong>Paso 7. Fórmula.</strong> Consumo máximo = 8 · (M + 1) = 8 · ((N − 1)/2 + 1) = <strong>4 · (N + 1) bytes</strong>.</p>
+<p>Comprobación en el emulador, midiendo el SP mínimo con árboles “peine”:</p>
+<table>
+<thead>
+<tr class="header">
+<th>N</th>
+<th>1</th>
+<th>3</th>
+<th>5</th>
+<th>7</th>
+<th>9</th>
+<th>11</th>
+<th>13</th>
+<th>15</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bytes medidos</td>
+<td>8</td>
+<td>16</td>
+<td>24</td>
+<td>32</td>
+<td>40</td>
+<td>48</td>
+<td>56</td>
+<td>64</td>
+</tr>
+<tr class="even">
+<td>4 · (N + 1)</td>
+<td>8</td>
+<td>16</td>
+<td>24</td>
+<td>32</td>
+<td>40</td>
+<td>48</td>
+<td>56</td>
+<td>64</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sobre-la-solución-oficial">Sobre la solución oficial</h3>
+<p>La solución oficial es correcta: se ejecutó en el emulador con las mismas 300 pruebas y da los mismos resultados. Dos detalles de escritura: usa <code>FIN</code> y <code>fin</code> como si fueran la misma etiqueta (vale solo en ensambladores que no distinguen mayúsculas), y en <code>PUSH ES:[BX + 4]</code> conviene escribir <code>WORD PTR</code>.</p>
+<h3 id="para-otros-problemas-1">Para otros problemas</h3>
+<ul>
+<li>Consumo de stack de una recursión = (bytes por llamado) × (profundidad máxima). Para la profundidad, buscar el caso de entrada que hace la recursión más <strong>profunda</strong>, no la que hace más llamados en total.</li>
+<li>Resultado por stack: escribirlo en <code>[BP+4]</code> antes de los <code>POP</code>.</li>
+<li>Respetar el corto circuito de <code>&amp;&amp;</code> y <code>||</code> con un salto al final apenas se conoce el resultado.</li>
+</ul>

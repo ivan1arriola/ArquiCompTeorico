@@ -7,7 +7,7 @@ Versión revisada (15/12/2026) de la guía de E/S e interrupciones subida por Iv
 
 ## Libro HTML interactivo (GitHub Pages)
 
-`web/` arma `docs/es-interrupciones/index.html` (autocontenido, sin dependencias externas): partes I a X desde cero, con simulador de pila del 8086 paso a paso (PUSH/POP, CALL/RET, PUSHF/CLI/POPF, instalación del vector, interrupción completa con IRET y los errores RET/RETF), calculadoras de frecuencia, tics, vector, bits y máscaras, y el OR cableado por flanco.
+`web/` arma `sitio/paginas/es-interrupciones/index.html` (autocontenido, sin dependencias externas): partes I a X desde cero, con simulador de pila del 8086 paso a paso (PUSH/POP, CALL/RET, PUSHF/CLI/POPF, instalación del vector, interrupción completa con IRET y los errores RET/RETF), calculadoras de frecuencia, tics, vector, bits y máscaras, y el OR cableado por flanco.
 
     python3 Material_Estudio_Guias/Entrada_Salida/web/build.py
 

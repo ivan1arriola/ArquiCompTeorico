@@ -219,7 +219,7 @@ def build_site(
 
     if not (site_dir / "index.html").is_file():
         raise FileNotFoundError(site_dir / "index.html")
-    for static_name in ("index.html", "manifest.webmanifest", "service-worker.js", "assets"):
+    for static_name in ("index.html", "manifest.webmanifest", "service-worker.js", "assets", "paginas"):
         source = site_dir / static_name
         if source.is_dir():
             shutil.copytree(source, output / static_name, dirs_exist_ok=True)
@@ -231,7 +231,7 @@ def build_site(
     for path in (output / "assets").rglob("*"):
         if path.is_file():
             precache.append("./" + path.relative_to(output).as_posix())
-    for folder in (output / "data", output / "content"):
+    for folder in (output / "data", output / "content", output / "paginas"):
         for path in folder.rglob("*"):
             if path.is_file() and path.suffix in {".json", ".html"}:
                 precache.append("./" + path.relative_to(output).as_posix())

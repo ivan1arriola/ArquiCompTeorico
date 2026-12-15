@@ -21,6 +21,8 @@ export function renderHome({ chapters, questions, problems, progress }) {
         <a class="feature-card" href="#/tarjetas"><span class="feature-index">02</span><h3>Tarjetas</h3><p>Practicá las preguntas teóricas y registrá qué sabés y qué debés repasar.</p><span class="feature-link">Practicar preguntas →</span></a>
         <a class="feature-card" href="#/ejercicios"><span class="feature-index">03</span><h3>Ejercicios</h3><p>Volvé sobre los seis problemas resueltos de los últimos exámenes.</p><span class="feature-link">Ver problemas →</span></a>
         <a class="feature-card" href="#/simulador"><span class="feature-index">04</span><h3>Simulador</h3><p>Experimentá con dos controladores que comparten la línea INT.</p><span class="feature-link">Abrir simulador →</span></a>
+        <a class="feature-card" href="./paginas/es-interrupciones/"><span class="feature-index">05</span><h3>Guía de E/S e interrupciones</h3><p>Libro interactivo desde cero: simulador de pila del 8086, 8259, calculadoras y ejercicios de prácticos y exámenes.</p><span class="feature-link">Abrir la guía →</span></a>
+        <a class="feature-card" href="./paginas/espumita/"><span class="feature-index">06</span><h3>Lavarropas Espumita</h3><p>Segundo parcial 2026, problema 2: letra original y animación del ejercicio de principio a fin.</p><span class="feature-link">Ver el ejercicio →</span></a>
       </div>
     </section>
     <section class="notice notice-muted"><strong>Sobre el estado del libro.</strong> Algunas extracciones todavía tienen cotejo pendiente con los PDF originales. Esos avisos se conservan en cada capítulo y no deben interpretarse como una validación completa.</section>

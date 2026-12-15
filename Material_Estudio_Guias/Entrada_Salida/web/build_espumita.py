@@ -1,10 +1,10 @@
-# Página del problema "Espumita" (segundo parcial 25/11/2026, problema 2) -> docs/espumita/index.html
+# Página del problema "Espumita" (segundo parcial 25/11/2026, problema 2) -> sitio/paginas/espumita/index.html
 import base64, html, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUIA = os.path.dirname(HERE)
 REPO = os.path.dirname(os.path.dirname(GUIA))
-OUT = os.path.join(REPO, 'docs', 'espumita')
+OUT = os.path.join(REPO, 'sitio', 'paginas', 'espumita')
 
 src = open(os.path.join(GUIA, 'gen.py')).read().split('# ---------------- contenido')[0]
 src = src.replace("exec(open(os.path.join(HERE, 'css_part.py')).read())", "exec(open(os.path.join(GUIA, 'css_part.py')).read())")
@@ -295,7 +295,7 @@ js = open(os.path.join(HERE, 'app.js')).read()
 espjs = open(os.path.join(HERE, 'esp.js')).read()
 doc = '''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El lavarropas Espumita · problema 2 del parcial 25/11/2026</title><style>%s</style></head>
-<body><button id="menu" aria-label="Índice">☰ Índice</button>%s<main>%s</main><script>%s</script><script>%s</script></body></html>''' % (css, ''.join(toc), body, js, espjs)
+<body><a class="sitelink" href="../../">← Inicio del sitio</a><button id="menu" aria-label="Índice">☰ Índice</button>%s<main>%s</main><script>%s</script><script>%s</script></body></html>''' % (css, ''.join(toc), body, js, espjs)
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'index.html'), 'w').write(doc)
 print('ok', len(doc), 'secciones', sum(1 for l, _, _ in TOC if l == 1))
