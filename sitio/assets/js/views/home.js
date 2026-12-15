@@ -24,6 +24,7 @@ export function renderHome({ chapters, questions, problems, progress }) {
         <a class="feature-card" href="./paginas/es-interrupciones/"><span class="feature-index">05</span><h3>Guía de E/S e interrupciones</h3><p>Libro interactivo desde cero: simulador de pila del 8086, 8259, calculadoras y ejercicios de prácticos y exámenes.</p><span class="feature-link">Abrir la guía →</span></a>
         <a class="feature-card" href="./paginas/espumita/"><span class="feature-index">06</span><h3>Lavarropas Espumita</h3><p>Segundo parcial 2026, problema 2: letra original y animación del ejercicio de principio a fin.</p><span class="feature-link">Ver el ejercicio →</span></a>
         <a class="feature-card" href="./paginas/hamming/"><span class="feature-index">07</span><h3>Hamming (7,4)</h3><p>Codificar y decodificar paso a paso, con calculadora y ejemplos de exámenes.</p><span class="feature-link">Practicar →</span></a>
+        <a class="feature-card" href="./paginas/punto-flotante/"><span class="feature-index">08</span><h3>Punto flotante IEEE 754</h3><p>Capítulo completo: algoritmos del curso, todas las preguntas del banco resueltas y calculadoras paso a paso.</p><span class="feature-link">Estudiar →</span></a>
       </div>
     </section>
     <section class="notice notice-muted"><strong>Sobre el estado del libro.</strong> Algunas extracciones todavía tienen cotejo pendiente con los PDF originales. Esos avisos se conservan en cada capítulo y no deben interpretarse como una validación completa.</section>
