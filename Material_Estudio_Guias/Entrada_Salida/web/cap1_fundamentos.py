@@ -19,16 +19,24 @@ parte('I', 'Fundamentos desde cero', 'Qué es una computadora, cómo se represen
 
 # ---------- 2 ----------
 cap(2, 'Qué es una computadora y cómo ejecuta un programa')
-raw(svg_bus())
-raw(table(['Componente', 'Qué es', 'Ejemplo'], [
-    ['<b>CPU</b> (unidad central de proceso)', 'Circuito que lee instrucciones de la memoria y las ejecuta una por una. Tiene registros: casilleros internos muy rápidos.', 'Intel 8086'],
-    ['<b>Memoria</b>', 'Gran arreglo de bytes numerados (direcciones). Guarda el programa y los datos.', '1 MB en el 8086 (direcciones 00000h a FFFFFh)'],
-    ['<b>Periférico</b>', 'Aparato que conecta la computadora con el mundo.', 'teclado, motor, sensor, display'],
-    ['<b>Controlador de E/S</b>', 'Electrónica que maneja el periférico y le ofrece a la CPU unos pocos registros para leer y escribir.', 'controlador del teclado'],
-    ['<b>Bus</b>', 'Conjunto de cables que une todo: direcciones, datos y control.', '—'],
-    ['<b>Instrucción</b>', 'Orden elemental codificada en bytes.', '<code>MOV AX, 5</code>'],
-    ['<b>Programa</b>', 'Secuencia de instrucciones guardada en memoria.', '—'],
-]))
+p('Una computadora es un grupo de piezas conectadas por cables compartidos, los <b>buses</b>. Cada vez que la CPU quiere leer o escribir algo, usa <b>los tres buses a la vez</b>: dirección (a quién), datos (qué) y control (qué operación). Probalo con los tres casos de abajo.')
+widget('bus')
+h3('Qué viaja por cada bus')
+raw(table(['Bus', 'Qué lleva', 'Quién lo maneja', 'Ejemplo'], [
+    ['<b>Direcciones</b>', 'El número del casillero de memoria o del puerto de E/S con el que se quiere hablar.', 'La CPU (una sola dirección)', '<code>00100h</code>, o el puerto <code>60h</code>'],
+    ['<b>Datos</b>', 'El valor que se lee o se escribe.', 'Quien tiene el dato: la memoria o el controlador al leer, la CPU al escribir', 'el byte <code>B8h</code> de una instrucción'],
+    ['<b>Control</b>', 'Señales sueltas que aclaran qué se hace: leer o escribir, memoria o E/S, además del reloj y los pedidos de interrupción.', 'La CPU manda las órdenes; el controlador manda el pedido de interrupción', '<code>MEMR</code> (leer memoria), <code>IOW</code> (escribir E/S)'],
+], 'small'))
+h3('Las piezas')
+raw(table(['Pieza', 'Para qué sirve', 'Cómo imaginarla', 'Ejemplo'], [
+    ['<b>CPU</b>', 'Lee instrucciones de la memoria y las ejecuta una por una. Tiene registros: casilleros internos muy rápidos.', 'El empleado que hace el trabajo', 'Intel 8086'],
+    ['<b>Memoria</b>', 'Guarda el programa y los datos. Cada byte tiene un número, su dirección.', 'Un archivero con casilleros numerados', '1 MB en el 8086: de 00000h a FFFFFh'],
+    ['<b>Controlador de E/S</b>', 'Maneja el periférico y le muestra a la CPU unos pocos registros para leer y escribir.', 'La ventanilla: la CPU habla con ella y no con el aparato', 'controlador del teclado'],
+    ['<b>Periférico</b>', 'El aparato que conecta la computadora con el mundo.', 'El mundo de afuera', 'teclado, motor, sensor, display'],
+    ['<b>Instrucción</b>', 'Una orden elemental codificada en bytes.', 'Un paso de una receta', '<code>MOV AX, 5</code>'],
+    ['<b>Programa</b>', 'Una secuencia de instrucciones guardada en memoria.', 'La receta completa', '—'],
+], 'small'))
+raw(box('note', 'Importante', '<p>El periférico no está conectado a los buses: cuelga de su controlador. La CPU nunca le habla directo; escribe y lee los registros del controlador.</p>'))
 h3('El ciclo de instrucción')
 raw(table(['Etapa (Nota 16 la llama así)', 'Qué hace la CPU'], [
     ['fetch', 'Lee de memoria la instrucción que está en la dirección CS:IP.'],

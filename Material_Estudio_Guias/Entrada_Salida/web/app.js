@@ -513,7 +513,54 @@ function ivtW(box) {
   draw();
 }
 
-const W = { ivt: ivtW, pic: picW, stack: stackSim, freq: freqW, tics: ticW, vector: vecW, bits: bitsW, num: numW, seg: segW, mask: maskW, ciclo: cicloW, orc: orW };
+
+// ====================== Buses: quién habla con quién ======================
+const BUSES = [
+  { t: 'La CPU lee una instrucción de la memoria', st: [
+    { bus: 0, from: 0, to: 1, val: '00100h', cap: '<b>Dirección.</b> La CPU escribe en el bus de direcciones el número del casillero que quiere leer (la instrucción que apunta CS:IP). Todos los componentes lo ven, pero solo contesta el dueño de esa dirección.' },
+    { bus: 2, from: 0, to: 1, val: 'MEMR', cap: '<b>Control.</b> Con la señal de lectura de memoria (MEMR) la CPU avisa que es una lectura y que es de <b>memoria</b>, no de un periférico.' },
+    { bus: 1, from: 1, to: 0, val: 'B8h', cap: '<b>Dato.</b> La memoria pone el contenido del casillero en el bus de datos y la CPU lo toma. Ahora la CPU tiene el primer byte de <code>MOV AX, 5</code>.' }] },
+  { t: 'La CPU lee un dato del teclado (instrucción IN)', st: [
+    { bus: 0, from: 0, to: 2, val: '60h', cap: '<b>Dirección.</b> Es un número de <b>puerto</b> (el registro Datos Entrada del controlador del teclado), no un casillero de memoria.' },
+    { bus: 2, from: 0, to: 2, val: 'IOR', cap: '<b>Control.</b> La señal de lectura de E/S (IOR) hace que conteste el controlador y no la memoria, aunque el número sea el mismo.' },
+    { bus: 1, from: 2, to: 0, val: '1Eh', cap: '<b>Dato.</b> El controlador pone el código de la tecla en el bus de datos. Esto es lo que guarda <code>in(0x60)</code> en AL.' }] },
+  { t: 'La CPU escribe en un periférico (instrucción OUT)', st: [
+    { bus: 0, from: 0, to: 2, val: '123h', cap: '<b>Dirección.</b> Número de puerto del registro del periférico (por ejemplo el de una bomba o un motor).' },
+    { bus: 1, from: 0, to: 2, val: '04h', cap: '<b>Dato.</b> Ahora el que habla es la CPU: pone en el bus de datos el valor que quiere escribir (acá, el bit 2 en 1).' },
+    { bus: 2, from: 0, to: 2, val: 'IOW', cap: '<b>Control.</b> La señal de escritura de E/S (IOW) le dice al controlador que tome el dato. Recién ahí el periférico actúa.' }] }
+];
+function busW(box) {
+  let ci = 0, k = 0;
+  const CX = [70, 240, 420, 585], Y = [150, 195, 240], NM = ['bus de direcciones', 'bus de datos', 'bus de control'], CL = ['#8e6fb8', '#3f9a5a', '#c49a45'], EJE = ['la CPU manda', 'va en ambos sentidos', 'la CPU manda'];
+  box.innerHTML = '<div class="simt">▶ Quién habla con quién: los tres buses en acción</div><div class="flds"><div class="fld"><small>Elegí qué hace la CPU</small><span class="bs"></span></div></div><div class="bwrap"><svg viewBox="0 0 650 290" class="busfig"></svg><ol class="bsteps"></ol></div><div class="desc"></div><div class="ctl"><button data-a="r">⏮ inicio</button><button data-a="b">◀ atrás</button><button data-a="n">paso ▶</button><button data-a="e">⏭ todo</button><span class="cnt"></span></div>';
+  const bs = $('.bs', box); BUSES.forEach((c, i) => { const b = document.createElement('button'); b.textContent = ['Leer instrucción', 'IN (teclado)', 'OUT (periférico)'][i]; b.dataset.c = i; bs.appendChild(b); });
+  function draw() {
+    const S = BUSES[ci].st; k = Math.max(0, Math.min(S.length, k)); const cur = k > 0 ? S[k - 1] : null;
+    let g = '<defs><marker id="bar" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#1f3558"/></marker></defs>';
+    const box_ = (i, nm, x, w, c) => '<rect x="' + x + '" y="20" width="' + w + '" height="58" rx="9" fill="' + c + '" ' + (cur && (cur.to === i || cur.from === i) ? 'stroke="#ffb020" stroke-width="4"' : '') + '/><text x="' + (x + w / 2) + '" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">' + nm + '</text>';
+    g += box_(0, 'CPU', 20, 100, '#3b6ea5') + box_(1, 'Memoria', 190, 100, '#2a8a7f') + box_(2, 'Controlador E/S', 360, 120, '#c8682a') + '<rect x="535" y="20" width="100" height="58" rx="9" fill="#777"/><text x="585" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Periférico</text><line x1="480" y1="49" x2="535" y2="49" stroke="#333" stroke-width="2.5"/>';
+    for (let b = 0; b < 3; b++) { const on = cur && cur.bus === b; g += '<line x1="25" y1="' + Y[b] + '" x2="625" y2="' + Y[b] + '" stroke="' + CL[b] + '" stroke-width="' + (on ? 10 : 6) + '" opacity="' + (cur && !on ? .35 : 1) + '"/><text x="84" y="' + (Y[b] - 9) + '" font-size="12" font-weight="700" fill="#223">' + NM[b] + '</text>'; }
+    [0, 1, 2].forEach(i => { g += '<line x1="' + CX[i] + '" y1="78" x2="' + CX[i] + '" y2="240" stroke="#333" stroke-width="2.5"/>'; for (let b = 0; b < 3; b++) g += '<circle cx="' + CX[i] + '" cy="' + Y[b] + '" r="5" fill="#1f3558"/>'; });
+    if (cur) {
+      const y = Y[cur.bus] + 24 * 0, x1 = CX[cur.from], x2 = CX[cur.to];
+      g += '<line x1="' + x1 + '" y1="' + (Y[cur.bus] + 17) + '" x2="' + x2 + '" y2="' + (Y[cur.bus] + 17) + '" stroke="#1f3558" stroke-width="3" marker-end="url(#bar)"/>';
+      const mx = (x1 + x2) / 2; g += '<rect x="' + (mx - 34) + '" y="' + (Y[cur.bus] + 21) + '" width="68" height="24" rx="6" fill="#1f3558" class="pk"/><text x="' + mx + '" y="' + (Y[cur.bus] + 38) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">' + cur.val + '</text>';
+    }
+    $('.busfig', box).innerHTML = g;
+    $('.bsteps', box).innerHTML = S.map((s, i) => '<li class="' + (i === k - 1 ? 'cur' : i < k ? 'done' : '') + '">' + NM[s.bus].replace('bus de ', '') + ': <b>' + s.val + '</b></li>').join('');
+    $('.desc', box).innerHTML = cur ? '<b>Paso ' + k + ' de ' + S.length + '.</b> ' + cur.cap : '<b>' + BUSES[ci].t + '.</b> Siempre son tres cosas: una <b>dirección</b> (a quién), un <b>dato</b> (qué) y una señal de <b>control</b> (qué tipo de operación). Tocá «paso ▶».';
+    $('.cnt', box).textContent = 'paso ' + k + ' de ' + S.length;
+    bs.querySelectorAll('button').forEach(b => b.classList.toggle('sel', +b.dataset.c === ci));
+  }
+  box.addEventListener('click', e => {
+    const d = e.target.dataset; if (d.c !== undefined) { ci = +d.c; k = 0; draw(); return; }
+    const N = BUSES[ci].st.length; if (d.a === 'r') k = 0; else if (d.a === 'b') k--; else if (d.a === 'n') k++; else if (d.a === 'e') k = N; else return; draw();
+  });
+  autoplay(box, () => k, v => { k = v; }, 99, () => draw(), 1900);
+  draw();
+}
+
+const W = { bus: busW, ivt: ivtW, pic: picW, stack: stackSim, freq: freqW, tics: ticW, vector: vecW, bits: bitsW, num: numW, seg: segW, mask: maskW, ciclo: cicloW, orc: orW };
 document.querySelectorAll('.widget').forEach((b, i) => { try { (W[b.dataset.w] || (() => {}))(b); } catch (err) { b.innerHTML = '<p class="bad">Error en la visualización: ' + err + '</p>'; } });
 
 // índice
