@@ -105,43 +105,69 @@ practica([('AX = ABCDh. ¿Cuánto valen AH y AL? ¿Y AX después de MOV AH, 0?',
 
 # ---------- 5 ----------
 cap(5, 'Las instrucciones de ensamblador que vamos a usar')
-p('Formato general: <code>OPERACIÓN destino, fuente</code>. El resultado queda en el destino. Los operandos pueden ser un registro (<code>AX</code>), un inmediato (<code>5</code>, <code>24h</code>) o memoria (<code>[BX]</code>, <code>ES:[0024h]</code>). <b>Nunca</b> se permiten dos operandos de memoria en la misma instrucción, ni un inmediato como destino.')
-raw(table(['Instrucción', 'Qué hace', 'Operandos admitidos', 'Banderas', 'Ejemplo: antes → después'], [
-    ['<code>MOV d, f</code>', 'd = f (copia)', 'reg/mem ← reg/mem/inm (no mem←mem). A un registro de segmento solo desde reg o mem; no <code>MOV ES, 0</code>', 'ninguna', 'AX=?, <code>MOV AX, 5</code> → AX=0005h'],
-    ['<code>XOR d, f</code>', 'd = d XOR f bit a bit', 'reg/mem, reg/mem/inm', 'ZF, SF, PF; CF=0, OF=0', 'AX=1234h, <code>XOR AX, AX</code> → AX=0, ZF=1'],
-    ['<code>AND d, f</code>', 'd = d AND f', 'ídem', 'ídem', 'AL=36h, <code>AND AL, 0Fh</code> → AL=06h'],
-    ['<code>OR d, f</code>', 'd = d OR f', 'ídem', 'ídem', 'AL=04h, <code>OR AL, 10h</code> → AL=14h'],
-    ['<code>NOT d</code>', 'invierte todos los bits', 'reg/mem', 'ninguna', 'AL=0Fh → F0h'],
-    ['<code>ADD d, f</code>', 'd = d + f', 'reg/mem, reg/mem/inm', 'CF, ZF, SF, OF, PF, AF', 'AL=FFh, <code>ADD AL, 1</code> → AL=00h, CF=1, ZF=1'],
-    ['<code>SUB d, f</code>', 'd = d − f', 'ídem', 'ídem (CF = "pidió prestado")', 'AL=3, <code>SUB AL, 5</code> → AL=FEh, CF=1, SF=1'],
-    ['<code>INC d</code> / <code>DEC d</code>', 'd = d ± 1', 'reg/mem', 'como ADD/SUB pero <b>no tocan CF</b>', 'CX=0, <code>DEC CX</code> → FFFFh'],
-    ['<code>CMP a, b</code>', 'calcula a − b y <b>descarta</b> el resultado', 'como SUB', 'como SUB', 'AX=5, <code>CMP AX, 5</code> → ZF=1, AX sigue en 5'],
-    ['<code>TEST a, b</code>', 'calcula a AND b y lo descarta', 'como AND', 'como AND', 'AL=14h, <code>TEST AL, 01h</code> → ZF=1 (bit 0 en 0)'],
-    ['<code>JMP etiq</code>', 'IP = etiq (salto incondicional)', 'etiqueta', 'ninguna', '—'],
-    ['<code>CALL etiq</code>', 'apila IP de retorno; IP = etiq', 'etiqueta (cercano)', 'ninguna', 'SP baja 2'],
-    ['<code>RET</code>', 'IP = POP', '—', 'ninguna', 'SP sube 2'],
-    ['<code>PUSH r</code>', 'SP = SP − 2; [SS:SP] = r', 'registro o memoria de 16 bits (no AL)', 'ninguna', 'cap. 8'],
-    ['<code>POP r</code>', 'r = [SS:SP]; SP = SP + 2', 'ídem (no CS)', 'ninguna', 'cap. 8'],
-    ['<code>PUSHF</code> / <code>POPF</code>', 'apila / desapila FLAGS', '—', 'POPF las cambia todas', 'cap. 32'],
-    ['<code>CLI</code> / <code>STI</code>', 'IF = 0 / IF = 1', '—', 'solo IF', 'cap. 31'],
-    ['<code>IN AL, DX</code>', 'AL = byte del puerto DX', 'AL o AX; puerto en DX o inmediato ≤ FFh', 'ninguna', 'cap. 23'],
-    ['<code>OUT DX, AL</code>', 'puerto DX = AL', 'ídem', 'ninguna', 'cap. 23'],
-    ['<code>IRET</code>', 'IP = POP, CS = POP, FLAGS = POP', '—', 'todas (las restaura)', 'cap. 40'],
-], 'small'))
-h3('Saltos condicionales: con y sin signo')
-raw(table(['Salto', 'Salta si…', 'Bandera que mira', 'Uso'], [
-    ['<code>JE</code> = <code>JZ</code>', 'igual / resultado cero', 'ZF = 1', 'después de CMP: iguales; después de TEST: bit en 0'],
-    ['<code>JNE</code> = <code>JNZ</code>', 'distinto / no cero', 'ZF = 0', ''],
-    ['<code>JA</code> (above)', 'mayor, <b>sin signo</b>', 'CF = 0 y ZF = 0', 'contadores, puertos, tics'],
-    ['<code>JAE</code>', 'mayor o igual, sin signo', 'CF = 0', ''],
-    ['<code>JB</code> (below)', 'menor, sin signo', 'CF = 1', ''],
-    ['<code>JBE</code>', 'menor o igual, sin signo', 'CF = 1 o ZF = 1', ''],
-    ['<code>JG</code> (greater)', 'mayor, <b>con signo</b>', 'ZF = 0 y SF = OF', 'números que pueden ser negativos'],
-    ['<code>JL</code> (less)', 'menor, con signo', 'SF ≠ OF', ''],
-], 'small'))
-ej('Con AL = 0F0h (240 sin signo, −16 con signo), <code>CMP AL, 10h</code>. ¿Salta <code>JA</code>? ¿Y <code>JG</code>?',
-   '240 − 16 = 224 sin préstamo: CF = 0, ZF = 0 → <b>JA salta</b> (240 &gt; 16). Con signo es −16 − 16 = −32: SF = 1, OF = 0 → SF ≠ OF → <b>JG no salta</b> (−16 no es mayor que 16). Los mismos bits, dos respuestas: elegí el salto según el tipo de la variable en C.')
+p('Una instrucción tiene la forma <code>NOMBRE destino, fuente</code>. El resultado queda en el <b>destino</b> y la <b>fuente</b> no cambia. Un <b>operando</b> puede ser: un <b>registro</b> (<code>AX</code>, <code>AL</code>), un <b>inmediato</b>, o sea un número escrito en la instrucción (<code>5</code>, <code>24h</code>), o una posición de <b>memoria</b> entre corchetes (<code>[BX]</code>, <code>ES:[0024h]</code>). Las tablas siguientes tienen siempre las mismas columnas: nombre, operadores permitidos, qué hace, un ejemplo válido con valores antes y después, y banderas afectadas (las banderas se explican en el cap. 6).')
+raw(box('key', 'Tres reglas que valen para casi todas', '<ul><li><b>Los dos operandos deben tener el mismo tamaño</b>: AL con AL o con un byte, AX con AX o con una palabra.</li><li><b>No se puede operar memoria con memoria</b> en una sola instrucción: <code>MOV [BX], [SI]</code> es inválido. Se pasa por un registro.</li><li>El destino no puede ser un inmediato (<code>MOV 5, AX</code> es inválido).</li></ul>'))
+H = ['Nombre', 'Operadores permitidos', 'Qué hace', 'Ejemplo válido (antes → después)', 'Banderas afectadas']
+h3('A. Mover datos')
+raw(table(H, [
+    ['<code>MOV</code>', '<code>MOV destino, fuente</code><br>reg ← reg, inm, mem<br>mem ← reg, inm (indicar <code>BYTE PTR</code> o <code>WORD PTR</code> si no hay registro)<br>segmento ← reg o mem (<b>no inmediato</b>; <b>CS</b> no se puede cargar)', 'Copia la fuente en el destino. La fuente queda igual.', '<code>MOV AX, 5</code><br>AX = ? → <b>0005h</b><br><code>MOV WORD PTR ES:[0024h], 000Ah</code><br>escribe 0Ah en 00024h y 00h en 00025h', 'Ninguna'],
+], 'small ins'))
+h3('B. Lógicas (operan bit a bit)')
+raw(table(H, [
+    ['<code>AND</code>', '<code>AND d, f</code><br>reg ← reg, inm, mem<br>mem ← reg, inm', 'Cada bit del resultado es 1 solo si ese bit es 1 en d <b>y</b> en f. Sirve para <b>poner bits en 0</b> y dejar solo algunos.', '<code>AND AL, 0Fh</code><br>AL = 36h (0011 0110) → <b>06h</b> (0000 0110)', 'CF = 0, OF = 0<br>ZF, SF, PF según el resultado<br>AF indefinida'],
+    ['<code>OR</code>', 'igual que AND', 'Bit en 1 si lo está en d <b>o</b> en f. Sirve para <b>poner bits en 1</b>.', '<code>OR AL, 10h</code><br>AL = 04h → <b>14h</b>', 'igual que AND'],
+    ['<code>XOR</code>', 'igual que AND', 'Bit en 1 si d y f son <b>distintos</b>. Sirve para invertir bits; <code>XOR AX, AX</code> pone AX en 0.', '<code>XOR AX, AX</code><br>AX = 1234h → <b>0000h</b>, ZF = 1', 'igual que AND'],
+    ['<code>NOT</code>', '<code>NOT d</code><br>reg o mem', 'Invierte todos los bits (1 ↔ 0).', '<code>NOT AL</code><br>AL = 0Fh → <b>F0h</b>', '<b>Ninguna</b>'],
+    ['<code>TEST</code>', '<code>TEST a, b</code><br>reg, mem ← reg, inm', 'Hace <code>a AND b</code> pero <b>descarta el resultado</b>: solo deja las banderas. Sirve para preguntar "¿está este bit en 1?".', '<code>TEST AL, 01h</code><br>AL = 14h → AL sigue en 14h, <b>ZF = 1</b> (el bit 0 es 0)', 'igual que AND (CF = 0, OF = 0, ZF, SF, PF)'],
+    ['<code>SHL</code> / <code>SHR</code>', '<code>SHL d, 1</code> o <code>SHL d, CL</code><br>d = reg o mem<br>Con un desplazamiento mayor que 1 el número va <b>en CL</b> (no se puede escribir <code>SHL AX, 7</code> en el 8086)', 'Corre los bits a la izquierda (SHL, multiplica por 2) o a la derecha (SHR, divide por 2 sin signo). Entra un 0; el bit que sale va a CF.', '<code>SHR AL, 1</code><br>AL = B5h (1011 0101) → <b>5Ah</b> (0101 1010), CF = 1<br><code>MOV CL, 7</code> / <code>SHL AX, CL</code><br>AX = 0001h → <b>0080h</b>', 'CF = el último bit que salió<br>ZF, SF, PF según el resultado<br>OF definida solo si el corrimiento es 1'],
+], 'small ins'))
+h3('C. Aritméticas y comparación')
+raw(table(H, [
+    ['<code>ADD</code>', '<code>ADD d, f</code><br>reg ← reg, inm, mem<br>mem ← reg, inm', 'd = d + f.', '<code>ADD AL, 1</code><br>AL = FFh → <b>00h</b><br>CF = 1, ZF = 1, SF = 0', 'CF, OF, ZF, SF, PF, AF<br>(las seis)'],
+    ['<code>ADC</code>', 'igual que ADD', 'd = d + f + CF (suma el acarreo anterior). Sirve para números de 32 bits en dos mitades.', '<code>ADD AX, 1</code> / <code>ADC DX, 0</code><br>DX:AX = 0001FFFFh + 1: AX = FFFFh → 0000h, CF = 1; DX = 0001h → <b>0002h</b>', 'las seis'],
+    ['<code>SUB</code>', 'igual que ADD', 'd = d − f. CF = 1 si hubo "préstamo" (f mayor que d sin signo).', '<code>SUB AL, 5</code><br>AL = 03h → <b>FEh</b><br>CF = 1, SF = 1, ZF = 0', 'las seis'],
+    ['<code>INC</code> / <code>DEC</code>', '<code>INC d</code>, <code>DEC d</code><br>d = reg o mem', 'Suma o resta 1.', '<code>DEC CX</code><br>CX = 0000h → <b>FFFFh</b>, SF = 1<br><code>INC AL</code><br>AL = FFh → 00h, ZF = 1, <b>CF queda como estaba</b>', 'OF, ZF, SF, PF, AF<br><b>CF no se toca</b>'],
+    ['<code>CMP</code>', '<code>CMP a, b</code><br>reg, mem ← reg, inm, mem (no mem con mem)', 'Calcula <code>a − b</code> y <b>descarta</b> el resultado: solo deja las banderas, para que un salto decida.', '<code>CMP AX, 5</code><br>AX = 5 → AX sigue en 5, <b>ZF = 1</b><br>AX = 3: CF = 1', 'las seis (como SUB)'],
+], 'small ins'))
+h3('D. Saltos: cambian IP')
+raw(table(H, [
+    ['<code>JMP</code>', '<code>JMP etiqueta</code>', 'IP = dirección de la etiqueta, siempre.', '<code>JMP fin</code><br>IP = 0105h → <b>dirección de "fin"</b>', 'Ninguna'],
+    ['<code>JE</code> = <code>JZ</code>', '<code>JE etiqueta</code>', 'Salta si ZF = 1: después de CMP, "iguales"; después de TEST o AND, "resultado cero".', '<code>CMP AX, 5</code> / <code>JE igual</code><br>con AX = 5 salta', 'Ninguna (mira ZF)'],
+    ['<code>JNE</code> = <code>JNZ</code>', 'ídem', 'Salta si ZF = 0.', '<code>TEST AL, 01h</code> / <code>JNZ prendido</code><br>AL = 05h salta (bit 0 en 1)', 'Ninguna (mira ZF)'],
+    ['<code>JA</code> / <code>JAE</code>', 'ídem', '<b>Sin signo</b>: mayor / mayor o igual. JA salta si CF = 0 y ZF = 0. JAE si CF = 0.', 'AL = F0h, <code>CMP AL, 10h</code> / <code>JA mayor</code><br>240 &gt; 16: <b>salta</b>', 'Ninguna (mira CF, ZF)'],
+    ['<code>JB</code> / <code>JBE</code>', 'ídem', '<b>Sin signo</b>: menor / menor o igual. JB salta si CF = 1. JBE si CF = 1 o ZF = 1.', 'AL = 03h, <code>CMP AL, 05h</code> / <code>JB menor</code><br>3 &lt; 5: <b>salta</b>', 'Ninguna (mira CF, ZF)'],
+    ['<code>JG</code> / <code>JGE</code>', 'ídem', '<b>Con signo</b>: mayor / mayor o igual. JG salta si ZF = 0 y SF = OF.', 'AL = F0h (−16), <code>CMP AL, 10h</code> / <code>JG mayor</code><br>−16 &gt; 16 es falso: <b>no salta</b>', 'Ninguna (mira ZF, SF, OF)'],
+    ['<code>JL</code> / <code>JLE</code>', 'ídem', '<b>Con signo</b>: menor / menor o igual. JL salta si SF ≠ OF.', 'AL = F0h, <code>CMP AL, 10h</code> / <code>JL menor</code><br>−16 &lt; 16: <b>salta</b>', 'Ninguna (mira SF, OF)'],
+], 'small ins'))
+ej('Con AL = 0F0h, <code>CMP AL, 10h</code>. ¿Salta <code>JA</code>? ¿Y <code>JG</code>?',
+   'Los mismos bits significan 240 sin signo y −16 con signo. Sin signo: 240 − 16 = 224, sin préstamo, CF = 0 y ZF = 0 → <b>JA salta</b> (240 &gt; 16). Con signo: −16 − 16 = −32, SF = 1 y OF = 0, o sea SF ≠ OF → <b>JG no salta</b> (−16 no es mayor que 16). La instrucción es la misma; lo que cambia es qué salto elegís según si el dato es con o sin signo. Para contadores, tics y puertos se usa sin signo (JA, JB).')
+h3('E. Subrutinas y pila')
+raw(table(H, [
+    ['<code>CALL</code>', '<code>CALL etiqueta</code><br>(cercano: solo IP)', 'Apila el IP de la instrucción siguiente y salta a la etiqueta.', '<code>CALL doble</code><br>SP = 1000h → <b>0FFEh</b>; [0FFEh] = IP de retorno', 'Ninguna'],
+    ['<code>RET</code>', '<code>RET</code>', 'IP = POP. Vuelve de un procedimiento <b>cercano</b>.', '<code>RET</code><br>SP = 0FFEh → <b>1000h</b>', 'Ninguna'],
+    ['<code>RETF</code>', '<code>RETF</code>', 'IP = POP y después CS = POP. Vuelve de un procedimiento <b>lejano</b>.', 'SP sube 4', 'Ninguna'],
+    ['<code>PUSH</code>', '<code>PUSH r16</code> o memoria de 16 bits<br>No existe <code>PUSH AL</code> (8 bits) ni <code>PUSH 5</code> (inmediato) en el 8086', 'SP = SP − 2 y guarda el valor en [SS:SP].', '<code>PUSH AX</code><br>SP = 1000h → <b>0FFEh</b>, [0FFEh] = AX', 'Ninguna'],
+    ['<code>POP</code>', '<code>POP r16</code> o memoria<br>No se puede <code>POP CS</code>', 'Lee [SS:SP] en el destino y SP = SP + 2.', '<code>POP BX</code><br>SP = 0FFEh → <b>1000h</b>, BX = lo que había', 'Ninguna'],
+    ['<code>PUSHF</code> / <code>POPF</code>', 'sin operandos', 'PUSHF apila FLAGS. POPF desapila y las restaura.', '<code>PUSHF</code><br>SP baja 2; <code>POPF</code> sube 2', 'PUSHF ninguna.<br>POPF <b>todas</b> (las restaura)'],
+], 'small ins'))
 widget('stack', esc='callret')
+h3('F. Entrada/salida e interrupciones')
+raw(table(H, [
+    ['<code>IN</code>', '<code>IN AL, DX</code> o <code>IN AX, DX</code><br><code>IN AL, 60h</code> (puerto inmediato, hasta FFh)<br>El destino solo puede ser AL o AX', 'Lee del puerto indicado y lo deja en AL (byte) o AX (palabra).', '<code>MOV DX, 60h</code> / <code>IN AL, DX</code><br>AL = ? → <b>41h</b> (lo que entrega el puerto)', 'Ninguna'],
+    ['<code>OUT</code>', '<code>OUT DX, AL</code> o <code>OUT DX, AX</code><br><code>OUT 80h, AL</code><br>El dato solo puede ser AL o AX', 'Escribe AL o AX en el puerto indicado.', '<code>MOV DX, 80h</code> / <code>MOV AL, 5</code> / <code>OUT DX, AL</code><br>puerto 80h = ? → <b>05h</b>', 'Ninguna'],
+    ['<code>CLI</code> / <code>STI</code>', 'sin operandos', 'CLI: IF = 0 (la CPU ignora INTR). STI: IF = 1.', '<code>CLI</code><br>FLAGS = 0202h → <b>0002h</b>', 'Solo <b>IF</b>'],
+    ['<code>IRET</code>', 'sin operandos', 'IP = POP, CS = POP, FLAGS = POP. Vuelve de una rutina de interrupción.', '<code>IRET</code><br>SP sube 6; IF vuelve a 1', '<b>Todas</b> (las restaura)'],
+], 'small ins'))
+h3('Errores de sintaxis típicos')
+raw(table(['Escrito', 'Por qué está mal', 'Cómo se escribe'], [
+    ['<code>MOV ES, 0</code>', 'a un registro de segmento no se le carga un inmediato', '<code>XOR AX, AX</code> / <code>MOV ES, AX</code>'],
+    ['<code>MOV AL, AX</code>', 'tamaños distintos (8 y 16 bits)', '<code>MOV AL, AH</code> o <code>MOV AX, AX</code>'],
+    ['<code>MOV [BX], [SI]</code>', 'memoria con memoria', '<code>MOV AX, [SI]</code> / <code>MOV [BX], AX</code>'],
+    ['<code>MOV [BX], 5</code>', 'no se sabe si escribir 1 o 2 bytes', '<code>MOV BYTE PTR [BX], 5</code> o <code>MOV WORD PTR [BX], 5</code>'],
+    ['<code>PUSH AL</code>', 'la pila trabaja con 16 bits', '<code>PUSH AX</code>'],
+    ['<code>SHL AX, 7</code>', 'en el 8086 un corrimiento mayor que 1 va en CL', '<code>MOV CL, 7</code> / <code>SHL AX, CL</code>'],
+    ['<code>OUT 300h, AL</code>', 'el puerto inmediato llega solo hasta FFh', '<code>MOV DX, 300h</code> / <code>OUT DX, AL</code>'],
+], 'small'))
 
 # ---------- 6 ----------
 cap(6, 'FLAGS: las banderas')
