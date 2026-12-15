@@ -68,6 +68,17 @@ raw(table(['Técnica', 'Código', 'Qué hace la CPU mientras no hay tecla'], [
 ], 'small'))
 chunk(6)
 
+# ---------- 26b ----------
+cap('26b', 'DMA y coherencia de la caché (complementario)')
+p('Esta sección sale de la Nota 19 (19.6.7), que es oficial, y de los resúmenes de estudiantes de la carpeta de Drive, que sirven solo como apoyo. El DMA copia entre un controlador y la memoria principal sin pasar por la CPU, y por eso la caché puede quedar con una copia vieja.')
+raw(table(['Política de la CPU', 'DMA lee de memoria', 'DMA escribe en memoria'], [
+    ['Write-through', 'Sin problema: la memoria siempre está al día.', 'La caché queda vieja: se <b>invalida</b> la línea y el próximo acceso de la CPU es un miss.'],
+    ['Write-back', 'La memoria puede estar vieja: se <b>frena al DMA</b>, se copia la línea de la caché a memoria y recién entonces sigue.', 'Se <b>invalida</b> la línea de la caché, igual que en write-through.'],
+], 'small'))
+p('La técnica con la que el controlador de caché mira el bus de memoria para detectar esos accesos del DMA se llama <b>bus snooping</b>. En un sistema con varios procesadores que comparten memoria pasa lo mismo.')
+raw(box('warn', 'Ojo con un resumen de estudiante', '<p>El resumen sin año de preguntas del segundo parcial dice que, ante una escritura del DMA, la línea se marca con un <code>dirty bit</code>. La Nota 19 dice que la línea se <b>invalida</b> (bit de validez): dirty se usa en write-back para indicar que la línea fue modificada por la CPU y falta copiarla a memoria. No mezclar los dos.</p>'))
+chunk(6)
+
 # =====================================================================
 parte('IV', 'Interrupciones desde cero', 'Qué es una interrupción, quién la pide, cómo se identifica, cómo se habilita y enmascara, y qué hace exactamente la CPU cuando la atiende.')
 

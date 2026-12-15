@@ -152,6 +152,8 @@ raw(table(['Tema', 'Qué tenés que saber'], [
     ['Sin prioridad', 'Equitativa: round-robin, el último atendido pasa al final.'],
     ['NMI', 'Tipo 2 en el 8086, entrada aparte, ignora IF. CLI no la afecta.'],
     ['Interrupción de interrupción', 'Solo si la rutina ejecuta <code>STI</code>. El 8259 lleva en su registro <b>ISR</b> (In Service Register) qué niveles están en atención y solo deja pasar uno de mayor prioridad. No confundir con ISR = Interrupt Service Routine (la rutina).'],
+    ['Regla de nivel', 'Con una interrupción en servicio solo se acepta otra de nivel <b>igual o superior</b> (en algunas arquitecturas, solo estrictamente superior). La CPU o el controlador guardan el «nivel actual de interrupción» y lo actualizan al invocar la rutina (Nota 16, 16.8).'],
+    ['Sondeo con interrupciones', 'Dos formas de sondear un controlador que no interrumpe. Con un <b>timer</b>: la reacción tiene retardo, de hasta un período del timer. En el <b>main</b>: la reacción es instantánea (por eso en máquinas dedicadas el sondeo va en el main).'],
     ['Fin de interrupción', 'Con 8259 la rutina avisa el fin (EOI) para que el ISR libere ese nivel. En los problemas del curso no se pide.'],
 ], 'small'))
 
