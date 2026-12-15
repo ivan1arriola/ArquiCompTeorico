@@ -57,6 +57,20 @@ class QuestionParsingTests(unittest.TestCase):
 
 
 class ProblemParsingTests(unittest.TestCase):
+    def test_kind_and_course_are_derived_from_the_heading(self):
+        from content import course_of
+        self.assertEqual(course_of("07/2024"), "viejo")
+        self.assertEqual(course_of("12/2024"), "nuevo")
+        self.assertEqual(course_of("29/07/2013"), "viejo")
+        self.assertEqual(course_of("7 (curso vigente)"), "nuevo")
+        source = """### Taller 9 (curso vigente) · Pregunta (a)
+**Pregunta.** ¿Algo?
+
+**Respuesta (propia).** Sí.
+"""
+        question = parse_questions([(8, "E/S", source)])[0]
+        self.assertEqual((question["kind"], question["course"]), ("taller", "nuevo"))
+
     def test_exam_date_carries_forward_when_two_problems_share_split_source_files(self):
         files = [
             ("parte1.md", "# Examen del 15/12/2025\n\n## Problema 1: ROM\nConsigna."),

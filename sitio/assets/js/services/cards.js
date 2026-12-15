@@ -1,10 +1,14 @@
-/** Aplica los filtros visibles de tema y examen al banco de preguntas. */
+/** Aplica los filtros visibles (tema, evaluación, curso y tipo) al banco de preguntas. */
 export function filterQuestions(questions, filters = {}) {
   const topic = filters.topic || 'all';
   const exam = filters.exam || 'all';
+  const course = filters.course || 'all';
+  const kind = filters.kind || 'all';
   return questions.filter((question) =>
     (topic === 'all' || question.topic === topic)
-    && (exam === 'all' || question.exam === exam),
+    && (exam === 'all' || question.exam === exam)
+    && (course === 'all' || question.course === course)
+    && (kind === 'all' || question.kind === kind),
   );
 }
 

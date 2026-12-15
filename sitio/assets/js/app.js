@@ -38,7 +38,7 @@ const state = {
   questions: [],
   problems: [],
   searchIndex: [],
-  filters: { topic: 'all', exam: 'all' },
+  filters: { topic: 'all', exam: 'all', course: 'all', kind: 'all' },
   cardIndex: 0,
   lastCardQuery: '',
   shuffledIds: null,
