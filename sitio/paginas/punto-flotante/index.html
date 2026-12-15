@@ -1,25 +1,11 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143946">
 <title>Punto flotante IEEE 754: capítulo completo</title>
-<style>
-body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:920px;margin:0 auto;padding:16px;line-height:1.55;color:#1b2430;background:#fafbfc;font-size:17px}
-h1{font-size:1.6rem}h2{font-size:1.25rem;margin-top:2rem;border-bottom:2px solid #d5dde8;padding-bottom:4px}h3{font-size:1.05rem;margin:1.1rem 0 .3rem}
-a{color:#2455a4}.card{background:#fff;border:1px solid #d5dde8;border-radius:10px;padding:12px 14px;margin:10px 0}
-table{border-collapse:collapse;margin:8px 0;max-width:100%;display:block;overflow-x:auto}th,td{border:1px solid #cdd6e2;padding:5px 9px;text-align:left}th{background:#eef3fa}
-code,.m{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef3fa;padding:1px 5px;border-radius:4px;font-size:.93em}
-.key{background:#fff7dd;border-left:4px solid #d9a400;padding:8px 12px;border-radius:6px;margin:10px 0}
-.warn{background:#ffe9e9;border-left:4px solid #c0392b;padding:8px 12px;border-radius:6px;margin:10px 0}
-.q{background:#eaf3ff;border-left:4px solid #2455a4;padding:8px 12px;border-radius:6px;margin:10px 0}
-.bits{display:flex;gap:3px;flex-wrap:wrap;margin:6px 0;font-family:monospace}
-.fld{border:2px solid #9fb2cc;border-radius:6px;padding:3px 8px;background:#fff;text-align:center}
-.fld small{display:block;font-size:.65rem;color:#566;font-family:system-ui}
-.fld.s{background:#ffe0e0;border-color:#c0392b}.fld.e{background:#fff2cc;border-color:#d9a400}.fld.f{background:#dff3e4;border-color:#2e8b57}
-input[type=text],select{font-size:1rem;padding:5px 8px;border:2px solid #9fb2cc;border-radius:6px;font-family:ui-monospace,monospace;max-width:100%}
-.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{padding:6px 12px;border:2px solid #9fb2cc;border-radius:8px;background:#fff;cursor:pointer;font-size:.95rem}.tabs button.on{background:#2455a4;color:#fff;border-color:#2455a4}
-.out{margin-top:8px}.out .step{margin:2px 0}.res{font-size:1.1rem;font-weight:600}
-nav.toc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}nav.toc a{background:#eef3fa;border-radius:6px;padding:3px 8px;text-decoration:none;font-size:.9rem}
-.bad{color:#b32d2d;font-weight:600}
-</style></head><body>
-<a href="../../">← Inicio del sitio</a>
+<link rel="stylesheet" href="../../assets/css/styles.css">
+<link rel="stylesheet" href="../_shared/pagina.css"></head><body>
+<div class="app-shell"><header class="site-header"><a class="brand" href="../../#/inicio" aria-label="Arquitectura de Computadoras, inicio"><span class="brand-mark" aria-hidden="true">AC</span><span class="brand-copy"><strong>Arquitectura de Computadoras</strong><small>FING · Universidad de la República</small></span></a><nav class="primary-nav" aria-label="Navegación principal"><a href="../../#/inicio">Inicio</a><a href="../../#/libro">Libro</a><a href="../../#/tarjetas">Tarjetas</a><a href="../../#/ejercicios">Ejercicios</a><a href="../../#/simulador">Simulador</a><a href="../es-interrupciones/">Guía de E/S</a><a href="../espumita/">Espumita</a><a href="../hamming/">Hamming</a><a href="../punto-flotante/" aria-current="page">Punto flotante</a><a href="../ca1-ca2/">Ca1 y Ca2</a></nav><span></span></header>
+<main class="page">
+<a class="back" href="../../#/inicio">← Volver al inicio</a>
 <h1>Punto flotante IEEE 754 (Nota 03, 3.6.3)</h1>
 <p>Capítulo completo: formato, clasificación, codificar y decodificar, comparar, sumar, restar, multiplicar, pérdida de precisión, desnormalizados y conversión entero ↔ flotante. Cubre <b>todas las preguntas de punto flotante del banco</b> (tabla de la sección 0) y trae calculadoras que muestran el algoritmo del curso paso a paso (sección 11).</p>
 <nav class="toc"><a href="#s0">0 Qué cae</a><a href="#s1">1 Formato</a><a href="#s2">2 Decodificar</a><a href="#s3">3 Codificar</a><a href="#s4">4 Límites</a><a href="#s5">5 Desnormalizados</a><a href="#s6">6 Comparar</a><a href="#s7">7 Sumar/restar</a><a href="#s8">8 Multiplicar</a><a href="#s9">9 Precisión</a><a href="#s10">10 Entero↔flotante</a><a href="#calc">11 Calculadoras</a><a href="#ej">12 Resueltos</a><a href="#err">13 Alertas</a></nav>
@@ -140,6 +126,8 @@ nav.toc{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}nav.toc a{background:#e
 <li>No se comparan ∞ ni NaN con el algoritmo de la sección 6.</li></ul>
 <p>Fuentes: Notas de Teórico 03 (3.6.3), Taller 2 2026, exámenes del banco listados en la sección 0 (soluciones oficiales). Los cálculos de la página se verificaron contra la aritmética IEEE de simple precisión de la máquina (20.000 sumas y productos al azar sin diferencias) y contra todas las soluciones oficiales citadas.</p>
 
+</main>
+<footer class="site-footer"><span>Arquitectura de Computadoras · FING · UdelaR</span><a href="../../">Inicio del sitio</a></footer></div>
 <script src="fp.js"></script>
 <script>
 const $=id=>document.getElementById(id);

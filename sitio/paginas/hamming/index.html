@@ -1,22 +1,11 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143946">
 <title>Hamming (7,4): codificar y decodificar</title>
-<style>
-body{font-family:system-ui,Segoe UI,Arial,sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.5;color:#1b2430;background:#fafbfc}
-h1{font-size:1.5rem}h2{font-size:1.2rem;margin-top:1.6rem;border-bottom:2px solid #d5dde8;padding-bottom:4px}
-a.back{display:inline-block;margin-bottom:8px;color:#2455a4}
-.card{background:#fff;border:1px solid #d5dde8;border-radius:10px;padding:12px 14px;margin:10px 0}
-table{border-collapse:collapse;margin:8px 0;width:100%}th,td{border:1px solid #cdd6e2;padding:5px 8px;text-align:center}th{background:#eef3fa}
-.bits{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.b{width:52px;text-align:center;border:2px solid #9fb2cc;border-radius:8px;padding:4px 0;background:#fff;font-family:monospace;font-size:1.15rem;cursor:default}
-.b small{display:block;font-size:.7rem;color:#566;font-family:system-ui}
-.b.p{background:#fff2cc;border-color:#d9a400}.b.err{background:#ffd6d6;border-color:#c0392b}.b.fix{background:#d4f5dc;border-color:#2e8b57}
-button.b{cursor:pointer}
-input[type=text]{font-family:monospace;font-size:1.2rem;padding:4px 8px;width:9ch;border:2px solid #9fb2cc;border-radius:6px}
-.ok{color:#1a7f45;font-weight:600}.bad{color:#b32d2d;font-weight:600}
-code{background:#eef3fa;padding:1px 5px;border-radius:4px}
-.step{margin:4px 0}
-</style></head><body>
-<a class="back" href="../../">← Inicio del sitio</a>
+<link rel="stylesheet" href="../../assets/css/styles.css">
+<link rel="stylesheet" href="../_shared/pagina.css"></head><body>
+<div class="app-shell"><header class="site-header"><a class="brand" href="../../#/inicio" aria-label="Arquitectura de Computadoras, inicio"><span class="brand-mark" aria-hidden="true">AC</span><span class="brand-copy"><strong>Arquitectura de Computadoras</strong><small>FING · Universidad de la República</small></span></a><nav class="primary-nav" aria-label="Navegación principal"><a href="../../#/inicio">Inicio</a><a href="../../#/libro">Libro</a><a href="../../#/tarjetas">Tarjetas</a><a href="../../#/ejercicios">Ejercicios</a><a href="../../#/simulador">Simulador</a><a href="../es-interrupciones/">Guía de E/S</a><a href="../espumita/">Espumita</a><a href="../hamming/" aria-current="page">Hamming</a><a href="../punto-flotante/">Punto flotante</a><a href="../ca1-ca2/">Ca1 y Ca2</a></nav><span></span></header>
+<main class="page">
+<a class="back" href="../../#/inicio">← Volver al inicio</a>
 <h1>Hamming (7,4): codificar y decodificar</h1>
 <p>Es el ejercicio tipo de los exámenes (02/2024 P1, 07/2025 P2, 07/2026 P4 y varios anteriores). Se pide: <b>(a)</b> codificar 4 bits de datos, <b>(b)</b> recibir 7 bits, calcular el síndrome, decir si hubo error y corregirlo.</p>
 
@@ -52,6 +41,8 @@ code{background:#eef3fa;padding:1px 5px;border-radius:4px}
 <p>Detectar en vez de corregir: d = 3, se detectan e errores con e &lt; d, o sea hasta <b>2</b>.</p>
 <p>Cantidad mínima de bits de paridad p para k datos: 2<sup>p</sup> ≥ p + k + 1 (k=4 → p=3; k=32 → p=6).</p></div>
 
+</main>
+<footer class="site-footer"><span>Arquitectura de Computadoras · FING · UdelaR</span><a href="../../">Inicio del sitio</a></footer></div>
 <script>
 const X=(...a)=>a.reduce((x,y)=>x^y,0);
 function enc(d){const[a4,a3,a2,a1]=d;const p1=X(a4,a2,a1),p2=X(a4,a3,a1),p3=X(a4,a3,a2);return{p1,p2,p3,w:[a4,a3,a2,p3,a1,p2,p1]}}
