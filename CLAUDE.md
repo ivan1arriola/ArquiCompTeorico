@@ -1,12 +1,12 @@
 # Reglas del repositorio
 
-Repo de estudio de Arquitectura de Computadoras (FING, UdelaR), de Iván Arriola. El punto de entrada es [README.md](README.md). Antes de producir o modificar material, leer [Proyecto/MARCO_V6.md](Proyecto/MARCO_V6.md) (estándar vigente desde el 06/12/2026), [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md) y [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md). V5 (`MARCO_DIDACTICO_V5.md`, `SEGMENTACION_DOCUMENTOS_V5.md`) y la auditoría retrospectiva quedan como antecedentes.
+Repo de estudio de Arquitectura de Computadoras (FING, UdelaR), de Iván Arriola. El punto de entrada es [README.md](README.md). Antes de producir o modificar material, leer [Proyecto/MARCO_LIBRO.md](Proyecto/MARCO_LIBRO.md) (estándar vigente V7), [Proyecto/CONTEXTO_DEL_PROYECTO.md](Proyecto/CONTEXTO_DEL_PROYECTO.md) y [Proyecto/MEMORIA_DE_TRABAJO.md](Proyecto/MEMORIA_DE_TRABAJO.md). V5 (`MARCO_DIDACTICO_V5.md`, `SEGMENTACION_DOCUMENTOS_V5.md`) y la auditoría retrospectiva quedan como antecedentes.
 
 > **Vigente desde el 06/12/2026 (02:44): [Proyecto/MARCO_LIBRO.md](Proyecto/MARCO_LIBRO.md)**, un solo libro con 20 capítulos (uno por Nota), que reemplaza a V6. Lo que sigue sobre V6 queda como antecedente.
 
-## Objetivo y estándar vigente: V6
+## Antecedente V6: objetivo y estándar
 
-Preparar el **examen del curso del 15/12/2026**. Desde el 06/12/2026 rige [Proyecto/MARCO_V6.md](Proyecto/MARCO_V6.md): **8 documentos abreviados** (15–25 páginas), ordenados por peso en los exámenes, cada uno con una fuente Markdown y dos salidas, **PDF y EPUB**, en `Material_Estudio_V6/`.
+Preparar el **examen del curso del 15/12/2026**. Antes de V7 regía [Proyecto/MARCO_V6.md](Proyecto/MARCO_V6.md): **8 documentos abreviados** (15–25 páginas), ordenados por peso en los exámenes, cada uno con una fuente Markdown y dos salidas, **PDF y EPUB**, en `Material_Estudio_V6/`.
 
 | Orden | Documento | Notas |
 |---:|---|---|
@@ -33,7 +33,7 @@ Preparar el **examen del curso del 15/12/2026**. Desde el 06/12/2026 rige [Proye
 - Material no oficial y documentos personalizados anteriores: sirven como antecedentes, alertas o cantera, nunca como autoridad independiente. Las guías Guia_Segundo_Parcial_2026 están identificadas como falibles y no son fuente de contenido.
 - Si un libro o una clase antigua contradice la nota o el criterio vigente del curso, registrar la discrepancia y justificar qué convención se adopta. No resolver contradicciones en silencio.
 
-## Reparto de modelos
+## Reparto de modelos (histórico; V7 trabaja sin subagentes)
 
 - **Lectura y exploración → Haiku 5.5.** Buscar, leer y resumir archivos (`Material_Curso/`, `Laboratorio1/`, PDFs, `.vtt`, `.jsonl`) lo hace el agente `explorador` (`.claude/agents/explorador.md`, `model: haiku`). Devuelve hallazgos con rutas exactas, no volcados de archivos.
 - **Escritura → Sonnet 5.5.** Redactar o editar contenido (documentos V6 en `Material_Estudio_V6/`, `Proyecto/`, guías, correcciones, `README.md`) lo hace el agente `redactor` (`.claude/agents/redactor.md`, `model: sonnet`), a partir de un plan con fuentes y decisiones ya fijadas. No modificar la colección histórica `Material_Estudio_Personalizado/` salvo pedido expreso.
@@ -41,7 +41,7 @@ Preparar el **examen del curso del 15/12/2026**. Desde el 06/12/2026 rige [Proye
 - No escribir material de estudio con Haiku.
 - **Idioma de la delegación.** La sesión principal escribe en inglés los prompts e instrucciones a los subagentes (`explorador`, `redactor` y cualquier otro). Esto solo afecta al prompt de delegación: el material de estudio, los archivos del repo y las respuestas al usuario siguen en español rioplatense, así que el prompt debe pedir explícitamente al agente que escriba en español todo lo que produzca para el repo.
 
-## Flujo de trabajo
+## Flujo de trabajo histórico V6 (prevalece MARCO_LIBRO.md)
 
 1. Para preguntas del tipo "dónde está", "qué dice X", "compará Y con Z", delegar la búsqueda al `explorador` y trabajar con su resumen.
 2. Para escribir, leer primero el archivo a editar y las fuentes que cita (con la sesión de origen y el año, según la regla de rigor de `CONTEXTO_DEL_PROYECTO.md`).
@@ -55,4 +55,8 @@ Preparar el **examen del curso del 15/12/2026**. Desde el 06/12/2026 rige [Proye
 - Enlaces relativos desde la raíz del repo.
 - No modificar `Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/`: es un clon de solo lectura.
 - No tocar los PDF de `Material_Curso/` ni `Bibliografia/`.
-- `Material_Estudio_Personalizado/` conserva la colección histórica de 16 módulos 00–15; usarla como antecedente y no como segmentación canónica. La colección vigente es la de 8 documentos V6 (`Material_Estudio_V6/`). No borrar ni sobrescribir la colección anterior sin autorización expresa.
+- `Material_Estudio_Personalizado/` conserva la colección histórica de 16 módulos 00–15; usarla como antecedente y no como segmentación canónica. La colección vigente es V7 (`Material_Estudio_Libro/`). No borrar ni sobrescribir la colección anterior sin autorización expresa.
+
+## Regla vigente de estructura V7
+
+Seguir [Material_Estudio_Libro/README.md](Material_Estudio_Libro/README.md). No enriquecer un capítulo hasta que su Markdown base se convierta y coteje contra las Notas originales. Mantener los recursos en la carpeta propia del capítulo; preservar el primer commit de conversión y los aportes posteriores trazables.
