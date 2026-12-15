@@ -1,4 +1,4 @@
-const CACHE_NAME = 'arqui-comp-static-v1';
+const CACHE_NAME = 'arqui-comp-static-v2';
 const SCOPE_URL = new URL('./', self.location.href);
 const MANIFEST_URL = new URL('./precache-manifest.json', SCOPE_URL);
 
@@ -30,16 +30,17 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
   event.respondWith((async () => {
-    const cached = await caches.match(request);
-    if (cached) return cached;
+    // Red primero (siempre la versión nueva); la caché solo sirve sin conexión.
     try {
-      const response = await fetch(request);
+      const response = await fetch(request, { cache: 'no-cache' });
       if (response.ok && response.type === 'basic') {
         const cache = await caches.open(CACHE_NAME);
         cache.put(request, response.clone());
       }
       return response;
     } catch {
+      const cached = await caches.match(request);
+      if (cached) return cached;
       if (request.mode === 'navigate') return caches.match(new URL('./index.html', SCOPE_URL));
       throw new Error('Este recurso no está disponible sin conexión.');
     }
