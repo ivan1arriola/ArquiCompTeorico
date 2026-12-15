@@ -112,9 +112,28 @@ def dentro(l, figs):
         if ix * iy > 0.6 * (l["x1"] - l["x0"]) * (l["y1"] - l["y0"]): return True
     return False
 
+def norm_cab(t):
+    return re.sub(r"\d+", "#", re.sub(r"\s+", "", t.lower()))
+
+def cabeceras_repetidas(doc):
+    """Textos de la franja de cabecera/pie que se repiten en 2 o más páginas (encabezados reales)."""
+    cuenta = {}
+    for p in doc:
+        H = p.rect.height
+        vistos = set()
+        for bl in p.get_text("dict")["blocks"]:
+            if bl["type"] != 0: continue
+            for ln in bl["lines"]:
+                t = "".join(s["text"] for s in ln["spans"])
+                y0, y1 = ln["bbox"][1], ln["bbox"][3]
+                if t.strip() and es_cabecera(y0, y1, H): vistos.add(norm_cab(t))
+        for t in vistos: cuenta[t] = cuenta.get(t, 0) + 1
+    return {t for t, n in cuenta.items() if n >= 2}
+
 def main(pdf, salida, dfig):
     os.makedirs(dfig, exist_ok=True)
     doc = fitz.open(pdf)
+    repetidas = cabeceras_repetidas(doc)
     base = os.path.splitext(os.path.basename(pdf))[0].replace(" ", "")
     elems = []
     nfig = 0
@@ -142,7 +161,8 @@ def main(pdf, salida, dfig):
         for v in vis:
             L = construir_linea(v)
             if not L["txt"].strip(): continue
-            if es_cabecera(L["y0"], L["y1"], H): continue
+            # sólo se descartan cabeceras y pies que se repiten (antes se perdía texto real al borde de la página)
+            if es_cabecera(L["y0"], L["y1"], H) and (len(doc) == 1 or any(len(r) >= 6 and r in norm_cab(L["txt"]) for r in repetidas) or re.match(r"^\s*(P[aá]gina\s*)?\d+(\s*(de|/)\s*\d+)?\s*$", L["txt"])): continue
             if re.search(r"P[aá]gina \d+ de \d+\s*$", L["txt"]) or re.match(r"^\s*\d+\s*$", L["txt"]) and L["y0"] > 0.88 * H: continue
             # figuras: agrandar con rótulos que las tocan
             lins.append(L)

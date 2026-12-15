@@ -1,0 +1,322 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143946">
+<title>Imágenes RGB en 8086: examen 23/07/2026, paso a paso</title>
+<link rel="stylesheet" href="../../assets/css/styles.css">
+<link rel="stylesheet" href="../_shared/pagina.css">
+<link rel="stylesheet" href="img.css"></head><body>
+<div class="app-shell"><header class="site-header"><a class="brand" href="../../#/inicio" aria-label="Arquitectura de Computadoras, inicio"><span class="brand-mark" aria-hidden="true">AC</span><span class="brand-copy"><strong>Arquitectura de Computadoras</strong><small>FING · Universidad de la República</small></span></a><nav class="primary-nav" aria-label="Navegación principal"><a href="../../#/inicio">Inicio</a><a href="../../#/libro">Libro</a><a href="../../#/tarjetas">Tarjetas</a><a href="../practica/">Práctica</a><a href="../../#/ejercicios">Ejercicios</a><a href="../../#/simulador">Simulador</a><details class="nav-more" data-current><summary>Guías y calculadoras ▾</summary><div class="nav-menu"><a href="../es-interrupciones/">Guía de E/S</a><a href="../espumita/">Espumita</a><a href="../imagenes-rgb/" aria-current="page">Imágenes RGB (jul/26)</a><a href="../hamming/">Hamming</a><a href="../punto-flotante/">Punto flotante</a><a href="../ca1-ca2/">Ca1 y Ca2</a></div></details></nav><span></span></header>
+<main class="page img">
+<a class="back" href="../practica/#solExAC202607-Problema_2">← Volver a Práctica</a>
+<h1>Imágenes RGB: de lista a arreglo en 8086</h1>
+<p class="lead">Examen del 23/07/2026. La letra lo llama <b>Problema 3</b> y la solución oficial <b>Problema 2</b> (el examen tiene dos problemas). Primero una parte para <b>entender</b> el ejercicio; después <b>10 pasos que se desbloquean</b> de a uno hasta la respuesta oficial.</p>
+<nav class="toc"><a href="#entender">Entender</a><a href="#pasos">Pasos</a><a href="#p10">Respuesta oficial</a></nav>
+
+<h2 id="entender">Parte 1 · Entender el ejercicio</h2>
+
+<h3>Qué te dan y qué te piden</h3>
+<table><tr><th>Parte</th><th>Te piden</th><th>Qué tenés que saber</th></tr>
+<tr><td>a)</td><td>Dibujar en memoria una <code>imagenRGBArreglo</code> de 2×2 que empieza en <code>ES:[BX]</code> y dar su tamaño</td><td>Cómo se guardan los <code>struct</code> y los arreglos byte por byte</td></tr>
+<tr><td>b)</td><td>Compilar <code>imgListaToArreglo</code> a assembler 8086: parámetros por stack, preservar registros, retirar parámetros, punteros relativos a ES</td><td>Marco de pila (BP), modos de direccionamiento, <code>MUL</code>, recorrer una lista</td></tr>
+<tr><td>c)</td><td>La máxima cantidad de píxeles para que <b>las dos</b> imágenes entren en el segmento ES</td><td>Tamaño de cada estructura en función de N y que un segmento tiene 64 KB</td></tr></table>
+
+<h3>Las cuatro estructuras, byte por byte</h3>
+<p>En el curso un <code>uchar</code> ocupa 1 byte y un puntero 2 bytes (es un desplazamiento dentro de ES). Los campos de un <code>struct</code> van uno detrás del otro, en el orden en que se declaran y sin huecos. El número sobre cada casilla es el desplazamiento desde el comienzo.</p>
+<div class="structs">
+  <div class="st"><b>pixel</b> <span>3 bytes</span><div class="row"><i class="r">r<small>+0</small></i><i class="g">g<small>+1</small></i><i class="bl">b<small>+2</small></i></div></div>
+  <div class="st"><b>nodoPixel</b> <span>7 bytes</span><div class="row"><i class="r">px.r<small>+0</small></i><i class="g">px.g<small>+1</small></i><i class="bl">px.b<small>+2</small></i><i>columna<small>+3</small></i><i>fila<small>+4</small></i><i class="p2">sig<small>+5 y +6</small></i></div></div>
+  <div class="st"><b>imagenRGBLista</b> <span>4 bytes</span><div class="row"><i>largo<small>+0</small></i><i>ancho<small>+1</small></i><i class="p2">pixeles (puntero)<small>+2 y +3</small></i></div></div>
+  <div class="st"><b>imagenRGBArreglo</b> <span>2 + 3·N bytes</span><div class="row"><i>largo<small>+0</small></i><i>ancho<small>+1</small></i><i class="r">pixeles[0]<small>+2 a +4</small></i><i class="g">pixeles[1]<small>+5 a +7</small></i><i class="dots">…</i><i class="bl">pixeles[N−1]<small>+3N−1 a +3N+1</small></i></div></div>
+</div>
+<div class="key"><b>La diferencia clave.</b> En el arreglo los píxeles están <b>adentro</b> de la estructura (por eso mide 2 + 3N). En la lista la estructura solo tiene un <b>puntero</b> al primer nodo; los nodos están en otro lado de ES y cada uno apunta al siguiente. Un píxel que no está en la lista es blanco (255, 255, 255).</div>
+
+<h3>La letra en C, comentada</h3>
+<pre><code>// PRE: imgArr-&gt;largo == imgLista-&gt;largo &amp;&amp; imgArr-&gt;ancho == imgLista-&gt;ancho
+void imgListaToArreglo(imagenRGBArreglo* imgArr, imagenRGBLista* imgLista){
+    unsigned char largo = imgLista-&gt;largo;      // columnas
+    unsigned char ancho = imgLista-&gt;ancho;      // filas
+    for (short i = 0; i &lt; largo * ancho; i++){   // 1) pintar TODO de blanco
+        imgArr.pixeles[i].r = 255;
+        imgArr.pixeles[i].g = 255;
+        imgArr.pixeles[i].b = 255;
+    }
+    nodoPixel* pixel = imgLista-&gt;pixeles;       // 2) recorrer la lista
+    while (pixel != NULL){
+        char col = pixel-&gt;columna;
+        char fila = pixel-&gt;fila;
+        short indice = col * largo + fila;      //    dónde cae en el arreglo
+        imgArr.pixeles[indice].r = pixel-&gt;px.r; //    copiar el color
+        imgArr.pixeles[indice].g = pixel-&gt;px.g;
+        imgArr.pixeles[indice].b = pixel-&gt;px.b;
+        pixel = pixel-&gt;sig;                     //    siguiente nodo
+    }
+}</code></pre>
+<div class="warn"><b>Dos cosas raras de la letra, que no hay que "arreglar" al compilar.</b> (1) Escribe <code>imgArr.pixeles</code> con punto aunque <code>imgArr</code> es un puntero: se entiende como <code>imgArr-&gt;pixeles</code>. (2) La fórmula <code>col * largo + fila</code> mezcla columna y fila (lo usual sería <code>fila * largo + col</code>). La letra dice que las imágenes están bien formadas, así que se compila <b>tal cual está escrita</b>, y la solución oficial hace lo mismo.</div>
+
+<h3>Miralo funcionar</h3>
+<p>Un ejemplo chico: <b>largo = 3</b> y <b>ancho = 2</b> (N = 6 píxeles) y una lista con 3 nodos. Avanzá paso a paso y mirá qué línea del C se ejecuta, cómo cambian las variables y qué casilla del arreglo se pinta.</p>
+<div class="card viz" id="viz">
+  <div class="viz-top"><button type="button" class="btn" id="vPaso">Paso ▶</button><button type="button" class="btn sec" id="vAuto">Reproducir</button><button type="button" class="btn sec" id="vReset">Reiniciar</button><span class="viz-msg" id="vMsg"></span></div>
+  <div class="viz-grid">
+    <div><h4>Código</h4><ol class="lines" id="vCode"></ol></div>
+    <div><h4>Variables</h4><table class="vars" id="vVars"></table>
+      <h4>Lista (imgLista-&gt;pixeles)</h4><div class="chain" id="vList"></div>
+      <h4>Arreglo (imgArr-&gt;pixeles)</h4><div class="arr" id="vArr"></div></div>
+  </div>
+</div>
+
+<h2 id="pasos">Parte 2 · Pasos hasta la respuesta</h2>
+<p>Cada paso termina con una pregunta corta. Si la respondés bien se abre el siguiente; si te trabás podés abrirlo igual. El avance queda guardado en este navegador.</p>
+<div class="progress"><div class="bar"><span id="pBar"></span></div><span id="pTxt"></span><button type="button" class="link" id="pReset">Volver a bloquear todo</button></div>
+
+<section class="paso" data-n="1">
+<h3><span class="num">1</span> Tamaños y desplazamientos</h3>
+<p>Todo el ejercicio depende de saber dónde está cada campo. Regla: se suman los tamaños de los campos anteriores.</p>
+<table class="offs"><tr><th>Estructura</th><th>Campo</th><th>Desplazamiento</th><th>Tamaño</th></tr>
+<tr><td rowspan="3">pixel (3 bytes)</td><td>r</td><td>+0</td><td>1</td></tr><tr><td>g</td><td>+1</td><td>1</td></tr><tr><td>b</td><td>+2</td><td>1</td></tr>
+<tr><td rowspan="4">nodoPixel (7 bytes)</td><td>px (r, g, b)</td><td>+0, +1, +2</td><td>3</td></tr><tr><td>columna</td><td>+3</td><td>1</td></tr><tr><td>fila</td><td>+4</td><td>1</td></tr><tr><td>sig</td><td>+5</td><td>2</td></tr>
+<tr><td rowspan="3">imagenRGBLista (4 bytes)</td><td>largo</td><td>+0</td><td>1</td></tr><tr><td>ancho</td><td>+1</td><td>1</td></tr><tr><td>pixeles (puntero)</td><td>+2</td><td>2</td></tr>
+<tr><td rowspan="3">imagenRGBArreglo (2 + 3N)</td><td>largo</td><td>+0</td><td>1</td></tr><tr><td>ancho</td><td>+1</td><td>1</td></tr><tr><td>pixeles[i]</td><td>+2 + 3i</td><td>3 cada uno</td></tr></table>
+<div class="check" data-ans="5" data-kind="num"><p><b>Para seguir:</b> ¿en qué desplazamiento empieza <code>sig</code> dentro de un <code>nodoPixel</code>?</p></div>
+</section>
+
+<section class="paso" data-n="2">
+<h3><span class="num">2</span> Parte a): la imagen de 2×2 en memoria</h3>
+<p>Con largo = 2 y ancho = 2 hay N = 4 píxeles. Primero van <code>largo</code> y <code>ancho</code>, y después los 4 píxeles de 3 bytes cada uno, en orden. Cambiá el tamaño para ver cómo crece el mapa.</p>
+<p class="ctl">largo <select id="aL"></select> ancho <select id="aA"></select></p>
+<div id="aMap"></div>
+<div class="check" data-ans="14" data-kind="num"><p><b>Para seguir:</b> ¿cuántos bytes ocupa la variable <code>img</code> de 2×2?</p></div>
+</section>
+
+<section class="paso" data-n="3">
+<h3><span class="num">3</span> Parte b): el marco de pila</h3>
+<p>"Parámetros por stack" en el curso significa: quien llama hace <code>PUSH</code> de los parámetros <b>de derecha a izquierda</b> y después <code>CALL</code>. Así el primer parámetro queda más cerca del tope. Dentro del procedimiento se hace <code>PUSH BP</code> y <code>MOV BP, SP</code> para leerlos con <code>[BP + k]</code>.</p>
+<div class="stackwrap">
+<pre class="caller"><code>; quien llama
+PUSH offset imgLista   ; 2.º parámetro
+PUSH offset imgArr     ; 1.er parámetro
+CALL imgListaToArreglo</code></pre>
+<table class="stack"><tr><th>Dirección</th><th>Contenido</th><th>Quién lo puso</th></tr>
+<tr><td>[BP + 6]</td><td><b>imgLista</b></td><td>PUSH de quien llama</td></tr>
+<tr><td>[BP + 4]</td><td><b>imgArr</b></td><td>PUSH de quien llama</td></tr>
+<tr><td>[BP + 2]</td><td>IP de retorno</td><td>CALL</td></tr>
+<tr class="bp"><td>[BP + 0]</td><td>BP viejo ← BP y SP apuntan acá</td><td>PUSH BP</td></tr>
+<tr><td>[BP − 2] …</td><td>AX, BX, CX, DX, SI, DI guardados</td><td>PUSH del prólogo</td></tr></table></div>
+<ul><li><b>Preservar registros:</b> <code>PUSH</code> de cada registro que se modifica al entrar y <code>POP</code> en orden inverso al salir.</li>
+<li><b>Retirar los parámetros:</b> son 2 palabras = 4 bytes, así que se vuelve con <code>RET 4</code>.</li>
+<li>Los punteros son desplazamientos en ES: todo acceso a las imágenes lleva el prefijo <code>ES:</code>. Los parámetros en cambio están en la pila, y <code>[BP + k]</code> usa SS por defecto.</li></ul>
+<div class="check" data-kind="sel" data-ans="imgLista" data-opts="imgArr|imgLista|IP de retorno|BP viejo"><p><b>Para seguir:</b> ¿qué hay en <code>[BP + 6]</code>?</p></div>
+</section>
+
+<section class="paso" data-n="4">
+<h3><span class="num">4</span> Elegir qué registro guarda cada cosa</h3>
+<p>Antes de escribir código conviene decidir los registros. La restricción que manda es el direccionamiento del 8086: entre corchetes solo se puede usar <b>una base (BX o BP)</b>, <b>un índice (SI o DI)</b> y un número.</p>
+<table><tr><th>Válido</th><th>No válido</th></tr>
+<tr><td><code>[BX + 3]</code>, <code>[SI + 2]</code>, <code>[DI + BX + 4]</code>, <code>[BP + SI + 1]</code></td><td><code>[DI + SI + 2]</code> (dos índices), <code>[BX + BP]</code> (dos bases), <code>[AX]</code>, <code>[DX + 1]</code>, <code>[CX]</code></td></tr></table>
+<table><tr><th>Variable del C</th><th>Registro</th><th>Por qué</th></tr>
+<tr><td>imgArr</td><td>DI</td><td>índice: se combina con BX en <code>[DI + BX + k]</code></td></tr>
+<tr><td>imgLista</td><td>SI</td><td>solo se usa al principio; después SI queda libre</td></tr>
+<tr><td>largo, ancho</td><td>CH, CL</td><td>bytes; CH (largo) se usa otra vez en el while</td></tr>
+<tr><td>largo · ancho</td><td>AX</td><td><code>MUL</code> deja el producto en AX</td></tr>
+<tr><td>i</td><td>DX</td><td>contador del for</td></tr>
+<tr><td>pixel</td><td>BX</td><td>tiene que ser base para leer <code>ES:[BX + 3]</code>, <code>ES:[BX + 5]</code></td></tr>
+<tr><td>3 · indice</td><td>SI (en el while)</td><td>BX está ocupado con pixel; <b>BP no se puede tocar</b>: es el marco de pila</td></tr></table>
+<div class="check" data-kind="sel" data-ans="No" data-opts="Sí|No"><p><b>Para seguir:</b> ¿se puede escribir <code>MOV ES:[DI + SI + 2], DL</code>?</p></div>
+</section>
+
+<section class="paso" data-n="5">
+<h3><span class="num">5</span> Prólogo y cantidad de píxeles</h3>
+<pre><code>PROC imgListaToArreglo
+    PUSH BP
+    MOV  BP, SP                   ; [BP+4] = imgArr, [BP+6] = imgLista
+    PUSH AX                       ; preservar todos los registros que se usan
+    PUSH BX
+    PUSH CX
+    PUSH DX
+    PUSH SI
+    PUSH DI
+    MOV  SI, [BP + 6]             ; SI = imgLista
+    MOV  DI, [BP + 4]             ; DI = imgArr
+    MOV  CH, ES:[SI]              ; CH = largo = imgLista-&gt;largo
+    MOV  CL, ES:[SI + 1]          ; CL = ancho = imgLista-&gt;ancho
+    MOV  AL, CL
+    MUL  CH                       ; AX = ancho * largo (cantidad de píxeles)</code></pre>
+<div class="key"><b>MUL de 8 bits:</b> <code>MUL reg8</code> hace AL × reg8 y deja el resultado de 16 bits en <b>AX</b>. No toca DX (el <code>MUL</code> de 16 bits sí lo usa).</div>
+<div class="check" data-kind="sel" data-ans="AX" data-opts="AL|AX|DX:AX|CX"><p><b>Para seguir:</b> después de <code>MUL CH</code>, ¿dónde queda largo × ancho?</p></div>
+</section>
+
+<section class="paso" data-n="6">
+<h3><span class="num">6</span> El for: pintar todo de blanco</h3>
+<p>El píxel <code>i</code> empieza en <code>imgArr + 2 + 3i</code>. Para multiplicar por 3 sin <code>MUL</code> (AX está ocupado con el límite) se suma tres veces: BX = i + i + i.</p>
+<pre><code>    XOR  DX, DX                   ; DX = i = 0
+for:
+    CMP  DX, AX                   ; i &lt; largo * ancho ?
+    JGE  finfor
+    MOV  BX, DX                   ; BX = i
+    ADD  BX, BX                   ; BX = 2i
+    ADD  BX, DX                   ; BX = 3i (cada píxel ocupa 3 bytes)
+    MOV  BYTE PTR ES:[DI + BX + 2], 255   ; pixeles[i].r = 255
+    MOV  BYTE PTR ES:[DI + BX + 3], 255   ; pixeles[i].g = 255
+    MOV  BYTE PTR ES:[DI + BX + 4], 255   ; pixeles[i].b = 255
+    INC  DX                       ; i++
+    JMP  for
+finfor:</code></pre>
+<ul><li><code>BYTE PTR</code> es obligatorio: con un número y memoria el ensamblador no sabe si escribir 1 o 2 bytes.</li>
+<li><code>JGE</code> compara con signo porque <code>i</code> es <code>short</code>. Por la parte c) N ≤ 6553, así que nunca llega a valores negativos.</li></ul>
+<div class="check" data-ans="12" data-kind="num"><p><b>Para seguir:</b> ¿a qué desplazamiento desde DI está <code>pixeles[3].g</code>?</p></div>
+</section>
+
+<section class="paso" data-n="7">
+<h3><span class="num">7</span> El while: recorrer la lista</h3>
+<pre><code>    MOV  BX, ES:[SI + 2]          ; BX = pixel = imgLista-&gt;pixeles
+while:
+    CMP  BX, 0                    ; pixel != NULL ?
+    JE   fin                      ; si es NULL, se termina
+    MOV  AL, ES:[BX + 3]          ; AL = col = pixel-&gt;columna
+    MOV  DL, ES:[BX + 4]          ; DL = fila = pixel-&gt;fila
+    XOR  DH, DH                   ; DX = fila (16 bits)
+    MUL  CH                       ; AX = col * largo
+    ADD  AX, DX                   ; AX = indice = col * largo + fila
+    MOV  SI, AX                   ; SI = indice (imgLista ya no hace falta)
+    ADD  SI, SI                   ; SI = 2 * indice
+    ADD  SI, AX                   ; SI = 3 * indice
+    ADD  SI, DI                   ; SI = DI + 3 * indice
+    MOV  DL, ES:[BX]              ; DL = pixel-&gt;px.r
+    MOV  ES:[SI + 2], DL          ; pixeles[indice].r = DL
+    MOV  DL, ES:[BX + 1]          ; DL = pixel-&gt;px.g
+    MOV  ES:[SI + 3], DL          ; pixeles[indice].g = DL
+    MOV  DL, ES:[BX + 2]          ; DL = pixel-&gt;px.b
+    MOV  ES:[SI + 4], DL          ; pixeles[indice].b = DL
+    MOV  BX, ES:[BX + 5]          ; pixel = pixel-&gt;sig
+    JMP  while
+fin:</code></pre>
+<ul><li>No se puede copiar memoria a memoria con <code>MOV</code>: cada color pasa por DL.</li>
+<li><code>ADD SI, DI</code> existe porque <code>[DI + SI + 2]</code> no es válido (paso 4).</li>
+<li>El salto que sale del while se toma cuando <code>pixel == NULL</code>, o sea cuando la comparación da igual.</li></ul>
+<div class="check" data-kind="sel" data-ans="JE fin" data-opts="JE fin|JNE fin|JG fin|JMP fin"><p><b>Para seguir:</b> después de <code>CMP BX, 0</code>, ¿qué salto termina el while cuando la lista se acabó?</p></div>
+</section>
+
+<section class="paso" data-n="8">
+<h3><span class="num">8</span> Epílogo: restaurar y retirar parámetros</h3>
+<pre><code>    POP  DI                       ; restaurar en orden inverso
+    POP  SI
+    POP  DX
+    POP  CX
+    POP  BX
+    POP  AX
+    POP  BP
+    RET  4                        ; volver y retirar los 2 parámetros (2 x 2 bytes)
+ENDP</code></pre>
+<p><code>RET 4</code> saca el IP de retorno y además suma 4 a SP, que es lo que pide "retirar los parámetros del stack". La solución oficial llega a lo mismo con un truco: copia el IP de retorno encima del segundo parámetro, hace <code>ADD SP, 4</code> y después <code>RET</code>. Las dos formas sirven si BP sigue apuntando al marco.</p>
+<div class="check" data-ans="4" data-kind="num"><p><b>Para seguir:</b> en <code>RET n</code>, ¿qué número va para retirar los dos parámetros?</p></div>
+</section>
+
+<section class="paso" data-n="9">
+<h3><span class="num">9</span> Parte c): cuántos píxeles entran</h3>
+<p>Sea N = largo × ancho. Hay que ver el <b>peor caso</b> de cada imagen, "independientemente de los colores":</p>
+<table><tr><th>Imagen</th><th>Tamaño</th><th>Por qué</th></tr>
+<tr><td>imagenRGBArreglo</td><td>2 + 3N</td><td>siempre tiene los N píxeles</td></tr>
+<tr><td>imagenRGBLista</td><td>4 + 7N</td><td>peor caso: ningún píxel es blanco, hay un nodo de 7 bytes por píxel</td></tr></table>
+<p>Las dos tienen que entrar en el mismo segmento de 64 KB = 65536 bytes:</p>
+<pre class="calc">(2 + 3N) + (4 + 7N) ≤ 65536
+          6 + 10N ≤ 65536
+              10N ≤ 65530
+                N ≤ 6553</pre>
+<div class="check" data-ans="6553" data-kind="num"><p><b>Para seguir:</b> ¿cuál es la máxima cantidad de píxeles?</p></div>
+</section>
+
+<section class="paso" data-n="10" id="p10">
+<h3><span class="num">10</span> Respuesta oficial</h3>
+<p>Transcripción de la solución oficial (<a href="https://github.com/ivan1arriola/ArquiCompTeorico/blob/main/Material_Curso/Pruebas_anteriores/Letras%20y%20soluciones%20-%20Ex%C3%A1menes%20Anteriores-20261125/2026/solExAC202607.pdf#page=10" target="_blank" rel="noopener">PDF, páginas 10 a 12</a>), sin corregir. Abajo está lo que hay que saber antes de copiarla.</p>
+<h4>a)</h4>
+<table><tr><th>Dirección</th><th>Contenido</th></tr>
+<tr><td>ES:[BX]</td><td>img.largo</td></tr><tr><td>ES:[BX+1]</td><td>img.ancho</td></tr>
+<tr><td>ES:[BX+2]</td><td>img.pixeles[0].r</td></tr><tr><td>ES:[BX+3]</td><td>img.pixeles[0].g</td></tr><tr><td>ES:[BX+4]</td><td>img.pixeles[0].b</td></tr>
+<tr><td>ES:[BX+5]</td><td>img.pixeles[1].r</td></tr><tr><td>ES:[BX+6]</td><td>img.pixeles[1].g</td></tr><tr><td>ES:[BX+7]</td><td>img.pixeles[1].b</td></tr>
+<tr><td>ES:[BX+8]</td><td>img.pixeles[2].r</td></tr><tr><td>ES:[BX+9]</td><td>img.pixeles[2].g</td></tr><tr><td>ES:[BX+A]</td><td>img.pixeles[2].b</td></tr>
+<tr><td>ES:[BX+B]</td><td>img.pixeles[3].r</td></tr><tr><td>ES:[BX+C]</td><td>img.pixeles[3].g</td></tr><tr><td>ES:[BX+D]</td><td>img.pixeles[3].b</td></tr></table>
+<p>(El tamaño, 14 bytes, no lo escribe pero sale de la tabla: de BX a BX+D.)</p>
+<h4>b)</h4>
+<pre class="oficial"><code>PROC imgListaToArreglo
+PUSH BP
+MOV BP, SP
+PUSH AX
+PUSH BX
+PUSH CX
+PUSH DX
+PUSH SI
+PUSH DI
+MOV SI, [BP + 6]
+MOV DI, [BP + 4]
+MOV CH, ES:[SI]
+MOV CL, ES:[SI + 1]
+MOV AL, CL
+MUL CH           ; AX = ancho * largo
+XOR DX, DX      ; DX = i
+for:
+CMP DX, AX
+JGE finfor
+MOV BX, DX    ; cada píxel ocupa 3 bytes, por lo tanto se multiplica i * 3 para
+ADD BX, BX     ; hallar el desplazamiento
+ADD BX, DX
+MOV byte_ptr ES:[DI + BX + 2], 255        ; arreglo de píxeles comienza en ES:[DI + 2]
+MOV byte_ptr ES:[DI + BX + 3], 255
+MOV byte_ptr ES:[DI + BX + 4], 255
+INC DX
+JMP for
+finfor:
+MOV BX, ES:[SI + 2]
+while:
+CMP BX, 0
+<mark>JNE  fin</mark>
+MOV AL, ES:[BX + 3]
+MOV DL, ES:[BX + 4]
+XOR DH, DH
+MUL CH                        ; AX = col * largo
+ADD AX, DX               ; AX = col * largo + fila
+<mark>MOV BP, AX</mark>
+<mark>ADD BP, BP</mark>
+<mark>ADD BP, AX                 ; se convierte índice en puntero</mark>
+MOV DL, ES:[BX]
+<mark>MOV ES:[DI + BP + 2], DL</mark>
+MOV DL, ES:[BX + 1]
+<mark>MOV ES:[DI + BP + 3], DL</mark>
+MOV DL, ES:[BX + 2]
+<mark>MOV ES:[DI + BP + 4], DL</mark>
+MOV BX, ES:[BX + 5]
+JMP while
+fin:
+<mark>MOV BX, [BP + 2]</mark>
+<mark>MOV [BP + 6], BX</mark>
+POP DI
+POP SI
+POP DX
+POP CX
+POP BX
+POP AX
+POP BP
+ADD SP, 4
+RET
+ENDP</code></pre>
+<h4>c)</h4>
+<p>Sea N = largo * ancho, la cantidad de píxeles. Una variable de tipo imagenRGBArreglo ocupa 2 + 3 * N bytes. Mientras tanto, el tamaño de la variable de tipo imagenRGBLista depende de cuántos píxeles de color diferente de color tenga. El peor caso se da cuando todos los píxeles tienen valor distinto a blanco, ya que en ese caso cada píxel tiene un nodo y por tanto ocupa 4 + 7 * N bytes. Como ambas variables deben estar contenidas en el segmento ES, la máxima cantidad de píxeles que pueden tener las imágenes es:</p>
+<pre class="calc">2 + 3*N + 4 + 7 * N &lt; 65536
+6 + 10N &lt;= 65536
+N &lt;= 6553</pre>
+
+<h4>Lo que hay que saber de la oficial</h4>
+<div class="warn"><p><b>a) y c) están bien. La b) tal como está no funciona.</b> Se probó en un emulador de 8086 (NASM + Unicorn) con 200 imágenes al azar:</p>
+<table class="res"><tr><th>Versión</th><th>Casos que fallan</th></tr>
+<tr><td>Oficial tal cual</td><td><span class="bad">200 de 200</span></td></tr>
+<tr><td>Oficial cambiando solo <code>JNE fin</code> por <code>JE fin</code></td><td><span class="bad">188 de 200</span></td></tr>
+<tr><td>Además, SI en lugar de BP para el índice (la de los pasos 5 a 8, con <code>RET 4</code>)</td><td><span class="ok">0 de 200</span></td></tr></table>
+<ul><li><b><code>JNE fin</code> está al revés:</b> sale del while justo cuando hay un nodo. Si la lista no está vacía no copia nada; si está vacía entra a leer en la dirección 0.</li>
+<li><b>Usa BP como índice.</b> Pisa el puntero al marco de pila, entonces <code>MOV BX, [BP + 2]</code> y <code>MOV [BP + 6], BX</code> leen y escriben cualquier lugar (además con SS, no con ES). El retorno termina en basura. Por eso en el paso 4 se eligió SI.</li>
+<li><code>byte_ptr</code> se escribe <code>BYTE PTR</code>.</li></ul>
+<p>El truco del final (<code>MOV [BP + 6], BX</code> con el IP, <code>ADD SP, 4</code>, <code>RET</code>) sí es correcto mientras BP no se toque; <code>RET 4</code> es lo mismo y más corto.</p></div>
+<p class="fuente">Verificación: <code>Proyecto/Verificaciones/Problemas_ultimos_3_examenes/</code> (prueba_img.py, img_pagina.asm, img_oficial.asm). La misma errata está en la tarjeta de <a href="../practica/#solExAC202607-Problema_2">Práctica</a>.</p>
+</section>
+
+</main>
+<footer class="site-footer"><span>Arquitectura de Computadoras · FING · UdelaR</span><a href="../../">Inicio del sitio</a></footer></div>
+<script src="img.js"></script>
+</body></html>
