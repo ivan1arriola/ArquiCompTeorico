@@ -38,3 +38,8 @@ Espacio local autónomo y memoria persistente del proyecto de estudio de **Arqui
 El estándar vigente es **V7** ([Marco del libro](Proyecto/MARCO_LIBRO.md)): un libro de 20 capítulos, cada uno en carpeta propia, con Markdown convertido desde la Nota y después enriquecido. La extracción base de las 20 Notas está disponible. El cotejo exhaustivo, la clasificación final de recursos y el enriquecimiento siguen pendientes; cada capítulo conserva sus avisos de estado. V6, V5 y V4 son antecedentes.
 
 Las guías de `Guia_Segundo_Parcial_2026/` se mantienen solo como referencia de formato: no son fuentes válidas de contenido. Consultar [`Proyecto/MEMORIA_DE_TRABAJO.md`](Proyecto/MEMORIA_DE_TRABAJO.md) para conocer el estado real y las correcciones pendientes.
+
+
+## Sitio web interactivo
+
+El proyecto incluye una aplicación web estática que integra el libro V7, las preguntas teóricas, los problemas resueltos y un simulador de interrupciones. La construcción, las pruebas y la publicación en GitHub Pages se documentan en [sitio/README.md](sitio/README.md). URL prevista: <https://ivan1arriola.github.io/ArquiCompTeorico/>.

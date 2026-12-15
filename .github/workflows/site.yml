@@ -1,0 +1,70 @@
+name: Build and publish study site
+
+on:
+  push:
+    branches:
+      - main
+      - web/arqui-interactivo
+  pull_request:
+    paths:
+      - 'Material_Estudio_Libro/**'
+      - 'Material_Estudio_Preguntas/**'
+      - 'Material_Estudio_Problemas/**'
+      - 'Herramientas/web/**'
+      - 'sitio/**'
+      - '.github/workflows/site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes pandoc
+      - name: Verify content extraction and build logic
+        run: python -m unittest discover -s Herramientas/web/tests -v
+      - name: Verify interactive modules
+        run: npm test --prefix sitio
+      - name: Build static site
+        run: python Herramientas/web/build_site.py
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio/dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -91,3 +91,8 @@ sitio/
 - La búsqueda devuelve resultados de capítulos y preguntas.
 - La aplicación puede instalarse y volver a abrirse sin conexión después de la primera carga.
 - Las pruebas automatizadas y la construcción completa pasan sin modificar las fuentes originales.
+
+
+## Publicación en GitHub Pages
+
+La aplicación se publica como sitio público del repositorio en <https://ivan1arriola.github.io/ArquiCompTeorico/>. El workflow `.github/workflows/site.yml` verifica los cambios en Pull Requests y despliega los pushes a `main` o `web/arqui-interactivo`. El repositorio y el material son públicos. El progreso de las tarjetas se guarda únicamente en `localStorage`; no existe backend ni sincronización de datos personales.

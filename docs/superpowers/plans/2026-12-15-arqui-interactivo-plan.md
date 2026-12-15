@@ -89,3 +89,8 @@ Verificación final:
 - Comprobar que no se modificaron los materiales fuente ni los PR existentes.
 - Verificar accesibilidad básica, navegación por teclado, estados vacíos y errores de carga.
 - Informar las pruebas ejecutadas, limitaciones restantes y el estado de la rama. No fusionar ni publicar automáticamente.
+
+
+## Aprobación de publicación (15/12/2026)
+
+Iván confirmó que el sitio debe publicarse en GitHub. La plataforma elegida es GitHub Pages, con despliegue automático desde `main` y desde `web/arqui-interactivo`. Los Pull Requests ejecutan las pruebas y la construcción, pero no despliegan. Para el primer despliegue, Pages debe tener configurado **Settings → Pages → Build and deployment → Source: GitHub Actions**.

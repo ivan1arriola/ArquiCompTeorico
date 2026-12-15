@@ -253,3 +253,13 @@ Se inspeccionaron 20 páginas y se identificaron los 18 recursos gráficos; comp
 ### Intel 8086 — fuente 4 (06/12/2026)
 
 Revisión de 37 diapositivas de Interrupciones y DMA, con imágenes completas y recuperación de texto/código gráfico seleccionado. Base editorial afcb4397b05d15d939568339cf2b3a4d129c350b. Erratas RESET (verificadas con Intel), OUT y LED; tabla de instrucciones, IVT, diagrama de estados, ASM y prueba reproducible de modelo LED. Comprobación JS de 360 tics y 256 vectores. Quedan 189 páginas de fuentes 1–3 por inspeccionar, cotejo exhaustivo, recortes, emulación, evaluaciones y compilación. No se declara terminado.
+
+
+## 15. Sitio web interactivo (15/12/2026)
+
+- Iván aprobó la arquitectura estática y el plan por etapas, y confirmó que el sitio debe publicarse en GitHub.
+- Implementación en la rama aislada `web/arqui-interactivo`; no modifica `main` ni los PR existentes.
+- La aplicación se construye desde las fuentes canónicas del libro V7, el banco T01–T10 y las cinco partes de problemas. No se mantienen copias manuales del contenido.
+- Componentes previstos: lector de capítulos, 116 tarjetas con filtros y progreso local, seis problemas resueltos, búsqueda global y simulador didáctico de dos controladores sobre una línea INT común.
+- El workflow `.github/workflows/site.yml` ejecuta pruebas, construye el sitio y publica mediante GitHub Pages al recibir `push` en `main` o en la rama de trabajo. La activación inicial de Pages requiere seleccionar GitHub Actions como fuente en Settings → Pages.
+- Estado de esta anotación: implementación y pruebas locales preparadas; la ejecución completa sobre las fuentes reales y el primer despliegue quedan sujetos al resultado de GitHub Actions.
