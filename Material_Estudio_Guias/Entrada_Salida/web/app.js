@@ -164,6 +164,21 @@ sc('retfmal', { title: 'Error: terminar la rutina con RETF', regs: { SS: 0x3000,
   code: INTCODE([
     { t: 'RETF', ip: 0x0013, sz: 1, d: 'RETF saca IP y CS: vuelve al lugar correcto (1000h:0200h), pero FLAGS queda en la pila (SP = 0FFEh, desbalanceada) e IF sigue en 0: el sistema ya no atiende interrupciones.' }]) });
 
+
+// reproducción automática de un widget con pasos
+function autoplay(box, getK, setK, max, draw, ms) {
+  const btn = document.createElement('button'); btn.className = 'play'; btn.textContent = '▶ reproducir';
+  box.querySelector('.ctl').insertBefore(btn, box.querySelector('.cnt'));
+  let t = null;
+  function stop() { clearInterval(t); t = null; btn.textContent = '▶ reproducir'; btn.classList.remove('on'); }
+  btn.addEventListener('click', () => {
+    if (t) { stop(); return; }
+    if (getK() >= max) { setK(0); draw(); }
+    btn.textContent = '⏸ pausar'; btn.classList.add('on');
+    t = setInterval(() => { if (getK() >= max) { stop(); return; } setK(getK() + 1); draw(); if (getK() >= max) stop(); }, ms || 1300);
+  });
+  box.querySelector('.ctl').addEventListener('click', e => { if (e.target !== btn && e.target.dataset.a) stop(); });
+}
 // ---------- Vista del simulador ----------
 function stackSim(box) {
   const S0 = SC[box.dataset.esc]; if (!S0) return;
@@ -206,6 +221,7 @@ function stackSim(box) {
   }
   function memLabel(a) { const n = a >> 2, r = a & 3; return ['IP tipo ' + n + ' (byte bajo)', 'IP tipo ' + n + ' (byte alto)', 'CS tipo ' + n + ' (byte bajo)', 'CS tipo ' + n + ' (byte alto)'][r]; }
   box.querySelector('.ctl').addEventListener('click', e => { const a = e.target.dataset.a; if (!a) return; if (a === 'r') k = 0; if (a === 'b') k = Math.max(0, k - 1); if (a === 'n') k = Math.min(S0.code.length, k + 1); if (a === 'e') k = S0.code.length; draw(); });
+  autoplay(box, () => k, v => { k = v; }, S0.code.length, draw, 1500);
   draw();
 }
 
@@ -351,7 +367,7 @@ function cicloW(box) {
   let k = 0;
   function draw() { box.querySelectorAll('svg g').forEach(g => g.classList.remove('hl')); hl[pasos[k][0]].forEach(i => box.querySelector('#' + i).classList.add('hl')); $('.desc', box).innerHTML = '<b>' + (k + 1) + '.</b> ' + pasos[k][1]; $('.cnt', box).textContent = 'paso ' + (k + 1) + ' de ' + pasos.length; }
   box.querySelector('.ctl').addEventListener('click', e => { if (e.target.dataset.a === 'n') k = Math.min(pasos.length - 1, k + 1); if (e.target.dataset.a === 'b') k = Math.max(0, k - 1); draw(); });
-  // ids únicos por si hay varios
+  autoplay(box, () => k, v => { k = v; }, pasos.length - 1, draw, 2200);
   draw();
 }
 
@@ -383,7 +399,71 @@ function orW(box) {
   $('.e', box).addEventListener('change', draw); draw();
 }
 
-const W = { stack: stackSim, freq: freqW, tics: ticW, vector: vecW, bits: bitsW, num: numW, seg: segW, mask: maskW, ciclo: cicloW, orc: orW };
+
+// ====================== 8259 ======================
+function picW(box) {
+  const st = { irr: Array(8).fill(0), imr: Array(8).fill(0), isr: Array(8).fill(0), IF: 1, log: 'Hacé clic en las celdas de <b>IRR</b> para que un periférico pida atención.' };
+  box.classList.add('pic');
+  box.innerHTML = '<div class="simt">▶ El 8259 por dentro: pedidos, máscara y prioridad</div>' +
+    '<div class="row">Tipo base (lo configura el software) = <input class="base" value="08" size="3">h &nbsp; <label><input type="checkbox" class="if" checked> IF de la CPU (1 = acepta interrupciones)</label></div>' +
+    '<div class="picg"></div><div class="picout"></div><div class="desc"></div>' +
+    '<div class="ctl"><button data-a="inta">La CPU atiende (INTA)</button><button data-a="eoi">La rutina termina: EOI + IRET</button><button data-a="rst">Reiniciar</button></div>';
+  const g = $('.picg', box), out = $('.picout', box), desc = $('.desc', box), ifc = $('.if', box), base = $('.base', box);
+  const nom = ['teclado', 'timer', 'disco', 'red', 'audio', 'mouse', 'impresora', 'reloj'];
+  function calc() {
+    const c = []; for (let i = 0; i < 8; i++) { let blk = false; for (let j = 0; j <= i; j++) if (st.isr[j]) blk = true; if (st.irr[i] && !st.imr[i] && !blk) c.push(i); }
+    return { win: c.length ? c[0] : -1, cand: c };
+  }
+  function draw() {
+    const r = calc(), b = parseInt(base.value, 16) || 0, acepta = r.win >= 0 && st.IF;
+    let h = '<div class="pcols"><div class="chipbox"><div class="chiplab">8259</div>';
+    ['IRR', 'IMR', 'ISR'].forEach(reg => {
+      const key = reg.toLowerCase();
+      h += '<div class="prow"><div class="plab"><b>' + reg + '</b><small>' + { IRR: 'pedidos recibidos', IMR: 'enmascarados (1 = ignorar)', ISR: 'en atención' }[reg] + '</small></div>';
+      for (let i = 0; i < 8; i++) h += '<button class="pc ' + key + (st[key][i] ? ' on' : '') + (key === 'irr' && i === r.win ? ' win' : '') + '" data-r="' + key + '" data-i="' + i + '" title="' + (key === 'isr' ? 'solo lectura: lo pone el 8259' : 'clic para cambiar') + '"><span>IRQ' + i + '</span>' + st[key][i] + '</button>';
+      h += '</div>';
+    });
+    h += '<div class="prow names"><div class="plab"><small>periférico de ejemplo</small></div>' + nom.map(n => '<div class="pn">' + n + '</div>').join('') + '</div></div>';
+    h += '<div class="wires"><div class="wire ' + (r.win >= 0 ? 'hot' : '') + '"><b>INT</b><i></i><small>' + (r.win >= 0 ? '= 1' : '= 0') + '</small></div>' +
+      '<div class="cpubox ' + (acepta ? 'hot' : '') + '"><b>CPU</b><small>INTR ' + (r.win >= 0 ? '= 1' : '= 0') + '<br>IF = ' + (+st.IF) + '</small></div></div></div>';
+    g.innerHTML = h;
+    let o;
+    if (r.win < 0) {
+      const pend = st.irr.map((v, i) => v ? i : -1).filter(i => i >= 0);
+      o = pend.length ? 'Hay pedidos (' + pend.map(i => 'IRQ' + i).join(', ') + ') pero ninguno pasa: ' + pend.map(i => st.imr[i] ? 'IRQ' + i + ' está enmascarado' : 'IRQ' + i + ' espera a que termine una interrupción de igual o mayor prioridad').join('; ') + '. <b>INT = 0</b>.' : 'Sin pedidos: <b>INT = 0</b>.';
+    } else {
+      o = 'Entre los pedidos habilitados gana <b>IRQ' + r.win + '</b> (menor número = mayor prioridad)' + (r.cand.length > 1 ? '; esperan ' + r.cand.slice(1).map(i => 'IRQ' + i).join(', ') : '') + '. El 8259 pone <b>INT = 1</b>. ' + (st.IF ? 'Como IF = 1, la CPU acepta al terminar la instrucción.' : '<span class="bad">IF = 0: la CPU todavía no atiende.</span>') +
+        '<br>Si la CPU responde con INTA, el 8259 le dará el tipo <b>' + hex(b + r.win, 2) + 'h</b> = base ' + hex(b, 2) + 'h + ' + r.win + ' → entrada del vector en 4 × ' + (b + r.win) + ' = <b>' + hex(4 * (b + r.win), 3) + 'h</b>.';
+    }
+    out.innerHTML = '<div class="pout">' + o + '</div>';
+    desc.innerHTML = st.log;
+    ifc.checked = !!st.IF;
+  }
+  g.addEventListener('click', e => {
+    const bt = e.target.closest('button.pc'); if (!bt) return; const k = bt.dataset.r, i = +bt.dataset.i;
+    if (k === 'isr') { st.log = 'ISR no se toca a mano: lo pone el 8259 cuando la CPU responde con INTA y lo baja el EOI.'; draw(); return; }
+    st[k][i] ^= 1; st.log = k === 'irr' ? (st.irr[i] ? 'El periférico de IRQ' + i + ' (' + nom[i] + ') levanta su línea: se anota en IRR.' : 'Se retiró el pedido de IRQ' + i + '.') : (st.imr[i] ? 'IRQ' + i + ' queda enmascarada en el 8259: su pedido se guarda en IRR pero no llega a la CPU.' : 'IRQ' + i + ' vuelve a estar habilitada.'); draw();
+  });
+  ifc.addEventListener('change', () => { st.IF = ifc.checked ? 1 : 0; st.log = st.IF ? '<b>STI</b>: IF = 1 (la CPU vuelve a aceptar). Si la rutina lo ejecuta, permite interrupciones de interrupción.' : '<b>CLI</b>: IF = 0.'; draw(); });
+  base.addEventListener('input', draw);
+  $('.ctl', box).addEventListener('click', e => {
+    const a = e.target.dataset.a; if (!a) return; const r = calc(), b = parseInt(base.value, 16) || 0;
+    if (a === 'rst') { st.irr.fill(0); st.imr.fill(0); st.isr.fill(0); st.IF = 1; st.log = 'Reiniciado.'; }
+    if (a === 'inta') {
+      if (r.win < 0 || !st.IF) { st.log = '<span class="bad">No hay nada para atender: ' + (r.win < 0 ? 'INT = 0.' : 'IF = 0, la CPU no acepta.') + '</span>'; }
+      else { st.isr[r.win] = 1; st.irr[r.win] = 0; st.IF = 0; st.log = '<b>INTA</b>: el 8259 anota IRQ' + r.win + ' en ISR, borra su pedido de IRR y pone el tipo <b>' + hex(b + r.win, 2) + 'h</b> en el bus de datos. La CPU apila FLAGS, CS e IP, pone IF = 0 y salta a la rutina. Mientras IRQ' + r.win + ' esté en ISR, solo pueden interrumpirla pedidos de IRQ menores (más prioritarios), y solo si la rutina hace STI.'; }
+    }
+    if (a === 'eoi') {
+      const h = st.isr.indexOf(1);
+      if (h < 0) st.log = 'No hay ninguna interrupción en atención.';
+      else { st.isr[h] = 0; st.IF = 1; st.log = '<b>EOI</b> (fin de interrupción): el 8259 baja IRQ' + h + ' de ISR. <b>IRET</b> restaura FLAGS, con IF = 1. Ahora pueden pasar los pedidos pendientes.'; }
+    }
+    draw();
+  });
+  draw();
+}
+
+const W = { pic: picW, stack: stackSim, freq: freqW, tics: ticW, vector: vecW, bits: bitsW, num: numW, seg: segW, mask: maskW, ciclo: cicloW, orc: orW };
 document.querySelectorAll('.widget').forEach((b, i) => { try { (W[b.dataset.w] || (() => {}))(b); } catch (err) { b.innerHTML = '<p class="bad">Error en la visualización: ' + err + '</p>'; } });
 
 // índice
@@ -394,4 +474,20 @@ $('#buscar').addEventListener('input', e => { const q = e.target.value.toLowerCa
 const links = [...toc.querySelectorAll('a')];
 const obs = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { links.forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + en.target.id)); } }), { rootMargin: '0px 0px -80% 0px' });
 document.querySelectorAll('main h2[id], main section[id]').forEach(h => obs.observe(h));
+
+// ---------- interfaz: tamaño de letra, progreso, aparición ----------
+(function () {
+  const main = document.querySelector('main');
+  let z = parseFloat(localStorage.getItem('es_zoom') || '1');
+  function applyZ() { main.style.zoom = z; localStorage.setItem('es_zoom', z); const l = document.getElementById('zv'); if (l) l.textContent = Math.round(z * 100) + '%'; }
+  const bar = document.createElement('div'); bar.id = 'zoomctl';
+  bar.innerHTML = '<span>Tamaño de letra</span><button data-z="-1" aria-label="Más chica">A−</button><b id="zv"></b><button data-z="1" aria-label="Más grande">A+</button>';
+  toc.insertBefore(bar, toc.querySelector('input'));
+  bar.addEventListener('click', e => { const d = e.target.dataset.z; if (!d) return; z = Math.min(1.5, Math.max(0.8, Math.round((z + 0.1 * d) * 10) / 10)); applyZ(); });
+  applyZ();
+  const pr = document.createElement('div'); pr.id = 'prog'; document.body.appendChild(pr);
+  addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight; pr.style.width = (h > 0 ? 100 * scrollY / h : 0) + '%'; }, { passive: true });
+  const rv = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rv.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('main .widget, main .box, main .chunk, main details.ej, main svg.fig, main table.t, main pre.code, main .formula').forEach(el => { el.classList.add('rv'); rv.observe(el); });
+})();
 })();

@@ -8,6 +8,7 @@ raw('''<div class="cover">
 raw(table(['Si querés…', 'Andá a'], [
     ['Entender la pila y el IRET viéndolos funcionar', '<a href="#c8">cap. 8</a>, <a href="#c32">32</a>, <a href="#c38">38</a> a <a href="#c41">41</a>'],
     ['Pasar frecuencias a tics sin equivocarte', '<a href="#c12">caps. 12</a> a <a href="#c22">22</a>'],
+    ['Entender qué es el 8259 (con un simulador)', '<a href="#c28b">cap. 28b</a>'],
     ['Instalar una rutina en el vector', '<a href="#c36">caps. 36</a> y <a href="#c37">37</a>'],
     ['Resolver un problema de examen', '<a href="#parte-vii">Parte VII</a> (9 ejercicios completos)'],
     ['Repasar teoría para las preguntas', '<a href="#c59">cap. 59</a> (las 8 del banco)'],

@@ -37,9 +37,9 @@ def parte(rom, title, intro=''):
     S.append('<section class="parte" id="%s"><div class="pk">PARTE %s</div><h1 class="ph">%s</h1>%s</section>' % (pid, rom, title, ('<p class="pi">%s</p>' % intro) if intro else ''))
 def cap(n, title):
     NUM[0] = n
-    cid = 'c%d' % n
-    TOC.append((1, cid, '%d. %s' % (n, title)))
-    S.append('<h2 id="%s"><span class="num">%d</span>%s</h2>' % (cid, n, title))
+    cid = 'c%s' % n
+    TOC.append((1, cid, '%s. %s' % (n, title)))
+    S.append('<h2 id="%s"><span class="num">%s</span>%s</h2>' % (cid, n, title))
 def h3(t):
     S.append('<h3>%s</h3>' % t)
 def p(t):
@@ -86,7 +86,12 @@ for lvl, i, t in TOC:
     toc.append('<a class="l%d" href="#%s">%s</a>' % (lvl, i, t))
 toc.append('</nav>')
 
-css = CSS + open(os.path.join(HERE, 'web.css')).read()
+import base64
+def _ff(fam, w, st, f):
+    d = base64.b64encode(open(os.path.join(HERE, 'fonts', f), 'rb').read()).decode()
+    return '@font-face{font-family:"%s";font-weight:%s;font-style:%s;font-display:swap;src:url(data:font/woff2;base64,%s) format("woff2");}' % (fam, w, st, d)
+FONTS = ''.join([_ff('Inter', 400, 'normal', 'inter-400.woff2'), _ff('Inter', 600, 'normal', 'inter-600.woff2'), _ff('Inter', 700, 'normal', 'inter-700.woff2'), _ff('Inter', 400, 'italic', 'inter-400i.woff2'), _ff('JBMono', 400, 'normal', 'mono-400.woff2'), _ff('JBMono', 700, 'normal', 'mono-700.woff2')])
+css = FONTS + CSS + open(os.path.join(HERE, 'web.css')).read() + open(os.path.join(HERE, 'web2.css')).read()
 js = open(os.path.join(HERE, 'app.js')).read()
 doc = '''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E/S e interrupciones en C y 8086 · libro interactivo</title><style>%s</style></head>

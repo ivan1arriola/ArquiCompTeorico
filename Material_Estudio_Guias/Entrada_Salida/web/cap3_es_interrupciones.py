@@ -92,6 +92,36 @@ raw(table(['Señal', 'Quién la pone', 'Significado'], [
 raw(box('note', 'Qué significa INT(R) = 1', '<p>Que hay un pedido pendiente en la entrada de la CPU. No significa que se vaya a atender ya: la CPU lo atiende al terminar la instrucción en curso <b>y solo si IF = 1</b>. Si IF = 0, el pedido espera (por nivel) o queda guardado en el FF (por flanco).</p>'))
 widget('ciclo')
 
+
+# ---------- 28b ----------
+cap('28b', 'El 8259: el controlador de interrupciones, desde cero')
+p('Hasta acá aparecieron los nombres IRQ, INT e INTA y el "8259". Este capítulo explica qué es esa pieza, con un ejemplo que podés mover.')
+h3('El problema que resuelve')
+p('El 8086 tiene <b>una sola</b> entrada de pedido de interrupción (INTR). Pero una computadora tiene muchos periféricos que pueden necesitar atención: teclado, temporizador, disco, red… Hace falta una pieza que reciba todos esos pedidos y le hable a la CPU con una sola línea. Esa pieza es el <b>8259</b> (nombre del chip de Intel: <i>Programmable Interrupt Controller</i>, "controlador programable de interrupciones"). Pensalo como la <b>recepcionista</b> de un consultorio: los pacientes (periféricos) llegan por distintas puertas (IRQ0 a IRQ7), ella decide a quién hace pasar primero y le avisa al médico (la CPU).')
+raw(table(['Qué hace el 8259', 'Cómo lo hace', 'Ejemplo'], [
+    ['<b>Recibe</b> pedidos', '8 entradas, IRQ0 a IRQ7. Cada periférico se conecta a una.', 'el teclado en IRQ1, el timer en IRQ0'],
+    ['<b>Ignora</b> los que se le pide (máscara)', 'Un bit por línea: si está en 1, ese pedido no llega a la CPU. Es la "deshabilitación" de la Nota 16, pero hecha en el controlador.', 'enmascarar el disco mientras se hace algo delicado'],
+    ['<b>Ordena</b> por prioridad', 'IRQ0 es la más prioritaria, IRQ7 la menos. Si piden dos a la vez, pasa la de menor número.', 'timer y teclado juntos: gana el timer'],
+    ['<b>Avisa</b> a la CPU', 'Pone en 1 su salida INT, conectada a INTR del 8086.', 'INT = 1'],
+    ['<b>Identifica</b> a quién atender', 'Cuando la CPU responde con INTA, el 8259 pone en el bus de datos el <b>tipo</b> (número de 8 bits) = <b>base + número de IRQ</b>. La base la fija el software al arrancar.', 'base 08h: IRQ0 → tipo 8; IRQ1 → tipo 9'],
+    ['<b>Evita interrupciones de menor prioridad</b>', 'Mientras una IRQ se está atendiendo, bloquea las de igual o menor prioridad.', 'el registro ISR (cap. 43)'],
+], 'small'))
+raw(box('key', 'Por qué el timer es el tipo 8 y el teclado el 9', '<p>En la PC clásica la base del 8259 es 08h. IRQ0 (timer) da el tipo 08h + 0 = 8 y IRQ1 (teclado) da 08h + 1 = 9. Por eso los problemas del curso usan el tipo 8 para el timer (examen 11/02/2026) y el 9 en el Práctico 10: no es un número al azar, es "base + línea".</p>'))
+h3('Sus tres registros internos')
+raw(table(['Registro', 'Qué guarda', 'Quién lo escribe', 'Fuente'], [
+    ['<b>IRR</b> (Interrupt Request Register)', 'Un bit por IRQ: 1 = ese periférico está pidiendo.', 'el periférico, al levantar su línea', 'Hoja de datos del 8259A (complemento)'],
+    ['<b>IMR</b> (Interrupt Mask Register)', 'Un bit por IRQ: 1 = ignorar ese pedido.', 'el software, con un OUT al puerto del 8259', 'Hoja de datos del 8259A (complemento)'],
+    ['<b>ISR</b> (In-Service Register)', 'Un bit por IRQ: 1 = su rutina se está ejecutando.', 'el 8259, al recibir INTA; lo baja el software con EOI', 'Nota 16 (§ interrupción de interrupción)'],
+], 'small'))
+raw(box('note', 'Qué es oficial y qué es complemento', '<p>La Nota 16 nombra al 8259, su identificador de 8 bits por INTA y el registro ISR. Los nombres IRR e IMR y el detalle de cómo se programa (palabras ICW y OCW) vienen de la hoja de datos de Intel y se incluyen para entender el funcionamiento; no hace falta memorizarlos para el examen.</p>'))
+h3('Pruébalo: un 8259 que podés mover')
+p('Seguí este recorrido: (1) pedí atención en dos o tres IRQ haciendo clic en la fila <b>IRR</b>; (2) mirá cuál gana y qué tipo y entrada del vector le corresponden; (3) apretá <b>La CPU atiende</b> y mirá cómo ISR bloquea a las IRQ de menor prioridad; (4) enmascará alguna en <b>IMR</b>; (5) apretá <b>EOI + IRET</b> para terminar. Probá también destildar IF.')
+widget('pic')
+h3('Dos 8259 en cascada')
+p('Con 8 líneas no alcanza en una PC con más periféricos. Se conecta la salida INT de un segundo 8259 ("esclavo") a la entrada IRQ2 del primero ("maestro"): quedan 7 + 8 = 15 líneas. Es la idea de la "cascada" (daisy chaining de controladores) que aparece en la solución oficial del problema de diseñar un controlador con 6 fuentes (19/12/2019, cap. 57).')
+h3('Qué decir si te preguntan "qué es el 8259" en el examen')
+raw(box('key', 'Respuesta corta', '<p>Es el controlador de interrupciones de la familia Intel: recibe los pedidos de varios periféricos (IRQ0 a IRQ7), permite enmascararlos, los ordena por prioridad, activa la entrada INTR de la CPU y, cuando la CPU responde con INTA, entrega por el bus de datos el identificador de 8 bits (tipo) de la interrupción, que la CPU usa como índice en el vector. Con el registro ISR recuerda qué interrupción se está atendiendo para no ser interrumpida por una de menor prioridad.</p>'))
+
 # ---------- 29 ----------
 cap(29, 'Enmascarar y deshabilitar: expresiones lógicas')
 p('Hay dos llaves en serie. Una está en el controlador (<b>MASK_INT</b>, por periférico) y otra en la CPU (<b>IF</b>, para todos). Para que la rutina se invoque tienen que estar las dos cerradas.')
