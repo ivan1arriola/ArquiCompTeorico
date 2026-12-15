@@ -1,5 +1,7 @@
 # Plan de Estudio — Arquitectura de Computadoras
 
+> **Actualización V7:** la colección vigente es el libro único de 20 capítulos ([MARCO_LIBRO.md](MARCO_LIBRO.md)). Las referencias a la producción V5 son históricas. La prioridad editorial se determina por peso en el examen; primero se convierte y coteja la Nota de cada capítulo. El calendario de estudio queda como orientación, no como garantía de avance.
+
 Este plan conserva dos horizontes: el histórico del segundo parcial y el vigente del examen.
 1. **Horizonte A (Histórico, terminado):** Preparación enfocada para el **Segundo Parcial (25/11/2026, 13:00–16:00 UY)**.
 2. **Horizonte B (Vigente, estudio profundo):** Estudio integral desde cero hacia el **Examen Final (15/12/2026)**, utilizando la colección V5 de 20 documentos definida en [`SEGMENTACION_DOCUMENTOS_V5.md`](SEGMENTACION_DOCUMENTOS_V5.md). Los 16 módulos de [`../Material_Estudio_Personalizado/`](../Material_Estudio_Personalizado/) quedan como antecedentes.

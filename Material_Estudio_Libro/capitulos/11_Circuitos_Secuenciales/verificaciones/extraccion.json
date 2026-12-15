@@ -1,0 +1,588 @@
+[
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 1,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p001-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n Departamento de Arquitectura      Instituto de Computación\n\n                Universidad de la República\n\n                  Montevideo - Uruguay\n\n\n\n\n\n          Notas de Teórico\n\n\n        Circuitos Secuenciales\n\n\n\n          Arquitectura de Computadoras\n                          (Versión 5 - 2026)\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   1"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 2,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p002-visual-01.png",
+        "bbox": [
+          146.60000610351562,
+          342.60076904296875,
+          413.20001220703125,
+          583.9508056640625
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p002-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     11   CIRCUITOS SECUENCIALES\n\n      11.1  Definición\n\n     Un circuito secuencial es un sistema en el cual la salida depende de la entrada y del\nvalor de las entradas anteriores. Un ejemplo ya visto de estos circuitos son los flip-flops.\n\n      Los sistemas secuenciales se caracterizan por tener memoria, la que se puede\nasociar a la existencia de estados internos. Estos estados son los que determinan, junto a la\nentrada actual, el comportamiento futuro del sistema. Como vimos los estados de alguna\nforman memorizan la evolución en el tiempo que tuvieron las entradas y por ende el sistema\nen su conjunto.\n\n     Un sistema secuencial se describe por las ecuaciones:\n\n               Y = G(X, E)\n                       E' = H (X, E)\n\nsiendo Y la salida, X la entrada, E el estado interno y E’ el nuevo valor del estado luego de\nla transición provocada por la presencia de una nueva entrada.\n\n     X\n                G             Y\n\n\n\n                  H\n\n\n\n\n\n           E           Memoria         E'\n\n\n\n       Esto significa que la salida no depende solo de las entradas (como en los sistemas\ncombinatorios) sino también del llamado vector de estado E.\n\n      Los estados internos se describen por un grafo denominado Diagrama de Estados,\nque no es más que un AFD con salida o máquina secuencial como las ya vistas, donde los\ncírculos representan los estados (que a nivel del circuito se almacenan en flip-flops) y los\narcos representan las transiciones.\n\n      Los rótulos de los arcos indican los eventos que generan cambios de estado, que\ncorresponden a los posibles valores del vector de entrada para un nuevo vector de entrada.\nNotemos que decir “nuevo vector de entrada” no implica que exista un “nuevo valor del\nvector de entrada” (el valor puede ser el mismo que el anterior). Por esto es necesario que\nel sistema tenga una forma de reconocer que debe procesar una nueva entrada (aunque el\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   2"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 3,
+    "recursos": [],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p003-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nvalor no haya cambiado). Esto se logra típicamente por un reloj de sincronismo y es la\nforma que utilizaremos en este curso.\n\n      Notemos que las ecuaciones características de  los  circuitos secuenciales que\npresentamos al principio del capítulo:\n\n               Y = G(X, E)\n                       E' = H (X, E)\n\nformalmente corresponden a los circuitos que se diseñen en base a la Máquina de Mealy.\n\nSi el diseño fuera hecho en base a la Máquina de Moore, las ecuaciones deberían lucir así:\n\n               Y = G(E)\n                       E' = H (X, E)\n\nya que en el caso de Moore la salida depende solamente del estado actual de la máquina,\nmientras que el nuevo estado nuevo sí depende del estado actual y la entrada.\n\n      11.2  Diseño de Circuitos Secuenciales\n\n       El diseño de un circuito secuencial en base a las máquinas de estado (en particular\nen el curso utilizaremos la de Mealy) se realiza en base a la especificación del AFD que\ndefine el comportamiento esperado del circuito. Los estados se almacenan en flip-flops (p.e.\ntipo D ó J-K, sincrónicos por flanco) y las funciones G (de salida ó transferencia) y H (de\ntransición) se implementan en lógica combinatoria.\n\n     En base a estos principios de diseño, se pueden establecer una metodología que\nconsta de las siguientes etapas, que deben ejecutarse para obtener el diseño del circuito:\n\n          Modelado  del sistema a implementar mediante  la  especificación  del AFD\n           correspondiente mediante un Diagrama de Estados  (este es un paso no\n             obligatorio, que conviene realizar por razones de claridad de visualización del\n          comportamiento que se especifica).\n          Especificación de la Tabla de Estados (tabla que establece para cada estado\n           cual es el próximo estado y cuáles las salidas en función de las entradas) a\n              partir  del Diagrama de Estados  (o  especificarla directamente en base  al\n          comportamiento esperado del AFD, si no se hizo el paso anterior).\n          Determinar cantidad de bits y sistema de codificación para la(s) entrada(s) y\n             la(s) salida(s).\n          Determinar el número de flip-flops necesarios para codificar todos los estados\n           posibles del sistema y determinar la codificación a utilizar.\n          Incorporar la codificación de los estados, entradas y salidas a la Tabla de\n          Estados para obtener la Tabla de Transiciones y Salidas.\n          Seleccionar los flip-flops a utilizar y en base a las ecuaciones de los mismos\n          pasar de la Tabla de Transiciones y Salidas a las tablas de verdad de las\n           funciones lógicas que permitirán determinar el valor de la(s) salida(s) en base a\n             la(s) entrada(s) y las salidas de los flip-flops, y el valor a presentar en las\n           entradas de los flip-flops para almacenar el nuevo estado en ellos.\n          Minimizar  las  expresiones  lógicas en  dos  niveles  mediante un método\n           sistemático (en el curso utilizamos Diagramas de Karnaugh).\n          Dibujar el circuito lógico resultante en base a los flip-flops y compuertas básicas\n         (AND, OR y NOT).\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   3"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 4,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p004-tabla-01.csv",
+        "bbox": [
+          209.77499389648438,
+          532.5257568359375,
+          385.5249938964844,
+          608.4757690429688
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/11-n01-p004-visual-01.png",
+        "bbox": [
+          203.25,
+          314.85076904296875,
+          393.6499938964844,
+          496.55078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p004-visual-02.png",
+        "bbox": [
+          209.64999389648438,
+          532.4007568359375,
+          385.6499938964844,
+          608.6007690429688
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p004-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     A continuación veremos ejemplos de cómo aplicar esta metodología de diseño de\ncircuitos secuenciales.\n\n      11.3  Ejemplos\n\n      11.3.1Contador Binario (modulo cuatro)\n\n     En este primer ejemplo vamos a diseñar un contador de módulo 4 (de 0 a 3). Este\ncircuito es bastante particular ya que no tiene entrada, por lo que el cambio de estado es\nincondicional y ocurre en cada flanco ascendente del reloj. Si se quiere contar los cambios\nde nivel (flanco ascendente) de una señal cualquiera, basta utilizar esa señal como reloj del\ncontador. Si, en cambio, se desea contar las transiciones de 0 a 1 de una señal en forma\nsincrónica respecto a un reloj general del sistema, entonces se debe utilizar el contador que\nveremos en el próximo punto.\n\n      Para  construir  el contador  binario, de acuerdo  al método propuesto, primero\ndebemos especificar el problema mediante un AFD con salida (máquina de estado de\nMealy), para lo que vamos a dibujar su diagrama de estados:\n\n\n\n\n\n                                                                         El  siguiente  paso\nes obtener la Tabla de Estados:\n\n                           En          En+1      Salida\n                               e0          e1       0\n                               e1          e2       1\n                               e2          e3       2\n                               e3          e0       3\n\n      Tengamos presente que esta tabla no hace otra cosa que mostrar la información de\nlas funciones de transición  y de salida , resumidas en el comúnmente llamado “Diagrama\nde Estados” del AFD M = ({e0, e1, e2, e3}, {}, {0, 1, 2, 3}, , , e0) con salida dibujado.\n\n       El diagrama de estados tiene cuatro estados por lo que necesitamos dos flip-flops\npara poder representarlos (cuyas salidas anotaremos q1 y q0).\n\n     A continuación debemos asignar la codificación a cada estado. En este caso parece\nnatural  codificar en base  al subíndice  utilizado en  la denominación de  los estados\nexpresado en binario. Lo mismo para la salida (el valor expresado en binario en 2 bits)\n      La Tabla de Transiciones y Salidas queda entonces así:\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   4"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 5,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p005-tabla-01.csv",
+        "bbox": [
+          227.68333435058594,
+          84.82574462890625,
+          368.4499918619792,
+          175.87579345703125
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p005-tabla-02.csv",
+        "bbox": [
+          178.5749969482422,
+          252.0257568359375,
+          416.7250061035156,
+          326.97576904296875
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p005-tabla-03.csv",
+        "bbox": [
+          213.6750030517578,
+          519.2257690429688,
+          381.7250061035156,
+          562.6757507324219
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p005-tabla-04.csv",
+        "bbox": [
+          213.6750030517578,
+          630.5257568359375,
+          381.7250061035156,
+          672.8341064453125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p005-visual-01.png",
+        "bbox": [
+          226.75,
+          84.70074462890625,
+          368.6499938964844,
+          176.00079345703125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p005-visual-02.png",
+        "bbox": [
+          178.4499969482422,
+          251.9007568359375,
+          416.8500061035156,
+          327.10076904296875
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p005-visual-03.png",
+        "bbox": [
+          213.5500030517578,
+          519.1007690429688,
+          381.8500061035156,
+          563.1007690429688
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p005-visual-04.png",
+        "bbox": [
+          213.5500030517578,
+          630.4007568359375,
+          381.8500061035156,
+          673.80078125
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p005-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n                             En      En+1   Salida\n                                q1 q0    q1 q0     s1s0\n                          00     01     00\n                          01     10     01\n                          10     11     10\n                          11     00     11\n\n      Usaremos flip-flops tipo D, por lo que de la tabla anterior podemos pasar a la Tabla\nde Verdad, usando la ecuación del flip-flop tipo D:\n                                     Qn+1 = Dn\n       y queda:\n\n                       q1 q0      d1       d0       s1        s0\n                   00      0      1      0      0\n                   01      1      0      0      1\n                   10      1      1      1      0\n                   11      0      0      1      1\n\n      Ahora lo que resta es hacer los diagramas de Karnaugh que minimicen los circuitos\ncombinatorios que implementarán la función de transición y la función de salida, en base a\nlas tablas de verdad obtenidas. Dichos circuitos tienen como entrada la(s) entrada(s) del\ncircuito secuencial, y el valor del estado anterior y como salidas deben dar el próximo\nestado (que oficiarán como entradas de los flip-flops tipo D) y la(s) salida(s) esperada(s) del\ncircuito secuencial en su conjunto, respectivamente.\n\n     Dado que la codificación elegida para los estados coincide exactamente con la\nsalida, resulta que el circuito combinatorio que implementa la función de salida es la\nidentidad sobre  salidas q de  los FF. Por esto sólo nos  resta minimizar  el  circuito\ncombinatorio para la función de transición.\n\n                   d1\n\n                              q1 \\ q0      0       1\n                         0        0       1\n                         1        1       0\n\n                           d1 = q1’. q0 + q1. q0’\n\n                   d0\n\n                              q1 \\ q0      0       1\n                         0        1       0\n                         1        1       0\n\n                                 d0 = q0’\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   5"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 6,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/11-n01-p006-visual-01.png",
+        "bbox": [
+          144.5,
+          107.65078735351562,
+          456.70001220703125,
+          305.05078125
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p006-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n      Quedando entonces el siguiente circuito secuencial:\n\n\n\n\n\n     11.3.2Reconocedor de Secuencia\n\n     En este ejemplo construiremos un circuito que reconozca la secuencia 11011 en su\núnico bit de entrada. La salida será Falsa (F) mientras la secuencia no sea reconocida. Será\nVerdadera (V) al momento de reconocerla y volverá a Falsa (F) para esperar una nueva\nsecuencia correcta.\n\n     Comencemos por plantear  el diagrama de estados de  la máquina. Para  ello\nconsideramos un estado inicial E1 (espero 1) en el cuál la máquina estará hasta que llegue\nel primer \"1\" de la secuencia a reconocer. Cuando llega el primer \"1\" pasamos al estado V1\n(vino 1). Estando en V1, si llega otro \"1\" pasamos al estado V11 (vino 1 y luego 1), pero si\nllega 0 volvemos al anterior (la secuencia debe comenzar de nuevo, ya que \"10\" no forma\nde la secuencia válida). En el estado V11 en caso que llegue un \"0\" entonces pasamos a un\nnuevo estado V110 (vino 1, luego 1 y luego 0). Si en cambio llega un \"1\" entonces debemos\nquedarnos en el mismo estado, porque significa que llegaron hasta ahora \"111\", lo que\nsignifica que también vino un \"1\" y luego otro \"1\". El próximo paso es analizar si estando en\nV110 llega un \"1\": hay que pasar al estado V1101 (ya que por ahora la secuencia puede ser\nválida), en cambio si llega un \"0\" debemos volver al inicio (E1) ya que la posible secuencia\nválida se frustró. Finalmente si estando en el estado V1101 viene un \"0\" entonces la salida\nserá Falsa y pasaremos al estado E1 a esperar el primer \"1\" de una nueva posible\nsecuencia válida. Si en cambio llega un \"1\" entonces la salida será Verdadera. Queda por\ndefinir a qué estado vamos. De hecho existen dos alternativas: si consideramos el \"1\" que\nllegó como fin de una secuencia válida y como posible comienzo de una nueva secuencia\nválida, entonces debemos pasar al estado V11 (ya que habrían llegado dos \"1\" seguidos de\nuna posible nueva secuencia válida). En caso contrario debemos ir al estado E1.\n\n       Notar que en cualquier máquina secuencial para diseñar correctamente el diagrama\nde estados es necesario analizar qué sucede a partir de cada estado con todos y cada uno\nde los posibles valores de la entrada (en este caso se reduce a \"0\" ó \"1\", en otro caso\npodrían haber más posibilidades).\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   6"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 7,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p007-tabla-01.csv",
+        "bbox": [
+          174.39999389648438,
+          569.05078125,
+          421.0,
+          737.7507934570312
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/11-n01-p007-visual-01.png",
+        "bbox": [
+          165.8000030517578,
+          84.60079956054688,
+          415.0,
+          290.25079345703125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/11-n01-p007-visual-02.png",
+        "bbox": [
+          160.25,
+          304.35076904296875,
+          427.1499938964844,
+          522.80078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p007-visual-03.png",
+        "bbox": [
+          174.14999389648438,
+          568.80078125,
+          421.25,
+          738.0007934570312
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p007-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n        Alternativa 1:\n\n\n\n\n\n                                                                                Alternativa 2:\n\n\n\n\n\n     Vamos a continuar con la implementación de la alternativa 1. La tabla de salidas y\ntransiciones unificada para este caso queda:\n\n                     En      Entrada       En+1      Salida\n                 E1        0        E1       F\n                 E1        1        V1       F\n                 V1        0        E1       F\n                 V1        1       V11      F\n                 V11       0       V110      F\n                 V11       1       V11      F\n                 V110       0        E1       F\n                 V110       1       V1101     V\n                 V1101      0        E1       F\n                 V1101      1       V11      V\n\n     En este caso tenemos 5 estados, por lo que requerimos 3 flip-flops para almacenar\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   7"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 8,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p008-tabla-01.csv",
+        "bbox": [
+          189.5,
+          161.45074462890625,
+          405.79998779296875,
+          333.35076904296875
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p008-visual-01.png",
+        "bbox": [
+          189.25,
+          161.20074462890625,
+          406.04998779296875,
+          333.60076904296875
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p008-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nla codificación de los mismos.\n\n     Debemos ahora codificar los estados, la entrada y la salida. La entrada ya está en\nbooleano (0 ó 1) y la salida parece natural codificarla F  0 y V 1. Los estados los\ncodificamos de 000 a 100 en el orden presentado en la tabla. Con estas codificaciones la\nTabla de Transiciones y Salidas queda:\n\n                       En     Entrada     En+1     Salida\n                        q2 q1 q0     e       q2 q1 q0     s\n                    000      0       000      0\n                    000      1       001      0\n                    001      0       000      0\n                    001      1       010      0\n                    010      0       011      0\n                    010      1       010      0\n                    011      0       000      0\n                    011      1       100      0\n                    100      0       000      0\n                    100      1       010      1\n\n      Usando flip-flops tipo D pasamos de la Tabla de Transiciones y Salidas a las tablas\nde verdad de las funciones de transición y salida. Notemos que en este caso hay más\ncódigos binarios de estados que estados reales, con lo que las tablas de verdad incluirán\n“X” (don’t care) en los lugares que correspondan a las codificaciones que no representan\nningún estado de la máquina. Esto es así porque estas codificaciones pueden considerarse\ncomo estados \"inalcanzables\", ya que ninguna evolución de la máquina secuencial pasará\npor  ellos. Por esta razón las funciones de transición y de salida para esos estados\ninalcanzables no importa qué valor toman (ya que nunca sucederán), por lo que puede\nusarse como valores \"comodín\" (X) a los efectos de lograr una mayor minimización de los\ncircuitos.\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   8"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 9,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p009-tabla-01.csv",
+        "bbox": [
+          161.375,
+          84.82574462890625,
+          433.92498779296875,
+          329.57574462890625
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p009-tabla-02.csv",
+        "bbox": [
+          149.88333129882812,
+          408.10076904296875,
+          319.6749954223633,
+          483.47576904296875
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p009-tabla-03.csv",
+        "bbox": [
+          130.0500030517578,
+          555.2007446289062,
+          341.5,
+          630.0882568359375
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p009-visual-01.png",
+        "bbox": [
+          161.25,
+          84.70074462890625,
+          434.04998779296875,
+          329.70074462890625
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p009-visual-02.png",
+        "bbox": [
+          149.64999389648438,
+          407.9007568359375,
+          319.79998779296875,
+          483.6507568359375
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p009-visual-03.png",
+        "bbox": [
+          130.0500030517578,
+          555.000732421875,
+          341.5,
+          630.750732421875
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p009-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n                  q2 q1 q0 e     q2       q1       q0        s\n                0000      0      0      0        0\n                0001      0      0      1        0\n                0010      0      0      0        0\n                0011      0      1      0        0\n                0100      0      1      1        0\n                0101      0      1      0        0\n                0110      0      0      0        0\n                0111      1      0      0        0\n                1000      0      0      0        0\n                1001      0      1      0        1\n                1010     X     X     X      X\n                1011     X     X     X      X\n                1100     X     X     X      X\n                1101     X     X     X      X\n                1110     X     X     X      X\n                1111     X     X     X      X\n\n     A  continuación  realizaremos  la  minimización de  las  funciones,  utilizando  los\ndiagramas de Karnaugh:\n\n             d2\n\n                q0e \\ q2q1  00  01  11  10\n                00           X\n                01           X\n                11         1  X  X\n                10           X  X\n\n                        d2 = q1.q0.e\n\n             d1\n\n                q0e \\ q2q1  00  01  11  10\n                00         1  X\n                01         1  X   1\n                11     1     X  X\n                10           X  X\n\n                  d1 = q'1.q0.e + q2.e + q1.q'0\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   9"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 10,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p010-tabla-01.csv",
+        "bbox": [
+          149.88333129882812,
+          101.00076293945312,
+          319.5333251953125,
+          176.37576293945312
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p010-tabla-02.csv",
+        "bbox": [
+          149.88333129882812,
+          234.50079345703125,
+          319.5333251953125,
+          309.50079345703125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/11-n01-p010-visual-01.png",
+        "bbox": [
+          123.80000305175781,
+          380.2507629394531,
+          494.45001220703125,
+          659.1507568359375
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p010-visual-02.png",
+        "bbox": [
+          149.64999389648438,
+          100.80078125,
+          319.79998779296875,
+          176.55078125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p010-visual-03.png",
+        "bbox": [
+          149.64999389648438,
+          234.10076904296875,
+          319.79998779296875,
+          309.85076904296875
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p010-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n           d0\n\n                q0e \\ q2q1  00  01  11  10\n                00         1  X\n                01     1     X\n                11           X  X\n                10           X  X\n\n                  d0 = q'2.q'1.q'0.e + q1.q'0.e'\n         s\n\n                q0e \\ q2q1  00  01  11  10\n                00           X\n                01           X   1\n                11           X  X\n                10           X  X\n\n                     s = q2.e\n\n               El circuito queda entonces de la siguiente forma:\n\n\n\n\n\n      11.3.3Control de Ascensor\n\n     Como forma de  ejemplificar que  los  circuitos secuenciales no solamente son\napropiados para generar o reconocer secuencias, como  lo podría estar indicando su\ndenominación y los ejemplos vistos hasta ahora, vamos a encarar el diseño de un circuito\npara controlar un modelo simplificado de un ascensor.\n       Este ascensor atenderá tres pisos: PB, 1° y 2°. Consideraremos solamente la\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   10"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 11,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p011-tabla-01.csv",
+        "bbox": [
+          147.77499389648438,
+          476.0257568359375,
+          447.6125030517578,
+          642.9757690429688
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p011-visual-01.png",
+        "bbox": [
+          122.4000015258789,
+          241.1507568359375,
+          447.6000061035156,
+          415.0007629394531
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p011-visual-02.png",
+        "bbox": [
+          147.64999389648438,
+          475.9007568359375,
+          447.75,
+          643.1007690429688
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p011-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\nbotonera interna en la caja como entrada (botones PB, 1° y 2°) y como salida deberemos\ncontrolar el encendido del motor (ON/OFF) y el sentido de marcha (SUBE/BAJA). No nos\npreocuparemos de cómo es que se detiene el motor al llegar al piso (obviamente en un\ncontrol de ascensor real esto debería ser tenido en cuenta).\n\n     Comencemos con el diagrama de estados. Los estados \"naturales\" de este sistema\nparecen ser los pisos en los que está el ascensor (dado que hemos simplificado el modelo y\nno tenemos en cuenta el \"viaje\" de un piso a otro, no hay estados que no sean estar en un\npiso). En función del piso actual (estado) y qué botón pulse el usuario (entrada) quedará\ndeterminado si el ascensor debe moverse (encendido del motor) y con qué sentido. No es\ndifícil arribar al siguiente diagrama de estados, siendo la única consideración especial el\nhecho de  utilizar la salida \"X\" (indiferente) en \"sentido\" en el caso que el motor esté\ndetenido (ya que en ese caso no importa si sube o baja ya que no se mueve):\n\n\n                                                1°/OFF, X\n\n\n\n                                                         2°/ON, SUBE                     1°/ON, SUBE                                                       °\n\n\n\n       PB/OFF,X                 B         PB/ON, BAJA   1°/ON, BAJA      °           2°/OFF, X\n\n                                    PB/ON, BAJA\n\n\n\n\n                                        2°/ON, SUBE\n\n     A partir del diagrama de estados, el próximo paso es escribir la Tabla de Estados:\n\n                 En      Entrada       En+1          Salidas\n                                             Motor   Sentido\n            PB      PB      PB     OFF     X\n            PB         1°          1°     ON   SUBE\n            PB         2°          2°     ON   SUBE\n                 1°      PB      PB     ON    BAJA\n                 1°         1°          1°     OFF     X\n                 1°         2°          2°     ON   SUBE\n                 2°      PB      PB     ON    BAJA\n                 2°         1°          1°     ON    BAJA\n                 2°         2°          2°     OFF     X\n     En este caso tenemos 3 estados por lo que precisamos 2 bits para representarlos\n(PB 00, 1° 01, 2° 10). Por su lado vamos a codificar la entrada también en 2 bits\n(usaremos la misma codificación que para los estados), mientras que para las salidas\ntomaremos 1 bit para cada una (OFF 0, ON 1, BAJA  0, SUBE  1).\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   11"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 12,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p012-tabla-01.csv",
+        "bbox": [
+          170.375,
+          110.12579345703125,
+          425.0249938964844,
+          268.37579345703125
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p012-tabla-02.csv",
+        "bbox": [
+          170.375,
+          344.5257568359375,
+          425.0249938964844,
+          590.4757690429688
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p012-visual-01.png",
+        "bbox": [
+          170.25,
+          110.00079345703125,
+          425.1499938964844,
+          268.50079345703125
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p012-visual-02.png",
+        "bbox": [
+          170.25,
+          344.4007568359375,
+          425.1499938964844,
+          590.6007690429688
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p012-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n     Con estas codificaciones la tabla anterior se transforma en la siguiente Tabla de\nTransiciones y Salidas:\n\n                    En    Entrada    En+1        Salidas\n                     q1 q0      e1 e0     q1 q0   motor   sentido\n                  00      00      00      0     X\n                  00      01      01      1       1\n                  00      10      10      1       1\n                  01      00      00      1       0\n                  01      01      01      0     X\n                  01      10      10      1       1\n                  10      00      00      1       0\n                  10      01      01      1       0\n                  10      10      10      0     X\n\n       Si usamos flip-flops tipo D y aplicamos su ecuación, agregando los códigos de\nestados inalcanzables (como en el ejemplo anterior) y aprovechando también que hay\nentradas \"inexistentes\" (codificaciones que no corresponden a entradas reales), podemos\npasar a las tablas de verdad de las funciones de transición y salida:\n\n                     q1 q0 e1 e0    q1      q0    m       s\n                  0000      0     0      0     X\n                  0001      0     1      1       1\n                  0010      1     0      1       1\n                  0011     X    X     X     X\n                  0100      0     0      1       0\n                  0101      0     1      0     X\n                  0110      1     0      1       1\n                  0111     X    X     X     X\n                  1000      0     0      1       0\n                  1001      0     1      1       0\n                  1010      1     0      0     X\n                  1011     X    X     X     X\n                  1100     X    X     X     X\n                  1101     X    X     X     X\n                  1110     X    X     X     X\n                  1111     X    X     X     X\n\n       El próximo paso es la minimización de las tablas de verdad de las entradas de los\nflip-flops y las salidas:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   12"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 13,
+    "recursos": [
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p013-tabla-01.csv",
+        "bbox": [
+          164.08333333333334,
+          96.60076904296875,
+          334.43332926432294,
+          171.60076904296875
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p013-tabla-02.csv",
+        "bbox": [
+          164.08333333333334,
+          234.30078125,
+          334.43332926432294,
+          309.67578125
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p013-tabla-04.csv",
+        "bbox": [
+          164.08333333333334,
+          364.65077209472656,
+          334.43332926432294,
+          451.0007629394531
+        ]
+      },
+      {
+        "tipo": "tabla",
+        "archivo": "tablas/11-n01-p013-tabla-05.csv",
+        "bbox": [
+          164.08333333333334,
+          503.2007598876953,
+          334.43332926432294,
+          578.5757446289062
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p013-visual-01.png",
+        "bbox": [
+          163.85000610351562,
+          96.20074462890625,
+          334.70001220703125,
+          171.95074462890625
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p013-visual-02.png",
+        "bbox": [
+          163.85000610351562,
+          234.10076904296875,
+          334.70001220703125,
+          309.85076904296875
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p013-visual-03.png",
+        "bbox": [
+          127.05000305175781,
+          347.55078125,
+          371.54998779296875,
+          460.1507568359375
+        ]
+      },
+      {
+        "tipo": "candidato_visual",
+        "archivo": "diagramas/11-n01-p013-visual-04.png",
+        "bbox": [
+          163.85000610351562,
+          503.0007629394531,
+          334.70001220703125,
+          578.750732421875
+        ]
+      }
+    ],
+    "alertas": [
+      "Candidato a tabla rechazado 3; conservar texto y referencia visual"
+    ],
+    "referencia_visual": "verificaciones/paginas/11-n01-p013-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n\n\n               d1\n                   e1e0 \\ q1q0  00  01  11  10\n                  00           X\n                  01           X\n                  11    X  X  X  X\n                  10     1   1  X   1\n\n                        d1 = e1\n\n             d0\n                   e1e0 \\ q1q0  00  01  11  10\n                  00           X\n                  01     1   1  X   1\n                  11    X  X  X  X\n                  10           X\n\n                        d0 = e0\n\n      m\n                   e1e0 \\ q1q0  00  01  11  10\n                  00         1  X   1\n                  01     1      X   1\n                  11    X  X  X  X\n                  10     1   1  X\n\n        m = q'1.e1 + q1.e'1 + q0.e'0 + q'0.e0\n\n              s\n                 E1e0 \\ q1q0  00  01  11  10\n                  00    X      X\n                  01     1  X  X\n                  11    X  X  X  X\n                  10     1   1  X  X\n\n                  s = e1 + q'1.e0\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   13"
+  },
+  {
+    "fuente": "Material_Curso/Temario/08_Circuitos_Secuenciales/Notas_11_Circuitos_Secuenciales_2026_v5.pdf",
+    "pagina_pdf": 14,
+    "recursos": [
+      {
+        "tipo": "candidato_visual",
+        "archivo": "ilustraciones/11-n01-p014-visual-01.png",
+        "bbox": [
+          113.30000305175781,
+          95.65078735351562,
+          514.5,
+          355.4507751464844
+        ]
+      }
+    ],
+    "alertas": [],
+    "referencia_visual": "verificaciones/paginas/11-n01-p014-pagina.jpg",
+    "texto_original": "Arquitectura de Computadoras                                                                       Notas de Teórico\n\n\n       El circuito queda como se ve en la figura siguiente:\n\n\n\n\n\nInstituto de Computación - Facultad de Ingeniería - UDELAR                                                   14"
+  }
+]
