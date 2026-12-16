@@ -48,12 +48,15 @@ while:
     MOV  BX, ES:[BX + 5]          ; pixel = pixel->sig
     JMP  while
 fin:
-    POP  DI                       ; restaurar en orden inverso
+    MOV  BX, [BP + 2]             ; BX = IP de retorno
+    MOV  [BP + 6], BX             ; se copia encima de imgLista (el parámetro más profundo)
+    POP  DI                       ; restaurar en orden inverso (BX recupera su valor acá)
     POP  SI
     POP  DX
     POP  CX
     POP  BX
     POP  AX
     POP  BP
-    RET  4                        ; volver y retirar los 2 parámetros (2 x 2 bytes)
+    ADD  SP, 4                    ; saltear el IP viejo y imgArr
+    RET                           ; desapila el IP copiado: los parámetros quedan retirados
 ENDP

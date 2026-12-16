@@ -250,7 +250,7 @@ En general, `pixeles[i]` empieza en ES:[BX + 2 + 3·i].
 
 Un nodo ocupa 7 bytes; la cabecera de la lista, 4.
 
-**Paso 4. Parámetros.** Hipótesis (la misma que la oficial): el llamador apila primero `imgLista` y después `imgArr`, así que [BP+4] = imgArr y [BP+6] = imgLista. La letra pide **retirar los parámetros**: se vuelve con `RET 4` (2 parámetros de 2 bytes).
+**Paso 4. Parámetros.** Hipótesis (la misma que la oficial): el llamador apila primero `imgLista` y después `imgArr`, así que [BP+4] = imgArr y [BP+6] = imgLista. La letra pide **retirar los parámetros** (2 parámetros de 2 bytes = 4 bytes). En el curso `RET` va **sin operando** (la cartilla no tiene `RET n`): se copia el IP de retorno sobre el parámetro más profundo (`[BP+6]`), se restauran los registros y se hace `ADD SP, 4` y `RET`.
 
 **Paso 5. Registros.** DI = imgArr, SI = imgLista (después, puntero al píxel destino), CL = largo, BX = recorrido, AX y DX para cuentas. Se salvan los siete (AX, BX, CX, DX, SI, DI y BP). **BP no se usa para otra cosa.**
 
@@ -282,7 +282,8 @@ imgListaToArreglo:
      MOV  AL, ES:[SI+1]           ; AL = ancho
      MUL  CL                      ; AX = largo * ancho (cantidad de píxeles)
      MOV  DX, AX                  ; DX = contador del primer for
-     LEA  BX, [DI+2]              ; BX = &imgArr->pixeles[0]
+     MOV  BX, DI
+     ADD  BX, 2                   ; BX = &imgArr->pixeles[0]
      CMP  DX, 0
      JE   finBlanco               ; imagen vacía: no hay nada que pintar
 blanco:
@@ -315,6 +316,8 @@ recorrer:
      MOV  BX, ES:[BX+5]           ; pixel = pixel->sig
      JMP  recorrer
 finLista:
+     MOV  BX, [BP+2]              ; BX = IP de retorno (RET n no está en la cartilla)
+     MOV  [BP+6], BX              ; se copia encima del parámetro más profundo
      POP  DI                      ; restaurar en orden inverso
      POP  SI
      POP  DX
@@ -322,7 +325,8 @@ finLista:
      POP  BX
      POP  AX
      POP  BP
-     RET  4                       ; volver y retirar los 2 parámetros (4 bytes)
+     ADD  SP, 4                   ; saltear el IP viejo y el otro parámetro
+     RET                          ; vuelve y quedan retirados los 2 parámetros (4 bytes)
 ```
 
 Se probó en el emulador con 200 imágenes al azar (de 1 × 1 a 12 × 12, con listas de 0 a 15 nodos y basura previa en el arreglo): el arreglo resultante coincide siempre con el esperado, los siete registros quedan como estaban y el SP vuelve a su valor anterior a los dos `PUSH` del llamador.
