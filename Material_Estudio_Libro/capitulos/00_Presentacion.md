@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Cómo usar este libro {#cap-presentacion}
 
 Este libro reúne en un solo documento todo el material para preparar el examen de Arquitectura de Computadoras del **15/12/2026**. Tiene un capítulo por cada Nota de Teórico del curso, en el orden del curso: 01 a 14, el capítulo del 8086 (X86), 15, 16, 19, 18 y Superescalares (SUP). No existe Nota 17.
@@ -36,3 +37,8 @@ El examen tiene **4 preguntas y 2 problemas**, dura 3 horas y no se permite calc
 ::: ojo
 Este libro es material personal de estudio, **no oficial**. La referencia del curso son las Notas de Teórico y las soluciones publicadas por los docentes.
 :::
+=======
+# Presentación {#presentacion}
+
+Material personal de estudio de Arquitectura de Computadoras (FING, UdelaR). No oficial. Los capítulos en preparación o conversión preliminar no sustituyen las Notas originales. La presentación no cuenta entre los veinte capítulos curriculares.
+>>>>>>> origin/main

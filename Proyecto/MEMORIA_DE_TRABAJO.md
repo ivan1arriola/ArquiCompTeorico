@@ -211,3 +211,65 @@ Iván decidió abreviar el material porque no llega a estudiar 20 documentos V5 
 
 - Capítulo 16 (Interrupciones): Nota 16 completa con figuras, aportes de Teórico 2014/2022 y Práctico 2020, recuadros de Stallings, Mano y CS:APP, interrupciones en el 8086, método, 3 problemas y 3 preguntas de examen resueltos, tabla "Del catálogo" (59 ítems, orden cronológico) generada con `Herramientas/libro/armar_16.py` desde `Proyecto/Catalogo/catalogo.tsv`.
 - Generador ReportLab: KeepTogether aplanado dentro de recuadros; títulos de nivel ≥ 2 pegados al bloque siguiente (sin títulos huérfanos).
+## 11. Guía 8086 · C · ROM (12/12/2026)
+
+Pedido de Iván fuera de la secuencia del libro: una guía PDF visual sobre 8086 (banderas, registros, segmentación, stack, todas las instrucciones de la cartilla con ejemplo, parte especial de interrupciones), el C de los problemas (ROM, interrupciones, 8086) y ROM (decodificador, multiplexor, demultiplexor, triestado, sumador, organización, bancos, `CS`/`OE`, carga en C). Iván dio 10 preguntas guía y pidió que **no** se respondan: la guía tiene que dar lo necesario para contestarlas; una tabla al inicio indica dónde está cada tema.
+
+Ubicación: `Material_Estudio_Guias/8086_C_ROM/` (fuentes `parte*.md`, figuras SVG generadas por `figuras.py`, `construir.sh` con el CSS de `Herramientas/v6`, PDF de 50 págs. y EPUB). Verificación en `verificacion/`: ejemplos de instrucciones, recursión (consumo 8(n+1)) y rutina de timer ejecutados con NASM + Unicorn; C de ROM compilado con gcc. Keystone en modo 16 bits agrega prefijos 0x66 a `CALL`/`RET`: no usarlo para código con llamadas. Erratas señaladas: E2507 (caso 3 sin máscara; "64K x 64") y E2512 (`1 << 32` en `int`). Convención: struct sin relleno (Notas 8086, parte 2).
+
+## 12. Banco de preguntas teóricas de exámenes (12/12/2026)
+
+Iván pidió un PDF con preguntas teóricas reales de los exámenes, ordenadas por tema y con la respuesta correcta abajo. Resultado: [`Material_Estudio_Preguntas/`](../Material_Estudio_Preguntas/), 116 preguntas de 42 exámenes (dic. 2011 a jul. 2026) en 10 temas, PDF de 42 páginas generado con ReportLab (`Herramientas/preguntas/construir.sh`).
+
+- **Criterio:** solo las secciones "Pregunta" de los exámenes (no parciales ni problemas). Entran las teóricas y las de interpretación conceptual (campos de caché, dirección física 8086); quedan afuera Karnaugh, conversiones y sumas, construcción de circuitos/ROM, código assembler, structs y MIC-1/MAL. Los exámenes de feb./mar./jul. 2021, el simulacro 2021 y el del 19/02/2014 no tienen preguntas. Ningún examen preguntó superescalares.
+- **Respuestas:** la solución oficial redactada en limpio. Erratas registradas en el texto: 07/2014 P2 (contraejemplo de distancia 4, no 3), 03/2015 P4 (refresco por columna; la Nota 09 dice por fila), 02/2022 P1 (dirección 0xA646FF por 0xA646FE), 12/2022 P3 ("tag 12 bits"), 12/2024 P4 ("256 bytes por línea", son 64), 07/2025 P3 (OR termina en a·b), 07/2026 P3 (bits 31–0 con dirección de 31 bits), 07/2018 P2 ("ZZ registros"). La tabla JK/T de 12/2018 P2 se escribió desde la Nota 07 porque la oficial es una figura.
+- **Fuente editable:** `Material_Estudio_Preguntas/fuentes/temas/T01–T10.md` (una entrada `### Examen … · Pregunta N` por pregunta) e `intro.md`.
+
+## 13. Problemas de los últimos 3 exámenes, resueltos (12/12/2026)
+
+- Pedido de Iván: solución completa, paso a paso, de los problemas de los últimos 3 exámenes (15/12/2025, 11/02/2026, 23/07/2026; 6 problemas).
+- Salida: `Material_Estudio_Problemas/Problemas_Ultimos_3_Examenes_Resueltos.pdf` (26 págs.), fuente en `fuentes/parte0–4.md`, generador `Herramientas/soluciones/armar_pdf.py` (ReportLab, reusa `Herramientas/preguntas/armar_pdf.py`).
+- Verificación en `Proyecto/Verificaciones/Problemas_ultimos_3_examenes/` (gcc + NASM + Unicorn).
+- Erratas de soluciones oficiales registradas en el documento: 12/2025 P1 (`1 << 32`, tiras con signo); 12/2025 P2 (varias, ver doc.); 02/2026 P1 (`0 dup(16)`, coma de más, `interupt`); 07/2026 P1 (ver doc.); **07/2026 P2 b) no funciona** (JNE invertido, BP usado como índice). 02/2026 P2 oficial es correcta.
+
+
+## 11. V7: estructura por capítulo (06/12/2026)
+
+Iván pidió que cada capítulo tenga carpeta propia, un Markdown cuya primera versión sea la conversión de las Notas oficiales y recursos separados. Se prepararon 20 carpetas con manifiestos de fuentes (23 PDF, cuatro para X86), un conversor preliminar y la adaptación del generador. La conversión real, el cotejo y el enriquecimiento siguen pendientes: no se descargaron los PDF del repositorio privado al entorno de ejecución. No se activó GitHub Actions. No se alteraron los PDF originales ni los materiales V4–V6.
+
+
+### Conversión automática ejecutada y auditada (06/12/2026)
+
+- Ejecución inicial: [47686897857](https://github.com/ivan1arriola/ArquiCompTeorico/actions/runs/47686897857), commit a5af91f3. Se detectaron falsos positivos graves de tablas, especialmente en las diapositivas de Superescalares.
+- Segunda extracción corregida: [47687130732](https://github.com/ivan1arriola/ArquiCompTeorico/actions/runs/47687130732), commit a9e5438432d7bc97dfc8023893c368e7a6daa3f4. 20 capítulos, 23 PDF, 516 páginas, 130 tablas candidatas, 955 recortes candidatos, 282 alertas de heurística. Se conserva texto bruto y una referencia visual de cada página. El informe `Material_Estudio_Libro/auditoria_extraccion.json` acredita integridad de las fuentes y presencia de recursos; no acredita fidelidad semántica, fórmulas, tablas ni clasificación visual.
+- La base se publicó en el PR #4, no en main. Pendiente: cotejar 516 páginas, eliminar duplicaciones, corregir símbolos y formato, clasificar diagramas/circuitos/máquinas de estado y reconstruir tablas genuinas. Aún no se ha iniciado el enriquecimiento ni se han generado PDF/EPUB definitivos.
+
+
+### Nota 16 — primera revisión y enriquecimiento (06/12/2026)
+
+Se inspeccionaron visualmente las 15 páginas de la Nota 16, recuperando 25 encabezados y los cuatro gráficos. La comparación normalizada con la extracción anterior fue 15/15, excluyendo encabezados/pies, marcas de maquetación y etiquetas fragmentadas de figuras. Se clasificó el circuito y se reconstruyeron los tres diagramas como SVG, preservando recortes y referencias originales. Base editorial en c20843b08d5b3793405e0d8dadc3acb6547b5720. Se añadió un primer enriquecimiento separado, con método de examen, aportes OpenFING, 8086 y ejercicio del receptor de mensajes recuperado de V6; se corrigió la explicación de la cuantización del timer y el comentario de DUP. Pendientes: cotejo textual carácter por carácter, letra original del ejercicio, ejecución ASM, catálogo completo, bibliografía adicional y compilación. No se declara terminado.
+
+
+### Nota 15 — revisión y aportes iniciales (06/12/2026)
+
+Se inspeccionaron 20 páginas y se identificaron los 18 recursos gráficos; comparación normalizada 20/20 con la extracción anterior. Se recuperaron 8 encabezados, se reconstruyó el bus en SVG y se reclasificaron seis diagramas antes guardados como ilustraciones. Base editorial 0e13d56d3a98df419b0bb2d68a07c7bbf63c52d0. En un commit separado se añadieron cuatro tablas CSV/Markdown, ejercicios de máscaras (8.388.608 combinaciones comprobadas en JS), DMA y referencia al segundo parcial de 2025. La solución DMA completa, cotejo de letra, bibliografía, revisión textual exhaustiva y compilación siguen pendientes. No se declara terminado.
+
+
+### Intel 8086 — fuente 4 (06/12/2026)
+
+Revisión de 37 diapositivas de Interrupciones y DMA, con imágenes completas y recuperación de texto/código gráfico seleccionado. Base editorial afcb4397b05d15d939568339cf2b3a4d129c350b. Erratas RESET (verificadas con Intel), OUT y LED; tabla de instrucciones, IVT, diagrama de estados, ASM y prueba reproducible de modelo LED. Comprobación JS de 360 tics y 256 vectores. Quedan 189 páginas de fuentes 1–3 por inspeccionar, cotejo exhaustivo, recortes, emulación, evaluaciones y compilación. No se declara terminado.
+
+## 14. Notas de jerarquía de memoria (13/12/2026)
+
+- Pedido de Iván: notas del tema que menos sabe, jerarquía de memoria, "pasadas en las clases presenciales y con aportes de las notas y la bibliografía", **solo PDF (sin EPUB)**, usando las preguntas teóricas de exámenes para fijar lo que sí o sí tiene que estar.
+- Salida: `Material_Estudio_Guias/Jerarquia_de_Memoria/Notas_Jerarquia_de_Memoria.pdf` (43 págs.). Fuente `parte1–3.md`, figuras `figuras.py` (10 SVG), build `construir.sh` (pandoc + `Herramientas/v6`, como la guía 8086 · C · ROM, sin EPUB).
+- Clases usadas: Teórico 2022 clase 20 y Teórico 2014 clase 24 (OpenFING; no hay transcripciones de clases 2026 de este tema en el repo ni en Drive). Libros: Stallings cap. 4, Mano cap. 12, CS:APP cap. 6 (H&P no).
+- Tabla inicial "lo que sí o sí": las 28 preguntas de caché del Banco (T10) más Parcial 2021 P2, 2022 P1, 2024 P3 y 2026 P3, con la sección que las cubre.
+- Verificación: `verificacion/verificar.py`, simulador de caché propio (directa / N vías / TA, LRU y FIFO, write-allocate), 66 comprobaciones OK.
+- Discrepancias registradas en el documento: la clase 2022 dice "pone en 1 el dirty bit" al invalidar por snooping (se adopta invalidar = bit de válido en 0, como la Nota y la clase 2014); registros ≈10 ns y L3 fuera del chip (clase 2022) frente a la Nota; Práctico 11 Ej. 5 con enteros de 4 B en OpenFING 2020 (7/8) y de 16 bits en la letra 2026 (15/16).
+
+## Banco de preguntas y problemas v2 (14/12/2026)
+
+- Pedido de Iván: versión mejorada del banco de preguntas con una segunda parte de problemas (ejercicios largos), separando desde diciembre de 2024 y anteriores, con respuestas oficiales o propias. Criterio de Iván: **pregunta teórica = toda pregunta que no sea un ejercicio largo del final**, incluidas las prácticas cortas. Regla de aprobación: 2 de 4 preguntas + 1 de 2 problemas completo.
+- Hecho: `Material_Estudio_Banco/` (383 págs., 170 preguntas, 97 problemas, 46 exámenes; simulacro 2021 excluido). Texto y figuras de la solución oficial extraídos automáticamente con PyMuPDF (`Herramientas/banco2/`); las 116 preguntas del banco v1 usan la respuesta redactada en limpio. Erratas de los problemas recientes en `fuentes/propias.md` (tomadas de `Material_Estudio_Problemas/`), más 12/2024 P2 (el texto dice ROM 64x4, la figura usa 64x8 como 128x4).
+- Clasificación: 202102 (en línea) ejercicios 1 y 3 como preguntas, el resto como problemas. Ningún problema secuencial desde dic/2024 (son ROM + 8086).

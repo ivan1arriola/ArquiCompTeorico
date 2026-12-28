@@ -1,0 +1,60 @@
+imgListaToArreglo:
+ PUSH BP
+ MOV BP, SP
+ PUSH AX
+ PUSH BX
+ PUSH CX
+ PUSH DX
+ PUSH SI
+ PUSH DI
+ MOV SI, [BP + 6]
+ MOV DI, [BP + 4]
+ MOV CH, ES:[SI]
+ MOV CL, ES:[SI + 1]
+ MOV AL, CL
+ MUL CH
+ XOR DX, DX
+for1:
+ CMP DX, AX
+ JGE finfor
+ MOV BX, DX
+ ADD BX, BX
+ ADD BX, DX
+ MOV BYTE PTR ES:[DI + BX + 2], 255
+ MOV BYTE PTR ES:[DI + BX + 3], 255
+ MOV BYTE PTR ES:[DI + BX + 4], 255
+ INC DX
+ JMP for1
+finfor:
+ MOV BX, ES:[SI + 2]
+while1:
+ CMP BX, 0
+ JNE fin
+ MOV AL, ES:[BX + 3]
+ MOV DL, ES:[BX + 4]
+ XOR DH, DH
+ MUL CH
+ ADD AX, DX
+ MOV BP, AX
+ ADD BP, BP
+ ADD BP, AX
+ MOV DL, ES:[BX]
+ MOV ES:[DI + BP + 2], DL
+ MOV DL, ES:[BX + 1]
+ MOV ES:[DI + BP + 3], DL
+ MOV DL, ES:[BX + 2]
+ MOV ES:[DI + BP + 4], DL
+ MOV BX, ES:[BX + 5]
+ JMP while1
+fin:
+ MOV BX, [BP + 2]
+ MOV [BP + 6], BX
+ POP DI
+ POP SI
+ POP DX
+ POP CX
+ POP BX
+ POP AX
+ POP BP
+ ADD SP, 4
+ RET
