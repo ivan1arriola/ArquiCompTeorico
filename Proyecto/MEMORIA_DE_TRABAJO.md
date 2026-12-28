@@ -273,3 +273,8 @@ Revisión de 37 diapositivas de Interrupciones y DMA, con imágenes completas y 
 - Pedido de Iván: versión mejorada del banco de preguntas con una segunda parte de problemas (ejercicios largos), separando desde diciembre de 2024 y anteriores, con respuestas oficiales o propias. Criterio de Iván: **pregunta teórica = toda pregunta que no sea un ejercicio largo del final**, incluidas las prácticas cortas. Regla de aprobación: 2 de 4 preguntas + 1 de 2 problemas completo.
 - Hecho: `Material_Estudio_Banco/` (383 págs., 170 preguntas, 97 problemas, 46 exámenes; simulacro 2021 excluido). Texto y figuras de la solución oficial extraídos automáticamente con PyMuPDF (`Herramientas/banco2/`); las 116 preguntas del banco v1 usan la respuesta redactada en limpio. Erratas de los problemas recientes en `fuentes/propias.md` (tomadas de `Material_Estudio_Problemas/`), más 12/2024 P2 (el texto dice ROM 64x4, la figura usa 64x8 como 128x4).
 - Clasificación: 202102 (en línea) ejercicios 1 y 3 como preguntas, el resto como problemas. Ningún problema secuencial desde dic/2024 (son ROM + 8086).
+
+## 28/12/2026 · Notas de Teórico en un solo PDF (reemplaza al libro con aportes)
+
+- Iván abortó el libro único con aportes y pidió reunir las Notas del curso, en el orden del temario, en un solo PDF editable después; la primera versión, copia fiel palabra por palabra e imagen por imagen.
+- Hecho en `Material_Estudio_Notas/` (README): 23 Notas → Markdown con `Herramientas/notas/convertir.py` (usa `Herramientas/libro/nota_md.py`, PyMuPDF), PDF con `Herramientas/libro/md_a_pdf.py` (ReportLab). Cotejo letra por letra en `verificaciones/cotejo.md`.

@@ -73,11 +73,12 @@ def clave(r): return (round(r.x0 / 3), round(r.y0 / 3), round(r.x1 / 3), round(r
 
 
 class Conversor:
-    def __init__(self, pdf, ident, dir_fig, prefijo, diapositivas=False, margenes=None):
+    def __init__(self, pdf, ident, dir_fig, prefijo, diapositivas=False, margenes=None, entre=None, paginas_imagen=()):
         self.doc = pymupdf.open(pdf)
         self.ident, self.dir_fig, self.prefijo, self.diapo = ident, dir_fig, prefijo, diapositivas
         os.makedirs(dir_fig, exist_ok=True)
         self.nfig = 0
+        self.entre, self.paginas_imagen = entre, set(paginas_imagen)
         self.en_figura = []  # líneas de texto que quedaron dentro de un recorte
         self.recortes = []
         self.tablas = []      # (página, bbox) de cada tabla convertida   # (página 0-based, Rect) de cada figura, para el cotejo
@@ -121,7 +122,9 @@ class Conversor:
     def regiones(self, p, lineas):
         H = p.rect.height
         figs = [r for r in self.imagenes(p) if r.width > 9 or r.height > 9]
+        area = abs(p.rect)
         dib = [d for d in p.get_drawings() if ("d",) + clave(d["rect"]) not in self.repetidos
+               and not (len(d["items"]) == 1 and d["items"][0][0] == "re" and abs(d["rect"]) > 0.2 * area)   # fondos y cajas de texto
                and d["rect"].y1 > self.arriba and d["rect"].y0 < H - self.abajo]
         try:
             grupos = p.cluster_drawings(drawings=dib, x_tolerance=6, y_tolerance=6) if dib else []
@@ -138,26 +141,36 @@ class Conversor:
             g = pymupdf.Rect(g)
             if g.width < 25 and g.height < 25: continue
             if g.height < 3 or g.width < 3: continue          # subrayados y filetes
-            if any(abs(g & t) > 0.6 * abs(g) for t in trects): continue
+            if any(abs(g & t) > 0.3 * abs(g) for t in trects): continue
             figs.append(g)
-        if not self.diapo: figs += self.disposiciones(lineas, figs)
+        if not self.diapo: figs += self.disposiciones(lineas, figs + trects)
+        if self.entre:   # p. ej. el pseudocódigo entre "Lógica:" y "Descripción:"
+            a, b = self.entre
+            for ra in p.search_for(a):
+                fin = [rb for rb in p.search_for(b) if rb.y0 > ra.y1]
+                if fin: figs.append(pymupdf.Rect(ra.x0, ra.y0 - 1, self.xmax + 20, fin[0].y0 - 2))
+        if p.number + 1 in self.paginas_imagen:
+            figs = [pymupdf.Rect(self.izq - 30, self.arriba, p.rect.width - self.izq + 30, p.rect.height - self.abajo)]
+            return figs, []
         figs = self.unir(figs)
         # rótulos: las líneas cortas que tocan la figura se incorporan a ella
         cambio = True
         while cambio:
             cambio = False
             for i, f in enumerate(figs):
-                g = pymupdf.Rect(f.x0 - 4, f.y0 - 7, f.x1 + 4, f.y1 + 7)
+                m = 2 if self.diapo else 7
+                g = pymupdf.Rect(f.x0 - 4, f.y0 - m, f.x1 + 4, f.y1 + m)
                 for l in lineas:
                     r = l["rect"]
                     if f.contains(r): continue
-                    toca = g.intersects(r) and r.width < 0.8 * (self.xmax - self.izq) and abs(r & g) > 0.3 * abs(r)
+                    toca = g.intersects(r) and r.width < 0.8 * (self.xmax - self.izq) and abs(r & g) > (0.6 if self.diapo else 0.3) * abs(r)
                     # líneas cortas a la misma altura que la figura (cuentas, rótulos, ecuaciones en línea)
-                    banda = min(r.y1, f.y1) - max(r.y0, f.y0) > 0.5 * r.height and r.width < 0.6 * (self.xmax - self.izq)
+                    banda = min(r.y1, f.y1) - max(r.y0, f.y0) > 0.5 * r.height and r.width < 0.6 * (self.xmax - self.izq) \
+                        and not self.diapo
                     if toca or banda:
                         figs[i] = f | r; f = figs[i]; cambio = True
             if cambio: figs = self.unir(figs)
-        figs = [f for f in figs if not any(t.contains(f) for t in trects)]
+        figs = [f for f in figs if not any(abs(f & t) > 0.3 * abs(f) for t in trects)]
         return figs, tablas
 
     def disposiciones(self, lineas, figs):
@@ -167,9 +180,11 @@ class Conversor:
         def suelta(l):
             r = l["rect"]
             if any(f.intersects(r) for f in figs): return False
-            t = "".join(s["text"] for s in l["spans"]).strip()
+            t = "".join(traducir(s["text"], s["font"]) for s in l["spans"]).strip()
+            if l["spans"][0]["font"].startswith(("Wingdings", "Symbol")): return False
             if not t or t[:1] in VINETAS or re.match(r"^\d+(\.\d+)*\s+[A-ZÁÉÍÓÚ]", t): return False
             if t.endswith(":") or len(t) > 45: return False
+            if len(re.findall(r"[A-Za-zÁÉÍÓÚáéíóúñ]{3,}", t)) >= 3: return False      # es prosa, no una cuenta
             huecos = sum(1 for a, b in zip(l["spans"], l["spans"][1:]) if b["bbox"][0] - a["bbox"][2] > 14)
             return r.width < 0.4 * ancho or huecos >= 2
         out, corrida = [], []
@@ -216,7 +231,7 @@ class Conversor:
         for b in p.get_text("dict", flags=pymupdf.TEXT_PRESERVE_WHITESPACE)["blocks"]:
             for l in b.get("lines", []):
                 spans = [s for s in l["spans"] if s["text"] != ""]
-                if not spans: continue
+                if not spans or not "".join(s["text"] for s in spans).strip(): continue
                 r = pymupdf.Rect(l["bbox"])
                 if r.y1 < self.arriba or r.y0 > H - self.abajo: continue     # encabezado y pie
                 if l["dir"][0] < 0.9: continue                                 # texto girado
@@ -225,7 +240,7 @@ class Conversor:
         fus = []
         for l in out:   # Word parte una línea en varios bloques: se fusionan por línea base
             lejos = self.diapo and l["rect"].x0 - (fus[-1]["rect"].x1 if fus else 0) > 25
-            if fus and not lejos and abs(fus[-1]["rect"].y1 - l["rect"].y1) < 2.5 and l["rect"].x0 >= fus[-1]["rect"].x1 - 2:
+            if fus and not lejos and abs(fus[-1]["rect"].y1 - l["rect"].y1) < 2.5 and l["rect"].x0 >= fus[-1]["rect"].x1 - 8:
                 if l["rect"].x0 - fus[-1]["rect"].x1 > 2:
                     fus[-1]["spans"].append(dict(l["spans"][0], text=" ", flags=0))
                 fus[-1]["spans"] += l["spans"]; fus[-1]["rect"] |= l["rect"]
@@ -238,7 +253,7 @@ class Conversor:
         clip = pymupdf.Rect(r.x0 - 3, r.y0 - 3, r.x1 + 3, r.y1 + 3) & p.rect
         p.get_pixmap(dpi=200, clip=clip).save(os.path.join(self.dir_fig, nombre))
         self.recortes.append((p.number, tuple(clip)))
-        ancho = min(100, max(20, round(100 * clip.width / (self.xmax - self.izq))))
+        ancho = min(100, max(4, round(100 * clip.width / (self.xmax - self.izq))))
         return "![](%s/%s){width=%d%%}" % (self.prefijo, nombre, ancho)
 
     # ---------- texto ----------
@@ -326,6 +341,7 @@ class Conversor:
                 if st["par"]:
                     tipo, texto, _, niv = st["par"]
                     md.append(("    " * niv + "- " + texto) if tipo == "vin" else texto)
+                    if tipo != "vin": st["niv_prev"] = -1
                     md.append(""); st["par"] = None
 
             titulo_hecho = False
@@ -339,7 +355,7 @@ class Conversor:
                 texto, negrita, tam, mono, vin = self.info(l)
                 if not texto: continue
                 if not self.diapo and re.fullmatch(r"\d{1,3}", texto) and r.y0 > p.rect.height - 90: continue
-                if self.diapo and not titulo_hecho and tam >= 1.25 * self.cuerpo and r.y0 < 0.3 * p.rect.height:
+                if self.diapo and not titulo_hecho and tam >= 1.15 * self.cuerpo and r.y0 < 0.3 * p.rect.height:
                     cerrar()
                     md.append("#### " + self.md_linea(l).replace("**", "")); md.append(""); continue
                 if self.diapo: titulo_hecho = True
@@ -354,6 +370,10 @@ class Conversor:
                     cerrar(); st["x0vin"] = None
                     niv = m.group(1).count(".")
                     md.append("%s %s %s" % ("#" * min(6, 2 + niv), m.group(1), m.group(2).strip())); md.append(""); continue
+                letras = re.sub(r"[^A-Za-zÁÉÍÓÚÑáéíóúñ]", "", texto)
+                if not self.diapo and negrita and tam >= self.cuerpo + 0.5 and letras and letras.isupper() and len(texto) < 45:
+                    cerrar(); st["x0vin"] = None
+                    md.append("%s %s" % ("##" if tam >= 17 else "###" if tam >= 14 else "####", texto)); md.append(""); continue
                 linea = self.md_linea(l)
                 marca = any(abs(mk.y0 + mk.height / 2 - (r.y0 + r.height / 2)) < r.height * 0.6 and r.x0 - 16 < mk.x1 <= r.x0 + 1
                             for mk in marcas)
@@ -362,6 +382,9 @@ class Conversor:
                     if st["x0vin"] is None: st["x0vin"] = r.x0
                     d = r.x0 - st["x0vin"]
                     niv = 0 if d <= 8 else (1 if d <= 30 else 2)
+                    previo = st["par"][3] if st["par"] and st["par"][0] == "vin" else st.get("niv_prev", -1)
+                    niv = min(niv, previo + 1)
+                    st["niv_prev"] = niv
                     cerrar(); st["par"] = ["vin", linea, r, niv]
                     if not linea: st["vacia"] = True
                     continue

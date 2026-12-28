@@ -37,15 +37,7 @@ Como ya dijimos antes una CPU (Centrol Processor Unit) está conformada por tres
 
 ![](img/14_Organizacion_de_la_CPU/n14-p002-fig-01.png){width=55%}
 
-El **Banco de Registros** contiene registros de tres categorías desde el punto de vista de su función en relación con los programas y el funcionamiento interno de la CPU: - Totalmente visibles : estos son los ya mencionados registros de uso general ó personalizados que contienen operandos o direcciones para su utilización en las instrucciones. El programador de “bajo nivel” los manipula directamente en los
-
-![](img/14_Organizacion_de_la_CPU/n14-p002-fig-02.png){width=29%}
-
-: son registros que tienen funciones especiales pero participan de algún modo indirecto en las instrucciones. El programador los manipula indirectamente en determinadas instrucciones específicas. Ejemplos de este tipo de registros son el **IP** (**I**nstruction **P**ointer), también denominado **PC** (**P**rogram **C**ounter) que contiene la dirección de la próxima instrucción a ejecutarse (en algunas arquitecturas almacena la dirección de la que se está ejecutando en este momento), el **SP** (**S**tack **P**ointer) que contiene el puntero al primer lugar de la pila en las arquitecturas “de stack” y el **PS** (**P**rocessor **S**tatus) también denominado registro de **FLAGS** (en el caso de Intel) que contiene el estado del procesador incluyendo el valor que tomaron los bits de condición (**N**egative, **Z**ero, **C**arry, **O**verflow) en función del resultado de la última operación
-
-![](img/14_Organizacion_de_la_CPU/n14-p002-fig-03.png){width=28%}
-
-: son registros que utiliza la Unidad de Control de la CPU para poder ejecutar las instrucciones. Almacenan constantes, el estado de la CU, la
+El **Banco de Registros** contiene registros de tres categorías desde el punto de vista de su función en relación con los programas y el funcionamiento interno de la CPU: - Totalmente visibles : estos son los ya mencionados registros de uso general ó personalizados que contienen operandos o direcciones para su utilización en las instrucciones. El programador de “bajo nivel” los manipula directamente en los programas. - Parcialmente visibles : son registros que tienen funciones especiales pero participan de algún modo indirecto en las instrucciones. El programador los manipula indirectamente en determinadas instrucciones específicas. Ejemplos de este tipo de registros son el **IP** (**I**nstruction **P**ointer), también denominado **PC** (**P**rogram **C**ounter) que contiene la dirección de la próxima instrucción a ejecutarse (en algunas arquitecturas almacena la dirección de la que se está ejecutando en este momento), el **SP** (**S**tack **P**ointer) que contiene el puntero al primer lugar de la pila en las arquitecturas “de stack” y el **PS** (**P**rocessor **S**tatus) también denominado registro de **FLAGS** (en el caso de Intel) que contiene el estado del procesador incluyendo el valor que tomaron los bits de condición (**N**egative, **Z**ero, **C**arry, **O**verflow) en función del resultado de la última operación realizada por la ALU. - Internos : son registros que utiliza la Unidad de Control de la CPU para poder ejecutar las instrucciones. Almacenan constantes, el estado de la CU, la
 
 <!-- Nota 14, p. 3 -->
 
@@ -75,15 +67,37 @@ señales apropiadas para realizar una lectura.
 
 En el siguiente diagrama se muestra la estructura de una CPU MIC-1.
 
-![](img/14_Organizacion_de_la_CPU/n14-p004-fig-04.png){width=100%}
+![](img/14_Organizacion_de_la_CPU/n14-p004-fig-02.png){width=100%}
 
 <!-- Nota 14, p. 5 -->
 
 En esta propuesta de organización interna se dispone de los siguientes recursos (es una arquitectura de 16 bits):
 
-![](img/14_Organizacion_de_la_CPU/n14-p005-fig-05.png){width=82%}
+Registro PC: contiene el puntero de instrucción (“Program Counter”)
 
-que se presenta en el bus de direcciones de la memoria durante una operación de lectura o escritura de la misma. Registro MBR (Memory Buffer Register): almacena el dato leído de la memoria
+- Registro AC: es el registro ACumulador
+
+- Registro SP: contiene el puntero a la pila (“Stack Pointer”)
+
+- Registro IR: almacena la instrucción leída desde memoria
+
+- Registro TIR: almacena temporalmente copias de la instrucción
+
+- Registro 0: contiene la constante 0
+
+- Regsitro +1: contiene la constante 1 (positiva)
+
+- 
+
+- Registro -1: contiene la constante -1 (negativa en complemento a 2) Registros AMASK: contiene el valor binario 0000111111111111 (0x0fff)
+
+- Registros SMASK: 000000001111111 (0x00ff)
+
+- Registros A a F: para uso interno de la Unidad de Control
+
+- Registro MAR (Memory Address Register): almacena la dirección de memoria
+
+- que se presenta en el bus de direcciones de la memoria durante una operación de lectura o escritura de la misma. Registro MBR (Memory Buffer Register): almacena el dato leído de la memoria
 
 - (en una operación de lectura) o el dato a escribir en la memoria (durante una operación de escritura). AMux: multiplexor que elige entre dos entradas posibles.
 
@@ -163,13 +177,11 @@ La microprogramación vertical supone que determinados conjuntos de recursos sol
 
 La microarquitectura MIC-1 que hemos tomado como ejemplo propone una implementación mediante microprogramación. Para ello cuenta con una ROM para microprogramas (denominada “Control Store”), interna a la CPU, que permite almacenar un total de 256 microinstrucciones. Cada microinstrucción es codificada con un código binario de 32 bits.
 
-Cada microinstrucción deberá tener bits disponibles para indicar los valores (0/1) de
-
-![](img/14_Organizacion_de_la_CPU/n14-p009-fig-06.png){width=64%}
+Cada microinstrucción deberá tener bits disponibles para indicar los valores (0/1) de las señales que controlan los distintos elementos, a saber: 4 bits para control de bus A 4 bits para control de bus B 4 bits para control de bus C 1 bit para habilitar el bus C 2 bits para control de latches de bus 2 bits para control de la ALU 2 bits para control del Shifter 1 bit para control de AMux 1 bit para control del MAR 3 bits para control del MBR
 
 El control de los latches en realidad es necesario en prácticamente todos los casos, por lo que se lo realizará directamente mediante el reloj, con lo que se requieren 22 señales. Dado que se utilizan 32 bits para codificar las microinstrucciones, los restantes 10 bits se utilizan para manejar la secuenciación del microprograma, como se explicará a continuación. Antes veamos el formato de las microinstrucciones:
 
-![](img/14_Organizacion_de_la_CPU/n14-p009-fig-07.png){width=97%}
+![](img/14_Organizacion_de_la_CPU/n14-p009-fig-03.png){width=97%}
 
 Para secuenciar las microinstrucciones del microprograma se procede de la siguiente manera. En función de lo que esté codificado en los bits COND la siguiente microinstrucción será: 00: la ubicada a continuación en la memoria ROM de microprograma 01: si la salida N de la ALU es 1 la ubicada en la dirección de la ROM ADDR 10: si la salida Z de la ALU es 1 la ubicada en la dirección de la ROM ADDR 11: siempre la ubicada en la dirección de la ROM ADDR
 
@@ -179,17 +191,17 @@ Para secuenciar las microinstrucciones del microprograma se procede de la siguie
 
 En general una implementación de una unidad de control microprogramada dispone de una ROM para almacenar las microinstrucciones de los microprogramas que implementan el ciclo de instrucción de las instrucciones de la CPU, y de una máquina secuencial que ejecuta la secuenciación de las microinstrucciones de acuerdo a la lógica que se haya codificado. El esquema es:
 
-![](img/14_Organizacion_de_la_CPU/n14-p010-fig-08.png){width=64%}
+![](img/14_Organizacion_de_la_CPU/n14-p010-fig-04.png){width=64%}
 
 La implementación de MIC-1 utiliza para su sincronismo interno la técnica de relojes desfasados, que son señales de reloj obtenidas de un reloj “padre” mediante la utilización de “líneas de retardo” (dispositivos electrónicos que provocan un cierto retraso en la propagación de la señal):
 
-![](img/14_Organizacion_de_la_CPU/n14-p010-fig-09.png){width=91%}
+![](img/14_Organizacion_de_la_CPU/n14-p010-fig-05.png){width=91%}
 
 <!-- Nota 14, p. 11 -->
 
 Incorporando la parte de sincronismo y los elementos de la unidad de control
 
-![](img/14_Organizacion_de_la_CPU/n14-p011-fig-10.png){width=100%}
+![](img/14_Organizacion_de_la_CPU/n14-p011-fig-06.png){width=100%}
 
 Los elementos de la unidad de control microprogramada de la MIC-1 son:
 
@@ -242,7 +254,7 @@ Hay un caso particular de sentencias, donde solo nos interesa determinar un salt
 
 Por ejemplo: las codificaciones del primer ejemplo mostrado corresponden a las siguientes microinstrucciones:
 
-![](img/14_Organizacion_de_la_CPU/n14-p013-fig-11.png){width=20%}
+![](img/14_Organizacion_de_la_CPU/n14-p013-fig-07.png){width=14%}
 
 secuencia que analizada implica que el registro PC (Program Counter) se carga en el MAR y se activa la señal RD para realizar una lectura de memoria. Luego en la segunda microinstrucción se mantiene RD activa (esto es porque se está asumiendo que la lectura de la memoria demora dos ciclos de reloj). La siguiente microinstrucción mueve el contenido del MBR (lo que fue leído de memoria) al registro IR y finalmente la última microinstrucción le suma uno al PC. No es difícil identificar esta sucesión de eventos con la etapa de *fetch* del ciclo instrucción.
 
@@ -254,7 +266,7 @@ La etapa de *decode* de este ejemplo de microarquitectura es bastante trabajosa,
 
 <!-- Nota 14, p. 14 -->
 
-![](img/14_Organizacion_de_la_CPU/n14-p014-fig-12.png){width=100%}
+![](img/14_Organizacion_de_la_CPU/n14-p014-fig-08.png){width=100%}
 
 Tomado de “The Microarchitecture/Microprogramming Level” de la Universidad de Maryland
 
@@ -266,7 +278,7 @@ En la tabla de la próxima página se puede observar un posible microprograma co
 
 <!-- Nota 14, p. 15 -->
 
-![](img/14_Organizacion_de_la_CPU/n14-p015-fig-13.png){width=100%}
+![](img/14_Organizacion_de_la_CPU/n14-p015-fig-09.png){width=100%}
 
 Tomado de “The Microarchitecture/Microprogramming Level” de la Universidad de Maryland
 

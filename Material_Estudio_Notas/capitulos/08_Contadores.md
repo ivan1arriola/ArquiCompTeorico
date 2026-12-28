@@ -122,21 +122,19 @@ Para analizar como diseñar un contador en base a flip-flops tipo D vamos a prop
 
 Dada la especificación lo primero a determinar es la cantidad de flip-flops necesarios. Para ello veamos como se va construyendo un código Gray:
 
-![](img/08_Contadores/n08-p004-fig-03.png){width=20%}
+![](img/08_Contadores/n08-p004-fig-03.png){width=7%}
 
 <!-- Nota 08, p. 5 -->
 
-![](img/08_Contadores/n08-p005-fig-04.png){width=20%}
+![](img/08_Contadores/n08-p005-fig-04.png){width=7%}
 
 Notar que el código se genera espejando lo ya hecho hasta los lugares potencia de dos (indicados por las líneas punteadas) agregándole un 1 delante. Si tomamos, arbitrariamente, que el primer código representa el 0, nos queda la siguiente tabla de codificación:
 
-![](img/08_Contadores/n08-p005-fig-05.png){width=20%}
+![](img/08_Contadores/n08-p005-fig-05.png){width=15%}
 
 Para el caso que nos ocupa tomamos los códigos binarios desde el 1 al 10. Obviamente, y como era de esperar, precisamos 4 dígitos para representar los códigos Gray de estos números, por lo que nuestro contador requiere de 4 flip-flops.
 
 El siguiente paso en escribir una tabla que nos indique en función del valor actual de los FF (Q3, Q2, Q1, Q0), cuál debe ser el nuevo valor de forma que el circuito se comporte como deseamos:
-
-![](img/08_Contadores/n08-p005-fig-06.png){width=37%}
 
 |   | Actuales | Nuevos1 |
 |---|---|---|
@@ -179,7 +177,7 @@ Tenemos entonces la siguiente tabla de verdad del circuito combinatorio:
 
 El siguiente paso consiste en minimizar las expresiones de las ecuaciones de los Dj utilizando Karnaugh. Usaremos comodines ("don't care") en las cuentas que no son
 
-![](img/08_Contadores/n08-p006-fig-07.png){width=66%}
+![](img/08_Contadores/n08-p006-fig-06.png){width=66%}
 
 | Q Q / 3 2 Q Q 1 0 | 00 |   | 01 | 11 | 10 |   |
 |---|---|---|---|---|---|---|
@@ -192,9 +190,9 @@ El siguiente paso consiste en minimizar las expresiones de las ecuaciones de los
 
 D0
 
-![](img/08_Contadores/n08-p007-fig-08.png){width=51%}
+![](img/08_Contadores/n08-p007-fig-07.png){width=51%}
 
-![](img/08_Contadores/n08-p007-fig-09.png){width=20%}
+![](img/08_Contadores/n08-p007-fig-08.png){width=13%}
 
 Las ecuaciones resultantes son:
 
@@ -208,5 +206,5 @@ Hay un detalle que todavía debemos resolver: ¿qué pasa cuando encendemos el c
 
 <!-- Nota 08, p. 8 -->
 
-![](img/08_Contadores/n08-p008-fig-10.png){width=34%}
+![](img/08_Contadores/n08-p008-fig-09.png){width=34%}
 

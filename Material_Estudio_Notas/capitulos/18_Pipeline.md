@@ -111,8 +111,6 @@ Como vimos en un capítulo anterior, una posible descomposición del ciclo de in
 
 Si asumimos que todas las etapas se ejecutan en el mismo tiempo (ej: un ciclo de reloj), el diagrama de tiempos del pipeline sería:
 
-![](img/18_Pipeline/n18-p006-fig-06.png){width=74%}
-
 |   | tiempo |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 |   | 1 |   | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
@@ -137,7 +135,7 @@ memoria, que solo está presente en las instrucciones LOAD y STORE del set de in
 
 El siguiente es un diagrama de las etapas del pipeline de MIPS y su vinculación con los recursos de hardware que utiliza en cada una de ellas:
 
-![](img/18_Pipeline/n18-p007-fig-07.png){width=100%}
+![](img/18_Pipeline/n18-p007-fig-06.png){width=100%}
 
 **18.3.4 Pipeline SPARC de 4 etapas**
 
@@ -159,7 +157,7 @@ Aceleración: *S = nk / \[n + k - 1\]*
 
 El siguiente gráfico muestra como mejora el rendimiento a medida que aumentamos el número de instrucciones ejecutadas, para distintos diseños de pipeline:
 
-![](img/18_Pipeline/n18-p008-fig-08.png){width=70%}
+![](img/18_Pipeline/n18-p008-fig-07.png){width=70%}
 
 Notemos que si ***n \>\> k***, entonces ***S = k***, lo que coincide con un resultado ya encontrado: la ganancia de rendimiento coincide con el número de etapas. Como ya se adelantó la técnica de agregar cada vez mas etapas para lograr mayores rendimientos tiene la limitante de que a medida que ***k*** crece se hace más difícil mantener la independencia de las etapas y la similitud en la duración de las mismas, principios básicos del funcionamiento del pipeline y de la expresión hallada para la aceleración.
 
@@ -180,8 +178,6 @@ Estos hazards se clasifican en tres grandes grupos:
 **18.5.1 Hazards Estructurales**
 
 Un ejemplo de este tipo de *hazard* se da en el hardware de acceso a memoria entre la etapa de *fetch* y alguna que lea ó escriba en memoria:
-
-![](img/18_Pipeline/n18-p009-fig-09.png){width=74%}
 
 |   | tiempo |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -217,8 +213,6 @@ Se distinguen 3 tipos de hazards de datos:
 ```
 
 en este caso la segunda instrucción (sub) necesita como operando origen el contenido de r1, pero si suponemos un pipeline de 5 etapas (F-D-R-E-W) el r1 debe volcarse al registro auxiliar en la etapa R de la segunda instrucción, pero su valor recién se guardará en r1 al realizarse la etapa W de la primer instrucción, lo que ocurre mas adelante como vemos en el siguiente diagrama de tiempos:
-
-![](img/18_Pipeline/n18-p010-fig-10.png){width=74%}
 
 |   | tiempo |   |   |   |   |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|---|

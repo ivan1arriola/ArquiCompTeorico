@@ -65,9 +65,7 @@ El principio tiene dos variantes:
 
 - Localidad temporal: si un ítem es referenciado en determinado momento, es común que vuelva a ser referenciado poco tiempo después.
 
-Localidad espacial:
-
-cuando un ítem es referenciado en determinado momento,
+Localidad espacial: cuando un ítem es referenciado en determinado momento,
 
 - es común que los ítems con direcciones “cercanas” también sean accedidos poco tiempo después.
 
@@ -175,7 +173,7 @@ En general lo que debemos hacer para diseñar un buen sistema de entrelazado es 
 
 La memoria caché es una memoria de tamaño reducido, de alta velocidad, que se coloca entre la memoria principal y la CPU. Utilizando el principio de localidad mantiene copias de los bloques de memoria principal más accedidos, de manera que cuando la CPU requiere una palabra que está en uno de los bloques almacenados en la memoria caché, el requerimiento es satisfecho desde la memoria caché, con un tiempo de acceso mucho menor que si debiera ser satisfecho desde la memoria principal.
 
-![](img/19_Jerarquia_de_Memoria/n19-p008-fig-09.png){width=72%}
+![](img/19_Jerarquia_de_Memoria/n19-p008-fig-09.png){width=60%}
 
 Desde la memoria cache se accede a la memoria principal en bloques de ***k*** palabras (normalmente ***k*** \> 1). Cuando un bloque es leído desde memoria se almacena en una ***línea*** de la cache.
 
@@ -243,9 +241,7 @@ Como dijimos, en la función de correspondencia directa (*Direct Mapping*) a cad
 
 Para implementar la función se distinguen tres campos en una dirección dada:
 
-**Tag:** es el campo que identifica cuál de los posibles bloques está en cada línea. Son los bits más significativos de la dirección. Tiene 8 bits de largo para el ejemplo propuesto. **Línea ó Slot:** son los bits que identifican la línea asociada con el bloque. En el caso del ejemplo son 14 bits (que identificaremos con la letra **r**). **Byte o Palabra:** son los bits menos significativos de la dirección e identifican al byte o a la palabra individual dentro de la línea de cache o el bloque de memoria. Para el caso
-
-![](img/19_Jerarquia_de_Memoria/n19-p011-fig-11.png){width=90%}
+**Tag:** es el campo que identifica cuál de los posibles bloques está en cada línea. Son los bits más significativos de la dirección. Tiene 8 bits de largo para el ejemplo propuesto. **Línea ó Slot:** son los bits que identifican la línea asociada con el bloque. En el caso del ejemplo son 14 bits (que identificaremos con la letra **r**). **Byte o Palabra:** son los bits menos significativos de la dirección e identifican al byte o a la palabra individual dentro de la línea de cache o el bloque de memoria. Para el caso son 2 bits (en general **w** bits).
 
 | TAG | LINEA | BYTE |
 |---|---|---|
@@ -266,7 +262,7 @@ Por tanto la correspondencia directa determina en qué línea del cache se puede
 
 Como vemos en la tabla, dado un bloque de memoria cualquiera existe solamente una línea de cache en la que puede almacenarse. Para mayor claridad veamos un esquema:
 
-![](img/19_Jerarquia_de_Memoria/n19-p012-fig-12.png){width=99%}
+![](img/19_Jerarquia_de_Memoria/n19-p012-fig-11.png){width=99%}
 
 Con los **r** bits selecciono la única línea de la memoria cache en que puede estar el bloque de memoria. En esa línea además del bloque está almacenado el *tag* correspondiente al bloque. Entonces para determinar si hay un *hit*, comparo el *tag* almacenado con los bits de *tag* de la dirección. Si coinciden tengo un *hit* y la lectura la hago desde la memoria cache, usando los bits **w** para seleccionar la palabra dentro del bloque. En caso contrario debo ir a la memoria principal.
 
@@ -274,7 +270,7 @@ En la figura siguiente se muestra un ejemplo, mostrando los contenidos de la mem
 
 <!-- Nota 19, p. 13 -->
 
-![](img/19_Jerarquia_de_Memoria/n19-p013-fig-13.png){width=80%}
+![](img/19_Jerarquia_de_Memoria/n19-p013-fig-12.png){width=80%}
 
 Una forma de ver esta forma de correspondencia es que cada región de memoria principal de tamaño igual a la memoria cache puede estar contenida completamente en la memoria cache. Pero dos bloques ubicados en regiones distintas, separados por un múltiplo del tamaño de la memoria cache competirán por la misma línea de la cache.
 
@@ -300,7 +296,7 @@ El principal problema de este tipo de memorias es su alto costo de implementaci�
 
 Un esquema de funcionamiento de esta función de correspondencia se puede ver en la siguiente ilustración:
 
-![](img/19_Jerarquia_de_Memoria/n19-p014-fig-14.png){width=100%}
+![](img/19_Jerarquia_de_Memoria/n19-p014-fig-13.png){width=100%}
 
 Los bits de *tag* de la dirección deben compararse al unísono con todos los *tags* almacenados en la memoria cache. Esto se hace a través de la memoria asociativa descripta. Si hay un *hit* la palabra se lee desde la memoria cache, usando los bits **w** para seleccionar la palabra dentro del bloque.
 
@@ -308,7 +304,7 @@ En el siguiente ejemplo se ve el funcionamiento de la correspondencia totalmente
 
 <!-- Nota 19, p. 15 -->
 
-![](img/19_Jerarquia_de_Memoria/n19-p015-fig-15.png){width=79%}
+![](img/19_Jerarquia_de_Memoria/n19-p015-fig-14.png){width=79%}
 
 **19.6.5 Función de Correspondencia Asociativa por Conjunto de N Vías**
 
@@ -322,15 +318,15 @@ En este caso para implementar la función de correspondencia se distinguen los s
 
 son 2 bits (en general **w** bits).
 
-![](img/19_Jerarquia_de_Memoria/n19-p016-fig-16.png){width=81%}
+![](img/19_Jerarquia_de_Memoria/n19-p016-fig-15.png){width=81%}
 
 El esquema de funcionamiento de la memoria caché en este caso es:
 
-![](img/19_Jerarquia_de_Memoria/n19-p016-fig-17.png){width=97%}
+![](img/19_Jerarquia_de_Memoria/n19-p016-fig-16.png){width=97%}
 
 Y el ejemplo con datos queda:
 
-![](img/19_Jerarquia_de_Memoria/n19-p016-fig-18.png){width=82%}
+![](img/19_Jerarquia_de_Memoria/n19-p016-fig-17.png){width=82%}
 
 <!-- Nota 19, p. 17 -->
 

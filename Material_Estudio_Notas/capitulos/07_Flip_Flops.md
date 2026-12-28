@@ -104,7 +104,7 @@ Este circuito se comporta como el R-S para cuando sistemáticamente R y S toman 
 
 Esto lleva a que la tabla de verdad de un flip-flop de este tipo es:
 
-![](img/07_Flip_Flops/n07-p005-fig-07.png){width=20%}
+![](img/07_Flip_Flops/n07-p005-fig-07.png){width=14%}
 
 Y su ecuación característica es:
 
@@ -136,7 +136,7 @@ Q~n+1~ = Q~n~T~n~' + Q~n~' T~n~
 
 que corresponde a la siguiente tabla de verdad reducida:
 
-![](img/07_Flip_Flops/n07-p006-fig-11.png){width=20%}
+![](img/07_Flip_Flops/n07-p006-fig-11.png){width=14%}
 
 Notar que tanto la tabla como la ecuación describen un circuito que o bien mantiene su salida incambiada en el tiempo (cuando T = 0) o bien la invierte en cada flanco (ascendente) de su entrada de control (cuando T = 1).
 

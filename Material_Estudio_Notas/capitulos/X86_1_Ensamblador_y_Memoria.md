@@ -16,7 +16,51 @@ Arquitectura de Computadoras, 2016
 
 #### Temas
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p002-fig-02.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p002-fig-02.png){width=6%}
+
+1 Lenguaje ensamblador 2 Introducción 3 Memoria
+
+- Registros
+
+- Segmentación
+
+- Stack
+
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p002-fig-03.png){width=6%}
+
+4 Instrucciones
+
+- Set de instrucciones
+
+- Formato de Instrucción
+
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p002-fig-04.png){width=6%}
+
+5 Assembler 8086
+
+- Generalidades
+
+    - Constantes, instrucciones y etiquetas
+
+        - Directivas
+
+        - Ejemplos
+
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p002-fig-05.png){width=6%}
+
+Estructuras de Control
+
+- Introducción
+
+- IF
+
+- IF-ELSE
+
+- While
+
+- Anidado
+
+- Recomendaciones
 
 <!-- Nota X86-1, p. 3 -->
 
@@ -104,7 +148,7 @@ Arquitectura de Computadoras, 2016
 
 #### Assembler, Linker y Loader
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p009-fig-03.png){width=72%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p009-fig-06.png){width=72%}
 
 <!-- Nota X86-1, p. 10 -->
 
@@ -120,7 +164,9 @@ Intel se basó en la compatibilidad hacia atrás para dar soportes a *software* 
 
 <!-- Nota X86-1, p. 12 -->
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p012-fig-04.png){width=100%}
+#### Intel 8086
+
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p012-fig-07.png){width=100%}
 
 <!-- Nota X86-1, p. 13 -->
 
@@ -150,7 +196,7 @@ Es un procesador de 16 bits, o sea, *su camino de datos* tiene un ancho de 16 bi
 
 Brevemente, en Intel 8086, las instrucciones aceptan a lo sumo dos operandos.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p015-fig-05.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p015-fig-08.png){width=100%}
 
 Más adelante retomaremos el tema
 
@@ -178,7 +224,7 @@ Más adelante retomaremos el tema
 
 Los registros X permiten acceder a su parte alta o baja independientemente. Los registros High y Low. Ej: CH se corresponde con la parte alta de CX.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p018-fig-06.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p018-fig-09.png){width=100%}
 
 <!-- Nota X86-1, p. 19 -->
 
@@ -186,7 +232,7 @@ Los registros X permiten acceder a su parte alta o baja independientemente. Los 
 
 Existe un registro parcialmente visible en donde se almacenan bits de resultado y configuración.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p019-fig-07.png){width=72%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p019-fig-10.png){width=72%}
 
 La CPU lo actualiza de acuerdo al resultado de algunas instrucciones.
 
@@ -218,7 +264,7 @@ Esto de facto genera segmentos en la memoria. Si CS = 0x3100, su segmento abarca
 
 #### Vista
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p024-fig-08.png){width=69%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p024-fig-11.png){width=69%}
 
 <!-- Nota X86-1, p. 25 -->
 
@@ -226,19 +272,19 @@ Esto de facto genera segmentos en la memoria. Si CS = 0x3100, su segmento abarca
 
 Si quisiera guardar un dato en la dirección física 0x31002, dados los siguientes valores de registro de segmento. ¿Cuál debería ser la dirección segmentada?
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p025-fig-09.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p025-fig-12.png){width=100%}
 
 <!-- Nota X86-1, p. 26 -->
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p026-fig-10.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p026-fig-13.png){width=100%}
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p026-fig-11.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p026-fig-14.png){width=100%}
 
 <!-- Nota X86-1, p. 27 -->
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p027-fig-12.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p027-fig-15.png){width=100%}
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p027-fig-13.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p027-fig-16.png){width=100%}
 
 <!-- Nota X86-1, p. 28 -->
 
@@ -258,7 +304,7 @@ Una palabra de memoria es un byte, una palabra del CPU son 2. ¿Cómo se dispone
 
 Si ejecutamos el siguiente código:
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p029-fig-14.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p029-fig-17.png){width=100%}
 
 ¿Qué hay en ES:\[0x1001\]?
 
@@ -286,7 +332,7 @@ Las posiciones del stack siempre ocupan dos bytes, independientemente del tamañ
 
 Con la instrucción PUSH agregaremos datos al stack.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p032-fig-15.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p032-fig-18.png){width=100%}
 
 <!-- Nota X86-1, p. 33 -->
 
@@ -294,19 +340,19 @@ Con la instrucción PUSH agregaremos datos al stack.
 
 Con la instrucción POP los retiraremos hacia otra posición. El destino puede ser un registro u otra posición de memoria.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p033-fig-16.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p033-fig-19.png){width=100%}
 
 <!-- Nota X86-1, p. 34 -->
 
 #### Ejemplo
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p034-fig-17.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p034-fig-20.png){width=100%}
 
 <!-- Nota X86-1, p. 35 -->
 
 #### Ejemplo
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p035-fig-18.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p035-fig-21.png){width=100%}
 
 <!-- Nota X86-1, p. 36 -->
 
@@ -356,7 +402,7 @@ Provee instrucciones:
 
 #### Codificación
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p039-fig-19.png){width=82%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p039-fig-22.png){width=82%}
 
 <!-- Nota X86-1, p. 40 -->
 
@@ -382,7 +428,7 @@ Con esto, el *ensamblador* generará el bitcode necesario.
 
 Todo lo que se encuentre luego de un carácter ; se toma como un comentario.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p041-fig-20.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p041-fig-23.png){width=100%}
 
 <!-- Nota X86-1, p. 42 -->
 
@@ -419,9 +465,9 @@ Las instrucciones se escribirán una a continuación de la otra, el ensamblador 
 
 <!-- Nota X86-1, p. 44 -->
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p044-fig-21.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p044-fig-24.png){width=100%}
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p044-fig-22.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p044-fig-25.png){width=100%}
 
 <!-- Nota X86-1, p. 45 -->
 
@@ -433,7 +479,7 @@ Utilizado para tener referencias accesibles a diferentes posiciones de memoria d
 
 #### Etiquetas
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p046-fig-23.png){width=59%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p046-fig-26.png){width=59%}
 
 <!-- Nota X86-1, p. 47 -->
 
@@ -453,7 +499,7 @@ Utilizado para indicar datos constantes y datos iniciales.
 
 EQU se utiliza para definir constantes y atajos para programar.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p048-fig-24.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p048-fig-27.png){width=100%}
 
 <!-- Nota X86-1, p. 49 -->
 
@@ -461,7 +507,7 @@ EQU se utiliza para definir constantes y atajos para programar.
 
 DB, DW y DDW se utilizan para declarar datos inicializados. *Byte*, *Word* y *Double Word* respectivamente.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p049-fig-25.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p049-fig-28.png){width=100%}
 
 <!-- Nota X86-1, p. 50 -->
 
@@ -469,7 +515,7 @@ DB, DW y DDW se utilizan para declarar datos inicializados. *Byte*, *Word* y *Do
 
 DUP permite repetir declaraciones.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p050-fig-26.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p050-fig-29.png){width=100%}
 
 <!-- Nota X86-1, p. 51 -->
 
@@ -477,7 +523,7 @@ DUP permite repetir declaraciones.
 
 Marcan el principio y fin de procedimientos. Para definir un procedimiento
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p051-fig-27.png){width=100%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p051-fig-30.png){width=100%}
 
 <!-- Nota X86-1, p. 52 -->
 
@@ -571,23 +617,25 @@ Las instrucciones de salto (*jumps*) pueden ser condicionales o incondicionales:
 
 #### IF
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p059-fig-28.png){width=72%}
+#### ¿Cómo es una estructura IF?
+
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p059-fig-31.png){width=72%}
 
 <!-- Nota X86-1, p. 60 -->
 
 #### Alto Nivel
 
-En alto nivel, únicamente si la condición es verdadera ejecutaremos
+En alto nivel, únicamente si la condición es verdadera ejecutaremos un cierto bloque de código.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p060-fig-29.png){width=62%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p060-fig-32.png){width=62%}
 
 <!-- Nota X86-1, p. 61 -->
 
 #### Ensamblador
 
-En ensamblador, si la condición no es cierta, nos saltearemos un
+En ensamblador, si la condición no es cierta, nos saltearemos un cierto bloque de código.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p061-fig-30.png){width=82%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p061-fig-33.png){width=82%}
 
 <!-- Nota X86-1, p. 62 -->
 
@@ -599,7 +647,9 @@ Ejercicio: Implementar una función que reciba en AX un número y devuelva en DX
 
 #### IF-ELSE
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p063-fig-31.png){width=72%}
+#### ¿Cómo es una estructura IF-ELSE?
+
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p063-fig-34.png){width=72%}
 
 <!-- Nota X86-1, p. 64 -->
 
@@ -607,13 +657,13 @@ Ejercicio: Implementar una función que reciba en AX un número y devuelva en DX
 
 En alto nivel, si una condición es verdadera se ejecutará un cierto bloque de código. Si no, se ejecutará otro bloque de código.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p064-fig-32.png){width=62%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p064-fig-35.png){width=62%}
 
 <!-- Nota X86-1, p. 65 -->
 
 #### Ensamblador
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p065-fig-33.png){width=82%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p065-fig-36.png){width=82%}
 
 <!-- Nota X86-1, p. 66 -->
 
@@ -625,27 +675,31 @@ Ejercicio: Implementar una función que reciba en AX una letra y devuelva en DX 
 
 #### WHILE
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p067-fig-34.png){width=82%}
+#### ¿Cómo es una estructura WHILE?
+
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p067-fig-37.png){width=82%}
 
 <!-- Nota X86-1, p. 68 -->
 
 #### Alto Nivel
 
-En alto nivel, si una condición es verdadera se ejecutará un cierto bloque de código. Al terminar, volverá a evaluarse la condición. Siempre que sea falsa, no se ejecutará el bloque de código y se
+En alto nivel, si una condición es verdadera se ejecutará un cierto bloque de código. Al terminar, volverá a evaluarse la condición. Siempre que sea falsa, no se ejecutará el bloque de código y se seguirá a continuación.
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p068-fig-35.png){width=62%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p068-fig-38.png){width=62%}
 
 <!-- Nota X86-1, p. 69 -->
 
 #### Ensamblador
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p069-fig-36.png){width=82%}
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p069-fig-39.png){width=82%}
 
 <!-- Nota X86-1, p. 70 -->
 
 #### Anidado
 
-![](img/X86_1_Ensamblador_y_Memoria/nx861-p070-fig-37.png){width=82%}
+Es posible anidar estructuras de control.
+
+![](img/X86_1_Ensamblador_y_Memoria/nx861-p070-fig-40.png){width=82%}
 
 <!-- Nota X86-1, p. 71 -->
 

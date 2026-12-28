@@ -146,7 +146,9 @@ Dado que la codificación elegida para los estados coincide exactamente con la s
 
 ![](img/11_Circuitos_Secuenciales/n11-p005-fig-03.png){width=38%}
 
-![](img/11_Circuitos_Secuenciales/n11-p005-fig-04.png){width=41%}
+d~1~ = q~1~’. q~0~ + q~1~. q~0~’
+
+**d**~0~
 
 | q \\ q 1 0 | 0 | 1 |
 |---|---|---|
@@ -158,7 +160,7 @@ Dado que la codificación elegida para los estados coincide exactamente con la s
 
 Quedando entonces el siguiente circuito secuencial:
 
-![](img/11_Circuitos_Secuenciales/n11-p006-fig-05.png){width=69%}
+![](img/11_Circuitos_Secuenciales/n11-p006-fig-04.png){width=69%}
 
 #### 11.3.2 Reconocedor de Secuencia
 
@@ -172,11 +174,11 @@ Notar que en cualquier máquina secuencial para diseñar correctamente el diagra
 
 Alternativa 1:
 
-![](img/11_Circuitos_Secuenciales/n11-p007-fig-06.png){width=55%}
+![](img/11_Circuitos_Secuenciales/n11-p007-fig-05.png){width=55%}
 
 Alternativa 2:
 
-![](img/11_Circuitos_Secuenciales/n11-p007-fig-07.png){width=60%}
+![](img/11_Circuitos_Secuenciales/n11-p007-fig-06.png){width=60%}
 
 Vamos a continuar con la implementación de la alternativa 1. La tabla de salidas y transiciones unificada para este caso queda:
 
@@ -239,7 +241,7 @@ Usando flip-flops tipo D pasamos de la Tabla de Transiciones y Salidas a las tab
 
 A continuación realizaremos la minimización de las funciones, utilizando los diagramas de Karnaugh:
 
-![](img/11_Circuitos_Secuenciales/n11-p009-fig-08.png){width=39%}
+**d**~2~
 
 | q e \\ q q 0 2 1 | 00 | 01 |   | 11 | 10 |
 |---|---|---|---|---|---|
@@ -252,13 +254,13 @@ d~2~ = q~1~.q~0~.e
 
 **d**~1~
 
-![](img/11_Circuitos_Secuenciales/n11-p009-fig-09.png){width=48%}
+![](img/11_Circuitos_Secuenciales/n11-p009-fig-07.png){width=48%}
 
 d~1~ = q'~1~.q~0~.e + q~2~.e + q~1~.q'~0~
 
 <!-- Nota 11, p. 10 -->
 
-![](img/11_Circuitos_Secuenciales/n11-p010-fig-10.png){width=39%}
+**d**~0~
 
 | q e \\ q q 0 2 1 | 00 |   | 01 |   | 11 |   | 10 |
 |---|---|---|---|---|---|---|---|
@@ -267,7 +269,9 @@ d~1~ = q'~1~.q~0~.e + q~2~.e + q~1~.q'~0~
 | 11 |   |   |   |   | X |   | X |
 | 10 |   |   |   |   | X |   | X |
 
-![](img/11_Circuitos_Secuenciales/n11-p010-fig-11.png){width=43%}
+d~0~ = q'~2~.q'~1~.q'~0~.e + q~1~.q'~0~.e'
+
+**s**
 
 | q e \\ q q 0 2 1 | 00 | 01 | 11 | 10 |
 |---|---|---|---|---|
@@ -280,7 +284,7 @@ s = q~2~.e
 
 El circuito queda entonces de la siguiente forma:
 
-![](img/11_Circuitos_Secuenciales/n11-p010-fig-12.png){width=83%}
+![](img/11_Circuitos_Secuenciales/n11-p010-fig-08.png){width=83%}
 
 #### 11.3.3 Control de Ascensor
 
@@ -292,7 +296,7 @@ botonera interna en la caja como entrada (botones PB, 1° y 2°) y como salida d
 
 Comencemos con el diagrama de estados. Los estados "naturales" de este sistema parecen ser los pisos en los que está el ascensor (dado que hemos simplificado el modelo y no tenemos en cuenta el "viaje" de un piso a otro, no hay estados que no sean estar en un piso). En función del piso actual (estado) y qué botón pulse el usuario (entrada) quedará determinado si el ascensor debe moverse (encendido del motor) y con qué sentido. No es difícil arribar al siguiente diagrama de estados, siendo la única consideración especial el hecho de utilizar la salida "X" (indiferente) en "sentido" en el caso que el motor esté detenido (ya que en ese caso no importa si sube o baja ya que no se mueve):
 
-![](img/11_Circuitos_Secuenciales/n11-p011-fig-13.png){width=80%}
+![](img/11_Circuitos_Secuenciales/n11-p011-fig-09.png){width=80%}
 
 2°/ON, SUBE
 
@@ -354,7 +358,7 @@ El próximo paso es la minimización de las tablas de verdad de las entradas de 
 
 <!-- Nota 11, p. 13 -->
 
-![](img/11_Circuitos_Secuenciales/n11-p013-fig-14.png){width=42%}
+**d**~1~
 
 | e e \\ q q 1 0 1 0 | 00 | 01 | 11 | 10 |
 |---|---|---|---|---|
@@ -362,6 +366,10 @@ El próximo paso es la minimización de las tablas de verdad de las entradas de 
 | 01 |   |   | X |   |
 | 11 | X | X | X | X |
 | 10 | 1 | 1 | X | 1 |
+
+d~1~ = e~1~
+
+**d**~0~
 
 | e e \\ q q 1 0 1 0 | 00 | 01 | 11 | 10 |
 |---|---|---|---|---|
@@ -372,7 +380,7 @@ El próximo paso es la minimización de las tablas de verdad de las entradas de 
 
 d~0~ = e~0~
 
-![](img/11_Circuitos_Secuenciales/n11-p013-fig-15.png){width=55%}
+**m**
 
 | e e \\ q q 1 0 1 0 | 00 |   | 01 | 11 | 10 |
 |---|---|---|---|---|---|
@@ -381,7 +389,9 @@ d~0~ = e~0~
 | 11 | X | X |   | X | X |
 | 10 | 1 | 1 |   | X |   |
 
-![](img/11_Circuitos_Secuenciales/n11-p013-fig-16.png){width=42%}
+m = q'~1~.e~1~ + q~1~.e'~1~ + q~0~.e'~0~ + q'~0~.e~0~
+
+s
 
 | E e \\ q q 1 0 1 0 | 00 |   | 01 | 11 | 10 |
 |---|---|---|---|---|---|
@@ -396,5 +406,5 @@ s = e~1~ + q'~1~.e~0~
 
 El circuito queda como se ve en la figura siguiente:
 
-![](img/11_Circuitos_Secuenciales/n11-p014-fig-17.png){width=90%}
+![](img/11_Circuitos_Secuenciales/n11-p014-fig-10.png){width=90%}
 

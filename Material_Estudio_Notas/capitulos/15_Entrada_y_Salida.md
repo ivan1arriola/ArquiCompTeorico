@@ -83,11 +83,11 @@ En general un bus está definido por un conjunto de características que incluye
 
 - especificaciones eléctricas (niveles de voltajes y/o corriente), bits de dirección y
 
-- de datos y consideraciones de "timing" (tiempo) de las señales involucradas
+- de datos y consideraciones de "timing" (tiempo) de las señales involucradas incluyendo el reloj de sincronismo protocolo de comunicaciones
 
-![](img/15_Entrada_y_Salida/n15-p003-fig-02.png){width=42%}
+- En particular cuando hablamos del "protocolo de comunicaciones" nos estamos
 
-En particular cuando hablamos del "protocolo de comunicaciones" nos estamos refiriendo al conjunto de reglas que debe seguir cualquier entidad conectada al bus para hacer uso del mismo a los efectos de realizar un intercambio de información con otra entidad.
+refiriendo al conjunto de reglas que debe seguir cualquier entidad conectada al bus para hacer uso del mismo a los efectos de realizar un intercambio de información con otra entidad.
 
 Según sea el tamaño del sub-bus de datos se habla de buses de 16, 32 o 64 bits (estos son los tamaños habituales al presente). También caracteriza a un bus si el sub-bus de datos es separado del sub-bus de direcciones o está multiplexado en el tiempo con él. En particular estas dos características, unidas a la frecuencia del reloj utilizado para el sincronismo, determinan la capacidad de transferencia de información del bus.
 
@@ -107,11 +107,11 @@ En función de cómo sea este mecanismo de arbitraje se distinguen, a su vez, la
 
 **Bus con Arbitraje Centralizado**
 
-        - Un bus con este tipo de arbitraje se denomina Jerárquico. En estos buses hay una entidad que tiene mayor jerarquía que las demás (típicamente la CPU) y es la responsable de entregar el control del bus a las entidades que lo requieran. La entidad interesada en utilizar el bus le avisa de este interés ("bus request") y el árbitro la habilita a utilizarlo ("bus grant").
+- Un bus con este tipo de arbitraje se denomina Jerárquico. En estos buses hay una entidad que tiene mayor jerarquía que las demás (típicamente la CPU) y es la responsable de entregar el control del bus a las entidades que lo requieran. La entidad interesada en utilizar el bus le avisa de este interés ("bus request") y el árbitro la habilita a utilizarlo ("bus grant").
 
 **Bus con Arbitraje Distribuido**
 
-        - Un bus con este tipo de arbitraje es denominado Equitativo. En estos buses todas las entidades conectadas tienen el mismo "rango" y no existe un árbitro central, sino que el mecanismo de asignación del bus tiene su inteligencia distribuida entre todas las entidades con capacidad de "bus mastering". Cuando dos o más entidades requieren simultáneamente del bus se aplica un mecanismo de arbitraje que determina cuál de los contendientes por el uso del bus tendrá el control del mismo en ese momento y cuál(es) tendrá(n) que esperar hasta que quede liberado nuevamente. Este arbitraje, a diferencia del caso anterior, se resuelve por una especie de votación entre los distintos contendientes, sin la necesidad de contar con un árbitro fijo y central.
+- Un bus con este tipo de arbitraje es denominado Equitativo. En estos buses todas las entidades conectadas tienen el mismo "rango" y no existe un árbitro central, sino que el mecanismo de asignación del bus tiene su inteligencia distribuida entre todas las entidades con capacidad de "bus mastering". Cuando dos o más entidades requieren simultáneamente del bus se aplica un mecanismo de arbitraje que determina cuál de los contendientes por el uso del bus tendrá el control del mismo en ese momento y cuál(es) tendrá(n) que esperar hasta que quede liberado nuevamente. Este arbitraje, a diferencia del caso anterior, se resuelve por una especie de votación entre los distintos contendientes, sin la necesidad de contar con un árbitro fijo y central.
 
 Existe otra clasificación de los buses que apunta a categorizarlos según sea la aplicación a la que se destinan, en función de la ubicación de las entidades a conectar en relación a lo que se podría definir como "frontera" del sistema. Si bien esta clasificación es discutible y eventualmente varía con el tiempo ó con el alcance de lo que consideremos "sistema", los buses se suelen distinguir entre:
 
@@ -145,7 +145,7 @@ A continuación veremos algunos ejemplos de buses de expansión.
 
 La siguiente fotografía muestra los conectores de la placa madre de un computador con bus ISA.
 
-![](img/15_Entrada_y_Salida/n15-p005-fig-03.png){width=76%}
+![](img/15_Entrada_y_Salida/n15-p005-fig-02.png){width=76%}
 
 *Tomado de Wikipedia - Foto tomada por Jorge González*
 
@@ -171,23 +171,23 @@ La siguiente fotografía muestra los conectores de la placa madre de un computad
 
 La siguiente fotografía muestra los conectores de la placa madre de un computador con bus PCI.
 
-![](img/15_Entrada_y_Salida/n15-p007-fig-04.png){width=60%}
+![](img/15_Entrada_y_Salida/n15-p007-fig-03.png){width=60%}
 
 *Tomado de Wikipedia - Foto tomada por Jorge González*
 
 **AGP (Accelerated Graphics Port - Advanced Graphics Port)**
 
-- Este bus fue diseñado por Intel teniendo en mente la conexión de tarjetas gráficas de video (como su nombre lo indica). Desde 1997 se sucedieron distintas especificaciones, todas de 32 bits y con un reloj base de 66 MHz: el AGP 1.0 definió los modos 1x (266 MBps) y 2x, que utiliza la técnica de “double pump” (usa ambos flancos del reloj para transferir datos) llevando la tasa de transferencia a 533 MBps; el AGP 2.0 agregó el modo 4x (4 transferencias por ciclo de reloj, 1066 MBps) y finalmente el AGP 3.0 introdujo el modo 8x (8 transferencias por ciclo de reloj), que
+- Este bus fue diseñado por Intel teniendo en mente la conexión de tarjetas gráficas de video (como su nombre lo indica). Desde 1997 se sucedieron distintas especificaciones, todas de 32 bits y con un reloj base de 66 MHz: el AGP 1.0 definió los modos 1x (266 MBps) y 2x, que utiliza la técnica de “double pump” (usa ambos flancos del reloj para transferir datos) llevando la tasa de transferencia a 533 MBps; el AGP 2.0 agregó el modo 4x (4 transferencias por ciclo de reloj, 1066 MBps) y finalmente el AGP 3.0 introdujo el modo 8x (8 transferencias por ciclo de reloj), que alcanza 2133 MBps.
 
-![](img/15_Entrada_y_Salida/n15-p007-fig-05.png){width=27%}
+**PCI Express (PCIe)**
 
-Este bus fue desarrollado por el consorcio PCI-SIG como evolución del PCI. Tiene un diseño radicalmente distinto: es un bus de múltiples conexiones serie en lugar de ser un bus paralelo como el PCI y sus antecesores. Esta condición le permite dos características interesantes al momento de evaluar rendimientos: puede transmitir en forma “full-duplex” en cada conexión (“lane” en la terminología PCIe) es decir los dos nodos que se comunican pueden transmitir simultáneamente, y puede utilizar velocidades de reloj muy altas. Tener presente que los buses paralelo tienen una limitante en la velocidad de reloj porque padecen el fenómeno del “skew” que consiste en que las señales transmitidas por conductores paralelos pueden llegar desfasadas en el tiempo si los conductores tienen distinto largo, llevando a confundir bits de una palabra con bits de la siguiente. A medida que la frecuencia sube las diferencias de largo de los conductores se hacen cada vez más críticas e imposibles de resolver en la práctica. Usando técnicas de paralelismo asíncrono el PCIe puede transmitir por varias conexiones en forma simultánea, multiplicando la capacidad de transferencia de información por la cantidad de conexiones (“lanes”) disponibles. Es así que surgen las variantes x1, x2, x4, x8, x16 y x32 del bus, en función de la cantidad de conexiones serie en paralelo que posee el bus. Las implementaciones actuales no incluyen la x32 (aunque sí está en la especificación). Como referencia, cada “lane” de PCIe 1.0 transfiere 250 MBps en cada sentido, valor que se duplica en PCIe 2.0 (500 MBps) y casi vuelve a duplicarse en PCIe 3.0 (aprox. 985 MBps);
+- Este bus fue desarrollado por el consorcio PCI-SIG como evolución del PCI. Tiene un diseño radicalmente distinto: es un bus de múltiples conexiones serie en lugar de ser un bus paralelo como el PCI y sus antecesores. Esta condición le permite dos características interesantes al momento de evaluar rendimientos: puede transmitir en forma “full-duplex” en cada conexión (“lane” en la terminología PCIe) es decir los dos nodos que se comunican pueden transmitir simultáneamente, y puede utilizar velocidades de reloj muy altas. Tener presente que los buses paralelo tienen una limitante en la velocidad de reloj porque padecen el fenómeno del “skew” que consiste en que las señales transmitidas por conductores paralelos pueden llegar desfasadas en el tiempo si los conductores tienen distinto largo, llevando a confundir bits de una palabra con bits de la siguiente. A medida que la frecuencia sube las diferencias de largo de los conductores se hacen cada vez más críticas e imposibles de resolver en la práctica. Usando técnicas de paralelismo asíncrono el PCIe puede transmitir por varias conexiones en forma simultánea, multiplicando la capacidad de transferencia de información por la cantidad de conexiones (“lanes”) disponibles. Es así que surgen las variantes x1, x2, x4, x8, x16 y x32 del bus, en función de la cantidad de conexiones serie en paralelo que posee el bus. Las implementaciones actuales no incluyen la x32 (aunque sí está en la especificación). Como referencia, cada “lane” de PCIe 1.0 transfiere 250 MBps en cada sentido, valor que se duplica en PCIe 2.0 (500 MBps) y casi vuelve a duplicarse en PCIe 3.0 (aprox. 985 MBps);
 
 <!-- Nota 15, p. 8 -->
 
 así, por ejemplo, un slot x16 PCIe 2.0 alcanza 8 GBps por sentido. Una tarjeta PCIe puede insertarse en un slot de mayor paralelismo (ej: una x1 se puede colocar en una ranura x4). Lo inverso también es cierto, ya que el protocolo negocia el funcionamiento en función de las conexiones eléctricas disponibles, pero para esto el conector del slot debe tener un diseño especial (abierto en un extremo). La siguiente foto muestra distintos tipos de slots PCIe (de arriba hacia abajo: x4, x16, x1, x16 y un PCI estándar de 32 bits):
 
-![](img/15_Entrada_y_Salida/n15-p008-fig-06.png){width=56%}
+![](img/15_Entrada_y_Salida/n15-p008-fig-04.png){width=56%}
 
 **Otros Buses de Expansión**
 
@@ -203,15 +203,17 @@ La siguiente fotografía muestra un chasis con bus VME y una tarjeta para el mis
 
 <!-- Nota 15, p. 9 -->
 
-![](img/15_Entrada_y_Salida/n15-p009-fig-07.png){width=72%}
+![](img/15_Entrada_y_Salida/n15-p009-fig-05.png){width=72%}
 
-![](img/15_Entrada_y_Salida/n15-p009-fig-08.png){width=63%}
+*Tomado de la página web de ITCN*
 
-Este bus fue originalmente desarrollado por el MIT (Massachusetts Institute of Technology) como parte de un proyecto de un sistema denominado NuMachine que nunca fue completado. El diseño fue tomado primeramente por Texas Instruments para su sistema TI Explorer (una máquina diseñada para trabajar en lenguaje LISP) y su sistema S1500 (un multiprocesador basado en UNIX). Luego Apple adoptó una versión modificada (con un solo conector) para su familia de computadores Macintosh (luego Apple adoptó el bus PCI y abandonó el NuBus). Es un bus inteligente, de 32 bits, con capacidad de bus mastering, con arbitraje distribuido. Utiliza conectores tanto en la tarjeta como en la placa principal. Texas Instruments lo implementó en formato Eurocard (similar al VMEbus) con backplane pasivo, mientras que Apple lo implementó con un único conector por tarjeta (en vez de tres) y sobre la placa principal de las Macs.
+**NuBus**
+
+- Este bus fue originalmente desarrollado por el MIT (Massachusetts Institute of Technology) como parte de un proyecto de un sistema denominado NuMachine que nunca fue completado. El diseño fue tomado primeramente por Texas Instruments para su sistema TI Explorer (una máquina diseñada para trabajar en lenguaje LISP) y su sistema S1500 (un multiprocesador basado en UNIX). Luego Apple adoptó una versión modificada (con un solo conector) para su familia de computadores Macintosh (luego Apple adoptó el bus PCI y abandonó el NuBus). Es un bus inteligente, de 32 bits, con capacidad de bus mastering, con arbitraje distribuido. Utiliza conectores tanto en la tarjeta como en la placa principal. Texas Instruments lo implementó en formato Eurocard (similar al VMEbus) con backplane pasivo, mientras que Apple lo implementó con un único conector por tarjeta (en vez de tres) y sobre la placa principal de las Macs.
 
 La siguiente fotografía muestra una tarjeta de expansión para una computadora Apple Macintosh basada en este bus:
 
-![](img/15_Entrada_y_Salida/n15-p009-fig-09.png){width=52%}
+![](img/15_Entrada_y_Salida/n15-p009-fig-06.png){width=52%}
 
 *Tomado de Wikipedia - Foto tomada por Danamania*
 
@@ -219,7 +221,7 @@ La siguiente fotografía muestra una tarjeta de expansión para una computadora 
 
 El siguiente esquema muestra la especificación mecánica del NuBus original de TI:
 
-![](img/15_Entrada_y_Salida/n15-p010-fig-10.png){width=80%}
+![](img/15_Entrada_y_Salida/n15-p010-fig-07.png){width=66%}
 
 *Tomado del manual de Texas Instruments 2242825-0001 NuBus Specifications*
 
@@ -231,15 +233,37 @@ Si bien no son estrictamente dispositivos de "entrada/salida" también se incluy
 
 Algunos ejemplos de estos dispositivos son:
 
-![](img/15_Entrada_y_Salida/n15-p010-fig-11.png){width=51%}
+Transductores:
+
+Teclado
+
+- Apuntador (más conocido como Ratón)
+
+- Impresora (Matriz, Chorro de Tinta, Láser)
+
+- Monitor (CRT, LCD, Plasma)
+
+- 
 
 <!-- Nota 15, p. 11 -->
 
-![](img/15_Entrada_y_Salida/n15-p011-fig-12.png){width=32%}
+Escáner
 
-![](img/15_Entrada_y_Salida/n15-p011-fig-13.png){width=31%}
+- Tableta de Digitalización
 
-![](img/15_Entrada_y_Salida/n15-p011-fig-14.png){width=41%}
+- Almacenamiento: Diskettera
+
+- Disco Magnético
+
+- Disco Óptico (CD, DVD)
+
+- Cinta (QIC, DAT, DLT)
+
+- Comunicación:
+
+- Módem (Analógico, RDSI, ADSL) Red Ethernet
+
+- 
 
 ### 15.5 Controladores de E/S
 
@@ -261,11 +285,11 @@ Este es el caso del controlador de video de un computador personal basado en bus
 
 <!-- Nota 15, p. 12 -->
 
-![](img/15_Entrada_y_Salida/n15-p012-fig-15.png){width=73%}
+![](img/15_Entrada_y_Salida/n15-p012-fig-08.png){width=73%}
 
 b) El controlador de E/S está conectado a un bus distinto al bus interno del sistema, el cual se conecta al bus interno a través de un adaptador
 
-![](img/15_Entrada_y_Salida/n15-p012-fig-16.png){width=73%}
+![](img/15_Entrada_y_Salida/n15-p012-fig-09.png){width=73%}
 
 Es el caso de un controlador de video en un computador personal con bus PCI ó AGP. Es de notar que es habitual en la terminología asociada a la tecnología PCI denominar “bridge” (puente) a este adaptador.
 
@@ -281,7 +305,7 @@ a) Se utiliza una interfaz conectada directamente al bus interno del sistema
 
 Es el caso de una impresora conectada por un puerto paralelo a un computador personal con bus ISA.
 
-![](img/15_Entrada_y_Salida/n15-p013-fig-17.png){width=91%}
+![](img/15_Entrada_y_Salida/n15-p013-fig-10.png){width=91%}
 
 b) Se utiliza un adaptador de bus conectado directamente al bus interno del sistema
 
@@ -289,7 +313,7 @@ Es el caso de un disco SCSI (Small Computer System Interface) en un computador c
 
 Estamos considerando que el hecho que el disco de un computador personal está contenido en el gabinete esto no modifica el hecho que también puede estar fuera, cuando se utiliza el estándar SCSI. En este caso la ubicación tiene que ver con aspectos mas vinculados a la comodidad y a la economía que a requerimientos técnicos.
 
-![](img/15_Entrada_y_Salida/n15-p013-fig-18.png){width=92%}
+![](img/15_Entrada_y_Salida/n15-p013-fig-11.png){width=92%}
 
 <!-- Nota 15, p. 14 -->
 
@@ -297,13 +321,13 @@ c) Se utiliza un adaptador de bus conectado a un bus distinto del bus interno
 
 Es el caso de un disco SCSI (Small Computer System Interface) en un computador con bus PCI.
 
-![](img/15_Entrada_y_Salida/n15-p014-fig-19.png){width=92%}
+![](img/15_Entrada_y_Salida/n15-p014-fig-12.png){width=92%}
 
 3) El controlador de E/S está distribuido entre el gabinete del computador y el del periférico
 
 Es el caso del teclado de un computador personal, donde parte de la inteligencia reside en el propio teclado (posee un microcontrolador que realiza el barrido de las teclas para determinar si hay alguna presionada) y parte en la placa principal del computador (donde otro microcontrolador realiza algunas funciones de conversión de códigos y repetición de teclas).
 
-![](img/15_Entrada_y_Salida/n15-p014-fig-20.png){width=91%}
+![](img/15_Entrada_y_Salida/n15-p014-fig-13.png){width=91%}
 
 <!-- Nota 15, p. 15 -->
 
@@ -369,7 +393,7 @@ Con la aparición del bus PCI en 1993 y el bus AGP en 1997 la topología cambió
 
 El esquema es:
 
-![](img/15_Entrada_y_Salida/n15-p017-fig-21.png){width=62%}
+![](img/15_Entrada_y_Salida/n15-p017-fig-14.png){width=62%}
 
 A partir de 1999 (chipset i810), Intel introduce cambios y deja de utilizar el PCI como “bus central” del sistema, buscando lograr mejores velocidades de transferencia entre los distintos componentes. De allí que reemplaza la terminología “northbridge” y “southbridge” por la de “hubs”: MCH (Memory Controller Hub = Northbridge) y ICH (IO Controller Hub = Southbridge).
 
@@ -377,7 +401,7 @@ Estos dos controladores están inicialmente unidos por el “Hub Link Bus”, ac
 
 <!-- Nota 15, p. 18 -->
 
-![](img/15_Entrada_y_Salida/n15-p018-fig-22.png){width=92%}
+![](img/15_Entrada_y_Salida/n15-p018-fig-15.png){width=92%}
 
 La tendencia a partir de 2007 fue eliminar el uso de los buses AGP y PCI y basar toda la E/S en el bus PCI-Express (PCI-e). Esta tendencia aparece asociada al desarrollo de los “chipsets” vinculados a los procesadores “Core 2” de Intel.
 
@@ -385,17 +409,17 @@ Por ejemplo en la figura siguiente se observa el esquema de bloques del “chips
 
 <!-- Nota 15, p. 19 -->
 
-![](img/15_Entrada_y_Salida/n15-p019-fig-23.png){width=80%}
+![](img/15_Entrada_y_Salida/n15-p019-fig-16.png){width=80%}
 
 A su vez en la arquitectura de los procesadores “Core i5/i7” se coloca el MCH dentro de la CPU.
 
 En el caso del Core i5 se busca un diseño simple de bajo costo, realizable con básicamente dos chips: la CPU y un PCH (Platform Controller Hub) que reemplaza al ICH.
 
-![](img/15_Entrada_y_Salida/n15-p019-fig-24.png){width=75%}
+![](img/15_Entrada_y_Salida/n15-p019-fig-17.png){width=75%}
 
 <!-- Nota 15, p. 20 -->
 
 Para el Core i7 se busca un diseño de alta performance con un IOH (Input Output Hub) destinado en exclusivo para los dispositivos de muy altos requerimientos de transferencia de datos, como los controladores gráficos.
 
-![](img/15_Entrada_y_Salida/n15-p020-fig-25.png){width=83%}
+![](img/15_Entrada_y_Salida/n15-p020-fig-18.png){width=83%}
 

@@ -30,13 +30,25 @@ Arquitectura de Computadoras, 2017
 
 #### Contenido
 
-![](img/X86_3_Interrupciones_y_DMA/nx863-p003-fig-02.png){width=50%}
+![](img/X86_3_Interrupciones_y_DMA/nx863-p003-fig-02.png){width=7%}
 
-![](img/X86_3_Interrupciones_y_DMA/nx863-p003-fig-03.png){width=55%}
+1 Conociendo más del 8086
 
-![](img/X86_3_Interrupciones_y_DMA/nx863-p003-fig-04.png){width=22%}
+![](img/X86_3_Interrupciones_y_DMA/nx863-p003-fig-03.png){width=7%}
 
-![](img/X86_3_Interrupciones_y_DMA/nx863-p003-fig-05.png){width=50%}
+2 Interrupciones en 8086
+
+- Detalles del procesador
+
+- Aspectos de programación
+
+![](img/X86_3_Interrupciones_y_DMA/nx863-p003-fig-04.png){width=7%}
+
+3 Ejercicio
+
+![](img/X86_3_Interrupciones_y_DMA/nx863-p003-fig-05.png){width=7%}
+
+4 Acceso directo a memoria
 
 <!-- Nota X86-3, p. 4 -->
 
@@ -296,7 +308,11 @@ pendiente, el 8259 envía la señal INTR al 8086
 
 #### Preservar el contexto
 
-![](img/X86_3_Interrupciones_y_DMA/nx863-p023-fig-15.png){width=100%}
+- 8086, stack.
+
+- SPARC, ventanas.
+
+![](img/X86_3_Interrupciones_y_DMA/nx863-p023-fig-15.png){width=61%}
 
 <!-- Nota X86-3, p. 24 -->
 
@@ -434,7 +450,13 @@ activa de la CPU
 
 #### Lecturas Recomendadas
 
-![](img/X86_3_Interrupciones_y_DMA/nx863-p036-fig-24.png){width=50%}
+![](img/X86_3_Interrupciones_y_DMA/nx863-p036-fig-24.png){width=5%}
+
+- Departamento de arquitectura.
+
+Interrupciones.
+
+*Notas de teórico*. 2011.
 
 <!-- Nota X86-3, p. 37 -->
 

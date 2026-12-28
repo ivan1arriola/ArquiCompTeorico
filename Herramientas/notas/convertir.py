@@ -33,7 +33,7 @@ NOTAS = [
     ("12", "12_Maquina_Logica_General", T + "09_Maquina_Logica_General/Notas_12_Maquina_Logica_General_2025_v4.3a.pdf", "Máquina lógica general", False, None),
     ("13", "13_Arquitectura_Von_Neumann", T + "09_Maquina_Logica_General/Notas_13_Arquitectura_Von_Neumann_2025_v4.3a.pdf", "Arquitectura Von Neumann", False, None),
     ("14", "14_Organizacion_de_la_CPU", T + "10_CPU/Notas_14_Organizacion_de_la_CPU_2025_v4.3b.pdf", "Organización de la CPU", False, None),
-    ("X86-0", "X86_0_Microprocesador_8086", T + "11_Arquitectura_Intel_x86/Notas_8086_Microprocesador_General_2011_v2.2.pdf", "Microprocesador 8086 (notas de curso 2011)", False, (50, 50)),
+    ("X86-0", "X86_0_Microprocesador_8086", T + "11_Arquitectura_Intel_x86/Notas_8086_Microprocesador_General_2011_v2.2.pdf", "Microprocesador 8086 (notas de curso 2011)", False, None),
     ("X86-1", "X86_1_Ensamblador_y_Memoria", T + "11_Arquitectura_Intel_x86/Notas_8086_Parte1_Ensamblador_y_Memoria_2016.pdf", "Intel 8086, parte 1: ensamblador y memoria (2016)", True, (44, 10)),
     ("X86-2", "X86_2_Funciones_y_Datos", T + "11_Arquitectura_Intel_x86/Notas_8086_Parte2_Funciones_y_Datos_2016.pdf", "Intel 8086, parte 2: funciones y datos (2016)", True, (44, 10)),
     ("X86-3", "X86_3_Interrupciones_y_DMA", T + "11_Arquitectura_Intel_x86/Notas_8086_Parte3_Interrupciones_y_DMA_2017.pdf", "Intel 8086, parte 3: interrupciones y DMA (2017)", True, (44, 10)),
@@ -45,10 +45,17 @@ NOTAS = [
 ]
 
 
+# Ajustes por Nota: zonas que se recortan como imagen para conservar la disposición original
+OPCIONES = {
+    "X86-0": {"entre": ("Lógica:", "Descripción:"), "paginas_imagen": (2,)},   # pseudocódigo en dos columnas; índice
+}
+
+
 def convertir(n):
     ident, nombre, pdf, titulo, diapo, marg = n
     dfig = os.path.join(DEST, "capitulos", "img", nombre)
-    c = Conversor(pdf, "Nota " + ident, dfig, "img/" + nombre, diapo, marg)
+    extra = OPCIONES.get(ident, {})
+    c = Conversor(pdf, "Nota " + ident, dfig, "img/" + nombre, diapo, marg, **extra)
     cuerpo = c.convertir()
     cab = "# %s {#nota-%s}\n\n<!-- Fuente: %s -->\n\n" % (titulo, ident.lower(), pdf)
     open(os.path.join(DEST, "capitulos", nombre + ".md"), "w", encoding="utf-8").write(cab + cuerpo + "\n")

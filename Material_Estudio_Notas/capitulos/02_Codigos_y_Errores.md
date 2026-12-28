@@ -57,9 +57,7 @@ Esta afirmación quedará más clara cuando veamos las distintas estrategias uti
 
 Para disponer, en este caso de la posibilidad de distinguir un código binario correcto de uno incorrecto, deberíamos utilizar un código binario de, por ejemplo, 6 bits. Con 6 bits tendríamos 64 valores posibles de los cuales sólo 16 representarían objetos reales. Si elegimos convenientemente los códigos asociados a cada objeto estamos en condiciones de detectar errores producidos por el cambio de un bit en el código que representa un objeto.
 
-**2.3**
-
-**Distancia**
+### 2.3 Distancia
 
 La distancia entre dos palabras binarias de igual longitud se define como la cantidad de posiciones en las que sus bits son diferentes.
 
@@ -77,7 +75,7 @@ donde ⊕ representa a la operación *O Exclusivo* (XOR). La operación XOR es u
 
 Por ejemplo, los códigos:
 
-![](img/02_Codigos_y_Errores/n02-p003-fig-01.png){width=20%}
+![](img/02_Codigos_y_Errores/n02-p003-fig-01.png){width=8%}
 
 tienen una distancia 4 (cuatro), ya que (a~0~⊕ b~0~ , a~1~⊕ b~1~, . . . a~n~⊕ b~n~) *=*
 
@@ -131,9 +129,7 @@ Por ejemplo, supongamos que queremos diseñar un sistema de memoria de una compu
 
 2.4.1.1.1 2^5^ = 32 ≥ ≥ 5 + 16 + 1 = 22
 
-La siguiente tabla muestra los valores de p (bits agregados) para distintos valores de
-
-![](img/02_Codigos_y_Errores/n02-p005-fig-03.png){width=57%}
+La siguiente tabla muestra los valores de p (bits agregados) para distintos valores de k (bits del código original).
 
 | k | p |
 |---|---|
@@ -190,7 +186,7 @@ Una variante de este sistema es el mecanismo de paridad horizontal/vertical. Est
 
 horizontal) y cada n palabras almacenadas/transmitidas se agrega una palabra de paridad generada como el XOR (bit a bit, incluyendo el de paridad horizontal) que recibe el nombre de paridad vertical. Por ejemplo para n=8 sería algo así:
 
-![](img/02_Codigos_y_Errores/n02-p007-fig-04.png){width=43%}
+![](img/02_Codigos_y_Errores/n02-p007-fig-03.png){width=43%}
 
 a~h~ = a~0~⊕ a~1~⊕. . . ⊕ a~7~ (ídem para b, c, d, e, f, g, h)
 
@@ -204,7 +200,7 @@ Los códigos con redundancia pueden obtenerse agregando bits de control a una re
 
 En el código 2 de 5 cada palabra válida tiene longitud 5 y contiene exactamente dos bits en 1. Como existen C(5,2) = 10 formas de elegir las dos posiciones, pueden representarse los diez dígitos decimales:
 
-![](img/02_Codigos_y_Errores/n02-p007-fig-05.png){width=20%}
+![](img/02_Codigos_y_Errores/n02-p007-fig-04.png){width=12%}
 
 Como vemos este código tiene distancia 2 ya que todos los elementos del código difieren por lo menos en dos bits (ej: 11000 y 10100). Para pasar de una palabra válida a otra es necesario cambiar, como mínimo, un 1 por 0 y un 0 por 1. Por tanto, cualquier error de un solo bit genera una palabra con uno o tres bits en 1 y es detectado. Sin embargo, el código no corrige errores y ciertos errores de dos bits pueden transformar una palabra válida en otra palabra válida. Ejemplo de detección: 10100 es válido. Si un bit cambia y se recibe 11100, la palabra tiene tres unos y se detecta el error. En cambio, si dos bits cambian y se recibe 10010, el resultado vuelve a ser una palabra válida; el error no puede detectarse.
 
@@ -228,7 +224,7 @@ donde “f” significa una barra fina y “A” una ancha.
 
 El “entrelazado” del nombre se refiere a que la codificación se realiza de a parejas de dígitos, combinando las barras oscuras con las barras claras. Al comienzo del código se alternan barras finas oscuras y claras para indicar el comienzo.
 
-![](img/02_Codigos_y_Errores/n02-p008-fig-06.png){width=38%}
+![](img/02_Codigos_y_Errores/n02-p008-fig-05.png){width=38%}
 
 Notar que luego de la secuencia de inicio fina oscura, fina clara, fina oscura, fina clara, vienen las siguientes barras oscuras: AfffA, intercaladas con las siguientes barras claras: fAffA. Esto es porque se toman los dos primeros dígitos (12) y se representa al 1 con las barras oscuras y al 2 con las claras intercalando oscuras con claras.
 
@@ -254,7 +250,7 @@ Si armamos el código (que tendrá entonces 7 bits) de la siguiente manera:
 
 y convenimos que las representaciones válidas de los 16 objetos a representar son aquellas en los cuales los bits de redundancia se calculan de la siguiente manera:
 
-![](img/02_Codigos_y_Errores/n02-p009-fig-07.png){width=20%}
+![](img/02_Codigos_y_Errores/n02-p009-fig-06.png){width=20%}
 
 podemos al recuperar el código calcular los bits "s" que están vinculados, al igual que los "p" a la posición de los distintos bits en el código:
 
@@ -264,7 +260,7 @@ podemos al recuperar el código calcular los bits "s" que están vinculados, al 
 | S 1 | x | x |   |   | x | x |   |
 | S 2 | x | x | x | x |   |   |   |
 
-![](img/02_Codigos_y_Errores/n02-p009-fig-08.png){width=34%}
+![](img/02_Codigos_y_Errores/n02-p009-fig-07.png){width=25%}
 
 estos bits "s" representan, en binario, un número "*S*"
 
@@ -294,7 +290,7 @@ Supongamos un mensaje (Hola!!) formado por seis caracteres representados en ASCI
 
 y el “checksum” a agregar al final se calcula como:
 
-![](img/02_Codigos_y_Errores/n02-p010-fig-09.png){width=20%}
+![](img/02_Codigos_y_Errores/n02-p010-fig-08.png){width=14%}
 
 111000110 que si nos quedamos con los 8 bits menos significativos (módulo 2^8^) es: 11000110
 

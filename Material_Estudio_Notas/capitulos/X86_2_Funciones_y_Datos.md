@@ -16,7 +16,35 @@ Arquitectura de Computadoras, 2016
 
 #### Temas
 
-![](img/X86_2_Funciones_y_Datos/nx862-p002-fig-02.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p002-fig-02.png){width=6%}
+
+1 Variables
+
+![](img/X86_2_Funciones_y_Datos/nx862-p002-fig-03.png){width=6%}
+
+2 Tipos de datos
+
+- Tipos atómicos
+
+- Tipos estructurados
+
+- Tipos compuestos
+
+![](img/X86_2_Funciones_y_Datos/nx862-p002-fig-04.png){width=6%}
+
+3 Funciones
+
+- Instrucciones y directivas
+
+- Invocación
+
+- Contexto de Ejecución
+
+- Pasaje de Parámetros
+
+![](img/X86_2_Funciones_y_Datos/nx862-p002-fig-05.png){width=6%}
+
+Recursión
 
 <!-- Nota X86-2, p. 3 -->
 
@@ -28,7 +56,7 @@ Por definición, una variable es *un espacio en memoria con un* *nombre asignado
 
 #### Tipos en memoria
 
-![](img/X86_2_Funciones_y_Datos/nx862-p004-fig-03.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p004-fig-06.png){width=100%}
 
 <!-- Nota X86-2, p. 5 -->
 
@@ -98,13 +126,13 @@ Sumar 10 elementos de un arreglo de enteros que comienza en
 [BX]
 ```
 
-![](img/X86_2_Funciones_y_Datos/nx862-p012-fig-04.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p012-fig-07.png){width=100%}
 
 <!-- Nota X86-2, p. 13 -->
 
 #### Arreglo en memoria
 
-![](img/X86_2_Funciones_y_Datos/nx862-p013-fig-05.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p013-fig-08.png){width=100%}
 
 <!-- Nota X86-2, p. 14 -->
 
@@ -154,7 +182,7 @@ char a, b;
 
 #### Struct en memoria
 
-![](img/X86_2_Funciones_y_Datos/nx862-p017-fig-06.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p017-fig-09.png){width=100%}
 
 <!-- Nota X86-2, p. 18 -->
 
@@ -192,7 +220,7 @@ ejemplo arreglo[10];
 
 #### Ejemplo en memoria
 
-![](img/X86_2_Funciones_y_Datos/nx862-p020-fig-07.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p020-fig-10.png){width=100%}
 
 <!-- Nota X86-2, p. 21 -->
 
@@ -206,7 +234,7 @@ Como la mayoría de las arquitecturas, Intel 8086 incluye un mecanismo para impl
 
 ¿Cómo es la secuencia de pasos en este programa?
 
-![](img/X86_2_Funciones_y_Datos/nx862-p022-fig-08.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p022-fig-11.png){width=100%}
 
 <!-- Nota X86-2, p. 23 -->
 
@@ -290,7 +318,7 @@ Notar que el RET asume que lo que se encuentra en el tope del stack, es la direc
 
 #### Ejemplo Invocación
 
-![](img/X86_2_Funciones_y_Datos/nx862-p030-fig-09.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p030-fig-12.png){width=100%}
 
 <!-- Nota X86-2, p. 31 -->
 
@@ -298,7 +326,7 @@ Notar que el RET asume que lo que se encuentra en el tope del stack, es la direc
 
 Definimos el protocolo de recibir los parámetros en AX y BX respectivamente, devolviendo el resultado en AX
 
-![](img/X86_2_Funciones_y_Datos/nx862-p031-fig-10.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p031-fig-13.png){width=100%}
 
 <!-- Nota X86-2, p. 32 -->
 
@@ -312,7 +340,7 @@ Definimos el protocolo de recibir los parámetros en AX y BX respectivamente, de
 
 Cuando llamamos una función en código alto nivel, al retornar, nuestras variables valen lo mismo antes y después del llamado.
 
-![](img/X86_2_Funciones_y_Datos/nx862-p033-fig-11.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p033-fig-14.png){width=100%}
 
 <!-- Nota X86-2, p. 34 -->
 
@@ -326,7 +354,7 @@ En Intel, al ejecutar una función el valor de los registros (contexto) no se pr
 
 Cuando llamamos una función en Intel, al retornar, los registros pueden cambiar.
 
-![](img/X86_2_Funciones_y_Datos/nx862-p035-fig-12.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p035-fig-15.png){width=100%}
 
 <!-- Nota X86-2, p. 36 -->
 
@@ -360,13 +388,13 @@ Existen excepciones, por ejemplo si un registro se utiliza para devolver el resu
 
 #### No preserva contexto
 
-![](img/X86_2_Funciones_y_Datos/nx862-p039-fig-13.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p039-fig-16.png){width=100%}
 
 <!-- Nota X86-2, p. 40 -->
 
 #### Preserva contexto
 
-![](img/X86_2_Funciones_y_Datos/nx862-p040-fig-14.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p040-fig-17.png){width=100%}
 
 <!-- Nota X86-2, p. 41 -->
 
@@ -380,7 +408,7 @@ Como ya se mencionó, el pasaje de parámetros y resultados puede hacerse tanto 
 
 Al definir una función, podemos especificar los registros utilizados para el intercambio de información. Para el caso de *sumar* del último ejemplo anterior:
 
-![](img/X86_2_Funciones_y_Datos/nx862-p042-fig-15.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p042-fig-18.png){width=100%}
 
 <!-- Nota X86-2, p. 43 -->
 
@@ -410,7 +438,7 @@ El mecanismo más flexible para el pasaje de parámetros y retorno de resultados
 
 Al especificar la firma de la función, en el caso de utilizar el stack para el pasaje de parámetros se debe especificar **la cantidad y el** **orden de los mismos**. Aplica lo mismo para el resultado. Notar que la cantidad de parámetros y resultados son independientes.
 
-![](img/X86_2_Funciones_y_Datos/nx862-p045-fig-16.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p045-fig-19.png){width=100%}
 
 <!-- Nota X86-2, p. 46 -->
 
@@ -418,7 +446,7 @@ Al especificar la firma de la función, en el caso de utilizar el stack para el 
 
 Otra manera de expresar lo mismo es abusar un poco la notación. . .
 
-![](img/X86_2_Funciones_y_Datos/nx862-p046-fig-17.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p046-fig-20.png){width=100%}
 
 <!-- Nota X86-2, p. 47 -->
 
@@ -426,19 +454,19 @@ Otra manera de expresar lo mismo es abusar un poco la notación. . .
 
 Al pasar los parámetros por stack, surge la incógnita de cómo los podemos acceder. Notar que **la dirección de retorno** es lo que la rutina tiene en el tope del stack.
 
-![](img/X86_2_Funciones_y_Datos/nx862-p047-fig-18.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p047-fig-21.png){width=100%}
 
 <!-- Nota X86-2, p. 48 -->
 
 #### Accediendo a los parámetros
 
-![](img/X86_2_Funciones_y_Datos/nx862-p048-fig-19.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p048-fig-22.png){width=100%}
 
 <!-- Nota X86-2, p. 49 -->
 
 #### Accediendo a los parámetros
 
-![](img/X86_2_Funciones_y_Datos/nx862-p049-fig-20.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p049-fig-23.png){width=100%}
 
 <!-- Nota X86-2, p. 50 -->
 
@@ -450,7 +478,7 @@ DIV-ENTERA ejecuta su contenido y . . .
 
 #### Accediendo a los parámetros
 
-![](img/X86_2_Funciones_y_Datos/nx862-p051-fig-21.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p051-fig-24.png){width=100%}
 
 <!-- Nota X86-2, p. 52 -->
 
@@ -462,37 +490,37 @@ Para poder manipular el stack y sus parámetros, utilizaremos BP. Cargaremos BP 
 
 #### Accediendo a los parámetros con BP
 
-![](img/X86_2_Funciones_y_Datos/nx862-p053-fig-22.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p053-fig-25.png){width=100%}
 
 <!-- Nota X86-2, p. 54 -->
 
 #### Accediendo a los parámetros con BP
 
-![](img/X86_2_Funciones_y_Datos/nx862-p054-fig-23.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p054-fig-26.png){width=100%}
 
 <!-- Nota X86-2, p. 55 -->
 
 #### Accediendo a los parámetros con BP
 
-![](img/X86_2_Funciones_y_Datos/nx862-p055-fig-24.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p055-fig-27.png){width=100%}
 
 <!-- Nota X86-2, p. 56 -->
 
 #### Accediendo a los parámetros con BP
 
-![](img/X86_2_Funciones_y_Datos/nx862-p056-fig-25.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p056-fig-28.png){width=100%}
 
 <!-- Nota X86-2, p. 57 -->
 
 #### Accediendo a los parámetros con BP
 
-![](img/X86_2_Funciones_y_Datos/nx862-p057-fig-26.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p057-fig-29.png){width=100%}
 
 <!-- Nota X86-2, p. 58 -->
 
 #### Accediendo a los parámetros con BP
 
-![](img/X86_2_Funciones_y_Datos/nx862-p058-fig-27.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p058-fig-30.png){width=100%}
 
 <!-- Nota X86-2, p. 59 -->
 
@@ -506,37 +534,37 @@ Cuando la cantidad de parámetros y de resultados son diferentes, es necesario m
 
 Veamos un ejemplo con más parámetros que resultados.
 
-![](img/X86_2_Funciones_y_Datos/nx862-p060-fig-28.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p060-fig-31.png){width=100%}
 
 <!-- Nota X86-2, p. 61 -->
 
 #### Ejemplo ajuste stack
 
-![](img/X86_2_Funciones_y_Datos/nx862-p061-fig-29.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p061-fig-32.png){width=100%}
 
 <!-- Nota X86-2, p. 62 -->
 
 #### Ejemplo ajuste stack
 
-![](img/X86_2_Funciones_y_Datos/nx862-p062-fig-30.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p062-fig-33.png){width=100%}
 
 <!-- Nota X86-2, p. 63 -->
 
 #### Ejemplo ajuste stack
 
-![](img/X86_2_Funciones_y_Datos/nx862-p063-fig-31.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p063-fig-34.png){width=100%}
 
 <!-- Nota X86-2, p. 64 -->
 
 #### Ejemplo ajuste stack
 
-![](img/X86_2_Funciones_y_Datos/nx862-p064-fig-32.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p064-fig-35.png){width=100%}
 
 <!-- Nota X86-2, p. 65 -->
 
 #### Ejemplo ajuste stack
 
-![](img/X86_2_Funciones_y_Datos/nx862-p065-fig-33.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p065-fig-36.png){width=100%}
 
 <!-- Nota X86-2, p. 66 -->
 
@@ -556,7 +584,7 @@ Un tipo especial de rutinas, son las rutinas recursivas. Nos interesará sobre l
 
 Para estudiar las rutinas recursivas, utilizaremos la función factorial como caso de estudio.
 
-![](img/X86_2_Funciones_y_Datos/nx862-p068-fig-34.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p068-fig-37.png){width=100%}
 
 <!-- Nota X86-2, p. 69 -->
 
@@ -564,19 +592,29 @@ Para estudiar las rutinas recursivas, utilizaremos la función factorial como ca
 
 Veamos una compilación posible para la función factorial:
 
-![](img/X86_2_Funciones_y_Datos/nx862-p069-fig-35.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p069-fig-38.png){width=100%}
 
 <!-- Nota X86-2, p. 70 -->
 
-![](img/X86_2_Funciones_y_Datos/nx862-p070-fig-36.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p070-fig-39.png){width=100%}
 
-![](img/X86_2_Funciones_y_Datos/nx862-p070-fig-37.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p070-fig-40.png){width=100%}
 
 <!-- Nota X86-2, p. 71 -->
 
-![](img/X86_2_Funciones_y_Datos/nx862-p071-fig-38.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p071-fig-41.png){width=100%}
 
-![](img/X86_2_Funciones_y_Datos/nx862-p071-fig-39.png){width=96%}
+- Planteo de la recurrencia
+
+    - *consumo*(0) = 2
+
+    - *consumo*(*n*) = 2+*consumo*(*n−*1)
+
+- Resolviendo la recurrencia
+
+    - *consumo*(*n*) = 2 *∗*(*n* + 1)
+
+![](img/X86_2_Funciones_y_Datos/nx862-p071-fig-42.png){width=30%}
 
 <!-- Nota X86-2, p. 72 -->
 
@@ -586,15 +624,25 @@ Veamos otra compilación posible para la función factorial que utiliza el stack
 
 <!-- Nota X86-2, p. 73 -->
 
-![](img/X86_2_Funciones_y_Datos/nx862-p073-fig-40.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p073-fig-43.png){width=100%}
 
-![](img/X86_2_Funciones_y_Datos/nx862-p073-fig-41.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p073-fig-44.png){width=100%}
 
 <!-- Nota X86-2, p. 74 -->
 
-![](img/X86_2_Funciones_y_Datos/nx862-p074-fig-42.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p074-fig-45.png){width=100%}
 
-![](img/X86_2_Funciones_y_Datos/nx862-p074-fig-43.png){width=96%}
+- Planteo de la recurrencia
+
+    - *consumo*(0) = 2
+
+    - *consumo*(*n*) = 4+*consumo*(*n−*1)
+
+- Resolviendo la recurrencia
+
+    - *consumo*(*n*) = 4 *∗n* + 2
+
+![](img/X86_2_Funciones_y_Datos/nx862-p074-fig-46.png){width=30%}
 
 <!-- Nota X86-2, p. 75 -->
 
@@ -604,15 +652,25 @@ Veamos otra compilación posible para la función factorial que utiliza el stack
 
 <!-- Nota X86-2, p. 76 -->
 
-![](img/X86_2_Funciones_y_Datos/nx862-p076-fig-44.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p076-fig-47.png){width=100%}
 
-![](img/X86_2_Funciones_y_Datos/nx862-p076-fig-45.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p076-fig-48.png){width=100%}
 
 <!-- Nota X86-2, p. 77 -->
 
-![](img/X86_2_Funciones_y_Datos/nx862-p077-fig-46.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p077-fig-49.png){width=100%}
 
-![](img/X86_2_Funciones_y_Datos/nx862-p077-fig-47.png){width=100%}
+- Planteo de la recurrencia
+
+    - *consumo*(0) = 4
+
+    - *consumo*(*n*) = 4+*consumo*(*n−*1)
+
+- Resolviendo la recurrencia
+
+    - *consumo*(*n*) = 4 *∗n* + 4
+
+![](img/X86_2_Funciones_y_Datos/nx862-p077-fig-50.png){width=38%}
 
 <!-- Nota X86-2, p. 78 -->
 
@@ -622,15 +680,25 @@ Veamos otra compilación posible para la función factorial que utiliza el stack
 
 <!-- Nota X86-2, p. 79 -->
 
-![](img/X86_2_Funciones_y_Datos/nx862-p079-fig-48.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p079-fig-51.png){width=100%}
 
-![](img/X86_2_Funciones_y_Datos/nx862-p079-fig-49.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p079-fig-52.png){width=100%}
 
 <!-- Nota X86-2, p. 80 -->
 
-![](img/X86_2_Funciones_y_Datos/nx862-p080-fig-50.png){width=100%}
+![](img/X86_2_Funciones_y_Datos/nx862-p080-fig-53.png){width=100%}
 
-![](img/X86_2_Funciones_y_Datos/nx862-p080-fig-51.png){width=100%}
+- Planteo de la recurrencia
+
+    - *consumo*(0) = 10
+
+    - *consumo*(*n*) = 10 + *consumo*(*n −*1)
+
+- Resolviendo la recurrencia
+
+    - *consumo*(*n*) = 10 *∗*(*n* + 1)
+
+![](img/X86_2_Funciones_y_Datos/nx862-p080-fig-54.png){width=38%}
 
 <!-- Nota X86-2, p. 81 -->
 

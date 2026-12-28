@@ -163,11 +163,7 @@ Ejemplo 1:
 
 000110000 ← bits de acarreo, carry final = 0
 
-```
-     25   00011001
-     + 74   01001000
-     99   01100001
-```
+![](img/03_Representacion_Interna/n03-p009-fig-05.png){width=24%}
 
 Ejemplo 2:
 
@@ -194,13 +190,19 @@ Si tenemos *n* bits para representar el número, tomamos uno para el signo y el 
 
 <!-- Nota 03, p. 10 -->
 
-![](img/03_Representacion_Interna/n03-p010-fig-05.png){width=32%}
+![](img/03_Representacion_Interna/n03-p010-fig-06.png){width=32%}
 
 ***b***~n-1~ *= Signo.*
 
 *b*~n-2~ *... b*~1~*b*~0~ *= Valor absoluto*
 
-![](img/03_Representacion_Interna/n03-p010-fig-06.png){width=62%}
+- Si ***b***~n-1~ = 1 entonces el número es negativo.
+
+- Si ***b***~n-1~ = 0 entonces es positivo.
+
+![](img/03_Representacion_Interna/n03-p010-fig-07.png){width=29%}
+
+Para *n* bits el rango del número representado es:
 
 - (2^n-1^ – 1) ≤ N ≤ 2^n-1^ - 1
 
@@ -212,12 +214,16 @@ Los números positivos se representan en binario, y los números negativos se re
 
 Para *n* bits el rango del número representado es:
 
-![](img/03_Representacion_Interna/n03-p010-fig-07.png){width=43%}
+- (2^n-1^ – 1) ≤ N ≤ 2^n-1^ - 1
+
+si *n = 8*
 
 |   | msb | Lsb |
 |---|---|---|
 | 5 • | 0000 0101 |   |
 | -5 • | 1111 1010 |   |
+
+Ejemplo: (*n = 4*)
 
 | -7 | 1000 |   | 0 | 0000 |
 |---|---|---|---|---|
@@ -249,17 +255,13 @@ La propiedad más importante de esta representación es que los códigos conserv
 
 Los números positivos se representan directamente en binario y para conseguir el código de los negativos, se complementa el valor absoluto y se los incrementa en uno.
 
-*N* ⇒ *N*~2~*si N* ≥ *0*
-
-*si N \<0*
-
-*N* ⇒ *not (-N*~2~ *) + 1 = N*
+![](img/03_Representacion_Interna/n03-p011-fig-09.png){width=42%}
 
 Por ejemplo, para números de 8 bits se tiene:
 
 Si *70 = 01000110*, entonces para lograr *-70* hago el complemento a uno (negación bit a bit) de esta configuración y luego le sumo uno, luego:
 
-![](img/03_Representacion_Interna/n03-p011-fig-09.png){width=33%}
+![](img/03_Representacion_Interna/n03-p011-fig-10.png){width=33%}
 
 <!-- Nota 03, p. 12 -->
 
@@ -269,7 +271,7 @@ Las propiedades más importantes de esta representación son:
 
 - Es coherente la representación del cero:
 
-![](img/03_Representacion_Interna/n03-p012-fig-10.png){width=24%}
+![](img/03_Representacion_Interna/n03-p012-fig-11.png){width=24%}
 
 repr( 0 ) = repr( -0 )
 
@@ -281,21 +283,21 @@ A - B = A + ( -B ) = A + not B + 1
 
 Al igual que en toda representación de largo fijo las operaciones pueden generar *overflow.* Pero a diferencia del caso de la representación binaria (entero sin signo) en este caso el bit de carry no indica por sí solo esta condición. Veamos algunos ejemplos ilustrativos de los distintos casos posibles:
 
-![](img/03_Representacion_Interna/n03-p012-fig-11.png){width=57%}
+![](img/03_Representacion_Interna/n03-p012-fig-12.png){width=57%}
 
 99 01100001 ⇒ representación correcta (overflow = 0)
 
-![](img/03_Representacion_Interna/n03-p012-fig-12.png){width=57%}
+![](img/03_Representacion_Interna/n03-p012-fig-13.png){width=57%}
 
 3 00000011 ⇒ representación correcta (overflow = 0)
 
-![](img/03_Representacion_Interna/n03-p012-fig-13.png){width=57%}
+![](img/03_Representacion_Interna/n03-p012-fig-14.png){width=57%}
 
 139 10001011 ⇒ -117 representación incorrecta (overflow = 1)
 
 <!-- Nota 03, p. 13 -->
 
-![](img/03_Representacion_Interna/n03-p013-fig-14.png){width=57%}
+![](img/03_Representacion_Interna/n03-p013-fig-15.png){width=57%}
 
 -142 01110010 ⇒ 114 representación incorrecta (overflow = 1)
 
@@ -305,18 +307,11 @@ Para el caso de la multiplicación sucede algo paradójico: si bien la represent
 
 Veamos primero con ejemplos la primer parte de la afirmación:
 
-![](img/03_Representacion_Interna/n03-p013-fig-15.png){width=37%}
+![](img/03_Representacion_Interna/n03-p013-fig-16.png){width=37%}
 
 75 01001011 ⇒ representación correcta
 
-Ejemplo 2:
-
-```
-    -22   11101010
-    x   3   00000011
-    6   11101010
-    6   11101010
-```
+![](img/03_Representacion_Interna/n03-p013-fig-17.png){width=37%}
 
 -66 10111110 ⇒ representación correcta
 
@@ -354,7 +349,7 @@ Se usan para sumar cantidades de muchos dígitos donde no se puede perder precis
 
 La codificación típica es utilizando ASCII para los dígitos, signo y punto (o cualquier otro sistema de codificación de caracteres compatible con él):
 
-![](img/03_Representacion_Interna/n03-p014-fig-16.png){width=20%}
+![](img/03_Representacion_Interna/n03-p014-fig-18.png){width=18%}
 
 Observamos que en la representación en 8 bits para dígitos, se usan 10 de los 256 códigos, es decir es muy ineficiente.
 
@@ -374,7 +369,7 @@ Vemos un ejemplo de codificación:
 
 12345 =\> 000100100011010001011100
 
-![](img/03_Representacion_Interna/n03-p015-fig-17.png){width=35%}
+![](img/03_Representacion_Interna/n03-p015-fig-19.png){width=35%}
 
 1 2 3 4 5 +
 
@@ -416,9 +411,9 @@ Para sumar y restar se opera directamente con las representaciones y el resultad
 
 En las distintas arquitecturas de computadoras se han utilizado diversas representaciones para expresar números reales, todas ellas basadas en la siguiente notación :
 
-![](img/03_Representacion_Interna/n03-p016-fig-18.png){width=21%}
+![](img/03_Representacion_Interna/n03-p016-fig-20.png){width=21%}
 
-![](img/03_Representacion_Interna/n03-p016-fig-19.png){width=42%}
+![](img/03_Representacion_Interna/n03-p016-fig-21.png){width=42%}
 
 Las bases utilizadas han sido, normalmente, 10 y 2. Dado que esta representación es ambigua (existen varias representaciones para un mismo numero) se utiliza una versión más restringida que se llama **normalizada**. Los números normalizados son aquellos en que el bit más significativo de la mantisa es distinto de cero o, lo que es equivalente, son aquellos en que la mantisa sea máxima.
 
@@ -432,8 +427,6 @@ normalizada es de la forma 1,F. La representación utiliza el signo, el exponent
 
 El estándar define tres formatos (en función de la cantidad de bits utilizados):
 
-![](img/03_Representacion_Interna/n03-p017-fig-20.png){width=78%}
-
 |   | S (bits) | E (bits) | F (bits) | Total (bytes) |
 |---|---|---|---|---|
 | Simple Precisión | 1 | 8 | 23 | 4 |
@@ -444,7 +437,7 @@ La “Precisión Extendida” se usa para resultados intermedios de operaciones,
 
 Los números se almacenan de la siguiente forma :
 
-![](img/03_Representacion_Interna/n03-p017-fig-21.png){width=93%}
+![](img/03_Representacion_Interna/n03-p017-fig-22.png){width=93%}
 
 En el curso usaremos también la "Media Precisión" (no se usa en la práctica) que tiene:
 
@@ -456,11 +449,17 @@ Los números normalizados son de la forma : (-1)^s^ 1,F 2^e^, donde el bit más 
 
 Por lo tanto la representación a utilizar es de la forma :
 
-![](img/03_Representacion_Interna/n03-p017-fig-22.png){width=67%}
+![](img/03_Representacion_Interna/n03-p017-fig-23.png){width=67%}
 
 El conjunto de valores posibles pueden ser divididos en los siguientes:
 
-![](img/03_Representacion_Interna/n03-p017-fig-23.png){width=34%}
+- cero
+
+- números normalizados
+
+- números desnormalizados
+
+- infinitos
 
 - NaN (¬E, no es un número, como por ejemplo, la raíz cuadrada de un número negativo)
 

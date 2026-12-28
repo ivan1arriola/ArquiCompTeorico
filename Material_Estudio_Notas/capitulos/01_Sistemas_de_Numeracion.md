@@ -115,19 +115,25 @@ Conversión de una base B a una base b usando la aritmética de la base B (muy �
 
 Previamente notemos que cualquier número N se puede expresar como:
 
-![](img/01_Sistemas_de_Numeracion/n01-p004-fig-01.png){width=20%}
+![](img/01_Sistemas_de_Numeracion/n01-p004-fig-01.png){width=18%}
 
 donde se repite la división entera entre b hasta llegar a un *N*~n~ menor que b (la próxima división daría cociente 0).
 
 Por lo que los valores *a*~0\ .\ .\ .~*a*~n-1~ son los restos de las divisiones de *N* entre *b* realizadas en la aritmética de la base B.
 
-![](img/01_Sistemas_de_Numeracion/n01-p004-fig-02.png){width=76%}
+![](img/01_Sistemas_de_Numeracion/n01-p004-fig-02.png){width=35%}
+
+Ejemplo: Convertir 653 a binario.
+
+![](img/01_Sistemas_de_Numeracion/n01-p004-fig-03.png){width=76%}
 
 653 = 1010001101b
 
 <!-- Nota 01, p. 5 -->
 
-![](img/01_Sistemas_de_Numeracion/n01-p005-fig-03.png){width=39%}
+Ejemplo: Convertir 653 a base 5.
+
+![](img/01_Sistemas_de_Numeracion/n01-p005-fig-04.png){width=39%}
 
 653 = 10103~5~
 
@@ -165,7 +171,7 @@ x = B^-1^ = 8^-1^
 
 <!-- Nota 01, p. 6 -->
 
-![](img/01_Sistemas_de_Numeracion/n01-p006-fig-04.png){width=39%}
+![](img/01_Sistemas_de_Numeracion/n01-p006-fig-05.png){width=39%}
 
 *P(x)* = 3 ∗ 0.125^3^+ 0.125^2^+ 2 ∗ 0.125 = 0.27148...
 
@@ -177,9 +183,15 @@ Para determinar los coeficientes *a*~-1~, *a*~-2~, etc. para la base b se observ
 
 Primero se multiplica por b (con aritmética *B*):
 
-*b* · *N*~f~ = *a*~-1~· *b*^-1^· b*+ a*~-2~· *b*^-2^· b*+* ...+ *a*~-3~· *b*^-3^· b = *a*~-1~*+ a*~-2~· *b*^-1^ *+* ...+ *a*~-3~· *b*^-2^ parte entera de b.Nf En donde, la parte entera de *b* · *N*~f~ es *a*~-1~. A continuación se resta *a*~-1~ y se vuelve a multiplicar nuevamente por b: *b* (*b* · *N*~f~ - *a*~-1~) = *a*~-2~ + *a*~-3~· *b*~-1~ + ... determinando así *a*~-2~. Se sigue este proceso hasta que se obtengan tantos coeficientes como se deseen. En el siguiente procedimiento puede
+*b* · *N*~f~ = *a*~-1~· *b*^-1^· b*+ a*~-2~· *b*^-2^· b*+* ...+ *a*~-3~· *b*^-3^· b = *a*~-1~*+ a*~-2~· *b*^-1^ *+* ...+ *a*~-3~· *b*^-2^
 
-![](img/01_Sistemas_de_Numeracion/n01-p006-fig-05.png){width=47%}
+parte entera de b.Nf
+
+En donde, la parte entera de *b* · *N*~f~ es *a*~-1~. A continuación se resta *a*~-1~ y se vuelve a multiplicar nuevamente por b: *b* (*b* · *N*~f~ - *a*~-1~) = *a*~-2~ + *a*~-3~· *b*~-1~ + ... determinando así *a*~-2~. Se sigue este proceso hasta que se obtengan tantos coeficientes como se deseen. En el siguiente procedimiento puede ocurrir que el proceso no termine.
+
+Ejemplo: Convertir 653.61 a base 2
+
+![](img/01_Sistemas_de_Numeracion/n01-p006-fig-06.png){width=30%}
 
 *653 = 1010001101b* ⇒ *653.61 = 1010001101.10011...b*
 
@@ -189,13 +201,13 @@ La base 8 (octal) y la base 16 (hexadecimal) tienen una íntima relación con la
 
 Ejemplo: convertir 11001010011.111110011~(2~ a base 8
 
-![](img/01_Sistemas_de_Numeracion/n01-p006-fig-06.png){width=45%}
+![](img/01_Sistemas_de_Numeracion/n01-p006-fig-07.png){width=45%}
 
 <!-- Nota 01, p. 7 -->
 
 La conversión de base 8 a base 2 se hace a la inversa, convirtiendo en binario cada dígito octal, así:
 
-![](img/01_Sistemas_de_Numeracion/n01-p007-fig-07.png){width=37%}
+![](img/01_Sistemas_de_Numeracion/n01-p007-fig-08.png){width=37%}
 
 Es importante notar los ceros a la izquierda en este proceso.
 
@@ -203,7 +215,7 @@ El equivalente hexadecimal de un número binario se obtiene, simplemente, dividi
 
 Ejemplo :
 
-![](img/01_Sistemas_de_Numeracion/n01-p007-fig-08.png){width=48%}
+![](img/01_Sistemas_de_Numeracion/n01-p007-fig-09.png){width=48%}
 
 Análogamente se realiza para pasar de hexadecimal a binario.
 
@@ -213,7 +225,7 @@ Análogamente se realiza para pasar de hexadecimal a binario.
 
 *B*~16~ *= 1011*~b~ *=\> DB86.A3h = 1101101110000110.10100011*~b~
 
-![](img/01_Sistemas_de_Numeracion/n01-p007-fig-09.png){width=20%}
+![](img/01_Sistemas_de_Numeracion/n01-p007-fig-10.png){width=14%}
 
 Es importante notar los ceros a la izquierda en este proceso también.
 

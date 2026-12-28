@@ -123,11 +123,17 @@ Demostración:
 
 ![](img/04_Algebra_de_Boole/n04-p004-fig-05.png){width=44%}
 
-![](img/04_Algebra_de_Boole/n04-p004-fig-06.png){width=43%}
+- **Neutros Cruzados**
+
+Para todo elemento en G se cumple
+
+*a + 1 = 1*
+
+*a* · *0 = 0*
 
 Demostración:
 
-![](img/04_Algebra_de_Boole/n04-p004-fig-07.png){width=49%}
+![](img/04_Algebra_de_Boole/n04-p004-fig-06.png){width=49%}
 
 <!-- Nota 04, p. 5 -->
 
@@ -140,8 +146,6 @@ Entonces los axiomas 1, 2, 3, 4, 5 y 7 se satisfacen por definición y es fácil
 Construimos por lo tanto un modelo "aritmético" de álgebra de Boole que podemos denominar "binario" y es en definitiva con la que trabajaremos.
 
 Muchas veces las reglas de combinación se presentan como tablas (como las funciones booleanas más generales que veremos más tarde)
-
-![](img/04_Algebra_de_Boole/n04-p005-fig-08.png){width=33%}
 
 | a | b | a+b |   | a | b | a•b |
 |---|---|---|---|---|---|---|
@@ -196,24 +200,25 @@ Si vinculamos los valores booleanos 0 y 1 con los valores lógicos F y V respect
 
 Esto se comprueba observando que:
 
-![](img/04_Algebra_de_Boole/n04-p006-fig-09.png){width=43%}
+verdadero o verdadero es verdadero
 
-![](img/04_Algebra_de_Boole/n04-p006-fig-10.png){width=43%}
+verdadero o falso es verdadero
+
+falso o verdadero es verdadero
+
+falso o falso es falso
+
+verdadero y verdadero es verdadero
+
+verdadero y falso es falso
+
+falso y verdadero es falso
+
+falso y falso es falso
 
 Por lo cual se puede concluir que el modelo "lógico" es isomorfo con el "aritmético" (binario) realizando la correspondencia.
 
-```
-    F ⇔ 0
-    V ⇔ 1
-```
-
-∨⇔ +
-
-∧⇔ ·
-
-```
-    ¬ ⇔ ¯
-```
+![](img/04_Algebra_de_Boole/n04-p006-fig-07.png){width=9%}
 
 Es posiblemente consecuencia de este isomorfismo que las reglas de combinación "+" y "." del álgebra de Boole reciban los nombres de OR ("o" en inglés) y AND ("y" en inglés) respectivamente.
 
@@ -225,11 +230,9 @@ Es fácil comprobar que la combinación de llaves en paralelo o en serie cumplen
 
 <!-- Nota 04, p. 7 -->
 
-![](img/04_Algebra_de_Boole/n04-p007-fig-11.png){width=27%}
+![](img/04_Algebra_de_Boole/n04-p007-fig-08.png){width=27%}
 
-![](img/04_Algebra_de_Boole/n04-p007-fig-12.png){width=41%}
-
-![](img/04_Algebra_de_Boole/n04-p007-fig-13.png){width=67%}
+![](img/04_Algebra_de_Boole/n04-p007-fig-09.png){width=41%}
 
 |   | en | paralelo |   |   | en serie |   |
 |---|---|---|---|---|---|---|
@@ -241,7 +244,7 @@ Es fácil comprobar que la combinación de llaves en paralelo o en serie cumplen
 
 Entonces existe también un isomorfismo entre el modelo "circuital" y el "aritmético" si
 
-![](img/04_Algebra_de_Boole/n04-p007-fig-14.png){width=31%}
+![](img/04_Algebra_de_Boole/n04-p007-fig-10.png){width=31%}
 
 Este isomorfismo es de fundamental importancia para la construcción práctica de las computadoras binarias.
 
@@ -305,11 +308,9 @@ la XOR ("O" exclusivo) puede definirse como: *a* ⊕ *b = ab + ab*
 
 **4.8.2 OR exclusivo.**
 
-El XOR es una función muy importante (es la suma aritmética binaria módulo 2) y cumple las propiedades : 1) Asociativa 2) Conmutativa 3) Distributiva: *a(b* ⊕ *c) = ab* ⊕ *ac*
+El XOR es una función muy importante (es la suma aritmética binaria módulo 2) y cumple las propiedades :
 
-![](img/04_Algebra_de_Boole/n04-p008-fig-15.png){width=23%}
-
-7) Cancelativa: *a* ⊕ *b = a* ⊕ *c =\> b = c*
+![](img/04_Algebra_de_Boole/n04-p008-fig-11.png){width=44%}
 
 <!-- Nota 04, p. 9 -->
 
@@ -336,8 +337,6 @@ Es decir toda función de *n* variables puede expresarse como la suma de todos s
 Este teorema, de fundamental importancia nos permite enunciar un método de construcción de una expresión que represente una función dada. El método es el siguiente: se tienen en cuenta sólo los puntos en los que la función vale 1 (por el teorema los productos asociados con los puntos en los que la función vale 0 desaparecen por estar afectados por un coeficiente nulo: el propio valor de la función); en esos puntos se busca el producto canónico asociado que es aquel donde la variable aparece simple si en el punto vale 1 o complementada si vale 0. De esta manera la función puede expresarse como suma de los productos canónicos así elegidos.
 
 Por ejemplo sea la función de tres variables:
-
-![](img/04_Algebra_de_Boole/n04-p009-fig-16.png){width=26%}
 
 | a | b | c | F |   |   |   |
 |---|---|---|---|---|---|---|
@@ -366,13 +365,13 @@ Del teorema de los productos canónicos, ya enunciado, se extrae una conclusión
 
 Otra consecuencia es que para probar que un cierto conjunto de operadores es lógicamente completo, alcanza con probar que con ellos se pueden implementar el OR, el AND y el NOT (complemento).
 
-Es fácil probar que el conjunto OR, NOT es lógicamente completo notando que el
+Es fácil probar que el conjunto OR, NOT es lógicamente completo notando que el AND se puede construir como:
 
-![](img/04_Algebra_de_Boole/n04-p010-fig-17.png){width=66%}
+![](img/04_Algebra_de_Boole/n04-p010-fig-12.png){width=54%}
 
 Más interesante aún es mostrar que un solo operador, como el NAND, es lógicamente completo. Debemos ver como implementar el NOT y el AND y el OR (representaremos con \# el NAND):
 
-![](img/04_Algebra_de_Boole/n04-p010-fig-18.png){width=74%}
+![](img/04_Algebra_de_Boole/n04-p010-fig-13.png){width=68%}
 
 Por lo cual el NAND es lógicamente completo.
 
@@ -388,7 +387,7 @@ Resumamos aquí algunas propiedades vistas del álgebra que serán de utilidad e
 
 <!-- Nota 04, p. 11 -->
 
-![](img/04_Algebra_de_Boole/n04-p011-fig-19.png){width=22%}
+![](img/04_Algebra_de_Boole/n04-p011-fig-14.png){width=22%}
 
 Veamos un par de ejemplos de como se aplican estas propiedades para reducir expresiones: a) Sea *f*~1~ *= abc + abc + abc*
 
@@ -398,15 +397,17 @@ Por la aplicación de la propiedad 3 a los primeros dos términos y a los dos ú
 
 b) Sea *f*~2~ *= abc + abc + abc + abc*
 
-![](img/04_Algebra_de_Boole/n04-p011-fig-20.png){width=72%}
+![](img/04_Algebra_de_Boole/n04-p011-fig-15.png){width=72%}
 
 Entonces la expresión de f2 a la que llegamos es:
 
-![](img/04_Algebra_de_Boole/n04-p011-fig-21.png){width=20%}
+![](img/04_Algebra_de_Boole/n04-p011-fig-16.png){width=20%}
 
 Esta sin embargo no es la expresión más reducida de f~2~. Vemos como hubiera quedado aplicando la propiedad 3 al primer y cuarto miembro y al segundo y tercero
 
-![](img/04_Algebra_de_Boole/n04-p011-fig-22.png){width=46%}
+![](img/04_Algebra_de_Boole/n04-p011-fig-17.png){width=15%}
+
+siendo esta sí, la expresión más reducida.
 
 Como vemos entonces el procedimiento descrito no asegura reducir la expresión a un mínimo ya que depende de como se elijan las propiedades a aplicar y los términos sobre los que se aplican.
 
@@ -414,7 +415,7 @@ Como vemos entonces el procedimiento descrito no asegura reducir la expresión a
 
 Los modelos sistemáticos se basan en la propiedad 3
 
-![](img/04_Algebra_de_Boole/n04-p011-fig-23.png){width=20%}
+![](img/04_Algebra_de_Boole/n04-p011-fig-18.png){width=18%}
 
 y son básicamente uno gráfico (Diagrama de Karnaugh) y otro algorítmico o numérico (Método de Quine-McKlusky). A continuación se presenta el método gráfico.
 
@@ -460,9 +461,9 @@ En esta cuadrícula se marcan con "1" los lugares para los cuales la combinació
 
 Ejemplos:
 
-![](img/04_Algebra_de_Boole/n04-p013-fig-24.png){width=33%}
+![](img/04_Algebra_de_Boole/n04-p013-fig-19.png){width=33%}
 
-![](img/04_Algebra_de_Boole/n04-p013-fig-25.png){width=56%}
+![](img/04_Algebra_de_Boole/n04-p013-fig-20.png){width=56%}
 
 Una vez realizado el proceso anterior la mínima expresión de la función se obtiene sumando los términos asociados a cada rectángulo los cuales son el producto de las variables (simples o complementadas) cuyo valor no cambia en él.
 
@@ -474,7 +475,7 @@ Por ejemplo en los diagramas anteriores sería
 
 Veamos como se aplica el método al caso ya visto de la función:
 
-![](img/04_Algebra_de_Boole/n04-p013-fig-26.png){width=30%}
+![](img/04_Algebra_de_Boole/n04-p013-fig-21.png){width=30%}
 
 El diagrama de Karnaugh correspondiente es
 
@@ -483,7 +484,7 @@ El diagrama de Karnaugh correspondiente es
 | 0 |   |   |   |   |   | 1 |   |
 | 1 |   | 1 | 1 |   |   | 1 |   |
 
-![](img/04_Algebra_de_Boole/n04-p013-fig-27.png){width=20%}
+![](img/04_Algebra_de_Boole/n04-p013-fig-22.png){width=15%}
 
 Entonces la función queda la cual coincide, como era de esperar, con la expresión más reducida hallada por el método "algebraico".
 
@@ -495,9 +496,9 @@ Para finalizar, veamos un ejemplo de un mapa de Karnaugh de 5 variables:
 
 a = 0
 
-![](img/04_Algebra_de_Boole/n04-p014-fig-28.png){width=70%}
+![](img/04_Algebra_de_Boole/n04-p014-fig-23.png){width=70%}
 
-![](img/04_Algebra_de_Boole/n04-p014-fig-29.png){width=68%}
+a = 1
 
 | de bc | 00 | 01 |   | 11 |   | 10 |
 |---|---|---|---|---|---|---|
@@ -508,5 +509,5 @@ a = 0
 
 Luego, la ecuación para f es:
 
-![](img/04_Algebra_de_Boole/n04-p014-fig-30.png){width=56%}
+![](img/04_Algebra_de_Boole/n04-p014-fig-24.png){width=56%}
 

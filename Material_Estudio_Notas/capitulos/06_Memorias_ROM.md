@@ -37,8 +37,6 @@ En este ejemplo, las entradas se identifican por A~0~ a A~13~ (Address) y las sa
 
 La tabla de verdad de un circuito ROM está formado por 2^m^ filas y m+n columnas:
 
-![](img/06_Memorias_ROM/n06-p002-fig-02.png){width=82%}
-
 | Entradas |   |   |   |   |   |   | Salidas |   |   |   |   |   |   |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Am-1 | Am-2 | Am-3 | …. | …. | A2 | A1 |   | A0 | Dn-1 | Dn-2 | … | D1 | D0 |
@@ -53,7 +51,7 @@ La tabla de verdad de un circuito ROM está formado por 2^m^ filas y m+n columna
 
 La colección de 0 y 1 que hemos colocado en las columnas de salidas es una cualquiera de las posibles. De hecho podemos representar genéricamente una de las salidas como:
 
-![](img/06_Memorias_ROM/n06-p002-fig-03.png){width=23%}
+![](img/06_Memorias_ROM/n06-p002-fig-02.png){width=23%}
 
 Esta tabla de verdad puede verse como la descripción del contenido de un "array" de
 
@@ -67,7 +65,7 @@ Es fácil observar que con una ROM se puede implementar cualquier función lógi
 
 El circuito interno de una ROM tiene, para cada bit de salida, la siguiente forma:
 
-![](img/06_Memorias_ROM/n06-p003-fig-04.png){width=90%}
+![](img/06_Memorias_ROM/n06-p003-fig-03.png){width=90%}
 
 Para programar la tabla de verdad en una ROM, el fabricante establece físicamente el estado de cada entrada de la compuerta AND asociada a D~ij~: conecta la línea a tierra (0 V) para representar un nivel lógico 0, o a Vcc (voltaje de alimentación) para representar un nivel lógico 1.
 
@@ -99,7 +97,7 @@ Una EPROM es una ROM que puede ser borrada. El mecanismo de borrado es totalment
 
 Para ello las EPROM disponen de una ventana transparente en el encapsulado cerámico ó plástico del circuito integrado.
 
-![](img/06_Memorias_ROM/n06-p004-fig-05.png){width=38%}
+![](img/06_Memorias_ROM/n06-p004-fig-04.png){width=38%}
 
 Esa ventana expone el propio chip de silicio, de forma de poder irradiar
 
@@ -109,7 +107,7 @@ adecuadamente el material con luz ultravioleta de forma de revertir las modifica
 
 Esta ventana está normalmente tapada de forma de evitar exponer el silicio a la luz normal (que contiene componentes ultravioletas) para que el contenido de la EPROM no se altere.
 
-![](img/06_Memorias_ROM/n06-p005-fig-06.png){width=45%}
+![](img/06_Memorias_ROM/n06-p005-fig-05.png){width=45%}
 
 De todos modos como el fenómeno también se produce ante la presencia de otro tipo de radiaciones (como los rayos cósmicos) que no pueden detenerse con una etiqueta, el contenido de las EPROMs termina alterándose con el tiempo (aunque, por suerte, este tiempo es sumamente largo, de varias decenas de años).
 
@@ -131,11 +129,11 @@ Este tipo de memoria es una variante de las EEPROM que se desarrolló con el obj
 
 Su aplicación más difundida es la de almacenamiento masivo (reemplazo de discos duros o disquetes), ya que su tiempo de acceso es varios órdenes de magnitud menor que la de dichos dispositivos. Las capacidades de los chips llegan en la actualidad a del orden de 6 Tbits, y están organizados en palabras de 8 ó, más habitualmente, 16 bits.
 
-![](img/06_Memorias_ROM/n06-p006-fig-07.png){width=26%}
+![](img/06_Memorias_ROM/n06-p006-fig-06.png){width=26%}
 
 En la foto siguiente se puede ver la parte interna de una Memoria USB, que actualmente se usa para almacenar información en forma transportable (lo que antes se hacía con disquetes).
 
-![](img/06_Memorias_ROM/n06-p006-fig-08.png){width=41%}
+![](img/06_Memorias_ROM/n06-p006-fig-07.png){width=41%}
 
 ### 6.5 Capacidad y Organización
 
@@ -153,7 +151,7 @@ Las memorias se utilizan en combinaciones (arreglos) normalmente denominados "ba
 
 Es de destacar que estas ideas que estamos desarrollando en el contexto de memorias ROM también se aplican a otro tipo de memorias (p.e. RAM) que veremos en otro capítulo y, en particular, a los módulos de memoria (tipo SIMM, DIMM o similar).
 
-![](img/06_Memorias_ROM/n06-p006-fig-09.png){width=56%}
+![](img/06_Memorias_ROM/n06-p006-fig-08.png){width=56%}
 
 entradas CS y OE. Como ya hemos mencionado el significado y utilización de dichas entradas se verá más adelante en este mismo capítulo. Por ahora consideremos que son entradas que existen en todas las
 
@@ -171,7 +169,7 @@ Lo primero es determinar la cantidad de memorias requeridas. En este caso vemos 
 
 No es difícil concluir que el circuito de la ROM de 1Kx8 equivalente es el representado por el diagrama esquemático a continuación:
 
-![](img/06_Memorias_ROM/n06-p007-fig-10.png){width=70%}
+![](img/06_Memorias_ROM/n06-p007-fig-09.png){width=70%}
 
 <!-- Nota 06, p. 8 -->
 
@@ -185,7 +183,7 @@ Al igual que en caso anterior lo primero es determinar la cantidad de memorias r
 
 En el caso anterior cada ROM contribuía con una parte de los bits de salida. En este caso cada ROM contribuirá con una parte del rango de direcciones. La ROM a construir tiene 11 bits de entrada, con un rango de direcciones de 0 a 2047. Cada ROM disponible tiene 10 bits de entrada, con un rango de direcciones de 0 a 1023. Por tanto cada ROM contribuirá con la mitad de las posiciones: una de ellas aportará las posiciones de 0 a 1023 y la otra las posiciones de 1024 a 2047. Para seleccionar qué ROM se conecta a la salida utilizamos multiplexores de 2x1, controlados por el bit más significativo de las entradas de dirección. El circuito que implementa este funcionamiento es:
 
-![](img/06_Memorias_ROM/n06-p008-fig-11.png){width=100%}
+![](img/06_Memorias_ROM/n06-p008-fig-10.png){width=100%}
 
 **Un circuito 4MUX2x1 (o cuádruple multiplexor de 2 a 1) contiene** cuatro multiplexores independientes de dos entradas**, los cuales comparten una línea de** **selección común.**
 
@@ -197,7 +195,7 @@ lo tanto **es incompleta** (ver sección de lógica de tercer estado).
 
 En el siguiente diagrama los multiplexores se han explicitado en sus equivalentes AND y OR (se ha omitido la repetición de la estructura de compuertas de forma de no
 
-![](img/06_Memorias_ROM/n06-p009-fig-12.png){width=92%}
+![](img/06_Memorias_ROM/n06-p009-fig-11.png){width=92%}
 
 ### 6.7 Chip Select
 
@@ -217,7 +215,7 @@ A los efectos del curso consideraremos que el comportamiento es el primero de lo
 
 El circuito de la ROM de 2Kx8 queda simplificado por el uso del CS de esta manera:
 
-![](img/06_Memorias_ROM/n06-p010-fig-13.png){width=89%}
+![](img/06_Memorias_ROM/n06-p010-fig-12.png){width=89%}
 
 ### 6.8 Lógica de Tercer Estado (Tri-state)
 
@@ -233,13 +231,13 @@ Los circuitos que tienen este tipo de salida disponen también de una entrada de
 
 Un caso típico de uso de esta tecnología es en los "buffers", ya sean directos (izquierda) o inversores (derecha):
 
-![](img/06_Memorias_ROM/n06-p011-fig-14.png){width=58%}
+![](img/06_Memorias_ROM/n06-p011-fig-13.png){width=58%}
 
 **6.8.1 Aplicación de Lógica Tri-state con Output Enable (OE) a Arreglos de Memorias**
 
 Se presenta a continuación cómo queda del circuito de la ROM de 2Kx8 simplificado por el uso de la lógica de tres estados a través de la entrada de control OE:
 
-![](img/06_Memorias_ROM/n06-p011-fig-15.png){width=87%}
+![](img/06_Memorias_ROM/n06-p011-fig-14.png){width=87%}
 
 Por último, se mostrará cómo subsanar la carencia de OE en las ROMS presentadas la inicio del capítulo. Si se considera como ejemplo la ROM de la sección 6.7.1, el problema se da porque su salida está conectada directamente al resultado de las compuertas OR, y estas compuertas siempre entregan un valor lógico 0 o 1, incluso si las entradas se encuentran en tercer estado (aunque en este caso no está definido *cuál* de los valores 0 o 1 será). De cualquier modo, es claro que las ROMs construidas de esta manera **no tienen** **funcionalidad de OE**, dado que no importa qué valor se coloque en la entrada OE, sus salidas nunca serán tercer estado. Lo mismo ocurre al construir ROMs de mayor cantidad de palabras utilizando multiplexores tal como fue presentado en la sección 6.6.2.
 
@@ -247,7 +245,7 @@ Por último, se mostrará cómo subsanar la carencia de OE en las ROMS presentad
 
 Para agregar la funcionalidad de OE en dichas construcciones, se debe agregar un conjunto de buffers triestado luego de la lógica combinatoria que genera la salida. A continuación se presenta la misma ROM de la sección 6.7.1 pero con funcionalidad de OE incorporada.
 
-![](img/06_Memorias_ROM/n06-p012-fig-16.png){width=100%}
+![](img/06_Memorias_ROM/n06-p012-fig-15.png){width=100%}
 
 Se puede observar que también se hace uso de dos notaciones para los diagramas: por un lado, la notación de “bus”, donde un conjunto de cables de N+1 bits se definen como \[N..0\] y se pueden referenciar individualmente según su índice. Por otro lado, se utiliza una notación “inalámbrica”, donde en lugar de unir los cables directamente, se referencian los nombres para indicar las conexiones. Esta notación es muy útil para evitar la superposición de cables y es permitida dentro del contexto del curso.
 

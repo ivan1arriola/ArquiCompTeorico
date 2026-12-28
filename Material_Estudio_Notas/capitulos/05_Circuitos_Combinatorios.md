@@ -304,7 +304,7 @@ Consideremos ahora la función booleana determinada por la tabla de verdad, dond
 
 Los diagramas de Karnaugh correspondientes con:
 
-![](img/05_Circuitos_Combinatorios/n05-p012-fig-20.png){width=54%}
+s~1~
 
 | b b \\ a a 1 0 1 0 | 00 |   |   | 01 |   | 11 |   | 10 |
 |---|---|---|---|---|---|---|---|---|
@@ -312,6 +312,8 @@ Los diagramas de Karnaugh correspondientes con:
 | 01 |   |   |   | 1 |   |   |   | 1 |
 | 11 |   | 1 |   |   |   |   | 1 |   |
 | 10 |   | 1 |   | 1 |   |   |   |   |
+
+s~0~
 
 | b b \\ a a 1 0 1 0 | 00 | 01 | 11 | 10 |
 |---|---|---|---|---|
@@ -322,7 +324,7 @@ Los diagramas de Karnaugh correspondientes con:
 
 <!-- Nota 05, p. 13 -->
 
-![](img/05_Circuitos_Combinatorios/n05-p013-fig-21.png){width=46%}
+c
 
 | b b \\ a a 1 0 1 0 | 00 | 01 |   | 11 |   | 10 |
 |---|---|---|---|---|---|---|
@@ -331,7 +333,7 @@ Los diagramas de Karnaugh correspondientes con:
 | 11 |   |   | 1 |   | 1 | 1 |
 | 10 |   |   |   | 1 |   | 1 |
 
-![](img/05_Circuitos_Combinatorios/n05-p013-fig-22.png){width=20%}
+![](img/05_Circuitos_Combinatorios/n05-p013-fig-20.png){width=13%}
 
 Por lo que las expresiones mínimas de las salidas son:
 
@@ -340,19 +342,19 @@ Por lo que las expresiones mínimas de las salidas son:
      s1 = a1b1b0 + a1a0b1 + a1a0b1b0 + a1a0b1b0 + a1a0b1 + a1b1b0
 ```
 
-![](img/05_Circuitos_Combinatorios/n05-p013-fig-23.png){width=35%}
+![](img/05_Circuitos_Combinatorios/n05-p013-fig-21.png){width=35%}
 
 Los esquemas de los circuitos basados en compuertas para las tres salidas en función de sus expresiones mínimas se presentan a continuación.
 
-![](img/05_Circuitos_Combinatorios/n05-p013-fig-24.png){width=82%}
+![](img/05_Circuitos_Combinatorios/n05-p013-fig-22.png){width=82%}
 
 <!-- Nota 05, p. 14 -->
 
-![](img/05_Circuitos_Combinatorios/n05-p014-fig-25.png){width=79%}
+![](img/05_Circuitos_Combinatorios/n05-p014-fig-23.png){width=79%}
 
 Dado que los tres circuitos corresponden al mismo sistema y tienen las mismas entradas, también puede considerarse un circuito que reutiliza las compuertas NOT y genera las tres salidas como en el siguiente esquema.
 
-![](img/05_Circuitos_Combinatorios/n05-p014-fig-26.png){width=87%}
+![](img/05_Circuitos_Combinatorios/n05-p014-fig-24.png){width=87%}
 
 <!-- Nota 05, p. 15 -->
 
@@ -364,7 +366,7 @@ A continuación veremos algunos ejemplos de circuitos combinatorios útiles para
 
 El circuito decodificador es un circuito con N entradas y 2^N^ salidas. Para el caso de N = 3 tiene el siguiente símbolo
 
-![](img/05_Circuitos_Combinatorios/n05-p015-fig-27.png){width=41%}
+![](img/05_Circuitos_Combinatorios/n05-p015-fig-25.png){width=41%}
 
 Su tabla de verdad es:
 
@@ -387,13 +389,13 @@ En la práctica este circuito está disponible con lógica negativa (las salidas
 
 El circuito "interno" de un decodificador es simple:
 
-![](img/05_Circuitos_Combinatorios/n05-p016-fig-28.png){width=80%}
+![](img/05_Circuitos_Combinatorios/n05-p016-fig-26.png){width=80%}
 
 **5.7.2 Circuito Multiplexor**
 
 El circuito multiplexor es un circuito con N + 2^N^ entradas y 1 salida. Para el caso de N = 3 tiene el siguiente símbolo:
 
-![](img/05_Circuitos_Combinatorios/n05-p016-fig-29.png){width=32%}
+![](img/05_Circuitos_Combinatorios/n05-p016-fig-27.png){width=32%}
 
 Su tabla de verdad es:
 
@@ -416,7 +418,7 @@ Se denomina multiplexor porque es capaz de presentar en una sola variable Y cual
 
 Una característica distintiva del circuito multiplexor es su aplicabilidad para la realización de funciones lógicas. Consideremos el siguiente circuito basado en un multilexor 8 a 1:
 
-![](img/05_Circuitos_Combinatorios/n05-p017-fig-30.png){width=67%}
+![](img/05_Circuitos_Combinatorios/n05-p017-fig-28.png){width=67%}
 
 | a | b | c | M |
 |---|---|---|---|
@@ -437,7 +439,7 @@ Los circuitos integrados disponibles (como el 74251) disponen de salida "tri-sta
 
 <!-- Nota 05, p. 18 -->
 
-![](img/05_Circuitos_Combinatorios/n05-p018-fig-31.png){width=32%}
+![](img/05_Circuitos_Combinatorios/n05-p018-fig-29.png){width=32%}
 
 Por más información ver la hoja de datos del circuito integrado^1^.
 
@@ -445,7 +447,7 @@ Por más información ver la hoja de datos del circuito integrado^1^.
 
 El circuito demultiplexor realiza la tarea inversa al multiplexor. Posee una entrada de datos, N entradas de control y 2^N^ salidas, según el símbolo:
 
-![](img/05_Circuitos_Combinatorios/n05-p018-fig-32.png){width=46%}
+![](img/05_Circuitos_Combinatorios/n05-p018-fig-30.png){width=46%}
 
 Su tabla de verdad es muy similar a la del decodificador, con la diferencia que el valor de la salida seleccionada depende de la entrada G:
 
@@ -466,11 +468,11 @@ Su tabla de verdad es muy similar a la del decodificador, con la diferencia que 
 
 El circuito interno equivalente de un demultiplexor es:
 
-![](img/05_Circuitos_Combinatorios/n05-p019-fig-33.png){width=81%}
+![](img/05_Circuitos_Combinatorios/n05-p019-fig-31.png){width=81%}
 
 En la práctica solamente se consiguen circuitos integrados demultiplexores y no existen decodificadores "puros", ya que con ellos es muy simple construir un decodificador (basta poner la entrada G en 1). Es el caso, por ejemplo, del circuito 74138, el cual tiene las salidas con lógica negada y además posee dos entradas adicionales de lógica negada (que están en AND con la entrada de lógica directa):
 
-![](img/05_Circuitos_Combinatorios/n05-p019-fig-34.png){width=72%}
+![](img/05_Circuitos_Combinatorios/n05-p019-fig-32.png){width=72%}
 
 2 https://www.alldatasheet.com/datasheet-pdf/view/50935/FAIRCHILD/DM74ALS138.html
 
@@ -495,12 +497,14 @@ La tabla de verdad de este circuito es:
 
 Minimizando usando Diagrama de Karnaugh:
 
-![](img/05_Circuitos_Combinatorios/n05-p020-fig-35.png){width=56%}
+S
 
 | c \\ab in | 00 | 01 | 11 | 10 |
 |---|---|---|---|---|
 | 0 |   | 1 |   | 1 |
 | 1 | 1 |   | 1 |   |
+
+cout
 
 | c \\ab in | 00 | 01 | 11 | 10 |
 |---|---|---|---|---|
@@ -512,10 +516,8 @@ Minimizando usando Diagrama de Karnaugh:
 Con esto quedan las ecuaciones:
 
 ```
-     S =
-               c in +
-                   b  in + abcin + a
-                                                                 in v
+     S =         c in +
+                   b  in + abcin + a  in v
           S = abcin + abcin + abcin + abcin
           cout = ab + acin + bcin
 ```
@@ -524,23 +526,25 @@ Con esto quedan las ecuaciones:
 
 El circuito que se obtiene sería entonces:
 
-![](img/05_Circuitos_Combinatorios/n05-p021-fig-36.png){width=96%}
+![](img/05_Circuitos_Combinatorios/n05-p021-fig-33.png){width=96%}
 
 Este es un caso donde se puede observar que el método de Karnaugh permite hallar un circuito mínimo en dos niveles, pero no necesariamente el circuito que tenga el menor número de compuertas. Si observamos la expresión de S:
 
 ```
-     S =
-              c in +
-                   b  in + abcin + a
-                                                                in v
+         S =   c in +
+                   b  in + abcin + a  in v
           S = abcin + abcin + abcin + abcin
 ```
 
-![](img/05_Circuitos_Combinatorios/n05-p021-fig-37.png){width=48%}
+![](img/05_Circuitos_Combinatorios/n05-p021-fig-34.png){width=48%}
 
-El segundo paréntesis corresponde a la expresión del xor entre a y b. El primero a la
+El segundo paréntesis corresponde a la expresión del xor entre a y b. El primero a la negación de dicho exor:
 
-![](img/05_Circuitos_Combinatorios/n05-p021-fig-38.png){width=51%}
+```
+         S =    b             in v
+```
+
+S = (a⊕b)c~in~ + (a⊕b)c~in~
 
 Podemos observar en la expresión anterior que ahora queda el exor entre el exor de a y b con c~in~.
 
@@ -568,7 +572,7 @@ c~out~ = ab + (a⊕b)c~in~
 
 El circuito que resulta de estas nuevas expresiones es:
 
-![](img/05_Circuitos_Combinatorios/n05-p022-fig-39.png){width=82%}
+![](img/05_Circuitos_Combinatorios/n05-p022-fig-35.png){width=82%}
 
 que, como se puede observar directamente, posee muchas menos compuertas que la versión anterior. Como nada es "gratis" también se observa que el circuito tiene un nivel más de compuertas (normalmente el nivel de compuertas "not" no se cuenta, por lo que el circuito original tiene 2 niveles y este tiene 3).
 
@@ -576,7 +580,7 @@ Esto desde el punto de vista lógico no presenta dificultades. Pero en la práct
 
 Antes de pasar a él veamos como quedaría un sumador de 4 bits en base a sumadores de 1 bit:
 
-![](img/05_Circuitos_Combinatorios/n05-p022-fig-40.png){width=78%}
+![](img/05_Circuitos_Combinatorios/n05-p022-fig-36.png){width=78%}
 
 <!-- Nota 05, p. 23 -->
 
@@ -586,13 +590,13 @@ En los circuitos electrónicos, las señales no se propagan de manera instantán
 
 Desde el punto de vista lógico el siguiente circuito tiene su salida siempre en 0.
 
-![](img/05_Circuitos_Combinatorios/n05-p023-fig-41.png){width=69%}
+![](img/05_Circuitos_Combinatorios/n05-p023-fig-37.png){width=69%}
 
 Sin embargo dicho comportamiento teórico no se cumple en la realidad, ya que los circuitos electrónicos que implementan las distintas compuertas (y en el caso particular el NOT) no cambian su salida en forma instantánea frente a un cambio en su(s) entrada(s). Existe un cierto tiempo que se requiere para que las distintas etapas del circuito se acomoden al nuevo estado de conducción y generen las magnitudes (voltaje, corriente) necesarias para llevar la salida al nivel lógico acorde a la expresión lógica. Este tiempo recibe distintos nombres, tales como "tiempo de propagación", "retardo de propagación", "retardo de conmutación" o "tiempo de setup". Este tiempo puede ir de menos de 1 ns (nanosegundo, 1 ns = 10E-9 segundos) a más de 1 μs (microsegundo, 1μs = 10E-6 segundos), dependiendo de la tecnología y características de los circuitos de las compuertas.
 
 El efecto que produce el fenómeno se puede visualizar en el siguiente diagrama de tiempo:
 
-![](img/05_Circuitos_Combinatorios/n05-p023-fig-42.png){width=81%}
+![](img/05_Circuitos_Combinatorios/n05-p023-fig-38.png){width=81%}
 
 En el diagrama se ha omitido considerar el retardo de propagación de la compuerta AND, porque de hecho no interesa a los efectos de analizar el problema. El retardo de propagación en la compuerta NOT produce que cuando la entrada E cambia a 1, la salida del NOT demora en pasar a 0 un cierto tiempo Tp. Durante ese tiempo ambas entradas del AND están en 1 con lo cual su salida pasará a 1 (en vez de quedarse en 0 que sería su estado lógico de acuerdo al circuito, si éste fuera ideal). Recién cuando la salida del NOT cambie la salida del AND irá a su valor correcto. El fenómeno produjo un "pulso" a la salida que no debería haber existido. El fenómeno se puede compensar con técnicas apropiadas
 
