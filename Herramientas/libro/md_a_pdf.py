@@ -130,6 +130,15 @@ class Titulo(Paragraph):
 
 def ancho_util(doc): return doc.width
 
+def plano(fs):
+    """Contenido apto para celdas e ítems de lista: sin KeepTogether ni saltos de página."""
+    out = []
+    for f in fs:
+        if isinstance(f, KeepTogether): out += plano(f._content)
+        elif isinstance(f, (PageBreak, CondPageBreak)): continue
+        else: out.append(f)
+    return out
+
 class Conversor:
     def __init__(self, doc, base):
         self.doc, self.base, self.n_titulo = doc, base, 0
@@ -141,9 +150,11 @@ class Conversor:
         r, i = [], 0
         while i < len(out):
             f = out[i]
-            if isinstance(f, Titulo) and f.nivel >= 2 and i + 1 < len(out) and not isinstance(out[i + 1], (Titulo, Marca, CondPageBreak)):
+            if isinstance(f, Titulo) and f.nivel >= 2 and i + 1 < len(out) and not isinstance(out[i + 1], (Titulo, Marca, CondPageBreak, PageBreak)):
                 sig = out[i + 1]
                 sig = sig._content if isinstance(sig, KeepTogether) else [sig]
+                if any(isinstance(g, (PageBreak, CondPageBreak, Titulo)) for g in sig):
+                    r.append(f); i += 1; continue
                 prev = [r.pop()] if r and isinstance(r[-1], Marca) else []
                 r.append(KeepTogether(prev + [f] + list(sig))); i += 2; continue
             r.append(f); i += 1
@@ -175,7 +186,7 @@ class Conversor:
             return r
         if t == "BulletList" or t == "OrderedList":
             items = c if t == "BulletList" else c[1]
-            lis = [ListItem(self.bloques(it, ancho - 14) or [Paragraph("", E["p"])], leftIndent=14) for it in items]
+            lis = [ListItem(plano(self.bloques(it, ancho - 14)) or [Paragraph("", E["p"])], leftIndent=14) for it in items]
             if t == "BulletList":
                 return [ListFlowable(lis, bulletType="bullet", start="•", leftIndent=14, bulletFontName="Cuerpo", bulletFontSize=CUERPO, bulletColor=ACENTO, spaceAfter=4)]
             inicio = c[0][0]; estilo = c[0][1]["t"]
@@ -276,7 +287,7 @@ class Conversor:
             # ancho proporcional al largo del texto de cada columna (acotado)
             largos = []
             for j in range(n):
-                m = max((len(re.sub("<[^>]+>", "", p.text)) if hasattr(p, "text") else 8) for fila in datos for p in (fila[j] if j < len(fila) and isinstance(fila[j], list) else [None]) if p is not None) if datos else 8
+                m = max([len(re.sub("<[^>]+>", "", p.text)) if hasattr(p, "text") else 8 for fila in datos for p in (fila[j] if j < len(fila) and isinstance(fila[j], list) else [None]) if p is not None] or [8]) if datos else 8
                 largos.append(min(max(m, 6), 60))
             cw = [ancho * l / sum(largos) for l in largos]
         t = Table(datos, colWidths=cw, repeatRows=len(cab), hAlign="LEFT")
@@ -318,7 +329,7 @@ class Libro(BaseDocTemplate):
         c.restoreState()
 
     def afterFlowable(self, f):
-        if isinstance(f, Titulo) and f.nivel <= 2:
+        if isinstance(f, Titulo) and f.nivel <= TOC_NIVELES:
             texto = re.sub("<[^>]+>", "", f.text)
             if f.nivel == 1: self.capitulo = texto
             self.canv.addOutlineEntry(texto, f.ident, level=f.nivel - 1, closed=f.nivel == 1)
@@ -338,6 +349,8 @@ def portada(meta, ancho):
          Paragraph(s("ficha"), ParagraphStyle("f", fontName="Lato", fontSize=8.8, leading=12, textColor=GRIS))]
     return r
 
+TOC_NIVELES = 2
+
 def leer_meta(ruta):
     m = {}
     for l in open(ruta, encoding="utf-8"):
@@ -345,21 +358,45 @@ def leer_meta(ruta):
         if mm_: m[mm_.group(1)] = mm_.group(2)
     return m
 
+def preparar(caps):
+    """Reescribe las rutas relativas (imágenes) de cada capítulo respecto de la raíz del libro, para que
+    un capítulo pueda vivir en su propia carpeta; quita los enlaces a referencias visuales de verificación."""
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix="libro_")
+    out = []
+    for i, c in enumerate(caps):
+        base = os.path.dirname(c)
+        t = open(c, encoding="utf-8").read()
+        def rel(m):
+            ruta = m.group(2)
+            if re.match(r"^(https?:|#|/)", ruta) or not os.path.exists(os.path.join(base, ruta)): return m.group(0)
+            return m.group(1) + os.path.join(base, ruta) + m.group(3)
+        t = re.sub(r"^\[Referencia visual[^\n]*\n", "", t, flags=re.M)
+        t = re.sub(r"(\]\()([^)\s]+)(\))", rel, t)
+        dst = os.path.join(tmp, "%02d.md" % i)
+        open(dst, "w", encoding="utf-8").write(t + "\n\n")
+        out.append(dst)
+    return out
+
 def main():
     d = os.path.abspath(sys.argv[1])
     os.chdir(d)
     meta = leer_meta("libro.yaml")
     caps = [os.path.join("capitulos", l.strip()) for l in open("orden.txt") if l.strip() and not l.startswith("#")]
+    caps = preparar(caps)
     js = subprocess.run(["pandoc", "--from", "markdown+fenced_divs+bracketed_spans+pipe_tables+grid_tables",
                          "--lua-filter", os.path.join(V6, "mermaid.lua"), "-t", "json", *caps],
                         capture_output=True, text=True, check=True).stdout
     ast = json.loads(js)
-    salida = os.path.join(d, "Arquitectura_de_Computadoras_Libro.pdf")
+    global TOC_NIVELES
+    TOC_NIVELES = int(meta.get("toc_niveles", 2))
+    salida = os.path.join(d, meta.get("salida", "Arquitectura_de_Computadoras_Libro.pdf"))
     doc = Libro(salida, meta.get("title", "Libro"))
     conv = Conversor(doc, d)
     toc = TableOfContents()
     toc.levelStyles = [ParagraphStyle("t0", fontName="Lato-B", fontSize=11, leading=15, textColor=TINTA, spaceBefore=4),
-                       ParagraphStyle("t1", fontName="Cuerpo", fontSize=8.6, leading=11, leftIndent=12, textColor=GRIS)]
+                       ParagraphStyle("t1", fontName="Cuerpo", fontSize=8.6, leading=11, leftIndent=12, textColor=GRIS),
+                       ParagraphStyle("t2", fontName="Cuerpo", fontSize=8, leading=10, leftIndent=24, textColor=GRIS)]
     historia = portada(meta, doc.width) + [NextPageTemplate("normal"), PageBreak(),
                Paragraph("Contenido", E["h1"]), toc]
     historia += conv.bloques(ast["blocks"], doc.width)
