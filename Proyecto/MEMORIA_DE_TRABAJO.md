@@ -1,5 +1,7 @@
 # Memoria de Trabajo — Estado del Proyecto
 
+> **Actualización 29/12/2026:** Iván pidió recopilar lo que se dice en las clases y no está en las Notas. Está en [`Material_Estudio_Clases/`](../Material_Estudio_Clases/README.md): documento aparte, ordenado por Nota, con clase y minuto de cada dato. Alcance: las 21 clases de 2022. Cuando la clase y la Nota difieren, el documento lo dice en un recuadro.
+
 > **Actualización 28/11/2026:** la antigua organización de 16 módulos 00–15 queda como antecedente. Por decisión de Iván, el documento 00 de introducción se excluye de la colección V5 de producción; la colección vigente queda en 20 documentos. El documento 01 —Sistemas de Numeración— sustituye al 10 como piloto metodológico único y primer documento de producción; una vez aprobado será el documento definitivo 01. El documento 10 se producirá en su orden ordinario. Ver la sección 9; las secciones anteriores conservan el registro histórico de decisiones y estados previos.
 
 > Consolidación persistente de `MEMORY.md`, `ivan-arqcomp-parcial.md` y las reorganizaciones realizadas entre el **24/11/2026** y el **25/11/2026**.

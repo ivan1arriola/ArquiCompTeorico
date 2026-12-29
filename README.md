@@ -26,6 +26,7 @@ Espacio local autónomo y memoria persistente del proyecto de estudio de **Arqui
 |---|---|
 | [`README.md`](README.md) | Punto de entrada y mapa general del repositorio. |
 | [`Material_Curso/`](Material_Curso/) | Biblioteca completa (`469` archivos): `Temario/` (`00`–`15`), `General/`, `OpenFING/` (`61` sesiones en `.md`, `.jsonl` y `.vtt`), `Bibliografia/` (`3` libros + [`README_bibliografia.md`](Material_Curso/Bibliografia/README_bibliografia.md)), `Pruebas_anteriores/`, `Material_Curso_Anterior/`, `Prácticos 2023-20261125/` y `Material_Complementario_No_Oficial/` (`Guia_Segundo_Parcial_2026/`, `Resumenes_Estudiantes/`, `Practicos_Resueltos_Estudiantes/`). |
+| [`Material_Estudio_Clases/`](Material_Estudio_Clases/README.md) | Lo que se dijo en las clases de 2022 y no está en las Notas, ordenado por Nota (PDF y Markdown). |
 | [`Material_Estudio_Personalizado/`](Material_Estudio_Personalizado/) | Colección histórica de 16 módulos (`00`–`15`), conservada como antecedente y cantera de contenido; ya no determina la segmentación canónica V5. Ver [`Material_Estudio_Personalizado/README.md`](Material_Estudio_Personalizado/README.md). |
 | [`Laboratorio1/Documentacion/`](Laboratorio1/Documentacion/) | Análisis histórico, arquitectura, casos de prueba, errores y conceptos de 8086 sobre los 24 commits de MOAB. |
 | [`Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/`](Laboratorio1/Lab1_ArquitecturaDeComputadoras2023/) | Clon Git intacto (solo lectura) del repositorio original de MOAB. |
