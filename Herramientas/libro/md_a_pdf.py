@@ -31,12 +31,16 @@ FUENTES = os.path.join(V6, "fuentes")
 TINTA, ACENTO, GRIS, OCRE = colors.HexColor("#143946"), colors.HexColor("#176875"), colors.HexColor("#52636a"), colors.HexColor("#996b29")
 FONDO_COD = colors.HexColor("#f4f6f7")
 DV = "/usr/share/fonts/truetype/dejavu/"
-pdfmetrics.registerFont(TTFont("Cuerpo", os.path.join(FUENTES, "NotoSans-Regular.ttf")))
-pdfmetrics.registerFont(TTFont("Cuerpo-B", os.path.join(FUENTES, "NotoSans-Bold.ttf")))
-pdfmetrics.registerFont(TTFont("Cuerpo-I", os.path.join(FUENTES, "NotoSans-Italic.ttf")))
-pdfmetrics.registerFont(TTFont("Cuerpo-BI", os.path.join(FUENTES, "NotoSans-BoldItalic.ttf")))
-pdfmetrics.registerFont(TTFont("Simbolos", DV + "DejaVuSans.ttf"))
 from fontTools.ttLib import TTFont as _FT
+from io import BytesIO
+for _n, _f in [("Cuerpo", "Regular"), ("Cuerpo-B", "Bold"), ("Cuerpo-I", "Italic"), ("Cuerpo-BI", "BoldItalic")]:
+    # La negrita trae el mismo nombre interno que la normal y ReportLab usaría una sola de las dos.
+    _t = _FT(os.path.join(FUENTES, "NotoSans-%s.ttf" % _f))
+    for _r in _t["name"].names:
+        if _r.nameID in (4, 6): _r.string = "NotoSans-" + _f
+    _b = BytesIO(); _t.save(_b); _b.seek(0)
+    pdfmetrics.registerFont(TTFont(_n, _b))
+pdfmetrics.registerFont(TTFont("Simbolos", DV + "DejaVuSans.ttf"))
 _NOTO = set(_FT(os.path.join(FUENTES, "NotoSans-Regular.ttf")).getBestCmap())
 
 def esc(texto):
