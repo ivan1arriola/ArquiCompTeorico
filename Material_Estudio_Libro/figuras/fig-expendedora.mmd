@@ -1,0 +1,11 @@
+stateDiagram-v2
+  direction TB
+  [*] --> LIBRE
+  LIBRE --> COBRANDO: confirmar / DISPLAY=COSTO, ticks=0
+  LIBRE --> LIBRE: moneda / devolver
+  COBRANDO --> COBRANDO: moneda < saldo / saldo -= valor
+  COBRANDO --> ENTREGA: moneda >= saldo / guardar, CILINDRO=producto
+  COBRANDO --> LIBRE: cancelar / devolver
+  COBRANDO --> LIBRE: 300 ticks / guardar
+  ENTREGA --> ENTREGA: moneda / devolver
+  ENTREGA --> LIBRE: 5 ticks / CILINDRO=0

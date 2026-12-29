@@ -24,6 +24,11 @@ const MERMAID = path.join(__dirname, "../pdf/node_modules/mermaid/dist/mermaid.m
     const id = "g" + path.basename(f, ".mmd").replace(/[^a-zA-Z0-9]/g, "");
     const svg = await p.evaluate(async ([i, s]) => (await mermaid.render(i, s)).svg, [id, src]);
     fs.writeFileSync(path.join(salida, path.basename(f, ".mmd") + ".svg"), svg);
+    // Copia PNG (3x) para el PDF de ReportLab, que no interpreta el CSS del SVG.
+    const q = await nav.newPage({ deviceScaleFactor: 3 });
+    await q.setContent(`<html><body style="margin:0;background:#fff">${svg}</body></html>`);
+    await q.locator("svg").first().screenshot({ path: path.join(salida, path.basename(f, ".mmd") + ".png") });
+    await q.close();
   }
   await nav.close();
 })();
